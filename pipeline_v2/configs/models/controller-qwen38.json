@@ -1,0 +1,27 @@
+{
+  "model": "Qwen/Qwen3.8-27B-FP8",
+  "revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+  "app": "coliee-qwen38-27b-fp8-l40s",
+  "tokenizer_dir": "cache/tokenizers/qwen38_27b_fp8",
+  "assets": {
+    "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+    "chat_template.jinja": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375"
+  },
+  "vllm_version": "0.19.1",
+  "image": "vllm/vllm-openai@sha256:89c1d0629d377daa3f7f369cbea6167a7b48ea89aaacd12555e2b0b2f7f740d3",
+  "gpu": "L40S",
+  "context_tokens": 12288,
+  "output_tokens": 1024,
+  "structured_outputs": {
+    "backend": "xgrammar",
+    "disable_any_whitespace": true
+  },
+  "serving": {
+    "min_containers": 0,
+    "max_containers": 1,
+    "scaledown_window": 60,
+    "startup_timeout": 900,
+    "timeout": 120,
+    "gpu_memory_utilization": 0.9
+  }
+}

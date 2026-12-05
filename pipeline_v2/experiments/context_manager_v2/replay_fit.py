@@ -29,14 +29,14 @@ def replay(root, source, output, through, check_action=None, check_side_contract
     require(prefix and prefix[-1]['seq'] == through and prefix[-1]['kind'] == 'action_result',
             'Select a committed action-result sequence')
     output.mkdir(parents=True)
-    with TemporaryDirectory(dir=output) as scratch, \
-            patch.object(ModalQwenTransport, 'send_structured', side_effect=AssertionError('No inference')), \
+    with TemporaryDirectory(dir=output) as scratch,\
+            patch.object(ModalQwenTransport, 'send_structured', side_effect=AssertionError('No inference')),\
             patch.object(HybridSearch, 'search', side_effect=AssertionError('No retrieval')):
         stage = Path(scratch) / 'prefix'
         stage.mkdir()
         if check_search_reuse:
             journal_uri = (source / 'embedding_events.sqlite3').as_uri() + '?mode=ro'
-            with closing(sqlite3.connect(journal_uri, uri=True)) as original, \
+            with closing(sqlite3.connect(journal_uri, uri=True)) as original,\
                     closing(sqlite3.connect(stage / 'embedding_events.sqlite3')) as copied:
                 original.backup(copied)
         with runtime(root, stage, plan['settings'], plan['options'], Trace(stage)) as (engine, transport):

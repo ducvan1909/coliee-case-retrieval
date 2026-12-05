@@ -1,0 +1,1866 @@
+{
+  "date": "2026-12-04",
+  "scope": "Static source/config inventory; pattern occurrences are candidates, not all configuration defects. Historical reviews/compatibility/tests/artifacts/vendor excluded from source count. Selected current review entrypoints traced manually in REPORT.md. No secret values read.",
+  "source_count": 218,
+  "ast_parse_pass": 218,
+  "config_count": 20,
+  "source_files": [
+    {
+      "path": "pipeline_v2/__init__.py",
+      "sha256": "cba6773346436a34c53103696a268bac0877ab781809966517c5223292323785",
+      "line_count": 1,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/agent_harness/__init__.py",
+      "sha256": "3a8a424efee804c0351c85a94b358dccf6592b3f40f0f274377c49cf6b4dd1dd",
+      "line_count": 22,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/agent_harness/adaptive_policy.py",
+      "sha256": "abd7a3fae3e4e7d667a619a09d1ff0942c5a213e74aeb678373f9d823a66ec1a",
+      "line_count": 359,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/agent_harness/assessment.py",
+      "sha256": "49d9e906de38719e6fe9f3759ccf75ecdae1e3ed31ba5dfb1a90750d2bc31036",
+      "line_count": 235,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/agent_harness/contracts.py",
+      "sha256": "7768fe9e9676cb0daec7f512d20b111d927c24c1d207dee727c7ffedf5e3e2d0",
+      "line_count": 145,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/agent_harness/corpus_action_policy.py",
+      "sha256": "b33b8e3d5fcf3193dcc4bc562c4ea3f0cdea64de51113e0c1ae176a07c15538c",
+      "line_count": 204,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/agent_harness/evidence.py",
+      "sha256": "37053a2dcc2da25b2a9d5444ab3e062ba2c0d3949003d1491324aee4d086c2b2",
+      "line_count": 184,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/agent_harness/harness.py",
+      "sha256": "4f461d51ee2bf24269f36ccc18f5e585215df76f5c0c8575c688365b10cd7ff6",
+      "line_count": 538,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/agent_harness/ledger.py",
+      "sha256": "98a7dcfd43ae19b0b041eaa77250c11d312faebf37c0e5c3f2589695cd431a81",
+      "line_count": 520,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/agent_harness/modal_qwen.py",
+      "sha256": "b1581996b1d3b7f01f7554ea2e33aa654e7c19152a10994b00aa8af8413a421d",
+      "line_count": 392,
+      "matches": {
+        "function_pin_literal": [
+          34
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/agent_harness/model_tools.py",
+      "sha256": "0be0fb6e6303a30932f8125f329bbc0a9817d8370499444cb0b606b602e9950b",
+      "line_count": 44,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/agent_harness/schema.py",
+      "sha256": "2b4dca1666442e713a0d23611b9c1d6fe20fe061609408bde7153364308c305c",
+      "line_count": 145,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/agent_harness/selection.py",
+      "sha256": "2aaeb23b26a0952b9dbef97175e533a4bc0846d353166909560bc4e8d4c3e538",
+      "line_count": 99,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/checkpoint_tracking.py",
+      "sha256": "0f8b7afb867709172043733ab971f7341ab401732e795efeb58afd15a9e6f922",
+      "line_count": 147,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deploy_modal.py",
+      "sha256": "bb42e06aa7302594b088285beb29120bdf035f1a10de602642712b5679a299a0",
+      "line_count": 195,
+      "matches": {
+        "environment_access": [
+          56,
+          92,
+          106,
+          172
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/deployments/modal/engine.py",
+      "sha256": "1ec94f4dcd666bd3a368bb36b59b62ec524bcc1d6ccd543f70c3aeda11b3e19c",
+      "line_count": 62,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal/qwen3_embed.py",
+      "sha256": "a93350fb45b914e2cf6e64c4b87a053cd1766d0c9293a9be560729a3e1740633",
+      "line_count": 33,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_reranker/app.py",
+      "sha256": "8111b19cda055b7a441f18922bf0fac7eb2e23a2c02eeb9d444c079161b086c3",
+      "line_count": 75,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/__init__.py",
+      "sha256": "80e87f41baa9c55083b5e77b7c655a6ad928e6649ae5821a62ef3d8370ef4b59",
+      "line_count": 1,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/account_migration_service.py",
+      "sha256": "668ab3ea59381eff7716a7c05fe217bbc5b00a26dd379dfabb6f642d7e8c9b09",
+      "line_count": 160,
+      "matches": {
+        "account_or_environment_literal": [
+          11,
+          25,
+          29,
+          30,
+          90,
+          91,
+          156
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/app.py",
+      "sha256": "3d5402a8187aaca9b6b0222ec73680f4e58c3f1f1b7346a34c96133ba847decb",
+      "line_count": 338,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/catalog_recovery_service.py",
+      "sha256": "c89f6c7aaa32bee1b6b90050dbf20ef2f37848f772985d04109486826a649624",
+      "line_count": 106,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/checkpoints.py",
+      "sha256": "88640db987048e7a86ba47f2236b3b86eb84e03bb6e83438ff7db46c9293a8ed",
+      "line_count": 240,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/clean_boundary_service.py",
+      "sha256": "aba0e00c4d87ea5cbfe487c0e19ac20aabe789b16ac4064f8603caf4c8c2a7b2",
+      "line_count": 139,
+      "matches": {
+        "account_or_environment_literal": [
+          91,
+          93
+        ],
+        "function_pin_literal": [
+          94
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/delta_checkpoints.py",
+      "sha256": "35cb1186515591cc7836f34f2733d00129c6aea4b9c8156db4c4e7ced3c6633f",
+      "line_count": 430,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/delta_rehearsal_service.py",
+      "sha256": "ddf1cba008d0aba04f2db15758b3d9925125ef211d84aab37180960db91c3112",
+      "line_count": 70,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/fresh_case_service.py",
+      "sha256": "4add3c7f5ec7381a094aa9b85c45b365ca449ee7b1625f9953cc515cccacf099",
+      "line_count": 70,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/gen272_rehearsal_service.py",
+      "sha256": "99924504e5495a09df0eb89b10fb17f2289b40a223cb095ffa49fb0c69d67e30",
+      "line_count": 216,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/live_checkpoint_retry_service.py",
+      "sha256": "05b68139182fc223cb5b1e2844d38be3477179081491dfde0d17f724e78e9e99",
+      "line_count": 215,
+      "matches": {
+        "account_or_environment_literal": [
+          55
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/live_checkpoint_service.py",
+      "sha256": "f818d101a33394ed6a8e32b746652c528e37e68b987578f15903ef858bd3878f",
+      "line_count": 87,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/matched_pin_retry_service.py",
+      "sha256": "2e43610c0e7667dcc95d1119219d334db17d64f8561f5e047457e47ad0d50059",
+      "line_count": 222,
+      "matches": {
+        "function_pin_literal": [
+          28
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/matched_retry_service.py",
+      "sha256": "b6a311a46403babf5b9227e47c217e7e8254118a1876d119c52d8798a1907b1e",
+      "line_count": 164,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/matched_service.py",
+      "sha256": "078560ff6ea3f3db3aaf420cc4eb53c0cb9470ae1fb38a46d74387ac599bda96",
+      "line_count": 122,
+      "matches": {
+        "account_or_environment_literal": [
+          69,
+          70
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/modal_call_bootstrap.py",
+      "sha256": "e51725146a64985fe1878b5a458bf0681a1f5282867f5174d627849a49f83478",
+      "line_count": 42,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/paid_adoption_service.py",
+      "sha256": "5830640d6a1d94352a8b7108653772fa62ba14824264d8f12f3780ccc1f89614",
+      "line_count": 277,
+      "matches": {
+        "account_or_environment_literal": [
+          208,
+          210
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/pre_effect_service.py",
+      "sha256": "6cd92e36c9cf8710caecba88a169ff33faec4a7648319e9922e17ddab6b53734",
+      "line_count": 124,
+      "matches": {
+        "account_or_environment_literal": [
+          74,
+          75
+        ],
+        "function_pin_literal": [
+          76
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/qdrant_service.py",
+      "sha256": "efd93195fc283e82063359a40d6c6d9b670554c38c1aa2c0900e9f1cd6ff6a24",
+      "line_count": 125,
+      "matches": {
+        "environment_access": [
+          26
+        ],
+        "qdrant_address_literal": [
+          21,
+          29,
+          42,
+          73,
+          101,
+          106,
+          119
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/query_compare_service.py",
+      "sha256": "7330749cd83b9fcfb2b30434b832b5f8f62f6343471449431f4d952d0de11c08",
+      "line_count": 58,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/query_replay_retry_service.py",
+      "sha256": "f1d2786c32a7195cf6c83b7076a5e46e4ba699119efe260c406304c7b7bee9c6",
+      "line_count": 120,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/query_replay_service.py",
+      "sha256": "686822ca71bfc503f6d8f17d48f57460fc6b5d4731c3ecbe4201e6fffbf32a3d",
+      "line_count": 102,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/recovery_service.py",
+      "sha256": "865646b37b787802b953f172e42ea07eb728dcb5d1dcbc33913ba6bb59a26e11",
+      "line_count": 149,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/restart_service.py",
+      "sha256": "9c93ef18919cd915918cc2106e736aa840bff5bb577370fba569cd3e9a3726fe",
+      "line_count": 235,
+      "matches": {
+        "account_or_environment_literal": [
+          80,
+          82
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/resume_service.py",
+      "sha256": "7cf87b8488ec110ae6f73eb505001cdf44869dd2d38923a266cd96df2b62de2c",
+      "line_count": 165,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_cm4_runtime/survey_b_resume_service.py",
+      "sha256": "e9857d686c2cee169e342baa52cd83f7d678d44e5ced9a970829b275535b1bed",
+      "line_count": 129,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_opt/engine.py",
+      "sha256": "b097172506ddf4704ee62067acf43dc4fdfe0e85c0a7ac37359c942c4938c9e1",
+      "line_count": 83,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_opt/qwen3_embed.py",
+      "sha256": "39ea6e578865655a646b7d90e90da5dd8a4fd3ad419cf17758c0a39245e84cab",
+      "line_count": 33,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_opt_v2/engine.py",
+      "sha256": "c2c580bf1f32a9437aaae4dfdf1d7d3f08674ed1f26a3c24ee55a34bbfc14501",
+      "line_count": 83,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_opt_v2/qwen3_embed.py",
+      "sha256": "4a08b2e0d8c14cfd6671bb04045c4cbd4be2d4a184fc01c1f0a73edec3acc101",
+      "line_count": 33,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_qwen36_27b/app.py",
+      "sha256": "f75ce64a5c39a58660b0bcb8c64fc59f405a6a40207120a78efe09d9c22b887e",
+      "line_count": 152,
+      "matches": {
+        "model_literal": [
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/deployments/modal_qwen36_27b/canary.py",
+      "sha256": "53e19a69b1e48aa219685c4820f1d8956eb25872c6cb09b8133342a4407d17f9",
+      "line_count": 114,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_citation_p1/__init__.py",
+      "sha256": "800d23fbd65f48de9e33af20e7d1e85e701a7622472639c9a9b9937762b0e79f",
+      "line_count": 1,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_citation_p1/cli.py",
+      "sha256": "788743e8e7180114435930cae518854c45adf5d4daa27bc9d68fd8bd276c8ace",
+      "line_count": 40,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_citation_p1/core.py",
+      "sha256": "d7b70eb00ed122a0ec704a8b08a17180471634d21bf415f70be98a1e269640aa",
+      "line_count": 417,
+      "matches": {
+        "controller_tokenizer_path_literal": [
+          88,
+          245,
+          374
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_citation_p1/evidence.py",
+      "sha256": "01d2cf04fedc0681d4dde416aee6f5551e184dc2c3b68d6db89185cf06ad8f66",
+      "line_count": 134,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_citation_probe/__init__.py",
+      "sha256": "d6638ca2eaa363ee89bbf9261fe77a8b99ddd839290788039cb308ba632512ea",
+      "line_count": 1,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_citation_probe/cli.py",
+      "sha256": "1112029118f85b24456d0be1f16e54582bb656fb6b9e031af1069bc4ff62e67f",
+      "line_count": 52,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_citation_probe/core.py",
+      "sha256": "5b5a2cf1219637ac2d4472e0be6703bfd5a9ce8d2452bdf48fc66ea955339c98",
+      "line_count": 427,
+      "matches": {
+        "controller_tokenizer_path_literal": [
+          87,
+          316
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_citation_probe/prompts.py",
+      "sha256": "ae0a1777c2eb32323af90c80cefb001625f78bd0f08592324e1217a0e6f9501a",
+      "line_count": 23,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/__init__.py",
+      "sha256": "3aa4a1a3034d5fe63d730193cd33a5c1f081f05acd7ffcbf34c8720ed8fefbcb",
+      "line_count": 1,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/abandoned_generation.py",
+      "sha256": "4515051b251f9111319524afda4f60428f97ded9c24179f91be07300c3c6ebdd",
+      "line_count": 148,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/account_migration.py",
+      "sha256": "dbfd6f43f5b89c8bfb9343e24b1c15f3d6f673eaacdad6a723a8672d42a3cc78",
+      "line_count": 407,
+      "matches": {
+        "account_or_environment_literal": [
+          267,
+          274,
+          275
+        ],
+        "function_pin_literal": [
+          276,
+          277
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/archive_reference.py",
+      "sha256": "dfa772833dc0fb3612a44f2a7888ac7cdc638bc1c408248e423e0a2212b857d9",
+      "line_count": 44,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/bundle.py",
+      "sha256": "4b61ab8763675729d35785b63159e242fa769f9e2fd32e430aad9ee4037feb29",
+      "line_count": 506,
+      "matches": {
+        "controller_tokenizer_path_literal": [
+          89
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/cache_bridge.py",
+      "sha256": "c47e3828d90334ce78bba5cc2821dbb839851caf156925cce83e918a5f738916",
+      "line_count": 513,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/campaign.py",
+      "sha256": "d1bb10016f5ffe0b646f8ab868817c91863474d7ae50e772d356caf1f0a2fe9f",
+      "line_count": 113,
+      "matches": {
+        "environment_access": [
+          78,
+          88
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/catalog_recovery.py",
+      "sha256": "f71aea8608658518fff73925aaaacca2a626b9e610ee932d74624a96e70ea037",
+      "line_count": 195,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/checkpoint_diagnostics.py",
+      "sha256": "d168dd5823fa2cff1da49fe6cab930b9fbbbfcf100b5084ea3dcb36939b296b9",
+      "line_count": 89,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/clean_boundary.py",
+      "sha256": "c052bc80d674ce8e4eae51a90bbdf2aedd9c2202764660f3d478396f8d80a2f2",
+      "line_count": 174,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/cli.py",
+      "sha256": "f3449d52e811f96353fb635b7e2ce72e26e805be33bd2320f4b0609a30e85c5e",
+      "line_count": 131,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/cloud_wave.py",
+      "sha256": "50f06a9c97d8714f6c9a18521593f03dbec051ccc335e8c22daca792b8e2a018",
+      "line_count": 343,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/compute/__init__.py",
+      "sha256": "c11c4f091da4ccf6dc315ae429a86deb5f08c1e894e2f9dd16f98b9ca5ba73e7",
+      "line_count": 1,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/compute/cache.py",
+      "sha256": "89aaebc6ce9aa879e1a13ed88d681e790b9b7dcbe67cbe87ddd453d6a4503aa5",
+      "line_count": 84,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/compute/core.py",
+      "sha256": "8b5ad7b4560e58d87011d253b50d93c9a915a9fdbdc6491ac482514d9c666ce3",
+      "line_count": 97,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/compute/integration.py",
+      "sha256": "121b465d850b46f4582301ce4c80821619bdab5ac9db6e3c5e9be22551d9663c",
+      "line_count": 80,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/compute/journal.py",
+      "sha256": "e1d234e9890556486b2ba8f4d9dceafb27251d7fd486b4a444ed4eb56799a1d5",
+      "line_count": 130,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/compute/providers.py",
+      "sha256": "2ba17a1a414d95ac75bc6fd46376ace5f11a3f0e11827a04628f024a23f8983f",
+      "line_count": 66,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/compute/runner.py",
+      "sha256": "b8a453e87075c3fcd1149c50ee07e5c0ef10b0d3143e31842d7bb582d20c832a",
+      "line_count": 145,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/compute/storage.py",
+      "sha256": "4867dd266d3eb3b2f39d8566818b9753fc22973e2eaa616d5ee198f1389e898c",
+      "line_count": 27,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/continuation.py",
+      "sha256": "fd55ceeea32a709a74129995f278f81d37ded887d1ca18578465c6e87b3bdb67",
+      "line_count": 267,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/controller_budget.py",
+      "sha256": "95418ddf0e0429cb1b474232d4a5f8ca1f6334f0f6b7eadcaf701e6e4679d8b1",
+      "line_count": 94,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/effects.py",
+      "sha256": "c5a4fc4b877c02757239a68b042d5b490e6d0b6d1470cf3f7afbd29661187277",
+      "line_count": 191,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/evaluation.py",
+      "sha256": "dc6328b681eb785f02f95f55dc1dab2288138561c8c74a595f5d7dea432eed49",
+      "line_count": 181,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/fresh_case.py",
+      "sha256": "93b55d99720727fc46901f5f33925e5b523d0e5d0dbd6ed770e9296934d40f2b",
+      "line_count": 103,
+      "matches": {
+        "account_or_environment_literal": [
+          29
+        ],
+        "function_pin_literal": [
+          13,
+          14
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/handoff.py",
+      "sha256": "036d6432a53d95d2ece976666097bde0adc28086ceda452e02aacc0eadea5482",
+      "line_count": 60,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/handoff_operator.py",
+      "sha256": "20741e306a355f9da582cd8a8dabbb368882c3e4483c1176c175077363ed3ea7",
+      "line_count": 453,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/handoff_prepare.py",
+      "sha256": "8ad0c3b661acfd9793c5562114f77e596de11ae73ce55f33de37b70ce5c06971",
+      "line_count": 488,
+      "matches": {
+        "account_or_environment_literal": [
+          61,
+          132,
+          428
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/historical_fresh_case.py",
+      "sha256": "69bf1440d493ddbb25af06d47d7c35ce5a35382f02511a27d47ef717ff59cf75",
+      "line_count": 95,
+      "matches": {
+        "account_or_environment_literal": [
+          28
+        ],
+        "function_pin_literal": [
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/live_checkpoint.py",
+      "sha256": "d88935ac12c035c680bd14b3d54776f3804cc888ebdd700b85b937e72e026b03",
+      "line_count": 427,
+      "matches": {
+        "account_or_environment_literal": [
+          213
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/matched_retrieval.py",
+      "sha256": "5a109081cf705c7e02e644d7c8ec182ceb04e8f4751414daddc1dca378ea90b3",
+      "line_count": 352,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/native.py",
+      "sha256": "c5272aaa6518fb4e56cb3964361592239d5d2999fd4e0b0e42f08786aced72fc",
+      "line_count": 112,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/paid_adoption.py",
+      "sha256": "243a3da81ee22124132c25d829d0139e0823de6cbe866fb3129ef6bafdbd2fbe",
+      "line_count": 164,
+      "matches": {
+        "account_or_environment_literal": [
+          66
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/pre_effect.py",
+      "sha256": "6eada1cafc9d858679aa7a6c0a7579b5ca18f3ec07583daf9782c634ce076a0d",
+      "line_count": 242,
+      "matches": {
+        "account_or_environment_literal": [
+          22
+        ],
+        "function_pin_literal": [
+          48
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/provider_budget.py",
+      "sha256": "880ba2538ef977b5c9cb265565523bd234094eef98a005f2b2fa594f13531016",
+      "line_count": 45,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/query_attribution_compare.py",
+      "sha256": "477a0a9c78f7410a90932ffeeab877ec37bcd3aae8e1142b1d983a01882f57ba",
+      "line_count": 408,
+      "matches": {
+        "account_or_environment_literal": [
+          182
+        ],
+        "controller_tokenizer_path_literal": [
+          128,
+          162,
+          176
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/query_replay.py",
+      "sha256": "77c3f23a1a5ec3939742f19ab39a6373bff18e4d0a6856ec03c76c9a5f43e77d",
+      "line_count": 263,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/query_replay_generation.py",
+      "sha256": "7e53638a5b3d4a351c85550f184b6218350c1bb320a99149f1760e70e9d8db23",
+      "line_count": 211,
+      "matches": {
+        "account_or_environment_literal": [
+          154
+        ],
+        "controller_tokenizer_path_literal": [
+          35
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/raw_capture.py",
+      "sha256": "68131cde39bb96f0af8ecdba138cc37acf7953614714f04dc66a2cd6662ebc64",
+      "line_count": 129,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/recovery.py",
+      "sha256": "9a7291cac7ca87d64ce6232b4c2557474cec038800fbe185df9df4691dad421a",
+      "line_count": 413,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/resume.py",
+      "sha256": "3d8681b4de9e77ad9f04d72b353cae407fac70019b1ba302175eff270a44936a",
+      "line_count": 399,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/retrieval_policy.py",
+      "sha256": "1eedeab35090f75751a0017fb5a2cabdfcd79e57c2e1692a15314ddbe5de070b",
+      "line_count": 247,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/runtime.py",
+      "sha256": "37706f7df8b1eae1ad0da596a4a581888b470a03d98a277c5fa6dc759a5aaa61",
+      "line_count": 315,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/runtime_profile.py",
+      "sha256": "49c428db5520048180495303604166566cc1c36f9db684862650f8b0454e5e81",
+      "line_count": 93,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/snapshots.py",
+      "sha256": "a714f3de5c8bf97f7cf88aa23a917f650d48daa77d554d1130d07f51749e1681",
+      "line_count": 207,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/source_closure.py",
+      "sha256": "bc4a35bea65e0ad78867530cbc0d1c308aebbe767ff29587c099137f48efe131",
+      "line_count": 40,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/survey_ab.py",
+      "sha256": "25994eda7b20059aff56753434dcc93c252dfe6f145761301716b4c83eb979a6",
+      "line_count": 108,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/survey_audit.py",
+      "sha256": "870980e8e148366066dda1d7cb88252532eca62cd70ac4b291536c4f31300b4d",
+      "line_count": 85,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/survey_b_resume.py",
+      "sha256": "5a2676e7b59ac24dfd1d0e356f8bb6a987edb64baf464ffcb760d2a80916733c",
+      "line_count": 486,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/worker.py",
+      "sha256": "31c4954030d296a22e54cb41e190d8a8621248d7e60471f1d3988cb7cceaa3a4",
+      "line_count": 857,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/worker_primitives.py",
+      "sha256": "322171a87cb27f9210c84764388f739e45b103d5d3642b86ca592813309db663",
+      "line_count": 54,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/cm4_modal_runtime/worker_restart.py",
+      "sha256": "10a1d2303ec1d0ec42932838cd6fd695e14f8967ea133aa858f366f0514adddd",
+      "line_count": 255,
+      "matches": {
+        "environment_access": [
+          33
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v1/__init__.py",
+      "sha256": "ca99b9ca07f9711251c502c2867745dd6585a30dda86913424e6cc3ad1ea3b5c",
+      "line_count": 1,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v1/cli.py",
+      "sha256": "7c9233bbafcbba19ceaeb1dd0a72b7597a74bed86fa3edf059187386f6b7542e",
+      "line_count": 147,
+      "matches": {
+        "controller_tokenizer_path_literal": [
+          18
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v1/core.py",
+      "sha256": "02d237b4a2e865bdcfa551535b7b1147d167b6cab159b94d674440de786f1aff",
+      "line_count": 507,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/__init__.py",
+      "sha256": "9778a2fdb62ef7641ec1e37bdba3936a52c96f7a1e7dadc5ace5db6144d3aa7f",
+      "line_count": 1,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/anchor_quote.py",
+      "sha256": "50ec94af11ece52ab4e337d6260d40e984b6a998e0a5e29b8f388f085beccb11",
+      "line_count": 136,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/assessment_options.py",
+      "sha256": "1104383cd253b13d33ad4c5b47a6e50eff7aadc97240e3d7c598f622808d759e",
+      "line_count": 95,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/candidate_navigation.py",
+      "sha256": "b210f80f401d0f5c1e0672b9f095c77c9a9d240915e013c88a9cf3250eee77c5",
+      "line_count": 51,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/catalog_descriptor.py",
+      "sha256": "02a5a8ac7ea75a97e79de7a81b6e81dab2af4518acbeda61ab774045f87a6fb1",
+      "line_count": 117,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/citation_contract.py",
+      "sha256": "de208255233d144575baa5e32fe5a871aae14058d235fe32f15224c93c8146a1",
+      "line_count": 130,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/citation_lookup.py",
+      "sha256": "44de05d7c623eb0e745a11ac2cd2b0854a64d3992a44260e9c597347cd0bbaa9",
+      "line_count": 150,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/citation_navigation.py",
+      "sha256": "9a21838b57caaff7c91d7df6e27740a50cee4529e2793576ec116eb7cde288cd",
+      "line_count": 91,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/cli.py",
+      "sha256": "4c2578ca9ca3cb8a4013d2aae1bd31050d234d8a5e52c8acd477cfbabe5e47e2",
+      "line_count": 286,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/dual_search.py",
+      "sha256": "3c9fc335e002fb0b1585c04cc1706f8882f9bddd63e51530531cb003cdb2b3b3",
+      "line_count": 198,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/engine.py",
+      "sha256": "2ee0c6a25cc24b58f8577c4e59bf607a54fc8d3a4ce39fc449ab2d8599eb25fe",
+      "line_count": 4333,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/evidence.py",
+      "sha256": "c1afedaddb9a689c57f7c448629e8e15373bd8dfe4d8e200635aaf7703ba4ecb",
+      "line_count": 89,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/evidence_packet.py",
+      "sha256": "bd417cdc8847da78ee62fc373b6584a51e0ec6ea63cb92db3d800729e546b496",
+      "line_count": 245,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/input_compaction.py",
+      "sha256": "684f5e3b2657568b9774a9fc3c52d0b05062d1750d1eed9fd465fd9486027f43",
+      "line_count": 186,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/live.py",
+      "sha256": "507ecf6f55413f9f7456671d77040fe38077969fa3bcf8ae5992f3aa1a07b01f",
+      "line_count": 664,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/model_view.py",
+      "sha256": "b68aadf9551b0d85d8846bc0fb1ddb0817cc7dd36fe6309f49d9b3df5c935b19",
+      "line_count": 403,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/offline_acceptance.py",
+      "sha256": "f07731016701906289e8c35c27b640dd1d07d009f89dd58411fa55530eb67ded",
+      "line_count": 155,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/passage_review.py",
+      "sha256": "f13ff4bfde4c363cf5cf4e0b3a7be5cb11dda98b0bb9b7de0806c21ff95b8390",
+      "line_count": 1196,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/payload_planning.py",
+      "sha256": "7c3fdcae8717f0b1d6ca2e21505114d2742fbcaa482a8e933d925ce1d55ff61a",
+      "line_count": 119,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/prompt_profiles.py",
+      "sha256": "bc03493a786d2d8db92a902a86db2a1ccade929174b7de2e50f0573fa6d945cd",
+      "line_count": 363,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/query_options.py",
+      "sha256": "fc3f9620fb93a13d1e26460d72589cac298de6061a161578ee8641a11a3c439d",
+      "line_count": 216,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/query_review.py",
+      "sha256": "9557373de4b3fdea7376214ad7e9998a814e865fdba28796f712ac7e6c9b2f12",
+      "line_count": 267,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/read_options.py",
+      "sha256": "68d1b41ad0e2f5603c240a5ad4a937c4b94a5a5cd67fbe5ff14f855294ec7866",
+      "line_count": 182,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/replay_fit.py",
+      "sha256": "c54bcdaca5486a19777e5da2d55afc63481eb7b8e03f10ce0fbade4e416c1d28",
+      "line_count": 367,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/reranker_modal.py",
+      "sha256": "7522154b6d0e76dbcc44c726f14c1101bf32489924ce12dd0ebd468d0aebe3f7",
+      "line_count": 76,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/reranker_protocol.py",
+      "sha256": "1e33a3f68ca764a2da736862ba291dede1643d5750b8103b9146e0458afa9a28",
+      "line_count": 9,
+      "matches": {
+        "model_literal": [
+          4
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/runtime_snapshot.py",
+      "sha256": "343b596042093aa06022ee66a459c0739872dc1d8628660c9c3826298a590912",
+      "line_count": 502,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/source_boundaries.py",
+      "sha256": "c070e332f1c75900f3760bf981841a14dae057a7db602ee50ef5725b6af7af75",
+      "line_count": 109,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/source_gate.py",
+      "sha256": "bb9232e55670eedf193f220574c2fb2613e5b7a4bcc0f36c280523c3623c9312",
+      "line_count": 929,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/stress.py",
+      "sha256": "e7436e052132087eeec74a4787faba2819eb143834fd2f2c044ee9afcd2f74a1",
+      "line_count": 85,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/survey_budget.py",
+      "sha256": "9440ad5e6b73f8c26d33e6f43c3b8924e21f3b699247e1c8def401cf3aad7e2d",
+      "line_count": 127,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/survey_need_priority.py",
+      "sha256": "a18bcc9f30e1b54be0985880740d2ecc30a3f7342560b168bc4de79b4bfb2e2a",
+      "line_count": 44,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/survey_packet.py",
+      "sha256": "80a8d4e0f4f93a78b39f2099f47af8027859950a581b1fe681222b114f4f80d3",
+      "line_count": 13,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/survey_policy.py",
+      "sha256": "0bb9041dc81d4580bb8723e6625bc0b1d05ef2532f80b0e373dc92664f875cda",
+      "line_count": 679,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/survey_priority.py",
+      "sha256": "33dd2ee8ebf3cb37d1beeb725082d60708be91884949ee87881014a5c03407de",
+      "line_count": 101,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/context_manager_v2/tool_repair.py",
+      "sha256": "69710dab17210459edc5aa598bc62d08d9800d39c302f38f828497b6c35b40d1",
+      "line_count": 210,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/uncapped_probe/evaluator.py",
+      "sha256": "89a1623de45bb935defc55b3cfcbbde6b9f46420d780f2e0dd4e37eabbfa616c",
+      "line_count": 344,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/uncapped_probe/policy.py",
+      "sha256": "96693fbe316d5cd01b15a8c8835adf3b68cf9ec639f997c3896ec9fc5f1c65d9",
+      "line_count": 184,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/uncapped_probe/replay_payload.py",
+      "sha256": "29b890b5dc17a481448249cbde71079ededb5a0998f4c785b3d587deff1fe75a",
+      "line_count": 173,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/experiments/uncapped_probe/runner.py",
+      "sha256": "eb45ad598204af55e1f3c700e93c3a4594b87a1fb9b4048d19752a3f59771ec6",
+      "line_count": 419,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/full_corpus/__init__.py",
+      "sha256": "5fae404070e360bd41882eff7adc6f8b6a3e51c83f4f18dd52dcbba7fd392240",
+      "line_count": 1,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/full_corpus/common.py",
+      "sha256": "601312a69f364f902da02af4246a35637cbf4ee63704b1d88df06acad07d41d6",
+      "line_count": 50,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/full_corpus/runner.py",
+      "sha256": "96849d5d0d736179a21ad5adc49b4aca0a724c9440597c739abd1bdfbc8f94c8",
+      "line_count": 235,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/full_corpus/storage.py",
+      "sha256": "294abc096ebd5d0a24675d15cbb7367c95c818ec7c80be262e1f77376521f3ac",
+      "line_count": 87,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/full_search/__init__.py",
+      "sha256": "c805c7afaef4635cec147ca3a97b7ebe3e56805ee0a1aa3d275ff47039101a44",
+      "line_count": 1,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/full_search/hybrid.py",
+      "sha256": "d2fa15b3af68293b693b3762034b5e13c7fd452e573021cfc0d84294b7a9f648",
+      "line_count": 389,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/full_search/lexical.py",
+      "sha256": "a706cd707a5ea1900594454be22e4c1a996e3abc27ac7a618057afc52e2b4b0f",
+      "line_count": 279,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/full_search/local_fast.py",
+      "sha256": "5c1354519d66b1998cb64ee54fd534308b0a022e7ea970aacb61d6bc43c6e085",
+      "line_count": 199,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/full_search/query_attestation.py",
+      "sha256": "86e0a112b8f586e407fe7b90945dc133c91e16081dd3b9f94fa86bc47eba9813",
+      "line_count": 146,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/full_search/source_tools.py",
+      "sha256": "1914e91d0748acc486c0eb5603ce4aeee7e8ffd6dbe70eaf4734bb033d14388d",
+      "line_count": 672,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/m0.py",
+      "sha256": "4a4cee6aee84f7d961b5dd46492e850abf95f9dd27da89acb487aec5806a6ef4",
+      "line_count": 340,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/m1.py",
+      "sha256": "a05a80ddac40183afaa90801846b8753e69c30fbfb21c2bc4495958bc5ffff0a",
+      "line_count": 52,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/m2.py",
+      "sha256": "c6920b31b2b51a33c0994513f9e258cb75d6aa34464f37f8af1a6341da2f51fa",
+      "line_count": 55,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/m2_passages.py",
+      "sha256": "cb5af823c9ff7c8c3cb6daac8183b5a1935335ad86aa9bdc40eea97fdb613167",
+      "line_count": 49,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/m3.py",
+      "sha256": "20a338b562a0b918f59efd80be44d3855fd530786c0efa00133cbfb9dadd00f7",
+      "line_count": 68,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/m3_full.py",
+      "sha256": "b05cbcf46bfe8be2ad42e51fc98853054fc13ad609641c0dfc02bc9d28f38e67",
+      "line_count": 40,
+      "matches": {
+        "environment_access": [
+          22,
+          25
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/m3_hybrid.py",
+      "sha256": "89a0ece058ede285907ecef84a2caeab4abac292e00a1b86920dce4f8779f035",
+      "line_count": 57,
+      "matches": {
+        "environment_access": [
+          32,
+          34,
+          35
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/m3_lexical.py",
+      "sha256": "78f9b2a8de1bb825a32052b102e0754bf600bf1dbcfb330dbba2e930af8b966f",
+      "line_count": 46,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/m3_opt.py",
+      "sha256": "c3c188c780738eb1958833283339bcad2e22427a9ba1737d5d86ee0ae343d9ca",
+      "line_count": 115,
+      "matches": {
+        "environment_access": [
+          15,
+          34,
+          36
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/m3_opt_v2.py",
+      "sha256": "47e58e4bde13b7ce7e44b8f027b0c31239ac5bd71aabebd4a7536d4c0332a90e",
+      "line_count": 103,
+      "matches": {
+        "environment_access": [
+          32,
+          35
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/m3_search.py",
+      "sha256": "5b6e4ef22c4bb02637746fed937541c37dfc5decc139193f92b6f6dd7f6b2ea3",
+      "line_count": 100,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/m3_sparse.py",
+      "sha256": "b26f817d1abbc8ee11585d7ec63803d14cf11558a45d767414e62d60fee16b4f",
+      "line_count": 71,
+      "matches": {
+        "environment_access": [
+          44,
+          46,
+          47
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/m4.py",
+      "sha256": "6e1552d78581801e86481b6f0fa60aa4c484d5d04e5bbbb8bfbcedb21a32a663",
+      "line_count": 199,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/m4_live.py",
+      "sha256": "41e9af144be1a24def069ca6cd9f7c89100b6a1c7a9316da26dc7a3b0ffa8df7",
+      "line_count": 190,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/m5.py",
+      "sha256": "dff5267d6420c5ea35c5cf5867d305718a96d10012e9f04782f5bab0c1394218",
+      "line_count": 308,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/m5_assessment.py",
+      "sha256": "fe8fb7e7bbbfc2e20f5c867381f7a9ebee309b7e51216f28eacf6e2173283bc1",
+      "line_count": 297,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/m5_live.py",
+      "sha256": "c819ebd9246691fd4e90f19e7c7c16f3507cc95a5f700365b2e7a9b9c1167872",
+      "line_count": 109,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/m6.py",
+      "sha256": "aa910bc4a13f21b7e6e5b9ba8e76c8915c30d4bf5f07d8b76508e718cdbd3a0e",
+      "line_count": 647,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/m6_hybrid.py",
+      "sha256": "f3b6209de8c1d82c1e7a9d2c445e273f05e5e6a56489bb5d604cdf60b10d6720",
+      "line_count": 421,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/m6_live.py",
+      "sha256": "adcaa460b7cac9bd4005c8eaa0ab51d2b98d458f539ff1ecbda4785a6b39f135",
+      "line_count": 235,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/navigation/__init__.py",
+      "sha256": "2255c12a40cebb6fc45aaedf3b5db2265741266964d0a8064ff04be25153c5bf",
+      "line_count": 5,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/navigation/core.py",
+      "sha256": "a4960ba495c28649485dc32cfff8fa8aa8e1a4e58e16436db4fe7fd2ea04a731",
+      "line_count": 365,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/navigation/store.py",
+      "sha256": "bcecd7a7cf8977db89220b64cac71143551c8decff4d5ccf9679986532e1356e",
+      "line_count": 220,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/optimization/__init__.py",
+      "sha256": "50577ddb95c74099497aff2be431e908fb8b069ef7e541c218a6185e77ba7886",
+      "line_count": 1,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/optimization/batching.py",
+      "sha256": "4cba08dbe95d362f7ff3707a8e5e3817af2bb84e474f0b9f5fe21e054d4ba618",
+      "line_count": 21,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/optimization/benchmark.py",
+      "sha256": "d7486cf9056086817d4124f5ced7b0ef51b94a222e61165c3db668431ab623ec",
+      "line_count": 93,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/optimization/common.py",
+      "sha256": "24e02102a5544fb6b26339877e7f6ff0e2ab12dde0011d60e56ecea36bb01013",
+      "line_count": 59,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/optimization/index.py",
+      "sha256": "fd42e0151498a38286af5c7094e8c8fdc9ec904b5047f9e409e542871cb3147a",
+      "line_count": 286,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/optimization/runtime.py",
+      "sha256": "461407abfc96a526772f2dfe2b148ea06608726509c69558d8aa0e819b49e67f",
+      "line_count": 66,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/optimization_v2/__init__.py",
+      "sha256": "ae4903cd669bac14717761080f24969dddfed9416dcc9d0b7f3bef5ba9c0822b",
+      "line_count": 1,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/optimization_v2/benchmark.py",
+      "sha256": "2cffe1a5babf1e196b1f52acc68447c03c3ccd25c6392d22ee1db168f0f47364",
+      "line_count": 119,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/optimization_v2/common.py",
+      "sha256": "ba2b3bc7cc89ff528eb9989e5098029acc411465c3ac6b34c998712023ae6970",
+      "line_count": 70,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/optimization_v2/index.py",
+      "sha256": "d2587d56c8d0418e509580822c2bf88c889398c9914e23ac239b42877dc85e8c",
+      "line_count": 246,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/optimization_v2/runtime.py",
+      "sha256": "e24ff55f76e2529cdc5dacbf5cc1f26b2cc461f35f78101da91e779e4a9cd64e",
+      "line_count": 170,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/passages/__init__.py",
+      "sha256": "e4a54b15ab1d4be5be17c14fdfae06725fc52613ae82cfc0ce9d6033b2f7dd6c",
+      "line_count": 6,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/passages/core.py",
+      "sha256": "73b9fdbadca0a06f0e8b44fdab5ff9a7d223122c8499e8323a308c649ebe9d6e",
+      "line_count": 115,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/passages/store.py",
+      "sha256": "42b57d292bb1598968c54ee8b8b338d8d264ab9420ffccf69381030ad10eed13",
+      "line_count": 189,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/passages/tokenizer.py",
+      "sha256": "91bbf1a4a7592bea3cfe232be6a56848bfe293b55ab3fe4b5c9f491e6211d8e3",
+      "line_count": 76,
+      "matches": {
+        "model_literal": [
+          21
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/prepare_m2_tokenizer.py",
+      "sha256": "c7a3fad1941cf684011bb98eeaec647df52ef703d43d8eb1c4859634d5efc70c",
+      "line_count": 99,
+      "matches": {
+        "model_literal": [
+          12
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/query_navigation.py",
+      "sha256": "e9878e70cc69cc9a91a2a59521c89f785e2c654826b6354c1c6aebc362c3ba63",
+      "line_count": 357,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/retrieval/__init__.py",
+      "sha256": "500a0e5966957f75abaaa2fec71954162c067d54ee9a50fdc0e3e7a289455225",
+      "line_count": 7,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/retrieval/bm25.py",
+      "sha256": "92ec81469a8574c4724e890daada3983cdd40a22915f31cc48b3e37e85f6cfa5",
+      "line_count": 53,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/retrieval/cache.py",
+      "sha256": "f79f6b510708737472621c62fdd215556eb923846f0fb91452ede2cbb3579759",
+      "line_count": 115,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/retrieval/common.py",
+      "sha256": "ea18ae1f7201a7578d7a318085a1d5c5be464a4e946ba64afbb9839bfb60de00",
+      "line_count": 66,
+      "matches": {
+        "model_literal": [
+          43
+        ]
+      }
+    },
+    {
+      "path": "pipeline_v2/retrieval/corpus.py",
+      "sha256": "b02a3680602f186aee56c7f301612a3a35d75f56d921a52fdfcb7baed1155e72",
+      "line_count": 49,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/retrieval/pilot.py",
+      "sha256": "d2c3cebf651b0e81f8240fbaf05d90c33ddc41649a1f1e8a8d5eb64cc9a87bea",
+      "line_count": 225,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/retrieval/qdrant.py",
+      "sha256": "daf48cc546053ada9938051e8262f3a18d97889987a7725db4da39d37cbf6e51",
+      "line_count": 118,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/retrieval/runtime.py",
+      "sha256": "4a2eebd1d88b1f9e3c0ebdaca52cc1064989bdf52664867cadb7e01174d569e1",
+      "line_count": 73,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/retrieval_diagnostics.py",
+      "sha256": "2661026f0bcd42100d45f6a6f0fa82528a701eccdd9487552f612f9138315795",
+      "line_count": 152,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/runtime_timing.py",
+      "sha256": "9cfb651cc8283f0849daf975309328084a50dcfc64d41a2476d74e005f7809e6",
+      "line_count": 94,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/source/__init__.py",
+      "sha256": "7d9b3ad24b610b2ce9b8b31b142a34a2d973b9679218eb260dc5aae3d01a268b",
+      "line_count": 5,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/source/core.py",
+      "sha256": "fa05f1c0c771113242c0566414af164c19669dc432c063525a0bd687675a2c75",
+      "line_count": 340,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/source/store.py",
+      "sha256": "3c7ad9e58500c29f73f1b592dba6b5d6ff7f2b4b882dfce3b19122b873af4a4f",
+      "line_count": 303,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/sparse_bm25/__init__.py",
+      "sha256": "a30002c62f6ae8a6a7959fc8f20a355571e4b9fec33a9eec4b45a007de0a79f7",
+      "line_count": 1,
+      "matches": {}
+    },
+    {
+      "path": "pipeline_v2/sparse_bm25/index.py",
+      "sha256": "0b6ad4035ade3f0604cb7f1187d6cd839aec858e0122d0dbb5a2954ced9f18c8",
+      "line_count": 478,
+      "matches": {}
+    }
+  ],
+  "configuration_files": [
+    {
+      "path": "pipeline_v2/.env.example",
+      "sha256": "3855ac55afcc6a579c278cf1d90bb14ee3ff701f1f889aae36cc7038eb943868"
+    },
+    {
+      "path": "pipeline_v2/configs/embedding_selection.json",
+      "sha256": "a0525da5d8911b55ce985706f2ea7f932e23a25ba5f1cc7d0d6aaf40471fe129",
+      "top_level_keys": [
+        "schema_version",
+        "selection_status",
+        "model_id",
+        "tokenizer_id",
+        "hosting",
+        "source",
+        "official_model_card",
+        "model_revision",
+        "tokenizer_revision",
+        "runtime",
+        "encoding",
+        "readiness",
+        "execution",
+        "existing_navigation_profile",
+        "existing_navigation_profile_policy"
+      ]
+    },
+    {
+      "path": "pipeline_v2/configs/m0.json",
+      "sha256": "e5a6bfaca1cd9798295c4501d3cacbdfa7aaa91898333b02c6c6a583da5709de",
+      "top_level_keys": [
+        "schema_version",
+        "corpus_path",
+        "labels_path",
+        "sampling",
+        "manual_exposures",
+        "manual_provenance",
+        "exposure_artifacts",
+        "profiles"
+      ]
+    },
+    {
+      "path": "pipeline_v2/configs/m1.json",
+      "sha256": "4eb9abf9b763835e9c2541c39fe4d31ca82da50744885b76614a64aa116bd73d",
+      "top_level_keys": [
+        "schema_version",
+        "parser_version",
+        "decode",
+        "bom",
+        "newline",
+        "offsets",
+        "mapping",
+        "structure",
+        "unknown_policy",
+        "semantic_speaker_or_holding",
+        "fixtures",
+        "numbering_policy",
+        "sidecar_policy",
+        "current_case_policy",
+        "classification_context_chars"
+      ]
+    },
+    {
+      "path": "pipeline_v2/configs/m2.json",
+      "sha256": "de352a7dabb9de064b23f00c6ae5c0a6e5308ca46a29a9be1909ef0fad3f42c8",
+      "top_level_keys": [
+        "schema_version",
+        "navigation_version",
+        "source_scope",
+        "preview",
+        "anchor",
+        "neighbors",
+        "pagination",
+        "embedding",
+        "agent_tokenizer",
+        "token_validated_chunks",
+        "semantic_inference",
+        "language_processing",
+        "runtime_delivery"
+      ]
+    },
+    {
+      "path": "pipeline_v2/configs/m2_passages.json",
+      "sha256": "430ad6fe1c9c5541c29335fbd8d9150f11d59c571cc48d5b1cca13018096deb7",
+      "top_level_keys": [
+        "schema_version",
+        "tokenizer_lock",
+        "policy_version",
+        "target_tokens",
+        "overlap_tokens",
+        "max_input_tokens",
+        "variant",
+        "document_template",
+        "add_special_tokens",
+        "truncation",
+        "merge_parents",
+        "semantic_inference",
+        "pagination_max_limit"
+      ]
+    },
+    {
+      "path": "pipeline_v2/configs/m3.json",
+      "sha256": "3a0f65a4cd100842423ed8683f87d4d0594e095118e5ffabfdef1bee3a252ef7",
+      "top_level_keys": [
+        "schema_version",
+        "mode",
+        "pilot_size",
+        "seed",
+        "batch_size",
+        "max_attempts",
+        "passages_bundle",
+        "accepted_m2_seal_sha256",
+        "embedding",
+        "qdrant",
+        "bm25",
+        "fusion",
+        "numerics"
+      ]
+    },
+    {
+      "path": "pipeline_v2/configs/m3_full.json",
+      "sha256": "448a14cf545769cd0eb4c34db790b168f7b63b68e0d429c7e2d555c12d6caa84",
+      "top_level_keys": [
+        "schema_version",
+        "mode",
+        "expected_cases",
+        "expected_passages",
+        "batch_size",
+        "passages_bundle",
+        "accepted_m2_seal_sha256",
+        "embedding",
+        "bm25",
+        "qdrant",
+        "compatibility_index",
+        "compatibility_receipt",
+        "full_search",
+        "retry_policy"
+      ]
+    },
+    {
+      "path": "pipeline_v2/configs/m3_lexical.json",
+      "sha256": "a126092312afa6e6c82b01d3e8b43b13c0dbf34399cc4619f1ccd80a2bcab812",
+      "top_level_keys": [
+        "schema_version",
+        "full_run",
+        "analyzer",
+        "cache_mib",
+        "mmap_mib",
+        "fetch_size",
+        "max_limit"
+      ]
+    },
+    {
+      "path": "pipeline_v2/configs/m3_opt.json",
+      "sha256": "f81170ba13d5e0e2f188b7af0b031a09084165e9dcd92a3cf56383810001b798",
+      "top_level_keys": [
+        "schema_version",
+        "baseline_run",
+        "baseline_code_sha256",
+        "embedding",
+        "benchmark",
+        "search"
+      ]
+    },
+    {
+      "path": "pipeline_v2/configs/m3_opt_v2.json",
+      "sha256": "1751e20a35d289fa7aa8842a546875d676ace751c8a5dc65f5a544889f293f20",
+      "top_level_keys": [
+        "schema_version",
+        "baseline_run",
+        "baseline_code_sha256",
+        "embedding",
+        "benchmark",
+        "search",
+        "compatibility"
+      ]
+    },
+    {
+      "path": "pipeline_v2/configs/m3_search.json",
+      "sha256": "d8366bd909b40b4cb4894efdf83808a8b9ffd6d7995ab0b45ab8a936a8ce44a0",
+      "top_level_keys": [
+        "schema_version",
+        "full_run",
+        "max_limit",
+        "default_case_scan_limit",
+        "max_case_scan_limit",
+        "byte_cap",
+        "case_cache_size",
+        "bm25"
+      ]
+    },
+    {
+      "path": "pipeline_v2/configs/m3_sparse.json",
+      "sha256": "ed8ef9650fe80fe18cd9525208076c952883024c3ec7909d3ef309a22eca8dc4",
+      "top_level_keys": [
+        "schema_version",
+        "full_run",
+        "index_dir",
+        "analyzer",
+        "score_dtype",
+        "doc_index_dtype",
+        "offset_dtype",
+        "fetch_size",
+        "score_block_size",
+        "metadata_cache_mib",
+        "max_limit"
+      ]
+    },
+    {
+      "path": "pipeline_v2/configs/m3_user_selection.json",
+      "sha256": "3720ccef4fb4bbf082d350cf7888f5b383783e22ee1b42bd2fdba599010f4c27",
+      "top_level_keys": [
+        "schema_version",
+        "source",
+        "corpus_scope",
+        "passages_bundle",
+        "navigation_bundle",
+        "sequence",
+        "budget_cap_usd",
+        "budget_policy",
+        "embedding_host",
+        "modal_app",
+        "model_self_hosted",
+        "retrieval_store",
+        "vector_database_product",
+        "vector_database_product_source",
+        "database_deployment",
+        "database_compose",
+        "database_image",
+        "database_rest_url",
+        "pilot_command_format",
+        "production_implementation_owner",
+        "production_fix_owner",
+        "external_AG_scope",
+        "remote_execution_in_this_recording_step",
+        "full_corpus_execution_in_this_recording_step",
+        "pilot_implemented",
+        "pilot_implementation_status",
+        "planned_pilot_run",
+        "modal_gpu",
+        "modal_gpu_source",
+        "external_AG_production_edits_allowed",
+        "pilot_executed",
+        "full_corpus_ready"
+      ]
+    },
+    {
+      "path": "pipeline_v2/configs/qwen3_embedding_4b_tokenizer.lock.json",
+      "sha256": "2ce6b78aefd3415e1a06ab1fc5fe3e88b3a565e175227b7ee055054db3382dd8",
+      "top_level_keys": [
+        "schema_version",
+        "model_id",
+        "tokenizer_id",
+        "revision",
+        "assets_dir",
+        "files",
+        "package_versions",
+        "encoding",
+        "backend_post_processor",
+        "special_tokens_added_per_document",
+        "tokenizer_class_observed",
+        "published_context_limit",
+        "config_max_position_embeddings",
+        "tokenizer_config_model_max_length",
+        "runtime_endpoint_limit",
+        "weights_downloaded",
+        "inference_executed"
+      ]
+    },
+    {
+      "path": "pipeline_v2/deployments/qdrant/compose.yaml",
+      "sha256": "055a60c8973db82d9de49ba59255cb75248c15b0e6d74f5ef13783b90d709370"
+    },
+    {
+      "path": "pipeline_v2/docs/operations/templates/cm4-live-checkpoint-approval-20261202.json",
+      "sha256": "a3bd66c498c974425ab621324ea2c07001d02b51ec9dd4db3d4d3a016a3f8432",
+      "top_level_keys": [
+        "version",
+        "date",
+        "user_request",
+        "source_run_id",
+        "source_tip",
+        "abandon_request_id",
+        "abandon_effect",
+        "abandon_generation_result_only",
+        "provider_may_have_run",
+        "historical_unknown_preserved",
+        "reserved_input_tokens_retained",
+        "reserved_output_tokens_retained",
+        "allowance_reset",
+        "max_new_controller_calls",
+        "max_new_embedding_calls",
+        "max_new_reranker_calls",
+        "replay_completed_actions",
+        "codex_may_deploy_or_infer",
+        "execution_actor"
+      ]
+    },
+    {
+      "path": "pipeline_v2/docs/operations/templates/cm4_prepare_rehearsal.json",
+      "sha256": "edc8817bddbd19c33ac33e6976a86121af58590b7089fe83fb44c1dd7d39a2ec",
+      "top_level_keys": [
+        "version",
+        "stage"
+      ]
+    },
+    {
+      "path": "pipeline_v2/experiments/uncapped_probe/rt5_settings.json",
+      "sha256": "59b4339e3143cbe99f86e762472b932b424e2b4661034616dc8cecd99cd64625",
+      "top_level_keys": [
+        "experiment_mode",
+        "query_id",
+        "tokenizer_dir",
+        "byte_budget",
+        "map_limit",
+        "query_navigation",
+        "adaptive_config",
+        "budget",
+        "embedding_budget"
+      ]
+    },
+    {
+      "path": "pipeline_v2/experiments/uncapped_probe/settings.json",
+      "sha256": "bdc52e54fa2d81be7a005e3178f11dc26fd74d7f36c6ef4dffd7497bde1cc091",
+      "top_level_keys": [
+        "experiment_mode",
+        "query_id",
+        "tokenizer_dir",
+        "byte_budget",
+        "map_limit",
+        "query_navigation",
+        "adaptive_config",
+        "budget",
+        "embedding_budget"
+      ]
+    }
+  ]
+}

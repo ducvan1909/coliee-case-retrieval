@@ -1,0 +1,90 @@
+{
+  "ag_report_sha256": "1c7fde8e0f96869eb77c204ea255dd90c2be0ff3bc389453d4d6f2661853f054",
+  "ag_reported": {
+    "checkpoint": 377,
+    "checkpoint_files": 1492,
+    "checkpoint_sha256": "ce6b295feebe7e02994ac22ae7a132a12d76943f0c9c439675ff59331c7517c0",
+    "citation_decisions": 100,
+    "client_collect_seconds": 5261.836,
+    "controller_completed_new": 75,
+    "controller_unknown_new": 1,
+    "dense_seconds": 32.112,
+    "embedding_completed_new": 16,
+    "embedding_with_lexical_seconds": 1709.407,
+    "event_count": 1190,
+    "legacy_cache_consumed_total": 4,
+    "new_cache_materialized": 16,
+    "new_cache_used": 0,
+    "prediction": [
+      "004268.txt"
+    ],
+    "provider_controller_generate_ms": 793847.285,
+    "provider_embedding_seconds": 1.223,
+    "provider_reranker_seconds": 22.663,
+    "reranker_completed_new": 16,
+    "reranker_seconds": 542.573,
+    "unresolved_decisions": 89,
+    "wave_seconds": 2284.163
+  },
+  "billing_and_peak_ram": null,
+  "cause_scope": "AG system logs identify Modal CPU preemption; persisted collectfailure observes replacement CPU owner guard.",
+  "codex_remote_calls": 0,
+  "cpu_call_id": "fc-01M8M648MMYK2SQ1VFP47NGWF1",
+  "derived_from_ag": {
+    "campaign_known_cost_floor": {
+      "input_tokens": 2295543,
+      "output_tokens": 47802
+    },
+    "charged_controller_slots": 371,
+    "charged_embedding_slots": 30,
+    "charged_reranker_slots": 28,
+    "remaining_controller_after_unknown_reserve": {
+      "actions": 1030,
+      "input_tokens": 9448461,
+      "requests": 1029,
+      "total_tokens": 10662555
+    },
+    "remaining_embedding": {
+      "input_tokens": 259863,
+      "requests": 7
+    },
+    "remaining_reranker": {
+      "requests": 8,
+      "reserved_tokens": 66469888
+    }
+  },
+  "gen20_genuine_locally_revalidated": true,
+  "gen20_source_proof": {
+    "diagnostic_files": 56,
+    "event_db_sha256": "90e4a23d6b770597149bd6bbfb42ce84506b8002b9f4fc2b8e1be2c53ad79b81",
+    "events": 887,
+    "prefix_sha256": "8a1515bddeb61d1bb377eeec6e2fa92e1f713d4dd85f1d7c19f431d39904a7ef"
+  },
+  "gen377_evidence_status": "AG-reported only; rawgen377 database/blobs not yet in shared workspace",
+  "gpu_queue_scope": "AG capacity/wait logs suggest L4 allocation dominates wave; waiting sum across concurrent calls is not wall time or billing.",
+  "historical_unknowns_preserved": [
+    "cjson1 controller",
+    "dee22 query embedding/reserved69"
+  ],
+  "next_step": "read-only observe existing GPU call + export sealed gen377, preserve locks/grants/cache and do not spawn or resume yet",
+  "production_changed": false,
+  "source_hashes": {
+    "cache/cm4-cloud-manifestfix-20261130/admission.json": "f55aba1f6a97fbe0e2480a155a1f0117f7318e85ed78b5fdf02929e3930608c7",
+    "cache/cm4-cloud-manifestfix-20261130/collect-failure-0001.json": "180de932086c1409943f396c1ab20dafddf45a120d132229098b99a92245ae8e",
+    "cache/cm4-cloud-manifestfix-20261130/config-upload.json": "582ef3e80b3f412b89d1a68ca1fcca6577a903499097526932177fe6822252f1",
+    "cache/cm4-cloud-manifestfix-20261130/full-launch.json": "9edbc80a5f14d3230237803c06c3dc149697c06955696f4021486a394f16ed7b",
+    "cache/cm4-cloud-manifestfix-20261130/plan-template.json": "32ea2dbd31400f94a58a42fd0634b39b10aac4932791b69d94b5c1bb8fa4a57f",
+    "cache/cm4-cloud-manifestfix-20261130/source-inspection.json": "980e87e960912411c8621e4669a6d957088464b696b63fe06bde2328c459afd9",
+    "cache/cm4-cloud-manifestfix-20261130/source-proof.json": "f0956ef2acb089ba5e33400e9f8e450169a584d41358a0df953f1c96f25fdc24",
+    "cache/cm4-cloud-manifestfix-20261130/submission.json": "963286e9c209b0d423054eec2b66843e0e6e8b1d5d6869ac58ad94cc31944893"
+  },
+  "status": "PASS_AVAILABLE_RECEIPTS_AND_GEN20_PROOF_AUDIT",
+  "unknown_call": {
+    "call_id": "fc-01M8MB3VT4B96TA1X6JNY0T9SQ",
+    "get_same_call_next": true,
+    "request_id": "ca87bd951d5ca6d700ac778c0ce2d67f9a3f70085615f1890ff21fa475b3c4e1",
+    "resend_authorized": false,
+    "reserved_input": 6401,
+    "reserved_output": 1024
+  }
+}

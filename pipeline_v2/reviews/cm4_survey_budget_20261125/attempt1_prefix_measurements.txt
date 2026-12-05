@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "G:\Git\coliee-case-retrieval\pipeline_v2\reviews\cm4_survey_budget_20261125\measure_prefixes.py", line 103, in <module>
+    report = measure()
+             ^^^^^^^^^
+  File "G:\Git\coliee-case-retrieval\pipeline_v2\reviews\cm4_survey_budget_20261125\measure_prefixes.py", line 61, in measure
+    engine.harness._write(db, engine._state(db), 'offline_historical_context_seed',
+  File "G:\Git\coliee-case-retrieval\pipeline_v2\experiments\context_manager_v2\engine.py", line 511, in _write
+    return super()._write(db, state, kind, **fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\Git\coliee-case-retrieval\pipeline_v2\m6.py", line 144, in _write
+    return super()._write(db, state, kind, **fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\Git\coliee-case-retrieval\pipeline_v2\agent_harness\harness.py", line 108, in _write
+    state.apply(event)
+  File "G:\Git\coliee-case-retrieval\pipeline_v2\agent_harness\ledger.py", line 262, in apply
+    raise HarnessError(f"Unknown ledger event {kind}")
+pipeline_v2.agent_harness.contracts.HarnessError: Unknown ledger event offline_historical_context_seed

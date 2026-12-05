@@ -1,0 +1,72 @@
+{
+  "utc": "2026-11-11T03:36:33.473403+00:00",
+  "status": "PASS",
+  "original_config_restored": true,
+  "response": {
+    "result": true,
+    "status": "ok",
+    "time": 0.055243677
+  },
+  "collection_info": {
+    "status": "yellow",
+    "optimizer_status": "ok",
+    "indexed_vectors_count": 49088,
+    "points_count": 415693,
+    "segments_count": 4,
+    "config": {
+      "params": {
+        "vectors": {
+          "size": 2560,
+          "distance": "Cosine",
+          "on_disk": true
+        },
+        "shard_number": 1,
+        "replication_factor": 1,
+        "write_consistency_factor": 1,
+        "on_disk_payload": true
+      },
+      "hnsw_config": {
+        "m": 16,
+        "ef_construct": 100,
+        "full_scan_threshold": 10000,
+        "max_indexing_threads": 0,
+        "on_disk": false
+      },
+      "optimizer_config": {
+        "deleted_threshold": 0.2,
+        "vacuum_min_vector_number": 1000,
+        "default_segment_number": 0,
+        "max_segment_size": null,
+        "memmap_threshold": null,
+        "indexing_threshold": 10000,
+        "flush_interval_sec": 5,
+        "max_optimization_threads": null,
+        "prevent_unoptimized": null
+      },
+      "wal_config": {
+        "wal_capacity_mb": 32,
+        "wal_segments_ahead": 0,
+        "wal_retain_closed": 1
+      },
+      "quantization_config": null
+    },
+    "payload_schema": {
+      "embedding_fingerprint": {
+        "data_type": "keyword",
+        "points": 415693
+      },
+      "case_id": {
+        "data_type": "keyword",
+        "points": 415693
+      },
+      "passage_id": {
+        "data_type": "keyword",
+        "points": 415693
+      }
+    },
+    "update_queue": {
+      "length": 0
+    },
+    "created_at": "2026-11-11T02:43:36.178Z"
+  }
+}

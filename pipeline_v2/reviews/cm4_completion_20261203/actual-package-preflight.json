@@ -1,0 +1,462 @@
+{
+  "actual_worker": {
+    "cache": {
+      "blocked_items": 0,
+      "blocked_refs": [],
+      "cache_reads": 0,
+      "components": {
+        "embedding": {
+          "completed": 0,
+          "invalid_calls": 0,
+          "known_input_tokens": 0,
+          "known_output_tokens": 0,
+          "logical_items": 0,
+          "physical_requests": 0,
+          "provider_seconds": 0.0,
+          "reserved_input_tokens": 0,
+          "reserved_pair_tokens": 0,
+          "unknown_calls": 0,
+          "unknown_input_calls": 0,
+          "unknown_output_calls": 0,
+          "unknown_provider_time_calls": 0
+        },
+        "reranker": {
+          "completed": 0,
+          "invalid_calls": 0,
+          "known_input_tokens": 0,
+          "known_output_tokens": 0,
+          "logical_items": 0,
+          "physical_requests": 0,
+          "provider_seconds": 0.0,
+          "reserved_input_tokens": 0,
+          "reserved_pair_tokens": 0,
+          "unknown_calls": 0,
+          "unknown_input_calls": 0,
+          "unknown_output_calls": 0,
+          "unknown_provider_time_calls": 0
+        }
+      },
+      "current_missing_items": 0,
+      "known_input_tokens": 0,
+      "known_output_tokens": 0,
+      "ownership": "New helper admissions charged once globally; legacy helpers already in campaign; cache reads charge zero.",
+      "ready_items": 0,
+      "reconciliation": [],
+      "remote_provider_seconds": 0.0,
+      "retrieval_policy": "reason_plus_locked_source_v1",
+      "unknown": {
+        "input": false,
+        "output": false,
+        "provider_time": false
+      }
+    },
+    "controller_baseline": {
+      "actions": 0,
+      "admitted_input_tokens": 0,
+      "charged_input_tokens": 0,
+      "charged_output_tokens": 0,
+      "observed_tool_elapsed_ms": 0,
+      "observed_transport_elapsed_ms": 0,
+      "repeated_source_refs": 0,
+      "reported_input_tokens": 0,
+      "reported_output_tokens": 0,
+      "reported_provider_latency_ms": 0,
+      "requests": 0,
+      "retries": 0,
+      "tool_calls": 0,
+      "unknown_input_token_requests": 0,
+      "unknown_output_token_requests": 0,
+      "unknown_provider_latency_requests": 0,
+      "unknown_receipts": 0,
+      "unknown_tool_elapsed_calls": 0,
+      "unknown_transport_elapsed_requests": 0
+    },
+    "fresh_case_restart": true,
+    "inherited_parent_state": false,
+    "old_cache_live_consumer_enabled": false,
+    "prediction": [],
+    "prepared_input_tokens": 4526,
+    "provider_calls": 0,
+    "query_id": "053591.txt",
+    "runtime_profile": {
+      "citation_prompt_version": "citation_v2",
+      "decision_contract": "citation_v1",
+      "helper_allowance": {
+        "embedding": {
+          "max_input_tokens": 522720,
+          "max_requests": 46
+        },
+        "reranker": {
+          "max_requests": 24,
+          "max_reserved_tokens": 149684224
+        },
+        "version": "cm4-fresh-dual-helper-allowance-v1"
+      },
+      "max_input_tokens": 8500,
+      "max_output_tokens": 1024,
+      "retrieval_policy": "reason_plus_locked_source_v1",
+      "shortlist": {
+        "kind": "passage_top_then_case_dedup",
+        "rerank_pool_limit": 50,
+        "rerank_query": "locked_source",
+        "review_hit_limit": 10
+      },
+      "survey_options": {
+        "survey_boundary_policy": "sentence_v1",
+        "survey_completion_policy": "model_controlled_v1",
+        "survey_max_primary_windows": 2,
+        "survey_pack_mode": "multi_span_v1",
+        "survey_priority_group_size": 3,
+        "survey_read_order": "mechanical_need_observe_v1"
+      },
+      "version": "cm4-consolidated-runtime-v2"
+    },
+    "status": "PASS_CLOUD_FRESH_CASE_PREFLIGHT"
+  },
+  "actual_worker_elapsed_seconds": 67.13789170000018,
+  "actual_worker_manifest_sha256": "3299d4a43edafd37121645077ee403df9622f71a633a09b59e504f6201a6d37d",
+  "campaign": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-completion\\71f970457ee019a897087cb9.json",
+  "elapsed_seconds": 1.942118599999958,
+  "helper_limits": {
+    "embedding": {
+      "max_input_tokens": 522720,
+      "max_logical_items": 46,
+      "max_requests": 46
+    },
+    "reranker": {
+      "max_logical_items": 24,
+      "max_requests": 24,
+      "max_reserved_tokens": 149684224
+    }
+  },
+  "network_forbidden": true,
+  "plans": [
+    {
+      "allowance_reset": false,
+      "archive_upload_bytes": 0,
+      "bundle_id": "3299d4a43edafd3712164507",
+      "commands": {
+        "collect": [
+          ".venv/Scripts/python.exe",
+          "-m",
+          "pipeline_v2.experiments.cm4_modal_runtime.handoff",
+          "collect",
+          "--package",
+          "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\8e32a2d7243a7acb2aa558a7-bd953c4dd5e8"
+        ],
+        "deploy_cpu": [
+          ".venv/Scripts/modal.exe",
+          "deploy",
+          "-m",
+          "pipeline_v2.deployments.modal_cm4_runtime.app"
+        ],
+        "inspect": [
+          ".venv/Scripts/python.exe",
+          "-m",
+          "pipeline_v2.experiments.cm4_modal_runtime.handoff",
+          "inspect",
+          "--package",
+          "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\8e32a2d7243a7acb2aa558a7-bd953c4dd5e8"
+        ],
+        "preflight": [
+          ".venv/Scripts/python.exe",
+          "-m",
+          "pipeline_v2.experiments.cm4_modal_runtime.handoff",
+          "preflight",
+          "--package",
+          "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\8e32a2d7243a7acb2aa558a7-bd953c4dd5e8"
+        ],
+        "submit": [
+          ".venv/Scripts/python.exe",
+          "-m",
+          "pipeline_v2.experiments.cm4_modal_runtime.handoff",
+          "submit",
+          "--package",
+          "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\8e32a2d7243a7acb2aa558a7-bd953c4dd5e8"
+        ],
+        "upload": [
+          ".venv/Scripts/python.exe",
+          "-m",
+          "pipeline_v2.experiments.cm4_modal_runtime.handoff",
+          "upload",
+          "--package",
+          "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\8e32a2d7243a7acb2aa558a7-bd953c4dd5e8"
+        ]
+      },
+      "config_relative": "cm4-handoff-3299d4a43eda-bd953c4dd5e8.json",
+      "config_sha256": "b53951a08a0388b2f235dddb1805effc9a0b1589732d40338c256a8f68ce00a5",
+      "data_verification": "Inherited base hashes; cloud extraction verifies full contents",
+      "effective_helper_allowance": {
+        "embedding": {
+          "max_input_tokens": 522720,
+          "max_requests": 46
+        },
+        "reranker": {
+          "max_requests": 24,
+          "max_reserved_tokens": 149684224
+        },
+        "version": "cm4-fresh-dual-helper-allowance-v1"
+      },
+      "environment": "main",
+      "execution_target": {
+        "environment": "main",
+        "function_ids": {
+          "controller": "fu-1QPlhn7RNgezFIPcsmp2Mh",
+          "cpu": "fu-jFvyrwfnzo3v2gMypEmJzj",
+          "embedding": "fu-5YJMAIEtHPiXsplVULkwWM",
+          "reranker": "fu-BX3QmPnUofV0hu90kKKeNh"
+        },
+        "profile": "vanmmm400",
+        "workspace": "vanmmm400"
+      },
+      "manifest_sha256": "3299d4a43edafd37121645077ee403df9622f71a633a09b59e504f6201a6d37d",
+      "max_new_controller_calls": 0,
+      "model_calls_authorized": 70,
+      "package": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\8e32a2d7243a7acb2aa558a7-bd953c4dd5e8",
+      "profile": "vanmmm400",
+      "provider_request_caps": {
+        "controller": 0,
+        "embedding": 46,
+        "reranker": 24
+      },
+      "request_sha256": "bd953c4dd5e8244293153783f1f3d12c7726e321260863299e29dd4349348ae3",
+      "runtime_profile": {
+        "citation_prompt_version": "citation_v2",
+        "decision_contract": "citation_v1",
+        "helper_allowance": {
+          "embedding": {
+            "max_input_tokens": 522720,
+            "max_requests": 46
+          },
+          "reranker": {
+            "max_requests": 24,
+            "max_reserved_tokens": 149684224
+          },
+          "version": "cm4-fresh-dual-helper-allowance-v1"
+        },
+        "max_input_tokens": 8500,
+        "max_output_tokens": 1024,
+        "retrieval_policy": "reason_plus_locked_source_v1",
+        "shortlist": {
+          "kind": "passage_top_then_case_dedup",
+          "rerank_pool_limit": 50,
+          "rerank_query": "locked_source",
+          "review_hit_limit": 10
+        },
+        "survey_options": {
+          "survey_boundary_policy": "sentence_v1",
+          "survey_completion_policy": "model_controlled_v1",
+          "survey_max_primary_windows": 2,
+          "survey_pack_mode": "multi_span_v1",
+          "survey_priority_group_size": 3,
+          "survey_read_order": "mechanical_need_observe_v1"
+        },
+        "version": "cm4-consolidated-runtime-v2"
+      },
+      "source_fingerprint": "8e32a2d7243a7acb2aa558a75a7026f27655583482ae20fa7e165f5f504c8698",
+      "stage": "retrieval-compare",
+      "target_run_id": "cpu-matched-053591-20261203-01",
+      "upload_bytes": 22747731,
+      "upload_items": [
+        {
+          "bytes": 9683872,
+          "local_path": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\8e32a2d7243a7acb2aa558a7-bd953c4dd5e8\\bundle\\manifest.json",
+          "remote_path": "bundles/3299d4a43edafd3712164507/manifest.json",
+          "sha256": "3299d4a43edafd37121645077ee403df9622f71a633a09b59e504f6201a6d37d"
+        },
+        {
+          "bytes": 9652148,
+          "local_path": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\8e32a2d7243a7acb2aa558a7-bd953c4dd5e8\\bundle\\base-manifest.json",
+          "remote_path": "bundles/3299d4a43edafd3712164507/base-manifest.json",
+          "sha256": "7d14796aeb10e19f80c695306320a98da3693059d8fdd4aebdf77797a5590bea"
+        },
+        {
+          "bytes": 3409920,
+          "local_path": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\8e32a2d7243a7acb2aa558a7-bd953c4dd5e8\\bundle\\overlay.tar",
+          "remote_path": "bundles/3299d4a43edafd3712164507/overlay.tar",
+          "sha256": "ed1e958e0f44c382521c4c1705ca2570526c6089f561fd3c363e387e0bd0f42a"
+        },
+        {
+          "bytes": 231,
+          "local_path": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\8e32a2d7243a7acb2aa558a7-bd953c4dd5e8\\bundle\\archive-reference.json",
+          "remote_path": "bundles/3299d4a43edafd3712164507/archive-reference.json",
+          "sha256": "fdfa9e847721a0e479f373f71e74a37f836630d824c7a511072bbbb197f2500c"
+        },
+        {
+          "bytes": 1560,
+          "local_path": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\8e32a2d7243a7acb2aa558a7-bd953c4dd5e8\\launch.json",
+          "remote_path": "specs/cm4-handoff-3299d4a43eda-bd953c4dd5e8.json",
+          "sha256": "b53951a08a0388b2f235dddb1805effc9a0b1589732d40338c256a8f68ce00a5"
+        }
+      ],
+      "version": "cm4-handoff-plan-v1",
+      "workspace": "vanmmm400"
+    },
+    {
+      "allowance_reset": false,
+      "archive_upload_bytes": 0,
+      "bundle_id": "3299d4a43edafd3712164507",
+      "commands": {
+        "collect": [
+          ".venv/Scripts/python.exe",
+          "-m",
+          "pipeline_v2.experiments.cm4_modal_runtime.handoff",
+          "collect",
+          "--package",
+          "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\f997503851fa75a6dd2c284b-97637f2e8053"
+        ],
+        "deploy_cpu": [
+          ".venv/Scripts/modal.exe",
+          "deploy",
+          "-m",
+          "pipeline_v2.deployments.modal_cm4_runtime.app"
+        ],
+        "inspect": [
+          ".venv/Scripts/python.exe",
+          "-m",
+          "pipeline_v2.experiments.cm4_modal_runtime.handoff",
+          "inspect",
+          "--package",
+          "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\f997503851fa75a6dd2c284b-97637f2e8053"
+        ],
+        "preflight": [
+          ".venv/Scripts/python.exe",
+          "-m",
+          "pipeline_v2.experiments.cm4_modal_runtime.handoff",
+          "preflight",
+          "--package",
+          "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\f997503851fa75a6dd2c284b-97637f2e8053"
+        ],
+        "submit": [
+          ".venv/Scripts/python.exe",
+          "-m",
+          "pipeline_v2.experiments.cm4_modal_runtime.handoff",
+          "submit",
+          "--package",
+          "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\f997503851fa75a6dd2c284b-97637f2e8053"
+        ],
+        "upload": [
+          ".venv/Scripts/python.exe",
+          "-m",
+          "pipeline_v2.experiments.cm4_modal_runtime.handoff",
+          "upload",
+          "--package",
+          "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\f997503851fa75a6dd2c284b-97637f2e8053"
+        ]
+      },
+      "config_relative": "cm4-handoff-3299d4a43eda-97637f2e8053.json",
+      "config_sha256": "58b73436634b5925e88dccefcddd1ed5ed251b5820c0a13a69b9ebf87fb9e12f",
+      "data_verification": "Inherited base hashes; cloud extraction verifies full contents",
+      "effective_helper_allowance": {
+        "embedding": {
+          "max_input_tokens": 522720,
+          "max_requests": 46
+        },
+        "reranker": {
+          "max_requests": 24,
+          "max_reserved_tokens": 149684224
+        },
+        "version": "cm4-fresh-dual-helper-allowance-v1"
+      },
+      "environment": "main",
+      "execution_target": {
+        "environment": "main",
+        "function_ids": {
+          "controller": "fu-1QPlhn7RNgezFIPcsmp2Mh",
+          "cpu": "fu-jFvyrwfnzo3v2gMypEmJzj",
+          "embedding": "fu-5YJMAIEtHPiXsplVULkwWM",
+          "reranker": "fu-BX3QmPnUofV0hu90kKKeNh"
+        },
+        "profile": "vanmmm400",
+        "workspace": "vanmmm400"
+      },
+      "manifest_sha256": "3299d4a43edafd37121645077ee403df9622f71a633a09b59e504f6201a6d37d",
+      "max_new_controller_calls": 1109,
+      "model_calls_authorized": 1179,
+      "package": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\f997503851fa75a6dd2c284b-97637f2e8053",
+      "profile": "vanmmm400",
+      "provider_request_caps": {
+        "controller": 1109,
+        "embedding": 46,
+        "reranker": 24
+      },
+      "request_sha256": "97637f2e8053b14a0b3232424f59065bde4f4d3da6f02e6dcec090f288bfdcbe",
+      "runtime_profile": {
+        "citation_prompt_version": "citation_v2",
+        "decision_contract": "citation_v1",
+        "helper_allowance": {
+          "embedding": {
+            "max_input_tokens": 522720,
+            "max_requests": 46
+          },
+          "reranker": {
+            "max_requests": 24,
+            "max_reserved_tokens": 149684224
+          },
+          "version": "cm4-fresh-dual-helper-allowance-v1"
+        },
+        "max_input_tokens": 8500,
+        "max_output_tokens": 1024,
+        "retrieval_policy": "reason_plus_locked_source_v1",
+        "shortlist": {
+          "kind": "passage_top_then_case_dedup",
+          "rerank_pool_limit": 50,
+          "rerank_query": "locked_source",
+          "review_hit_limit": 10
+        },
+        "survey_options": {
+          "survey_boundary_policy": "sentence_v1",
+          "survey_completion_policy": "model_controlled_v1",
+          "survey_max_primary_windows": 2,
+          "survey_pack_mode": "multi_span_v1",
+          "survey_priority_group_size": 3,
+          "survey_read_order": "mechanical_need_observe_v1"
+        },
+        "version": "cm4-consolidated-runtime-v2"
+      },
+      "source_fingerprint": "f997503851fa75a6dd2c284b9ab341f5cd6648a9ba196211c656793b453d867a",
+      "stage": "fresh-case",
+      "target_run_id": "cpu-fresh-053591-consolidated-20261203-01",
+      "upload_bytes": 22748036,
+      "upload_items": [
+        {
+          "bytes": 9683872,
+          "local_path": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\f997503851fa75a6dd2c284b-97637f2e8053\\bundle\\manifest.json",
+          "remote_path": "bundles/3299d4a43edafd3712164507/manifest.json",
+          "sha256": "3299d4a43edafd37121645077ee403df9622f71a633a09b59e504f6201a6d37d"
+        },
+        {
+          "bytes": 9652148,
+          "local_path": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\f997503851fa75a6dd2c284b-97637f2e8053\\bundle\\base-manifest.json",
+          "remote_path": "bundles/3299d4a43edafd3712164507/base-manifest.json",
+          "sha256": "7d14796aeb10e19f80c695306320a98da3693059d8fdd4aebdf77797a5590bea"
+        },
+        {
+          "bytes": 3409920,
+          "local_path": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\f997503851fa75a6dd2c284b-97637f2e8053\\bundle\\overlay.tar",
+          "remote_path": "bundles/3299d4a43edafd3712164507/overlay.tar",
+          "sha256": "ed1e958e0f44c382521c4c1705ca2570526c6089f561fd3c363e387e0bd0f42a"
+        },
+        {
+          "bytes": 231,
+          "local_path": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\f997503851fa75a6dd2c284b-97637f2e8053\\bundle\\archive-reference.json",
+          "remote_path": "bundles/3299d4a43edafd3712164507/archive-reference.json",
+          "sha256": "fdfa9e847721a0e479f373f71e74a37f836630d824c7a511072bbbb197f2500c"
+        },
+        {
+          "bytes": 1865,
+          "local_path": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\f997503851fa75a6dd2c284b-97637f2e8053\\launch.json",
+          "remote_path": "specs/cm4-handoff-3299d4a43eda-97637f2e8053.json",
+          "sha256": "58b73436634b5925e88dccefcddd1ed5ed251b5820c0a13a69b9ebf87fb9e12f"
+        }
+      ],
+      "version": "cm4-handoff-plan-v1",
+      "workspace": "vanmmm400"
+    }
+  ],
+  "production_and_compat_code_pins": 250,
+  "protected_sealed_files": 7,
+  "provider_calls": 0,
+  "remote_calls": 0,
+  "status": "PASS_EXACT_COMPLETION_PACKAGES_AND_ACTUAL_FRESH_WORKER"
+}

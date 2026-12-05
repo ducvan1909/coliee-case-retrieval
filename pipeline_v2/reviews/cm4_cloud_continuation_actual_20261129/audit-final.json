@@ -1,0 +1,194 @@
+{
+  "ag_reported_timings_seconds": {
+    "client_collect": 362.483,
+    "cloud_preflight": 78.00383,
+    "deploy": 6.542,
+    "prior_failed_client_collect": 130.985,
+    "upload": 10.655
+  },
+  "ag_source_sha256": "47938d455e5ddb6bf3d69b4244e4867a121a607822ada9b79acc84860c9b5e19",
+  "billing_and_peak_ram": null,
+  "blocked_source": {
+    "action_id": "fb56d55d4da3a9e3800bd834b2ec8c697fb9bd1e78c362be6dfba88552c8ef41",
+    "gate_ref": "gate-35631fd644567d2993ffe86e",
+    "m3_ledger": "pipeline_v2/artifacts/m3_full_search_runtime_v1/dee22e95cb2544cf84323d88ecb2a2ae/ledger.sqlite3",
+    "m3_ledger_sha256": "1e591b1a57bd28ee66e3edb5325bbf425345ede18b34b5d22d6c0544f7959f77",
+    "m3_request_id": "dee22e95cb2544cf84323d88ecb2a2ae",
+    "need_id": "need-fff58640541edfc4847627c6",
+    "query_sha256": "b3e75ede7fa0112f5ed17f04bf8841bc1f606c604cb6a4dea8b22d99bc365ba0",
+    "reason": "Prior embedding admission has no persisted receipt; independent work may continue.",
+    "resend_authorized": false,
+    "reserved_input_tokens": 69,
+    "source_case": "065831.txt",
+    "source_hash": "08c6f76c2686603667857d7519c2291dde5571f74455b0f33c5e841360fc136b",
+    "source_span_bytes": [
+      10601,
+      10747
+    ],
+    "source_span_sha256": "b3e75ede7fa0112f5ed17f04bf8841bc1f606c604cb6a4dea8b22d99bc365ba0",
+    "stable_source_id": "source-span-1ce6d1671559f61dc164c58a",
+    "status": "unknown"
+  },
+  "cache": {
+    "blocked_items": 1,
+    "blocked_refs": [
+      {
+        "reason": "existing_unknown_or_active_admission",
+        "source_need_ref": "gate-35631fd644567d2993ffe86e"
+      }
+    ],
+    "cache_reads": 0,
+    "components": {
+      "embedding": {
+        "completed": 0,
+        "invalid_calls": 0,
+        "known_input_tokens": 0,
+        "known_output_tokens": 0,
+        "logical_items": 0,
+        "physical_requests": 0,
+        "provider_seconds": 0.0,
+        "reserved_input_tokens": 0,
+        "reserved_pair_tokens": 0,
+        "unknown_calls": 0,
+        "unknown_input_calls": 0,
+        "unknown_output_calls": 0,
+        "unknown_provider_time_calls": 0
+      },
+      "reranker": {
+        "completed": 0,
+        "invalid_calls": 0,
+        "known_input_tokens": 0,
+        "known_output_tokens": 0,
+        "logical_items": 0,
+        "physical_requests": 0,
+        "provider_seconds": 0.0,
+        "reserved_input_tokens": 0,
+        "reserved_pair_tokens": 0,
+        "unknown_calls": 0,
+        "unknown_input_calls": 0,
+        "unknown_output_calls": 0,
+        "unknown_provider_time_calls": 0
+      }
+    },
+    "current_missing_items": 16,
+    "known_input_tokens": 0,
+    "known_output_tokens": 0,
+    "ownership": "New helper admissions charged once globally; legacy helpers already in campaign; cache reads charge zero.",
+    "ready_items": 4,
+    "reconciliation": [
+      {
+        "ambiguous_receipt_matches": [],
+        "consumed_from_matching_native_receipts": 0,
+        "limits": "Not-yet-consumed is not necessarily wasted; final unused cost requires terminal/revision accounting.",
+        "materialized": 4,
+        "materialized_not_yet_consumed": 4
+      }
+    ],
+    "remote_provider_seconds": 0.0,
+    "unknown": {
+      "input": false,
+      "output": false,
+      "provider_time": false
+    }
+  },
+  "call_id": "fc-01M8KQ0TN1CTK5MVTTN0FBSBQ7",
+  "campaign_prior": {
+    "charged_controller_slots": 291,
+    "charged_embedding_slots": 14,
+    "charged_reranker_slots": 12,
+    "complete_cost_known": false,
+    "fresh_input_tokens": 71341,
+    "fresh_output_tokens": 0,
+    "fresh_unknown_calls": 0,
+    "historical_sequential_component_latency_ms": 11060740.613222975,
+    "known_input_tokens": 1622433,
+    "known_output_tokens": 41336,
+    "new_wave_latency_reported_separately": true,
+    "old_unknown_controller_submissions": 1,
+    "old_unknown_embedding_attempts": 1,
+    "remaining_child_allowance": {
+      "controller": 1109,
+      "embedding": 23,
+      "reranker": 24
+    }
+  },
+  "cloud_checkpoint_and_snapshot_index": "AG-reported; raw cloud files not fetched independently by Codex",
+  "cloud_child_ledger_prefix": "worker receipt proof matches original descriptor; cloud child DB not independently downloaded",
+  "codex_remote_calls": 0,
+  "controller_baseline": {
+    "actions": 215,
+    "admitted_input_tokens": 1023077,
+    "charged_input_tokens": 1023077,
+    "charged_output_tokens": 27131,
+    "observed_tool_elapsed_ms": 6005590.338399981,
+    "observed_transport_elapsed_ms": 5848519.131200065,
+    "repeated_source_refs": 109,
+    "reported_input_tokens": 1023077,
+    "reported_output_tokens": 27131,
+    "reported_provider_latency_ms": 3237012.3757949993,
+    "requests": 220,
+    "retries": 0,
+    "tool_calls": 9,
+    "unknown_input_token_requests": 0,
+    "unknown_output_token_requests": 0,
+    "unknown_provider_latency_requests": 0,
+    "unknown_receipts": 0,
+    "unknown_tool_elapsed_calls": 1,
+    "unknown_transport_elapsed_requests": 0
+  },
+  "controller_ceiling": {
+    "max_actions": 1324,
+    "max_input_tokens": 10827749,
+    "max_output_tokens": 1024,
+    "max_payload_tokens": 8500,
+    "max_requests": 1329,
+    "max_retries": 0,
+    "max_total_tokens": 12076464
+  },
+  "gpu_scheduler_speed_measured": false,
+  "inherited_events": 870,
+  "input_tokens_new": 0,
+  "manifest_sha256": "188d41bd41447fa4647d689a62ecbc3aedc8df75a5eb6e2049a05322d0a7103a",
+  "next_step": "proposed bounded native smoke4 using same cloud checkpoint; not submitted/authorized by this audit",
+  "output_tokens_new": 0,
+  "parent_candidate_conclusion_count": 69,
+  "parent_citation_relations": {
+    "cites_B": 1,
+    "cites_other": 7,
+    "unresolved": 61
+  },
+  "parent_query_count": 8,
+  "postrun_tasks_containers_owner": "AG-reported all empty/zero; not independently fetched by Codex",
+  "prediction": [
+    "004268.txt"
+  ],
+  "prepared_input_tokens": 4169,
+  "provider_calls": 0,
+  "quarantine_event_seq": 871,
+  "run_id": "cpu-mount-20261129-201223",
+  "semantic_quality_assessed": false,
+  "snapshot_reuse": {
+    "data_key": "9de317a25978d2e085185e043d8aa02e9c78c00cf0203140582ef297c768324e",
+    "lookup_kind": "legacy_data_match",
+    "lookup_seconds": 17.535815730999985,
+    "snapshot_bytes": 5054873088,
+    "snapshot_hash_seconds": 15.068029465000023,
+    "snapshot_sha256": "d224fa8c2e9f8e9211a5efb2cf9ae9eb22a6c475563e34f0340543937f9e2ad7",
+    "source_bundle_id": "5ac3a7ee7e9d0cf687f34730",
+    "source_manifest_sha256": "5ac3a7ee7e9d0cf687f34730998389e3a1de08e2488b44329577978578b81987",
+    "source_receipt_sha256": "fb4fa030b391d6e56ea6586df33112511d080677880c2c85eaf05502618ee3d0"
+  },
+  "source_hashes": {
+    "cache/c3full/jobs/39d494f4c9ec2b298667b66c05d0cd7e741df3223561440fcb8889c7c512ca88/native/session/events.sqlite3": "746c2dfbc1837f84f1aac73d1c2ebc125c42e9e71617a0879faf295076b45d75",
+    "cache/cm4-modal-launch-mount-20261129-201223/admission.json": "4564fa9fc45a1bb956c9429fd6bf7696624a826ac70ce31771219a8f5fa9cba4",
+    "cache/cm4-modal-launch-mount-20261129-201223/result.json": "cbe76f97a76c653de034cab359da4234cc67e933f74f7bb7b124ffc308a914f6",
+    "cache/cm4-modal-launch-mount-20261129-201223/submission.json": "52f0f6e232987914cffe79a21b135ad15c3dfdf14e88ae4789923c93509435b2",
+    "cache/cm4-modal-overlay-20261129-mountfix/manifest.json": "188d41bd41447fa4647d689a62ecbc3aedc8df75a5eb6e2049a05322d0a7103a",
+    "cache/cm4-modal-overlay-20261129-mountfix/upload.json": "eaa5f2acbe52436582a5e3dc3ddd8cc0a96d3c1999914e9d782a595c40c3b7e5",
+    "cache/cm4-mount-owner-release-20261129-201223/admission.json": "30cb972aef5c2109a0a73759656ed6f21eb52e3326e320bd52533e6cde13ac84",
+    "cache/cm4-mount-owner-release-20261129-201223/result.json": "b99d90c9a7e1a057891ea745680ecf9da0ddc96cae55c046bae15ce9049ada09",
+    "pipeline_v2/artifacts/m3_full_search_runtime_v1/dee22e95cb2544cf84323d88ecb2a2ae/ledger.sqlite3": "1e591b1a57bd28ee66e3edb5325bbf425345ede18b34b5d22d6c0544f7959f77"
+  },
+  "status": "PASS_SAVED_CLOUD_CONTINUATION_RECEIPT_AUDIT",
+  "timing_scope": "client_collect is wall time, not CPU seconds or GPU runtime; AG-reported timings are not separately fetched logs"
+}

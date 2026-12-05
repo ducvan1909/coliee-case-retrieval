@@ -1,0 +1,48 @@
+{
+  "status": "LOCAL_TESTS_PASS_WITH_AFFECTED_FIXTURE_RETEST",
+  "groups": [
+    {
+      "name": "focusedoperator_profile_retry",
+      "tests": 38,
+      "failures": 0,
+      "errors": 0,
+      "skips": 2,
+      "seconds": 18.893
+    },
+    {
+      "name": "relocation_retry_restart",
+      "tests": 28,
+      "pass_before_fixture_fix": 27,
+      "errors_before_fixture_fix": 1,
+      "seconds": 104.259
+    },
+    {
+      "name": "affected_service_restart_after_fixture_update",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 0.348
+    }
+  ],
+  "fixture_fix": "ServiceRestartTests mock config lacked runtime_profile; added exact descriptor, production guard unchanged.",
+  "implementer": {
+    "relocation_tests": 4,
+    "relocation_seconds": 60.154,
+    "wave_tests": 9,
+    "wave_seconds": 0.732
+  },
+  "new_provider_calls": 0,
+  "remote_calls": 0,
+  "limits": [
+    "No single28testPASS claim;27PASS then one fixturefix/retestPASS.",
+    "Independent reviewer usage limit reached before final retry gate; Main ran remaining tests.",
+    "Actual Linux/Modal startup remains AG stage, not local evidence."
+  ],
+  "retry_final_additional": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 0.007,
+    "same_input_restart_and_post_claim_drift_covered": true
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "status": "PASS_READ_ONLY_INTERRUPTED_AUDIT",
+  "new_provider_calls": 0,
+  "events": 870,
+  "fresh_events": 363,
+  "fresh_controller_receipts": 91,
+  "fresh_action_starts": 91,
+  "fresh_completed_actions": 90,
+  "active_action_seq": 870,
+  "active_action_id": "fb56d55d4da3a9e3800bd834b2ec8c697fb9bd1e78c362be6dfba88552c8ef41",
+  "final": null,
+  "safe_to_resume": false,
+  "fresh_controller_input": 395328,
+  "fresh_controller_output": 7216,
+  "fresh_embedding_completed": 4,
+  "fresh_embedding_unknown": [
+    {
+      "id": 1,
+      "batch": "065831.txt:a52fb90f4cf563fdebd9bf75a3c4ab1330d03358b864ffeaeb7859d4d6eb3c14",
+      "phase": "v2_query",
+      "started": 1795887949.735748,
+      "elapsed": null,
+      "status": "started",
+      "requests": 1,
+      "tokens": null,
+      "error": null,
+      "receipt": null,
+      "m3_request_id": "dee22e95cb2544cf84323d88ecb2a2ae"
+    }
+  ],
+  "fresh_rerank_completed": 4,
+  "fresh_known_cost_floor": {
+    "input_tokens": 458445,
+    "output_tokens": 7216,
+    "component_latency_ms": 3708949.811181995
+  },
+  "campaign": {
+    "known_cost_floor": {
+      "input_tokens": 1551092,
+      "output_tokens": 41336,
+      "component_latency_ms": 11060740.613222975
+    },
+    "charged_controller_slots": 291,
+    "known_controller_receipts": 290,
+    "charged_embedding_slots": 10,
+    "known_embedding_receipts": 9,
+    "charged_rerank_slots": 8,
+    "unknown_prior_controller_submissions": 1,
+    "unknown_new_embedding_attempts": 1,
+    "complete_cost_known": false,
+    "embedding_unknown_reserved_input": 69,
+    "remaining_child_allowance": {
+      "controller": 1109,
+      "embedding": 27,
+      "reranker": 28
+    }
+  },
+  "citation_reducer": {
+    "prediction": [
+      "004268.txt"
+    ],
+    "unresolved_citation_decisions": 61,
+    "citation_decisions": 69,
+    "citation_contract": "citation_v1"
+  },
+  "citation_labels": {
+    "unresolved": 61,
+    "cites_other": 7,
+    "cites_B": 1
+  },
+  "source_gate_statuses": {
+    "screened": 50,
+    "searched": 8,
+    "approved": 21,
+    "superseded": 1
+  },
+  "model_source_need_active": "need-fff58640541edfc4847627c6",
+  "namespace_unchanged": true,
+  "parent_pins_verified": true,
+  "timing": {
+    "trace_last_elapsed_seconds": 5915.06,
+    "completed_stage_seconds": {
+      "compile_context": 320.539,
+      "controller_remote_wait": 2133.034,
+      "execute_action": 2943.247
+    },
+    "controller_provider_seconds": 845.5790668820002,
+    "controller_transport_seconds": 2136.5006674000033,
+    "embedding_client_rpc_seconds": 2343.256030299999,
+    "embedding_remote_seconds": 2.522062184000003,
+    "embedding_gpu_pool_seconds": 2.2140916442871093,
+    "embedding_model_load_seconds": [
+      15.007463145,
+      14.616129749,
+      14.981095463,
+      14.931181085
+    ],
+    "embedding_instance_ids": [
+      "7a3e0d7e-f9df-4cde-a9e7-b3731408bf99",
+      "2df0d3d6-a7a9-4e15-87ad-84633268f743",
+      "22376ef6-9484-454d-a9a7-77646b0b6856",
+      "ded91cb6-9d7a-4b54-a033-0de2be898234"
+    ],
+    "rerank_elapsed_seconds": 520.1147139999957,
+    "rerank_inference_seconds": 7.572333594000002,
+    "controller_startup_metadata_segments": [
+      {
+        "first_receipt_seq": 509,
+        "startup_seconds": 140.082922193,
+        "first_transport_ms": 238595.59770000487
+      },
+      {
+        "first_receipt_seq": 525,
+        "startup_seconds": 139.94854677400002,
+        "first_transport_ms": 155002.30549999833
+      },
+      {
+        "first_receipt_seq": 617,
+        "startup_seconds": 142.22692866,
+        "first_transport_ms": 159224.96230000252
+      },
+      {
+        "first_receipt_seq": 709,
+        "startup_seconds": 136.616004095,
+        "first_transport_ms": 152620.39599999844
+      },
+      {
+        "first_receipt_seq": 781,
+        "startup_seconds": 155.167527692,
+        "first_transport_ms": 475391.8748999931
+      }
+    ],
+    "controller_transport_minus_provider_seconds": 1290.921600518003,
+    "embedding_rpc_minus_remote_seconds": 2340.7339681159992,
+    "rerank_elapsed_minus_inference_seconds": 512.5423804059957,
+    "limits": "Residuals include boot/queue/RPC/serialization/polling/host effects; exact queue time and pure GPU time cannot be inferred by subtraction. Trace has no terminal footer; wall time until actual kill is not proven."
+  },
+  "remote_idle_state": "AG-reported only; not rechecked by Codex. Zero running containers does not establish interrupted attempt usage.",
+  "evaluation": "Not run; no terminal closure and active uncertain helper action. Gold not opened."
+}

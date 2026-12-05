@@ -1,0 +1,77 @@
+{
+  "scope": "approved live checkpoint continuation core and authorized request95 abandonment tests",
+  "provider_calls": 0,
+  "deployments": 0,
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe -m unittest pipeline_v2.experiments.cm4_modal_runtime.tests.test_live_checkpoint_core -v",
+      "exit_code": 0,
+      "tests_run": 11,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 1,
+      "elapsed_seconds": 93.949,
+      "log": "validation_approved.log",
+      "skip_reason": "Windows environment denied symlink creation for the inventory escape test"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m unittest pipeline_v2.experiments.cm4_modal_runtime.tests.test_live_checkpoint_abandon -v",
+      "exit_code": 0,
+      "tests_run": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_seconds": 50.549,
+      "log": "test_live_checkpoint_abandon.log"
+    }
+  ],
+  "verified_source": {
+    "source_run_id": "cpu-survey-053591-B-resume-20261201-01",
+    "sealed_tip_ordinal": 412,
+    "events_before_abandonment": 379,
+    "controller_requests_before_abandonment": 95,
+    "controller_actions_before_abandonment": 94,
+    "charged_input_tokens_after_abandonment": 465531,
+    "charged_output_tokens_after_abandonment": 10872,
+    "historical_unknown_receipts_after_abandonment": 1,
+    "operational_unresolved_unknown_receipts_after_abandonment": 0,
+    "remaining_controller_requests_before_next_admission": 1014,
+    "remaining_controller_actions": 1015,
+    "embedding_requests_used_and_remaining": [18, 5],
+    "reranker_requests_used_and_remaining": [18, 6],
+    "request95_effect": "000082-36df2f1ed7924a18",
+    "request95_effect_payload_sha256": "36df2f1ed7924a183d0a411b2f17fe7d06827f2324cd2ab29fb95db3ece3707c",
+    "source_mutated": false
+  },
+  "abandonment_coverage": [
+    "exact user-approved resolution is required and remains bound to request95, effect82, payload hash, and 1904-input/1024-output reservation",
+    "durable receipt, transport_unknown stop, and abandonment marker replay as events 380, 381, and 382",
+    "historical unknown and token reservation remain charged while operational unresolved count becomes zero",
+    "request95 is never actioned; no provider result, call ID, or raw model reply is fabricated",
+    "restart after each durable cut at seq380, seq381, and seq382 completes once without duplicate receipt, stop, marker, or action",
+    "a late submission identity blocks abandonment before any new ledger event is written",
+    "the journal retains the unresolved historical effect while the validated abandonment marker clears its operational blocking gate",
+    "the next ordinal96 admission uses a distinct request ID even with the same prompt bytes; this test exercises the disposable ledger path",
+    "prepare authorization is scoped to the validated abandoned request and can be closed"
+  ],
+  "limitations": [
+    "The ordinal96 assertion is a ledger-level disposable simulation; it does not call the model or independently validate Engine.prepare. Main's separate worker validation owns that integration check.",
+    "The sealed export contains no registered M3 runtime files; M3 carry uses a synthetic byte fixture, while the actual-source audit uses an empty M3 tree.",
+    "The symlink inventory path was skipped because the Windows environment disallowed symlink creation.",
+    "These tests establish protocol, accounting, replay, and restart behavior, not semantic legal quality or COLIEE retrieval quality."
+  ],
+  "historical_log_note": "The pre-approval validation.json remains unchanged. During the approved rerun, its earlier test_live_checkpoint_core.log was overwritten accidentally; the approved core output is validation_approved.log. Do not treat validation_approved.log as the pre-approval raw log.",
+  "sha256": {
+    "pipeline_v2/experiments/cm4_modal_runtime/live_checkpoint.py": "5f9212393e54f0a476719e0947446fcd7ed07659ed213b829257e7839aad4ad4",
+    "pipeline_v2/experiments/cm4_modal_runtime/abandoned_generation.py": "841e7dd473c9b8142ca98419e12000f37ef35efafa42bc2543334638d96d604b",
+    "pipeline_v2/agent_harness/ledger.py": "7b4e2b43a6b3e974b9074b07b17daeac10611bb323d290b3df64f7aac8c63737",
+    "pipeline_v2/experiments/cm4_modal_runtime/effects.py": "6d0aa4738fda40279e68f32db89e7555b175cd3884bc7669b0134e939b612aab",
+    "pipeline_v2/experiments/cm4_modal_runtime/worker.py": "7141a507b254c2c47de4dbd1ade8929452606d7a3fa44c2ed9d121aca79f5f09",
+    "pipeline_v2/experiments/cm4_modal_runtime/worker_restart.py": "d608e683cb6c3333cc89f4d071f1911ec56b329d1cb4dd97e7ce76bdaa0064d6",
+    "pipeline_v2/experiments/cm4_modal_runtime/cache_bridge.py": "cf4ba1b84a86984874ba0961ff43c2a4317c0448f757c2589a1e62c072a993ac",
+    "pipeline_v2/experiments/cm4_modal_runtime/tests/test_live_checkpoint_core.py": "46637bfb7c899a1b4b9ee10bf100fedc94b89ce7381e3e0e7a7126a62d8dd28e",
+    "pipeline_v2/experiments/cm4_modal_runtime/tests/test_live_checkpoint_abandon.py": "e91f398e434dc873b0aa690dbbaf6f599104bb10dcaa459ae7ba6ced25d4dbd6",
+    "pipeline_v2/reviews/cm4_live_continuation_20261202/validation_approved.log": "6305ab9e7149d5431a605e55e3dae9edad9c4b522da4f919a51359a75d45500d",
+    "pipeline_v2/reviews/cm4_live_continuation_20261202/test_live_checkpoint_abandon.log": "54b88c4fa0b4495ea39554d237c05b3981a28c98f38fb1b672fd5e7bd89e6397"
+  }
+}

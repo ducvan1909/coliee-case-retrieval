@@ -1,0 +1,52 @@
+{
+  "actual_account_cutover_executed": false,
+  "actual_old_account_export_executed": false,
+  "actual_snapshot_export_executed": false,
+  "ag_report_sha256": "51a9e4683e2a212010a088db1dbc4060e2ac7a169e157564401ae2caacfdba1e",
+  "codex_remote_calls": 0,
+  "expected_checkpoint_bytes": 533013483,
+  "expected_checkpoint_files": 2870,
+  "expected_snapshot_bytes": 5054873088,
+  "last_action98_state": "not_assessed_until_actual_events_sqlite_export",
+  "new_inference_calls": 0,
+  "next_gate": "AG backup oldprofilegen300andverifiedsnapshot; inspectactualDB/action98; fenceoldexecution; usernewlogin; bindnewtargetpins",
+  "old_owner_or_grants_modified": false,
+  "production_modified_this_turn": false,
+  "script_hashes": {
+    "export_checkpoint.py": "ced86f3f9c7208610d0dab319ea4d4831b75ac71ab0f1820d4ecfc335dcf41e2",
+    "export_snapshot.py": "20a1c367d66c488c436a257368d9ad648f64526b82512a6b082c8bd296f8db7b",
+    "test_export_checkpoint.py": "ddaad1508a45c6a18569487cacb08ab7f7b8035a36894a78a62fc3dfe87abeef",
+    "test_snapshot.py": "f4e8e3fe7aec50a52fca1abae450789171426fb2d912e1eae82f9470020e857e"
+  },
+  "snapshot_sha256": "d224fa8c2e9f8e9211a5efb2cf9ae9eb22a6c475563e34f0340543937f9e2ad7",
+  "source_generation": 300,
+  "source_generation_sha256": "b7db2c39817b0a20aed6b31fe720ac5af50b445061e600a2957cd0901dd52014",
+  "source_profile": "aitestvip1",
+  "source_run_id": "cpu-recovery-20261130-01",
+  "status": "PASS_OFFLINE_BACKUP_TOOLS_READY_FOR_AG_NOT_ACCOUNT_CUTOVER",
+  "syntax_whitespace": "PASS",
+  "target_function_ids": null,
+  "target_profile": null,
+  "target_workspace": null,
+  "test_results": {
+    "checkpoint": {
+      "executed_by": "implementer",
+      "passed": 10,
+      "seconds": 0.397
+    },
+    "independent_checkpoint": {
+      "passed": 10,
+      "seconds": 0.389
+    },
+    "independent_snapshot": {
+      "passed": 5,
+      "seconds": 0.047
+    },
+    "snapshot": {
+      "executed_by": "main",
+      "passed": 5,
+      "seconds": 0.045
+    }
+  },
+  "user_target_status": "not_created_user_will_sign_in_later"
+}

@@ -1,0 +1,13 @@
+"""Final independent completion receipt over declared active source closure."""
+from pathlib import Path
+from hashlib import sha256
+import importlib.util,json,time,unittest,io,sys
+OUT=Path(__file__).resolve().parent;ROOT=OUT.parents[2];sys.path.insert(0,str(ROOT))
+from pipeline_v2.experiments.cm4_modal_runtime.source_closure import source_closure
+def hashes():return {n:sha256((ROOT/n).read_bytes()).hexdigest() for n in sorted(source_closure(ROOT))}
+before=hashes();test_before=sha256((OUT/'test_independent.py').read_bytes()).hexdigest();spec=importlib.util.spec_from_file_location('independent_completion_tests',OUT/'test_independent.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+suite=unittest.defaultTestLoader.loadTestsFromModule(m);stream=io.StringIO();start=time.perf_counter();r=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite);elapsed=time.perf_counter()-start
+(OUT/'independent.log').write_text(stream.getvalue(),encoding='utf-8');after=hashes()
+old=json.loads((ROOT/'pipeline_v2/reviews/cm4_allowance_20261203/protected-before.json').read_text(encoding='utf-8'));protected={n:v for n,v in old.items() if n.startswith('cache/')};unchanged=all(sha256((ROOT/n).read_bytes()).hexdigest()==v['sha256'] and (ROOT/n).stat().st_size==v['bytes'] for n,v in protected.items())
+receipt={'status':'PASS' if r.wasSuccessful() and before==after and unchanged and test_before==sha256((OUT/'test_independent.py').read_bytes()).hexdigest() else 'FAIL','tests':r.testsRun,'failures':len(r.failures),'errors':len(r.errors),'skips':len(r.skipped),'elapsed_seconds':elapsed,'new_provider_calls':0,'network_forbidden':True,'active_closure_hashes':after,'active_closure_files':len(after),'hashes_unchanged_during_tests':before==after,'protected_sealed_files_unchanged':unchanged,'protected_sealed_files':protected,'test_sha256':test_before,'test_file_unchanged':test_before==sha256((OUT/'test_independent.py').read_bytes()).hexdigest(),'limitations':['Lifecycle fixtures use deterministic providers; no semantic quality or new inference measured.','Entry-point imports and writer tracking tested; actual deployed Linux/Modal worker startup not run.','Old sealed package inspection is read-only local; historical paid execution requires its exact archived bundle and separate Main gates.']}
+(OUT/'independent-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8');print(stream.getvalue());print(json.dumps({k:v for k,v in receipt.items() if k not in ('active_closure_hashes','protected_sealed_files')}));raise SystemExit(0 if receipt['status']=='PASS' else 1)

@@ -1,0 +1,1882 @@
+{
+  "device": "CPU",
+  "new_cases": 99,
+  "new_mismatches": 0,
+  "not_all_json_serializations_tested": true,
+  "old_failure_reproduced": {
+    "decoder": true,
+    "host": false,
+    "probe": "identity-cites-other",
+    "relation": "cites_B",
+    "serialization": "same parsed GPU value, sorted keys and compact JSON"
+  },
+  "probes": [
+    {
+      "cases": [
+        {
+          "case": 0,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 1,
+          "decoder": true,
+          "host": true,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 2,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [
+                "wrong"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 3,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 4,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 5,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "wrong"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 6,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 7,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 8,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "wrong"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 9,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 10,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "wrong"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 11,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [
+                "wrong"
+              ],
+              "citation_relation": "cites_B",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 12,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "x"
+            }
+          }
+        },
+        {
+          "case": 13,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "extra": true,
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 14,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 15,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "citation_relation": "cites_B",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 16,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 17,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 18,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [
+                "r2"
+              ]
+            }
+          }
+        }
+      ],
+      "mismatches": 0,
+      "probe": "identity-cites-B",
+      "valid": 1
+    },
+    {
+      "cases": [
+        {
+          "case": 0,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 1,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 2,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [
+                "wrong"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 3,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 4,
+          "decoder": true,
+          "host": true,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 5,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "wrong"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 6,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 7,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 8,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "wrong"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 9,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 10,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "wrong"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 11,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [
+                "wrong"
+              ],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 12,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "x"
+            }
+          }
+        },
+        {
+          "case": 13,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "extra": true,
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 14,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 15,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 16,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 17,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 18,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ]
+            }
+          }
+        }
+      ],
+      "mismatches": 0,
+      "probe": "identity-cites-other",
+      "valid": 1
+    },
+    {
+      "cases": [
+        {
+          "case": 0,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 1,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 2,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [
+                "wrong"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 3,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 4,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 5,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "wrong"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 6,
+          "decoder": true,
+          "host": true,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 7,
+          "decoder": true,
+          "host": true,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 8,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "wrong"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 9,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 10,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "wrong"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 11,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [
+                "wrong"
+              ],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 12,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "x"
+            }
+          }
+        },
+        {
+          "case": 13,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "extra": true,
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 14,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 15,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 16,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 17,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 18,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ]
+            }
+          }
+        }
+      ],
+      "mismatches": 0,
+      "probe": "identity-unresolved",
+      "valid": 2
+    },
+    {
+      "cases": [
+        {
+          "case": 0,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 1,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 2,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [
+                "wrong"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 3,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 4,
+          "decoder": true,
+          "host": true,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 5,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "wrong"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 6,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 7,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 8,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "wrong"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 9,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 10,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "wrong"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 11,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [
+                "wrong"
+              ],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 12,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "x"
+            }
+          }
+        },
+        {
+          "case": 13,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "extra": true,
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 14,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 15,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 16,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 17,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 18,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ]
+            }
+          }
+        },
+        {
+          "case": 19,
+          "decoder": true,
+          "host": true,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "missing_reason": "Missing witness",
+              "ready": true,
+              "reason": "Protocol test.",
+              "release_requests": [
+                {
+                  "reason": "Protocol test.",
+                  "request_key": "req1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": 20,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "ready": "bad",
+              "reason": "Protocol test."
+            }
+          }
+        }
+      ],
+      "mismatches": 0,
+      "probe": "direct-cites-other",
+      "valid": 2
+    },
+    {
+      "cases": [
+        {
+          "case": 0,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 1,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 2,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_B",
+              "identity_refs": [
+                "wrong"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 3,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 4,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 5,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "cites_other",
+              "identity_refs": [
+                "wrong"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 6,
+          "decoder": true,
+          "host": true,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 7,
+          "decoder": true,
+          "host": true,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 8,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "wrong"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 9,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 10,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "wrong"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 11,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [
+                "wrong"
+              ],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 12,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "x"
+            }
+          }
+        },
+        {
+          "case": 13,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "extra": true,
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 14,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 15,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 16,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "identity_refs": [
+                "r2"
+              ],
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 17,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "reason": "Protocol test."
+            }
+          }
+        },
+        {
+          "case": 18,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ]
+            }
+          }
+        },
+        {
+          "case": 19,
+          "decoder": true,
+          "host": true,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "missing_reason": "Missing witness",
+              "ready": true,
+              "reason": "Protocol test.",
+              "release_requests": [
+                {
+                  "reason": "Protocol test.",
+                  "request_key": "req1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": 20,
+          "decoder": false,
+          "host": false,
+          "value": {
+            "action": "conclude_candidate",
+            "args": {
+              "a_refs": [
+                "r1"
+              ],
+              "b_refs": [],
+              "citation_relation": "unresolved",
+              "identity_refs": [
+                "r2"
+              ],
+              "ready": "bad",
+              "reason": "Protocol test."
+            }
+          }
+        }
+      ],
+      "mismatches": 0,
+      "probe": "direct-unresolved",
+      "valid": 3
+    }
+  ],
+  "provider_calls": 0,
+  "serialization": "sorted keys, literal UTF-8, compact JSON",
+  "xgrammar_version": "0.1.33"
+}

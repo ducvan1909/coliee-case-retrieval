@@ -17,7 +17,7 @@ Các quyết định đã được người dùng đồng ý về hướng:
 4. Cho phép tìm trên span thuộc paragraph bị cắt; mở thêm ngữ cảnh khi cần.
 5. Loop guard phát cảnh báo; AG quyết định dừng qua STOP.
 
-**Thuật ngữ:** trong kế hoạch này `search_query` là một lần gửi text tìm kiếm và tập kết quả của lần đó, không phải toàn bộ án A. Một A có nhiều nhu cầu nguồn; một nhu cầu có thể cần nhiều query nối tiếp. Đây là contract dùng cho đợt triển khai đã được yêu cầu.
+**Thuật ngữ:** trong kế hoạch này `search_query` là một lần gửi text tìm kiếm và tập kết quả của lần đó, không phải toàn bộ query case. Một query case có nhiều nhu cầu nguồn; một nhu cầu có thể cần nhiều query nối tiếp. Đây là contract dùng cho đợt triển khai đã được yêu cầu.
 
 Giữ model, tokenizer, ba kênh retrieval, chunk/index và RRF hiện có. Giữ input cap 8.500, output cap 512 làm cấu hình ban đầu; thay đổi nếu có evidence output bị cắt, không tự tăng trong cùng phép so sánh. Không triển khai thêm heuristic citation hoặc phân tích ngữ nghĩa toàn corpus. Không sửa artifact đã seal/báo cáo lịch sử. Chưa thay thuật toán chọn án cuối ngoài việc tách rõ trạng thái dang dở.
 
@@ -36,18 +36,18 @@ Host chứng minh được raw đã cấp và assessment hợp lệ về cấu t
 ## 3. Luồng và trạng thái đề xuất
 
 ```text
-Đọc A / xác định nhu cầu nguồn
+Đọc query case / xác định nhu cầu nguồn
        ↓
 Tạo search_query → đóng băng tập kết quả của query
        ↓
 SURVEY: xem hết các trang kết quả, đánh dấu ưu tiên
        ↓
-REVIEW: chọn án → raw A/B → assessment hoặc ghi thiếu evidence
+REVIEW: chọn án → raw query case / candidate case → assessment hoặc ghi thiếu evidence
        ↖ quay lại tập kết quả, đổi ưu tiên ↙
        ↓
 CLOSE_QUERY: kết luận và kê khai phần chưa đọc/chưa giải quyết
        ↓
-Mở quyền tạo query tiếp theo hoặc tiếp tục khảo sát A
+Mở quyền tạo query tiếp theo hoặc tiếp tục khảo sát query case
 
 AG STOP / lỗi / provider unknown → INTERRUPTED (không coi là kết luận)
 ```
@@ -63,9 +63,9 @@ Các trạng thái tên dưới đây là contract đề xuất, chưa phải AP
 
 ### Thiết kế
 
-- Host giữ `active_search_query_id`, liên kết operation, source need, nguyên text query, provenance A và ordered result IDs.
+- Host giữ `active_search_query_id`, liên kết operation, source need, nguyên text query, provenance query case và ordered result IDs.
 - Tập kết quả cố định theo receipt của operation. Query khác có cùng án vẫn là lượt đánh giá theo nhu cầu tương ứng; có thể tham chiếu evidence trước, không tự coi assessment cũ là đáp án nhu cầu mới.
-- Khi active query chưa concluded, không cấp quyền thực hiện retrieval mới. Không chặn các thao tác đọc, navigation, assessment, mở header, bổ sung ngữ cảnh A/B và báo blocker.
+- Khi active query chưa concluded, không cấp quyền thực hiện retrieval mới. Không chặn các thao tác đọc, navigation, assessment, mở header, bổ sung ngữ cảnh query case / candidate case và báo blocker.
 - Stage một nhu cầu/query nháp nếu cần nhưng không cho thực thi trước khi đóng query hiện tại. Không cần tính năng stage mới để đạt mốc đầu.
 - Thêm thao tác đề xuất `conclude_search_query`: model nêu kết luận, nhu cầu còn thiếu, lý do ngừng đọc sâu. Host tự dựng danh sách/counters còn tồn; model không tự khai hash, offsets hay tổng số.
 - Chỉ cấp conclude sau survey đủ tập kết quả; không bắt mở raw đủ 50. Mọi candidate chưa có kết luận phải có disposition rõ: ưu tiên thấp sau survey, đã đọc nhưng thiếu evidence, hoặc chưa xử lý kèm lý do.
@@ -93,7 +93,7 @@ Các trạng thái tên dưới đây là contract đề xuất, chưa phải AP
 - Giữ pagination theo token budget; 5 là kích thước ban đầu, không mặc định phải cố nhồi 50 cards vào một payload.
 - Mỗi payload có tổng kết quả, số cards đã cấp, vị trí trang, số trang/candidates chưa cấp và lối sang phần chưa thấy. Nếu token fitting giảm số cards, tính theo cards thực sự được giao.
 - Theo dõi union các IDs được cấp trong payload, không tính merely fetched/rendered-before-fit. Compile preview với `admit=False` không làm tăng delivery coverage.
-- Khi survey chưa đủ, chỉ mở tool khảo sát/đánh dấu ưu tiên/đọc thêm A/báo blocker; chưa mở luồng đọc sâu B. Điều này làm rõ chi phí và tác dụng của survey-first.
+- Khi survey chưa đủ, chỉ mở tool khảo sát/đánh dấu ưu tiên/đọc thêm query case/báo blocker; chưa mở luồng đọc sâu candidate case. Điều này làm rõ chi phí và tác dụng của survey-first.
 - Model đánh dấu `read_next`, `maybe`, `low_priority`, kèm lý do ngắn hoặc lý do chung cho nhóm refs. Không ép một tỷ lệ chọn hoặc K đọc sâu cố định.
 - Sau survey, giữ danh sách ưu tiên qua các lượt; được đổi thứ tự/chọn thêm khi raw cho thấy giả thuyết ban đầu sai.
 
@@ -106,7 +106,7 @@ Tách hai loại counters: unique cases và `(search_query, candidate)` để tr
 | retrieved | Tập kết quả đã receipt thành công |
 | survey_exposed / not_exposed | Cards đã/chưa thực sự cấp cho model |
 | selected_for_read | Model chọn đọc sâu, có thể đổi |
-| raw_exposed | Có raw B thực sự đã cấp, không chỉ preview |
+| raw_exposed | Có raw candidate case thực sự đã cấp, không chỉ preview |
 | assessed | Có assessment hợp lệ, phân tách supported/unknown/similarity/... |
 | unresolved / not_read | Phần chưa giải quyết, không gộp vào assessed |
 
@@ -146,7 +146,7 @@ Câu 2 không phải điều kiện bắt buộc cho câu 1. Model quyết đị
 - Cần thiết kế cụ thể cơ chế issued refs trên các trang trước: không chấp nhận ref chưa giao; không bỏ quyền chọn chỉ vì raw đã ra khỏi payload. Có thể reload excerpt gọn trước phê duyệt.
 - Mở trước/sau theo source order, không dựa paragraph number ±1. Không sửa nguồn để ghép câu.
 - Lưu coverage vùng đã quyết định `no_search_needed`; phần chưa đọc vẫn chưa được screening. Nhiều nhu cầu nguồn trong một paragraph không bị lần đầu screening che mất.
-- Thay completion toàn A từ một boolean/paragraph sang coverage span + nhu cầu nguồn còn mở. Nếu policy vẫn yêu cầu screening toàn A, phải ghi rõ đây là quyết định riêng, không phải hệ quả bắt buộc của provenance.
+- Thay completion toàn query case từ một boolean/paragraph sang coverage span + nhu cầu nguồn còn mở. Nếu policy vẫn yêu cầu screening toàn query case, phải ghi rõ đây là quyết định riêng, không phải hệ quả bắt buộc của provenance.
 
 ### Nghiệm thu
 
@@ -224,7 +224,7 @@ Kiểm source/code/config binding, target query, search_limit 50, input 8500, ou
 
 ### 9.3 Live — người dùng hoặc AG chạy, Codex không tự gọi
 
-Sau khi Main nghiệm thu Q1–Q4 và người dùng cho chạy pilot, giao AG một A discovery cố định đã được duyệt, settings và commit cụ thể. Default hiện là `021095.txt`; nếu đổi A, tạo settings riêng, ghi đầy đủ cấu hình, không sửa plan đã prepare.
+Sau khi Main nghiệm thu Q1–Q4 và người dùng cho chạy pilot, giao AG một query case discovery cố định đã được duyệt, settings và commit cụ thể. Default hiện là `021095.txt`; nếu đổi query case, tạo settings riêng, ghi đầy đủ cấu hình, không sửa plan đã prepare.
 
 AG kiểm metadata deployment/function pin đúng phiên bản dự kiến trước run; nếu cần deploy, Main cung cấp riêng lệnh đúng cho commit đó. Không tự đổi app/function pin để vượt mismatch.
 
@@ -262,7 +262,7 @@ Nếu process mất kết nối: kiểm ledger/receipt/call ID trước resume. 
 
 ## 10. Pilot và tiêu chí quyết định tiếp
 
-Pilot đầu là kiểm hành vi, không phải tối ưu điểm số. Chọn A discovery có đủ nhiều kết quả, sau đó mới thêm trường hợp paragraph dài và không có citation rõ. Chốt danh sách trước run; không chọn lại chỉ vì kết quả đẹp.
+Pilot đầu là kiểm hành vi, không phải tối ưu điểm số. Chọn query case discovery có đủ nhiều kết quả, sau đó mới thêm trường hợp paragraph dài và không có citation rõ. Chốt danh sách trước run; không chọn lại chỉ vì kết quả đẹp.
 
 Thành công engineering: thực thi đúng Q1–Q4, không mất provenance/state/resume, log giải thích được việc dừng. Thành công hành vi: survey đủ, model chọn và đổi ưu tiên có căn cứ, giữ unknown thay vì kết luận vượt evidence. Chất lượng tìm nguồn phải đánh giá riêng; đọc nhiều hơn không tự động tốt hơn.
 
@@ -271,7 +271,7 @@ Các rủi ro cần quan sát: survey-first gây quên trang đầu; disposition
 ## 11. Các điểm cần người dùng review
 
 1. Khóa theo một search query như định nghĩa mục 1; không phải bắt giải quyết xong toàn nhu cầu pháp lý mới được reformulate query.
-2. Bắt khảo sát hết tập kết quả trước đọc sâu B; không bắt raw đủ 50.
+2. Bắt khảo sát hết tập kết quả trước đọc sâu candidate case; không bắt raw đủ 50.
 3. Cho conclude partial nếu kê khai phần còn tồn, rồi query tiếp nhắm vào chỗ thiếu. Không tính defer tự động là kết luận.
 4. Mở gate cho mệnh đề cần nguồn không có citation rõ; cho partial span, vẫn giữ validation provenance.
 5. Warn-only cho loop policy; AG STOP. Lỗi kỹ thuật/unknown receipt vẫn xử lý theo trạng thái thật.

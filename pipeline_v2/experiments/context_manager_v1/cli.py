@@ -82,7 +82,7 @@ def run(args):
             intent = session.command(first['request_id'], {'action': 'read_case_passages', 'args': {'candidate_ref': ref, 'focus': 'procedural legal issue'}})
             evidence = {k: payloads[1][k] for k in ('excerpts', 'current_payload_source_refs', 'pending_source_count')}
             paired = session.compile('assessment', evidence=evidence)
-            require(paired['status'] == 'ready', 'Supplied A/B view unfit')
+            require(paired['status'] == 'ready', 'Supplied query case/candidate case view unfit')
             session.receipt(paired['request_id'], 'success')
             session.command(paired['request_id'], {'action': 'record_missing_evidence', 'args': {'reason': 'Scripted CM1 handoff; assessment execution is outside this milestone.'}})
             reopened = Session(out / 'session', Snapshot.from_record(snapshot.record()), count, counter_binding=binding)

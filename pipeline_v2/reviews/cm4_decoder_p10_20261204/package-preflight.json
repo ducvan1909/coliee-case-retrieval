@@ -1,0 +1,125 @@
+{
+  "status": "PASS_CLOUD_FRESH_CASE_PREFLIGHT",
+  "query_id": "053591.txt",
+  "provider_calls": 0,
+  "controller_baseline": {
+    "requests": 0,
+    "retries": 0,
+    "actions": 0,
+    "tool_calls": 0,
+    "observed_transport_elapsed_ms": 0,
+    "reported_provider_latency_ms": 0,
+    "observed_tool_elapsed_ms": 0,
+    "unknown_transport_elapsed_requests": 0,
+    "unknown_provider_latency_requests": 0,
+    "unknown_tool_elapsed_calls": 0,
+    "admitted_input_tokens": 0,
+    "reported_input_tokens": 0,
+    "reported_output_tokens": 0,
+    "unknown_input_token_requests": 0,
+    "unknown_output_token_requests": 0,
+    "charged_input_tokens": 0,
+    "charged_output_tokens": 0,
+    "unknown_receipts": 0,
+    "repeated_source_refs": 0
+  },
+  "cache": {
+    "components": {
+      "embedding": {
+        "physical_requests": 0,
+        "logical_items": 0,
+        "reserved_input_tokens": 0,
+        "reserved_pair_tokens": 0,
+        "known_input_tokens": 0,
+        "known_output_tokens": 0,
+        "unknown_calls": 0,
+        "invalid_calls": 0,
+        "unknown_input_calls": 0,
+        "unknown_output_calls": 0,
+        "unknown_provider_time_calls": 0,
+        "completed": 0,
+        "provider_seconds": 0.0
+      },
+      "reranker": {
+        "physical_requests": 0,
+        "logical_items": 0,
+        "reserved_input_tokens": 0,
+        "reserved_pair_tokens": 0,
+        "known_input_tokens": 0,
+        "known_output_tokens": 0,
+        "unknown_calls": 0,
+        "invalid_calls": 0,
+        "unknown_input_calls": 0,
+        "unknown_output_calls": 0,
+        "unknown_provider_time_calls": 0,
+        "completed": 0,
+        "provider_seconds": 0.0
+      }
+    },
+    "ready_items": 0,
+    "current_missing_items": 0,
+    "blocked_items": 0,
+    "blocked_refs": [],
+    "known_input_tokens": 0,
+    "known_output_tokens": 0,
+    "remote_provider_seconds": 0.0,
+    "unknown": {
+      "input": false,
+      "output": false,
+      "provider_time": false
+    },
+    "cache_reads": 0,
+    "reconciliation": [],
+    "ownership": "New helper admissions charged once globally; legacy helpers already in campaign; cache reads charge zero.",
+    "retrieval_policy": "retrieval_query_plus_attributed_source_v3"
+  },
+  "prepared_input_tokens": 5442,
+  "runtime_profile": {
+    "version": "cm4-consolidated-runtime-v6",
+    "retrieval_policy": "retrieval_query_plus_attributed_source_v3",
+    "helper_allowance": {
+      "version": "cm4-fresh-dual-helper-allowance-v1",
+      "embedding": {
+        "max_requests": 46,
+        "max_input_tokens": 522720
+      },
+      "reranker": {
+        "max_requests": 24,
+        "max_reserved_tokens": 149684224
+      }
+    },
+    "survey_options": {
+      "survey_read_order": "mechanical_need_observe_v1",
+      "survey_pack_mode": "multi_span_v1",
+      "survey_boundary_policy": "sentence_v1",
+      "survey_priority_group_size": 3,
+      "survey_max_primary_windows": 2,
+      "survey_completion_policy": "model_controlled_v1"
+    },
+    "shortlist": {
+      "kind": "passage_top_then_case_dedup",
+      "review_hit_limit": 10,
+      "rerank_pool_limit": 50,
+      "rerank_query": "locked_source"
+    },
+    "decision_contract": "citation_v1",
+    "citation_prompt_version": "citation_v2",
+    "max_input_tokens": 8500,
+    "max_output_tokens": 1024,
+    "source_query_contract": "cm4-source-bound-v5",
+    "model_input": {
+      "catalog_profile": "compact_catalog_v2",
+      "instruction_profile": "phase_instructions_v1",
+      "projection_version": "cm4-input-compaction-v2"
+    }
+  },
+  "fresh_case_restart": true,
+  "inherited_parent_state": false,
+  "old_cache_live_consumer_enabled": false,
+  "prediction": [],
+  "exact_manifest_sha256": "493e1f7ed64da35b4dcaed371d9bd1409836b4809860d3978e04ea4b03387b9b",
+  "bundle_id": "493e1f7ed64da35b4dcaed37",
+  "network_calls": 0,
+  "provider_effects": 0,
+  "sparse_fixture": "frozen accepted plan; actual worker/Engine/tokenizer"
+}

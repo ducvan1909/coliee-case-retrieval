@@ -1,0 +1,831 @@
+{
+  "method": "Paired current/captured baseline prepare on same immutable state. First pass current-first; early confirmation40 samples alternates order. Both counters use pinned real tokenizer.",
+  "results": [
+    {
+      "label": "minimal",
+      "historical_prefix_seq": null,
+      "prepare_ms_samples": [
+        25.893499987432733,
+        25.530099985189736,
+        25.500799994915724,
+        26.23049999237992,
+        25.16509999986738,
+        26.38749999459833,
+        26.35349999764003,
+        25.41699999710545,
+        24.947800004156306,
+        25.325800001155585
+      ],
+      "median_ms": 25.51544999005273,
+      "p95_ms": 26.38749999459833,
+      "exact_input_tokens": [
+        2195,
+        2195,
+        2195,
+        2195,
+        2195,
+        2195,
+        2195,
+        2195,
+        2195,
+        2195
+      ],
+      "raw_excerpt_bytes": [
+        3743,
+        3743,
+        3743,
+        3743,
+        3743,
+        3743,
+        3743,
+        3743,
+        3743,
+        3743
+      ],
+      "tokenizer_calls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "catalog_records": 1,
+      "draft_bytes": 479,
+      "cold_replay_ms": null,
+      "prepare_pure": true,
+      "provider_calls": 0,
+      "paired": {
+        "samples": [
+          {
+            "baseline_ms": 33.982799999648705,
+            "current_ms": 25.893499987432733,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 32.36809998634271,
+            "current_ms": 25.530099985189736,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 32.18390000984073,
+            "current_ms": 25.500799994915724,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 31.69279999565333,
+            "current_ms": 26.23049999237992,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 31.988400005502626,
+            "current_ms": 25.16509999986738,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 34.021500003291294,
+            "current_ms": 26.38749999459833,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 32.803499983856454,
+            "current_ms": 26.35349999764003,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 32.6370999973733,
+            "current_ms": 25.41699999710545,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 30.792800011113286,
+            "current_ms": 24.947800004156306,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 32.228399999439716,
+            "current_ms": 25.325800001155585,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          }
+        ],
+        "baseline_median_ms": 32.298249992891215,
+        "baseline_p95_ms": 34.021500003291294,
+        "median_gate_pass": true,
+        "p95_gate_pass": true,
+        "token_gate_pass": true,
+        "same_raw_evidence": true,
+        "method": "Captured baseline Engine.prepare/_pack_payload and passage_review/model_view modules, current unchanged shared dependencies, same immutable current runtime and SQLite prefix. No provider; byte/text parity asserted."
+      }
+    },
+    {
+      "label": "early",
+      "historical_prefix_seq": 345,
+      "prepare_ms_samples": [
+        112.18689999077469,
+        104.09539999091066,
+        100.20979997352697,
+        99.89450001739897,
+        109.77320000529289,
+        105.27460000594147,
+        108.63339999923483,
+        102.16479998780414,
+        109.72840001340955,
+        102.44709998369217,
+        111.77790001966059,
+        99.51329999603331,
+        104.83340002247132,
+        114.76830000174232,
+        101.92600000300445,
+        299.93199999444187,
+        128.9243999926839,
+        117.19820002326742,
+        108.95020002499223,
+        101.1321000114549,
+        103.6725000012666,
+        102.5497000082396,
+        98.88279999722727,
+        116.71490001026541,
+        111.25369998626411,
+        110.7499000208918,
+        106.1733000096865,
+        103.68699999526143,
+        116.38849999872036,
+        99.4279999868013,
+        102.12999998475425,
+        104.0105999854859,
+        106.0140999907162,
+        101.58839999348857,
+        109.03530000359751,
+        102.61819997685961,
+        104.2656000063289,
+        100.84199998527765,
+        108.85550000239164,
+        105.45069997897372
+      ],
+      "median_ms": 105.0540000142064,
+      "p95_ms": 117.19820002326742,
+      "exact_input_tokens": [
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939
+      ],
+      "raw_excerpt_bytes": [
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243
+      ],
+      "tokenizer_calls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "catalog_records": 81,
+      "draft_bytes": 2,
+      "cold_replay_ms": 11091.401999990921,
+      "prepare_pure": true,
+      "provider_calls": 0,
+      "paired": {
+        "samples": [
+          {
+            "baseline_ms": 105.26919999392703,
+            "current_ms": 112.18689999077469,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 109.43019998376258,
+            "current_ms": 104.09539999091066,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 107.45070001576096,
+            "current_ms": 100.20979997352697,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 113.43480000505224,
+            "current_ms": 99.89450001739897,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 126.11809998634271,
+            "current_ms": 109.77320000529289,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 108.01659998833202,
+            "current_ms": 105.27460000594147,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 107.85600001690909,
+            "current_ms": 108.63339999923483,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 110.69210001733154,
+            "current_ms": 102.16479998780414,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 108.51290001301095,
+            "current_ms": 109.72840001340955,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 112.45800001779571,
+            "current_ms": 102.44709998369217,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 123.65660001523793,
+            "current_ms": 111.77790001966059,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 202.9327999916859,
+            "current_ms": 99.51329999603331,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 109.67159998835996,
+            "current_ms": 104.83340002247132,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 121.65939999977127,
+            "current_ms": 114.76830000174232,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 112.7169999817852,
+            "current_ms": 101.92600000300445,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 116.76180001813918,
+            "current_ms": 299.93199999444187,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 134.61449998430908,
+            "current_ms": 128.9243999926839,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 114.01719998684712,
+            "current_ms": 117.19820002326742,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 118.97650000173599,
+            "current_ms": 108.95020002499223,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 115.93420000281185,
+            "current_ms": 101.1321000114549,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 327.1915999939665,
+            "current_ms": 103.6725000012666,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 107.39790002116933,
+            "current_ms": 102.5497000082396,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 108.26100001577288,
+            "current_ms": 98.88279999722727,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 107.38790000323206,
+            "current_ms": 116.71490001026541,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 117.17159999534488,
+            "current_ms": 111.25369998626411,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 318.0319000093732,
+            "current_ms": 110.7499000208918,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 113.0604000063613,
+            "current_ms": 106.1733000096865,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 117.86759999813512,
+            "current_ms": 103.68699999526143,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 107.86590000498109,
+            "current_ms": 116.38849999872036,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 108.40830000233836,
+            "current_ms": 99.4279999868013,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 114.47289999341592,
+            "current_ms": 102.12999998475425,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 106.828600022709,
+            "current_ms": 104.0105999854859,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 113.84020000696182,
+            "current_ms": 106.0140999907162,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 114.86189998686314,
+            "current_ms": 101.58839999348857,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 110.50929999328218,
+            "current_ms": 109.03530000359751,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 315.63070000265725,
+            "current_ms": 102.61819997685961,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 114.77559999912046,
+            "current_ms": 104.2656000063289,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 107.55059999064542,
+            "current_ms": 100.84199998527765,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 108.09240001253784,
+            "current_ms": 108.85550000239164,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 115.20100000780076,
+            "current_ms": 105.45069997897372,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          }
+        ],
+        "baseline_median_ms": 113.24760000570677,
+        "baseline_p95_ms": 315.63070000265725,
+        "median_gate_pass": true,
+        "p95_gate_pass": true,
+        "token_gate_pass": true,
+        "same_raw_evidence": true,
+        "method": "Captured baseline Engine.prepare/_pack_payload and passage_review/model_view modules, current unchanged shared dependencies, same immutable current runtime and SQLite prefix. Order alternates per repetition. No provider; byte/text parity asserted."
+      }
+    },
+    {
+      "label": "middle",
+      "historical_prefix_seq": 1721,
+      "prepare_ms_samples": [
+        147.42729999125004,
+        133.68689999333583,
+        135.32560001476668,
+        137.3162000090815,
+        134.10990001284517,
+        139.77870001690462,
+        143.26800001435913,
+        154.7712000028696,
+        144.19469999847934,
+        214.11870000883937
+      ],
+      "median_ms": 141.52335001563188,
+      "p95_ms": 214.11870000883937,
+      "exact_input_tokens": [
+        3350,
+        3350,
+        3350,
+        3350,
+        3350,
+        3350,
+        3350,
+        3350,
+        3350,
+        3350
+      ],
+      "raw_excerpt_bytes": [
+        4402,
+        4402,
+        4402,
+        4402,
+        4402,
+        4402,
+        4402,
+        4402,
+        4402,
+        4402
+      ],
+      "tokenizer_calls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "catalog_records": 380,
+      "draft_bytes": 2,
+      "cold_replay_ms": 77680.45029998757,
+      "prepare_pure": true,
+      "provider_calls": 0,
+      "paired": {
+        "samples": [
+          {
+            "baseline_ms": 146.56429999740794,
+            "current_ms": 147.42729999125004,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 140.97399997990578,
+            "current_ms": 133.68689999333583,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 148.19499998702668,
+            "current_ms": 135.32560001476668,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 147.60029999888502,
+            "current_ms": 137.3162000090815,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 150.1177000172902,
+            "current_ms": 134.10990001284517,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 153.11689997906797,
+            "current_ms": 139.77870001690462,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 155.14950000215322,
+            "current_ms": 143.26800001435913,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 150.36259999033064,
+            "current_ms": 154.7712000028696,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 169.29890000028536,
+            "current_ms": 144.19469999847934,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 256.43949999357574,
+            "current_ms": 214.11870000883937,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          }
+        ],
+        "baseline_median_ms": 150.2401500038104,
+        "baseline_p95_ms": 256.43949999357574,
+        "median_gate_pass": true,
+        "p95_gate_pass": true,
+        "token_gate_pass": true,
+        "same_raw_evidence": true,
+        "method": "Captured baseline Engine.prepare/_pack_payload and passage_review/model_view modules, current unchanged shared dependencies, same immutable current runtime and SQLite prefix. No provider; byte/text parity asserted."
+      }
+    },
+    {
+      "label": "late",
+      "historical_prefix_seq": 3435,
+      "prepare_ms_samples": [
+        178.28530000406317,
+        185.2499000087846,
+        185.50930000492372,
+        179.20480002067052,
+        188.96379999932833,
+        180.9695000119973,
+        193.02750000497326,
+        177.51800001133233,
+        180.48650000127964,
+        181.6813000186812
+      ],
+      "median_ms": 181.32540001533926,
+      "p95_ms": 193.02750000497326,
+      "exact_input_tokens": [
+        3009,
+        3009,
+        3009,
+        3009,
+        3009,
+        3009,
+        3009,
+        3009,
+        3009,
+        3009
+      ],
+      "raw_excerpt_bytes": [
+        3601,
+        3601,
+        3601,
+        3601,
+        3601,
+        3601,
+        3601,
+        3601,
+        3601,
+        3601
+      ],
+      "tokenizer_calls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "catalog_records": 653,
+      "draft_bytes": 2,
+      "cold_replay_ms": 237132.93649998377,
+      "prepare_pure": true,
+      "provider_calls": 0,
+      "paired": {
+        "samples": [
+          {
+            "baseline_ms": 213.27810001093894,
+            "current_ms": 178.28530000406317,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 199.19189999927767,
+            "current_ms": 185.2499000087846,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 240.62759999651462,
+            "current_ms": 185.50930000492372,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 195.38220000686124,
+            "current_ms": 179.20480002067052,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 216.88049999647774,
+            "current_ms": 188.96379999932833,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 202.7753999864217,
+            "current_ms": 180.9695000119973,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 215.50270001171157,
+            "current_ms": 193.02750000497326,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 197.454299981473,
+            "current_ms": 177.51800001133233,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 211.17520000552759,
+            "current_ms": 180.48650000127964,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 204.05999998911284,
+            "current_ms": 181.6813000186812,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          }
+        ],
+        "baseline_median_ms": 207.6175999973202,
+        "baseline_p95_ms": 240.62759999651462,
+        "median_gate_pass": true,
+        "p95_gate_pass": true,
+        "token_gate_pass": true,
+        "same_raw_evidence": true,
+        "method": "Captured baseline Engine.prepare/_pack_payload and passage_review/model_view modules, current unchanged shared dependencies, same immutable current runtime and SQLite prefix. No provider; byte/text parity asserted."
+      }
+    }
+  ],
+  "first_pass_early_p95_gate_failed": true,
+  "confirmation_reason": "One first-pass current early sample 330.363ms versus ten-sample baseline max116.783ms; repeat40 alternate-order samples without excluding any to resolve noisy tail. Gates unchanged.",
+  "provider_calls": 0,
+  "all_median_gates_pass": true,
+  "all_p95_gates_pass": true,
+  "all_token_gates_pass": true
+}

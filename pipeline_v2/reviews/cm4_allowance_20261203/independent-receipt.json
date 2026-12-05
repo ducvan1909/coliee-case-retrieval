@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "tests": 9,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "elapsed_seconds": 53.21527199999991,
+  "new_provider_calls": 0,
+  "network_forbidden": true,
+  "source_hashes": {
+    "pipeline_v2/experiments/cm4_modal_runtime/runtime_profile.py": "637a6c6e4c53ead37a22f07297672627addd416ebf7fab20626b539269da2055",
+    "pipeline_v2/experiments/cm4_modal_runtime/fresh_case.py": "894b0151290d8b81e7653295f98b743bf37a0c176ac21adfc38dda143857d452",
+    "pipeline_v2/experiments/cm4_modal_runtime/historical_fresh_case.py": "51d4f805655258be05dfe23c88ec24b427d8c6a16cd277d32d26bbd25ca239cb",
+    "pipeline_v2/experiments/cm4_modal_runtime/handoff_prepare.py": "dc278098bcb0aadb09b6054947bf5d0c823bac0e9d5efc29240c5d4dc3fb1340",
+    "pipeline_v2/experiments/cm4_modal_runtime/worker.py": "602115cc7f20467aae1b8d8146e493fbe84cbb175732a29bded75da297bd9e1c",
+    "pipeline_v2/experiments/cm4_modal_runtime/cloud_wave.py": "294c1b05fd735bfae48a688cee783cc310aba491f45f3f3cb862cb10f01b9184",
+    "pipeline_v2/experiments/cm4_modal_runtime/cache_bridge.py": "af51b7e3e195710f1b0cdf35ae6f379e00c4b2c2687d352e95ebe9d083aeba3e",
+    "pipeline_v2/deployments/modal_cm4_runtime/fresh_case_service.py": "3a3999cbdd26f96fa10313181899eec7e0126fc301d94eb235efb447e262d454"
+  },
+  "source_hashes_unchanged_during_tests": true,
+  "protected_files_unchanged": true,
+  "protected_files": 8,
+  "test_script_sha256": "3445e6108ded8d0d3d48857a7eeb540f74d0317f61f6527dcf5197cba890dbd2",
+  "limitations": [
+    "Deterministic journal transport fixtures establish quota/admission boundaries, not model inference quality.",
+    "Actual worker prepare uses real Engine/tokenizer/manager with frozen local lexical-plan loader; Main separately owns full local snapshot gate.",
+    "Actual old sealed package inspected read-only; no remote collect or deployment performed."
+  ]
+}

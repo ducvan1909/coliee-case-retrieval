@@ -1,0 +1,529 @@
+{
+  "arms": {
+    "A": {
+      "action_counts": {
+        "assess_source_need": 6,
+        "assess_source_needs": 29,
+        "complete_source_survey": 1,
+        "conclude_candidate": 145,
+        "conclude_search_query": 15,
+        "open_candidate_passages": 145,
+        "read_candidate_identity": 2,
+        "read_query_citation_context": 11,
+        "request_identity_check": 7,
+        "search_corpus": 15,
+        "show_context_page": 18,
+        "stop": 1
+      },
+      "cache": {
+        "blocked_items": 0,
+        "blocked_refs": [],
+        "cache_reads": 15,
+        "components": {
+          "embedding": {
+            "completed": 15,
+            "invalid_calls": 0,
+            "known_input_tokens": 1467,
+            "known_output_tokens": 0,
+            "logical_items": 15,
+            "physical_requests": 15,
+            "provider_seconds": 1.276390959999997,
+            "reserved_input_tokens": 1467,
+            "reserved_pair_tokens": 0,
+            "unknown_calls": 0,
+            "unknown_input_calls": 0,
+            "unknown_output_calls": 0,
+            "unknown_provider_time_calls": 0
+          },
+          "reranker": {
+            "completed": 15,
+            "invalid_calls": 0,
+            "known_input_tokens": 304256,
+            "known_output_tokens": 0,
+            "logical_items": 15,
+            "physical_requests": 15,
+            "provider_seconds": 20.736830994,
+            "reserved_input_tokens": 0,
+            "reserved_pair_tokens": 7815168,
+            "unknown_calls": 0,
+            "unknown_input_calls": 0,
+            "unknown_output_calls": 0,
+            "unknown_provider_time_calls": 0
+          }
+        },
+        "current_missing_items": 0,
+        "known_input_tokens": 305723,
+        "known_output_tokens": 0,
+        "ownership": "New helper admissions charged once globally; legacy helpers already in campaign; cache reads charge zero.",
+        "ready_items": 0,
+        "reconciliation": [
+          {
+            "ambiguous_receipt_matches": [],
+            "consumed_from_matching_native_receipts": 15,
+            "limits": "Not-yet-consumed is not necessarily wasted; final unused cost requires terminal/revision accounting.",
+            "materialized": 15,
+            "materialized_not_yet_consumed": 0
+          }
+        ],
+        "remote_provider_seconds": 22.013221954,
+        "unknown": {
+          "input": false,
+          "output": false,
+          "provider_time": false
+        }
+      },
+      "components": {
+        "controller": {
+          "actions": 395,
+          "admitted_input_tokens": 1788190,
+          "charged_input_tokens": 1788190,
+          "charged_output_tokens": 35028,
+          "observed_tool_elapsed_ms": 1556.0012979999556,
+          "observed_transport_elapsed_ms": 5944963.146974999,
+          "repeated_source_refs": 290,
+          "reported_input_tokens": 1788190,
+          "reported_output_tokens": 35028,
+          "reported_provider_latency_ms": 3834075.738175003,
+          "requests": 397,
+          "retries": 0,
+          "tool_calls": 15,
+          "unknown_input_token_requests": 0,
+          "unknown_output_token_requests": 0,
+          "unknown_provider_latency_requests": 0,
+          "unknown_receipts": 0,
+          "unknown_tool_elapsed_calls": 0,
+          "unknown_transport_elapsed_requests": 0
+        },
+        "embedding": {
+          "embedding_reservations": 0,
+          "input_tokens": 0,
+          "known_input_tokens": 0,
+          "known_model_requests": 0,
+          "ledger_links": [],
+          "model_requests": 0,
+          "observed_search_seconds": 0,
+          "provider_attempts": [],
+          "recorded_provider_attempts": 0,
+          "reported_client_rpc_seconds": 0,
+          "reserved_input_tokens": 0,
+          "search_budget_stops": 0,
+          "search_failures": 0,
+          "search_operations": 0,
+          "search_receipts": [],
+          "unknown_receipt_attempts": 0,
+          "unknown_search_operations": 0,
+          "unknown_token_attempts": 0
+        },
+        "reranker": {
+          "admitted": 0,
+          "budget": {
+            "max_requests": 24,
+            "max_reserved_tokens": 74842112
+          },
+          "budget_reserved_requests": 0,
+          "budget_reserved_tokens": 0,
+          "completed": 0,
+          "failed": 0,
+          "known_input_tokens": 0,
+          "known_output_tokens": 0,
+          "known_padded_input_tokens": 0,
+          "observed_elapsed_seconds": 0,
+          "unaccounted_admissions": 0,
+          "unknown_reservations": 0
+        }
+      },
+      "cost": {
+        "input_tokens": 2093913,
+        "latency_ms": null,
+        "output_tokens": 35028
+      },
+      "coverage": {
+        "assessed_bytes": 12666,
+        "exposed_bytes": 12790,
+        "scope": "partial",
+        "skipped_unassessed_bytes": 0,
+        "source_hash": "3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989",
+        "total_bytes": 12790,
+        "unassessed_bytes": 124,
+        "unassessed_spans": [
+          [
+            13188,
+            13312
+          ]
+        ]
+      },
+      "error": null,
+      "final_micro": null,
+      "observed_metrics": {
+        "f1": 0.2857142857142857,
+        "fp": 2,
+        "gold_denominator": 4,
+        "precision": 0.3333333333333333,
+        "predicted_edges": 3,
+        "recall": 0.25,
+        "tp": 1,
+        "unrecovered_gold": 3
+      },
+      "source_need_count": 48,
+      "status": "partial",
+      "survey": {
+        "admitted_input_tokens": 212400,
+        "input_tokens": 212400,
+        "known_input_tokens": 212400,
+        "known_output_tokens": 5517,
+        "known_provider_latency_ms": 765492.3768649999,
+        "known_transport_elapsed_ms": 1012706.9414640007,
+        "missing_results": 0,
+        "output_tokens": 5517,
+        "requests": 38,
+        "retries": 0,
+        "statuses": {
+          "malformed": 2,
+          "success": 36
+        },
+        "unknown_input_receipts": 0,
+        "unknown_latency_receipts": 0,
+        "unknown_output_receipts": 0
+      },
+      "whole_case_complete": false
+    },
+    "B": {
+      "action_counts": {
+        "assess_source_need": 3,
+        "assess_source_needs": 9
+      },
+      "cache": {
+        "blocked_items": 16,
+        "blocked_refs": [
+          {
+            "reason": "invalid_current_permit",
+            "source_need_ref": "gate-0016d716728f9f6e8c2bbe4d"
+          },
+          {
+            "reason": "invalid_current_permit",
+            "source_need_ref": "gate-0e9d656d35655b3e6d89a563"
+          },
+          {
+            "reason": "invalid_current_permit",
+            "source_need_ref": "gate-17983cab1d4246cd5d73bee1"
+          },
+          {
+            "reason": "invalid_current_permit",
+            "source_need_ref": "gate-2b53a870b6f210bf464149eb"
+          },
+          {
+            "reason": "invalid_current_permit",
+            "source_need_ref": "gate-3b7c9c364d2954267ba90663"
+          },
+          {
+            "reason": "invalid_current_permit",
+            "source_need_ref": "gate-4bded563a9d24d6471aae0ed"
+          },
+          {
+            "reason": "invalid_current_permit",
+            "source_need_ref": "gate-6603c1c5e0735fb8004aca59"
+          },
+          {
+            "reason": "invalid_current_permit",
+            "source_need_ref": "gate-67a07b4d1427e5a6256560ac"
+          },
+          {
+            "reason": "invalid_current_permit",
+            "source_need_ref": "gate-6ce6f1cce90e2732e7d1c18e"
+          },
+          {
+            "reason": "invalid_current_permit",
+            "source_need_ref": "gate-75d1ce27efa3f851831a9d99"
+          },
+          {
+            "reason": "invalid_current_permit",
+            "source_need_ref": "gate-8535ae4414d00238cb373ae0"
+          },
+          {
+            "reason": "invalid_current_permit",
+            "source_need_ref": "gate-944f4c200724479585c6e64e"
+          },
+          {
+            "reason": "invalid_current_permit",
+            "source_need_ref": "gate-c2c8955b94fcf911008478c9"
+          },
+          {
+            "reason": "invalid_current_permit",
+            "source_need_ref": "gate-c87848c92130ac3c0fe1993f"
+          },
+          {
+            "reason": "invalid_current_permit",
+            "source_need_ref": "gate-cdebb18e4eff4ebaed9fe6b0"
+          },
+          {
+            "reason": "invalid_current_permit",
+            "source_need_ref": "gate-d15f48491b33fac5421df835"
+          }
+        ],
+        "cache_reads": 0,
+        "components": {
+          "embedding": {
+            "completed": 0,
+            "invalid_calls": 0,
+            "known_input_tokens": 0,
+            "known_output_tokens": 0,
+            "logical_items": 0,
+            "physical_requests": 0,
+            "provider_seconds": 0.0,
+            "reserved_input_tokens": 0,
+            "reserved_pair_tokens": 0,
+            "unknown_calls": 0,
+            "unknown_input_calls": 0,
+            "unknown_output_calls": 0,
+            "unknown_provider_time_calls": 0
+          },
+          "reranker": {
+            "completed": 0,
+            "invalid_calls": 0,
+            "known_input_tokens": 0,
+            "known_output_tokens": 0,
+            "logical_items": 0,
+            "physical_requests": 0,
+            "provider_seconds": 0.0,
+            "reserved_input_tokens": 0,
+            "reserved_pair_tokens": 0,
+            "unknown_calls": 0,
+            "unknown_input_calls": 0,
+            "unknown_output_calls": 0,
+            "unknown_provider_time_calls": 0
+          }
+        },
+        "current_missing_items": 0,
+        "known_input_tokens": 0,
+        "known_output_tokens": 0,
+        "ownership": "New helper admissions charged once globally; legacy helpers already in campaign; cache reads charge zero.",
+        "ready_items": 0,
+        "reconciliation": [],
+        "remote_provider_seconds": 0.0,
+        "unknown": {
+          "input": false,
+          "output": false,
+          "provider_time": false
+        }
+      },
+      "components": {
+        "controller": {
+          "actions": 12,
+          "admitted_input_tokens": 79473,
+          "charged_input_tokens": 79473,
+          "charged_output_tokens": 2222,
+          "observed_tool_elapsed_ms": 0,
+          "observed_transport_elapsed_ms": 563179.305911,
+          "repeated_source_refs": 5,
+          "reported_input_tokens": 79473,
+          "reported_output_tokens": 2222,
+          "reported_provider_latency_ms": 258707.444845,
+          "requests": 13,
+          "retries": 0,
+          "tool_calls": 0,
+          "unknown_input_token_requests": 0,
+          "unknown_output_token_requests": 0,
+          "unknown_provider_latency_requests": 0,
+          "unknown_receipts": 0,
+          "unknown_tool_elapsed_calls": 0,
+          "unknown_transport_elapsed_requests": 0
+        },
+        "embedding": {
+          "embedding_reservations": 0,
+          "input_tokens": 0,
+          "known_input_tokens": 0,
+          "known_model_requests": 0,
+          "ledger_links": [],
+          "model_requests": 0,
+          "observed_search_seconds": 0,
+          "provider_attempts": [],
+          "recorded_provider_attempts": 0,
+          "reported_client_rpc_seconds": 0,
+          "reserved_input_tokens": 0,
+          "search_budget_stops": 0,
+          "search_failures": 0,
+          "search_operations": 0,
+          "search_receipts": [],
+          "unknown_receipt_attempts": 0,
+          "unknown_search_operations": 0,
+          "unknown_token_attempts": 0
+        },
+        "reranker": {
+          "admitted": 0,
+          "budget": {
+            "max_requests": 24,
+            "max_reserved_tokens": 74842112
+          },
+          "budget_reserved_requests": 0,
+          "budget_reserved_tokens": 0,
+          "completed": 0,
+          "failed": 0,
+          "known_input_tokens": 0,
+          "known_output_tokens": 0,
+          "known_padded_input_tokens": 0,
+          "observed_elapsed_seconds": 0,
+          "unaccounted_admissions": 0,
+          "unknown_reservations": 0
+        }
+      },
+      "cost": {
+        "input_tokens": 79473,
+        "latency_ms": null,
+        "output_tokens": 2222
+      },
+      "coverage": {
+        "assessed_bytes": 4783,
+        "exposed_bytes": 5204,
+        "scope": "partial",
+        "skipped_unassessed_bytes": 0,
+        "source_hash": "3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989",
+        "total_bytes": 12790,
+        "unassessed_bytes": 8007,
+        "unassessed_spans": [
+          [
+            456,
+            962
+          ],
+          [
+            964,
+            1050
+          ],
+          [
+            1052,
+            1320
+          ],
+          [
+            1322,
+            1921
+          ],
+          [
+            1923,
+            2126
+          ],
+          [
+            2128,
+            2434
+          ],
+          [
+            2436,
+            3035
+          ],
+          [
+            3037,
+            3175
+          ],
+          [
+            3177,
+            3676
+          ],
+          [
+            3678,
+            3938
+          ],
+          [
+            3940,
+            4256
+          ],
+          [
+            4258,
+            4796
+          ],
+          [
+            4798,
+            5230
+          ],
+          [
+            5232,
+            5859
+          ],
+          [
+            7621,
+            8166
+          ],
+          [
+            8168,
+            8589
+          ],
+          [
+            9920,
+            10183
+          ],
+          [
+            10185,
+            10321
+          ],
+          [
+            10323,
+            10473
+          ],
+          [
+            12179,
+            12728
+          ],
+          [
+            12730,
+            12856
+          ],
+          [
+            12858,
+            13105
+          ],
+          [
+            13107,
+            13176
+          ],
+          [
+            13188,
+            13312
+          ]
+        ]
+      },
+      "error": {
+        "message": "Context changed since admission",
+        "type": "HarnessError"
+      },
+      "final_micro": null,
+      "observed_metrics": {
+        "f1": 0.0,
+        "fp": 0,
+        "gold_denominator": 4,
+        "precision": 0.0,
+        "predicted_edges": 0,
+        "recall": 0.0,
+        "tp": 0,
+        "unrecovered_gold": 4
+      },
+      "source_need_count": 20,
+      "status": "failure",
+      "survey": {
+        "admitted_input_tokens": 79473,
+        "input_tokens": 79473,
+        "known_input_tokens": 79473,
+        "known_output_tokens": 2222,
+        "known_provider_latency_ms": 258707.44484500002,
+        "known_transport_elapsed_ms": 563179.3059109999,
+        "missing_results": 0,
+        "output_tokens": 2222,
+        "requests": 13,
+        "retries": 0,
+        "statuses": {
+          "success": 13
+        },
+        "unknown_input_receipts": 0,
+        "unknown_latency_receipts": 0,
+        "unknown_output_receipts": 0
+      },
+      "whole_case_complete": false
+    }
+  },
+  "bundle_id": "adb4c2465cf4a340f922b0b2",
+  "campaign_id": "survey-053591-20261201-01",
+  "limitations": [
+    "Single known regression case, one execution per arm",
+    "A/B changes the approved package together; cannot attribute improvement to one component",
+    "Partial, error, retry and unknown costs remain included; no automatic savings verdict"
+  ],
+  "model_calls": 0,
+  "semantic_miss_rate": null,
+  "semantic_miss_rate_reason": "Needs require manual comparison with original A; gold B does not label every need"
+}

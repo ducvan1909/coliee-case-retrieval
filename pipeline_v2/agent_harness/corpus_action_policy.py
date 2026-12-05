@@ -87,7 +87,7 @@ def _plan(body):
         return "open_source", open_ref
     reload_refs = body.get("reloadable_source_refs", [])
     if candidate_rows and not query_rows and observation.get("case_id") == candidate_rows[0]["case_id"]:
-        # This is the first delivery after the single B open. All earlier refs are A.
+        # This is the first delivery after the single candidate case open. All earlier refs are from the query case.
         b_ref = candidate_rows[0]["ref"]
         a_ref = next((ref for ref in reload_refs if _text(ref) and ref != b_ref), None)
         if a_ref is not None:

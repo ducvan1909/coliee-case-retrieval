@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-25",
+  "prepare": {
+    "status": "prepared",
+    "run_dir": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-no-review-021095-verbatim-aitestvip1-20261125",
+    "query_case": "021095.txt",
+    "closure_id": "survey-closure-791c133d9bc5631e7ff12142",
+    "permits": 58,
+    "provider_calls": 0
+  },
+  "version": "cm4-no-review-paired-verbatim-v2",
+  "branch_policy": "locked_source_plus_verbatim_primary_v1",
+  "reranker_function_id": "fu-iyM7JdEhLXeZ7H2d7LqDN9",
+  "id_source": "AG metadata supplied by user for aitestvip1; no new remote lookup",
+  "load_prepared": "PASS",
+  "controller_constructor_forbidden_guard": "PASS",
+  "controller_requests": 0,
+  "provider_calls": 0,
+  "permits": 58,
+  "different_primary": 4,
+  "identical_primary": 54,
+  "unique_source_texts": 57,
+  "unique_dual_texts": 61,
+  "same_closure_and_historical_usage": true,
+  "old_namespace_hashes_unchanged": {
+    "plan.json": "ec6f1110c12d722653a3dd75a7ed8b9e8ea8ea03f26d25071aafbbb548b785f4",
+    "plan.sha256.json": "416ee977d29c6f4b4591dc8613384d14290ed434b7cd91cfe0c1ddd603009271",
+    "survey.json": "06f8087926497aa99f821c73ad5c969fbe83b1a49bd232454b47684ad8d8f0a7"
+  },
+  "new_files": {
+    "plan.json": "f1ebee8f67303f5c3ab2fd359e40a6b0213ee3a5c223abacabe259a786348737",
+    "plan.sha256.json": "2a517756c891f4700e72d444c72d1acbbfa6fb2e1bca2d52c7f2eac51c6feb5d",
+    "survey.json": "d943cae94f6c2256829384bbf6f2fddaa80f5d8298727d9fe3f9f3541657c5e8"
+  },
+  "code_binding": {
+    "experiment": {
+      "__init__.py": "bbe2388bd47b629c8e60486cededb928ed4c3e4501b33324607ed50962cca7cb",
+      "core.py": "2128d8b97c89dbc99e93bfcc96b895fcff4d219e53b31674a4a5216a1940ffa6",
+      "durable.py": "4e1bd90da23cfa68a05dea611592c75c1617d632e61366d947b99742a12426a5",
+      "live.py": "f1b33fdd0da06dc1e60dc0b4e2f4017e36a66adffa371bcbddf9952ab3b59ca9"
+    },
+    "hybrid": {
+      "channel_budget": 100,
+      "default_output_cap": 20,
+      "dense_cap": 4096,
+      "dense_http_connect_timeout_seconds": 10,
+      "dense_http_read_timeout_seconds": null,
+      "dense_server_timeout_seconds": 86400,
+      "files": {
+        "pipeline_v2/configs/qwen3_embedding_4b_tokenizer.lock.json": "2ce6b78aefd3415e1a06ab1fc5fe3e88b3a565e175227b7ee055054db3382dd8",
+        "pipeline_v2/full_search/hybrid.py": "d2fa15b3af68293b693b3762034b5e13c7fd452e573021cfc0d84294b7a9f648",
+        "pipeline_v2/m6_hybrid.py": "f3b6209de8c1d82c1e7a9d2c445e273f05e5e6a56489bb5d604cdf60b10d6720",
+        "pipeline_v2/optimization_v2/runtime.py": "e24ff55f76e2529cdc5dacbf5cc1f26b2cc461f35f78101da91e779e4a9cd64e",
+        "pipeline_v2/retrieval_diagnostics.py": "2661026f0bcd42100d45f6a6f0fa82528a701eccdd9487552f612f9138315795",
+        "pipeline_v2/sparse_bm25/index.py": "0b6ad4035ade3f0604cb7f1187d6cd839aec858e0122d0dbb5a2954ced9f18c8"
+      },
+      "output_cap": 50,
+      "policy": "m3-full-hybrid-exact-rrf-v1",
+      "rrf_k": 60,
+      "version": "m6-live-hybrid-v3"
+    },
+    "retrieval_dependencies": {
+      "pipeline_v2/agent_harness/contracts.py": "7768fe9e9676cb0daec7f512d20b111d927c24c1d207dee727c7ffedf5e3e2d0",
+      "pipeline_v2/deployments/modal_cm4_reranker/app.py": "8111b19cda055b7a441f18922bf0fac7eb2e23a2c02eeb9d444c079161b086c3",
+      "pipeline_v2/experiments/context_manager_v1/core.py": "da73549cf0a244823763667e9749397c4320745456b7103efd817f54be11f339",
+      "pipeline_v2/experiments/context_manager_v2/dual_search.py": "b666050bbf41fb9fb6b7471d1a64b5e3498fecad0fbf2740aa97c0356b7462fb",
+      "pipeline_v2/experiments/context_manager_v2/reranker_modal.py": "7522154b6d0e76dbcc44c726f14c1101bf32489924ce12dd0ebd468d0aebe3f7",
+      "pipeline_v2/experiments/context_manager_v2/reranker_protocol.py": "1e33a3f68ca764a2da736862ba291dede1643d5750b8103b9146e0458afa9a28",
+      "pipeline_v2/experiments/context_manager_v2/source_gate.py": "fa2cd5e32f33fc9eae8b4de0b2e0adb1576552525c71675369f2e1eecfb41b89",
+      "pipeline_v2/full_search/source_tools.py": "1914e91d0748acc486c0eb5603ce4aeee7e8ffd6dbe70eaf4734bb033d14388d",
+      "pipeline_v2/m4.py": "6e1552d78581801e86481b6f0fa60aa4c484d5d04e5bbbb8bfbcedb21a32a663",
+      "pipeline_v2/passages/__init__.py": "e4a54b15ab1d4be5be17c14fdfae06725fc52613ae82cfc0ce9d6033b2f7dd6c",
+      "pipeline_v2/passages/tokenizer.py": "91bbf1a4a7592bea3cfe232be6a56848bfe293b55ab3fe4b5c9f491e6211d8e3"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "status": "PASS_LOCAL_ACCEPTANCE",
+  "paid_provider_calls": 0,
+  "deploys": 0,
+  "remote_writes": 0,
+  "checks": [
+    {
+      "log": "final-replay-tests.log",
+      "sha256": "386f2f9c3846e46502b6ddbda96d31a9e1172c25ddc889d4f9eed90b02f9ee23",
+      "tests": 7,
+      "passed": 7,
+      "skipped": 0,
+      "seconds": 153.864
+    },
+    {
+      "log": "tamper-tests.log",
+      "sha256": "85aa53871c33023940ba449e9c8266697907053d4f9ae196f8d2f64e20c3dd92",
+      "tests": 2,
+      "passed": 2,
+      "skipped": 0,
+      "seconds": 22.243
+    },
+    {
+      "log": "restart-final-test.log",
+      "sha256": "9db5b1bca21857e4cf0222f39d8924d8500334440effaa824cc77a62ccd277c1",
+      "tests": 1,
+      "passed": 1,
+      "skipped": 0,
+      "seconds": 44.602
+    },
+    {
+      "log": "infrastructure-tests.log",
+      "tests": 48,
+      "passed": 46,
+      "skipped": 1,
+      "errors": 1,
+      "seconds": 48.818,
+      "error": "Source-pin race while retrieval_policy changed; affected actual worker test rerun passed in restart-final-test.log"
+    }
+  ],
+  "proofs": {
+    "package-preflight.json": "e3f7264ae8c7fc32af52672ab01a77585f0919280c328d419daa57a948cff452",
+    "decoder-validation.json": "126b8471f6b81f8470cb004e62699264d110282fb8367e73d704fc16991e44aa",
+    "historical-validation.json": "a6e869f10b14a371777c99859e132488beedf6480e0acff59fa365eed312a852"
+  },
+  "synthetic_generation_calls_in_actual_package_preflight": 21,
+  "review_source": "Original117events/54choices/29receipts; no oldcache or oldreview decisions imported.",
+  "independent_review": "Reviewer found atomicimport/proof/rawcontext/invalidusage issues; fixes verified by Main tests; reviewer quota exhausted before final whole-package signoff.",
+  "limits": [
+    "No actual query generation, Linux/Modal execution or legal quality evaluation performed.",
+    "Scripted receipts prove mechanics only."
+  ],
+  "protected_old_files": 92
+}

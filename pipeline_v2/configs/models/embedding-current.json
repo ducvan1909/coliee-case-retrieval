@@ -1,0 +1,23 @@
+{
+  "model": "Qwen/Qwen3-Embedding-4B",
+  "revision": "5cf2132abc99cad020ac570b19d031efec650f2b",
+  "dimensions": 2560,
+  "max_tokens": 448,
+  "max_batch_size": 128,
+  "weights_dtype": "bfloat16",
+  "output_dtype": "float32",
+  "pooling": "last_nonpadding_token",
+  "normalization": "l2",
+  "document_template": "{body}",
+  "add_special_tokens": true,
+  "truncation": false,
+  "query_instruction": "Given a passage from a court decision, retrieve passages from other court decisions that could be sources cited or relied on in that passage.",
+  "torch": "2.8.0",
+  "transformers": "4.57.1",
+  "tokenizers": "0.22.2",
+  "modal_app": "coliee-pipeline-v2-embed-m3-opt-v2",
+  "modal_class": "Embedder",
+  "modal_volume": "coliee-pipeline-v2-qwen3-4b-cache-v1",
+  "gpu": "L4",
+  "scaledown_window_seconds": 120
+}

@@ -30,6 +30,8 @@ Hãy đánh giá vấn đề độc lập. Không mặc định quan điểm ho�
 
 ## Quy ước dự án
 
+- Thuật ngữ bắt buộc: **query case** là án đầu vào cần tìm các án được viện dẫn hoặc sử dụng; **candidate case** là án ứng viên đang được truy hồi hoặc đối chiếu. Dùng hai tên này trong trao đổi, prompt, mô tả tool, thông báo, tài liệu và code mới; không dùng tên vai trò bằng chữ cái thay thế. Phân biệt `query case` (toàn bộ án đầu vào) với `search query` / `retrieval_query` (chuỗi tìm kiếm).
+- Các khóa protocol/checkpoint lịch sử như `a_refs`, `b_refs`, `cites_B` và giá trị side cũ chỉ được giữ tại phần tương thích kỹ thuật để đọc/ghi đúng contract; chúng không phải tên gọi vai trò trong lời giải thích. Không đổi nguyên văn án, ID nguồn, hash, offsets, snapshot đã seal hay nhãn nhánh thí nghiệm A/B. Xem [quy ước và phạm vi tương thích](pipeline_v2/docs/CASE_TERMINOLOGY.md).
 - Repo triển khai là checkout chứa file này. Kiểm tra `git rev-parse --show-toplevel` và đọc `CODEX_HANDOFF.md` trước khi sửa trên máy mới.
 - Pipeline hiện hành nằm trong `pipeline_v2/`, kế hoạch ở `pipeline_v2/docs/plan/`, trạng thái ở `pipeline_v2/docs/PROGRESS.md`. Giữ phạm vi mốc được giao, không tự mở sang mốc tiếp theo hoặc đổi model/chunk/reranker.
 - Giữ nguồn, hash, offsets và provenance. Không sửa snapshot đã seal hay báo cáo lịch sử để làm kết quả mới trông tốt hơn.

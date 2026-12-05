@@ -1,0 +1,71 @@
+{
+  "status": "PASS_SAVED_CLOUD_REPLAY_RECEIPT_AND_SOURCE_AUDIT",
+  "codex_remote_calls": 0,
+  "new_model_calls": 0,
+  "new_model_tokens": 0,
+  "bundle_id": "5ac3a7ee7e9d0cf687f34730",
+  "manifest_sha256": "5ac3a7ee7e9d0cf687f34730998389e3a1de08e2488b44329577978578b81987",
+  "call_id": "fc-01M8K40BH4KX76AAX9TQFV9QVW",
+  "run_id": "cpu-diskfix-20261129-144108",
+  "replay_status": "PASS_CLOUD_RECORDED",
+  "replay_items": 4,
+  "passages_checked": 230,
+  "unique_sources_checked": 194,
+  "gw3_files_unchanged": 112,
+  "launch_files_unchanged": 3,
+  "old_native_events": 870,
+  "old_native_summary": {
+    "prediction": [
+      "004268.txt"
+    ],
+    "unresolved_citation_decisions": 61,
+    "citation_decisions": 69,
+    "citation_contract": "citation_v1"
+  },
+  "old_m3_embedding_unknown": [
+    [
+      "started",
+      null,
+      null
+    ]
+  ],
+  "old_cache_live_consumer_enabled": false,
+  "replay_elapsed_seconds": 21.512858800000004,
+  "query_stage_sums": {
+    "dense_query_seconds": 2.3108938329996818,
+    "dense_validation_seconds": 3.079647186000102,
+    "query_vector_seconds": 1.6808092379997106,
+    "dense_readiness_seconds": 0.19870716500008712,
+    "total_seconds": 7.5488268819999575
+  },
+  "replay_other_seconds": 13.964031918000046,
+  "bm25_note": "Prepared lexical results reused from gw3. BM25 timing fields are historical, not new cloud measurements.",
+  "numerical_note": "No reported dense tolerance differences; historical case-local BM25 origin jitter <=1e-12 is normalized by the tested gate and is not included in that list.",
+  "cloud_snapshot_raw_receipt": "Not independently downloaded in this audit; use AG report and successful stage control flow.",
+  "billing_cpu_seconds_peak_ram": null,
+  "campaign_prior_known_floor": {
+    "charged_controller_slots": 291,
+    "charged_embedding_slots": 14,
+    "charged_reranker_slots": 12,
+    "complete_cost_known": false,
+    "fresh_input_tokens": 71341,
+    "fresh_output_tokens": 0,
+    "fresh_unknown_calls": 0,
+    "historical_sequential_component_latency_ms": 11060740.613222975,
+    "known_input_tokens": 1622433,
+    "known_output_tokens": 41336,
+    "new_wave_latency_reported_separately": true,
+    "old_unknown_controller_submissions": 1,
+    "old_unknown_embedding_attempts": 1,
+    "remaining_child_allowance": {
+      "controller": 1109,
+      "embedding": 23,
+      "reranker": 24
+    }
+  },
+  "limits": [
+    "Retrieval replay only; not fresh end-to-end native/model/quality validation.",
+    "Initialization/setup and OS/cache state differ from local benchmark; no paired speedup claim.",
+    "GPU allocation/idle scheduling is not measured by a zero-model CPU rehearsal."
+  ]
+}

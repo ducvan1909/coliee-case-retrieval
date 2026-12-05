@@ -1,0 +1,399 @@
+{
+  "status": "PASS_SCRIPTED_SEARCH_FLOW_NOT_PROVIDER",
+  "real_provider_calls": 0,
+  "network_forbidden": true,
+  "controller_calls_scripted": 15,
+  "history_responses_replayed_locally": 13,
+  "actions": [
+    "assess_source_needs",
+    "assess_source_needs",
+    "assess_source_needs",
+    "assess_source_needs",
+    "assess_source_needs",
+    "assess_source_needs",
+    "assess_source_needs",
+    "assess_source_needs",
+    "assess_source_needs",
+    "assess_source_needs",
+    "assess_source_needs",
+    "assess_source_needs",
+    "assess_source_needs",
+    "complete_source_survey",
+    "search_cases_by_issue"
+  ],
+  "search_needed_committed": true,
+  "survey_closed": true,
+  "hybrid_calls_mocked": [
+    {
+      "query_sha256": "b457c775d8dcd980351598ab1527bc1e23db22f3f04098d598d0b7856f4f037b",
+      "query_case": "065831.txt",
+      "input_tokens": 86,
+      "action_id": "add44df8d76be50cf0158f2a99c4ce2e8d6717b3dd72fad9af4fe68b23c15bdb"
+    }
+  ],
+  "reranker_rpc_mocked": [
+    {
+      "request_id": "771e4e0c616531047c8c746e1b4f663556a13872e1729df6f2efa0791d10e9e3",
+      "pairs": 1,
+      "documents_sha256": [
+        "374463d9994da90c499f461d8fcf33e02ca80fa17d65394135bf3359d3b4f0ac"
+      ]
+    }
+  ],
+  "real_dual_search_and_rerank_reservation": true,
+  "snapshot_embedding_tokenizer_root": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot",
+  "mock_candidate": {
+    "case_id": "008851.txt",
+    "source_sha256": "374463d9994da90c499f461d8fcf33e02ca80fa17d65394135bf3359d3b4f0ac",
+    "span_bytes": [
+      0,
+      2264
+    ]
+  },
+  "result": {
+    "query_id": "065831.txt",
+    "arm": "citation_native_v2",
+    "status": "partial",
+    "prediction": [],
+    "cost": {
+      "input_tokens": 80990,
+      "output_tokens": 300,
+      "latency_ms": 151.809500005038
+    },
+    "unknown_cost": {
+      "input_tokens": false,
+      "output_tokens": false,
+      "latency_ms": false
+    },
+    "safe_to_resume": true,
+    "coverage": {
+      "native_final": false,
+      "native": {
+        "queries": 1,
+        "query_candidate_pairs": 1,
+        "unique_candidates": 1,
+        "unique_survey_exposed": 0,
+        "unique_raw_exposed": 0
+      },
+      "source_survey": {
+        "policy": "model_controlled_v1",
+        "phase": "retrieval",
+        "label": "RETRIEVAL PHASE",
+        "survey_revision": 13,
+        "survey_completed_by_model": true,
+        "survey_completion_count": 1,
+        "survey_scope": "partial",
+        "coverage": {
+          "source_hash": "08c6f76c2686603667857d7519c2291dde5571f74455b0f33c5e841360fc136b",
+          "total_bytes": 21403,
+          "assessed_bytes": 6003,
+          "exposed_bytes": 6244,
+          "skipped_unassessed_bytes": 0,
+          "unassessed_bytes": 15400,
+          "unassessed_spans": [
+            [
+              6282,
+              6523
+            ],
+            [
+              6730,
+              7769
+            ],
+            [
+              7832,
+              8188
+            ],
+            [
+              8190,
+              8689
+            ],
+            [
+              8691,
+              8959
+            ],
+            [
+              8961,
+              9647
+            ],
+            [
+              9649,
+              10302
+            ],
+            [
+              10304,
+              10747
+            ],
+            [
+              10749,
+              11492
+            ],
+            [
+              11494,
+              12343
+            ],
+            [
+              12345,
+              13146
+            ],
+            [
+              13148,
+              13702
+            ],
+            [
+              13704,
+              14575
+            ],
+            [
+              14577,
+              15287
+            ],
+            [
+              15289,
+              15793
+            ],
+            [
+              15795,
+              16078
+            ],
+            [
+              16080,
+              16609
+            ],
+            [
+              16611,
+              17402
+            ],
+            [
+              17404,
+              18021
+            ],
+            [
+              18023,
+              18252
+            ],
+            [
+              18254,
+              19009
+            ],
+            [
+              19011,
+              19370
+            ],
+            [
+              19372,
+              20182
+            ],
+            [
+              20184,
+              20591
+            ],
+            [
+              20593,
+              21090
+            ],
+            [
+              21092,
+              21556
+            ],
+            [
+              21573,
+              21736
+            ],
+            [
+              21738,
+              22017
+            ]
+          ],
+          "scope": "partial"
+        },
+        "completion": "survey-closure-d3d47aeada7758e7d22e297f"
+      },
+      "citation_review": {
+        "prediction": [],
+        "unresolved_citation_decisions": 0,
+        "citation_decisions": 0,
+        "citation_contract": "citation_v1"
+      },
+      "review_status": null,
+      "final_stop_reason": null,
+      "unresolved_citation_decisions": null,
+      "coverage_scope": "native reported fields only; no exhaustive source-coverage claim",
+      "excerpts_received": 13,
+      "whole_case_complete": false,
+      "active_action": false,
+      "pending_action": false
+    },
+    "components": {
+      "controller": {
+        "requests": 15,
+        "retries": 0,
+        "actions": 15,
+        "tool_calls": 1,
+        "observed_transport_elapsed_ms": 528.7686000010581,
+        "reported_provider_latency_ms": 150.0,
+        "observed_tool_elapsed_ms": 14.939200002118014,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 0,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 80632,
+        "reported_input_tokens": 80632,
+        "reported_output_tokens": 300,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 80632,
+        "charged_output_tokens": 300,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 2
+      },
+      "embedding": {
+        "embedding_reservations": 0,
+        "reserved_input_tokens": 0,
+        "known_model_requests": 0,
+        "model_requests": 0,
+        "recorded_provider_attempts": 0,
+        "known_input_tokens": 0,
+        "input_tokens": 0,
+        "unknown_token_attempts": 0,
+        "unknown_receipt_attempts": 0,
+        "provider_attempts": [],
+        "ledger_links": [],
+        "reported_client_rpc_seconds": 0,
+        "search_operations": 0,
+        "search_failures": 0,
+        "search_budget_stops": 0,
+        "search_receipts": [],
+        "unknown_search_operations": 0,
+        "observed_search_seconds": 0
+      },
+      "reranker": {
+        "admitted": 1,
+        "completed": 1,
+        "failed": 0,
+        "unaccounted_admissions": 0,
+        "known_input_tokens": 358,
+        "known_padded_input_tokens": 358,
+        "known_output_tokens": 0,
+        "observed_elapsed_seconds": 0.0018095000050379895,
+        "budget_reserved_requests": 1,
+        "budget_reserved_tokens": 8192,
+        "unknown_reservations": 0,
+        "budget": {
+          "max_requests": 8,
+          "max_reserved_tokens": 19660800
+        }
+      }
+    },
+    "controller_enforcement": {
+      "policy": "p3-controller-boundary-budget-v1",
+      "caps": {
+        "max_requests": 187,
+        "max_actions": 187,
+        "max_input_tokens": 1589500,
+        "max_payload_tokens": 8500,
+        "max_output_tokens": 1024,
+        "max_total_tokens": 1780988,
+        "max_retries": 0
+      }
+    },
+    "preflight": null,
+    "error": null,
+    "import_origins": {
+      "pipeline_v2": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\__init__.py",
+      "pipeline_v2.agent_harness.contracts": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\agent_harness\\contracts.py",
+      "pipeline_v2.agent_harness.evidence": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\agent_harness\\evidence.py",
+      "pipeline_v2.agent_harness.schema": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\agent_harness\\schema.py",
+      "pipeline_v2.agent_harness.assessment": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\agent_harness\\assessment.py",
+      "pipeline_v2.runtime_timing": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\runtime_timing.py",
+      "pipeline_v2.agent_harness.ledger": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\agent_harness\\ledger.py",
+      "pipeline_v2.agent_harness.harness": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\agent_harness\\harness.py",
+      "pipeline_v2.agent_harness": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\agent_harness\\__init__.py",
+      "pipeline_v2.deployments.modal_qwen36_27b.app": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\deployments\\modal_qwen36_27b\\app.py",
+      "pipeline_v2.agent_harness.modal_qwen": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\agent_harness\\modal_qwen.py",
+      "pipeline_v2.experiments.context_manager_v2": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\__init__.py",
+      "pipeline_v2.agent_harness.selection": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\agent_harness\\selection.py",
+      "pipeline_v2.experiments.context_manager_v1": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v1\\__init__.py",
+      "pipeline_v2.experiments.context_manager_v1.core": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v1\\core.py",
+      "pipeline_v2.agent_harness.adaptive_policy": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\agent_harness\\adaptive_policy.py",
+      "pipeline_v2.m6": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\m6.py",
+      "pipeline_v2.m6_live": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\m6_live.py",
+      "pipeline_v2.agent_harness._probe_base_policy": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\agent_harness\\adaptive_policy.py",
+      "pipeline_v2.agent_harness._probe_rt4_policy": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\agent_harness\\adaptive_policy.py",
+      "pipeline_v2._probe_rt4_m6": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\m6.py",
+      "pipeline_v2.experiments.uncapped_probe.policy": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\uncapped_probe\\policy.py",
+      "pipeline_v2.experiments.uncapped_probe.runner": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\uncapped_probe\\runner.py",
+      "pipeline_v2.full_search": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\full_search\\__init__.py",
+      "pipeline_v2.source.core": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\source\\core.py",
+      "pipeline_v2.source.store": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\source\\store.py",
+      "pipeline_v2.source": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\source\\__init__.py",
+      "pipeline_v2.retrieval.common": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\retrieval\\common.py",
+      "pipeline_v2.passages.tokenizer": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\passages\\tokenizer.py",
+      "pipeline_v2.passages.core": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\passages\\core.py",
+      "pipeline_v2.navigation.core": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\navigation\\core.py",
+      "pipeline_v2.navigation.store": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\navigation\\store.py",
+      "pipeline_v2.navigation": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\navigation\\__init__.py",
+      "pipeline_v2.passages.store": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\passages\\store.py",
+      "pipeline_v2.passages": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\passages\\__init__.py",
+      "pipeline_v2.retrieval.corpus": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\retrieval\\corpus.py",
+      "pipeline_v2.retrieval.bm25": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\retrieval\\bm25.py",
+      "pipeline_v2.retrieval.cache": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\retrieval\\cache.py",
+      "pipeline_v2.retrieval.qdrant": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\retrieval\\qdrant.py",
+      "pipeline_v2.retrieval.runtime": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\retrieval\\runtime.py",
+      "pipeline_v2.retrieval.pilot": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\retrieval\\pilot.py",
+      "pipeline_v2.retrieval": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\retrieval\\__init__.py",
+      "pipeline_v2.full_search.source_tools": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\full_search\\source_tools.py",
+      "pipeline_v2.sparse_bm25": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\sparse_bm25\\__init__.py",
+      "pipeline_v2.full_corpus": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\full_corpus\\__init__.py",
+      "pipeline_v2.optimization_v2": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\optimization_v2\\__init__.py",
+      "pipeline_v2.optimization": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\optimization\\__init__.py",
+      "pipeline_v2.optimization.common": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\optimization\\common.py",
+      "pipeline_v2.optimization.index": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\optimization\\index.py",
+      "pipeline_v2.optimization_v2.common": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\optimization_v2\\common.py",
+      "pipeline_v2.optimization_v2.index": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\optimization_v2\\index.py",
+      "pipeline_v2.optimization_v2.runtime": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\optimization_v2\\runtime.py",
+      "pipeline_v2.full_corpus.common": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\full_corpus\\common.py",
+      "pipeline_v2.full_corpus.storage": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\full_corpus\\storage.py",
+      "pipeline_v2.full_corpus.runner": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\full_corpus\\runner.py",
+      "pipeline_v2.full_search.lexical": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\full_search\\lexical.py",
+      "pipeline_v2.full_search.hybrid": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\full_search\\hybrid.py",
+      "pipeline_v2.sparse_bm25.index": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\sparse_bm25\\index.py",
+      "pipeline_v2.m4": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\m4.py",
+      "pipeline_v2.query_navigation": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\query_navigation.py",
+      "pipeline_v2.retrieval_diagnostics": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\retrieval_diagnostics.py",
+      "pipeline_v2.m6_hybrid": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\m6_hybrid.py",
+      "pipeline_v2.experiments.context_manager_v2.citation_lookup": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\citation_lookup.py",
+      "pipeline_v2.experiments.context_manager_v2.anchor_quote": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\anchor_quote.py",
+      "pipeline_v2.experiments.context_manager_v2.assessment_options": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\assessment_options.py",
+      "pipeline_v2.experiments.context_manager_v2.evidence": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\evidence.py",
+      "pipeline_v2.experiments.context_manager_v2.read_options": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\read_options.py",
+      "pipeline_v2.experiments.context_manager_v2.model_view": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\model_view.py",
+      "pipeline_v2.experiments.context_manager_v2.query_options": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\query_options.py",
+      "pipeline_v2.experiments.context_manager_v2.tool_repair": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\tool_repair.py",
+      "pipeline_v2.experiments.context_manager_v2.source_gate": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\source_gate.py",
+      "pipeline_v2.experiments.context_manager_v2.evidence_packet": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\evidence_packet.py",
+      "pipeline_v2.experiments.context_manager_v2.citation_contract": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\citation_contract.py",
+      "pipeline_v2.experiments.context_manager_v2.citation_navigation": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\citation_navigation.py",
+      "pipeline_v2.experiments.context_manager_v2.survey_budget": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\survey_budget.py",
+      "pipeline_v2.experiments.context_manager_v2.catalog_descriptor": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\catalog_descriptor.py",
+      "pipeline_v2.experiments.context_manager_v2.prompt_profiles": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\prompt_profiles.py",
+      "pipeline_v2.experiments.context_manager_v2.passage_review": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\passage_review.py",
+      "pipeline_v2.experiments.context_manager_v2.query_review": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\query_review.py",
+      "pipeline_v2.experiments.context_manager_v2.candidate_navigation": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\candidate_navigation.py",
+      "pipeline_v2.experiments.context_manager_v2.survey_policy": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\survey_policy.py",
+      "pipeline_v2.experiments.context_manager_v2.runtime_snapshot": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\runtime_snapshot.py",
+      "pipeline_v2.experiments.context_manager_v2.payload_planning": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\payload_planning.py",
+      "pipeline_v2.experiments.context_manager_v2.engine": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\engine.py",
+      "pipeline_v2.experiments.context_manager_v2.dual_search": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\dual_search.py",
+      "pipeline_v2.experiments.context_manager_v2.reranker_protocol": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\reranker_protocol.py",
+      "pipeline_v2.experiments.context_manager_v2.reranker_modal": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\reranker_modal.py",
+      "pipeline_v2.experiments.context_manager_v2.live": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\context_manager_v2\\live.py",
+      "pipeline_v2.experiments.cm4_citation_probe": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\cm4_citation_probe\\__init__.py",
+      "pipeline_v2.experiments.cm4_citation_probe.prompts": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-citation-p3-live-citation-065831-runtimefix-20261127\\solver_snapshot\\pipeline_v2\\experiments\\cm4_citation_probe\\prompts.py"
+    },
+    "execution_kind": "native_frozen_snapshot",
+    "evidence_policy": "native_optional",
+    "schema_policy": "citation_native_refs_v2",
+    "citation_prompt_version": "citation_v2",
+    "registry_version": "cm4-model-controlled-prompt-profiles-v1-citation-v1-prompt-v2-phase-tasks-v1"
+  },
+  "limits": "Source-survey to retrieval/rerank wiring with mocks; not actual embedding, Qdrant, reranker GPU, semantic or quality validation."
+}

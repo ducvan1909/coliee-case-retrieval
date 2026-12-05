@@ -1,0 +1,598 @@
+{
+  "passed": true,
+  "exact_input_tokens": 1118,
+  "profile": "identity_only",
+  "compile_cache": [
+    {
+      "hits": 3,
+      "misses": 4,
+      "common_frame_builds": 1,
+      "source_opens": 2,
+      "record_verifications": 3
+    },
+    {
+      "hits": 3,
+      "misses": 4,
+      "common_frame_builds": 1,
+      "source_opens": 2,
+      "record_verifications": 3
+    },
+    {
+      "hits": 3,
+      "misses": 4,
+      "common_frame_builds": 1,
+      "source_opens": 2,
+      "record_verifications": 3
+    },
+    {
+      "hits": 3,
+      "misses": 4,
+      "common_frame_builds": 1,
+      "source_opens": 2,
+      "record_verifications": 3
+    },
+    {
+      "hits": 3,
+      "misses": 4,
+      "common_frame_builds": 1,
+      "source_opens": 2,
+      "record_verifications": 3
+    },
+    {
+      "hits": 3,
+      "misses": 4,
+      "common_frame_builds": 1,
+      "source_opens": 2,
+      "record_verifications": 3
+    },
+    {
+      "hits": 3,
+      "misses": 4,
+      "common_frame_builds": 1,
+      "source_opens": 2,
+      "record_verifications": 3
+    },
+    {
+      "hits": 3,
+      "misses": 4,
+      "common_frame_builds": 1,
+      "source_opens": 2,
+      "record_verifications": 3
+    },
+    {
+      "hits": 3,
+      "misses": 4,
+      "common_frame_builds": 1,
+      "source_opens": 2,
+      "record_verifications": 3
+    },
+    {
+      "hits": 3,
+      "misses": 4,
+      "common_frame_builds": 1,
+      "source_opens": 2,
+      "record_verifications": 3
+    }
+  ],
+  "timing_summary": {
+    "final_packet_prepare": {
+      "ledger_writer_lock": {
+        "calls": 10,
+        "samples": 10,
+        "total_ms": 5.688,
+        "p50_ms": 0.554,
+        "p95_ms": 0.649,
+        "max_ms": 0.649,
+        "slowest_request_id": null
+      },
+      "review_exact_count": {
+        "calls": 10,
+        "samples": 10,
+        "total_ms": 33.498,
+        "p50_ms": 3.249,
+        "p95_ms": 4.569,
+        "max_ms": 4.569,
+        "slowest_request_id": null
+      },
+      "review_packet_assemble": {
+        "calls": 10,
+        "samples": 10,
+        "total_ms": 2.435,
+        "p50_ms": 0.217,
+        "p95_ms": 0.387,
+        "max_ms": 0.387,
+        "slowest_request_id": null
+      },
+      "review_project": {
+        "calls": 10,
+        "samples": 10,
+        "total_ms": 3.254,
+        "p50_ms": 0.292,
+        "p95_ms": 0.425,
+        "max_ms": 0.425,
+        "slowest_request_id": null
+      },
+      "runtime_sync": {
+        "calls": 40,
+        "samples": 10,
+        "total_ms": 19.868,
+        "p50_ms": 1.972,
+        "p95_ms": 2.159,
+        "max_ms": 2.159,
+        "slowest_request_id": null
+      },
+      "total": {
+        "calls": 10,
+        "samples": 10,
+        "total_ms": 200.924,
+        "p50_ms": 19.936,
+        "p95_ms": 21.563,
+        "max_ms": 21.563,
+        "slowest_request_id": null
+      },
+      "unmeasured": {
+        "calls": 10,
+        "samples": 10,
+        "total_ms": 130.144,
+        "p50_ms": 12.975,
+        "p95_ms": 13.651,
+        "max_ms": 13.651,
+        "slowest_request_id": null
+      },
+      "verify_source": {
+        "calls": 60,
+        "samples": 10,
+        "total_ms": 6.037,
+        "p50_ms": 0.572,
+        "p95_ms": 0.778,
+        "max_ms": 0.778,
+        "slowest_request_id": null
+      }
+    }
+  },
+  "stage_samples": [
+    {
+      "event": "timing_breakdown",
+      "scope": "final_packet_prepare",
+      "status": "success",
+      "elapsed_ms": 21.563,
+      "parts": {
+        "ledger_writer_lock": {
+          "calls": 1,
+          "elapsed_ms": 0.583,
+          "exclusive_ms": 0.583
+        },
+        "review_exact_count": {
+          "calls": 1,
+          "elapsed_ms": 4.569,
+          "exclusive_ms": 4.569
+        },
+        "review_packet_assemble": {
+          "calls": 1,
+          "elapsed_ms": 0.554,
+          "exclusive_ms": 0.219
+        },
+        "review_project": {
+          "calls": 1,
+          "elapsed_ms": 0.287,
+          "exclusive_ms": 0.287
+        },
+        "runtime_sync": {
+          "calls": 4,
+          "elapsed_ms": 2.078,
+          "exclusive_ms": 2.078
+        },
+        "unmeasured": {
+          "calls": 1,
+          "elapsed_ms": 13.23,
+          "exclusive_ms": 13.23
+        },
+        "verify_source": {
+          "calls": 6,
+          "elapsed_ms": 0.597,
+          "exclusive_ms": 0.597
+        }
+      },
+      "repetition": 0
+    },
+    {
+      "event": "timing_breakdown",
+      "scope": "final_packet_prepare",
+      "status": "success",
+      "elapsed_ms": 19.412,
+      "parts": {
+        "ledger_writer_lock": {
+          "calls": 1,
+          "elapsed_ms": 0.524,
+          "exclusive_ms": 0.524
+        },
+        "review_exact_count": {
+          "calls": 1,
+          "elapsed_ms": 3.251,
+          "exclusive_ms": 3.251
+        },
+        "review_packet_assemble": {
+          "calls": 1,
+          "elapsed_ms": 0.499,
+          "exclusive_ms": 0.21
+        },
+        "review_project": {
+          "calls": 1,
+          "elapsed_ms": 0.29,
+          "exclusive_ms": 0.29
+        },
+        "runtime_sync": {
+          "calls": 4,
+          "elapsed_ms": 1.865,
+          "exclusive_ms": 1.865
+        },
+        "unmeasured": {
+          "calls": 1,
+          "elapsed_ms": 12.72,
+          "exclusive_ms": 12.72
+        },
+        "verify_source": {
+          "calls": 6,
+          "elapsed_ms": 0.552,
+          "exclusive_ms": 0.552
+        }
+      },
+      "repetition": 1
+    },
+    {
+      "event": "timing_breakdown",
+      "scope": "final_packet_prepare",
+      "status": "success",
+      "elapsed_ms": 19.365,
+      "parts": {
+        "ledger_writer_lock": {
+          "calls": 1,
+          "elapsed_ms": 0.593,
+          "exclusive_ms": 0.593
+        },
+        "review_exact_count": {
+          "calls": 1,
+          "elapsed_ms": 3.085,
+          "exclusive_ms": 3.085
+        },
+        "review_packet_assemble": {
+          "calls": 1,
+          "elapsed_ms": 0.501,
+          "exclusive_ms": 0.211
+        },
+        "review_project": {
+          "calls": 1,
+          "elapsed_ms": 0.287,
+          "exclusive_ms": 0.287
+        },
+        "runtime_sync": {
+          "calls": 4,
+          "elapsed_ms": 1.929,
+          "exclusive_ms": 1.929
+        },
+        "unmeasured": {
+          "calls": 1,
+          "elapsed_ms": 12.701,
+          "exclusive_ms": 12.701
+        },
+        "verify_source": {
+          "calls": 6,
+          "elapsed_ms": 0.558,
+          "exclusive_ms": 0.558
+        }
+      },
+      "repetition": 2
+    },
+    {
+      "event": "timing_breakdown",
+      "scope": "final_packet_prepare",
+      "status": "success",
+      "elapsed_ms": 18.94,
+      "parts": {
+        "ledger_writer_lock": {
+          "calls": 1,
+          "elapsed_ms": 0.649,
+          "exclusive_ms": 0.649
+        },
+        "review_exact_count": {
+          "calls": 1,
+          "elapsed_ms": 2.831,
+          "exclusive_ms": 2.831
+        },
+        "review_packet_assemble": {
+          "calls": 1,
+          "elapsed_ms": 0.504,
+          "exclusive_ms": 0.212
+        },
+        "review_project": {
+          "calls": 1,
+          "elapsed_ms": 0.286,
+          "exclusive_ms": 0.286
+        },
+        "runtime_sync": {
+          "calls": 4,
+          "elapsed_ms": 1.975,
+          "exclusive_ms": 1.975
+        },
+        "unmeasured": {
+          "calls": 1,
+          "elapsed_ms": 12.447,
+          "exclusive_ms": 12.447
+        },
+        "verify_source": {
+          "calls": 6,
+          "elapsed_ms": 0.54,
+          "exclusive_ms": 0.54
+        }
+      },
+      "repetition": 3
+    },
+    {
+      "event": "timing_breakdown",
+      "scope": "final_packet_prepare",
+      "status": "success",
+      "elapsed_ms": 19.089,
+      "parts": {
+        "ledger_writer_lock": {
+          "calls": 1,
+          "elapsed_ms": 0.535,
+          "exclusive_ms": 0.535
+        },
+        "review_exact_count": {
+          "calls": 1,
+          "elapsed_ms": 2.928,
+          "exclusive_ms": 2.928
+        },
+        "review_packet_assemble": {
+          "calls": 1,
+          "elapsed_ms": 0.504,
+          "exclusive_ms": 0.214
+        },
+        "review_project": {
+          "calls": 1,
+          "elapsed_ms": 0.297,
+          "exclusive_ms": 0.297
+        },
+        "runtime_sync": {
+          "calls": 4,
+          "elapsed_ms": 2.014,
+          "exclusive_ms": 2.014
+        },
+        "unmeasured": {
+          "calls": 1,
+          "elapsed_ms": 12.562,
+          "exclusive_ms": 12.562
+        },
+        "verify_source": {
+          "calls": 6,
+          "elapsed_ms": 0.539,
+          "exclusive_ms": 0.539
+        }
+      },
+      "repetition": 4
+    },
+    {
+      "event": "timing_breakdown",
+      "scope": "final_packet_prepare",
+      "status": "success",
+      "elapsed_ms": 20.459,
+      "parts": {
+        "ledger_writer_lock": {
+          "calls": 1,
+          "elapsed_ms": 0.565,
+          "exclusive_ms": 0.565
+        },
+        "review_exact_count": {
+          "calls": 1,
+          "elapsed_ms": 3.005,
+          "exclusive_ms": 3.005
+        },
+        "review_packet_assemble": {
+          "calls": 1,
+          "elapsed_ms": 0.567,
+          "exclusive_ms": 0.243
+        },
+        "review_project": {
+          "calls": 1,
+          "elapsed_ms": 0.294,
+          "exclusive_ms": 0.294
+        },
+        "runtime_sync": {
+          "calls": 4,
+          "elapsed_ms": 2.115,
+          "exclusive_ms": 2.115
+        },
+        "unmeasured": {
+          "calls": 1,
+          "elapsed_ms": 13.651,
+          "exclusive_ms": 13.651
+        },
+        "verify_source": {
+          "calls": 6,
+          "elapsed_ms": 0.586,
+          "exclusive_ms": 0.586
+        }
+      },
+      "repetition": 5
+    },
+    {
+      "event": "timing_breakdown",
+      "scope": "final_packet_prepare",
+      "status": "success",
+      "elapsed_ms": 20.636,
+      "parts": {
+        "ledger_writer_lock": {
+          "calls": 1,
+          "elapsed_ms": 0.544,
+          "exclusive_ms": 0.544
+        },
+        "review_exact_count": {
+          "calls": 1,
+          "elapsed_ms": 3.304,
+          "exclusive_ms": 3.304
+        },
+        "review_packet_assemble": {
+          "calls": 1,
+          "elapsed_ms": 0.774,
+          "exclusive_ms": 0.29
+        },
+        "review_project": {
+          "calls": 1,
+          "elapsed_ms": 0.385,
+          "exclusive_ms": 0.385
+        },
+        "runtime_sync": {
+          "calls": 4,
+          "elapsed_ms": 1.97,
+          "exclusive_ms": 1.97
+        },
+        "unmeasured": {
+          "calls": 1,
+          "elapsed_ms": 13.401,
+          "exclusive_ms": 13.401
+        },
+        "verify_source": {
+          "calls": 6,
+          "elapsed_ms": 0.744,
+          "exclusive_ms": 0.744
+        }
+      },
+      "repetition": 6
+    },
+    {
+      "event": "timing_breakdown",
+      "scope": "final_packet_prepare",
+      "status": "success",
+      "elapsed_ms": 20.807,
+      "parts": {
+        "ledger_writer_lock": {
+          "calls": 1,
+          "elapsed_ms": 0.543,
+          "exclusive_ms": 0.543
+        },
+        "review_exact_count": {
+          "calls": 1,
+          "elapsed_ms": 3.711,
+          "exclusive_ms": 3.711
+        },
+        "review_packet_assemble": {
+          "calls": 1,
+          "elapsed_ms": 0.523,
+          "exclusive_ms": 0.215
+        },
+        "review_project": {
+          "calls": 1,
+          "elapsed_ms": 0.414,
+          "exclusive_ms": 0.414
+        },
+        "runtime_sync": {
+          "calls": 4,
+          "elapsed_ms": 1.907,
+          "exclusive_ms": 1.907
+        },
+        "unmeasured": {
+          "calls": 1,
+          "elapsed_ms": 13.43,
+          "exclusive_ms": 13.43
+        },
+        "verify_source": {
+          "calls": 6,
+          "elapsed_ms": 0.586,
+          "exclusive_ms": 0.586
+        }
+      },
+      "repetition": 7
+    },
+    {
+      "event": "timing_breakdown",
+      "scope": "final_packet_prepare",
+      "status": "success",
+      "elapsed_ms": 19.372,
+      "parts": {
+        "ledger_writer_lock": {
+          "calls": 1,
+          "elapsed_ms": 0.528,
+          "exclusive_ms": 0.528
+        },
+        "review_exact_count": {
+          "calls": 1,
+          "elapsed_ms": 3.248,
+          "exclusive_ms": 3.248
+        },
+        "review_packet_assemble": {
+          "calls": 1,
+          "elapsed_ms": 0.53,
+          "exclusive_ms": 0.233
+        },
+        "review_project": {
+          "calls": 1,
+          "elapsed_ms": 0.288,
+          "exclusive_ms": 0.288
+        },
+        "runtime_sync": {
+          "calls": 4,
+          "elapsed_ms": 1.856,
+          "exclusive_ms": 1.856
+        },
+        "unmeasured": {
+          "calls": 1,
+          "elapsed_ms": 12.66,
+          "exclusive_ms": 12.66
+        },
+        "verify_source": {
+          "calls": 6,
+          "elapsed_ms": 0.558,
+          "exclusive_ms": 0.558
+        }
+      },
+      "repetition": 8
+    },
+    {
+      "event": "timing_breakdown",
+      "scope": "final_packet_prepare",
+      "status": "success",
+      "elapsed_ms": 21.28,
+      "parts": {
+        "ledger_writer_lock": {
+          "calls": 1,
+          "elapsed_ms": 0.624,
+          "exclusive_ms": 0.624
+        },
+        "review_exact_count": {
+          "calls": 1,
+          "elapsed_ms": 3.567,
+          "exclusive_ms": 3.567
+        },
+        "review_packet_assemble": {
+          "calls": 1,
+          "elapsed_ms": 0.897,
+          "exclusive_ms": 0.387
+        },
+        "review_project": {
+          "calls": 1,
+          "elapsed_ms": 0.425,
+          "exclusive_ms": 0.425
+        },
+        "runtime_sync": {
+          "calls": 4,
+          "elapsed_ms": 2.159,
+          "exclusive_ms": 2.159
+        },
+        "unmeasured": {
+          "calls": 1,
+          "elapsed_ms": 13.341,
+          "exclusive_ms": 13.341
+        },
+        "verify_source": {
+          "calls": 6,
+          "elapsed_ms": 0.778,
+          "exclusive_ms": 0.778
+        }
+      },
+      "repetition": 9
+    }
+  ],
+  "provider_calls": 0,
+  "scripted_controller_bootstrap_only": true,
+  "limits": "Final-phase local fixture, real pinned tokenizer. Integrity verify after timing is intentionally separate. No provider, remote grammar or semantic quality check."
+}

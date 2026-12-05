@@ -7,8 +7,26 @@ from pathlib import Path
 import sqlite3
 
 from pipeline_v2.runtime_timing import measure, timed
+from pipeline_v2.checkpoint_tracking import mutation,database_written
 
-from .contracts import HarnessError, encode
+from .contracts import HarnessError, encode, fingerprint
+
+
+PRE_EFFECT_ABORT_VERSION = 'cm4-pre-provider-abort-v1'
+PRE_EFFECT_ABORT_SOURCE = {
+    'request_id': '31a15d6dcb71916526cfaa2d92d57d56b249218a60a8dd10f692a39b40ec89b5',
+    'source_checkpoint_sha256': '44a54765d5b1e7f94362667a0a7fa7f43ecb51ae270f8def3d9e63e8bd77c444',
+    'source_bundle_sha256': 'f1288b9994cdaf82415c1bd7fa005ad3659e3c09ab763f6efdc96844b963c68a',
+    'source_db_sha256': '3715a3745a4314bc8aaf3d9277fe3861f6ccd5fd6b46f3eb2e9f35b3ef677676',
+    'source_admission_sha256': 'fdf3a6437e560e1b66f206f8e9cab99b7ce7f113824090191fd0d70aba9094af',
+    'source_event_count': 1696, 'original_receipt_seq': 1695, 'terminal_seq': 1696,
+    'admitted_input_tokens': 2325, 'output_token_cap': 1024,
+}
+
+
+def pre_effect_abort_id(abort, request_id):
+    return fingerprint([abort.get('version'), abort.get('source_checkpoint_sha256'), request_id,
+                        abort.get('attestation_proof_sha256'), abort.get('evidence_proof_sha256')])
 
 
 class Ledger:
@@ -99,11 +117,13 @@ class Ledger:
 
     @staticmethod
     @timed('ledger_append')
+    @mutation
     def append(db, kind, **fields):
         event = {"kind": kind, "at_utc": datetime.now(timezone.utc).isoformat(), **fields}
         body = encode(event)
         with db:
             seq = db.execute("INSERT INTO events(record) VALUES (?)", (body,)).lastrowid
+        database_written(db)
         return {"seq": seq, **json.loads(body)}
 
 
@@ -142,6 +162,13 @@ class RunState:
         self.tool_attempts = {}
         self.retries = 0
         self.final = None
+        self.final_event = None
+        self.action_request_ids = set()
+        self.reconciliations = {}
+        self.verified_pre_provider_aborts = {}
+        self.abandoned_controller_generations = {}
+        self.survey_packet_repairs = {}
+        self.last_event_seq = 0
         for event in events:
             self.apply(event)
 
@@ -187,7 +214,12 @@ class RunState:
             self.retries += event["retry_of"] is not None
             self.current = []
             self.current_records = {}
-        elif kind == "request_result":
+        elif kind in ("request_result", "request_reconciled"):
+            if kind == "request_reconciled":
+                self._validate_reconciliation(event)
+                self.reconciliations[event['recovery']['recovery_id']] = event
+                self.final = None
+                self.final_event = None
             self.in_flight = None
             self.last_receipt = event
             self.receipts[event["request_id"]] = event
@@ -206,7 +238,21 @@ class RunState:
                 self.delivered.update(self.current)
             if event["status"] == "success":
                 self.pending_action = event
+        elif kind == 'request_aborted_before_provider':
+            self._validate_pre_provider_abort(event)
+            self.verified_pre_provider_aborts[event['request_id']] = event
+            # This is neither a model receipt nor a successful action. Preserve
+            # the original unknown receipt and all conservative charged usage.
+            self.final = None
+            self.final_event = None
+        elif kind == 'controller_generation_abandoned':
+            from pipeline_v2.experiments.cm4_modal_runtime.abandoned_generation import validate_event
+            validate_event(self,event)
+            self.abandoned_controller_generations[event['request_id']] = event
+            self.final = None
+            self.final_event = None
         elif kind == "action_started":
+            self.action_request_ids.add(event['request_id'])
             self.pending_action = None
             self.active_action = event
             self.actions += 1
@@ -258,8 +304,105 @@ class RunState:
             self.final = event["final"]
         elif kind == "run_stopped":
             self.final = event["final"]
+            self.final_event = event
+        elif kind == 'survey_packet_context_repaired':
+            from pipeline_v2.experiments.cm4_modal_runtime.survey_b_resume import validate_repair_state
+            validate_repair_state(self,event)
+            self.survey_packet_repairs[event['repair']['repair_id']]=event
+        elif kind == 'frozen_survey_queries_replayed':
+            from pipeline_v2.experiments.cm4_modal_runtime.query_replay import validate_import_state
+            validate_import_state(self,event)
         else:
             raise HarnessError(f"Unknown ledger event {kind}")
+        self.last_event_seq = event.get('seq', self.last_event_seq)
+
+    def _validate_pre_provider_abort(self, event):
+        """Replay one pinned pre-effect attestation, without inventing a reply.
+
+        The producer verifies checkpoint, source mount and evidence files.
+        Replay binds that proof reference to the exact original admission,
+        unreceived unknown receipt and terminal head. It cannot make unrelated
+        unknown requests safe, erase reserved usage or create model exposure.
+        """
+        abort = event.get('abort')
+        request_id = event.get('request_id')
+        if not isinstance(abort, dict):
+            raise HarnessError('Invalid pre-provider abort proof')
+        expected_keys = (set(PRE_EFFECT_ABORT_SOURCE)-{'request_id'}) | {
+            'version', 'abort_id', 'attestation_proof_sha256', 'evidence_proof_sha256'}
+        hashes = ('attestation_proof_sha256', 'evidence_proof_sha256')
+        valid_hashes = all(isinstance(abort.get(key), str) and len(abort[key]) == 64
+                           and all(c in '0123456789abcdef' for c in abort[key]) for key in hashes)
+        pinned = all(abort.get(key) == value and type(abort.get(key)) is type(value)
+                     for key, value in PRE_EFFECT_ABORT_SOURCE.items() if key != 'request_id')
+        prior = self.receipts.get(request_id)
+        admission = self.requests.get(request_id)
+        stop = self.final_event
+        if (set(event)-{'seq', 'kind', 'at_utc', 'request_id', 'abort'}
+                or set(abort) != expected_keys or not valid_hashes or not pinned
+                or request_id != PRE_EFFECT_ABORT_SOURCE['request_id']
+                or abort.get('version') != PRE_EFFECT_ABORT_VERSION
+                or abort.get('abort_id') != pre_effect_abort_id(abort, request_id)
+                or request_id in self.verified_pre_provider_aborts
+                or type(event.get('seq')) is not int or event['seq'] != 1697
+                or self.last_event_seq != 1696
+                or len(self.requests) != 426 or self.actions != 420
+                or not prior or prior is not self.last_receipt
+                or prior.get('seq') != 1695 or prior.get('status') != 'unknown'
+                or prior.get('received_response') is not False or prior.get('action') is not None
+                or (prior.get('transport_metadata') or {}).get('call_id') is not None
+                or prior.get('input_tokens') is not None or prior.get('output_tokens') is not None
+                or prior.get('provider_latency_ms') is not None
+                or prior.get('error') != 'modal_submission_uncertain'
+                or not admission or fingerprint(admission) != abort['source_admission_sha256']
+                or admission.get('admitted_input_tokens') != 2325 or admission.get('output_token_cap') != 1024
+                or not stop or stop.get('seq') != 1696 or self.final != stop.get('final')
+                or not isinstance(self.final, dict) or self.final.get('stop_reason') != 'failure'
+                or self.final.get('stop_detail') != 'transport_unknown'
+                or request_id in self.action_request_ids
+                or self.in_flight or self.pending_action or self.active_action):
+            raise HarnessError('Invalid or duplicate pinned pre-provider abort')
+
+    def _validate_reconciliation(self, event):
+        """One explicit replacement for an unreceived, terminal unknown receipt.
+
+        Artifact/prompt/action verification belongs to the recovery producer.
+        Replay independently enforces the state transition and same-call binding.
+        Original unknown/stop events remain in the append-only history.
+        """
+        recovery = event.get('recovery', {})
+        request_id = event.get('request_id')
+        prior = self.receipts.get(request_id)
+        stop = self.final_event
+        expected_id = fingerprint([recovery.get('source_checkpoint_sha256'), request_id,
+                                   recovery.get('call_id'), recovery.get('raw_sha256')])
+        hashes = ('source_checkpoint_sha256', 'source_prefix_sha256', 'raw_sha256',
+                  'manifest_sha256', 'rendered_prompt_sha256')
+        valid_hashes = all(isinstance(recovery.get(key), str) and len(recovery[key]) == 64
+                           and all(c in '0123456789abcdef' for c in recovery[key]) for key in hashes)
+        if (recovery.get('version') != 'cm4-request-reconciliation-v1'
+                or not valid_hashes or recovery.get('recovery_id') != expected_id
+                or expected_id in self.reconciliations
+                or not prior or prior.get('status') != 'unknown' or prior.get('received_response')
+                or prior.get('action') is not None or prior is not self.last_receipt
+                or prior.get('seq') != recovery.get('supersedes_receipt_seq')
+                or not stop or stop.get('seq') != recovery.get('reopens_stop_seq')
+                or self.final != stop.get('final')
+                or self.final.get('stop_reason') != 'failure'
+                or self.final.get('stop_detail') != 'transport_unknown'
+                or request_id in self.action_request_ids
+                or self.in_flight or self.pending_action or self.active_action
+                or recovery.get('call_id') != (prior.get('transport_metadata') or {}).get('call_id')
+                or event.get('status') != 'success' or event.get('received_response') is not True
+                or event.get('schema_validation') != 'passed' or event.get('error') is not None
+                or event.get('telemetry_error') is not None
+                or not isinstance(event.get('action'), dict)):
+            raise HarnessError('Invalid or duplicate same-call request reconciliation')
+        admission = self.requests.get(request_id, {})
+        input_tokens, output_tokens = event.get('input_tokens'), event.get('output_tokens')
+        if (type(input_tokens) is not int or input_tokens != admission.get('admitted_input_tokens')
+                or type(output_tokens) is not int or not 1 <= output_tokens <= admission.get('output_token_cap', 0)):
+            raise HarnessError('Reconciliation provider usage differs from original admission')
 
     def usage(self):
         receipts = list(self.receipts.values())
@@ -275,7 +418,7 @@ class RunState:
             output = receipt.get("output_tokens")
             charged_input += max(request["admitted_input_tokens"], receipt.get("input_tokens") or 0)
             charged_output += request["output_token_cap"] if output is None else output
-        return {
+        usage = {
             "requests": len(self.requests), "retries": self.retries,
             "actions": self.actions, "tool_calls": len(self.tool_attempts),
             "observed_transport_elapsed_ms": sum(transport_times),
@@ -297,6 +440,28 @@ class RunState:
                 for receipt in receipts if receipt["received_response"]
             ) - len(self.delivered),
         }
+        # Original unknown counters remain an honest historical observation.
+        # Only a validated abort event supplies the separate unresolved view.
+        # Preserve the legacy usage shape for all histories without this event.
+        if not (self.verified_pre_provider_aborts or self.abandoned_controller_generations):
+            return usage
+        excluded=set(self.verified_pre_provider_aborts)|set(self.abandoned_controller_generations)
+        unresolved = [request_id for request_id in self.requests
+                      if request_id not in excluded]
+        usage.update(
+            verified_pre_provider_abort_requests=len(self.verified_pre_provider_aborts),
+            unresolved_unknown_receipts=sum(self.receipts.get(key, {}).get('status') == 'unknown'
+                                             for key in unresolved),
+            unresolved_unknown_input_token_requests=sum(self.receipts.get(key, {}).get('input_tokens') is None
+                                                         for key in unresolved),
+            unresolved_unknown_output_token_requests=sum(self.receipts.get(key, {}).get('output_tokens') is None
+                                                          for key in unresolved),
+            unresolved_unknown_provider_latency_requests=sum(self.receipts.get(key, {}).get('provider_latency_ms') is None
+                                                              for key in unresolved),
+        )
+        if self.abandoned_controller_generations:
+            usage['abandoned_controller_generations']=len(self.abandoned_controller_generations)
+        return usage
 
     def snapshot(self):
         result = {

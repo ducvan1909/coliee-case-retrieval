@@ -1,0 +1,33 @@
+{
+  "initial_unit_check": {
+    "passed": 5,
+    "failed": 1,
+    "cause": "Test expected paraphrase ophthalmology in real B[17]; actual source says expert evidence on photorefractive keratectomy.",
+    "correction": "Assert the original text; source and production logic unchanged."
+  },
+  "initial_native_check": {
+    "passed": 6,
+    "failed": 1,
+    "seconds": 130.995,
+    "cause": "Test incorrectly required prompt-projected tool parameters equal full decoder args; existing projection factors retention controls.",
+    "correction": "Check identical read routes and actual schema validity without equating intentionally factored descriptors."
+  },
+  "new_provider_calls": 0,
+  "semantic_gold_created": false,
+  "initial_restart_fixture": {
+    "status": "error",
+    "seconds": 81.964,
+    "cause": "Prepared namespace already imported Q21; test reordered jobs but tried Q56 in that existing session.",
+    "correction": "Use a fresh isolated local session with approved Q56 job first; leave prepared/sealed artifacts unchanged."
+  },
+  "restart_ref_assertions": {
+    "first_failure": "Used wire alias in canonical delivered-ref membership assertions.",
+    "second_failure": "Compared list span in projected payload to tuple span in in-memory canonical manifest, yielding no matching row.",
+    "correction": "Restore the canonical ref directly using manifest.wire_aliases for all before/after receipt assertions.",
+    "production_change": false,
+    "logs": [
+      "restart_test_final.log",
+      "restart_test_canonical.log"
+    ]
+  }
+}

@@ -1,0 +1,2176 @@
+{
+  "schema_version": "m5-discovery-curated-dossiers-v1",
+  "status": "proposed",
+  "independent_verification_required": true,
+  "cohort_artifact": "pipeline_v2/artifacts/m0_20261105_v2/cohort.json",
+  "exposure_ledger": "pipeline_v2/artifacts/m0_20261105_v2/exposure_ledger.json",
+  "gold_source": "data/task1_train_files_2026/clean_task1_train_labels_2026.json",
+  "query_order": [
+    "017984.txt",
+    "090579.txt",
+    "021095.txt",
+    "078522.txt",
+    "013909.txt"
+  ],
+  "counts": {
+    "total_dossiers": 20,
+    "train_gold_true": 10,
+    "train_gold_false": 10,
+    "ag_proposed_case_relation": {
+      "supported": 7,
+      "unknown": 1,
+      "similarity_only": 6,
+      "contradicted": 4,
+      "plausible": 2
+    }
+  },
+  "dossiers": [
+    {
+      "dossier_id": "d01_017984_082632",
+      "query_id": "017984.txt",
+      "query_source_hash": "1ac2b2ee4a735d8bf23021e0484e5a5ac0944e39a476c40f029332a658d0c295",
+      "candidate_id": "082632.txt",
+      "candidate_source_hash": "381e3c3c0d4496e2f5d61a785e3881d4767fc4246be581d67e1a5a4e7ba9d7da",
+      "source_need_id": "p000010",
+      "source_need_kind": "anchor",
+      "a_handle": "p000010",
+      "a_anchor_refs": [
+        "9"
+      ],
+      "retrieval_signals": [
+        "curated_case_bm25_rank_13",
+        "m5_historical_opened_head_only"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "017984.txt",
+          "source_hash": "1ac2b2ee4a735d8bf23021e0484e5a5ac0944e39a476c40f029332a658d0c295",
+          "span_bytes": [
+            3489,
+            4625
+          ],
+          "text": "[8]\r\nI am prepared to address the issues raised by both these decisions. If an extension of time is required in order to bring the issue of the visa officer's refusal to assess the application under the \"retired\" category before the court, I am satisfied that in the interest of justice, such an extension be granted:\r\n <FRAGMENT_SUPPRESSED>  (F.C.A.), at p. 116.\r\n[9]\r\nThat having been said, I shall now review the applicant's arguments that he was entitled to the benefit of those laws in existence at the time he filed his application; that SOR/91-433, the regulation revoking the \"retired\" category was of no force and effect on this application and finally that the respondents erred by \"blindly adhering to a directive from head office directing all retiree applicants not 55 years of age by August 3, 1991 to be refused\". They all fail for the reasons set out in\r\n <FRAGMENT_SUPPRESSED>  (T.D.), Court file No.T-1256-92 and\r\n <FRAGMENT_SUPPRESSED>  (T.D.), Court file No. T-700-92.\r\n[10]\r\nThe remaining issue raised in this application is whether or not the respondents erred in denying the applicant the benefit of an interview?",
+          "text_sha256": "814c1713dd8cdbbc5a2a8215f4e3ce114f5894a082f62013fa7c765ab34b80c4",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_8_10_occ0"
+          },
+          "ref": "0cd3e09db7f008fc2910be477a0c167e96138024c6965abec73b97f0abdd0e23",
+          "path": "data/task1_train_files_2026/cases/017984.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "082632.txt",
+          "source_hash": "381e3c3c0d4496e2f5d61a785e3881d4767fc4246be581d67e1a5a4e7ba9d7da",
+          "span_bytes": [
+            19,
+            830
+          ],
+          "text": "[1]\r\nRouleau, J.\r\n: The applicant seeks a writ of certiorari quashing the decision of a visa officer in Hong Kong rejecting her application for permanent residence under the \"retired persons\" category and an order in the nature of mandamus directing the respondents to process her application in accordance with the\r\nImmigration Act\r\n, R.S.C. 1985, c. I-2 (the\r\nAct\r\n) and the\r\nImmigration Regulations\r\n, 1978 SOR/78-172 (the\r\nRegulations\r\n) as they existed at the time her application was originally submitted.\r\n[2]\r\nAn application for permanent residence was submitted on December 31, 1990 under the \"retired persons\" category, notwithstanding the fact that the applicant would not turn 55 until March 29, 1992. The \"retired\" category was abolished by legislative amendment, effective midnight August 2, 1991.",
+          "text_sha256": "e438fedbf39f59c0a4b43317e75b4041be8333af4ee760c5912f47bdf34e1845",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_1_2_occ0"
+          },
+          "ref": "f2fac0ecd080d1aad2d89e93dc039bbc71169fec96ed15ca6293f8b458b828c4",
+          "path": "data/task1_train_files_2026/cases/082632.txt"
+        },
+        {
+          "case_id": "082632.txt",
+          "source_hash": "381e3c3c0d4496e2f5d61a785e3881d4767fc4246be581d67e1a5a4e7ba9d7da",
+          "span_bytes": [
+            5493,
+            7632
+          ],
+          "text": "[9]\r\nDealing first with the argument that the regulation revoking the \"retired\" category did little more than disenfranchise post August 3, 1991 applicants and did not apply retroactively to this application; I have not been persuaded that the Commission in Hong Kong gave, or acted upon, an incorrect interpretation of the law. The Governor-in-Council enacted SOR/91-433 pursuant to the authority granted him under s. 114(1) of the\r\nAct\r\n. SOR/91-433 was subsequently published in the\r\nCanada Gazette\r\non July 3, 1991. Subsection 114(3) of the\r\nAct\r\nprovides:\r\n\"(3) No regulation made under paragraph (1)(a), (b) or (c) shall come into force until thirty days after it has been published in the Canada Gazette, and the text of every regulation so made shall be laid before Parliament as soon as practicable.\"\r\nAccordingly, SOR/91-433 came into effect at 12:01 a.m. on August 3, 1991 and at that time the \"retired\" category ceased to exist; or it had been abolished as of midnight, August 2, 1991.\r\n[10]\r\nI am satisfied that SOR/91-433 does not provide for any retroactive application, however this is not the point in the present case. Subsection 2(1) of the\r\nRegulations\r\nwhich was revoked by SOR/91-433, defined a \"retired person\" as:\r\n\"'retired person' means an immigrant\r\nwho has attained at least fifty-five years of age\r\nand does not intend to seek or accept employment in Canada.\" (emphasis added)\r\nThe applicant was not a \"retired person\" as of midnight, August 2, 1991, nor on the date of filing her application. The \"age of the person concerned\" is the only absolute determinant on which an application under the former \"retired\" category could be assessed. The applicant was not entitled to have her application considered under this category until such time as she had attained the required age. The effect of SOR/91-433 was to eliminate her right to have her application considered under this category upon her subsequently attaining the age of 55. It cannot be said that the respondents retroactively applied this amendment; that would only have been the case had the applicant reached the age of 55 prior to August 3, 1991.",
+          "text_sha256": "df478bdbc2620c0a81645ad7dc6f496b423f1e2dcfa396b06cd266ea686e36a7",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_9_10_occ0"
+          },
+          "ref": "2abd79cdf3235c824fcbc4356ec4a39fa196596826060f1e0a084e9df6ee2b07",
+          "path": "data/task1_train_files_2026/cases/082632.txt"
+        }
+      ],
+      "missing_evidence": "Candidate [3]-[8] and [11]-end unread; sufficient here because [1]-[2] and [9]-[10] align directly with T-1256-92/T-700-92 SOR/91-433.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            0,
+            3489
+          ],
+          [
+            4625,
+            11125
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            0,
+            19
+          ],
+          [
+            830,
+            5493
+          ],
+          [
+            7632,
+            10191
+          ]
+        ]
+      },
+      "train_gold_noticed": true,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "supported",
+        "ag_proposed_passage_location": "pinpoint",
+        "ag_proposed_speaker": {
+          "role": "court",
+          "mode": "adopted_reasoning"
+        },
+        "rationale": "017984 [9] explicitly adopts the reasons in T-1256-92 / T-700-92 rejecting vested-right and SOR/91-433 arguments; 082632 [1],[9]-[10] is a companion Rouleau J. Hong Kong retired-person refusal applying SOR/91-433 and s. 114(3) on identical wording.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d02_017984_089381",
+      "query_id": "017984.txt",
+      "query_source_hash": "1ac2b2ee4a735d8bf23021e0484e5a5ac0944e39a476c40f029332a658d0c295",
+      "candidate_id": "089381.txt",
+      "candidate_source_hash": "034e224a83977f202f704d56398dd1e5f61192d6f7e6a009e8283de2d9a2b8e8",
+      "source_need_id": "p000016",
+      "source_need_kind": "anchor",
+      "a_handle": "p000016",
+      "a_anchor_refs": [
+        "15"
+      ],
+      "retrieval_signals": [
+        "curated_passage_bm25_lam_citation"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "017984.txt",
+          "source_hash": "1ac2b2ee4a735d8bf23021e0484e5a5ac0944e39a476c40f029332a658d0c295",
+          "span_bytes": [
+            7756,
+            9619
+          ],
+          "text": "[14]\r\nAccordingly, it was submitted that the respondents acted contrary to the law, the Minister's guidelines and they breached the duty of fairness owed to the applicant in denying him the benefit of an interview. It was also suggested that the visa officer's decision was made in a perverse and capricious manner, and was based on information filed fifteen months earlier without providing the applicant with the opportunity of updating this information; particularly because of the fact that he had genuinely retired from full-time employment in 1990.\r\n[15]\r\nAt the outset, the applicant's reliance on\r\nLam\r\nin support of his submission that the visa officer had no discretion to refuse an interview is erroneous. In response to the decision in\r\nLam\r\n, the Governor-in-Council amended the\r\nRegulations\r\nand the decision in\r\nLam\r\nwas set aside by the enactment of SOR/92-133 which came into force on February 20, 1992. This amendment allows a visa officer to reject an application on the basis of a paper review if it is obvious that the applicant does not meet the necessary criteria. This, in fact, was done in the present case. Having determined that the applicant did not qualify as a \"retired person\" at any time prior to the closing of the category, the visa officer determined, quite properly in my view, that the applicant did not qualify and that an interview was unnecessary.\r\n[16]\r\nThe guidelines do provide, that\r\nin exceptional circumstances\r\nthe Governor-in-Council may waive the age requirement with respect to an application under the retired category if, in the opinion of the visa officer, it is determined that such action is warranted. It is well-established that an interview is not an absolute requirement when a visa officer is considering an exercise of discretion under s. 114(2):\r\n <FRAGMENT_SUPPRESSED>  Admin. L.R.(2d) 59 (F.C.T.D.).",
+          "text_sha256": "19ea202e4281538aa392e7ea975e723f2b2d489d021c83007ef91d8e5b7853fb",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_14_16_occ0"
+          },
+          "ref": "e2d0e5779efbd90faf0c73d5cbcd5daa5ec44309cff8f727f75b4714d4c09bdf",
+          "path": "data/task1_train_files_2026/cases/017984.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "089381.txt",
+          "source_hash": "034e224a83977f202f704d56398dd1e5f61192d6f7e6a009e8283de2d9a2b8e8",
+          "span_bytes": [
+            0,
+            518
+          ],
+          "text": "[1]\r\nTeitlebaum, J.\r\n: This is an application for the issuance of a writ of certiorari quashing the decision made on June 17, 1991 by the Immigration Section of the Canadian Consulate General in Seattle, U.S.A. which rejected the application of the applicant for an immigrant visa; and for a writ of mandamus compelling the Minister of Employment and Immigration and the Secretary of State for External Affairs to reconsider the applicant's application for an immigrant visa in accordance with the statutory direction.",
+          "text_sha256": "34a437760358099d219295a51ab1421f3c100fe83b1d70a85438897c80e5d56e",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_1_1_occ0"
+          },
+          "ref": "5b656bd9a84bb92abfbaff52685e426023198d0f62ff4557ed79a1e51bf28fe1",
+          "path": "data/task1_train_files_2026/cases/089381.txt"
+        },
+        {
+          "case_id": "089381.txt",
+          "source_hash": "034e224a83977f202f704d56398dd1e5f61192d6f7e6a009e8283de2d9a2b8e8",
+          "span_bytes": [
+            15227,
+            16731
+          ],
+          "text": "[10]\r\nThe applicant submits that the regulatory scheme pursuant to which Parliament mandates the basis for immigration decisions is, for the present application, set out in s. 9(2) of the\r\nImmigration Act\r\n1976-1977, c. 52, s. 1, in ss. 8(2), 8(4) and 11(3) of the\r\nRegulations\r\nand in Schedule I of the\r\nRegulations\r\n.\r\n[11]\r\nCounsel for the applicant submits that the applicant was not granted an interview. The visa officer now states that he had determined that Mr. Lam would not qualify in any event and on that basis, counsel submits, the visa officer took away the applicant's right to an interview. Counsel submits that the\r\nImmigration Act\r\nprovides every person applying for a visa shall be assessed by visa officer and the\r\nRegulations\r\nprovide that a visa officer shall award units of assessment in accordance with Schedule I. Schedule I provides that, with respect to personal suitability, units of assessments shall be awarded on the basis of an interview and, in this case, the visa officer chose not to grant an interview. Counsel now states the visa officer's decision must now be quashed for his failure to grant the applicant an interview and that he must be compelled to grant the applicant an interview. Counsel submits that a visa officer does not make the rules, he is obligated to apply the rules. He cannot, counsel submits, decide not to grant the interview which Schedule I to the\r\nRegulations\r\nconcerning Factor 9 \"Personal Suitability\" states must be granted to an applicant.",
+          "text_sha256": "0bc39b05f14f4416f30537051044b87fe4185d6c2366735ce334095078cf61ce",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_10_11_occ0"
+          },
+          "ref": "52316c583f9460ff604704389911e7c48b40ef128933cf3d0584a1b5eb1c95fc",
+          "path": "data/task1_train_files_2026/cases/089381.txt"
+        }
+      ],
+      "missing_evidence": "Candidate [2]-[9] and [12]-end unread; [10]-[11] states the exact Lam interview rule later set aside by SOR/92-133.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            0,
+            7756
+          ],
+          [
+            9619,
+            11125
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            518,
+            15227
+          ],
+          [
+            16731,
+            31057
+          ]
+        ]
+      },
+      "train_gold_noticed": true,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "supported",
+        "ag_proposed_passage_location": "pinpoint",
+        "ag_proposed_speaker": {
+          "role": "court",
+          "mode": "own_reasoning"
+        },
+        "rationale": "017984 [15] explicitly cites 'Lam' as having been set aside by SOR/92-133 on visa-officer discretion to refuse without interview; 089381 [1],[10]-[11] is 'Mr. Lam' raising that exact Schedule I Factor 9 interview obligation.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d03_017984_021115",
+      "query_id": "017984.txt",
+      "query_source_hash": "1ac2b2ee4a735d8bf23021e0484e5a5ac0944e39a476c40f029332a658d0c295",
+      "candidate_id": "021115.txt",
+      "candidate_source_hash": "e8952bc8a71273b0658931e02553078ae39e8edc5ce538baa174d800d6cf8ea0",
+      "source_need_id": "p000002",
+      "source_need_kind": "anchor",
+      "a_handle": "p000002",
+      "a_anchor_refs": [],
+      "retrieval_signals": [
+        "m5_historical_head_span_diagnostic",
+        "curated_incomplete_context"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "017984.txt",
+          "source_hash": "1ac2b2ee4a735d8bf23021e0484e5a5ac0944e39a476c40f029332a658d0c295",
+          "span_bytes": [
+            19,
+            937
+          ],
+          "text": "[1]\r\nRouleau, J.\r\n: The applicant seeks a writ of certiorari quashing the October 29, 1992 decision of respondents refusing his request that he be granted an interview with respect to his application for permanent residence in Canada, and an order in the nature of mandamus directing the respondents to reconsider and process his application under the \"retired persons\" category in accordance with the\r\nImmigration Act\r\n, R.S.C. 1985, c. I-2 (the\r\nAct\r\n) and the\r\nImmigration Regulations\r\n, 1978 SOR/78-172 (the\r\nRegulations\r\n) as they existed at the time he filed his application.\r\n[2]\r\nThe applicant applied for permanent residence in Canada on December 30, 1990 under the \"retired persons\" category notwithstanding the fact that he would not turn 55 years of age until January 9, 1992. As of midnight, August 2, 1991, the retirement provisions of the\r\nRegulations\r\nwere revoked by legislative amendment, SOR/91-433.",
+          "text_sha256": "e80cf022c51e30d2435e3a40aa5198ea50021487ef8db63e9042ec03bff5b0c7",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_1_2_occ0"
+          },
+          "ref": "b0532cb27fe6ab683a4819d811dc4ceb4fecc5778adf7a0f5a7edeb80fa8e133",
+          "path": "data/task1_train_files_2026/cases/017984.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "021115.txt",
+          "source_hash": "e8952bc8a71273b0658931e02553078ae39e8edc5ce538baa174d800d6cf8ea0",
+          "span_bytes": [
+            0,
+            776
+          ],
+          "text": "[1]\r\nJerome, A.C.J.\r\n: This is an application for an order by way of certiorari quashing the decision of the respondents refusing the applicant's request for permanent residence in Canada, and for a writ of mandamus directing that:\r\n\"(a) The respondents consider and process the applicant's request for permanent residence in Canada in accordance with the Immigration Act and Immigration Regulations.\r\n\"(b) The respondents determine in accordance with the law, whether it would be contrary to the said Immigration Act and Immigration Regulations to grant landing to the applicant.\"\r\n[2]\r\nThis matter came on for hearing at Toronto, Ontario, on December 18, 1989. At that time I indicated that I would take the matter under reserve, and that these written reasons would follow.",
+          "text_sha256": "e57ad69bd803aeb064fcb69ee2d9553620db57ccb712996aa30748c79c21849f",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_1_2_occ0"
+          },
+          "ref": "23e874fa210ddcd63f1219984e71bca574a4487c6db6e30a957d08c82909fe30",
+          "path": "data/task1_train_files_2026/cases/021115.txt"
+        }
+      ],
+      "missing_evidence": "Intentional incomplete-context example matching M5 [1]-[3] opening failure: query analysis/citations [8]-[16] and candidate standard-of-review [14]-[16] are unread.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            0,
+            19
+          ],
+          [
+            937,
+            11125
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            776,
+            19858
+          ]
+        ]
+      },
+      "train_gold_noticed": true,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "unknown",
+        "ag_proposed_passage_location": "unresolved",
+        "ag_proposed_speaker": {
+          "role": "unknown",
+          "mode": "unknown"
+        },
+        "rationale": "Both excerpts only contain introductory facts/prayers ([1]-[2]); neither shows any citation marker in A nor any legal principle in B, so A->B reliance cannot be verified or refuted from current spans.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d04_017984_012280",
+      "query_id": "017984.txt",
+      "query_source_hash": "1ac2b2ee4a735d8bf23021e0484e5a5ac0944e39a476c40f029332a658d0c295",
+      "candidate_id": "012280.txt",
+      "candidate_source_hash": "238fbcb8b2d5fd9c2133fd41fe2bb215a36d4939dbb2d9d79efb2c251f23bf02",
+      "source_need_id": "p000009",
+      "source_need_kind": "anchor",
+      "a_handle": "p000009",
+      "a_anchor_refs": [
+        "8"
+      ],
+      "retrieval_signals": [
+        "curated_hard_non_gold_bm25_top1_p000009"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "017984.txt",
+          "source_hash": "1ac2b2ee4a735d8bf23021e0484e5a5ac0944e39a476c40f029332a658d0c295",
+          "span_bytes": [
+            2872,
+            4477
+          ],
+          "text": "[7]\r\nAt the outset, counsel on behalf of the respondents moved that the application be dismissed on the grounds that it was initiated on December 8, 1992, nine months after he was first advised that his application had been refused; this, contrary to s. 18.1(2) of the\r\nFederal Court Act\r\n, R.S.C. 1985, c. F-7; no extension of time for commencing the application had been sought. In the alternative, it was submitted that, if I should decide not to accede to the motion, the applicant should only be entitled to challenge the decision of October 29, 1992; that there was no legal requirement to grant an interview.\r\n[8]\r\nI am prepared to address the issues raised by both these decisions. If an extension of time is required in order to bring the issue of the visa officer's refusal to assess the application under the \"retired\" category before the court, I am satisfied that in the interest of justice, such an extension be granted:\r\n <FRAGMENT_SUPPRESSED>  (F.C.A.), at p. 116.\r\n[9]\r\nThat having been said, I shall now review the applicant's arguments that he was entitled to the benefit of those laws in existence at the time he filed his application; that SOR/91-433, the regulation revoking the \"retired\" category was of no force and effect on this application and finally that the respondents erred by \"blindly adhering to a directive from head office directing all retiree applicants not 55 years of age by August 3, 1991 to be refused\". They all fail for the reasons set out in\r\n <FRAGMENT_SUPPRESSED>  (T.D.), Court file No.T-1256-92 and\r\n <FRAGMENT_SUPPRESSED>  (T.D.), Court file No. T-700-92.",
+          "text_sha256": "4e12e1d4f0bca06920e2b5bb6cd9e256ffc9b732e2305e29f98c21f83163360d",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_7_9_occ0"
+          },
+          "ref": "4ed1f403952550f731ca6f60bccd5a79f7b699bc6650888e0556097e4ceade75",
+          "path": "data/task1_train_files_2026/cases/017984.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "012280.txt",
+          "source_hash": "238fbcb8b2d5fd9c2133fd41fe2bb215a36d4939dbb2d9d79efb2c251f23bf02",
+          "span_bytes": [
+            0,
+            698
+          ],
+          "text": "  <FRAGMENT_SUPPRESSED>   <FRAGMENT_SUPPRESSED>  \r\n \r\n Toys R  <FRAGMENT_SUPPRESSED>  (TD)  <FRAGMENT_SUPPRESSED>  \r\n MLB headnote and full text  <FRAGMENT_SUPPRESSED>  \r\n Toys \"R\" Us (Canada) Ltd. and  <FRAGMENT_SUPPRESSED>  28, 1993.  <FRAGMENT_SUPPRESSED>  \r\n Summary: \r\n \r\n The applicant filed an opposition to the registration of the respondent's trademark on the ground of the likelihood of confusion between their two marks. The Registrar of Trademarks rejected the opposition. The applicant applied for an extension of time to appeal.  <FRAGMENT_SUPPRESSED>  \r\n The Federal Court of Canada, Trial Division, allowed the application.  <FRAGMENT_SUPPRESSED>  \r\n Administrative Law - Topic 6110",
+          "text_sha256": "1e4c19b431e5ff5ef8575576d564b123e90522eb116b1e7560e1ddb2eb8ea68a",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "case_header"
+          },
+          "ref": "3dafa13d066cd4984ccbb10e66171f9fc62726e01ea7cb0a6f598918201ef246",
+          "path": "data/task1_train_files_2026/cases/012280.txt"
+        },
+        {
+          "case_id": "012280.txt",
+          "source_hash": "238fbcb8b2d5fd9c2133fd41fe2bb215a36d4939dbb2d9d79efb2c251f23bf02",
+          "span_bytes": [
+            15828,
+            18189
+          ],
+          "text": " [22] \r\n  The appellants have filed a Book of Authorities. In the case of  \r\n  <FRAGMENT_SUPPRESSED>  (F.C.T.D.) a case involving the  \r\n Income Tax Act \r\n  and where the issue was, as in the present case, the request for an extension of time to file an appeal, Smith, D.J., states, at pp. 5136, 5137 and 5138, what he considers must be shown before an extension of time will be granted:  <FRAGMENT_SUPPRESSED>  \r\n \"(Power to grant extension)  <FRAGMENT_SUPPRESSED>  \r\n \"The power of the court to grant an extension of time to appeal is discretionary. There are no rigid rules for determining when the extension should be granted. The decision is always to be made on the circumstances of the particular case, but there are guides to assist the court in reaching the right decision. Thus in a number of cases it has been stated  \r\n that the fundamental principle is to see that justice is done \r\n .  <FRAGMENT_SUPPRESSED>  \r\n \"In relation to the question of bona fides of the applicant for an extension of time to appeal the courts have frequently stated that  \r\n the applicant must show a bona fide intention to appeal \r\n  while the right of appeal existed.  <FRAGMENT_SUPPRESSED>  \r\n \"So far as the merits of an application for an extension of time to appeal are concerned,  \r\n it must be at least arguable \r\n  that the judgment appealed from is wrong.\" (Underlining is mine)  <FRAGMENT_SUPPRESSED>  \r\n [23] \r\n  In the case of  \r\n  <FRAGMENT_SUPPRESSED>  (Ex. C.), wherein the respondent (applicant) sought an order under s. 82 of the  \r\n Exchequer Court Act \r\n , R.S.C. 1952, c. 98, allowing it an extension of time to appeal to the Supreme Court of Canada, a decision pronounced September 20, 1967, President Jackett states what must be shown before such an application may be granted. At pp. 249 and 250, he states:  <FRAGMENT_SUPPRESSED>  \r\n \"Section 82 of the  \r\n Exchequer Court Act \r\n , R.S.C. 1952, c. 98, requires that an appeal from a final judgment of this court to the Supreme Court of Canada be brought by serving and filing a notice of appeal and by depositing $50 by way of security for costs 'within 60 days ... from the signing or entry or pronouncing of the judgment appeal from' or 'within such further time as a judge of the Exchequer Court ... may either before or after the expiry of the said 60 days fix or allow'. <FRAGMENT_SUPPRESSED>",
+          "text_sha256": "9790776b0f001375fd296c9028f89c3be5db8177ff527465f934ba8536db458d",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_22_23_occ0"
+          },
+          "ref": "5f7561f0c82a07eaf95ef45df054a370e700bc74b25957f7a00f2e9060d82f8e",
+          "path": "data/task1_train_files_2026/cases/012280.txt"
+        }
+      ],
+      "missing_evidence": "Candidate [1]-[21] and [24]-end unread; headnote + [22]-[23] clearly show trademark extension of time unrelated to 017984.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            0,
+            2872
+          ],
+          [
+            4477,
+            11125
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            698,
+            15828
+          ],
+          [
+            18189,
+            25937
+          ]
+        ]
+      },
+      "train_gold_noticed": false,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "similarity_only",
+        "ag_proposed_passage_location": "pinpoint",
+        "ag_proposed_speaker": {
+          "role": "court",
+          "mode": "own_reasoning"
+        },
+        "rationale": "Both excerpts mention discretionary extension of time, but 017984 [8] applies Federal Court Act s. 18.1(2) on an immigration refusal while 012280 is Toys 'R' Us trademark appeal citing Income Tax / Exchequer Court Act.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d05_017984_041470",
+      "query_id": "017984.txt",
+      "query_source_hash": "1ac2b2ee4a735d8bf23021e0484e5a5ac0944e39a476c40f029332a658d0c295",
+      "candidate_id": "041470.txt",
+      "candidate_source_hash": "dc585760168cb80c28dd5522560fa7716fe9a3f679e10a0c1404d3827b2fc251",
+      "source_need_id": "p000014",
+      "source_need_kind": "anchor",
+      "a_handle": "p000014",
+      "a_anchor_refs": [
+        "13"
+      ],
+      "retrieval_signals": [
+        "curated_hard_non_gold_same_statute_s114"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "017984.txt",
+          "source_hash": "1ac2b2ee4a735d8bf23021e0484e5a5ac0944e39a476c40f029332a658d0c295",
+          "span_bytes": [
+            6044,
+            8310
+          ],
+          "text": "[12]\r\nCounsel for the applicant submitted that this assessment is subject to the rules of procedural fairness and that it should be carried out in a manner that is fair and responsive to the\r\nRegulations\r\n:\r\n <FRAGMENT_SUPPRESSED>  Imm. L.R.(2d) 222 (F.C.T.D.), and\r\n <FRAGMENT_SUPPRESSED>  Imm. L.R.(2d) 48 (F.C.T.D.). He then went on to suggest that the criteria set out in regulation 8(1)(e), could only be properly and lawfully assessed during a personal interview:\r\n <FRAGMENT_SUPPRESSED>  Imm. L.R.(2d) 275 (F.C.T.D.).\r\n[13]\r\nI was then referred to the ministerial guidelines as they used to appear in the\r\nImmigration Manual\r\n, volume 1, Selection and Control, c. 4, Independent Immigration, in particular para. 4.23(6) which reads:\r\n\"6)\r\nGovernor-in-Council Request\r\n\"a) Because each case is unique and needs to be carefully judged on its individual merits, all retiree applicants 55 years of age or over should be interviewed personally unless it is clearly evident that an applicant lacks sufficient financial means to retire in Canada. Although the\r\nRegulations\r\nstipulate that the age factor as being the only absolute determinant on which decisions are to be reached in the case of retired persons,\r\nthere may be the occasional situation involving individuals who have legitimately and genuinely retired\r\nor intend doing so before reaching age fifty-five.\r\nOfficers should bear this in mind and where circumstances warrant\r\n, interviews should be extended to such persons as well. While discretion cannot be used to overcome the age factor,\r\nofficers may put such cases forward for Governor-in-Council consideration where they feel the situation merits such exceptional action\r\n.\" (emphasis added)\r\n[14]\r\nAccordingly, it was submitted that the respondents acted contrary to the law, the Minister's guidelines and they breached the duty of fairness owed to the applicant in denying him the benefit of an interview. It was also suggested that the visa officer's decision was made in a perverse and capricious manner, and was based on information filed fifteen months earlier without providing the applicant with the opportunity of updating this information; particularly because of the fact that he had genuinely retired from full-time employment in 1990.",
+          "text_sha256": "bf985995d20b2ee8fbcebe12f9278d27150b0e3b37f90eb6043c52e79fb36561",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_12_14_occ0"
+          },
+          "ref": "e2d69c740aaa3d0db45baadd676a3645f3e294e1f275cd14eb2dd7b051f103e2",
+          "path": "data/task1_train_files_2026/cases/017984.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "041470.txt",
+          "source_hash": "dc585760168cb80c28dd5522560fa7716fe9a3f679e10a0c1404d3827b2fc251",
+          "span_bytes": [
+            0,
+            740
+          ],
+          "text": " \r\n \r\n \r\n \r\n \r\n \r\n \r\n \r\n  <FRAGMENT_SUPPRESSED>  (TD) \r\n \r\n \r\n \r\n MLB headnote and full text \r\n \r\n \r\n \r\n  <FRAGMENT_SUPPRESSED>  \r\n January 30, 1991. \r\n \r\n \r\n \r\n Summary: \r\n \r\n Vidal and Dadwah, both members of the Refugee Claims Backlog, applied for permanent residence in Canada from within the country. They sought an exemption from the requirement that they apply for residence outside the country under s. 114(2) of the Immigration Act on humanitarian and compassionate grounds or for reasons of public policy. Immigration officials determined that neither alien had sufficient grounds to justify an exemption. The aliens applied to quash the immigration official's decision and sought orders compelling reconsideration of their cases.",
+          "text_sha256": "f33ba4a098fba08b8a0079997672b8897bdfb8b53e8b8d3c4f0ea12a3081af86",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "case_header"
+          },
+          "ref": "c47b12d5ef5a9bdb02cd9568368848c06cdcd1e0e85d17f768f3d1b86f92d27d",
+          "path": "data/task1_train_files_2026/cases/041470.txt"
+        },
+        {
+          "case_id": "041470.txt",
+          "source_hash": "dc585760168cb80c28dd5522560fa7716fe9a3f679e10a0c1404d3827b2fc251",
+          "span_bytes": [
+            13517,
+            15403
+          ],
+          "text": " \r\n \r\n \r\n [8] \r\n  There are a few basic propositions which are, in my view, self-evident and which should be kept in mind in dealing with these issues. \r\n \r\n \r\n \r\n (1) In s. 114(2) Parliament has authorized the Governor-in-Council to make exceptions to the rules found in the Act and in the Regulations. There is therefore nothing inconsistent with the Act in the Governor-in-Council creating such exceptions by regulation. \r\n \r\n \r\n \r\n (2) The exceptions so made are for the benefit of those in whose favour they are made and do not detract from the normal application of the general rules to all others. Those who complain that they have not been made the beneficiary of a regulation adopted under s. 114(2) are in effect complaining that they have not received a special benefit. \r\n \r\n \r\n \r\n (3) The discretion conferred under s. 114(2) is conferred on the Governor-in-Council, not on the immigration officer who conducts the interview. The latter reports to the Minister with a recommendation [see footnote 3]. By the normal processes of cabinet government the Minister of Employment and Immigration in turn would review the report and recommendation and, if in agreement, make a recommendation to the Governor-in-Council for the exercise of his discretion under subsection 114(2) [see footnote 4]. \r\n \r\n \r\n \r\n (4) I can see nothing in the law or the evidence to suggest that either the Minister or the Governor-in-Council is precluded from exercising her or his discretion in favour of a claimant where special submissions are made on his behalf directly to the Minister or the Governor-in-Council either in the absence of any recommendation from an immigration officer or despite a negative decision of the immigration officer. It is recognized, of course, that normally action is not taken under s. 114(2) in the absence of a favourable recommendation from an immigration officer.",
+          "text_sha256": "4ec9b101117b162807ebfc78ddf6ecfb9211a3eb663344603fa73a8d2e8520ee",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_8_8_occ0_truncated"
+          },
+          "ref": "c9500e8111b7fdefa71b25fdbe76220fa87556a703599876fd9502836e45b532",
+          "path": "data/task1_train_files_2026/cases/041470.txt"
+        }
+      ],
+      "missing_evidence": "Candidate [1]-[7], [9]-end and tail of [8] beyond 2200 bytes unread; sufficient to distinguish Vidal/Dadwah backlog s.114(2) H&C propositions from para 4.23(6) retired-category guidelines.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            0,
+            6044
+          ],
+          [
+            8310,
+            11125
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            740,
+            13517
+          ],
+          [
+            15403,
+            55326
+          ]
+        ]
+      },
+      "train_gold_noticed": false,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "similarity_only",
+        "ag_proposed_passage_location": "bounded",
+        "ag_proposed_speaker": {
+          "role": "court",
+          "mode": "own_reasoning"
+        },
+        "rationale": "Same statutory family (Immigration Act s. 114(2) ministerial discretion/guidelines), but 017984 [13] addresses retired-category para. 4.23(6) waiver whereas 041470 addresses Vidal/Dadwah Refugee Claims Backlog H&C exemptions with no citation link.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d06_090579_025362",
+      "query_id": "090579.txt",
+      "query_source_hash": "34a5cc806475dd32463c23db9f3f6f59e4c695a5ca3266b1823f7976ae4a51c1",
+      "candidate_id": "025362.txt",
+      "candidate_source_hash": "56e095b9b1489c86fa4c2f86f74e2fca9e91a5e159e01b38281d3e192274c357",
+      "source_need_id": "p000031",
+      "source_need_kind": "anchor",
+      "a_handle": "p000031",
+      "a_anchor_refs": [
+        "10",
+        "11"
+      ],
+      "retrieval_signals": [
+        "curated_passage_bm25_rank_1_p000031"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "090579.txt",
+          "source_hash": "34a5cc806475dd32463c23db9f3f6f59e4c695a5ca3266b1823f7976ae4a51c1",
+          "span_bytes": [
+            10628,
+            12723
+          ],
+          "text": "[9]\r\nCounsel for the applicant responded that, in a judicial review, the situation should be assessed at the time the application was submitted and that events that occurred after the decision under review ought not be taken into account. On the date of the decision as well as the date on which the current application for judicial review was submitted, the applicant's hands were clean.\r\n[10]\r\nI agree with the respondent. The Court, in a similar case, dismissed the application for judicial review in\r\n <FRAGMENT_SUPPRESSED> . Recalling the old adage ''he who has committed Iniquity ... shall not have Equity'' (\r\n <FRAGMENT_SUPPRESSED>  applicant is adamantly seeking judicial review, her conduct is relevant and must be beyond reproach''. When a person who is applying for judicial review of an administrative decision does not have clean hands, ''this in itself warrants the dismissal of the application for judicial review''. There is nothing in Justice Teitelbaum's reasons that would lead one to believe that the applicant in that case had gone into hiding before the decision for which she was seeking judicial review was rendered.\r\n[11]\r\nIn fact, the applicant's conduct\r\nmust\r\nbe assessed in light of the clean hands doctrine at the moment when the application for judicial review is before the Court. The application of the doctrine flows from the Court's discretionary power, and not from that of an administrative decision-maker.  <FRAGMENT_SUPPRESSED> , at paragraph 30, Chief Justice Lamer explained that when a person submits an application for judicial review, it\r\n\"does not mean, however, that they have a right to require the court to undertake judicial review. There is a long-standing general principle that the relief which a court may grant by way of judicial review is, in essence, discretionary. This principle flows from the fact that the prerogative writs are extraordinary remedies. The extraordinary and discretionary nature of the prerogative writs has been subsumed within the provisions for judicial review set out in s. 18.1 of the\r\nFederal Court Act\r\n. . . .\"",
+          "text_sha256": "8e817e830791cc0d917e491f28134362923b5cb9b841aa15f1afdcb0916c7b56",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_9_11_occ1"
+          },
+          "ref": "257ff4398400d1ea68663c3bbe49424a5b28c034c0e45e61ff0e5200a482c459",
+          "path": "data/task1_train_files_2026/cases/090579.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "025362.txt",
+          "source_hash": "56e095b9b1489c86fa4c2f86f74e2fca9e91a5e159e01b38281d3e192274c357",
+          "span_bytes": [
+            0,
+            623
+          ],
+          "text": " <FRAGMENT_SUPPRESSED>  (FC)\r\nMLB unedited judgment\r\n[English language version follows French language version]\r\n[La version anglaise vient à la suite de la version française]\r\nÉdith  <FRAGMENT_SUPPRESSED>  FC 1475)\r\n <FRAGMENT_SUPPRESSED> \r\nFederal Court\r\nTeitelbaum, J.\r\nOctober 31, 2005.\r\nCounsel:\r\nSébastien Dubois, for the plaintiff;\r\nIsabelle Brochu, for the defendant.\r\nSolicitors of Record:\r\nSaint-Pierre Grenier, s.e.n.c., Montreal, Quebec, for the plaintiff;\r\nJohn H. Sims, Deputy Attorney General of Canada, Ottawa, Ontario, for the defendant.\r\nSummary:\r\nThis case is unedited, therefore contains no summary.",
+          "text_sha256": "6e976c3b55da279dba6c6296ebc0f1a1d8989226997a161b20d42cd33bd88372",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "case_header"
+          },
+          "ref": "52ac7b4fe0efd55f0cdb5a48a1fad2d75dacdd08fdead0e2ccbaa74902d7c17f",
+          "path": "data/task1_train_files_2026/cases/025362.txt"
+        },
+        {
+          "case_id": "025362.txt",
+          "source_hash": "56e095b9b1489c86fa4c2f86f74e2fca9e91a5e159e01b38281d3e192274c357",
+          "span_bytes": [
+            55160,
+            56610
+          ],
+          "text": "[55]\r\nIn <FRAGMENT_SUPPRESSED> , Blais, J., made the following remarks at paragraph 16:\r\n\"[TRANSLATION] Further, the applicant does not have clean hands, since he lied to the officer. This reason in itself would justify the dismissal of the application for judicial review:\r\n'When an applicant applies to this Court for a discretionary order, as is the case here, his conduct must be beyond reproach (\r\n <FRAGMENT_SUPPRESSED>  (T.D.) (QL)) ...\r\nClearly, the applicant did not come to Court with clean hands, and for this reason alone it is proper for the Court to dismiss the application for judicial review at bar. The Court is not prepared to accept that a refugee claimant who has fabricated a story on the advice of a former representative can seek a new hearing before a panel of different members simply on the basis that he has been badly advised by the person. The applicant cannot profit here from his own turpitude. It must be borne in mind that the applicant has taken an oath to tell the complete truth. He must accordingly bear full responsibility for any perjury he may have committed before the panel.' (\r\n <FRAGMENT_SUPPRESSED>  [2003] F.C.J. No. 1714, at paragraphs 17 and 19)\"\r\n[56]\r\nSince the applicant is adamantly seeking judicial review, her conduct is relevant and must be beyond reproach. That is not the case. According to the clean hand doctrine, this in itself warrants the dismissal of the application for judicial review.",
+          "text_sha256": "a99e7444f890af264f399ca7d458db19b5dc8929e7c08d599cdab0a846c4d4e2",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_55_56_occ1"
+          },
+          "ref": "c37f8fbd46bf5b475bd98297a7e33f4d919cffa918471fcda85a95f1d3ed907d",
+          "path": "data/task1_train_files_2026/cases/025362.txt"
+        }
+      ],
+      "missing_evidence": "Query French half & other EN paragraphs unread; candidate [1]-[54] and [57]-end unread; exact clean-hands passage verified.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            0,
+            10628
+          ],
+          [
+            12723,
+            15522
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            623,
+            55160
+          ],
+          [
+            56610,
+            60456
+          ]
+        ]
+      },
+      "train_gold_noticed": true,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "supported",
+        "ag_proposed_passage_location": "pinpoint",
+        "ag_proposed_speaker": {
+          "role": "court",
+          "mode": "own_reasoning"
+        },
+        "rationale": "090579 [10] explicitly cites Justice Teitelbaum's reasons and quotes 'applicant is adamantly seeking judicial review, her conduct is relevant and must be beyond reproach'; 025362 (Teitelbaum, J., 2005 FC 1475) [55]-[56] contains that exact holding verbatim.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d07_090579_015355",
+      "query_id": "090579.txt",
+      "query_source_hash": "34a5cc806475dd32463c23db9f3f6f59e4c695a5ca3266b1823f7976ae4a51c1",
+      "candidate_id": "015355.txt",
+      "candidate_source_hash": "e187f1db0cb6ffc735d24ac819c4607c417a63ace10f9becd6c99203da0d281f",
+      "source_need_id": "p000031_head",
+      "source_need_kind": "anchor",
+      "a_handle": "p000031_head",
+      "a_anchor_refs": [
+        "10",
+        "11"
+      ],
+      "retrieval_signals": [
+        "curated_hard_non_gold_same_judge_same_day",
+        "m5_historical_opened"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "090579.txt",
+          "source_hash": "34a5cc806475dd32463c23db9f3f6f59e4c695a5ca3266b1823f7976ae4a51c1",
+          "span_bytes": [
+            0,
+            491
+          ],
+          "text": " <FRAGMENT_SUPPRESSED>  FC 569)\r\n <FRAGMENT_SUPPRESSED> \r\nFederal Court\r\nPinard, J.\r\nJune 1, 2010.\r\nCounsel:\r\nMichel Le Brun, for the applicant;\r\nMireille-Anne Rainville, for the respondent.\r\nSolicitors of Record:\r\nMichel Le Brun, Lasalle, Quebec, for the applicant;\r\nMyles J. Kirvan, Deputy Attorney General of Canada, Ottawa, Ontario,  for the respondent.\r\nSummary:\r\nThis case is unedited, therefore contains no summary. Any footnotes found in this case will appear below end of document.",
+          "text_sha256": "822a62a8d9fa8e04205289654be8f1749918f20314f1717b2bd86521da3f5295",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "case_header"
+          },
+          "ref": "dd68dcc672016567e364cabcb303696c74e6d569c46b65b7d59146e4ea3707c4",
+          "path": "data/task1_train_files_2026/cases/090579.txt"
+        },
+        {
+          "case_id": "090579.txt",
+          "source_hash": "34a5cc806475dd32463c23db9f3f6f59e4c695a5ca3266b1823f7976ae4a51c1",
+          "span_bytes": [
+            10628,
+            12723
+          ],
+          "text": "[9]\r\nCounsel for the applicant responded that, in a judicial review, the situation should be assessed at the time the application was submitted and that events that occurred after the decision under review ought not be taken into account. On the date of the decision as well as the date on which the current application for judicial review was submitted, the applicant's hands were clean.\r\n[10]\r\nI agree with the respondent. The Court, in a similar case, dismissed the application for judicial review in\r\n <FRAGMENT_SUPPRESSED> . Recalling the old adage ''he who has committed Iniquity ... shall not have Equity'' (\r\n <FRAGMENT_SUPPRESSED>  applicant is adamantly seeking judicial review, her conduct is relevant and must be beyond reproach''. When a person who is applying for judicial review of an administrative decision does not have clean hands, ''this in itself warrants the dismissal of the application for judicial review''. There is nothing in Justice Teitelbaum's reasons that would lead one to believe that the applicant in that case had gone into hiding before the decision for which she was seeking judicial review was rendered.\r\n[11]\r\nIn fact, the applicant's conduct\r\nmust\r\nbe assessed in light of the clean hands doctrine at the moment when the application for judicial review is before the Court. The application of the doctrine flows from the Court's discretionary power, and not from that of an administrative decision-maker.  <FRAGMENT_SUPPRESSED> , at paragraph 30, Chief Justice Lamer explained that when a person submits an application for judicial review, it\r\n\"does not mean, however, that they have a right to require the court to undertake judicial review. There is a long-standing general principle that the relief which a court may grant by way of judicial review is, in essence, discretionary. This principle flows from the fact that the prerogative writs are extraordinary remedies. The extraordinary and discretionary nature of the prerogative writs has been subsumed within the provisions for judicial review set out in s. 18.1 of the\r\nFederal Court Act\r\n. . . .\"",
+          "text_sha256": "8e817e830791cc0d917e491f28134362923b5cb9b841aa15f1afdcb0916c7b56",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_9_11_occ1"
+          },
+          "ref": "257ff4398400d1ea68663c3bbe49424a5b28c034c0e45e61ff0e5200a482c459",
+          "path": "data/task1_train_files_2026/cases/090579.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "015355.txt",
+          "source_hash": "e187f1db0cb6ffc735d24ac819c4607c417a63ace10f9becd6c99203da0d281f",
+          "span_bytes": [
+            0,
+            588
+          ],
+          "text": " <FRAGMENT_SUPPRESSED>  (FC)\r\nMLB unedited judgment\r\n[English language version follows French language version]\r\n[La version anglaise vient à la suite de la version française]\r\nGuadalupe Herrera Rivera, Karla Esperanza Renteria  <FRAGMENT_SUPPRESSED>  FC 570)\r\n <FRAGMENT_SUPPRESSED> \r\nFederal Court\r\nPinard, J.\r\nJune 1, 2010.\r\nCounsel:\r\nRachel Benaroch, for the applicants;\r\nYaël Levy, for the respondent.\r\nSolicitors of Record:\r\nRachel Benaroch, Montreal, Quebec, for the applicants;\r\nMyles J. Kirvan, Deputy Attorney General of Canada, Ottawa, Ontario, for the respondent.\r\nSummary:",
+          "text_sha256": "4d3ad8119c2573d085fa56ef0ef5a4bfb0a064f578a267e534999f3ac2ecc277",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "case_header"
+          },
+          "ref": "44623b8c72898207b3b506d8dcb661313d4b5cd8759c2247a7ea62ce5286ebc7",
+          "path": "data/task1_train_files_2026/cases/015355.txt"
+        },
+        {
+          "case_id": "015355.txt",
+          "source_hash": "e187f1db0cb6ffc735d24ac819c4607c417a63ace10f9becd6c99203da0d281f",
+          "span_bytes": [
+            21893,
+            22825
+          ],
+          "text": "[17]\r\nIn this regard, I cannot accept any of the applicants' arguments.\r\n[18]\r\nFirst, I agree with the respondent that the officer's error regarding the applicants' place of residence prior to their departure is not determinative. As the Supreme Court explained in\r\n <FRAGMENT_SUPPRESSED>  at paragraph 56, an unreasonable finding made by an administrative decision-maker does not render his or her decision unreasonable in itself if ''the reasons, taken as a whole, are tenable as support for the decision''. In my view, that is the case here. The officer was of the view that the applicants could move to another part of the Federal District than the one they were living in before they left for Canada. a fortiorari, if they had been living in a neighbouring city beforehand, they could move to the Federal District itself and benefit from the protection of its more advanced laws and regulations, and live in relative anonymity.",
+          "text_sha256": "19642fc37a0090c53f414d83c59ffa91ce7d2886575a47cd8eeaab1b2c16dc76",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_17_18_occ1"
+          },
+          "ref": "0442716ea49f1e54352a5e10bf3e7765b0515d776eb1422af7388d75766f0d6e",
+          "path": "data/task1_train_files_2026/cases/015355.txt"
+        }
+      ],
+      "missing_evidence": "Candidate [1]-[16] and [19]-end unread; [17]-[18] addresses IFA in Mexico rather than clean hands.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            491,
+            10628
+          ],
+          [
+            12723,
+            15522
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            588,
+            21893
+          ],
+          [
+            22825,
+            26912
+          ]
+        ]
+      },
+      "train_gold_noticed": false,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "similarity_only",
+        "ag_proposed_passage_location": "pinpoint",
+        "ag_proposed_speaker": {
+          "role": "court",
+          "mode": "own_reasoning"
+        },
+        "rationale": "Hard retrieval trap: both 090579 (2010 FC 569) and 015355 (2010 FC 570) are bilingual Federal Court decisions by Pinard J. issued on June 1, 2010, but 015355 [17]-[18] addresses IFA/H&C risk rather than clean hands or Teitelbaum J.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d08_090579_052271",
+      "query_id": "090579.txt",
+      "query_source_hash": "34a5cc806475dd32463c23db9f3f6f59e4c695a5ca3266b1823f7976ae4a51c1",
+      "candidate_id": "052271.txt",
+      "candidate_source_hash": "ed4a4eb89c84384a1c0143429678291489815c9eae81c9dc0c8c27c09297287a",
+      "source_need_id": "p000031_head",
+      "source_need_kind": "anchor",
+      "a_handle": "p000031_head",
+      "a_anchor_refs": [
+        "10",
+        "11"
+      ],
+      "retrieval_signals": [
+        "curated_hard_non_gold_clean_hands_post_dated"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "090579.txt",
+          "source_hash": "34a5cc806475dd32463c23db9f3f6f59e4c695a5ca3266b1823f7976ae4a51c1",
+          "span_bytes": [
+            0,
+            491
+          ],
+          "text": " <FRAGMENT_SUPPRESSED>  FC 569)\r\n <FRAGMENT_SUPPRESSED> \r\nFederal Court\r\nPinard, J.\r\nJune 1, 2010.\r\nCounsel:\r\nMichel Le Brun, for the applicant;\r\nMireille-Anne Rainville, for the respondent.\r\nSolicitors of Record:\r\nMichel Le Brun, Lasalle, Quebec, for the applicant;\r\nMyles J. Kirvan, Deputy Attorney General of Canada, Ottawa, Ontario,  for the respondent.\r\nSummary:\r\nThis case is unedited, therefore contains no summary. Any footnotes found in this case will appear below end of document.",
+          "text_sha256": "822a62a8d9fa8e04205289654be8f1749918f20314f1717b2bd86521da3f5295",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "case_header"
+          },
+          "ref": "dd68dcc672016567e364cabcb303696c74e6d569c46b65b7d59146e4ea3707c4",
+          "path": "data/task1_train_files_2026/cases/090579.txt"
+        },
+        {
+          "case_id": "090579.txt",
+          "source_hash": "34a5cc806475dd32463c23db9f3f6f59e4c695a5ca3266b1823f7976ae4a51c1",
+          "span_bytes": [
+            10628,
+            12723
+          ],
+          "text": "[9]\r\nCounsel for the applicant responded that, in a judicial review, the situation should be assessed at the time the application was submitted and that events that occurred after the decision under review ought not be taken into account. On the date of the decision as well as the date on which the current application for judicial review was submitted, the applicant's hands were clean.\r\n[10]\r\nI agree with the respondent. The Court, in a similar case, dismissed the application for judicial review in\r\n <FRAGMENT_SUPPRESSED> . Recalling the old adage ''he who has committed Iniquity ... shall not have Equity'' (\r\n <FRAGMENT_SUPPRESSED>  applicant is adamantly seeking judicial review, her conduct is relevant and must be beyond reproach''. When a person who is applying for judicial review of an administrative decision does not have clean hands, ''this in itself warrants the dismissal of the application for judicial review''. There is nothing in Justice Teitelbaum's reasons that would lead one to believe that the applicant in that case had gone into hiding before the decision for which she was seeking judicial review was rendered.\r\n[11]\r\nIn fact, the applicant's conduct\r\nmust\r\nbe assessed in light of the clean hands doctrine at the moment when the application for judicial review is before the Court. The application of the doctrine flows from the Court's discretionary power, and not from that of an administrative decision-maker.  <FRAGMENT_SUPPRESSED> , at paragraph 30, Chief Justice Lamer explained that when a person submits an application for judicial review, it\r\n\"does not mean, however, that they have a right to require the court to undertake judicial review. There is a long-standing general principle that the relief which a court may grant by way of judicial review is, in essence, discretionary. This principle flows from the fact that the prerogative writs are extraordinary remedies. The extraordinary and discretionary nature of the prerogative writs has been subsumed within the provisions for judicial review set out in s. 18.1 of the\r\nFederal Court Act\r\n. . . .\"",
+          "text_sha256": "8e817e830791cc0d917e491f28134362923b5cb9b841aa15f1afdcb0916c7b56",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_9_11_occ1"
+          },
+          "ref": "257ff4398400d1ea68663c3bbe49424a5b28c034c0e45e61ff0e5200a482c459",
+          "path": "data/task1_train_files_2026/cases/090579.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "052271.txt",
+          "source_hash": "ed4a4eb89c84384a1c0143429678291489815c9eae81c9dc0c8c27c09297287a",
+          "span_bytes": [
+            0,
+            492
+          ],
+          "text": " <FRAGMENT_SUPPRESSED>  FC 766)\r\n <FRAGMENT_SUPPRESSED> \r\nFederal Court\r\nShore, J.\r\nJuly 20, 2010.\r\nCounsel:\r\nAnthony Karkar, for the applicant;\r\nSylviane Roy, for the respondent.\r\nSolicitors of Record:\r\nAnthony Karkar, Montreal, Quebec, for the applicant;\r\nMyles J. Kirvan, Deputy Attorney General of Canada, Ottawa, Ontario, for the respondent.\r\nSummary:\r\nThis case is unedited, therefore contains no summary. This case was originally cited as [2010] F.T.R. TBEd. AU.004.\r\nI.\r\nAu préalable",
+          "text_sha256": "f689cc3adffa25b0b9c3a435e5bc9d74550da14d592f3ecb7fabdcc9135c619e",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "case_header"
+          },
+          "ref": "dc624239401af061be975302f89c57864d97bc361e508de950c102c4d23a3f6c",
+          "path": "data/task1_train_files_2026/cases/052271.txt"
+        },
+        {
+          "case_id": "052271.txt",
+          "source_hash": "ed4a4eb89c84384a1c0143429678291489815c9eae81c9dc0c8c27c09297287a",
+          "span_bytes": [
+            4779,
+            6669
+          ],
+          "text": "[10]\r\nDans l'affaire\r\n <FRAGMENT_SUPPRESSED>  la Cour précisait qu'elle refuse régulièrement d'entendre des personnes qui n'ont pas les mains propres. Le défaut de se présenter à une convocation pour des arrangements de départ en vue de son renvoi en 1998, auquel s'ajoute le fait d'être resté illégalement au Canada pendant 11 ans en travaillant sous un alias suffit pour ne pas entendre une requête en sursis au mérite:\r\n[1] Le demandeur ne s'est pas présenté à son renvoi le 7 octobre 2006. Un mandat d'arrestation a été émis contre lui le 23 octobre 2006. Ce mandat d'arrestation a été exécuté le 31 octobre 2007, soit un an plus tard.\r\n[2]\r\nSon défaut de se présenter à l'aéroport, le 7 octobre 2006, suffit, en lui seul, de rejeter la présente requête en\r\nsursis.\r\n[3] Nul ne devrait être capable de profiter de sa propre turpitude. C'est la raison pour laquelle la Cour refuse régulièrement d'entendre des personnes qui ne se présentent pas devant elle avec les mains propres\r\n:\r\n[2] ... Moreover, as the applicant failed to present himself to an interview with Citizenship and Immigration Canada officials, a warrant for arrest was issued against him on July 17, 2002 and executed almost six months later on January 14, 2003. Clearly, the applicant is not presenting himself with clean hands before the Court ...\r\n(\r\n <FRAGMENT_SUPPRESSED>  [2005] A.C.F. no 1179 (QL); également,\r\n <FRAGMENT_SUPPRESSED>  [2003] A.C.F. no 1901 (QL), par. 3.) (La Cour souligne).\r\n(Également:\r\n <FRAGMENT_SUPPRESSED>  par le juge Yvon Pinard).\r\n[11]\r\nLe demandeur ne saurait à la fois demander un remède extraordinaire à cette Cour tout en faisant fi de la loi. Il ne suffit pas pour le demandeur de faire une affirmation gratuite relativement à son ancien procureur, afin de justifier sa décision de se cacher de 1998 jusqu'à son arrestation en novembre 2009.",
+          "text_sha256": "2560865b0448e5ce7223ee23a6dc1f73f9dc6a4574a6bca8707708597b8aca8a",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_10_11_occ0"
+          },
+          "ref": "09204626586cfc979544335aea5a86b92297ed5c00b7d6da8158fa42c315b76e",
+          "path": "data/task1_train_files_2026/cases/052271.txt"
+        }
+      ],
+      "missing_evidence": "Candidate [1]-[9] and [12]-end unread; header date and [10] attribution already refute A->B.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            491,
+            10628
+          ],
+          [
+            12723,
+            15522
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            492,
+            4779
+          ],
+          [
+            6669,
+            31663
+          ]
+        ]
+      },
+      "train_gold_noticed": false,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "contradicted",
+        "ag_proposed_passage_location": "pinpoint",
+        "ag_proposed_speaker": {
+          "role": "quoted_source",
+          "mode": "quotation"
+        },
+        "rationale": "Direct contradiction on date and judge attribution: 090579 was decided June 1, 2010 (Pinard, J.) and [10] refers to Justice Teitelbaum's reasons, whereas 052271 was decided later on July 20, 2010 (Shore, J.) and itself quotes clean-hands cases including Pinard J.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d09_021095_070847",
+      "query_id": "021095.txt",
+      "query_source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+      "candidate_id": "070847.txt",
+      "candidate_source_hash": "879def1bfa580dd62724a986d9594614b8d0b2709c05b16f923ad2654088af52",
+      "source_need_id": "p000005",
+      "source_need_kind": "anchor",
+      "a_handle": "p000005",
+      "a_anchor_refs": [
+        "5"
+      ],
+      "retrieval_signals": [
+        "curated_passage_bm25_rank_1_p000005"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "021095.txt",
+          "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+          "span_bytes": [
+            2794,
+            3681
+          ],
+          "text": "[4]\r\nThe Applicants also brought a motion dated November 15, 2001, seeking documents pursuant to Rule 318. In support of that motion the Applicants filed an affidavit of Veronica Dewar, sworn November 6, 2001.\r\n[5]\r\nBy Reasons and Order dated February 10, 2003, Prothonotary Hargrave struck out and dismissed applications T-1520-01, T-1521-01 and T-1522-01. The application in T-1523-01 was allowed to proceed. Prothonotary Hargrave, however, observed as follows:\r\n\"I have some real doubts as to the success of application T-1523-0l and all the more so in that there is not material bearing on any direct approach by Pauktuutit to be part of the actual discussion leading to the founding of the Aboriginal Health Institute.\"\r\n <FRAGMENT_SUPPRESSED>  para. 31; Order dated February 10, 2003.\r\n[6]\r\nProthonotary Hargrave dismissed the motion for production of records pursuant to Rule 318.",
+          "text_sha256": "464142cd506f4a07531dbf09056c6e4d3dc269164f6b2dfdfc3c5a647d91d29f",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_4_6_occ0"
+          },
+          "ref": "ac312510e0b0e6122f3a1f6e720a6b5f94669d380f57505d16db4b7b874088f0",
+          "path": "data/task1_train_files_2026/cases/021095.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "070847.txt",
+          "source_hash": "879def1bfa580dd62724a986d9594614b8d0b2709c05b16f923ad2654088af52",
+          "span_bytes": [
+            0,
+            592
+          ],
+          "text": "[1]\r\nHargrave, Prothonotary\r\n: The Crown moved to strike out this judicial review proceeding, T-1520-01 and three others, T-1521-01, T-1522-01 and T-1523-01, which all involve the same parties. These reasons apply to all four proceedings. The principal ground for striking out, in the case of the first three proceedings, is mootness. In the fourth proceeding, T-1523-01, the grounds are that there is no factual foundation for judicial review. In each instance the Crown also contends that the 30-day limitation period provided for by s. 18.1(2) of the\r\nFederal Court Act\r\nhas been breached.",
+          "text_sha256": "6e78ddc99789791f75c6b81950204e897f7fbffba8a8ec0c2ce5fc9a76db9eca",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_1_1_occ0"
+          },
+          "ref": "5d320db6323335693ae9ae421993d828792294971109522c5a4a4ccb4c21c937",
+          "path": "data/task1_train_files_2026/cases/070847.txt"
+        },
+        {
+          "case_id": "070847.txt",
+          "source_hash": "879def1bfa580dd62724a986d9594614b8d0b2709c05b16f923ad2654088af52",
+          "span_bytes": [
+            28975,
+            31097
+          ],
+          "text": "[30]\r\nThe section of the affidavit deals with health issues, paragraphs 122 through 157, may have some relevance and bearing upon this application, or at least form the background to this application. Such material could have or perhaps should have been considered before deciding not to invite Pauktuutit to the founding of the Aboriginal Health Institute. The material does lack a direct connection with any move by Pauktuutit to obtain a place at the table of the founding of the Aboriginal Health Institute, but tends to establish that a women's group, such as Pauktuutit, would not have been either sought out or welcomed. It is unfortunate that the deponent of the affidavit, Ms Dewar, displays no first-hand information in the affidavit, but depends upon testimony and writing of others. However the courts have allowed deponents of affidavits to introduce background information into judicial review. Here I have in mind\r\n <FRAGMENT_SUPPRESSED>  (T.D.). There Mr. Justice Dubé allowed an affidavit containing evidence that was not before the Associate Deputy Minister when he made the decision under attack. He expressed the view that \"The ultimate adequacy of the allegations and evidence must be addressed by judge hearing the application on its merits ...\", there referring to the\r\nDavid Bull\r\ncase, supra. While the <FRAGMENT_SUPPRESSED> case involved a striking out of an affidavit, the concept that the adequacy of allegations and evidence ought to be addressed by the hearing the application, is a sound one.\r\n[31]\r\nI have some real doubts as to the success of application T-1523-01and all the more so in that there is not material bearing on any direct approach by Pauktuutit to be a part of the actual discussion leading to the founding of the Aboriginal Health Institute. However I am unable to say that the application comes within the very exceptional circumstances referred to in\r\nDavid Bull\r\nto the extent that it \"is so clearly improper as to bereft of any possibility of success\". Thus, application T-1523-01 may proceed. The respondent may have 45 days within which to file responding affidavits.",
+          "text_sha256": "a58b424f73a0b9984a27174480c8e6c57aa039d9b8843303fac3e1d7f5124857",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_30_31_occ0"
+          },
+          "ref": "9f3381b63bf7b322a50c0915c3c3e633970ac99bc5794266e2b3d0fe6a199fe2",
+          "path": "data/task1_train_files_2026/cases/070847.txt"
+        }
+      ],
+      "missing_evidence": "Candidate [2]-[29] unread; [1] and [30]-[31] directly verify the T-1523-01 order quoted verbatim.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            0,
+            2794
+          ],
+          [
+            3681,
+            48635
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            592,
+            28975
+          ],
+          [
+            31097,
+            31228
+          ]
+        ]
+      },
+      "train_gold_noticed": true,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "supported",
+        "ag_proposed_passage_location": "pinpoint",
+        "ag_proposed_speaker": {
+          "role": "court",
+          "mode": "adopted_reasoning"
+        },
+        "rationale": "021095 [5] quotes verbatim Prothonotary Hargrave's February 10, 2003 order on T-1523-01 ('I have some real doubts as to the success of application T-1523-01...') citing para. 31; 070847 [1],[31] contains the exact order and sentence.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d10_021095_087624",
+      "query_id": "021095.txt",
+      "query_source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+      "candidate_id": "087624.txt",
+      "candidate_source_hash": "f8f1c70da2439ce410cad7f90067642ed65b90e35d6eda177dbb4722b2675078",
+      "source_need_id": "p000073",
+      "source_need_kind": "anchor",
+      "a_handle": "p000073",
+      "a_anchor_refs": [
+        "73"
+      ],
+      "retrieval_signals": [
+        "curated_passage_bm25_rank_1_p000073"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "021095.txt",
+          "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+          "span_bytes": [
+            35297,
+            36739
+          ],
+          "text": "[72]\r\nThe Applicants say that the appropriate time to object to the contents of a reply affidavit (after being given leave to cross-examine, extra time to do so, and the opportunity to file its own reply affidavit) is at the hearing where the judge can either accept or ignore the material (\r\nWalker\r\n, supra, at para. 5).\r\n[73]\r\nThe most important consideration for a court in deciding on whether a reply affidavit can be filed is that justice be done. The Court can grant leave to file a supplementary affidavit provided the party concerned seeks leave to do so (as the Applicants did) and satisfies the three tests stated in\r\nCote\r\n, supra, at page 3:\r\n\"1) was the information in the affidavit available before the cross-examination?\r\n\"2) are the facts established by the supplementary affidavit relevant to the case?\r\n\"3) might the filing of the supplementary affidavit cause serious prejudice to the other parties?\"\r\n <FRAGMENT_SUPPRESSED> ; 124 F.T.R. 251 (T.D.), per Dube, J., at para. 9.\r\n[74]\r\nProthonotary Hargrave did not err in law by failing to consider whether the reply evidence in the case at bar could have been made available earlier because he was familiar with the entire case, having been the case manager from the beginning in 2001. He did consider whether the filing of the reply affidavit by the Applicant was in the interests of justice. (\r\n <FRAGMENT_SUPPRESSED> ; 229 F.T.R. 292, per Noël, J., at para. 19 (T.D.)).",
+          "text_sha256": "558fc1121aa37b0e7dec72c362da80b228d9edfe0c52c7fc940dd449db225468",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_72_74_occ0"
+          },
+          "ref": "bac8ecfa082d064c99f23581deb5986f17a518872e42013269825fa96d219822",
+          "path": "data/task1_train_files_2026/cases/021095.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "087624.txt",
+          "source_hash": "f8f1c70da2439ce410cad7f90067642ed65b90e35d6eda177dbb4722b2675078",
+          "span_bytes": [
+            0,
+            378
+          ],
+          "text": "[1]\r\nDubé, J.\r\n[Translation]: In this motion, the respondent is asking the court to dismiss the applicant's reply affidavit, which was served and filed with this court in response to the respondent's reply affidavits of November 7, 1996, on the ground that the\r\nFederal Court Rules\r\n(\"the\r\nRules\r\n\") do not specifically provide for the filing of reply affidavits by applicants.",
+          "text_sha256": "e70af0884dcee77f402035b170130f916d8123cdfd2c039e46bd346b0aa48024",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_1_1_occ0"
+          },
+          "ref": "cfefa0d14aa27bb27c59557a6955c1995dd5558f706de7acb479a852d7adff05",
+          "path": "data/task1_train_files_2026/cases/087624.txt"
+        },
+        {
+          "case_id": "087624.txt",
+          "source_hash": "f8f1c70da2439ce410cad7f90067642ed65b90e35d6eda177dbb4722b2675078",
+          "span_bytes": [
+            3432,
+            5209
+          ],
+          "text": "[8]\r\nMore recently, on May 15, 1995, Noël, J., of this court discussed the very case of an originating motion under s. 77 of the\r\nAct\r\nin\r\n <FRAGMENT_SUPPRESSED>  (T.D.). He stated the following (at p. 70):\r\n\"[2] The applicant, who is unrepresented, filed an originating notice of motion on August 23, 1994 [see footnote 1], seeking various relief pursuant to s. 77 et seq. of the\r\nOfficial Languages Act\r\n. The dispute arises from the applicant's employment with the respondent Human Resources Canada (formerly Health and Welfare Canada) and related complaints filed with the Commissioner of Official Languages (the 'Commissioner'). Section 77 provides that a person who has made a complaint to the Commissioner may thereafter apply to this court for a remedy. Section 80 provides that such an application is to be heard in a summary manner in accordance with rules made pursuant to s. 46 of the\r\nFederal Court Act\r\n, R.S.C. 1985, c. F-7.\r\nAs no such rules have been promulgated, general rules pertaining to applications made to the court are applicable\r\n[see footnote 2].\" (emphasis added)\r\n[9]\r\nI therefore conclude that the\r\nRules\r\nof this court do not provide for the automatic filing of a reply affidavit by the applicant in the case of an originating motion. What is important is that justice be done. Thus, the court can grant leave to file a supplementary affidavit provided that the party concerned seeks leave to do so and satisfies the three tests stated in\r\n <FRAGMENT_SUPPRESSED>  27, 1992 (at p. 3):\r\n1) was the information in the affidavit available before the cross-examination?\r\n2) are the facts established by the supplementary affidavit relevant to the case?\r\n3) might the filing of the supplementary affidavit cause serious prejudice to the other parties?",
+          "text_sha256": "b7710c487f728193b7121af9601a32de164b97476426ee616c4d014efb87113d",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_8_9_occ0"
+          },
+          "ref": "30255231477aa2fd2b1885ce4ac364b20811ad6c347028a8c73a0415e71d6abb",
+          "path": "data/task1_train_files_2026/cases/087624.txt"
+        }
+      ],
+      "missing_evidence": "Candidate [2]-[7] and [10] unread; [9] holds the exact 3-part test cited.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            0,
+            35297
+          ],
+          [
+            36739,
+            48635
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            378,
+            3432
+          ],
+          [
+            5209,
+            5343
+          ]
+        ]
+      },
+      "train_gold_noticed": true,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "supported",
+        "ag_proposed_passage_location": "pinpoint",
+        "ag_proposed_speaker": {
+          "role": "court",
+          "mode": "adopted_reasoning"
+        },
+        "rationale": "021095 [73] cites '124 F.T.R. 251 (T.D.), per Dube, J., at para. 9' and quotes the three tests ('1) was the information... 2) are the facts... 3) might the filing... serious prejudice'); 087624 [1],[9] is Dubé J. stating those exact three tests at para. 9.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d11_021095_011064",
+      "query_id": "021095.txt",
+      "query_source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+      "candidate_id": "011064.txt",
+      "candidate_source_hash": "acc4dab89c16fb76a87fedcb4e62d2581a38f408bb96857ad1b025cfdeea5887",
+      "source_need_id": "p000023",
+      "source_need_kind": "anchor",
+      "a_handle": "p000023",
+      "a_anchor_refs": [
+        "23"
+      ],
+      "retrieval_signals": [
+        "curated_passage_bm25_para39_match"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "021095.txt",
+          "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+          "span_bytes": [
+            10450,
+            12564
+          ],
+          "text": "[22]\r\nThe Respondent argues that, as the above quotation makes clear, in order to justify reply evidence an applicant for leave must provide an indication of why the evidence could not have been filed with its earlier material. Unless this is shown, unjustifiable delay and prejudice to the Respondent will be created:\r\n\"The supplementary affidavit improperly raises, in my view, facts which could, and in fact should, have been filed as part of the Applicant's original evidence. ...\r\n\"To permit the filing of the proposed affidavit at this stage would in my view cause a serious prejudice to the Respondent. The Respondent has served and filed her affidavit material upon which she relies. It would be improper to allow the Applicants to now split their case and introduce new facts which could, with due diligence, have been advanced earlier.\"\r\n <FRAGMENT_SUPPRESSED>  F.T.R. 270 (T.D. Protho.), at paras. 12-13.\r\n[23]\r\nUnless parties file available evidence prior to cross-examination, a fundamental prejudice and unfairness is introduced. Lemieux, J., has made the following observation in the context of the limitation placed on filing evidence following cross examination:\r\n\"As I view the law on the point in this Court there is the additional requirement as to the non-availability of the material in the proposed affidavit prior to cross-examination; a supplementary affidavit cannot be a substitute for putting available information to a deponent on cross-examination. A further affidavit is not designed to repair answers which cross-examining counsel wishes he did not get. Moreover, normally, parties are obliged to disclose all available information before cross-examination so as to avoid splitting the evidence.\"\r\n <FRAGMENT_SUPPRESSED> ; 244 F.T.R. 256 (T.D.), at para. 39; see also\r\n <FRAGMENT_SUPPRESSED> ; 216 F.T.R. 85 (T.D.), at paras. 17-19.\r\n[24]\r\nFor the foregoing reasons, the Respondent says it is a fundamental aspect of the test for reply evidence that the moving party demonstrate that the proposed evidence was not previously available.\r\nEvidence Could Not Have Been Advanced Earlier",
+          "text_sha256": "d6f13fd9b593877a5cb080a5dbba01208db48aa251092de7ce616b341b14bc15",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_22_24_occ0"
+          },
+          "ref": "5169f6b1891e6ff24da8ba3e3dd5bd9c4fe315e5f9d7fff15b6891c3f469339d",
+          "path": "data/task1_train_files_2026/cases/021095.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "011064.txt",
+          "source_hash": "acc4dab89c16fb76a87fedcb4e62d2581a38f408bb96857ad1b025cfdeea5887",
+          "span_bytes": [
+            0,
+            407
+          ],
+          "text": "[1]\r\nO'Keefe, J.\r\n: By motion, the applicants seek to set aside the order of Prothonotary Aronovitch dated August 5, 2003 which granted the respondent, Apotex, leave to file the affidavit of Dr. Bernard Sherman affirmed July 23, 2003. Appended as an exhibit to the Sherman affidavit was a revised product monograph filed with the Minister of Health in respect of Apotex' Apo-Omeprazole capsules.\r\nBackground",
+          "text_sha256": "609990b38ad1a433f30deba59aa4ae1f3144ba1ff2709086c84e72ba0ce5efab",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_1_1_occ0"
+          },
+          "ref": "ce5473ea0141bb2a7f6a94965ef065b46281d8b74302a86c7d790218b99bc33b",
+          "path": "data/task1_train_files_2026/cases/011064.txt"
+        },
+        {
+          "case_id": "011064.txt",
+          "source_hash": "acc4dab89c16fb76a87fedcb4e62d2581a38f408bb96857ad1b025cfdeea5887",
+          "span_bytes": [
+            18667,
+            20333
+          ],
+          "text": "[39]\r\nLemieux, J., of this Court, discussed the factors to be considered when applying Rule 84(2) in\r\n <FRAGMENT_SUPPRESSED>  C.P.R.(4th) 491 (T.D.), at page 497:\r\n\"I am satisfied Rule 84(2), read in its context and against the history of the former\r\nRules\r\n, is designed to deal with matters that arise during cross-examination for which there is a need to address by way of further affidavit with leave of the Court.\r\n\"The cases decided by this Court and by the Ontario Courts recognize that relevancy of the proposed affidavit, absence of prejudice to the opposing party, assistance to the Court, and the overall interest of justice are relevant factors to be taken into account in deciding whether leave to file a further affidavit should be granted. ( <FRAGMENT_SUPPRESSED>  court file  <FRAGMENT_SUPPRESSED> ).\r\n\"As I view the law on the point in this Court there is the additional requirement as to the non-availability of the material in the proposed affidavit prior to cross-examination; a supplementary affidavit cannot be a substitute for putting available information to a deponent on cross-examination. A further affidavit is not designed to repair answers which cross-examining counsel wishes he did not get. Moreover, normally, parties are obliged to disclose all available information before cross-examination so as to avoid splitting the evidence.\"\r\nThis Court has held that the same factors discussed  <FRAGMENT_SUPPRESSED>   <FRAGMENT_SUPPRESSED> , apply to the filing of additional affidavits pursuant to Rule 312 (see\r\n <FRAGMENT_SUPPRESSED> ).\r\nIs it in the Interests of Justice to Allow the Filing of the Supplementary Sherman Affidavit?\r\n[40]",
+          "text_sha256": "c4ef29330e1c42340bc27379bd8af35407a9baa5fc58c9fb7781dda2b841dd38",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_39_40_occ0_truncated"
+          },
+          "ref": "b283f5b26320548c3b9039f7816eb722610993f3b02631cdf5359c448192e04e",
+          "path": "data/task1_train_files_2026/cases/011064.txt"
+        }
+      ],
+      "missing_evidence": "Candidate [2]-[38] and [41]-end unread; [39] quotes Lemieux J. verbatim but suppressed citation hides reporter string '244 F.T.R. 256'.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            0,
+            10450
+          ],
+          [
+            12564,
+            48635
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            407,
+            18667
+          ],
+          [
+            20333,
+            23173
+          ]
+        ]
+      },
+      "train_gold_noticed": true,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "plausible",
+        "ag_proposed_passage_location": "pinpoint",
+        "ag_proposed_speaker": {
+          "role": "quoted_source",
+          "mode": "quotation"
+        },
+        "rationale": "021095 [23] quotes 'As I view the law on the point in this Court...' citing '244 F.T.R. 256 (T.D.), at para. 39' while attributing the quote to Lemieux, J.; 011064 (O'Keefe, J.) contains that verbatim Lemieux J. quotation at [39], creating a strong match with minor nested-attribution/suppressed-reporter uncertainty.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d12_021095_012856",
+      "query_id": "021095.txt",
+      "query_source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+      "candidate_id": "012856.txt",
+      "candidate_source_hash": "c3b9d2ad35a47c32afc5a291b866e491f4155a7fb16faf0d1353348deb528d9e",
+      "source_need_id": "p000073",
+      "source_need_kind": "anchor",
+      "a_handle": "p000073",
+      "a_anchor_refs": [
+        "73"
+      ],
+      "retrieval_signals": [
+        "curated_hard_non_gold_rule312_reply"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "021095.txt",
+          "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+          "span_bytes": [
+            35297,
+            36739
+          ],
+          "text": "[72]\r\nThe Applicants say that the appropriate time to object to the contents of a reply affidavit (after being given leave to cross-examine, extra time to do so, and the opportunity to file its own reply affidavit) is at the hearing where the judge can either accept or ignore the material (\r\nWalker\r\n, supra, at para. 5).\r\n[73]\r\nThe most important consideration for a court in deciding on whether a reply affidavit can be filed is that justice be done. The Court can grant leave to file a supplementary affidavit provided the party concerned seeks leave to do so (as the Applicants did) and satisfies the three tests stated in\r\nCote\r\n, supra, at page 3:\r\n\"1) was the information in the affidavit available before the cross-examination?\r\n\"2) are the facts established by the supplementary affidavit relevant to the case?\r\n\"3) might the filing of the supplementary affidavit cause serious prejudice to the other parties?\"\r\n <FRAGMENT_SUPPRESSED> ; 124 F.T.R. 251 (T.D.), per Dube, J., at para. 9.\r\n[74]\r\nProthonotary Hargrave did not err in law by failing to consider whether the reply evidence in the case at bar could have been made available earlier because he was familiar with the entire case, having been the case manager from the beginning in 2001. He did consider whether the filing of the reply affidavit by the Applicant was in the interests of justice. (\r\n <FRAGMENT_SUPPRESSED> ; 229 F.T.R. 292, per Noël, J., at para. 19 (T.D.)).",
+          "text_sha256": "558fc1121aa37b0e7dec72c362da80b228d9edfe0c52c7fc940dd449db225468",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_72_74_occ0"
+          },
+          "ref": "bac8ecfa082d064c99f23581deb5986f17a518872e42013269825fa96d219822",
+          "path": "data/task1_train_files_2026/cases/021095.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "012856.txt",
+          "source_hash": "c3b9d2ad35a47c32afc5a291b866e491f4155a7fb16faf0d1353348deb528d9e",
+          "span_bytes": [
+            0,
+            408
+          ],
+          "text": " <FRAGMENT_SUPPRESSED> \r\nFederal Court\r\nTeitelbaum, J.\r\nAugust 17, 2006.\r\nCounsel:\r\nA. Bernstein and A. Houweling,  for the applicant;\r\nA. Brodkin and D. Lederman, for the respondents.\r\nSolicitors of Record:\r\nTorys LLP, for the applicant;\r\nGoodmans LLP, for the respondents.\r\nSummary:\r\nThis case is unedited, therefore contains no summary. Any footnotes found in this case will appear below end of document.",
+          "text_sha256": "b809e9970788ce88c30e88af23a15b8c5fec8227c319e6ff246128ab281ae783",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "case_header"
+          },
+          "ref": "271899a2a0cedd4dceaf46f1b8fbb15b0bb5981e431a7d1e8087243ff3899a4d",
+          "path": "data/task1_train_files_2026/cases/012856.txt"
+        },
+        {
+          "case_id": "012856.txt",
+          "source_hash": "c3b9d2ad35a47c32afc5a291b866e491f4155a7fb16faf0d1353348deb528d9e",
+          "span_bytes": [
+            9942,
+            11246
+          ],
+          "text": "[12]\r\nApotex submits that Atlantic Engraving did not change the three-part test applicable to motions under Rule 312. In its view, the Federal Court of Appeal provided guidance with respect to what factors should be considered when determining whether the material would serve the “interests of justice”. Apotex suggests that the Federal Court of Appeal directed lower courts to consider whether the evidence to be filed was available earlier, and cautioned against filing that would allow a party to split its case.\r\n[13]\r\nApotex argues that Pfizer has failed to distinguish Atlantic Engraving. The Respondent argues that there is nothing in Atlantic Engraving suggesting that it should not apply when considering whether to allow the filing of reply evidence in PM(NOC) proceedings. Although cross-examinations have not started in the present matter, Apotex argues that the Prothonotary still found that the evidence was available to Pfizer at an earlier time, and that the interests of justice would not be served by allowing the evidence to be filed at this stage. According to Apotex, the Prothonotary did not err by importing a fourth factor into the three-part test for reply evidence. Rather, she considered the test in light of the Federal Court of Appeal’s decision in Atlantic Engraving.",
+          "text_sha256": "e9ff1ff85a300dd710f8e19ec8312fca8c9b7c007bfac4e82f94bb6e6dc2033d",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_12_13_occ0"
+          },
+          "ref": "2f5b5336683b4092402091263c1d2ce2fcfa5a5a44f5da4386d8095f66431c6e",
+          "path": "data/task1_train_files_2026/cases/012856.txt"
+        },
+        {
+          "case_id": "012856.txt",
+          "source_hash": "c3b9d2ad35a47c32afc5a291b866e491f4155a7fb16faf0d1353348deb528d9e",
+          "span_bytes": [
+            12438,
+            14038
+          ],
+          "text": "[17]\r\nPfizer asserts that the Prothonotary’s decision is clearly wrong since the Prothonotary erroneously imported and applied a fourth component into the test for determining whether to grant leave to file reply evidence. The Federal Court appears to be somewhat divided on the question of whether there is a fourth “availability” component to the test for leave to file reply evidence. In the case of Abbott  <FRAGMENT_SUPPRESSED> , which Prothonotary Tabib attempts to distinguish in the reasons of her impugned Order, Justice Heneghan suggests that the test for leave to file reply evidence is made up of three factors, as identified by Eli Lilly, above. In contrast, Justice Beaudry recently held that when the four factors found in Atlantic Engraving are met, the Court may allow the filing of additional evidence:  <FRAGMENT_SUPPRESSED>  2006 FC 385 at para. 13 [“Purdue”]. Prothonotary Tabib has similarly stated in the reasons for her Order presently under appeal that Atlantic Engraving adds a requirement to consider “availability” in addition to the traditional three part test articulated in Eli Lilly. In the recent decision in  <FRAGMENT_SUPPRESSED>  Justice Lemieux upheld a Prothonotary’s decision to grant an applicant leave to serve and file a reply affidavit, and referred to both Eli Lilly and Atlantic Engraving. However, Justice Lemieux decided to uphold a Prothonotary’s Order to grant leave to file reply evidence on the basis of the difference between reply affidavits and supplementary affidavits, and did not conclusively determine whether there are thre",
+          "text_sha256": "b943e180729afed21a495ddb329b48aed8664cdae6b7fea7fd86fe09d1b82bc6",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_17_17_occ0_truncated"
+          },
+          "ref": "3c0c59f7361423bfa4befcd2645b2c8e5b48f327000c63a2a1249b71f2545881",
+          "path": "data/task1_train_files_2026/cases/012856.txt"
+        }
+      ],
+      "missing_evidence": "Candidate [1]-[11], [14]-[16], [18]-end unread; [12]-[13],[17] show 2006 FC Rule 312 analysis unrelated to 124 F.T.R. 251 Dube J.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            0,
+            35297
+          ],
+          [
+            36739,
+            48635
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            408,
+            9942
+          ],
+          [
+            11246,
+            12438
+          ],
+          [
+            14038,
+            19536
+          ]
+        ]
+      },
+      "train_gold_noticed": false,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "similarity_only",
+        "ag_proposed_passage_location": "pinpoint",
+        "ag_proposed_speaker": {
+          "role": "court",
+          "mode": "own_reasoning"
+        },
+        "rationale": "Both address leave to file reply affidavits in judicial review/NOC proceedings, but 021095 [73] cites Dube J. (124 F.T.R. 251) whereas 012856 (Teitelbaum J., Aug 17, 2006) applies four-factor Rule 312 test (citing 2006 FC 385) with no citation link.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d13_021095_064690",
+      "query_id": "021095.txt",
+      "query_source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+      "candidate_id": "064690.txt",
+      "candidate_source_hash": "7a36b51b8a5310d7755bffb210683fbdb80c713c8b23cfbdebe5b392bda5e971",
+      "source_need_id": "p000054",
+      "source_need_kind": "anchor",
+      "a_handle": "p000054",
+      "a_anchor_refs": [
+        "54"
+      ],
+      "retrieval_signals": [
+        "curated_hard_non_gold_shared_aquagem_test"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "021095.txt",
+          "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+          "span_bytes": [
+            27317,
+            28251
+          ],
+          "text": "[53]\r\nThe Applicants are of the view that Prothonotary Hargrave was not considering a question vital to the final issue of the case and, therefore, there is no need for an oral hearing on this motion. The Respondent's Written Representations are clear at para. 19 that \"the decision of the Prothonotary here was not vital to the final disposition of this case\" (\r\n <FRAGMENT_SUPPRESSED>  (T.D.)).\r\n[54]\r\nThe Applicants point out that the Federal Court of Appeal has recently addressed the standard of review to be applied upon appeal of a decision of a prothonotary in\r\n <FRAGMENT_SUPPRESSED>  at para. 19.\r\n[55]\r\nThe <FRAGMENT_SUPPRESSED> , supra, decision makes it clear that, if there is a finding that the question is not vital to the final issue of the case, the standard of review that must be applied is whether the Order is \"clearly wrong,\" in that it was based on a wrong legal principle or on a misapprehension of the facts.",
+          "text_sha256": "c1cc01aa776923aee93e78a64da14328b67dc8bf3c48f9982675e2b32692fdbf",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_53_55_occ0"
+          },
+          "ref": "3581c0b21402f21a0980a21f1d256c0781ecf1ddb84b3c3a3fae7cb11524348a",
+          "path": "data/task1_train_files_2026/cases/021095.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "064690.txt",
+          "source_hash": "7a36b51b8a5310d7755bffb210683fbdb80c713c8b23cfbdebe5b392bda5e971",
+          "span_bytes": [
+            33,
+            479
+          ],
+          "text": "[1]\r\nLemieux, J.\r\n: The defendant Novopharm Inc. (Novopharm) appeals Prothonotary Tabib's November 15, 2007 decision in which she granted part of the relief sought by Novopharm in a motion, pursuant to Rule 227 of the\r\nFederal Courts Rules\r\n, 1998 (the\r\nRules\r\n) for a further and better affidavit of documents from each of the plaintiffs and other consequential relief including cross-examination with leave of the Court the plaintiffs affiants.",
+          "text_sha256": "8aad6d2a728997b9158d39e0e3e26cd5354cddde9b8ef9f5790996714e080cb7",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_1_1_occ0"
+          },
+          "ref": "ff880de363387aedd33e4cac952afb6040cdf11b57e95e28652eabd44932c0eb",
+          "path": "data/task1_train_files_2026/cases/064690.txt"
+        },
+        {
+          "case_id": "064690.txt",
+          "source_hash": "7a36b51b8a5310d7755bffb210683fbdb80c713c8b23cfbdebe5b392bda5e971",
+          "span_bytes": [
+            43514,
+            46002
+          ],
+          "text": "[50]\r\nThe standard of review, in this case, speaks to the deference owed by a judge of this Court to a decision by a case management Prothonotary on an appeal pursuant to section 51 of the\r\nFederal Courts Rules, 1998\r\n. In my view, two levels of deference are at play here: first, the usual deference owed to Prothonotaries and second, the deference owed to a Prothonotary exercising case management functions.\r\n[51]\r\nThe normal deference owed to Prothonotaries has been settled by the Federal Court of Appeal in\r\n <FRAGMENT_SUPPRESSED>  (H.L.) at page 484, and Lacourciere, J.A., in\r\n <FRAGMENT_SUPPRESSED>  (Div. Ct.), discretionary orders of prothonotaries ought not to be disturbed on appeal to a judge unless:\r\n(a) they are clearly wrong, in the sense that the exercise of discretion by the prothonotary was based upon a wrong principle or upon a misapprehension of the facts, or\r\n(b) they raise questions vital to the final issue of the case.\r\n\"Where such discretionary orders are clearly wrong in that the prothonotary has fallen into error of law (a concept in which I include a discretion based upon a wrong principle or upon a misapprehension of the facts), or where they raise questions vital to the final issue of the case, a judge ought to exercise his own discretion de novo.\"\r\n[52]\r\nThis test was inversed by Justice Décary in\r\n <FRAGMENT_SUPPRESSED>  C.P.R.(4th) 40 (F.C.A.) after a discussion as to what Justice MacGuigan meant by the phrase \"questions vital to the final issue of the case\" which Justice Décary interpreted to mean vital to the final resolution of the case (for example an interlocutory motion to dismiss for want of prosecution). In <FRAGMENT_SUPPRESSED> , above he wrote at paragraph 19:\r\n\"[19] To avoid the confusion which we have seen from time to time arising from the wording used by MacGuigan, J.A., I think it is appropriate to slightly reformulate the test for the standard of review. I will use the occasion to reverse the sequence of the propositions as originally set out, for the practical reason that\r\na judge should logically determine first whether the questions are vital to the final issue: it is only when they are not that the judge effectively needs to engage in the process of determining whether the orders are clearly wrong. The test would now read\r\n:\r\n'Discretionary orders of prothonotaries ought not be disturbed on appeal to a judge unless:\r\na) the questions raised in the motion are vital to the final issue of the case, or",
+          "text_sha256": "eddefc18e871e63837ba209b43faceb6afd291dad9a454f4e0a0931d135bc26a",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_50_52_occ0_truncated"
+          },
+          "ref": "17fa2f6ae80e8be0fe4277182f2d688b7244f7c5c9cde1f2994635bb0e4745f5",
+          "path": "data/task1_train_files_2026/cases/064690.txt"
+        }
+      ],
+      "missing_evidence": "Candidate [2]-[49] and [53]-end unread; both quote the shared Federal Court of Appeal standard-of-review test at para. 19.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            0,
+            27317
+          ],
+          [
+            28251,
+            48635
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            0,
+            33
+          ],
+          [
+            479,
+            43514
+          ],
+          [
+            46002,
+            65786
+          ]
+        ]
+      },
+      "train_gold_noticed": false,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "similarity_only",
+        "ag_proposed_passage_location": "pinpoint",
+        "ag_proposed_speaker": {
+          "role": "quoted_source",
+          "mode": "quotation"
+        },
+        "rationale": "Both 021095 [53]-[55] and 064690 [50]-[52] discuss Rule 51 appeals of prothonotaries and cite the Federal Court of Appeal reformulation at para. 19 (Aqua-Gem/Decary J.A.), sharing a common appellate authority without A citing B.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d14_078522_026498",
+      "query_id": "078522.txt",
+      "query_source_hash": "508ad2e9dfbf0cce9b5e6e9b64e9d32b262f30ed50b28cc01424f8e8016e3d3d",
+      "candidate_id": "026498.txt",
+      "candidate_source_hash": "bd4640858f5e4760e56ce158adbf67c64d6d4fda2eb8f6d60328d0979f7ffebf",
+      "source_need_id": "p000007",
+      "source_need_kind": "anchor",
+      "a_handle": "p000007",
+      "a_anchor_refs": [
+        "6"
+      ],
+      "retrieval_signals": [
+        "curated_passage_bm25_rank_1_p000007"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "078522.txt",
+          "source_hash": "508ad2e9dfbf0cce9b5e6e9b64e9d32b262f30ed50b28cc01424f8e8016e3d3d",
+          "span_bytes": [
+            1998,
+            3533
+          ],
+          "text": "[5]\r\nExemplary damages are not compensatory in nature, but are rather a punishment or a deterrent: see for example\r\n <FRAGMENT_SUPPRESSED>  O.A.C. 1; 126 D.L.R.(4th) 129 at 1208, a case referred to by Justices of Appeal Stone and Linden in <FRAGMENT_SUPPRESSED> .\r\n[6]\r\nWhile the standard of proof in exemplary damages is a civil standard such an award \"... should always receive the most careful consideration and the discretion to award them should be most cautiously exercised.\":\r\n <FRAGMENT_SUPPRESSED>  D.L.R.(4th) 193; [1989] 4 W.W.R. 218 at 1104-1105. Such awards should be reasonable for Canadian courts have, in general, awarded relatively modest amounts as punitive damages: see <FRAGMENT_SUPPRESSED> (supra) at p. 255 and <FRAGMENT_SUPPRESSED> (supra) at page 1131. However, before dealing with exemplary damages, general damages must first be assessed so the court may determine whether general damages are sufficient: <FRAGMENT_SUPPRESSED> (supra) at p. 255 and\r\n <FRAGMENT_SUPPRESSED>  (T.D.) at 56, a decision of Mr. Justice Rothstein of the Trial Division.\r\n[7]\r\nIn <FRAGMENT_SUPPRESSED> the Court noted that the\r\nFederal Court Rules\r\ndid not require exemplary damages to be specifically pleaded (p. 249). Similarly, general damages need not be specifically pleaded:\r\n <FRAGMENT_SUPPRESSED>  general damages are not specifically sought in the relief claimed, the plaintiff sets out, in the body of the statement of claim, essential allegations of damage and loss. Thus I will first consider an award of general damages.",
+          "text_sha256": "afbaf277dda8a8e2534f9d6865d179f493f59f580663655608021e6bf4ead68c",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_5_7_occ0"
+          },
+          "ref": "723d6922cf5431c45b646073b5faad077add67f918de15e9158eddc34f021b13",
+          "path": "data/task1_train_files_2026/cases/078522.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "026498.txt",
+          "source_hash": "bd4640858f5e4760e56ce158adbf67c64d6d4fda2eb8f6d60328d0979f7ffebf",
+          "span_bytes": [
+            7,
+            438
+          ],
+          "text": "[1]\r\nRothstein, J.\r\n: The issue in this action is whether the defendants, in manufacturing knitted, crocheted or woven fur garments, have infringed the product and/or process patent of the plaintiffs. The plaintiffs seek, inter alia, a permanent injunction restraining the defendants from infringing the said patent, damages or profits arising out of the infringing acts of the defendants, and exemplary damages.\r\nFacts\r\nThe Patent",
+          "text_sha256": "e3c2421fa1c65bd9af94512bd3aa2fe46ddaf0f21c0dc21b38fff94d9b9d481f",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_1_1_occ0"
+          },
+          "ref": "aa8f375143750b7acadef2ab9cd164c80b098a10db54927a7bebac3c85bccf8a",
+          "path": "data/task1_train_files_2026/cases/026498.txt"
+        },
+        {
+          "case_id": "026498.txt",
+          "source_hash": "bd4640858f5e4760e56ce158adbf67c64d6d4fda2eb8f6d60328d0979f7ffebf",
+          "span_bytes": [
+            32347,
+            33894
+          ],
+          "text": "[44]\r\nThe plaintiffs are entitled to a permanent injunction, damages, and/or an accounting of profits. The parties have agreed that the damages and/or accounting of profits are to be dealt with subsequently.\r\n[45]\r\nThe plaintiffs also ask that exemplary damages of $100,000 be awarded on account of the defendants' breach of the interlocutory injunction ordered in this case. Exemplary damages have, in the past, been awarded by the court for refusal to obey an injunction. See Cullen, J., in\r\n <FRAGMENT_SUPPRESSED>  (T.D.). However, the recent decision of the Federal Court of Appeal in\r\n <FRAGMENT_SUPPRESSED>  (F.C.A.), overturned the decision of Cullen, J., on specific issues pertaining to, inter alia, when exemplary damages may be awarded. In particular, the court found that general damages must first be assessed before the court determines whether general damages are sufficient, or whether exemplary damages are needed to effectively deter an offending party from outrageous conduct. See Stone, J.A., and Linden, J.A., at pages 22-24.\r\n[46]\r\nAs mentioned, the parties in this action have agreed to have the issue of damages and/or an accounting of profits determined on a reference following the outcome of this action. As a result, no damages of any type have been awarded as of yet, and, on the reasoning of the Court of Appeal in\r\n <FRAGMENT_SUPPRESSED> , I am prohibited from awarding exemplary damages to the plaintiffs at this time. The matter is reserved to be dealt with at the time the accounting and/or damages are addressed.",
+          "text_sha256": "2b7a68b7378edadef2b6708cd08dd9cbf76464cffc3ecf8512ee7ee218eb43af",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_44_46_occ0"
+          },
+          "ref": "c85dc3a17098845342468a68222baa88c15ce4c5a764e229350c0be5960a0476",
+          "path": "data/task1_train_files_2026/cases/026498.txt"
+        }
+      ],
+      "missing_evidence": "Candidate [2]-[43] and [47]-end unread; [1] and [44]-[46] confirm Rothstein J. exemplary-after-general damages holding.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            0,
+            1998
+          ],
+          [
+            3533,
+            5767
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            0,
+            7
+          ],
+          [
+            438,
+            32347
+          ],
+          [
+            33894,
+            34911
+          ]
+        ]
+      },
+      "train_gold_noticed": true,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "supported",
+        "ag_proposed_passage_location": "pinpoint",
+        "ag_proposed_speaker": {
+          "role": "court",
+          "mode": "adopted_reasoning"
+        },
+        "rationale": "078522 [6] cites 'a decision of Mr. Justice Rothstein of the Trial Division' for 'before dealing with exemplary damages, general damages must first be assessed'; 026498 [1],[45]-[46] is Rothstein J. holding exactly that following Stone and Linden JJ.A.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d15_078522_035023",
+      "query_id": "078522.txt",
+      "query_source_hash": "508ad2e9dfbf0cce9b5e6e9b64e9d32b262f30ed50b28cc01424f8e8016e3d3d",
+      "candidate_id": "035023.txt",
+      "candidate_source_hash": "6931db819e0fb56f7df56f911892cebdb908356f1391ae03b8e226538413ad16",
+      "source_need_id": "p000005",
+      "source_need_kind": "anchor",
+      "a_handle": "p000005",
+      "a_anchor_refs": [
+        "5",
+        "6"
+      ],
+      "retrieval_signals": [
+        "curated_hard_non_gold_shared_stone_linden_wrong_judge"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "078522.txt",
+          "source_hash": "508ad2e9dfbf0cce9b5e6e9b64e9d32b262f30ed50b28cc01424f8e8016e3d3d",
+          "span_bytes": [
+            1483,
+            3070
+          ],
+          "text": "[4]\r\nThe plaintiff has, by persuasive independent affidavit evidence, established a loss of long established good will, both as a result of confusion between the operations of the plaintiff and the defendant and by reason of the defendant's less attractive service to customers. Counsel suggests exemplary damages of $12,500.00. In awarding damages there are, in this instance, two issues: first, there is the applicability of exemplary damages; and second, the quantification of damages for the loss of goodwill.\r\n[5]\r\nExemplary damages are not compensatory in nature, but are rather a punishment or a deterrent: see for example\r\n <FRAGMENT_SUPPRESSED>  O.A.C. 1; 126 D.L.R.(4th) 129 at 1208, a case referred to by Justices of Appeal Stone and Linden in <FRAGMENT_SUPPRESSED> .\r\n[6]\r\nWhile the standard of proof in exemplary damages is a civil standard such an award \"... should always receive the most careful consideration and the discretion to award them should be most cautiously exercised.\":\r\n <FRAGMENT_SUPPRESSED>  D.L.R.(4th) 193; [1989] 4 W.W.R. 218 at 1104-1105. Such awards should be reasonable for Canadian courts have, in general, awarded relatively modest amounts as punitive damages: see <FRAGMENT_SUPPRESSED> (supra) at p. 255 and <FRAGMENT_SUPPRESSED> (supra) at page 1131. However, before dealing with exemplary damages, general damages must first be assessed so the court may determine whether general damages are sufficient: <FRAGMENT_SUPPRESSED> (supra) at p. 255 and\r\n <FRAGMENT_SUPPRESSED>  (T.D.) at 56, a decision of Mr. Justice Rothstein of the Trial Division.",
+          "text_sha256": "89b6333f39d603775fa85c66599f5840597aa73feee568e2041e1bfaf07df6ed",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_4_6_occ0"
+          },
+          "ref": "54c19ec48754220f78d816bb62c8f7e371d6c297ca2e6f13690fb8994a1db181",
+          "path": "data/task1_train_files_2026/cases/078522.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "035023.txt",
+          "source_hash": "6931db819e0fb56f7df56f911892cebdb908356f1391ae03b8e226538413ad16",
+          "span_bytes": [
+            0,
+            521
+          ],
+          "text": "[1]\r\nMcKeown, J.\r\n: The defendants (plaintiffs by counterclaim) Merck & Co. Inc. and Merck Frosst Canada & Co. ( <FRAGMENT_SUPPRESSED> ) have brought a motion to settle the terms of the formal judgment I rendered on February 2, 2001. In that decision I granted summary judgment in favour of the defendant Merck, holding that Apotex had infringed their patent number 1,275,349 (the \"349 Patent\"). At that time I ordered that, by agreement of the parties, the question of remedy would be dealt with at a subsequent hearing.",
+          "text_sha256": "e2401352ecf947ae24b21a0ba467425b303057978e1b4309186654ea00f35d6d",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_1_1_occ0"
+          },
+          "ref": "43ad20f457045e3bcd973bcff67d5cd34a2d743de9ed06c0bf539ed75e4a5852",
+          "path": "data/task1_train_files_2026/cases/035023.txt"
+        },
+        {
+          "case_id": "035023.txt",
+          "source_hash": "6931db819e0fb56f7df56f911892cebdb908356f1391ae03b8e226538413ad16",
+          "span_bytes": [
+            29507,
+            31125
+          ],
+          "text": "[45]\r\nIn my view, it would be appropriate in this case to hold that Merck is entitled to punitive damages, with the assessment of quantum, if any, to be determined on the reference subsequent to the determination of general damages or accounting of profits to be awarded to Merck in compensation for the infringement of its patent rights.\r\n[46]\r\nIn <FRAGMENT_SUPPRESSED> , supra, the court held that the trial judge erred in assessing exemplary damages before the assessment of general damages. At page 20 [C.P.R.] Stone and Linden, JJ.A., stated:\r\n\"There remains outstanding, however, a claim for general damages, which has not yet been quantified. This claim awaits assessment on the reference. The conclusion follows inexorably from this that the court cannot decide whether exemplary damages are required until after it decides whether the general damages were insufficient for punishment and deterrent purposes. In other words, the court must first assess the general damages. Only after that is done can the court determine whether they are sufficient to deter the appellant or whether an additional award by way of punitive damages is required to effectively deter the appellant and others from similar outrageous conduct if such conduct should be found.\"\r\nIn my view, this principle would not be infringed were the court to determine at this stage that Apotex's conduct is deserving of punishment such that an award of punitive damages may be required. Then, at the reference, after other damages are assessed, it could be determined if these would be sufficient to punish, or if an additional award is needed.",
+          "text_sha256": "19eb519fb463c93f9eab6426cfa358d48fe53a4c18478f78b09f797f30bbeccd",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_45_46_occ0"
+          },
+          "ref": "b2b2425057431b4cd357a7dbd4a05c3db1f621d1ef07fdc30038b1dc5397e8aa",
+          "path": "data/task1_train_files_2026/cases/035023.txt"
+        }
+      ],
+      "missing_evidence": "Candidate [2]-[44] and [47]-end unread; [1] + [45]-[46] directly refute A's Rothstein J. attribution.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            0,
+            1483
+          ],
+          [
+            3070,
+            5767
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            521,
+            29507
+          ],
+          [
+            31125,
+            41029
+          ]
+        ]
+      },
+      "train_gold_noticed": false,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "contradicted",
+        "ag_proposed_passage_location": "pinpoint",
+        "ag_proposed_speaker": {
+          "role": "quoted_source",
+          "mode": "quotation"
+        },
+        "rationale": "078522 [5]-[6] refers to Stone and Linden JJ.A. and specifically attributes the Trial Division rule to 'Mr. Justice Rothstein of the Trial Division', whereas 035023 is a February 2, 2001 decision of McKeown J. itself quoting Stone and Linden JJ.A. as third-party FCA precedent.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d16_078522_038386",
+      "query_id": "078522.txt",
+      "query_source_hash": "508ad2e9dfbf0cce9b5e6e9b64e9d32b262f30ed50b28cc01424f8e8016e3d3d",
+      "candidate_id": "038386.txt",
+      "candidate_source_hash": "c28c4f5cbdd0dfcb2c77c0f875638f50a065a2e014d63bbfa16dbd200b43ca9e",
+      "source_need_id": "p000003",
+      "source_need_kind": "anchor",
+      "a_handle": "p000003",
+      "a_anchor_refs": [
+        "3"
+      ],
+      "retrieval_signals": [
+        "m5_historical_opened",
+        "curated_hard_non_gold_fed_court_rules"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "078522.txt",
+          "source_hash": "508ad2e9dfbf0cce9b5e6e9b64e9d32b262f30ed50b28cc01424f8e8016e3d3d",
+          "span_bytes": [
+            533,
+            1996
+          ],
+          "text": "[2]\r\nThe plaintiff, which had its solicitors send a cease and desist letter to which there was no response, commenced this action in February 1997 and served a statement of claim on Arisdidis Zannis, President of 564469 Alberta Ltd., on 8 April 1997. The plaintiff now seeks default judgment, specifically injunctive relief, exemplary damages and costs.\r\n[3]\r\nThe plaintiff has not taken any steps in this proceeding during the course of about 13 months, between the service of the statement of claim and the filing of this motion. Under the\r\nFederal Court Rules\r\nthat were in effect until 25 April 1998 the plaintiff would have been required to serve, on the defendant, a notice of intention to proceed, under Rule 331(A), as explained in\r\n <FRAGMENT_SUPPRESSED>  (T.D.Protho.). The new\r\nFederal Court Rules\r\ndo not contain an equivalent provision. Thus the plaintiff is entitled to a remedy. The injunctive relief is clear. I now turn to damages.\r\n[4]\r\nThe plaintiff has, by persuasive independent affidavit evidence, established a loss of long established good will, both as a result of confusion between the operations of the plaintiff and the defendant and by reason of the defendant's less attractive service to customers. Counsel suggests exemplary damages of $12,500.00. In awarding damages there are, in this instance, two issues: first, there is the applicability of exemplary damages; and second, the quantification of damages for the loss of goodwill.",
+          "text_sha256": "223003f1a0224b30efab8358bc486ced6c1e2f5ff2fb0e9de8e1fc595f098a80",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_2_4_occ0"
+          },
+          "ref": "07a8b7e185fd07bbb429bcff82cc2e387fdaa7fd1d47419b4125471f3cf07333",
+          "path": "data/task1_train_files_2026/cases/078522.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "038386.txt",
+          "source_hash": "c28c4f5cbdd0dfcb2c77c0f875638f50a065a2e014d63bbfa16dbd200b43ca9e",
+          "span_bytes": [
+            0,
+            634
+          ],
+          "text": "[1]\r\nJerome, A.C.J.\r\n: The defendant brings an application under rule 336(5) to set aside the order of Lefebvre, Senior Prothonotary, dated July 7, 1987, by which he dismissed an application to strike the statement of claim. The plaintiffs have brought suit against the defendant for patent infringement. By an application under rule 419(1)(a) and (f), the defendant sought to have the claim struck as disclosing no reasonable cause of action or constituting an abuse of process. The Senior Prothonotary, after reserving his decision, dismissed the application without reasons. The defendant now seeks to have that decision set aside.",
+          "text_sha256": "1ce5c321402e74ca55489ba991c6faf07a5d44c44d78b361368b800aed7066a0",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_1_1_occ0"
+          },
+          "ref": "8efb1bfc8c7befca442c6d5eba19561ed0fbed5a40a06751841760007359ab0a",
+          "path": "data/task1_train_files_2026/cases/038386.txt"
+        },
+        {
+          "case_id": "038386.txt",
+          "source_hash": "c28c4f5cbdd0dfcb2c77c0f875638f50a065a2e014d63bbfa16dbd200b43ca9e",
+          "span_bytes": [
+            2325,
+            3441
+          ],
+          "text": "[4]\r\nThe argument to strike centres around paragraph 8, which the defendant claims reveals no reasonable cause of action and constitutes an abuse of the court's process. Particulars of the infringements alleged in this paragraph have been requested by the defendant. The plaintiffs responded as follows:\r\n\"\r\nIn relation to paragraph 8 of the statement of claim\r\n\"Full particulars of the infringing activities of the defendant are not within the knowledge of the plaintiffs but plaintiffs claim in respect of all such activities.\r\n\"That the defendant threatens to continue its infringing activities unless restrained is supported by the following facts.\r\n'On March 19, 1986, a letter was dispatched to the defendant by the solicitors for the plaintiffs demanding that the defendant cease and desist from its infringing activities. In subsequent correspondence between the solicitors for the plaintiffs and the solicitors for the defendant dated April 10, 1986, April 14, 1986, and April 21, 1986 the defendant denied that its activities were infringing and did not indicate that it would cease and desist therefrom.'\"",
+          "text_sha256": "1ef6c3e317572eb33da7924349afe16dbb260f6890fee2df32629b394c38534e",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_4_4_occ0"
+          },
+          "ref": "2918dae63a379aa32d66316f520a79edfbc4b55decc56cb920bc674f30e623de",
+          "path": "data/task1_train_files_2026/cases/038386.txt"
+        }
+      ],
+      "missing_evidence": "Candidate [2]-[3] and [5]-end unread; [1],[4] show patent statement-of-claim motion to strike under rule 419(1), distinct from default judgment notice in A [3].",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            0,
+            533
+          ],
+          [
+            1996,
+            5767
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            634,
+            2325
+          ],
+          [
+            3441,
+            9873
+          ]
+        ]
+      },
+      "train_gold_noticed": false,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "similarity_only",
+        "ag_proposed_passage_location": "pinpoint",
+        "ag_proposed_speaker": {
+          "role": "court",
+          "mode": "own_reasoning"
+        },
+        "rationale": "Both involve Federal Court Rules procedure and IP claims, but 078522 [3] evaluates former Rule 331(A) notice on trademark default judgment whereas 038386 [1],[4] evaluates rule 419(1) motion to strike patent pleadings with no citation connection.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d17_013909_058857",
+      "query_id": "013909.txt",
+      "query_source_hash": "87b96a84a59e80c6399237e8095b86746a7911c06ef67c271decb335f9e413d3",
+      "candidate_id": "058857.txt",
+      "candidate_source_hash": "0f7c4b04e2cd37f892dd400dcea2a437138c0aa8621946eab88353c30f153d76",
+      "source_need_id": "p000034",
+      "source_need_kind": "anchor",
+      "a_handle": "p000034",
+      "a_anchor_refs": [
+        "30"
+      ],
+      "retrieval_signals": [
+        "curated_passage_bm25_rank_1_p000034"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "013909.txt",
+          "source_hash": "87b96a84a59e80c6399237e8095b86746a7911c06ef67c271decb335f9e413d3",
+          "span_bytes": [
+            12341,
+            13995
+          ],
+          "text": "[29]\r\nIn this case, the IRB found that Mr. Ortega is not a credible witness. It wrote the following in paragraph 8 of its decision: \"The panel confronted the claimant about the fact that his narrative does not contain any dates and it therefore does not pinpoint when the events took place. When confronted by the panel, [Mr. Ortega] answered that he was nervous when he wrote his narrative and that he did not want to make any mistakes\". The IRB also noted that, at the hearing, Mr. Ortega did not respond clearly to questions. The Board is in the best position to assess the probative value of the evidence and the testimony. The Court considers the IRB's finding reasonable because Mr. Ortega did not state the facts in his account accurately.\r\n[30]\r\nAlso, Mr. Ortega did not submit evidence in support of his allegation that he was part of the extras' union committee. \"The Court would note that the burden of proof rests on the applicants, who must present all the evidence that is available and that they consider to be necessary to establish their claim at the hearing\" (see\r\n <FRAGMENT_SUPPRESSED>  [2010] FCJ No 500 at paragraph 12).\r\n[31]\r\nThe applicants allege that they experienced death threats and mistreatment at the hands of Mr. Camacho. Mr. Ortega nevertheless showed up to work and continued to file demands with the committee. Furthermore, the IRB pointed out that Mr. Ortega \"justified his unwillingness to file a complaint with the police following the death threats that he allegedly received and the attacks of April 2009 and May 2009 by the fact that he does not trust the police in Mexico\" (see the IRB decision at paragraph 21).",
+          "text_sha256": "fad7c883791df1c4e692679f74b8cd216ed7092dce16054a5afcd3d4f88c6392",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_29_31_occ0"
+          },
+          "ref": "54bbfe2bcbd21cc9013c8e1b61847b5d29c3549f75f8b6bff345e8158248c897",
+          "path": "data/task1_train_files_2026/cases/013909.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "058857.txt",
+          "source_hash": "0f7c4b04e2cd37f892dd400dcea2a437138c0aa8621946eab88353c30f153d76",
+          "span_bytes": [
+            0,
+            632
+          ],
+          "text": " <FRAGMENT_SUPPRESSED>  (FC)\r\nMLB unedited judgment\r\n[English language version follows French language version]\r\n[La version anglaise vient à la suite de la version française]\r\nAlexander Villanueva Pinon, Mayra Paulette Jimenez Cervantes et  <FRAGMENT_SUPPRESSED>  FC 413)\r\n <FRAGMENT_SUPPRESSED> \r\nFederal Court\r\nBoivin, J.\r\nApril 20, 2010.\r\nCounsel:\r\nManuel Antonio Centurion, for the applicants;\r\nChristine Bernard, for the respondent.\r\nSolicitors of Record:\r\nCabinet De Maître Centurion, Montreal, Quebec, for the applicants;\r\nMyles J. Kirvan, Deputy Attorney General of Canada, Ottawa, Ontario, for the respondent.\r\nSummary:",
+          "text_sha256": "7ec7ed439cb462a3cca8ec2cbdc4675db3a43439567e2c3b5c3f11cf1bed5cd3",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "case_header"
+          },
+          "ref": "34660bc602feb2271dc51bbe2cd9ad30d37860357661cf1cf34856267f01181e",
+          "path": "data/task1_train_files_2026/cases/058857.txt"
+        },
+        {
+          "case_id": "058857.txt",
+          "source_hash": "0f7c4b04e2cd37f892dd400dcea2a437138c0aa8621946eab88353c30f153d76",
+          "span_bytes": [
+            15483,
+            16330
+          ],
+          "text": "[11]\r\nAs stated in <FRAGMENT_SUPPRESSED> , the standard of review applicable to questions of state protection is reasonableness (\r\n <FRAGMENT_SUPPRESSED>  A.C.W.S. (3d) 392 at paragraphs 9 to 11 and\r\n <FRAGMENT_SUPPRESSED>  F.T.R. 150 at paragraph 14).\r\n1. Did the panel err when it found that the applicants were not credible?\r\n[12]\r\nThe Court would note that the burden of proof rests on the applicants, who must present all the evidence that is available and that they consider to be necessary to establish their claim at the hearing (\r\n <FRAGMENT_SUPPRESSED>  F.T.R. 39;\r\n <FRAGMENT_SUPPRESSED>  A.C.W.S. (3d) 807).\r\n[13]\r\nIt is also settled law that the panel has jurisdiction to assess the evidence submitted by the applicants and to identify implausibilities (\r\n <FRAGMENT_SUPPRESSED>  160 N.R. 315;\r\n <FRAGMENT_SUPPRESSED>  (F.C.A.) (QL)).",
+          "text_sha256": "aedda05736f2529367bd53a93d4c55f5a752b27439d5b82ce61f3fa762241652",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_11_13_occ1"
+          },
+          "ref": "2899270fbff74cb063eef635cee03dae18d66ebc79585710d81bc1d1e6a0c8eb",
+          "path": "data/task1_train_files_2026/cases/058857.txt"
+        }
+      ],
+      "missing_evidence": "Query French half & earlier EN paras unread; Candidate French half & [14]-end unread; verbatim [2010] FCJ No 500 para 12 match verified.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            0,
+            12341
+          ],
+          [
+            13995,
+            32786
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            632,
+            15483
+          ],
+          [
+            16330,
+            22810
+          ]
+        ]
+      },
+      "train_gold_noticed": true,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "supported",
+        "ag_proposed_passage_location": "pinpoint",
+        "ag_proposed_speaker": {
+          "role": "court",
+          "mode": "adopted_reasoning"
+        },
+        "rationale": "013909 [30] quotes verbatim 'The Court would note that the burden of proof rests on the applicants...' citing '[2010] FCJ No 500 at paragraph 12'; 058857 (Boivin J., 2010 FC 413, April 20, 2010) contains that exact sentence verbatim at [12].",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d18_013909_067440",
+      "query_id": "013909.txt",
+      "query_source_hash": "87b96a84a59e80c6399237e8095b86746a7911c06ef67c271decb335f9e413d3",
+      "candidate_id": "067440.txt",
+      "candidate_source_hash": "ec5d4d7a0238be81700bd6a2a06e99d0baea7809d9e54da86d69301a8b88dcbc",
+      "source_need_id": "p000027",
+      "source_need_kind": "anchor",
+      "a_handle": "p000027",
+      "a_anchor_refs": [
+        "23"
+      ],
+      "retrieval_signals": [
+        "curated_gold_non_top10_bm25_diagnostic"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "013909.txt",
+          "source_hash": "87b96a84a59e80c6399237e8095b86746a7911c06ef67c271decb335f9e413d3",
+          "span_bytes": [
+            10095,
+            11191
+          ],
+          "text": "[22]\r\nThe respondent claims that a finding of a lack of credibility with respect to the central elements of a refugee claim may extend to the other elements of the claim. He relies on\r\n <FRAGMENT_SUPPRESSED> ( <FRAGMENT_SUPPRESSED> )).\r\n[23]\r\nFurthermore, the respondent argues that the applicants failed to establish a subjective fear of persecution as well as the basis for their objective fear. The respondent alleges that the absence of a subjective fear is fatal to a refugee claim (see\r\n <FRAGMENT_SUPPRESSED>  [2011] FCJ No 153 at paragraph 16). Moreover, the respondent points out that the applicants are not directly challenging the IRB's finding that they failed to establish a subjective fear of persecution in Mexico. Because that finding remains unchallenged, it is sufficient ground for rejecting the applicants' refugee claim (see\r\n <FRAGMENT_SUPPRESSED> ).\r\n[24]\r\nThe respondent is of the opinion that this Court's intervention is unwarranted in this case because the IRB's decision is reasonable.\r\nVI. Analysis\r\n1. Did the IRB err by finding that the applicants are not credible?",
+          "text_sha256": "a3d4f5e325cff68dfa43d6c00ded7e8b69ec7f956bc44dad2e03933a6e0dbb79",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_22_24_occ0"
+          },
+          "ref": "5167f1e7a2d8cc362471f4c5c11b4300e7ea5acaa994c07d2dcb665de1f0d3ab",
+          "path": "data/task1_train_files_2026/cases/013909.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "067440.txt",
+          "source_hash": "ec5d4d7a0238be81700bd6a2a06e99d0baea7809d9e54da86d69301a8b88dcbc",
+          "span_bytes": [
+            14,
+            1649
+          ],
+          "text": "[1]\r\nShore, J.\r\n[Translation]: The application for judicial review involves the claim of an elderly, illiterate person who is a citizen of Lebanon and has been living with her son who has been abusing her for several years. Elderly persons may be considered vulnerable persons under the\r\nGuideline on Procedures with Respect to Vulnerable Persons Appearing Before the IRB\r\n(December 15, 2006) (Guideline 8), issued by the Chairperson of the Immigration and Refugee Board (IRB) pursuant to paragraph 159(1)(h) of the\r\nImmigration and Refugee Protection Act\r\n, S.C. 2001, c. 27 (IRPA). This Guideline allows for procedural acommodations, including for the elderly:\r\n2.1 For the purposes of this Guideline, vulnerable persons are individuals whose ability to present their cases before the IRB is severely impaired.\r\nSuch persons may include, but would not be limited to\r\n, the mentally ill, minors,\r\nthe elderly\r\n, victims of torture, survivors of genocide and crimes against humanity, and women who have suffered gender-related persecution. (Emphasis added.)\r\n[2]\r\nThe applicant is not only a vulnerable person, but also a woman experiencing domestic violence. According to\r\nGuideline 4 concerning Women Refugee Claimants Fearing Gender-Related Persecution,\r\neffective November 13, 1996 (Guideline 4), when the Refugee Protection Division (RPD) assesses harm caused in order to determine whether it is a form of persecution, it must consider a certain number of factors:\r\nB. ASSESSING THE FEARED HARM\r\n. . .\r\nThe circumstances which give rise to women's fear of persecution are often unique to women . . .\r\n. . .\r\nC. EVIDENTIARY MATTERS",
+          "text_sha256": "370396e604a4a5b0d6d97a959e16bde645a340f8f1e78077f9bb668682a7365a",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_1_2_occ0_truncated"
+          },
+          "ref": "b53b6372db7227c7ca1a828e7fa014da2d2d10fc8cc16b2ff7ff77089c415722",
+          "path": "data/task1_train_files_2026/cases/067440.txt"
+        },
+        {
+          "case_id": "067440.txt",
+          "source_hash": "ec5d4d7a0238be81700bd6a2a06e99d0baea7809d9e54da86d69301a8b88dcbc",
+          "span_bytes": [
+            13932,
+            14807
+          ],
+          "text": "[22]\r\nRegarding the application of the Guidelines, a decision by this Court reviewing a finding by the RPD determined, with respect to whether the RPD considered the Guideline on gender-related persecution, that the standard of reasonableness applied (\r\n <FRAGMENT_SUPPRESSED> ).\r\nIX.\r\nAnalysis\r\n(1)\r\nDid the RPD err by failing to analyze all of the evidence in the record or by failing or neglecting to specify the reasons for its rejection when it found that the applicant did not have a well-founded fear of persecution\r\n?\r\n[23]\r\nThe applicant has the burden of demonstrating a reasonable fear of persecution for her application to be allowed. The Supreme Court established that fear of persecution has two components: subjective fear and objective fear (\r\n( <FRAGMENT_SUPPRESSED>  A.C.W.S. (3d) 286 at paragraph 9, citing\r\n <FRAGMENT_SUPPRESSED>  (FCA)).\r\nSubjective fear",
+          "text_sha256": "b8d84bafac2cd236ccb66d6821ad190963213b9fae3c76339baa1006b3a06971",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_22_23_occ0"
+          },
+          "ref": "c1f5956e56fe2ca0fadf3588f4f3eb86ce70f80b1c47dd8a61bdf2d35ffd4e36",
+          "path": "data/task1_train_files_2026/cases/067440.txt"
+        }
+      ],
+      "missing_evidence": "Candidate [3]-[21] (including [16] IRPA s.96) and [24]-end unread; B header lacks citation string '[2011] FCJ No 153' and matching subjective/objective fear passage appears at [23] rather than cited para 16.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            0,
+            10095
+          ],
+          [
+            11191,
+            32786
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            0,
+            14
+          ],
+          [
+            1649,
+            13932
+          ],
+          [
+            14807,
+            29941
+          ]
+        ]
+      },
+      "train_gold_noticed": true,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "plausible",
+        "ag_proposed_passage_location": "bounded",
+        "ag_proposed_speaker": {
+          "role": "court",
+          "mode": "own_reasoning"
+        },
+        "rationale": "013909 [23] argues subjective fear is essential citing '[2011] FCJ No 153 at paragraph 16'; 067440 [23] states the two-component subjective/objective fear principle in an IRB judicial review, but missing neutral citation in B and para 16 vs 23 discrepancy leave minor verification uncertainty.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d19_013909_061508",
+      "query_id": "013909.txt",
+      "query_source_hash": "87b96a84a59e80c6399237e8095b86746a7911c06ef67c271decb335f9e413d3",
+      "candidate_id": "061508.txt",
+      "candidate_source_hash": "487bd04d9b0363af4914ec8fd8f7e332106b1fdb25c7e6670ac8dd73ee3a3883",
+      "source_need_id": "p000031",
+      "source_need_kind": "anchor",
+      "a_handle": "p000031",
+      "a_anchor_refs": [
+        "27"
+      ],
+      "retrieval_signals": [
+        "curated_hard_non_gold_shared_2007_fcj_970"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "013909.txt",
+          "source_hash": "87b96a84a59e80c6399237e8095b86746a7911c06ef67c271decb335f9e413d3",
+          "span_bytes": [
+            0,
+            566
+          ],
+          "text": " <FRAGMENT_SUPPRESSED>  (FC)\r\nMLB unedited judgment\r\n[French language version follows English language version]\r\n[La version française vient à la suite de la version anglaise]\r\nJorge Valentin Gomez Ortega and  <FRAGMENT_SUPPRESSED>  FC 573)\r\n <FRAGMENT_SUPPRESSED> \r\nFederal Court\r\nScott, J.\r\nMay 14, 2012.\r\nCounsel:\r\nClaude Brodeur, for the applicants;\r\nYael Levy, for the respondent.\r\nSolicitors of Record:\r\nClaude Brodeur, Montreal, Quebec, for the applicants;\r\nMyles J. Kirvan, Deputy Attorney General of Canada, Montreal, Quebec, for the respondent.\r\nSummary:",
+          "text_sha256": "9a3b0ab9f6704b28faef23cd4e3a1385402d40fdb913f83992fedd9212165d68",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "case_header"
+          },
+          "ref": "7431a7c4f78a60ac30532d2dfa00cd655cc601c10b2af709f0a6c72a3c87d216",
+          "path": "data/task1_train_files_2026/cases/013909.txt"
+        },
+        {
+          "case_id": "013909.txt",
+          "source_hash": "87b96a84a59e80c6399237e8095b86746a7911c06ef67c271decb335f9e413d3",
+          "span_bytes": [
+            11269,
+            12339
+          ],
+          "text": "[26]\r\nThe Court must note that \"credibility is central to most, if not all, of the findings that the [IRB] makes when assessing asylum claims\" (see  <FRAGMENT_SUPPRESSED>  [2011] FCJ No 76 at paragraph 11).\r\n[27]\r\n\"The Court should not interfere with the findings of fact and the conclusions drawn by the [IRB] unless the Court is satisfied that the [IRB] based its conclusion on irrelevant considerations or that it ignored evidence\" (see  <FRAGMENT_SUPPRESSED>  [2007] FCJ No 970 at paragraph 7; see also  <FRAGMENT_SUPPRESSED> ). Our case law also specifies that it is up to the IRB to assess the evidence and the testimony and to attach probative value to them (see  <FRAGMENT_SUPPRESSED>  ( <FRAGMENT_SUPPRESSED> ); and  <FRAGMENT_SUPPRESSED>  [2011] FCJ No 693 at paragraph 21).\r\n[28]\r\nThe Court would like to note that the IRB may draw \"a negative inference with respect to the applicant's credibility based on the fact that he did not give a reasonable explanation for his failure to submit evidence corroborating his allegations\" (see\r\n <FRAGMENT_SUPPRESSED> ).",
+          "text_sha256": "84fc48bc020799d1434b552568aa88b1b3bc25aefad688df0fee997e1f3ab432",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_26_28_occ0"
+          },
+          "ref": "78174688cca05f8e55b294e332bf1041c51ac0fe0c9aee3658bd8c0839432d51",
+          "path": "data/task1_train_files_2026/cases/013909.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "061508.txt",
+          "source_hash": "487bd04d9b0363af4914ec8fd8f7e332106b1fdb25c7e6670ac8dd73ee3a3883",
+          "span_bytes": [
+            0,
+            590
+          ],
+          "text": " <FRAGMENT_SUPPRESSED>  (FC)\r\nMLB unedited judgment\r\n[English language version follows French language version]\r\n[La version anglaise vient à la suite de la version française]\r\n <FRAGMENT_SUPPRESSED>  FC 258)\r\n <FRAGMENT_SUPPRESSED> \r\nFederal Court\r\nScott, J.\r\nFebruary 24, 2012.\r\nCounsel:\r\nNoel Saint-Pierre and Olivier Perron, for the applicant;\r\nLyne Prince, for the respondent.\r\nSolicitors of Record:\r\nSaint-Pierre, Perron, Leroux Avocats Inc., Montreal, Quebec, for the applicant;\r\nMyles J. Kirvan, Deputy Attorney General of  Canada, Montreal, Quebec, for the respondent.\r\nSummary:",
+          "text_sha256": "c5eb23d207e7afb6241a77f9b1f0b865fbc3e62dc15ef1163de0fbdd404bc8cb",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "case_header"
+          },
+          "ref": "ca0a0989d99e85f4c3298cb8998b040035a25907c6384d70635f93b4b82a3c6c",
+          "path": "data/task1_train_files_2026/cases/061508.txt"
+        },
+        {
+          "case_id": "061508.txt",
+          "source_hash": "487bd04d9b0363af4914ec8fd8f7e332106b1fdb25c7e6670ac8dd73ee3a3883",
+          "span_bytes": [
+            47361,
+            48309
+          ],
+          "text": "[49]\r\nOn judicial review, the Court must respect certain principles that are well established in the jurisprudence when assessing the reasonableness of the decision (\r\n <FRAGMENT_SUPPRESSED>  [2008] FCJ No 1570 (\r\nSun\r\n)). Thus, a \"lack of credibility finding can be [clearly] based on implausibilities, contradictions, irrationality and common sense\" (see\r\nSun\r\nat paragraph 5).\r\n[50]\r\nHowever, \"[t] he Court should not interfere with the findings of fact and the conclusions drawn by the  <FRAGMENT_SUPPRESSED>  unless the Court is satisfied that the  <FRAGMENT_SUPPRESSED>  based its conclusion on irrelevant considerations or that it ignored evidence\" (see\r\n <FRAGMENT_SUPPRESSED>  [2007] FCJ No 970 at paragraph 7; see also\r\n <FRAGMENT_SUPPRESSED> ). The case law is consistent that assessing the evidence and the testimony, as well as attaching probative value to them, is up to the  <FRAGMENT_SUPPRESSED>  [2011] FCJ No 693 at paragraph 21).",
+          "text_sha256": "1aeee9e1f9ff281c9d30fb295fcc487d912c73b0f1f484d75f5e2b07afd7631a",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_49_50_occ1"
+          },
+          "ref": "7df7d344bc51be55da9a2c4744e18a8a9eb5d296aca1a1bf374f19c6bb9c2d3e",
+          "path": "data/task1_train_files_2026/cases/061508.txt"
+        }
+      ],
+      "missing_evidence": "Remaining French/English paragraphs of A and B unread; both excerpts explicitly attribute the verbatim rule to [2007] FCJ No 970 at para 7.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            566,
+            11269
+          ],
+          [
+            12339,
+            32786
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            590,
+            47361
+          ],
+          [
+            48309,
+            56481
+          ]
+        ]
+      },
+      "train_gold_noticed": false,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "contradicted",
+        "ag_proposed_passage_location": "pinpoint",
+        "ag_proposed_speaker": {
+          "role": "quoted_source",
+          "mode": "quotation"
+        },
+        "rationale": "013909 (2012 FC 573) [27] and 061508 (2012 FC 258) [50] both quote the exact same sentence attributing it to a common 2007 third case '[2007] FCJ No 970 at paragraph 7' (plus [2011] FCJ No 693 at para 21), proving shared source C rather than A relying on 061508.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    },
+    {
+      "dossier_id": "d20_013909_028393",
+      "query_id": "013909.txt",
+      "query_source_hash": "87b96a84a59e80c6399237e8095b86746a7911c06ef67c271decb335f9e413d3",
+      "candidate_id": "028393.txt",
+      "candidate_source_hash": "be6392f1be907b334f3a2e29ce1055a46f86ed6e81ed1d539b472769b6d44895",
+      "source_need_id": "p000027_head",
+      "source_need_kind": "anchor",
+      "a_handle": "p000027_head",
+      "a_anchor_refs": [
+        "23"
+      ],
+      "retrieval_signals": [
+        "m5_historical_opened",
+        "curated_hard_non_gold_post_dated_same_judge"
+      ],
+      "a_excerpts": [
+        {
+          "case_id": "013909.txt",
+          "source_hash": "87b96a84a59e80c6399237e8095b86746a7911c06ef67c271decb335f9e413d3",
+          "span_bytes": [
+            0,
+            566
+          ],
+          "text": " <FRAGMENT_SUPPRESSED>  (FC)\r\nMLB unedited judgment\r\n[French language version follows English language version]\r\n[La version française vient à la suite de la version anglaise]\r\nJorge Valentin Gomez Ortega and  <FRAGMENT_SUPPRESSED>  FC 573)\r\n <FRAGMENT_SUPPRESSED> \r\nFederal Court\r\nScott, J.\r\nMay 14, 2012.\r\nCounsel:\r\nClaude Brodeur, for the applicants;\r\nYael Levy, for the respondent.\r\nSolicitors of Record:\r\nClaude Brodeur, Montreal, Quebec, for the applicants;\r\nMyles J. Kirvan, Deputy Attorney General of Canada, Montreal, Quebec, for the respondent.\r\nSummary:",
+          "text_sha256": "9a3b0ab9f6704b28faef23cd4e3a1385402d40fdb913f83992fedd9212165d68",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "case_header"
+          },
+          "ref": "7431a7c4f78a60ac30532d2dfa00cd655cc601c10b2af709f0a6c72a3c87d216",
+          "path": "data/task1_train_files_2026/cases/013909.txt"
+        },
+        {
+          "case_id": "013909.txt",
+          "source_hash": "87b96a84a59e80c6399237e8095b86746a7911c06ef67c271decb335f9e413d3",
+          "span_bytes": [
+            10095,
+            11191
+          ],
+          "text": "[22]\r\nThe respondent claims that a finding of a lack of credibility with respect to the central elements of a refugee claim may extend to the other elements of the claim. He relies on\r\n <FRAGMENT_SUPPRESSED> ( <FRAGMENT_SUPPRESSED> )).\r\n[23]\r\nFurthermore, the respondent argues that the applicants failed to establish a subjective fear of persecution as well as the basis for their objective fear. The respondent alleges that the absence of a subjective fear is fatal to a refugee claim (see\r\n <FRAGMENT_SUPPRESSED>  [2011] FCJ No 153 at paragraph 16). Moreover, the respondent points out that the applicants are not directly challenging the IRB's finding that they failed to establish a subjective fear of persecution in Mexico. Because that finding remains unchallenged, it is sufficient ground for rejecting the applicants' refugee claim (see\r\n <FRAGMENT_SUPPRESSED> ).\r\n[24]\r\nThe respondent is of the opinion that this Court's intervention is unwarranted in this case because the IRB's decision is reasonable.\r\nVI. Analysis\r\n1. Did the IRB err by finding that the applicants are not credible?",
+          "text_sha256": "a3d4f5e325cff68dfa43d6c00ded7e8b69ec7f956bc44dad2e03933a6e0dbb79",
+          "provenance": {
+            "origin": "curated_query_excerpt",
+            "note": "paras_22_24_occ0"
+          },
+          "ref": "5167f1e7a2d8cc362471f4c5c11b4300e7ea5acaa994c07d2dcb665de1f0d3ab",
+          "path": "data/task1_train_files_2026/cases/013909.txt"
+        }
+      ],
+      "b_excerpts": [
+        {
+          "case_id": "028393.txt",
+          "source_hash": "be6392f1be907b334f3a2e29ce1055a46f86ed6e81ed1d539b472769b6d44895",
+          "span_bytes": [
+            0,
+            613
+          ],
+          "text": "  <FRAGMENT_SUPPRESSED>   <FRAGMENT_SUPPRESSED>  \r\n \r\n  <FRAGMENT_SUPPRESSED>  (FC)  <FRAGMENT_SUPPRESSED>  \r\n MLB unedited judgment  <FRAGMENT_SUPPRESSED>  \r\n [English language version follows French language version]  <FRAGMENT_SUPPRESSED>  \r\n [La version anglaise vient à la suite de la version française]  <FRAGMENT_SUPPRESSED>  \r\n Felipe De Jesus Moreno Corona and  <FRAGMENT_SUPPRESSED>  FC 759)  <FRAGMENT_SUPPRESSED>  \r\n  <FRAGMENT_SUPPRESSED>   <FRAGMENT_SUPPRESSED>  \r\n Federal Court \r\n \r\n Scott, J. \r\n \r\n June 15, 2012.  <FRAGMENT_SUPPRESSED>  \r\n Counsel: \r\n \r\n Mylène Barrière, for the applicants;",
+          "text_sha256": "de947f5a3c4daf1f047a7f1f3ac0f5d0eac7b272bddfcfe4ac3644544df9aaa9",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "case_header"
+          },
+          "ref": "f1cbb4902ff251382cdb0b8874c543b90abe4aa3fb121bc4e6d0220437501db4",
+          "path": "data/task1_train_files_2026/cases/028393.txt"
+        },
+        {
+          "case_id": "028393.txt",
+          "source_hash": "be6392f1be907b334f3a2e29ce1055a46f86ed6e81ed1d539b472769b6d44895",
+          "span_bytes": [
+            36560,
+            38951
+          ],
+          "text": " [22] \r\n  The applicants also claim that the PRRA officer's decision to reject the IRB's National Documentation Package index is unreasonable. The applicants specify that they relied on the index to [translation] \"establish that the only objective evidence raised by the [IRB] member in the context of her assessment of the protection offered by the Mexican State to citizens who wish to file a complaint was deleted from the National Documentation Package on Mexico by the IRB on September 29, 2010\" (see paragraph 31 of the Applicants' Memorandum of facts and law attached to the Applicants' Record). They also cite Justice Sharlow in  \r\n  <FRAGMENT_SUPPRESSED> , at paragraph 12, where she specifies the following: \"[n] evertheless, it may require consideration of some or all of the same factual and legal issues as a claim for refugee protection\".  <FRAGMENT_SUPPRESSED>  \r\n [23] \r\n  Even though, in  \r\n  <FRAGMENT_SUPPRESSED> , Justice Mosley determined that it \"is clear from a close reading of both the [IRB] and the PRRA decisions that neither expressly consider how the objective country condition information . . . might support the applicant's fear of persecution. This is not a case in which I would wish to rely upon the presumption that a tribunal has considered all of the evidence before it as there are significant indications to the contrary\". However, nothing indicates that the IRB failed to carry out such analysis in the case at bar.  <FRAGMENT_SUPPRESSED>  \r\n [24] \r\n  Furthermore, Justice Pinard, on judicial review of the IRB's decision, wrote that \"while accepting the fact that the applicant had filed a complaint, the panel found that his efforts in seeking state protection were inadequate\" (see  \r\n  <FRAGMENT_SUPPRESSED> ). The IRB's finding is primarily based on the fact that the applicants did not exhaust their internal remedies before claiming refugee protection in Canada. Even though the IRB based part of its decision on the documentation on the State of Mexico, its finding was not based strictly on that single piece of evidence. Because a decision-maker is presumed to have considered all of the evidence before it ( \r\n  <FRAGMENT_SUPPRESSED>  (CA)) and that it is up to the decision-maker to assess its probative value (see  \r\n  <FRAGMENT_SUPPRESSED> , at paragraph 7), the PRRA officer's finding is reasonable in this case.  <FRAGMENT_SUPPRESSED>",
+          "text_sha256": "b7dfeb0942ac23050ca9a505076283093019bfdb2c6b3ae31ea84f8c05c8e4bc",
+          "provenance": {
+            "origin": "curated_candidate_excerpt",
+            "note": "paras_22_24_occ1_truncated"
+          },
+          "ref": "411baa4ff66f3af1b3f572ff445d015d3f832a7513b69cea16b63c6d8f6499fc",
+          "path": "data/task1_train_files_2026/cases/028393.txt"
+        }
+      ],
+      "missing_evidence": "Candidate [1]-[21] and [25]-end unread; judgment date May 14, 2012 vs June 15, 2012 already refutes citation.",
+      "unread_spans": {
+        "query_unread_bytes": [
+          [
+            566,
+            10095
+          ],
+          [
+            11191,
+            32786
+          ]
+        ],
+        "candidate_unread_bytes": [
+          [
+            613,
+            36560
+          ],
+          [
+            38951,
+            44570
+          ]
+        ]
+      },
+      "train_gold_noticed": false,
+      "ag_proposed_label": {
+        "ag_proposed_case_relation": "contradicted",
+        "ag_proposed_passage_location": "pinpoint",
+        "ag_proposed_speaker": {
+          "role": "court",
+          "mode": "own_reasoning"
+        },
+        "rationale": "Direct chronological impossibility: both are by Scott J., but 013909 (2012 FC 573) was decided May 14, 2012 whereas 028393 (2012 FC 759) was decided later on June 15, 2012, making it impossible for 013909 to cite 028393.",
+        "independent_verification_required": true,
+        "status": "proposed"
+      }
+    }
+  ]
+}

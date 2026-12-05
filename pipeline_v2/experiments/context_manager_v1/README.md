@@ -26,7 +26,7 @@ hay deploy. Xóa thư mục không đổi đường chạy thật. Đọc thiế
   kết quả assessment/tool hay merge snapshot động — thuộc tích hợp CM2/CM3.
 - `Session.allowed_actions(handles, focus)` là policy dùng chung cho schema và
   host dispatch. Card ngoài need hiện tại trong kho tổng chỉ để xem, không được
-  cấp enum đọc. Khi đang đọc B, chỉ cho đọc tiếp B đó; đổi B/need chỉ được cấp
+  cấp enum đọc. Khi đang đọc candidate case, chỉ cho đọc tiếp candidate case đó; đổi candidate case/need chỉ được cấp
   sau ranh giới ready/assessed/missing_evidence/error/no_hit. Không cấp action
   chọn lại cùng need để tránh vô tình xóa trạng thái reading. Đang reading có
   action ghi rõ evidence thiếu; callback tool/assessment thật vẫn để CM2/CM3.

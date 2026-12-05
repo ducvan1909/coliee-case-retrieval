@@ -1,0 +1,60 @@
+{
+  "version": "cm4-survey-read-fit-conservative-counter-probe-v1",
+  "historical_source": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-model-survey-pilot-20261124-165720",
+  "prefix": {
+    "last_seq": 9,
+    "kind": "T02_post_action_context_seed",
+    "source_gate_rows": 4,
+    "ledger_rows_read": 9,
+    "source_database_opened_read_only": true,
+    "full_ledger_replay": false
+  },
+  "source": {
+    "case_file": "021095.txt",
+    "sha256": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+    "bytes": 48635
+  },
+  "requested_span_bytes": [
+    1302,
+    2326
+  ],
+  "full_projection_counter_attempts": [
+    9889,
+    8950,
+    7897
+  ],
+  "fitted_offered_span_bytes": [
+    1302,
+    1558
+  ],
+  "fitted_pending_span_bytes": [
+    [
+      1558,
+      2326
+    ]
+  ],
+  "frozen_phase_prompt_input_tokens": 5332,
+  "budget_input_tokens": 8500,
+  "nonempty_source_excerpt": true,
+  "partial_read_route": {
+    "span_bytes": [
+      1558,
+      2326
+    ],
+    "ref": "survey-region-3bf500c41e88268ecb12"
+  },
+  "preview_read_only": true,
+  "admission_matches_preview": true,
+  "restart_resumes_from_tail": true,
+  "next_tail_offered_span_bytes": [
+    1558,
+    1564
+  ],
+  "source_gate_preserved": true,
+  "provider_setup_or_calls": 0,
+  "network_or_inference": false,
+  "assessed_bytes_after_restart": 1300,
+  "exposed_bytes_after_restart": 256,
+  "result": "diagnostic_only_not_acceptance",
+  "note": "Legacy full-counter path fits 256 bytes of the 1024-byte requested span; after restart the preserved tail fits only 6 bytes. This is insufficient evidence of useful progress; it motivated the opt-in rendered-fit policy."
+}

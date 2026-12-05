@@ -1,9 +1,11 @@
 """Local prompt accounting and structured transport for the deployed Modal Qwen app."""
 
 from hashlib import sha256
+from copy import deepcopy
 from importlib.metadata import version
 import json
 import math
+import re
 from pathlib import Path
 import sys
 from tempfile import NamedTemporaryFile
@@ -31,7 +33,7 @@ from pipeline_v2.deployments.modal_qwen36_27b.app import (
 from .contracts import HarnessError, ModelReply, TransportError, fingerprint, integer
 
 
-MODAL_FUNCTION_ID = "fu-EebPFmRFbonO5T97FTMSH4"
+MODAL_FUNCTION_ID = "fu-sCh7xIUzGXV26SRHi0gRBi"
 DEFAULT_WAIT_SECONDS = 1080
 RESULT_POLL_SECONDS = 30
 RESULT_RECONNECT_SECONDS = 5
@@ -51,25 +53,49 @@ ASSET_SHA256 = {
 }
 
 
-def _verify_asset(name, raw):
-    if sha256(raw).hexdigest() != ASSET_SHA256[name]:
+def _profile_values(model_profile):
+    """An explicit profile is complete; missing pins never select legacy defaults."""
+    if model_profile is None:
+        return {}
+    required = {'model', 'revision', 'assets', 'context_tokens', 'output_tokens',
+                'vllm_version', 'gpu'}
+    if (not isinstance(model_profile, dict) or not required <= model_profile.keys()
+            or not isinstance(model_profile.get('assets'), dict)
+            or set(model_profile['assets']) != set(ASSET_SHA256)
+            or any(not isinstance(model_profile[k], str) or not model_profile[k]
+                   for k in ('model', 'revision', 'vllm_version', 'gpu'))):
+        raise HarnessError('Explicit controller profile is incomplete')
+    if (not re.fullmatch(r'[a-f0-9]{40}',model_profile['revision'])
+            or any(not isinstance(pin,str) or not re.fullmatch(r'[a-f0-9]{64}',pin)
+                   for pin in model_profile['assets'].values())
+            or any(not integer(model_profile[k],minimum=1) for k in ('context_tokens','output_tokens'))
+            or model_profile['output_tokens']>model_profile['context_tokens']):
+        raise HarnessError('Explicit controller profile pins or limits are invalid')
+    return model_profile
+
+
+def _verify_asset(name, raw, *, assets=None):
+    if sha256(raw).hexdigest() != (ASSET_SHA256 if assets is None else assets)[name]:
         raise HarnessError(f"Pinned Qwen tokenizer asset hash mismatch: {name}")
     return raw
 
 
-def prepare_tokenizer_assets(directory):
+def prepare_tokenizer_assets(directory, *, model_profile=None):
     """Populate a local directory with the two pinned public tokenizer assets."""
+    active = _profile_values(model_profile)
+    assets = active.get('assets', ASSET_SHA256)
+    model, revision = active.get('model', MODEL), active.get('revision', MODEL_REVISION)
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
-    for name in ASSET_SHA256:
+    for name in assets:
         path = directory / name
         if path.exists():
-            _verify_asset(name, path.read_bytes())
+            _verify_asset(name, path.read_bytes(), assets=assets)
             continue
-        url = f"https://huggingface.co/{MODEL}/resolve/{MODEL_REVISION}/{name}"
+        url = f"https://huggingface.co/{model}/resolve/{revision}/{name}"
         response = requests.get(url, timeout=(10, 90))
         response.raise_for_status()
-        raw = _verify_asset(name, response.content)
+        raw = _verify_asset(name, response.content, assets=assets)
         staged = None
         try:
             with NamedTemporaryFile(dir=directory, delete=False) as temporary:
@@ -116,17 +142,29 @@ class ModalQwenTransport:
     """Build the same one-message Qwen input for counting and generation."""
 
     def __init__(self, tokenizer_dir, *, instructions=DEFAULT_INSTRUCTIONS,
-                 remote_factory=None, wait_seconds=DEFAULT_WAIT_SECONDS):
+                 remote_factory=None, wait_seconds=DEFAULT_WAIT_SECONDS, model_profile=None):
         if not isinstance(instructions, str) or not instructions.strip():
             raise HarnessError("Qwen controller instructions must be nonempty")
         if wait_seconds is not None and (not _seconds(wait_seconds) or not 0 < wait_seconds <= DEFAULT_WAIT_SECONDS):
             raise HarnessError("Invalid Modal result wait limit")
         if remote_factory is not None and not callable(remote_factory):
             raise HarnessError("Modal remote factory must be callable")
+        self.model_profile = deepcopy(model_profile) if model_profile is not None else None
+        active = _profile_values(self.model_profile)
+        self._model = active.get('model', MODEL)
+        self._revision = active.get('revision', MODEL_REVISION)
+        self._assets = active.get('assets', ASSET_SHA256)
+        self._context_tokens = active.get('context_tokens', MAX_CONTEXT_TOKENS)
+        self._output_tokens = active.get('output_tokens', MAX_OUTPUT_TOKENS)
+        self._vllm_version = active.get('vllm_version', VLLM_VERSION)
         directory = Path(tokenizer_dir)
+        def verified(name, raw):
+            if sha256(raw).hexdigest() != self._assets.get(name):
+                raise HarnessError('Pinned controller tokenizer asset hash mismatch')
+            return raw
         try:
-            tokenizer = _verify_asset("tokenizer.json", (directory / "tokenizer.json").read_bytes())
-            template = _verify_asset("chat_template.jinja", (directory / "chat_template.jinja").read_bytes())
+            tokenizer = verified("tokenizer.json", (directory / "tokenizer.json").read_bytes())
+            template = verified("chat_template.jinja", (directory / "chat_template.jinja").read_bytes())
         except OSError as exc:
             raise HarnessError("Pinned Qwen tokenizer assets are unavailable") from exc
         self._tokenizer = Tokenizer.from_str(tokenizer.decode("utf-8"))
@@ -138,20 +176,27 @@ class ModalQwenTransport:
         environment.globals["raise_exception"] = _template_error
         self._chat_template = environment.from_string(template.decode("utf-8"))
         self._instructions = instructions
-        self._remote_factory = _load_qwen if remote_factory is None else remote_factory
+        if remote_factory is None and self.model_profile is not None:
+            # Counting may be local-only; never send a profiled request to the
+            # legacy endpoint merely because its caller omitted target lookup.
+            def missing_target():
+                raise TransportError('modal_profile_target_required')
+            self._remote_factory = missing_target
+        else:
+            self._remote_factory = _load_qwen if remote_factory is None else remote_factory
         self._remote = None
         self._wait_seconds = wait_seconds
         self.last_call_id = None
         self.receipts = []
         self.tokenizer_fingerprint = fingerprint({
-            "model": MODEL, "revision": MODEL_REVISION, "assets": ASSET_SHA256,
+            "model": self._model, "revision": self._revision, "assets": self._assets,
             "tokenizers": version("tokenizers"), "jinja2": version("jinja2"),
             "add_special_tokens": False, "enable_thinking": False,
         })
         self.prompt_fingerprint = fingerprint({
             "instructions": instructions, "payload_header": PAYLOAD_HEADER,
             "message_role": "user", "add_generation_prompt": True,
-            "max_context_tokens": MAX_CONTEXT_TOKENS, "max_output_tokens": MAX_OUTPUT_TOKENS,
+            "max_context_tokens": self._context_tokens, "max_output_tokens": self._output_tokens,
         })
 
     def _request(self, payload):
@@ -163,7 +208,7 @@ class ModalQwenTransport:
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise HarnessError("Invalid M4 payload JSON") from exc
         cap = data.get("max_output_tokens") if isinstance(data, dict) else None
-        if not integer(cap, minimum=1) or cap > MAX_OUTPUT_TOKENS:
+        if not integer(cap, minimum=1) or cap > self._output_tokens:
             raise HarnessError("M4 output token cap exceeds the Modal app contract")
         return self._instructions + PAYLOAD_HEADER + body, cap
 
@@ -259,7 +304,7 @@ class ModalQwenTransport:
         except HarnessError as exc:
             raise TransportError("modal_invalid_payload") from exc
         receipt.update(expected_input_tokens=input_tokens, output_token_cap=max_tokens)
-        if input_tokens + max_tokens > MAX_CONTEXT_TOKENS:
+        if input_tokens + max_tokens > self._context_tokens:
             raise TransportError("modal_context_limit")
         if not isinstance(request_id, str) or not request_id:
             raise TransportError("modal_invalid_request_id")
@@ -306,7 +351,8 @@ class ModalQwenTransport:
         return self._model_reply(result, input_tokens, max_tokens, receipt)
 
     @staticmethod
-    def _wait_for_result(call, receipt, *, component="modal_controller"):
+    def _wait_for_result(call, receipt, *, component="modal_controller",
+                         poll_seconds=RESULT_POLL_SECONDS, reconnect_seconds=RESULT_RECONNECT_SECONDS):
         """Observe the same call while queued or running, without a local deadline."""
         started = perf_counter()
         receipt.update(wait_policy="poll_same_call", pending_polls=0, connection_errors=0)
@@ -320,7 +366,7 @@ class ModalQwenTransport:
         progress("waiting_for_result")
         while True:
             try:
-                return call.get(timeout=RESULT_POLL_SECONDS)
+                return call.get(timeout=poll_seconds)
             except modal.exception.FunctionTimeoutError as exc:
                 receipt["exception_type"] = type(exc).__name__
                 raise TransportError("modal_execution_timeout") from exc
@@ -345,13 +391,13 @@ class ModalQwenTransport:
                 if transient:
                     receipt["connection_errors"] += 1
                     progress("result_connection_unavailable")
-                    sleep(RESULT_RECONNECT_SECONDS)
+                    sleep(reconnect_seconds)
                     continue
                 receipt["exception_type"] = kind.__name__
                 raise TransportError("modal_result_uncertain", unknown=True) from exc
 
     @staticmethod
-    def _model_reply(result, expected_input_tokens, max_tokens, receipt):
+    def _model_reply(result, expected_input_tokens, max_tokens, receipt, *, model_profile=None):
         if not isinstance(result, dict):
             raise TransportError("modal_invalid_result")
         input_tokens = result.get("input_tokens")
@@ -372,10 +418,15 @@ class ModalQwenTransport:
         if _seconds(startup):
             receipt["startup_seconds"] = startup
         gpu = result.get("gpu")
+        profile = _profile_values(model_profile)
+        expected_model = profile.get('model', MODEL)
+        expected_revision = profile.get('revision', MODEL_REVISION)
+        expected_vllm = profile.get('vllm_version', VLLM_VERSION)
+        expected_gpu = profile.get('gpu', 'L40S').upper()
         if (
-            result.get("model") != MODEL or result.get("revision") != MODEL_REVISION
-            or result.get("vllm_version") != VLLM_VERSION or not isinstance(gpu, str)
-            or gpu.upper() not in {"NVIDIA L40S", "L40S"}
+            result.get("model") != expected_model or result.get("revision") != expected_revision
+            or result.get("vllm_version") != expected_vllm or not isinstance(gpu, str)
+            or gpu.upper() not in {"NVIDIA " + expected_gpu, expected_gpu}
         ):
             raise TransportError("modal_runtime_mismatch", **telemetry)
         if telemetry["input_tokens"] != expected_input_tokens:
@@ -390,3 +441,21 @@ class ModalQwenTransport:
         if not isinstance(text, str) or not text.strip():
             raise TransportError("modal_empty_output", **telemetry)
         return ModelReply(action=text, **telemetry)
+
+
+class ProfiledQwenTransport(ModalQwenTransport):
+    """Use the model contract frozen by configured execution, including receipt checks."""
+    def __init__(self, *args, model_profile, resources=None, **kwargs):
+        if not isinstance(model_profile, dict) or not model_profile:
+            raise HarnessError('Configured transport requires an admitted model profile')
+        self.resources = dict(resources or {})
+        super().__init__(*args, model_profile=model_profile, **kwargs)
+
+    def _model_reply(self, result, expected_input_tokens, max_tokens, receipt):
+        return ModalQwenTransport._model_reply(result, expected_input_tokens, max_tokens, receipt,
+                                              model_profile=self.model_profile)
+
+    def _wait_for_result(self, call, receipt, **kwargs):
+        return ModalQwenTransport._wait_for_result(call, receipt,
+            poll_seconds=self.resources.get('result_poll_seconds', RESULT_POLL_SECONDS),
+            reconnect_seconds=self.resources.get('result_reconnect_seconds', RESULT_RECONNECT_SECONDS), **kwargs)

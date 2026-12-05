@@ -1,0 +1,164 @@
+--- before/engine.py
++++ after/engine.py
+@@ -29,7 +29,7 @@
+ from .payload_planning import CompileFrame, memoized_leaf, memoized_feedback, memoized_record
+ from .prompt_profiles import MODEL_SURVEY_EVIDENCE_POLICY, PromptBudgetExceeded
+ 
+-VERSION = 'cm4-query-review-v31'
++VERSION = 'cm4-query-review-v32'
+ 
+ 
+ class SurveyReadUnfit(HarnessError):
+@@ -66,7 +66,7 @@
+     directory = Path(__file__).parent
+     files = [directory / name for name in ('engine.py', 'evidence.py', 'tool_repair.py', 'assessment_options.py',
+                                            'read_options.py', 'query_options.py', 'model_view.py', 'anchor_quote.py',
+-                                           'source_gate.py', 'query_review.py', 'passage_review.py', 'runtime_snapshot.py', 'payload_planning.py',
++                                           'source_gate.py', 'query_review.py', 'passage_review.py', 'evidence_packet.py', 'runtime_snapshot.py', 'payload_planning.py',
+                                            'catalog_descriptor.py', 'prompt_profiles.py', 'candidate_navigation.py', 'survey_policy.py', 'survey_budget.py')]
+     files += [directory.parent / 'context_manager_v1' / 'core.py']
+     root = directory.parents[2]
+@@ -2397,6 +2397,57 @@
+             body = encode(wire)
+         return wire, self.harness._count(body), wire_schema, aliases
+ 
++    def _fit_review_payload(self, payload, schema):
++        """One exact model representation for both review preflight and admission.
++
++        The operation memo key binds all literal inputs, policy and budget. It
++        never hashes the ledger/catalog and is not reused across operations.
++        """
++        policy = getattr(self, 'input_policy', None)
++        budget = self.harness.budget
++        memo = getattr(self, '_compile_memo', None)
++        transport = getattr(policy, 'transport', None)
++        context_cap = getattr(transport, 'max_context_tokens', None)
++        if context_cap is None and transport is not None and type(transport).__module__ == 'pipeline_v2.agent_harness.modal_qwen':
++            from pipeline_v2.agent_harness.modal_qwen import MAX_CONTEXT_TOKENS
++            context_cap = MAX_CONTEXT_TOKENS
++        key = ('review-exact-fit', fingerprint(payload), fingerprint(schema),
++               getattr(policy, 'fingerprint', None), self.counter_binding,
++               getattr(policy, 'catalog_profile', None), getattr(policy, 'instruction_profile', None),
++               sha256(getattr(policy, '_registry_bytes', b'')).hexdigest(),
++               getattr(transport, '_instructions', None),
++               getattr(transport, 'tokenizer_fingerprint', None),
++               getattr(transport, 'prompt_fingerprint', None),
++               budget.max_payload_tokens, budget.max_output_tokens, context_cap)
++        def build():
++            with measure('review_project'):
++                wire, wire_schema, aliases = project(payload, schema)
++            spec = None
++            if policy is not None:
++                try:
++                    with measure('review_exact_count'):
++                        wire, tokens, spec = policy.prepare(wire, wire_schema,
++                            max_payload_tokens=budget.max_payload_tokens)
++                except PromptBudgetExceeded as exc:
++                    return {'unfit': str(exc)}
++                if context_cap is not None and tokens + budget.max_output_tokens > context_cap:
++                    return {'unfit': 'Review input plus output exceeds model context cap'}
++            else:
++                with measure('review_exact_count'):
++                    tokens = self.harness._count(encode(wire))
++            if tokens > budget.max_payload_tokens:
++                return {'unfit': 'Review packet exceeds input budget'}
++            return wire, wire_schema, aliases, tokens, spec
++        result = memo.get_or_build(key, build) if memo is not None else build()
++        if isinstance(result, dict) and 'unfit' in result:
++            raise PromptBudgetExceeded(result['unfit'])
++        return result
++
++    def _fit_review_packet(self, state, context, query, packet):
++        """Preflight the actual identity phase, not canonical/raw packet JSON."""
++        payload, schema, _, _ = passage_review._identity_view(self, state, context, query, packet)
++        return self._fit_review_payload(payload, schema)
++
+     @memoized_record
+     def _combined_query_record(self, state, target):
+         span = target['span_bytes']
+@@ -2782,6 +2833,8 @@
+                 return {'status': 'blocked_unknown', 'model_requests': 0}
+             require(state.pending_action is None, 'Execute pending action before new request')
+             context = self.context()
++            review_prompt_spec = None
++            review_packet_reset = None
+             if recovery:
+                 context['batch_item_limit'] = recovery['max_items']
+             self._compile_memo = CompileFrame(self, state)
+@@ -2822,10 +2875,12 @@
+                     auto_query_view, best = automatic
+                     context.update(auto_query_view)
+                 if passage_review.enabled(review):
+-                    for byte_limit in (5000, 3000, 1800, 900, 450, 180):
++                    frozen = context.get('passage_session', {}).get('identity_packet')
++                    limits = (5000,) if frozen else (5000, 3000, 1800, 900, 450, 180)
++                    for byte_limit in limits:
+                         payload, schema, handles, rows = passage_review.compile_view(
+                             self, state, context, review, byte_limit)
+-                        if survey_policy.enabled(context):
++                        if survey_policy.enabled(context) and not frozen:
+                             payload['m6']['source_survey'] = survey_policy.status(self, context, payload=True)
+                         if getattr(self, 'deterministic_candidate_paging', False) and auto_candidate_view is None:
+                             proposal = candidate_navigation.propose(context, review, payload, schema, handles,
+@@ -2836,14 +2891,40 @@
+                                 context.update(deepcopy(proposal))
+                                 payload, schema, handles, rows = passage_review.compile_view(
+                                     self, state, context, review, byte_limit)
+-                                if survey_policy.enabled(context):
++                                if survey_policy.enabled(context) and not frozen:
+                                     payload['m6']['source_survey'] = survey_policy.status(self, context, payload=True)
+                         if progress_warning is not None:
+                             payload['last_action_feedback']['progress_warning'] = deepcopy(progress_warning)
+                         dispatch = payload['m6']
+-                        payload, tokens, schema, aliases = self._pack_payload(payload, schema)
++                        try:
++                            payload, schema, aliases, tokens, fitted_spec = self._fit_review_payload(payload, schema)
++                        except PromptBudgetExceeded:
++                            continue
+                         if tokens <= self.harness.budget.max_payload_tokens:
+                             best = payload, schema, handles, rows, [], tokens, dispatch, aliases
++                            review_prompt_spec = fitted_spec
++                            break
++                    if best is None and frozen:
++                        # The actual feedback/profile may differ from preflight.
++                        # Preserve selections and return to preparation, never
++                        # pay for an oversized or silently truncated final call.
++                        from .evidence_packet import thaw
++                        review_packet_reset = {'packet_id': frozen['packet_id'],
++                            'reason': 'packet_unfit: packet retained; replace or drop selected refs explicitly'}
++                        thaw(context, review_packet_reset)
++                        for byte_limit in (5000, 3000, 1800, 900, 450, 180):
++                            payload, schema, handles, rows = passage_review.compile_view(self, state, context, review, byte_limit)
++                            if survey_policy.enabled(context):
++                                payload['m6']['source_survey'] = survey_policy.status(self, context, payload=True)
++                            if progress_warning is not None:
++                                payload['last_action_feedback']['progress_warning'] = deepcopy(progress_warning)
++                            dispatch = payload['m6']
++                            try:
++                                payload, schema, aliases, tokens, fitted_spec = self._fit_review_payload(payload, schema)
++                            except PromptBudgetExceeded:
++                                continue
++                            best = payload, schema, handles, rows, [], tokens, dispatch, aliases
++                            review_prompt_spec = fitted_spec
+                             break
+                 leaf_read = context['mode'] in ('query_leaf', 'query_span')
+                 if best is None and leaf_read and not passage_review.enabled(review):
+@@ -2911,8 +2992,8 @@
+                     'common_frame_builds': frame.common_builds, 'source_opens': frame.source_opens,
+                     'record_verifications': frame.record_verifications}
+                 self._compile_memo = None
+-            prompt_spec = None
+-            if getattr(self, 'input_policy', None) is not None:
++            prompt_spec = review_prompt_spec
++            if getattr(self, 'input_policy', None) is not None and review_prompt_spec is None:
+                 payload, tokens, prompt_spec = self.input_policy.prepare(
+                     payload, schema, max_payload_tokens=self.harness.budget.max_payload_tokens)
+             request_id = fingerprint([self.harness.identity.run_id, 'request', state.usage()['requests'] + 1])
+@@ -2941,6 +3022,7 @@
+                 cm_scripted_offline=self.execution_mode == 'offline',
+                 **({'cm_auto_query_view': auto_query_view} if auto_query_view else {}),
+                 **({'cm_auto_candidate_view': auto_candidate_view} if auto_candidate_view else {}),
++                **({'cm_review_packet_reset': review_packet_reset} if review_packet_reset else {}),
+                 **({'cm_prompt_spec': prompt_spec} if prompt_spec is not None else {}))
+             return {'status': 'ready', 'request_id': request_id, 'input_tokens': tokens, 'soft_target_exceeded': tokens > 7900,
+                     'payload': payload, 'manifest': deepcopy(manifest), 'model_requests': 0}

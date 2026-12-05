@@ -1,0 +1,646 @@
+{
+  "schema_version": "m5-discovery-sample-manifest-v1",
+  "status": "proposed",
+  "selection_policy": {
+    "cohort": "first 5 discovery queries in cohort.json manifest order (017984, 090579, 021095, 078522, 013909)",
+    "holdout_and_test_untouched": true,
+    "target_balance": "10 train_gold_noticed=true + 10 hard non-gold candidates selected via full/passage BM25 hits, M5 historical opens, shared-precedent traps, and 1 intentional incomplete-header gold diagnostic",
+    "query_gold_availability_note": "090579 and 078522 only have 1 train gold each in clean_task1_train_labels_2026.json, so allocation across the 5 queries is (3G+2NG, 1G+2NG, 3G+2NG, 1G+2NG, 2G+2NG) = 10G + 10NG = 20.",
+    "shortfalls": "20 dossiers total capped at 20 Modal pilot requests; 'unknown' is represented by 1 intentional opening-only gold diagnostic (d03) rather than missing corpus examples; 19/20 dossiers have verified full/bounded pinpoint excerpts while d03 reflects M5's [1]-[3] opening-span failure."
+  },
+  "counts": {
+    "total_dossiers": 20,
+    "train_gold_true": 10,
+    "train_gold_false": 10,
+    "ag_proposed_case_relation": {
+      "supported": 7,
+      "unknown": 1,
+      "similarity_only": 6,
+      "contradicted": 4,
+      "plausible": 2
+    }
+  },
+  "samples": [
+    {
+      "dossier_id": "d01_017984_082632",
+      "query_id": "017984.txt",
+      "candidate_id": "082632.txt",
+      "source_need_id": "p000010",
+      "train_gold_noticed": true,
+      "ag_proposed_case_relation": "supported",
+      "ag_proposed_passage_location": "pinpoint",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          3489,
+          4625
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          19,
+          830
+        ],
+        [
+          5493,
+          7632
+        ]
+      ],
+      "retrieval_signals": [
+        "curated_case_bm25_rank_13",
+        "m5_historical_opened_head_only"
+      ],
+      "missing_evidence": "Candidate [3]-[8] and [11]-end unread; sufficient here because [1]-[2] and [9]-[10] align directly with T-1256-92/T-700-92 SOR/91-433."
+    },
+    {
+      "dossier_id": "d02_017984_089381",
+      "query_id": "017984.txt",
+      "candidate_id": "089381.txt",
+      "source_need_id": "p000016",
+      "train_gold_noticed": true,
+      "ag_proposed_case_relation": "supported",
+      "ag_proposed_passage_location": "pinpoint",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          7756,
+          9619
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          0,
+          518
+        ],
+        [
+          15227,
+          16731
+        ]
+      ],
+      "retrieval_signals": [
+        "curated_passage_bm25_lam_citation"
+      ],
+      "missing_evidence": "Candidate [2]-[9] and [12]-end unread; [10]-[11] states the exact Lam interview rule later set aside by SOR/92-133."
+    },
+    {
+      "dossier_id": "d03_017984_021115",
+      "query_id": "017984.txt",
+      "candidate_id": "021115.txt",
+      "source_need_id": "p000002",
+      "train_gold_noticed": true,
+      "ag_proposed_case_relation": "unknown",
+      "ag_proposed_passage_location": "unresolved",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          19,
+          937
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          0,
+          776
+        ]
+      ],
+      "retrieval_signals": [
+        "m5_historical_head_span_diagnostic",
+        "curated_incomplete_context"
+      ],
+      "missing_evidence": "Intentional incomplete-context example matching M5 [1]-[3] opening failure: query analysis/citations [8]-[16] and candidate standard-of-review [14]-[16] are unread."
+    },
+    {
+      "dossier_id": "d04_017984_012280",
+      "query_id": "017984.txt",
+      "candidate_id": "012280.txt",
+      "source_need_id": "p000009",
+      "train_gold_noticed": false,
+      "ag_proposed_case_relation": "similarity_only",
+      "ag_proposed_passage_location": "pinpoint",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          2872,
+          4477
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          0,
+          698
+        ],
+        [
+          15828,
+          18189
+        ]
+      ],
+      "retrieval_signals": [
+        "curated_hard_non_gold_bm25_top1_p000009"
+      ],
+      "missing_evidence": "Candidate [1]-[21] and [24]-end unread; headnote + [22]-[23] clearly show trademark extension of time unrelated to 017984."
+    },
+    {
+      "dossier_id": "d05_017984_041470",
+      "query_id": "017984.txt",
+      "candidate_id": "041470.txt",
+      "source_need_id": "p000014",
+      "train_gold_noticed": false,
+      "ag_proposed_case_relation": "similarity_only",
+      "ag_proposed_passage_location": "bounded",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          6044,
+          8310
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          0,
+          740
+        ],
+        [
+          13517,
+          15403
+        ]
+      ],
+      "retrieval_signals": [
+        "curated_hard_non_gold_same_statute_s114"
+      ],
+      "missing_evidence": "Candidate [1]-[7], [9]-end and tail of [8] beyond 2200 bytes unread; sufficient to distinguish Vidal/Dadwah backlog s.114(2) H&C propositions from para 4.23(6) retired-category guidelines."
+    },
+    {
+      "dossier_id": "d06_090579_025362",
+      "query_id": "090579.txt",
+      "candidate_id": "025362.txt",
+      "source_need_id": "p000031",
+      "train_gold_noticed": true,
+      "ag_proposed_case_relation": "supported",
+      "ag_proposed_passage_location": "pinpoint",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          10628,
+          12723
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          0,
+          623
+        ],
+        [
+          55160,
+          56610
+        ]
+      ],
+      "retrieval_signals": [
+        "curated_passage_bm25_rank_1_p000031"
+      ],
+      "missing_evidence": "Query French half & other EN paragraphs unread; candidate [1]-[54] and [57]-end unread; exact clean-hands passage verified."
+    },
+    {
+      "dossier_id": "d07_090579_015355",
+      "query_id": "090579.txt",
+      "candidate_id": "015355.txt",
+      "source_need_id": "p000031_head",
+      "train_gold_noticed": false,
+      "ag_proposed_case_relation": "similarity_only",
+      "ag_proposed_passage_location": "pinpoint",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          0,
+          491
+        ],
+        [
+          10628,
+          12723
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          0,
+          588
+        ],
+        [
+          21893,
+          22825
+        ]
+      ],
+      "retrieval_signals": [
+        "curated_hard_non_gold_same_judge_same_day",
+        "m5_historical_opened"
+      ],
+      "missing_evidence": "Candidate [1]-[16] and [19]-end unread; [17]-[18] addresses IFA in Mexico rather than clean hands."
+    },
+    {
+      "dossier_id": "d08_090579_052271",
+      "query_id": "090579.txt",
+      "candidate_id": "052271.txt",
+      "source_need_id": "p000031_head",
+      "train_gold_noticed": false,
+      "ag_proposed_case_relation": "contradicted",
+      "ag_proposed_passage_location": "pinpoint",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          0,
+          491
+        ],
+        [
+          10628,
+          12723
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          0,
+          492
+        ],
+        [
+          4779,
+          6669
+        ]
+      ],
+      "retrieval_signals": [
+        "curated_hard_non_gold_clean_hands_post_dated"
+      ],
+      "missing_evidence": "Candidate [1]-[9] and [12]-end unread; header date and [10] attribution already refute A->B."
+    },
+    {
+      "dossier_id": "d09_021095_070847",
+      "query_id": "021095.txt",
+      "candidate_id": "070847.txt",
+      "source_need_id": "p000005",
+      "train_gold_noticed": true,
+      "ag_proposed_case_relation": "supported",
+      "ag_proposed_passage_location": "pinpoint",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          2794,
+          3681
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          0,
+          592
+        ],
+        [
+          28975,
+          31097
+        ]
+      ],
+      "retrieval_signals": [
+        "curated_passage_bm25_rank_1_p000005"
+      ],
+      "missing_evidence": "Candidate [2]-[29] unread; [1] and [30]-[31] directly verify the T-1523-01 order quoted verbatim."
+    },
+    {
+      "dossier_id": "d10_021095_087624",
+      "query_id": "021095.txt",
+      "candidate_id": "087624.txt",
+      "source_need_id": "p000073",
+      "train_gold_noticed": true,
+      "ag_proposed_case_relation": "supported",
+      "ag_proposed_passage_location": "pinpoint",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          35297,
+          36739
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          0,
+          378
+        ],
+        [
+          3432,
+          5209
+        ]
+      ],
+      "retrieval_signals": [
+        "curated_passage_bm25_rank_1_p000073"
+      ],
+      "missing_evidence": "Candidate [2]-[7] and [10] unread; [9] holds the exact 3-part test cited."
+    },
+    {
+      "dossier_id": "d11_021095_011064",
+      "query_id": "021095.txt",
+      "candidate_id": "011064.txt",
+      "source_need_id": "p000023",
+      "train_gold_noticed": true,
+      "ag_proposed_case_relation": "plausible",
+      "ag_proposed_passage_location": "pinpoint",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          10450,
+          12564
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          0,
+          407
+        ],
+        [
+          18667,
+          20333
+        ]
+      ],
+      "retrieval_signals": [
+        "curated_passage_bm25_para39_match"
+      ],
+      "missing_evidence": "Candidate [2]-[38] and [41]-end unread; [39] quotes Lemieux J. verbatim but suppressed citation hides reporter string '244 F.T.R. 256'."
+    },
+    {
+      "dossier_id": "d12_021095_012856",
+      "query_id": "021095.txt",
+      "candidate_id": "012856.txt",
+      "source_need_id": "p000073",
+      "train_gold_noticed": false,
+      "ag_proposed_case_relation": "similarity_only",
+      "ag_proposed_passage_location": "pinpoint",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          35297,
+          36739
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          0,
+          408
+        ],
+        [
+          9942,
+          11246
+        ],
+        [
+          12438,
+          14038
+        ]
+      ],
+      "retrieval_signals": [
+        "curated_hard_non_gold_rule312_reply"
+      ],
+      "missing_evidence": "Candidate [1]-[11], [14]-[16], [18]-end unread; [12]-[13],[17] show 2006 FC Rule 312 analysis unrelated to 124 F.T.R. 251 Dube J."
+    },
+    {
+      "dossier_id": "d13_021095_064690",
+      "query_id": "021095.txt",
+      "candidate_id": "064690.txt",
+      "source_need_id": "p000054",
+      "train_gold_noticed": false,
+      "ag_proposed_case_relation": "similarity_only",
+      "ag_proposed_passage_location": "pinpoint",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          27317,
+          28251
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          33,
+          479
+        ],
+        [
+          43514,
+          46002
+        ]
+      ],
+      "retrieval_signals": [
+        "curated_hard_non_gold_shared_aquagem_test"
+      ],
+      "missing_evidence": "Candidate [2]-[49] and [53]-end unread; both quote the shared Federal Court of Appeal standard-of-review test at para. 19."
+    },
+    {
+      "dossier_id": "d14_078522_026498",
+      "query_id": "078522.txt",
+      "candidate_id": "026498.txt",
+      "source_need_id": "p000007",
+      "train_gold_noticed": true,
+      "ag_proposed_case_relation": "supported",
+      "ag_proposed_passage_location": "pinpoint",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          1998,
+          3533
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          7,
+          438
+        ],
+        [
+          32347,
+          33894
+        ]
+      ],
+      "retrieval_signals": [
+        "curated_passage_bm25_rank_1_p000007"
+      ],
+      "missing_evidence": "Candidate [2]-[43] and [47]-end unread; [1] and [44]-[46] confirm Rothstein J. exemplary-after-general damages holding."
+    },
+    {
+      "dossier_id": "d15_078522_035023",
+      "query_id": "078522.txt",
+      "candidate_id": "035023.txt",
+      "source_need_id": "p000005",
+      "train_gold_noticed": false,
+      "ag_proposed_case_relation": "contradicted",
+      "ag_proposed_passage_location": "pinpoint",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          1483,
+          3070
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          0,
+          521
+        ],
+        [
+          29507,
+          31125
+        ]
+      ],
+      "retrieval_signals": [
+        "curated_hard_non_gold_shared_stone_linden_wrong_judge"
+      ],
+      "missing_evidence": "Candidate [2]-[44] and [47]-end unread; [1] + [45]-[46] directly refute A's Rothstein J. attribution."
+    },
+    {
+      "dossier_id": "d16_078522_038386",
+      "query_id": "078522.txt",
+      "candidate_id": "038386.txt",
+      "source_need_id": "p000003",
+      "train_gold_noticed": false,
+      "ag_proposed_case_relation": "similarity_only",
+      "ag_proposed_passage_location": "pinpoint",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          533,
+          1996
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          0,
+          634
+        ],
+        [
+          2325,
+          3441
+        ]
+      ],
+      "retrieval_signals": [
+        "m5_historical_opened",
+        "curated_hard_non_gold_fed_court_rules"
+      ],
+      "missing_evidence": "Candidate [2]-[3] and [5]-end unread; [1],[4] show patent statement-of-claim motion to strike under rule 419(1), distinct from default judgment notice in A [3]."
+    },
+    {
+      "dossier_id": "d17_013909_058857",
+      "query_id": "013909.txt",
+      "candidate_id": "058857.txt",
+      "source_need_id": "p000034",
+      "train_gold_noticed": true,
+      "ag_proposed_case_relation": "supported",
+      "ag_proposed_passage_location": "pinpoint",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          12341,
+          13995
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          0,
+          632
+        ],
+        [
+          15483,
+          16330
+        ]
+      ],
+      "retrieval_signals": [
+        "curated_passage_bm25_rank_1_p000034"
+      ],
+      "missing_evidence": "Query French half & earlier EN paras unread; Candidate French half & [14]-end unread; verbatim [2010] FCJ No 500 para 12 match verified."
+    },
+    {
+      "dossier_id": "d18_013909_067440",
+      "query_id": "013909.txt",
+      "candidate_id": "067440.txt",
+      "source_need_id": "p000027",
+      "train_gold_noticed": true,
+      "ag_proposed_case_relation": "plausible",
+      "ag_proposed_passage_location": "bounded",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          10095,
+          11191
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          14,
+          1649
+        ],
+        [
+          13932,
+          14807
+        ]
+      ],
+      "retrieval_signals": [
+        "curated_gold_non_top10_bm25_diagnostic"
+      ],
+      "missing_evidence": "Candidate [3]-[21] (including [16] IRPA s.96) and [24]-end unread; B header lacks citation string '[2011] FCJ No 153' and matching subjective/objective fear passage appears at [23] rather than cited para 16."
+    },
+    {
+      "dossier_id": "d19_013909_061508",
+      "query_id": "013909.txt",
+      "candidate_id": "061508.txt",
+      "source_need_id": "p000031",
+      "train_gold_noticed": false,
+      "ag_proposed_case_relation": "contradicted",
+      "ag_proposed_passage_location": "pinpoint",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          0,
+          566
+        ],
+        [
+          11269,
+          12339
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          0,
+          590
+        ],
+        [
+          47361,
+          48309
+        ]
+      ],
+      "retrieval_signals": [
+        "curated_hard_non_gold_shared_2007_fcj_970"
+      ],
+      "missing_evidence": "Remaining French/English paragraphs of A and B unread; both excerpts explicitly attribute the verbatim rule to [2007] FCJ No 970 at para 7."
+    },
+    {
+      "dossier_id": "d20_013909_028393",
+      "query_id": "013909.txt",
+      "candidate_id": "028393.txt",
+      "source_need_id": "p000027_head",
+      "train_gold_noticed": false,
+      "ag_proposed_case_relation": "contradicted",
+      "ag_proposed_passage_location": "pinpoint",
+      "independent_verification_required": true,
+      "a_spans_bytes": [
+        [
+          0,
+          566
+        ],
+        [
+          10095,
+          11191
+        ]
+      ],
+      "b_spans_bytes": [
+        [
+          0,
+          613
+        ],
+        [
+          36560,
+          38951
+        ]
+      ],
+      "retrieval_signals": [
+        "m5_historical_opened",
+        "curated_hard_non_gold_post_dated_same_judge"
+      ],
+      "missing_evidence": "Candidate [1]-[21] and [25]-end unread; judgment date May 14, 2012 vs June 15, 2012 already refutes citation."
+    }
+  ]
+}

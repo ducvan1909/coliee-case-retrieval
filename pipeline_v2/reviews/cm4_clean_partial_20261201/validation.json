@@ -1,0 +1,90 @@
+{
+  "status": "TERMINAL_PARTIAL_AUDITED_OBSERVED_GOLD_EVALUATED_HOST_FIX_LOCAL_ONLY",
+  "run_id": "cpu-delta-gen272-20261130-01",
+  "function_call_id": "fc-01M8PPF7FYXPV98GZHMM1DYS6B",
+  "terminal_seq": 2450,
+  "whole_case_complete": false,
+  "full_delta_chain_verified": false,
+  "bounded_hash_link_artifacts_verified": true,
+  "gold_opened_offline_only": true,
+  "model_payload_gold_injected": false,
+  "observed_TP": 0,
+  "observed_FP": 1,
+  "gold_count": 5,
+  "observed_f1": 0.0,
+  "final_micro": null,
+  "all42negative_semantics_verified": false,
+  "source_offsets_hash_refs_verified": 16,
+  "two_frozen_decision_payloads_verified": {
+    "selected004268": {
+      "input_tokens": 3202,
+      "output_tokens": 199
+    },
+    "rejected047054_same_need": {
+      "input_tokens": 6717,
+      "output_tokens": 153
+    }
+  },
+  "remote_SDK_wire_args_independently_available": false,
+  "main_tests": {
+    "count": 20,
+    "seconds": 0.264,
+    "result": "PASS"
+  },
+  "independent_review": {
+    "budget_tests": 8,
+    "seconds": 0.003,
+    "randomized_parity_cases": 600,
+    "explicit_boundary_parity_cases": 14,
+    "result": "PASS",
+    "blocker_audit": "PASS bounded terminal/source unknown and completion-contract findings"
+  },
+  "local_budget_benchmark_source": "Actualgen272 archived admissions/StateView,3repeats100/300/515;not614requestterminalorcloudwholepipeline",
+  "production_changes": [
+    "controller_budget.py readrequests/receiptsonce"
+  ],
+  "completion_policy_changed": false,
+  "unknown_resend_authorized": false,
+  "sealed_old_sources_or_results_modified": false,
+  "new_model_calls": 0,
+  "new_RPC_calls": 0,
+  "new_deploys": 0,
+  "new_live_bundle_prepared": false,
+  "old_sealed_plan_binding": "Preserved historical5e2156;codeworkingtreediffersafterhostfix;donotrebindorresubmit",
+  "initial_diagnostic_script_failure": "Wrongqueryconclusionfieldname;no runtimewrite;fixed outcome key and explicitly resumed verifiedcapturedinputs;metricswrittenonce",
+  "historical_new99_usage": {
+    "input_tokens": 419805,
+    "output_tokens": 8198,
+    "provider_latency_ms": 1023836.7888579965,
+    "campaign_complete_billing_known": false
+  },
+  "hashes": {
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\analyze.py": "e1381004d4956da88bc6ec4f90943d1a502f365d78ce027d8a7e258e450fbd83",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\benchmark_budget.py": "fb81861de6e2767e0aa0d09db154f1a55c255b946dc82e7f88ae2f22adc631b7",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\budget-benchmark.json": "adbc096979334531c97b27cfc282050e12560cf57199fa48ad5e2c5610885c39",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\funnel.json": "f5d38f62516bd746bb53f41e11ef45bbc6988935811500470b4a0202e1bc3132",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\identity-diagnostic.json": "4137d02554a3973dbaad9c60d186f7637e3bdbf700a40408867aab4b393847f7",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\metrics.json": "9d8ec287518ac1ea793322a1f159d31e3c663ad06d5ba82a1e65b1a0c3d7abb7",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\provenance.json": "d5ab8baa4a274fd72a6d3ff7506ef7f85bb3dd186f231e3d4828106c56e9dbbb",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\REPORT.md": "9d73914a979aef60db77d769c6d994359d9d9a7e6adc7aefd643867b2070985e",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\source-hashes.json": "5cab35714ad83fa0a92494646e064eee51cf9fdb2906b1e2596664e010fe5cad",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\summary.json": "9b3510ef9c9204c164e51c2fceeeca12fc76d7680493ddfc055e39c643418f4b",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\test_analyze.py": "186beca47291214d50572305bb7906a27eaadf61c457474e091eacff75c1771c",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\decision-payloads\\1a13e580e7c35bb53779257d2b03fe9a88ac298a0290feb03fd3a541db3148cc.json": "29b8df9035ec205f4e11a6b9637347f0699f3bc10a311341a572ba6eb04ded13",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\decision-payloads\\dfa44a6448b3ac13ef586f7d5429f32c5f77a576aecc1cb723a9640c57b81bcf.json": "97164a3e162855fff54155295c3904f9dde7dfd6f070d7a6100aad4bbfc3eaae",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\decision-requests\\1a13e580e7c35bb53779257d2b03fe9a88ac298a0290feb03fd3a541db3148cc.json": "b54a6720256fba4eab0274681c6b15e6b19187bf238d913d1a80bfd54830f57c",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\decision-requests\\dfa44a6448b3ac13ef586f7d5429f32c5f77a576aecc1cb723a9640c57b81bcf.json": "f36212ff3697f69e18d6e537747878640c54f99fe74722cd995c10bfe7634d31",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\inputs\\call-result.json": "2cb41a26e5861e97c709f7a4fc0ff75ec85b35a93020194eac9f3d8905789691",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\inputs\\clean_gen302.json": "88937a5101bc498295934ed9ace406783f88776eb07f3823aa20bfb311b421b2",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\inputs\\clean_gen303.json": "0dc43dfab1b5950ed28c8475a756caad286042ed2db1f60a0d0483cf96cae7ce",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\inputs\\clean_native_result.json": "8163532f21e2ec842d1457cf74532d8b881e65e0f91fb2099cd575f5923396f9",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\inputs\\clean_stderr.log": "7a33ebeef3fc043e5b39919eb4d7c30f17c0e321153ebf188b1f950aa94f7d04",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\inputs\\clean_tail302.json": "36b9e91e58971a9eb0f328db2c31ab5a1ee8ad449ce2bf556a46442dfd02e6e9",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\inputs\\clean_tel1.json": "c725aeb53ec19e96114eee363cae942d833ca8f5dd3ad8270e6e181c182def4a",
+    "pipeline_v2\\reviews\\cm4_clean_partial_20261201\\inputs\\clean_trace.jsonl": "8964d22573159acd26ad06dcc8c21cdc4cba0b1ff2f349cb9ce529a32397a68e",
+    "pipeline_v2\\experiments\\cm4_citation_p3\\controller_budget.py": "c40bb32e16d8235b618d2454c1cc55adc3d094fc2c9a431ad45d91406e194143",
+    "pipeline_v2\\experiments\\cm4_citation_p3\\tests\\test_controller_budget.py": "be4f17f9a80acbc9cf3da4b76be17779142d37176ccc11938ae1b06c619a7013",
+    "cache\\g272c\\result.json": "2cb41a26e5861e97c709f7a4fc0ff75ec85b35a93020194eac9f3d8905789691",
+    "cache\\g272co\\manifest.json": "5e2156f4de392ff75f5bec36558ff349d806663dde8ed426b7f38bd8ec7b9eb1"
+  }
+}

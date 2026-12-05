@@ -1,0 +1,47 @@
+{
+  "status": "PASS_LOCAL_ACCEPTANCE",
+  "provider_calls": 0,
+  "deploy_calls": 0,
+  "remote_writes": 0,
+  "checks": [
+    {
+      "log": "final-tests.log",
+      "sha256": "0c93ec08d6728ff269e2131f3b84755b091bb2f57ffc8b8f2d2187bc12197eaa",
+      "tests": 43,
+      "passed": 43,
+      "skipped": 0,
+      "seconds": 112.289
+    },
+    {
+      "log": "operator-tests.log",
+      "sha256": "e06e18cf34891c614a46f079fc23dbd2aafacd20281e3acfbe148bd33b5ac2b7",
+      "tests": 37,
+      "passed": 35,
+      "skipped": 2,
+      "seconds": 12.367
+    },
+    {
+      "log": "restart-tests.log",
+      "sha256": "f308557ce0be39b0a66e1826355b18cda056d3b52ff767e610a7e789c7d18cc2",
+      "tests": 26,
+      "passed": 26,
+      "skipped": 0,
+      "seconds": 89.286
+    }
+  ],
+  "proofs": {
+    "decoder-validation.json": "b67ed0221cced897a8a82f9129858eacd987cd5b45df7e5c4de8462918271f9d",
+    "flow-validation.json": "848206b878e0ea389247a36b807246066a4cab9321a5c955fa9302ba537b49a1",
+    "historical-validation.json": "0cf07ab93f7416f2e6af6af978018894337269f4d36c666108633ceb6a85c049",
+    "package-preflight.json": "f3348c208c0733c4c8ed5c579f770cd5f7da74fad194d74e760a1d86b0f2b908",
+    "profile-validation.json": "2b1bbb164f7e605e058c1ab9f25a93132487010d264295d98eeff26fffa9306c",
+    "independent-review.json": "7f4c7b7de34dfb7f51e09b25385ee97d3d84ada7c7bb60fe8848c733845c723f",
+    "production-changes.json": "a7c20e820287d8e1ca1bb38d933517081c918f355cd702a8a23e429048a344a2"
+  },
+  "protected_old_files": 79,
+  "limits": [
+    "Actual Linux/Modal model execution and legal quality have not been tested for fresh v6.",
+    "Reviewer reached usage limit before final independent whole-package signoff; Main ran final frozen tests, real decoder and Engine/worker acceptance."
+  ],
+  "intermediate_failures": "Stale resume assertions and pin races fixed/retested; two incomplete packages retained in prepare-attempts.json."
+}

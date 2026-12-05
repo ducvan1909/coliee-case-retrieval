@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "unit_tests": 50,
+  "integration_tests": 4,
+  "total_tests": 54,
+  "original_events_checked": 3451,
+  "native_guard_boundaries_equal_historical_trace": 832,
+  "bootstrap_boundaries_equal": 2,
+  "resume_missing_or_duplicate_observations": 0,
+  "final_state_usage_prediction_and_all_queries_equal_original": true,
+  "new_provider_calls": 0,
+  "production_files_changed": [
+    "pipeline_v2/experiments/context_manager_v2/live.py",
+    "pipeline_v2/experiments/context_manager_v2/runtime_snapshot.py",
+    "pipeline_v2/experiments/context_manager_v2/query_review.py",
+    "pipeline_v2/experiments/uncapped_probe/runner.py"
+  ],
+  "code_unchanged_during_final_tests": "PASS",
+  "historical_run_files_preserved": "PASS; source_validation.json",
+  "limits": [
+    "Host-only replay/benchmark, not new model inference or end-to-end speed claim.",
+    "Startup tiny seq17 benchmark is separately retained and has no robust speedup claim.",
+    "Initial pre-freeze integration run had binding-drift errors; final rerun4/4passed.",
+    "Git diff --check was unavailable with work-tree error in this tool environment; added-line whitespace validated directly against baseline snapshots."
+  ]
+}

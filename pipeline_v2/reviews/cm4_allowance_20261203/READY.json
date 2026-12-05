@@ -1,0 +1,65 @@
+{
+  "status": "READY_FOR_AG_LOCAL_ONLY",
+  "package": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\188531034f82aeabdb3a4ec9-97637f2e8053",
+  "bundle_id": "6a02714926cf58b78c4f0bcf",
+  "runtime_profile": {
+    "citation_prompt_version": "citation_v2",
+    "decision_contract": "citation_v1",
+    "helper_allowance": {
+      "embedding": {
+        "max_input_tokens": 522720,
+        "max_requests": 46
+      },
+      "reranker": {
+        "max_requests": 24,
+        "max_reserved_tokens": 149684224
+      },
+      "version": "cm4-fresh-dual-helper-allowance-v1"
+    },
+    "max_input_tokens": 8500,
+    "max_output_tokens": 1024,
+    "retrieval_policy": "reason_plus_locked_source_v1",
+    "shortlist": {
+      "kind": "passage_top_then_case_dedup",
+      "rerank_pool_limit": 50,
+      "rerank_query": "locked_source",
+      "review_hit_limit": 10
+    },
+    "survey_options": {
+      "survey_boundary_policy": "sentence_v1",
+      "survey_completion_policy": "model_controlled_v1",
+      "survey_max_primary_windows": 2,
+      "survey_pack_mode": "multi_span_v1",
+      "survey_priority_group_size": 3,
+      "survey_read_order": "mechanical_need_observe_v1"
+    },
+    "version": "cm4-consolidated-runtime-v2"
+  },
+  "provider_request_caps": {
+    "controller": 1109,
+    "embedding": 46,
+    "reranker": 24
+  },
+  "actual_helper_limits": {
+    "embedding": {
+      "max_input_tokens": 522720,
+      "max_logical_items": 46,
+      "max_requests": 46
+    },
+    "reranker": {
+      "max_logical_items": 24,
+      "max_requests": 24,
+      "max_reserved_tokens": 149684224
+    }
+  },
+  "actual_worker_preflight": "PASS_CLOUD_FRESH_CASE_PREFLIGHT",
+  "input_tokens": 4526,
+  "production_code_pins_checked": 231,
+  "protected_paths_unchanged": 8,
+  "independent_tests": 9,
+  "provider_calls": 0,
+  "remote_preflight_performed": false,
+  "deployed": false,
+  "submitted": false,
+  "same_once_grant_preserved": true
+}

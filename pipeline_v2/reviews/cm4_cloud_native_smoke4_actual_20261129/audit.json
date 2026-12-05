@@ -1,0 +1,142 @@
+{
+  "ag_reported": {
+    "action_seconds": 0.574,
+    "client_collect_seconds": 558.318,
+    "cloud_checkpoint_generation": 20,
+    "cloud_citation_decisions": 70,
+    "cloud_events": 887,
+    "compile_context_seconds": 18.97,
+    "controller_startup_seconds": 165.784,
+    "new_effects_with_receipts": 4,
+    "new_unresolved_citation_decisions": 1,
+    "progress_guard_transition_seconds": 0.11,
+    "receipt_persistence_seconds": 18.071,
+    "remote_wait_trace_seconds": 261.103,
+    "scope_close_seconds": 5.688,
+    "startup_prefix_replay_seconds": 48.84
+  },
+  "ag_source_sha256": "9ecdace2dcdcdeae3a3f217c5def8f2c2380da7be355e8afc0286ba512b24f74",
+  "billing_and_peak_ram": null,
+  "cache": {
+    "blocked_items": 1,
+    "blocked_refs": [
+      {
+        "reason": "existing_unknown_or_active_admission",
+        "source_need_ref": "gate-35631fd644567d2993ffe86e"
+      }
+    ],
+    "cache_reads": 1,
+    "components": {
+      "embedding": {
+        "completed": 0,
+        "invalid_calls": 0,
+        "known_input_tokens": 0,
+        "known_output_tokens": 0,
+        "logical_items": 0,
+        "physical_requests": 0,
+        "provider_seconds": 0.0,
+        "reserved_input_tokens": 0,
+        "reserved_pair_tokens": 0,
+        "unknown_calls": 0,
+        "unknown_input_calls": 0,
+        "unknown_output_calls": 0,
+        "unknown_provider_time_calls": 0
+      },
+      "reranker": {
+        "completed": 0,
+        "invalid_calls": 0,
+        "known_input_tokens": 0,
+        "known_output_tokens": 0,
+        "logical_items": 0,
+        "physical_requests": 0,
+        "provider_seconds": 0.0,
+        "reserved_input_tokens": 0,
+        "reserved_pair_tokens": 0,
+        "unknown_calls": 0,
+        "unknown_input_calls": 0,
+        "unknown_output_calls": 0,
+        "unknown_provider_time_calls": 0
+      }
+    },
+    "current_missing_items": 16,
+    "known_input_tokens": 0,
+    "known_output_tokens": 0,
+    "ownership": "New helper admissions charged once globally; legacy helpers already in campaign; cache reads charge zero.",
+    "ready_items": 3,
+    "reconciliation": [
+      {
+        "ambiguous_receipt_matches": [],
+        "consumed_from_matching_native_receipts": 1,
+        "limits": "Not-yet-consumed is not necessarily wasted; final unused cost requires terminal/revision accounting.",
+        "materialized": 4,
+        "materialized_not_yet_consumed": 3
+      }
+    ],
+    "remote_provider_seconds": 0.0,
+    "unknown": {
+      "input": false,
+      "output": false,
+      "provider_time": false
+    }
+  },
+  "call_id": "fc-01M8KTP75ZAS3FPHCG8SQH2TGE",
+  "campaign_known_cost_floor": {
+    "input_tokens": 1637426,
+    "output_tokens": 41605
+  },
+  "codex_provider_calls": 0,
+  "controller_transport_delta_ms": 261775.62552499957,
+  "evidence_limit": "Those files/logs were inspected by AG per pasted report; local receipt arithmetic and original source hashes independently checked here.",
+  "fresh_case_restart": false,
+  "historical_unknowns_preserved": true,
+  "new_controller": {
+    "actions": 4,
+    "reported_input_tokens": 14993,
+    "reported_output_tokens": 269,
+    "reported_provider_latency_ms": 47509.59385600034,
+    "requests": 4
+  },
+  "new_controller_unknown_receipts": 0,
+  "new_known_cost_floor": {
+    "input_tokens": 14993,
+    "output_tokens": 269
+  },
+  "next": "No repeated smoke. Before full run, implement audited continuation from cloud seq887 and enable bounded materialization without resetting grant/budget.",
+  "production_changed": false,
+  "run_id": "cpu-mount-20261129-201223",
+  "safe_to_resume": false,
+  "snapshot_reuse": {
+    "data_key": "9de317a25978d2e085185e043d8aa02e9c78c00cf0203140582ef297c768324e",
+    "lookup_kind": "data_key_reference",
+    "lookup_seconds": 7.630757514999999,
+    "snapshot_bytes": 5054873088,
+    "snapshot_hash_seconds": 5.745545190000001,
+    "snapshot_sha256": "d224fa8c2e9f8e9211a5efb2cf9ae9eb22a6c475563e34f0340543937f9e2ad7",
+    "source_bundle_id": "5ac3a7ee7e9d0cf687f34730",
+    "source_manifest_sha256": "5ac3a7ee7e9d0cf687f34730998389e3a1de08e2488b44329577978578b81987",
+    "source_receipt_sha256": "fb4fa030b391d6e56ea6586df33112511d080677880c2c85eaf05502618ee3d0"
+  },
+  "source_hashes": {
+    "cache/cm4-cloud-native-smoke4-20261129/admission.json": "6d912b8566749356dba3740ef4efc6651acc94f372a5be6986eca133165f217c",
+    "cache/cm4-cloud-native-smoke4-20261129/config-upload.json": "0048817426a1ac3f3fe05dc374c17f19ab7ae8138277505deb74e6bbda2a2eb1",
+    "cache/cm4-cloud-native-smoke4-20261129/launch-config.json": "148233704b38751a6151468df81b1ee250f749671cab3521571a7bf634b58909",
+    "cache/cm4-cloud-native-smoke4-20261129/plan.json": "28cea4986e8becf7f3b67e484f61678e9a160b86761e5de22ffaa1cce01e75b4",
+    "cache/cm4-cloud-native-smoke4-20261129/result.json": "c2256bb7895779e34475d5feeac41bfc40f953b1dba92a67c2eb8a3b3fd92384",
+    "cache/cm4-cloud-native-smoke4-20261129/submission.json": "b47ddbd06c04ee10d5c67e231986be06d7eb9a243a37fa6f7ec890e11257891f"
+  },
+  "status": "PASS_SAVED_NATIVE_SMOKE4_RECEIPT_AUDIT",
+  "timing_corrections": [
+    "Provider latency is Python generate() wall time including host/SamplingParams/structured generation, not CUDA-event pure GPU time.",
+    "controller_remote_wait includes EffectJournal admission/submission/returned synchronous checkpoints. Residual is not isolated queue or network time.",
+    "Trace remote_wait and cumulative transport timers cover slightly different spans; do not combine as disjoint measurements.",
+    "Startup and overlapping stage totals are not a GPU utilization or billing measurement."
+  ],
+  "tool_elapsed_delta_ms": 41.35665899980813,
+  "unavailable_in_shared_workspace": [
+    "cloud child events.sqlite3",
+    "native raw_requests and effect files",
+    "trace.jsonl and raw generation20 checkpoint manifest",
+    "postrun owner/grant/task/container receipts"
+  ],
+  "whole_case_complete": false
+}

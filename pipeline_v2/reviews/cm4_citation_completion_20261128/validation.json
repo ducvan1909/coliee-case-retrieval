@@ -1,0 +1,83 @@
+{
+  "status": "PASS_COMPLETION_PRE_FIRST_RUN",
+  "execution_ready": true,
+  "provider_calls": 0,
+  "fresh_requests": 0,
+  "fresh_cost": {
+    "input_tokens": 0,
+    "latency_ms": 0.0,
+    "output_tokens": 0
+  },
+  "inherited_requests": 129,
+  "inherited_actions": 124,
+  "seed_events": 507,
+  "decisions": 31,
+  "survey_bytes": 21403,
+  "queries": 4,
+  "query_candidate_pairs": 39,
+  "first_payload_tokens": 2254,
+  "incremental_caps": {
+    "approvals": {
+      "baseline": true,
+      "budget": true,
+      "cohort": true,
+      "config": true,
+      "known_p2_limitations": true
+    },
+    "controller_budget": {
+      "max_actions": 1200,
+      "max_input_tokens": 10200000,
+      "max_output_tokens": 1024,
+      "max_payload_tokens": 8500,
+      "max_requests": 1200,
+      "max_retries": 0,
+      "max_total_tokens": 11428800
+    },
+    "embedding_budget": {
+      "max_input_tokens": 262144,
+      "max_requests": 32
+    },
+    "global_budget": {
+      "max_input_tokens": 89105344,
+      "max_jobs": 1,
+      "max_output_tokens": 1228800,
+      "max_requests": 1264
+    },
+    "purpose": "diagnostic_whole_pipeline",
+    "reranker_budget": {
+      "max_requests": 32,
+      "max_reserved_tokens": 78643200
+    },
+    "version": "p3-runtime-config-v1"
+  },
+  "identical_solver_and_baseline_snapshots": true,
+  "unknown_prior_usage_retained": true,
+  "code_binding": {
+    "__init__.py": "e99812480c13747d0acd708aa03dd88683fcf13161cec718cd91c5ae4b674828",
+    "budget_continuation.py": "820d3ab0be9b874d3b79de7d1f35fcbd516b3f017d126d333d5b1c4dd6b4d0aa",
+    "cli.py": "13320c4b5fb90233e002d92b6b42374a1d507bec01a5fcff0e489e9a49ae093f",
+    "continuation.py": "a7f613622e4976a931ea4855ae29b1e72e5397d0a5d0a841b647270405374609",
+    "controller_budget.py": "6c9237c672006796e961d963c4f0304de240fcea19bff2c8b564843ec67b2644",
+    "core.py": "27bfb7fc5febbf0b4429a197c762da18cc8f8ebd084bcc568349bf1a72611f01",
+    "evaluator.py": "4c85b6ed0a2113d3ef555f1879eeacfce525edd3d9743a9edcd7db84dcbf7913",
+    "execution.py": "e26f80421431108f6b47a75804bf56f347d49eba41c4832397d479a6bf1e2da5",
+    "native_adapter.py": "66573f2f6af0779e11ce7d20662be2fcc53e4bd3a1cc323c3bb901ac83b9ff7a",
+    "path_budget.py": "fcb566e559622f432e7a85b782672184e37800ea7c3e99e54772972d7b8da5c9",
+    "provider_budget.py": "8ed0b96ca10e1afae1baddca2cce11270a85b83fef7cbb5b6a1bb0239a94e3ae",
+    "raw_capture.py": "dad61d9992d23ad2992029f5cd3858e68711519e4d963d2556d23fb164cc50b8",
+    "runner.py": "0f7cd42a059d1a338d17c89617d9926110444a2da022df22d8ecc4b066007886",
+    "worker.py": "ec624a102c8bb308cb29130729b268ed269ca991309ca7d81a9dc62599c335d6"
+  },
+  "parent_inventory_verified": true,
+  "raw_provenance_preserved": true,
+  "filesystem_path_budget": {
+    "checked_directories": 86,
+    "checked_files": 414,
+    "enforced": true,
+    "longest_file": "G:\\Git\\coliee-case-retrieval\\cache\\c3full\\jobs\\39d494f4c9ec2b298667b66c05d0cd7e741df3223561440fcb8889c7c512ca88\\native\\raw_requests\\ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\\provider_result.json.sha256.json",
+    "longest_file_units": 229,
+    "policy": "p3-classic-windows-path-budget-v1",
+    "violations": 0
+  },
+  "limits": "Local preflight only; no actual child generation, semantic accuracy or whole-case completion claim."
+}

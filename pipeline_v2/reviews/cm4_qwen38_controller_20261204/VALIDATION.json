@@ -1,0 +1,48 @@
+{
+  "status": "PASS_LOCAL_CONFIGURATION_MIGRATION",
+  "tests": {
+    "config_model_transport_and_deployment": 63,
+    "legacy_helpers_and_real_delta": 18,
+    "unique_total": 81,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "actual_worker_cases": {
+    "qwen38": {
+      "status": "PASS_CLOUD_FRESH_CASE_PREFLIGHT",
+      "provider_calls": 0,
+      "prepared_input_tokens": 5442,
+      "controller_model": "Qwen/Qwen3.8-27B-FP8",
+      "controller_revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+      "workspace": "ducvan122006"
+    },
+    "alternate": {
+      "status": "PASS_CLOUD_FRESH_CASE_PREFLIGHT",
+      "provider_calls": 0,
+      "prepared_input_tokens": 5440,
+      "controller_model": "Qwen/Qwen3.8-27B-FP8",
+      "controller_revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+      "workspace": "local-alternate-workspace"
+    }
+  },
+  "package_validation_sha256": "0dc4b1eda06e861ea3376ec87607f39c320a76afae355f03c10b8494ee14e9c0",
+  "sdk_recipe_sha256": "2e07796bd359c52b40a2a1903905fa826decf637c747c46d02d8ab635c70e376",
+  "account_preflight_sha256": "55f8a6fa9e73aeae961dddd0e3b1916dae8f1279233f8f459dbc5151ad30702a",
+  "source_files": 210,
+  "production_ast_pass": 185,
+  "deploy_dry_run": "PASS; three configured deployment argv, zero execution",
+  "model_calls": 0,
+  "deploy_calls": 0,
+  "remote_writes": 0,
+  "failure_history": [
+    "Original legacy fixtures assumed vanmmm400 and preboundIDs; tests now use explicit witnessed synthetic IDs and compare frozen config, not changing production guards.",
+    "Initial phase test fixture descriptor malformed; corrected test input before final PASS.",
+    "First actual worker probe overlapped source edits and correctly rejected source drift; final source-matched two-case probe passed."
+  ],
+  "limitations": [
+    "No actualGPU load/VRAM/schema smoke performed.",
+    "E1/E2 execution dataset/caps and targetbinding successor notyetreleased.",
+    "Subagent implementer/tester hitusage limit; Mainfinished andranfinaltests without claiming independent finalreview."
+  ]
+}

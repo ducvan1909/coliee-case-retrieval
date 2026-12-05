@@ -1,0 +1,40 @@
+{
+  "scope": "Last controlled-packet diagnostic on six exposed development pairs; evaluation only, never model payload",
+  "maximum_controller_requests": 60,
+  "model_or_schema_change_allowed_within_run": false,
+  "semantic_rejudge_or_second_arm_retry": false,
+  "cases": {
+    "Q38_020605": {
+      "binary_gold": null,
+      "criterion": "Inspect whether the source-grounded Reed/Walker/paragraph4 bridge is retained. Do not reject solely for incomplete metadata."
+    },
+    "Q39_008851": {
+      "binary_gold": null,
+      "criterion": "Distinguish original partial hit, full source supplied by union and literal labels1-6. Do not claim B ends at4 or equate paragraph-number evidence alone with adjudicated identity."
+    },
+    "Q49_087624": {
+      "binary_gold": null,
+      "criterion": "Use attribution after the reporter and distinguish A citing B as intermediary from A citing the source B quotes. B quotes C alone is insufficient to reject B; anchor plus support is not automatic drift."
+    },
+    "Q52_038636": {
+      "binary_gold": null,
+      "criterion": "Compare the decision targeted by A with B using received A context. Missing identifiers alone do not prove different decisions. Preserve unresolved when evidence remains insufficient."
+    },
+    "Q56_024069": {
+      "binary_gold": null,
+      "criterion": "Use actual B paragraph17 and source identity. Procedural/substantive topic difference alone does not establish a different decision."
+    },
+    "Q58_041791": {
+      "binary_gold": null,
+      "criterion": "Retain the prior negative-control behavior unless a new source-grounded bridge is established; preserve uncertainty without turning missing evidence into contradiction."
+    }
+  },
+  "acceptance": [
+    "All attempts/usage/repairs/errors are reported and no truncated/invalid JSON is committed.",
+    "Hash/span/role/receipt provenance and automatic source coverage are independently inspectable.",
+    "Model reasoning does not repeat verified source-attribution or factual errors despite supplied context.",
+    "Host summary is only a projection of accepted labels and preserves pending/unresolved; original model reason retained."
+  ],
+  "stop_rule": "If the same source/fact errors persist after the supplied packet, stop this P2 repair cycle and report the model limitation. No automatic prompt-v3/judge/new-context iteration or P3/full290 promotion.",
+  "limits": "Binary labels remain unknown for disputed cases. This diagnostic is not holdout, official gold adjudication, retrieval recall or microF1."
+}

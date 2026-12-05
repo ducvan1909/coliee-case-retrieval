@@ -1,0 +1,917 @@
+{
+  "run": "cache/cm4-citation-last-auto-20261127",
+  "status": "PASS",
+  "audit_type": "read-only artifact/provenance/schema; no controller/tokenizer run",
+  "events": 87,
+  "event_kinds": {
+    "run_created": 1,
+    "action_started": 25,
+    "action_result": 25,
+    "request_admitted": 18,
+    "request_result": 18
+  },
+  "scope": {
+    "activated_queries": 6,
+    "citation_review": {
+      "citation_contract": "citation_v1",
+      "citation_decisions": 6,
+      "prediction": [],
+      "unresolved_citation_decisions": 2
+    },
+    "concluded_queries": 6,
+    "expected_candidate_pairs": 6,
+    "expected_queries": 6,
+    "experiment_review_complete": true,
+    "experiment_scope_complete": true,
+    "final_candidate_pairs": 6,
+    "native_case_complete": false,
+    "out_of_scope_pairs": 284,
+    "out_of_scope_permits": 52,
+    "pending_candidate_pairs": 0,
+    "queries": [
+      {
+        "assessed": 1,
+        "assessed_by_relation": {},
+        "candidate_states": {
+          "020605.txt": {
+            "decision": "not_select",
+            "status": "final"
+          }
+        },
+        "candidates_final": 1,
+        "candidates_pending": 0,
+        "citation_relations": {
+          "cites_B": 0,
+          "cites_other": 1,
+          "unresolved": 0
+        },
+        "completed_candidates": 1,
+        "conclusion": {
+          "canonical_summary": {
+            "accepted_conclusions": {
+              "020605.txt": {
+                "citation_relation": "cites_other",
+                "hypothesis_id": "citation-target-461cac50f6896de6335124b1",
+                "identity_packet_id": "f6394e5d4806ee9624f50f72e6c6c6eb8f254aea7ab7273a5718ccf7c3f0f8fc",
+                "reason": "A cites 'Walker, supra, at para. 4'. B is Reed J. in 020605.txt. The text in B para 4 matches A's quote, but A attributes it to Walker. B is not Walker; B is the source of the quote A attributes to Walker. Thus A cites Walker (other), not B",
+                "revision": "d23c8aed1e1a852ce95c582254b643cf11044be70febe1c2cad148a89d41a87e"
+              }
+            },
+            "model_query_reason": "The single candidate B (020605.txt) has been assessed and concluded as 'not_select' with relation 'cites_other'. The reason is that A cites 'Walker', but B is Reed J., who is the source of the quote A attributes to Walker. Thus, A does not,",
+            "origin": "persisted_accepted_records_only; no new citation judgment",
+            "partial": false,
+            "pending": [],
+            "query_id": "6f7b5019a9c974a5cb4eb3c5f26c8748eaa844ff3aa536c9fad21fb81e8ed998",
+            "relation_counts": {
+              "cites_B": 0,
+              "cites_other": 1,
+              "unresolved": 0
+            },
+            "selected": [],
+            "unresolved": []
+          },
+          "model_reason": "The single candidate B (020605.txt) has been assessed and concluded as 'not_select' with relation 'cites_other'. The reason is that A cites 'Walker', but B is Reed J., who is the source of the quote A attributes to Walker. Thus, A does not,",
+          "not_read_candidate_ids": [],
+          "outcome": "no_supported_source_found",
+          "reason": "Locked citation decisions: cites_B=0, cites_other=1, unresolved=0; pending=0. Unresolved remains insufficient evidence.",
+          "remaining_source_need": "",
+          "unresolved_candidate_ids": [],
+          "unresolved_reason": ""
+        },
+        "conclusions_by_decision": {
+          "not_select": 1,
+          "select": 0
+        },
+        "final_not_select_candidates": 1,
+        "issue": "Reed, J., indicated in\r\nWalker\r\n, supra, at para. 4 as follows:\r\n\"I am not persuaded that it is necessary for the Court to first see the affidavit before leave is granted in order to be able to determine that leave should be granted in accordance with the principles set out in\r\nEli Lilly\r\n.\"",
+        "not_exposed": 0,
+        "not_read": 0,
+        "passage_hits": 2,
+        "pending_read_next": 0,
+        "pending_read_next_examples": [],
+        "phase": "concluded",
+        "query_id": "6f7b5019a9c974a5cb4eb3c5f26c8748eaa844ff3aa536c9fad21fb81e8ed998",
+        "raw_exposed": 1,
+        "retrieved": 1,
+        "selected_candidates": 0,
+        "selected_for_read": 0,
+        "survey_exposed": 1,
+        "unresolved": 0
+      },
+      {
+        "assessed": 1,
+        "assessed_by_relation": {},
+        "candidate_states": {
+          "008851.txt": {
+            "decision": "not_select",
+            "status": "final"
+          }
+        },
+        "candidates_final": 1,
+        "candidates_pending": 0,
+        "citation_relations": {
+          "cites_B": 0,
+          "cites_other": 1,
+          "unresolved": 0
+        },
+        "completed_candidates": 1,
+        "conclusion": {
+          "canonical_summary": {
+            "accepted_conclusions": {
+              "008851.txt": {
+                "citation_relation": "cites_other",
+                "hypothesis_id": "citation-target-e525d59ae14d59590ecb4f88",
+                "identity_packet_id": "db8eb814e9976da1bd2abe52ac73fc0e32ac859205effc5a4a944dc3cadaad88",
+                "reason": "A cites 'Hargrave, Proth. at para. 7'. B is a decision by Hargrave, Prothonotary, but its text only contains paragraphs [1] through [6]. The reference to paragraph 7 indicates A cites a different decision by Hargrave, not B.",
+                "revision": "78dd44288a64345248b9c88bd758d3705c27cdcfc529766574fb2a892387b02b"
+              }
+            },
+            "model_query_reason": "Search concluded. Candidate 008851.txt was assessed and not selected because A cites 'Hargrave, Proth. at para. 7', but B only contains paragraphs [1]-[6], indicating A cites a different decision. No other candidates remain.",
+            "origin": "persisted_accepted_records_only; no new citation judgment",
+            "partial": false,
+            "pending": [],
+            "query_id": "77a2695bd46141a61cd8da8713367aa2ad04869e68f2370f6cf24d4979ebf263",
+            "relation_counts": {
+              "cites_B": 0,
+              "cites_other": 1,
+              "unresolved": 0
+            },
+            "selected": [],
+            "unresolved": []
+          },
+          "model_reason": "Search concluded. Candidate 008851.txt was assessed and not selected because A cites 'Hargrave, Proth. at para. 7', but B only contains paragraphs [1]-[6], indicating A cites a different decision. No other candidates remain.",
+          "not_read_candidate_ids": [],
+          "outcome": "no_supported_source_found",
+          "reason": "Locked citation decisions: cites_B=0, cites_other=1, unresolved=0; pending=0. Unresolved remains insufficient evidence.",
+          "remaining_source_need": "",
+          "unresolved_candidate_ids": [],
+          "unresolved_reason": ""
+        },
+        "conclusions_by_decision": {
+          "not_select": 1,
+          "select": 0
+        },
+        "final_not_select_candidates": 1,
+        "issue": "[68]\r\nThe Applicants say that this Court has allowed the filing of a supplementary affidavit dealing with material that was available at an earlier date in order to correct a mistake (\r\n <FRAGMENT_SUPPRESSED>  per Hargrave, Proth. at para. 7 (T.D. Protho.)).",
+        "not_exposed": 0,
+        "not_read": 0,
+        "passage_hits": 2,
+        "pending_read_next": 0,
+        "pending_read_next_examples": [],
+        "phase": "concluded",
+        "query_id": "77a2695bd46141a61cd8da8713367aa2ad04869e68f2370f6cf24d4979ebf263",
+        "raw_exposed": 1,
+        "retrieved": 1,
+        "selected_candidates": 0,
+        "selected_for_read": 0,
+        "survey_exposed": 1,
+        "unresolved": 0
+      },
+      {
+        "assessed": 1,
+        "assessed_by_relation": {},
+        "candidate_states": {
+          "087624.txt": {
+            "decision": "not_select",
+            "status": "final"
+          }
+        },
+        "candidates_final": 1,
+        "candidates_pending": 0,
+        "citation_relations": {
+          "cites_B": 0,
+          "cites_other": 1,
+          "unresolved": 0
+        },
+        "completed_candidates": 1,
+        "conclusion": {
+          "canonical_summary": {
+            "accepted_conclusions": {
+              "087624.txt": {
+                "citation_relation": "cites_other",
+                "hypothesis_id": "citation-target-a88758a2304a2f7ee18d382d",
+                "identity_packet_id": "0e990cc654e638fd25c5f57d9094ed8c04926959ab1eeeebd94302afd948c3c5",
+                "reason": "A cites 'Cote' (124 F.T.R. 251) for the three tests. B is Dubé J. (087624.txt), not Cote. B quotes the tests from an unnamed 1992 decision, distinct from Cote. Thus A's reference is to Cote, not B.",
+                "revision": "33003d726f1db074800baf58b0a50febbb29b72c553cddd6df30da99fd80a852"
+              }
+            },
+            "model_query_reason": "Search concluded. Candidate 087624.txt was assessed and not selected as A cites 'Cote', not B. No pending candidates remain.",
+            "origin": "persisted_accepted_records_only; no new citation judgment",
+            "partial": false,
+            "pending": [],
+            "query_id": "cfed2af3f683708528dbcdbcbf3476b4ae441f9a451f6645c3333753668fcae6",
+            "relation_counts": {
+              "cites_B": 0,
+              "cites_other": 1,
+              "unresolved": 0
+            },
+            "selected": [],
+            "unresolved": []
+          },
+          "model_reason": "Search concluded. Candidate 087624.txt was assessed and not selected as A cites 'Cote', not B. No pending candidates remain.",
+          "not_read_candidate_ids": [],
+          "outcome": "no_supported_source_found",
+          "reason": "Locked citation decisions: cites_B=0, cites_other=1, unresolved=0; pending=0. Unresolved remains insufficient evidence.",
+          "remaining_source_need": "",
+          "unresolved_candidate_ids": [],
+          "unresolved_reason": ""
+        },
+        "conclusions_by_decision": {
+          "not_select": 1,
+          "select": 0
+        },
+        "final_not_select_candidates": 1,
+        "issue": "The Court can grant leave to file a supplementary affidavit provided the party concerned seeks leave to do so (as the Applicants did) and satisfies the three tests stated in\r\nCote\r\n, supra, at page 3:\r\n\"1) was the information in the affidavit available before the cross-examination?\r\n\n124 F.T.R. 251\n[73]\r\nThe most important consideration for a court in deciding on whether a reply affidavit can be filed is that justice be done. ",
+        "not_exposed": 0,
+        "not_read": 0,
+        "passage_hits": 1,
+        "pending_read_next": 0,
+        "pending_read_next_examples": [],
+        "phase": "concluded",
+        "query_id": "cfed2af3f683708528dbcdbcbf3476b4ae441f9a451f6645c3333753668fcae6",
+        "raw_exposed": 1,
+        "retrieved": 1,
+        "selected_candidates": 0,
+        "selected_for_read": 0,
+        "survey_exposed": 1,
+        "unresolved": 0
+      },
+      {
+        "assessed": 1,
+        "assessed_by_relation": {},
+        "candidate_states": {
+          "038636.txt": {
+            "decision": "not_select",
+            "status": "final"
+          }
+        },
+        "candidates_final": 1,
+        "candidates_pending": 0,
+        "citation_relations": {
+          "cites_B": 0,
+          "cites_other": 1,
+          "unresolved": 0
+        },
+        "completed_candidates": 1,
+        "conclusion": {
+          "canonical_summary": {
+            "accepted_conclusions": {
+              "038636.txt": {
+                "citation_relation": "cites_other",
+                "hypothesis_id": "citation-target-c50fc8f580f3e7b91e5759b3",
+                "identity_packet_id": "f1c44c07a81c399a6cae37cfa9c8680d43e3fd565aadfa277c349cf519f4abd4",
+                "reason": "A (r47ad49ec61) refers to an order of Prothonotary Hargrave. B (rf1e1123ef7) is an appeal of that order, not the order itself. A cites the lower court decision, while B is the appellate decision reviewing it. Thus A cites a different source",
+                "revision": "6c94934a8f46e7100c6983408c924ad86b1e6271877a3be7ae6031e3ea1f2b5a"
+              }
+            },
+            "model_query_reason": "One candidate (038636.txt) was assessed and concluded as 'not_select' because A cites the lower court order, while B is the appellate decision reviewing it. No other candidates remain pending or unseen. The search is complete with no valid源",
+            "origin": "persisted_accepted_records_only; no new citation judgment",
+            "partial": false,
+            "pending": [],
+            "query_id": "2c20d5adf48d2ff130af10fb8385aa0b0f3058b0d69d9b44975ac022ed9bda0b",
+            "relation_counts": {
+              "cites_B": 0,
+              "cites_other": 1,
+              "unresolved": 0
+            },
+            "selected": [],
+            "unresolved": []
+          },
+          "model_reason": "One candidate (038636.txt) was assessed and concluded as 'not_select' because A cites the lower court order, while B is the appellate decision reviewing it. No other candidates remain pending or unseen. The search is complete with no valid源",
+          "not_read_candidate_ids": [],
+          "outcome": "no_supported_source_found",
+          "reason": "Locked citation decisions: cites_B=0, cites_other=1, unresolved=0; pending=0. Unresolved remains insufficient evidence.",
+          "remaining_source_need": "",
+          "unresolved_candidate_ids": [],
+          "unresolved_reason": ""
+        },
+        "conclusions_by_decision": {
+          "not_select": 1,
+          "select": 0
+        },
+        "final_not_select_candidates": 1,
+        "issue": "[78]\r\nThe Respondent is asking the Court to alter the Order of Prothonotary Hargrave and to substitute its own order. ",
+        "not_exposed": 0,
+        "not_read": 0,
+        "passage_hits": 1,
+        "pending_read_next": 0,
+        "pending_read_next_examples": [],
+        "phase": "concluded",
+        "query_id": "2c20d5adf48d2ff130af10fb8385aa0b0f3058b0d69d9b44975ac022ed9bda0b",
+        "raw_exposed": 1,
+        "retrieved": 1,
+        "selected_candidates": 0,
+        "selected_for_read": 0,
+        "survey_exposed": 1,
+        "unresolved": 0
+      },
+      {
+        "assessed": 1,
+        "assessed_by_relation": {},
+        "candidate_states": {
+          "024069.txt": {
+            "decision": "not_select",
+            "status": "final"
+          }
+        },
+        "candidates_final": 1,
+        "candidates_pending": 0,
+        "citation_relations": {
+          "cites_B": 0,
+          "cites_other": 0,
+          "unresolved": 1
+        },
+        "completed_candidates": 1,
+        "conclusion": {
+          "canonical_summary": {
+            "accepted_conclusions": {
+              "024069.txt": {
+                "citation_relation": "unresolved",
+                "hypothesis_id": "citation-target-107273db0a9b0c7bb67373f3",
+                "identity_packet_id": "f50e1dc1d957cd1f0af7251e8aaca93fb54743e7cbb7fb32b8bc871608e0d92a",
+                "reason": "A cites 'Visx Inc., supra, at para. 17'. B is a Visx Inc. decision, but para 17 in B (r4a9dcd175d) concerns expert Dr. Gimbel, whereas A's context (r5b593bae1c, re7671ba788) concerns procedural reply affidavits. The mismatch in subject and ",
+                "revision": "26f538703f5ba73a5c171399ad0b57c4c31adb705b4f456e72586db611c1145a"
+              }
+            },
+            "model_query_reason": "Candidate B (Visx Inc.) was assessed as not_select due to a mismatch in the cited paragraph's subject matter (expert testimony vs. procedural affidavits). No other candidates are pending or available for review. The search is complete with ",
+            "origin": "persisted_accepted_records_only; no new citation judgment",
+            "partial": true,
+            "pending": [],
+            "query_id": "da1d0f3d90624cd4e49e6aefdec7c5ddef7a0aa9beeb02f7118a03bc4d7bda83",
+            "relation_counts": {
+              "cites_B": 0,
+              "cites_other": 0,
+              "unresolved": 1
+            },
+            "selected": [],
+            "unresolved": [
+              "024069.txt"
+            ]
+          },
+          "model_reason": "Candidate B (Visx Inc.) was assessed as not_select due to a mismatch in the cited paragraph's subject matter (expert testimony vs. procedural affidavits). No other candidates are pending or available for review. The search is complete with ",
+          "not_read_candidate_ids": [],
+          "outcome": "partially_resolved",
+          "reason": "Locked citation decisions: cites_B=0, cites_other=0, unresolved=1; pending=0. Unresolved remains insufficient evidence.",
+          "remaining_source_need": "",
+          "unresolved_candidate_ids": [
+            "024069.txt"
+          ],
+          "unresolved_reason": "Locked citation decisions: cites_B=0, cites_other=0, unresolved=1; pending=0. Unresolved remains insufficient evidence."
+        },
+        "conclusions_by_decision": {
+          "not_select": 1,
+          "select": 0
+        },
+        "final_not_select_candidates": 1,
+        "issue": "[61]\r\nHence, the Applicants say that the Order allowing the Applicants to file a reply affidavit ought not to be overturned (\r\nVisx Inc.\r\n, supra, at para. 17).",
+        "not_exposed": 0,
+        "not_read": 0,
+        "passage_hits": 2,
+        "pending_read_next": 0,
+        "pending_read_next_examples": [],
+        "phase": "concluded",
+        "query_id": "da1d0f3d90624cd4e49e6aefdec7c5ddef7a0aa9beeb02f7118a03bc4d7bda83",
+        "raw_exposed": 1,
+        "retrieved": 1,
+        "selected_candidates": 0,
+        "selected_for_read": 0,
+        "survey_exposed": 1,
+        "unresolved": 1
+      },
+      {
+        "assessed": 1,
+        "assessed_by_relation": {},
+        "candidate_states": {
+          "041791.txt": {
+            "decision": "not_select",
+            "status": "final"
+          }
+        },
+        "candidates_final": 1,
+        "candidates_pending": 0,
+        "citation_relations": {
+          "cites_B": 0,
+          "cites_other": 0,
+          "unresolved": 1
+        },
+        "completed_candidates": 1,
+        "conclusion": {
+          "canonical_summary": {
+            "accepted_conclusions": {
+              "041791.txt": {
+                "citation_relation": "unresolved",
+                "hypothesis_id": "citation-target-c02be87f64c9eaabdc4240a1",
+                "identity_packet_id": "80742057b4bd6774cc5eb21eec4248a9cca38ccda7e9db5d01c6b51804086991",
+                "reason": "A (r6485313535) quotes a Federal Court of Appeal decision regarding interlocutory appeals. B (r078131f1b3) is a Federal Court decision (Shore, J.) that quotes Justice Pelletier in Wang. The quoted text in A matches the text in B, but B is a",
+                "revision": "1923e469c416947d0b72dff509d224cdd45101004924a685c2163169297c6123"
+              }
+            },
+            "model_query_reason": "Candidate B (041791.txt) was assessed as not_select because it is a Federal Court decision quoting another case, whereas A quotes a Federal Court of Appeal decision. The citation relation is unresolved. No other candidates are pending.",
+            "origin": "persisted_accepted_records_only; no new citation judgment",
+            "partial": true,
+            "pending": [],
+            "query_id": "eb5ca8ea2badd35b95268864e1ebae6c23e014dac9b9270e4eecb9b76200e8b8",
+            "relation_counts": {
+              "cites_B": 0,
+              "cites_other": 0,
+              "unresolved": 1
+            },
+            "selected": [],
+            "unresolved": [
+              "041791.txt"
+            ]
+          },
+          "model_reason": "Candidate B (041791.txt) was assessed as not_select because it is a Federal Court decision quoting another case, whereas A quotes a Federal Court of Appeal decision. The citation relation is unresolved. No other candidates are pending.",
+          "not_read_candidate_ids": [],
+          "outcome": "partially_resolved",
+          "reason": "Locked citation decisions: cites_B=0, cites_other=0, unresolved=1; pending=0. Unresolved remains insufficient evidence.",
+          "remaining_source_need": "",
+          "unresolved_candidate_ids": [
+            "041791.txt"
+          ],
+          "unresolved_reason": "Locked citation decisions: cites_B=0, cites_other=0, unresolved=1; pending=0. Unresolved remains insufficient evidence."
+        },
+        "conclusions_by_decision": {
+          "not_select": 1,
+          "select": 0
+        },
+        "final_not_select_candidates": 1,
+        "issue": "[58]\r\nThe Federal Court of Appeal has held that it is not necessary or desirable to dispose of appeals (such as the one brought by the Respondent) on the basis of the merits of the contentions made before the motions judge and again before the Court of Appeal:\r\n\"In my respectful view, where, as here, an appeal is taken from a discretionary order of the Motions Judge in an interlocutory matter, a disposition most consistent with the optimum use of judicial resources and the optimum conservation of judicial time should focus not on the merits of the contentions before the Motions Judge, but rather on the question of whether or not the Motions Judge exercised his or her discretion judicially in the making of the order. ",
+        "not_exposed": 0,
+        "not_read": 0,
+        "passage_hits": 1,
+        "pending_read_next": 0,
+        "pending_read_next_examples": [],
+        "phase": "concluded",
+        "query_id": "eb5ca8ea2badd35b95268864e1ebae6c23e014dac9b9270e4eecb9b76200e8b8",
+        "raw_exposed": 1,
+        "retrieved": 1,
+        "selected_candidates": 0,
+        "selected_for_read": 0,
+        "survey_exposed": 1,
+        "unresolved": 1
+      }
+    ],
+    "safe_boundary": true
+  },
+  "usage": {
+    "actions": 25,
+    "admitted_input_tokens": 49170,
+    "charged_input_tokens": 49170,
+    "charged_output_tokens": 1729,
+    "observed_tool_elapsed_ms": 0,
+    "observed_transport_elapsed_ms": 328566.7818999991,
+    "repeated_source_refs": 0,
+    "reported_input_tokens": 49170,
+    "reported_output_tokens": 1729,
+    "reported_provider_latency_ms": 170734.6931930001,
+    "requests": 18,
+    "retries": 0,
+    "tool_calls": 0,
+    "unknown_input_token_requests": 0,
+    "unknown_output_token_requests": 0,
+    "unknown_provider_latency_requests": 0,
+    "unknown_receipts": 0,
+    "unknown_tool_elapsed_calls": 0,
+    "unknown_transport_elapsed_requests": 0
+  },
+  "requests": [
+    {
+      "request_id": "8aa001860ec2365063efc539f1674401e450cc8313b9175332419f8b0972d54d",
+      "seq": 6,
+      "query_id": "6f7b5019a9c974a5cb4eb3c5f26c8748eaa844ff3aa536c9fad21fb81e8ed998",
+      "profile": "candidate_list",
+      "action": "open_candidate_passages",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/8aa001860ec2365063efc539f1674401e450cc8313b9175332419f8b0972d54d.json",
+      "manifest_sha256": "d67f9daa2a55a0823a8456b56351c8df737e1715442b74f88deecd59c0463dfa",
+      "payload_sha256": "2eb673f6162806d9dd51164f963cfe89ce41e04f1186e34c016307ea6406c783",
+      "schema_sha256": "0a1c250795db20b2d04e72f7e389084b80f691be94cd596be27c3e2acdd8e760",
+      "rendered_prompt_sha256": "a19cdce23276e83ca313ad8ca5145e5a0d9e79acb3d39964d1c1bf089522ae2d",
+      "raw_response_sha256": "920e53b43f641461fce48da5541b2bad87b7047c8a3658030e4bc969579f6a42",
+      "input_tokens": 1134,
+      "output_tokens": 32,
+      "provider_latency_ms": 12199.455551999989,
+      "transport_elapsed_ms": 156941.23349999974,
+      "call_id": "fc-01M8DKQ30HATP5BG9GA738BT5T",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": false,
+      "schema_valid": true,
+      "input_parity": true
+    },
+    {
+      "request_id": "ef86081fa46373505984abc4d9ad6b72a1fd5551798c479d490460cf76da4a61",
+      "seq": 10,
+      "query_id": "6f7b5019a9c974a5cb4eb3c5f26c8748eaa844ff3aa536c9fad21fb81e8ed998",
+      "profile": "candidate_review",
+      "action": "conclude_candidate",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/ef86081fa46373505984abc4d9ad6b72a1fd5551798c479d490460cf76da4a61.json",
+      "manifest_sha256": "e7f5dface9ed856cd8f563ea7e539ba3e483590706deafb4612ed9e26c4b825a",
+      "payload_sha256": "628d3c1a94560a88bd65c8fe7d161e890398845e5bc732905183662fdffeec06",
+      "schema_sha256": "862eff7ec84cafcc4f155b9bb88607da3f6f87b23658abef9d71de4aa2aa5a51",
+      "rendered_prompt_sha256": "bfaf0c45e951133041c1b914702c7de43f3c23f7b6efa50ca560188752a024f6",
+      "raw_response_sha256": "148890d1a613deae842ac26be30f3dce578da6369b6f29f02f26a88daf032f11",
+      "input_tokens": 6821,
+      "output_tokens": 193,
+      "provider_latency_ms": 19398.916078000013,
+      "transport_elapsed_ms": 21201.667899999848,
+      "call_id": "fc-01M8DKVWHG6MKQ5EP8C63P3RB2",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": true,
+      "schema_valid": true,
+      "input_parity": true
+    },
+    {
+      "request_id": "10b75e3e2739c3f29163e681ffdbc3157ace5ae583ac663342737963f37af61a",
+      "seq": 14,
+      "query_id": "6f7b5019a9c974a5cb4eb3c5f26c8748eaa844ff3aa536c9fad21fb81e8ed998",
+      "profile": "candidate_list",
+      "action": "conclude_search_query",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/10b75e3e2739c3f29163e681ffdbc3157ace5ae583ac663342737963f37af61a.json",
+      "manifest_sha256": "33de7591750c76e2a5b11ed790748e5a8f8e3e22a129dbc59fa4a7f454dbddaf",
+      "payload_sha256": "37d7f025e033ca4d6d3c357f92a0803056033c3bbef909622cb37a75b5199e3d",
+      "schema_sha256": "b6078b031a5e52e06ed2a34b76ecb24bcc8b2d51b7e87b86670dd500802a4f32",
+      "rendered_prompt_sha256": "51e961289f66e0c5211de4d451d65284c873920ec44e6bb7459116e1bbf48574",
+      "raw_response_sha256": "415565bccd83a760466c746fb3588b0b07aadae2356c497b11760ec1eb0e320e",
+      "input_tokens": 1171,
+      "output_tokens": 94,
+      "provider_latency_ms": 9035.44365000002,
+      "transport_elapsed_ms": 9373.114100000748,
+      "call_id": "fc-01M8DKWG871B4RMSCB75SM4V1A",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": false,
+      "schema_valid": true,
+      "input_parity": true
+    },
+    {
+      "request_id": "a9c28c0ec746c2be4f810019ede3d7bc130f9d3a6cb03848d97f911dbb082345",
+      "seq": 20,
+      "query_id": "77a2695bd46141a61cd8da8713367aa2ad04869e68f2370f6cf24d4979ebf263",
+      "profile": "candidate_list",
+      "action": "open_candidate_passages",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/a9c28c0ec746c2be4f810019ede3d7bc130f9d3a6cb03848d97f911dbb082345.json",
+      "manifest_sha256": "fcf9fffb1be96394fa5418d438d5c5f763fc90eb343f1594f41a5687744c09e5",
+      "payload_sha256": "87875a13bec0201ed537c483016094ca145baee5da9bb7e1901c3c0933013f28",
+      "schema_sha256": "efa6fd778153a4b7cd07d3f42ebaf878d734efb66756fe1e350cfb04fdad0a90",
+      "rendered_prompt_sha256": "3772fa7192a26b65d84531ab7da735fbc86df21184bccf28540b4e042892c155",
+      "raw_response_sha256": "17db0e623d7722504f9ac7bc6d116532ab7830f32ec581f2f3e9d59fd941b56a",
+      "input_tokens": 1148,
+      "output_tokens": 30,
+      "provider_latency_ms": 2446.8420780000033,
+      "transport_elapsed_ms": 2778.4527000003436,
+      "call_id": "fc-01M8DKWTHDVA9T7ENXSF78KDPS",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": false,
+      "schema_valid": true,
+      "input_parity": true
+    },
+    {
+      "request_id": "b711f6c1af53b80b272a6ab225d51cb936c8bddf412c3296388d118fa32e7cf3",
+      "seq": 24,
+      "query_id": "77a2695bd46141a61cd8da8713367aa2ad04869e68f2370f6cf24d4979ebf263",
+      "profile": "candidate_review",
+      "action": "conclude_candidate",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/b711f6c1af53b80b272a6ab225d51cb936c8bddf412c3296388d118fa32e7cf3.json",
+      "manifest_sha256": "ce1417b7205d150753d054c90a1401046934e5dbab9753451e7cef450d582258",
+      "payload_sha256": "8e88407127687ed17834983ceb5b5a04b1fb77ab243f2e2f78b2bcbbeab53ae8",
+      "schema_sha256": "1e1a7fd6e0eb6220f405314631e38c8655ec1fb188acebd8c707708310fbf507",
+      "rendered_prompt_sha256": "fe1192fccd356382084af7b04484221ca2b7b28e7672d8d88ad49ac8baac229f",
+      "raw_response_sha256": "8dafc684d8e86e5baed86463f1bd8b63b46a6649496e7588b84c5bff98672279",
+      "input_tokens": 5187,
+      "output_tokens": 195,
+      "provider_latency_ms": 19133.489827000005,
+      "transport_elapsed_ms": 20605.567699999483,
+      "call_id": "fc-01M8DKWYWXB2CWKG1DX66D3ZG9",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": true,
+      "schema_valid": true,
+      "input_parity": true
+    },
+    {
+      "request_id": "d558bd9a2eba12ef4c43f624326d8575f08c07b5033646fa1f933d8cd244a378",
+      "seq": 28,
+      "query_id": "77a2695bd46141a61cd8da8713367aa2ad04869e68f2370f6cf24d4979ebf263",
+      "profile": "candidate_list",
+      "action": "conclude_search_query",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/d558bd9a2eba12ef4c43f624326d8575f08c07b5033646fa1f933d8cd244a378.json",
+      "manifest_sha256": "a88cf9f26c3744e7151b63b00ba4dea27e0d5a674091f6f1331d7c4a626083c5",
+      "payload_sha256": "08345588f09f6eea514e4f9ea776dc69ffb9b3b5f2a35c0fa18407b33dcd3083",
+      "schema_sha256": "b6078b031a5e52e06ed2a34b76ecb24bcc8b2d51b7e87b86670dd500802a4f32",
+      "rendered_prompt_sha256": "8cff73632edba80ce964aa1c7653c1cfded1b5d6de4e564951df455a279595d0",
+      "raw_response_sha256": "813535d48b96830c9888c333e036ccd074b93eb86797a485288994fb2232b96a",
+      "input_tokens": 1172,
+      "output_tokens": 87,
+      "provider_latency_ms": 6849.221591999993,
+      "transport_elapsed_ms": 7179.92680000043,
+      "call_id": "fc-01M8DKXJ9AKTTJWQ009Y4AKAQ6",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": false,
+      "schema_valid": true,
+      "input_parity": true
+    },
+    {
+      "request_id": "6ad10b52e3bdb6e0950bc00db8f6081f520840f6de8a0b1ab93886b34c162184",
+      "seq": 34,
+      "query_id": "cfed2af3f683708528dbcdbcbf3476b4ae441f9a451f6645c3333753668fcae6",
+      "profile": "candidate_list",
+      "action": "open_candidate_passages",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/6ad10b52e3bdb6e0950bc00db8f6081f520840f6de8a0b1ab93886b34c162184.json",
+      "manifest_sha256": "27d335968b06d1ba430c295074c9b39787f2c1e11e24ca6925d4b0ac1b484575",
+      "payload_sha256": "0d84c1b3afcd86b7fdadaf174f1cf17e4754f09ecdd96bae435d421a5dff8dc1",
+      "schema_sha256": "d5e24b40126c74fb9d9285f96c883d4e946e7cc1f531776205f0300fdd19075a",
+      "rendered_prompt_sha256": "f0b49186bc7815280d0b0e1ce991c206a3526e3260faf713e7e610e9d3f35412",
+      "raw_response_sha256": "d4d0c9121479ead28cd0c013392e09773a5f5ab3b971e40674ef27add2df29f0",
+      "input_tokens": 1140,
+      "output_tokens": 29,
+      "provider_latency_ms": 2376.3740990000033,
+      "transport_elapsed_ms": 2718.2621000001745,
+      "call_id": "fc-01M8DKXT7Z4HV8VGTTWRF61H1X",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": false,
+      "schema_valid": true,
+      "input_parity": true
+    },
+    {
+      "request_id": "035314aa6df1aa9c4e45c7668430ec5d096b71f5a5443a306fd206a88c7365ea",
+      "seq": 38,
+      "query_id": "cfed2af3f683708528dbcdbcbf3476b4ae441f9a451f6645c3333753668fcae6",
+      "profile": "candidate_review",
+      "action": "conclude_candidate",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/035314aa6df1aa9c4e45c7668430ec5d096b71f5a5443a306fd206a88c7365ea.json",
+      "manifest_sha256": "2ca86b66b64896e9b868d46d1cb0b99ad9bd6039ccbc4f62de0ae166b2e7efc9",
+      "payload_sha256": "fb691e5d7919fb178323786e4b3ea776035789faed4d3e6bb3b58d297ee0af55",
+      "schema_sha256": "47d5eb2d8a0fd976dfa73f732ce59f4d0321c15337e9449e4d5c8242b6e5cc4f",
+      "rendered_prompt_sha256": "07cb0fb6ac942e6332c4c8b367f74d0c6131124cc0ea13d8f3735463108573ef",
+      "raw_response_sha256": "1a490ded841415871f9386b2ab15ee1eb57ee3f25c3a7bb2652b055239c188aa",
+      "input_tokens": 5393,
+      "output_tokens": 184,
+      "provider_latency_ms": 18332.466980999983,
+      "transport_elapsed_ms": 19869.064399999843,
+      "call_id": "fc-01M8DKXYJPZHBTK9V44WMG2AEG",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": true,
+      "schema_valid": true,
+      "input_parity": true
+    },
+    {
+      "request_id": "40c096403ecdbfee2f9391161f38d73e0a440880071ae30041d5a906f81c2cb9",
+      "seq": 42,
+      "query_id": "cfed2af3f683708528dbcdbcbf3476b4ae441f9a451f6645c3333753668fcae6",
+      "profile": "candidate_list",
+      "action": "conclude_search_query",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/40c096403ecdbfee2f9391161f38d73e0a440880071ae30041d5a906f81c2cb9.json",
+      "manifest_sha256": "23b98954e33539fe913dba1be38ea6344d6fb77720a3ef9faa54b7ad60461f7c",
+      "payload_sha256": "5b0223c4452f6ee32f38cd68408c975a9bc5924499ccf320d1f24d83488b63de",
+      "schema_sha256": "b6078b031a5e52e06ed2a34b76ecb24bcc8b2d51b7e87b86670dd500802a4f32",
+      "rendered_prompt_sha256": "4539fff825cbd5db6c590d468c22987e97f410f1e518e8ff1dffd31e2f58064c",
+      "raw_response_sha256": "357a0a994a02c97d6cf266baa212d7140fedf49a69c0976161f458888ee40023",
+      "input_tokens": 1180,
+      "output_tokens": 46,
+      "provider_latency_ms": 3538.4231030000137,
+      "transport_elapsed_ms": 3912.4741999994512,
+      "call_id": "fc-01M8DKYH9NQDCEBS2N0BZ2KA1T",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": false,
+      "schema_valid": true,
+      "input_parity": true
+    },
+    {
+      "request_id": "97060ed85473301672d2543dd2ce4aac91f68c09540a431a08272e84bf72b83a",
+      "seq": 48,
+      "query_id": "2c20d5adf48d2ff130af10fb8385aa0b0f3058b0d69d9b44975ac022ed9bda0b",
+      "profile": "candidate_list",
+      "action": "open_candidate_passages",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/97060ed85473301672d2543dd2ce4aac91f68c09540a431a08272e84bf72b83a.json",
+      "manifest_sha256": "099cd4026487e41abbf7a9add56b69ea6a668e8090b9da7a45a6e2a6981e63b4",
+      "payload_sha256": "c136182de4474c2d004f9c43180bceeee9d99a44f9c0fff6e6a13c40ec2b74fe",
+      "schema_sha256": "944f8ebb1a2fd482729bdf28db4560767234ca607173b715144346429b863f8b",
+      "rendered_prompt_sha256": "6d2adc9936742cf5ab5ee9b2410ef4e0031252043d27fd6c38d0772983e2f5ce",
+      "raw_response_sha256": "d0b4544c81f0d174eb13e00d9fc51491803a863b1bdeeee48f507ba88773463f",
+      "input_tokens": 1169,
+      "output_tokens": 33,
+      "provider_latency_ms": 2732.5797690000118,
+      "transport_elapsed_ms": 3094.9359000005643,
+      "call_id": "fc-01M8DKYNNMCSW1873V4CJDVN4Z",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": false,
+      "schema_valid": true,
+      "input_parity": true
+    },
+    {
+      "request_id": "6f76dcd436b9de02bd6d23c7f3bac43331917b42ec5bff697a40fca98ff7964a",
+      "seq": 52,
+      "query_id": "2c20d5adf48d2ff130af10fb8385aa0b0f3058b0d69d9b44975ac022ed9bda0b",
+      "profile": "candidate_review",
+      "action": "conclude_candidate",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/6f76dcd436b9de02bd6d23c7f3bac43331917b42ec5bff697a40fca98ff7964a.json",
+      "manifest_sha256": "a1e79c2d02439e462be4eff06e553153c5af305cb212e2aeb7e53f5fe185f217",
+      "payload_sha256": "abdf3a883384478feb330cb726e2613b16bb4f9ad6fe4210dccdd36334172596",
+      "schema_sha256": "c0eb1d026e73880e04eaee6f4b308068b3e492b9ec9683893d48475cd26f9326",
+      "rendered_prompt_sha256": "ae38765aa1b3dce773bdeb7849b60f1c95cb04f7c2de3d95e0eb548e8894e0f6",
+      "raw_response_sha256": "26d5d6355d664160e1803cd1b53f6053cf2971c73290dee79fb96a13910bf453",
+      "input_tokens": 4956,
+      "output_tokens": 200,
+      "provider_latency_ms": 19171.357829000015,
+      "transport_elapsed_ms": 20669.48179999963,
+      "call_id": "fc-01M8DKYTC0SEEYVJ6CZH0T2Y4B",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": true,
+      "schema_valid": true,
+      "input_parity": true
+    },
+    {
+      "request_id": "76de8af8bd64a49b6c1f812a20b3d4ff9096cd823f040661e5c4e020a4ca96b2",
+      "seq": 56,
+      "query_id": "2c20d5adf48d2ff130af10fb8385aa0b0f3058b0d69d9b44975ac022ed9bda0b",
+      "profile": "candidate_list",
+      "action": "conclude_search_query",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/76de8af8bd64a49b6c1f812a20b3d4ff9096cd823f040661e5c4e020a4ca96b2.json",
+      "manifest_sha256": "f37b084a1874b009d51fc1638867b96b5bae66fd0178c48c4039e954b80a6bf2",
+      "payload_sha256": "d4762c2e756ffc398b4eefb44a084a8593c1821495bb52ca9df7aea79cdd10a0",
+      "schema_sha256": "b6078b031a5e52e06ed2a34b76ecb24bcc8b2d51b7e87b86670dd500802a4f32",
+      "rendered_prompt_sha256": "9a135caef9759fb5e5351031f52892f0b3bc14924b88a907386db43c666a01b8",
+      "raw_response_sha256": "588722eeb8eb413c8dd83b7a6a23213ae33410808edc67b36ff97bdff7533b90",
+      "input_tokens": 1195,
+      "output_tokens": 68,
+      "provider_latency_ms": 5182.078707000017,
+      "transport_elapsed_ms": 5523.592599999574,
+      "call_id": "fc-01M8DKZDX8CM3B111ZVP35MEBD",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": false,
+      "schema_valid": true,
+      "input_parity": true
+    },
+    {
+      "request_id": "39d5beb550cef7009aa5c1087ad2d343cd600a11e44b8d0a3ba44f30d6e01c30",
+      "seq": 62,
+      "query_id": "da1d0f3d90624cd4e49e6aefdec7c5ddef7a0aa9beeb02f7118a03bc4d7bda83",
+      "profile": "candidate_list",
+      "action": "open_candidate_passages",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/39d5beb550cef7009aa5c1087ad2d343cd600a11e44b8d0a3ba44f30d6e01c30.json",
+      "manifest_sha256": "6d4fa953ca46825e595997c57aaa90edffe033c8fea651c73a0d83a923ae0489",
+      "payload_sha256": "06f271a3636ad50be6fc890a325a64703c984a2312fba4cf7198e7c58ba5bb8d",
+      "schema_sha256": "12d35bbe4ad2ad39320ea9c6c0311e6f807cd8a39ffd9126ae45c6a3c4ec676e",
+      "rendered_prompt_sha256": "1bbadde175ed0ecaac7c8a726edbaf77108b3597170dc7ee8715b72a823e0da2",
+      "raw_response_sha256": "0a5fd861eb8f416418bc503a08aad1bf5331fc49e48ca593e13e0e17686388a3",
+      "input_tokens": 1141,
+      "output_tokens": 28,
+      "provider_latency_ms": 2282.395164000036,
+      "transport_elapsed_ms": 2619.5724999997765,
+      "call_id": "fc-01M8DKZKY5TS8MG2M95CJJBTZ6",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": false,
+      "schema_valid": true,
+      "input_parity": true
+    },
+    {
+      "request_id": "4b2fdda440b93cfdd9930e2ee668dfa5e315ad86ee04c854273e391f3f5c167a",
+      "seq": 66,
+      "query_id": "da1d0f3d90624cd4e49e6aefdec7c5ddef7a0aa9beeb02f7118a03bc4d7bda83",
+      "profile": "candidate_review",
+      "action": "conclude_candidate",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/4b2fdda440b93cfdd9930e2ee668dfa5e315ad86ee04c854273e391f3f5c167a.json",
+      "manifest_sha256": "cb92696b1f01f0a83484694529e7d0bcc43741b0f9e0615ad2d99b94e66e68ea",
+      "payload_sha256": "aef2d15fd0de7b84c8b0dec5cef490fdb1552f2efc175f657c39c037e66c8699",
+      "schema_sha256": "51b771b04de75369b05bc8a0ed2ee077cac848454c587433e6303bfbc7fb5761",
+      "rendered_prompt_sha256": "293b14404d92095eb4362209e3e5dce21b47f6ba83f59bed57d87907b7f0f1a8",
+      "raw_response_sha256": "c3d999fdcbed0b20ef1311adeb76c8f7c73414c147461fca17c77867b082f144",
+      "input_tokens": 6819,
+      "output_tokens": 167,
+      "provider_latency_ms": 17589.648709000016,
+      "transport_elapsed_ms": 19048.072799999318,
+      "call_id": "fc-01M8DKZR3HARJ3V9W4SAH1CC8R",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": true,
+      "schema_valid": true,
+      "input_parity": true
+    },
+    {
+      "request_id": "2c8916e3232d9dd336ed192662702acaead998b27c3bf656a9e10679de1e6414",
+      "seq": 70,
+      "query_id": "da1d0f3d90624cd4e49e6aefdec7c5ddef7a0aa9beeb02f7118a03bc4d7bda83",
+      "profile": "candidate_list",
+      "action": "conclude_search_query",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/2c8916e3232d9dd336ed192662702acaead998b27c3bf656a9e10679de1e6414.json",
+      "manifest_sha256": "f22028f899ea73d6da7a36f9286685323373389de8e88e36939741eab0646f5c",
+      "payload_sha256": "80e6025d9e28da8f95fccbd8804286fd920b09f8ae2c7d6536f7dbadf0e1e0aa",
+      "schema_sha256": "b6078b031a5e52e06ed2a34b76ecb24bcc8b2d51b7e87b86670dd500802a4f32",
+      "rendered_prompt_sha256": "4cec9e7a3941293370e2b875d0f390ed7b0466d26dd32c318a923e45ecbc54b6",
+      "raw_response_sha256": "206727c999021bb91e1610f4c844584f4c007d9aa2da31efc9694385e71ed9a6",
+      "input_tokens": 1195,
+      "output_tokens": 65,
+      "provider_latency_ms": 5004.023484000016,
+      "transport_elapsed_ms": 5341.497000000345,
+      "call_id": "fc-01M8DM0A3R1GQV2KXZTR9TV3F3",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": false,
+      "schema_valid": true,
+      "input_parity": true
+    },
+    {
+      "request_id": "b8fc44f4b31f49c9cbb62d75cc671f99ac953724bc30c81c982a24ee114b0bcf",
+      "seq": 76,
+      "query_id": "eb5ca8ea2badd35b95268864e1ebae6c23e014dac9b9270e4eecb9b76200e8b8",
+      "profile": "candidate_list",
+      "action": "open_candidate_passages",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/b8fc44f4b31f49c9cbb62d75cc671f99ac953724bc30c81c982a24ee114b0bcf.json",
+      "manifest_sha256": "c006a30f57fa3d3da7aac256630b8ada59a7af8a95fef632d81b30dc0ea85522",
+      "payload_sha256": "26f8a7ca4857bdd288ba67828a471294a0c414dc37618fb433b54fc292759dfa",
+      "schema_sha256": "e514bef1000d04037a8c8c45be33743a17a18ae5cbd5e5d2f1e37ee0042d0730",
+      "rendered_prompt_sha256": "c890ca670deeab9aa74a5e91c28463b3d39d88ec8d16c364421e4de2fc939a19",
+      "raw_response_sha256": "cc65d636a53f496315fecc3478b77869e1a38da950e57c9b4881d2dcc953685b",
+      "input_tokens": 1146,
+      "output_tokens": 30,
+      "provider_latency_ms": 2393.8257430000363,
+      "transport_elapsed_ms": 2728.055999999924,
+      "call_id": "fc-01M8DM0G0KF6A848EB32J6S6AV",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": false,
+      "schema_valid": true,
+      "input_parity": true
+    },
+    {
+      "request_id": "377fd5ec4191abd4cf49360a30586e05b5357df449fd9a929225ce2ccb88be26",
+      "seq": 80,
+      "query_id": "eb5ca8ea2badd35b95268864e1ebae6c23e014dac9b9270e4eecb9b76200e8b8",
+      "profile": "candidate_review",
+      "action": "conclude_candidate",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/377fd5ec4191abd4cf49360a30586e05b5357df449fd9a929225ce2ccb88be26.json",
+      "manifest_sha256": "1cf3599d1407fb250657023f2f5784b3c4007795d927b2508125fe6a824f2dd5",
+      "payload_sha256": "cc9abe58c9c864aa1d103fa26ecbc79813202d43e505de602b83028cd10b93a9",
+      "schema_sha256": "2c0c3a65e811e594df500f9000eae750852a031f2284b10976c2b249ec9b0829",
+      "rendered_prompt_sha256": "0a2a24c25667942890b6ebd43065e603bf77371fa69da45d72ec54d35d097016",
+      "raw_response_sha256": "67c046e70655ae8062e42ccb64cf877931f78e524ed4d9e284dc8faf698f1b17",
+      "input_tokens": 6024,
+      "output_tokens": 185,
+      "provider_latency_ms": 18296.518639999987,
+      "transport_elapsed_ms": 19848.1898,
+      "call_id": "fc-01M8DM0MFGAMFHFVF1EVJQVTP8",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": true,
+      "schema_valid": true,
+      "input_parity": true
+    },
+    {
+      "request_id": "41f84b3acf7114d04bbafe5ebcf67ece0a5b2ef55114e63300bc768c05fc6377",
+      "seq": 84,
+      "query_id": "eb5ca8ea2badd35b95268864e1ebae6c23e014dac9b9270e4eecb9b76200e8b8",
+      "profile": "candidate_list",
+      "action": "conclude_search_query",
+      "manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/41f84b3acf7114d04bbafe5ebcf67ece0a5b2ef55114e63300bc768c05fc6377.json",
+      "manifest_sha256": "f0e4671ef0c8e650d48d514b14cc7539dd8bcb65989a1457319d2f7bcfc6c7d9",
+      "payload_sha256": "d30f63796d26898f8aa8a986a65263326134de8136cb19439a14e64336e81bfa",
+      "schema_sha256": "b6078b031a5e52e06ed2a34b76ecb24bcc8b2d51b7e87b86670dd500802a4f32",
+      "rendered_prompt_sha256": "2c55f332269690e7ec5494bb838a2341d71d0e83cbdb8c5f87b19afddca6fb69",
+      "raw_response_sha256": "d9740f263d660181eb43a5dc1e7a8b62098352c33583da40fc058f5a2ee8d545",
+      "input_tokens": 1179,
+      "output_tokens": 63,
+      "provider_latency_ms": 4771.632187999956,
+      "transport_elapsed_ms": 5113.620099999935,
+      "call_id": "fc-01M8DM17458EKMDX2RX15Q1QZC",
+      "finish_reason": "stop",
+      "gpu": "NVIDIA L40S",
+      "nested_anyOf": false,
+      "schema_valid": true,
+      "input_parity": true
+    }
+  ],
+  "action_counts": {
+    "open_candidate_passages": 6,
+    "conclude_candidate": 6,
+    "conclude_search_query": 6
+  },
+  "profile_counts": {
+    "candidate_list": 12,
+    "candidate_review": 6
+  },
+  "decision_source_rows_verified": 63,
+  "decision_reason_at_240_chars": [
+    "Q58_041791",
+    "Q38_020605",
+    "Q56_024069",
+    "Q52_038636"
+  ],
+  "first_receipt_startup_seconds": 140.473644087,
+  "namespace_unchanged": true,
+  "code_binding_matches": true,
+  "new_provider_calls": 0,
+  "historical_namespaces_byte_unchanged": 5,
+  "semantic_acceptance": "not_established",
+  "full_290_authorized": false
+}

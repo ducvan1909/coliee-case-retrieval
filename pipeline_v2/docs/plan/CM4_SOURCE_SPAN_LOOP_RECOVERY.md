@@ -1,10 +1,10 @@
 # Đề xuất sửa vòng lặp chọn đoạn trong CM4
 
-Bản đề xuất ngày 22/11/2026 cho nhánh tìm kiếm từ nguyên văn A. Đọc cùng [kế hoạch khóa truy vấn A và kiểm định danh B](CM4_SOURCE_BOUND_SEARCH_IDENTITY.md).
+Bản đề xuất ngày 22/11/2026 cho nhánh tìm kiếm từ nguyên văn query case. Đọc cùng [kế hoạch khóa truy vấn query case và kiểm định danh candidate case](CM4_SOURCE_BOUND_SEARCH_IDENTITY.md).
 
 ## 1. Pilot mắc ở đâu
 
-Controller sau redeploy đã xử lý được request với cap 1.024 token. Pilot `021095.txt` dừng ở T029 khi model vẫn đang xét đoạn [1]. Host đã giao 929 byte từ đầu án. Model xét được 285 trong 927 byte của đoạn [1] qua hai lần chọn đúng span. Run có 29 request, 28 action thực thi và chưa chạy retrieval hay kiểm định danh B. [Nhật ký từng lượt](../../../cache/cm4-source-bound-cap1024-20261122-083057390/semantic_steps.md)
+Controller sau redeploy đã xử lý được request với cap 1.024 token. Pilot `021095.txt` dừng ở T029 khi model vẫn đang xét đoạn [1]. Host đã giao 929 byte từ đầu án. Model xét được 285 trong 927 byte của đoạn [1] qua hai lần chọn đúng span. Run có 29 request, 28 action thực thi và chưa chạy retrieval hay kiểm định danh candidate case. [Nhật ký từng lượt](../../../cache/cm4-source-bound-cap1024-20261122-083057390/semantic_steps.md)
 
 | Lượt | Điều đã xảy ra | Hệ quả |
 | --- | --- | --- |
@@ -34,14 +34,14 @@ Giữ một tool xét nguồn. Schema có nhánh riêng cho các mẫu tham số
 
 ## 3. Phục hồi khi quote lệch nguồn
 
-1. Giữ nguyên đường khớp literal và chuẩn hóa an toàn đang có. Khi có nhiều vị trí tương đương, model phải chọn một vị trí bằng ref. Byte và hash luôn lấy từ nguyên văn A.
+1. Giữ nguyên đường khớp literal và chuẩn hóa an toàn đang có. Khi có nhiều vị trí tương đương, model phải chọn một vị trí bằng ref. Byte và hash luôn lấy từ nguyên văn query case.
 2. Khi không khớp, giải thích ngắn và đưa ref có thể chọn ngay từ vùng liên quan. Với quote ngắn, ưu tiên các câu hoặc mục gần vị trí đang xét. Với quote dài, dùng vị trí mở đầu và các vùng câu liền kề để đưa vài gợi ý bounded. Nếu vẫn không tìm được gợi ý tốt, hiện các ref còn việc của vùng hiện tại thay cho danh sách rỗng.
 3. Nếu quote mất dấu ngoặc hoặc dùng `...` như T008/T020, host giữ phần đang làm ở trạng thái chờ và yêu cầu xác nhận ref nguyên văn. Không tự suy phần bị lược hoặc cấp permit từ một quote gần giống. Nếu cần ghép vài câu, chỉ cấp ref gộp thực sự liên tục hoặc cho model mở thêm raw để tự chọn.
 4. Sau một lỗi lặp y hệt trên cùng vùng, ưu tiên catalog phục hồi chỉ gồm chọn một ref đã cấp, đọc vùng phù hợp hoặc quay lại. Ghi lỗi để biết model đã thử gì. Cơ chế này cần một lượt mới khi có lỗi, còn lựa chọn ref đúng ngay từ đầu đi theo luồng bình thường.
 
 ## 4. Đếm tiến triển theo phần đã xét
 
-- LoopGuard đo **hợp các khoảng byte đã xét hợp lệ trên cùng A**, chia theo hash nguồn và paragraph. T021 phải tăng độ phủ từ 239 lên 285 byte dù số paragraph hoàn tất vẫn là 0. Gửi lại cùng span, gửi span nằm hoàn toàn trong phần đã xét hoặc chỉ đổi lời giải thích thì độ phủ không tăng.
+- LoopGuard đo **hợp các khoảng byte đã xét hợp lệ trên cùng query case**, chia theo hash nguồn và paragraph. T021 phải tăng độ phủ từ 239 lên 285 byte dù số paragraph hoàn tất vẫn là 0. Gửi lại cùng span, gửi span nằm hoàn toàn trong phần đã xét hoặc chỉ đổi lời giải thích thì độ phủ không tăng.
 - Tách các số liệu **raw đã nhận**, **span đã xét**, **permit đã cấp**, **search đã thực thi** và **paragraph đã hoàn tất**. Một permit hợp lệ có thể ghi nhận là tiến triển xét, còn lần thực thi ghi ở bộ đếm search. Phần citation hoặc lời dẫn chỉ làm ngữ cảnh không tự làm tăng độ phủ.
 - Thay thế hay sửa phạm vi phải giữ đúng trạng thái hiện hành và lịch sử. Để tránh reset vòng lặp bằng cách mở rồi rút lại cùng permit, LoopGuard chỉ coi byte chưa từng xét hợp lệ trong lượt chạy là tiến triển mới về độ phủ. Bộ đếm phần còn việc vẫn dùng quyết định hiện hành để mở lại span vừa được rút.
 - Draft thiếu ref, quote chưa xác nhận, hoặc đổi ref nhưng vẫn trỏ cùng byte đều không tăng độ phủ. Tiến triển điều hướng hay raw mới được giao tiếp tục ghi riêng để biết model còn đang tìm lối đi hay thực sự đã xử lý thêm nội dung.
@@ -50,7 +50,7 @@ Giữ một tool xét nguồn. Schema có nhánh riêng cho các mẫu tham số
 
 1. **Schema và catalog.** Sửa `engine.py` và `source_gate.py` để tách lỗi thiếu span và để ref còn việc xuất hiện ngay. Thêm lựa chọn xét phạm vi còn lại khi đã có manifest rõ. Kiểm schema thực tế gửi controller, lưu ý tương thích backend xgrammar đã từng lỗi ở `uniqueItems`.
 2. **Phục hồi quote.** Sửa `source_gate.py` và phần gợi ý trong `anchor_quote.py` nếu cần. Kiểm rằng gợi ý vẫn cần hành động xác nhận. Dùng nguyên văn thật từ `021095.txt` cho T008 và T020.
-3. **Tiến triển và đường đi tiếp.** Sửa `live.py` để đếm phần byte mới, kiểm catalog sau khi quay lại A và giữ lịch sử khi resume. Lấy đúng T003, T005, T021 và mẫu lặp T022 trong ledger cũ để replay ở namespace thử nghiệm.
+3. **Tiến triển và đường đi tiếp.** Sửa `live.py` để đếm phần byte mới, kiểm catalog sau khi quay lại query case và giữ lịch sử khi resume. Lấy đúng T003, T005, T021 và mẫu lặp T022 trong ledger cũ để replay ở namespace thử nghiệm.
 
 | Ca kiểm offline | Kết quả cần thấy |
 | --- | --- |
@@ -61,7 +61,7 @@ Giữ một tool xét nguồn. Schema có nhánh riêng cho các mẫu tham số
 | [2] có cả `1(a)` và `1(b)`, [18] có ý nhiều câu | Giữ khả năng xét một phần hoặc nhiều câu liên tục. Search nhận permit đã khóa, không nhận ý tự nhập tại lúc chạy. |
 | Vùng heading `Failure to Consider` | Heading đứng riêng vẫn không cấp permit. |
 
-Chỉ sau khi kiểm local đạt mới chuẩn bị một namespace live mới cho AG. Mốc đầu tiên là thoát khỏi [1] bằng quyết định có phạm vi rõ và đọc sang [2]. Sau đó kiểm luồng chạy tới search và lượt chốt định danh B. Báo số lượt đến các mốc, byte đã xét, số lỗi thiếu span hoặc quote, token và latency. Replay xác nhận đường thao tác hoạt động. Pilot live xác nhận model hiện tại có tự dùng được đường đó.
+Chỉ sau khi kiểm local đạt mới chuẩn bị một namespace live mới cho AG. Mốc đầu tiên là thoát khỏi [1] bằng quyết định có phạm vi rõ và đọc sang [2]. Sau đó kiểm luồng chạy tới search và lượt chốt định danh candidate case. Báo số lượt đến các mốc, byte đã xét, số lỗi thiếu span hoặc quote, token và latency. Replay xác nhận đường thao tác hoạt động. Pilot live xác nhận model hiện tại có tự dùng được đường đó.
 
 ## 6. Bản đã triển khai
 

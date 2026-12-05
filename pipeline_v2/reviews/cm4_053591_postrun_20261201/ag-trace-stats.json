@@ -1,0 +1,190 @@
+{
+  "first_at_utc": "2026-12-01T02:25:26.682494+00:00",
+  "last_at_utc": "2026-12-01T04:08:59.881223+00:00",
+  "first_startup_or_resume": {
+    "at_utc": "2026-12-01T02:25:26.682494+00:00",
+    "elapsed_seconds": 15.065
+  },
+  "run_finished": {
+    "at_utc": "2026-12-01T04:08:59.881223+00:00",
+    "elapsed_seconds": 6228.264
+  },
+  "event_counts": {
+    "stage_started": 1189,
+    "stage_finished": 1189,
+    "compile_cache": 397,
+    "controller_receipt": 397,
+    "progress_guard": 396,
+    "heartbeat": 322,
+    "progress_guard_checkpoint": 2,
+    "tool_input_rejected": 2,
+    "progress_warning": 1,
+    "run_finished": 1
+  },
+  "stage_elapsed_seconds": {
+    "compile_context": {
+      "count": 397,
+      "sum": 69.529,
+      "min": 0.044,
+      "p50": 0.116,
+      "max": 1.938,
+      "avg": 0.175
+    },
+    "controller_remote_wait": {
+      "count": 397,
+      "sum": 5696.472,
+      "min": 6.061,
+      "p50": 12.005,
+      "max": 255.496,
+      "avg": 14.349
+    },
+    "execute_action": {
+      "count": 395,
+      "sum": 45.388,
+      "min": 0.01,
+      "p50": 0.094,
+      "max": 0.563,
+      "avg": 0.115
+    }
+  },
+  "compile_cache_sums": {
+    "common_frame_builds": 397,
+    "hits": 126,
+    "misses": 1132,
+    "record_verifications": 201,
+    "source_opens": 1251
+  },
+  "controller_receipt_latency_ms": {
+    "count": 397,
+    "sum": 3651929.302,
+    "min": 2529.91,
+    "p50": 8131.972,
+    "max": 31684.345,
+    "avg": 9198.814
+  },
+  "controller_input_tokens": {
+    "count": 397,
+    "sum": 1788190,
+    "min": 1578,
+    "p50": 4305,
+    "max": 8012,
+    "avg": 4504.257
+  },
+  "controller_output_tokens": {
+    "count": 397,
+    "sum": 35028,
+    "min": 19,
+    "p50": 50,
+    "max": 340,
+    "avg": 88.232
+  },
+  "controller_pending_polls": {
+    "count": 397,
+    "sum": 13,
+    "min": 0,
+    "p50": 0,
+    "max": 8,
+    "avg": 0.033
+  },
+  "distinct_gpu_startup_seconds": [
+    143.292934692,
+    142.381724688
+  ],
+  "gpus": {
+    "NVIDIA L40S": 397
+  },
+  "models": {
+    "Qwen/Qwen3.6-27B-FP8": 397
+  },
+  "prompt_profiles": {
+    "source_survey": 38,
+    "permit_selection": 16,
+    "candidate_list": 178,
+    "candidate_review": 158,
+    "identity_only": 7
+  },
+  "warnings_or_stops_in_trace": [
+    {
+      "at_utc": "2026-12-01T03:56:03.579947+00:00",
+      "elapsed_seconds": 5451.962,
+      "event": "progress_guard",
+      "warning": true,
+      "stop": false,
+      "reason": null
+    },
+    {
+      "at_utc": "2026-12-01T03:56:03.582509+00:00",
+      "elapsed_seconds": 5451.965,
+      "event": "progress_warning",
+      "warning": true,
+      "stop": false,
+      "reason": null
+    }
+  ],
+  "stderr_total_lines": 441,
+  "stderr_non_pending_count": 427,
+  "stderr_non_pending_sample": [
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"be9441b3ca193576869ec001c5eda2239dd83701b4ad933eca83ce4416e7f2fa\", \"call_id\": \"fc-01M8QPQRYGC4KHACFK6BQAP4CM\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"72a789464d882f9deeea41549501dd47d850c1ec175d15236fa2fb894dccafd4\", \"call_id\": \"fc-01M8QPZJ3C7ZN530PDP3FV9CG2\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"95b38287c3e5ea3efc455b80350d2393ab79d1b184466e48315db3c941d2a75e\", \"call_id\": \"fc-01M8QQ03B6TGM29YFHEW4BYJ9E\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"e9037aaee290c755b62e9f4fa1fb224b0ea3c162b594db1b2a0cdd59505a8f13\", \"call_id\": \"fc-01M8QQ0MBMW8N1G73D98BRKB5Y\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"1607a6e14767b77458265669ce1296403238a2b332eec177a4608937e2ac64fb\", \"call_id\": \"fc-01M8QQ16PPXY50TBNW907QBSQ4\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"c24b8ac6478f3aa3ca4eb7dfd229157184d5b7f2259b7fc97513127b80c91d84\", \"call_id\": \"fc-01M8QQ1QG01EGM7TMPCXDV627H\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"b5fdd319bda64a2f65c4786944748825567954f001f30a6b1bd17b27c3527cfd\", \"call_id\": \"fc-01M8QQ28PMME93C6TKTFYZWMJH\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"0181685e40d6ce35e4e48baa94a237f8f50016c4e8cd24e7374d45be0656248d\", \"call_id\": \"fc-01M8QQ2TEVW890V3917EK1VDEN\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"293389e3cfc05205e61963b6f8ab23b107259174d6d2de8257b6109245c5cd98\", \"call_id\": \"fc-01M8QQ3BB8SAAD21G0MHGHQ0D1\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"832965461826f2a2921c618b8e5cf93650c2979ecbdf5e38418aa72bf725e785\", \"call_id\": \"fc-01M8QQ3WTVJ1CWS068PVQ6YETH\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"d374e7cfa90a146e9aa3266c0c1afc850f33eabdb716975685b90b53529f64ed\", \"call_id\": \"fc-01M8QQ4EYTSV0KTAFJ0S5C0BGK\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"c6474b9097e4b1f0fbc3966666e581a4b1153fa22f814ad52dd0ce16f04fb591\", \"call_id\": \"fc-01M8QQ50G1ZH65PHN8E9FJ7DT6\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"91eb9324d81cdc8f9940ac9e4a0f578181746736b290dcae58da56fe8cc67bef\", \"call_id\": \"fc-01M8QQ5PS1XP831YEZMJXGMGGM\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"f5ed1c8d4296f07be26135a91eef09bec728382897d021296130a302fe13f396\", \"call_id\": \"fc-01M8QQ6A6J2G5GAZPAQT9C2TSD\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"aff4c7ab763bcc0aecd3a0a8fc0ddb06a2c6b8c426ccc9e3e4e4dd2a0142e0a7\", \"call_id\": \"fc-01M8QQ76NEJT83MVPWZJA2QSRC\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"a33b740b67994cff758d4370b3680d4848e299b615eaa1ed6572997acecaa6ac\", \"call_id\": \"fc-01M8QQ7RB3VPQCANGDT7SX57DQ\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"685a7ea878ee2aebd4c869b87b47dfdde56fae5c8792f72d186fc08575981f76\", \"call_id\": \"fc-01M8QQ8D3511BSW8R537FA76SR\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"f752f3ad7fe91aab09d681cad1c8a465aa59f4c7abf2b55f93e03ab67aaf60ec\", \"call_id\": \"fc-01M8QQ91NEFN6CY2EBYKJHR2G8\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"684fefe8402cf6efffcb26283e8c528b4daa5bac1564ae5088c95eb6ae9a49c6\", \"call_id\": \"fc-01M8QQ9SK0YW9EXGJ1MYXVQYF6\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"74cdbee872e06243d80f35258ebe41d156691f5fd4549ff5766245c6e1659e1a\", \"call_id\": \"fc-01M8QQA5N1DEXS5RTMBM83FMD2\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"84b7223fa4705af249385d9ae2029536107a5138b822ee81d707365ed698d4a8\", \"call_id\": \"fc-01M8QQB13WMFPWNC3S343SGXHX\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"2f49762ad6e0beaac74d83d561618935bacdbf097c37d01040e821120df1eb12\", \"call_id\": \"fc-01M8QQBNTE5QK90NEB32J92YBS\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"58a2882c89fbd3bf78188cd2d7b5f80cf738e274e4bc29fcf2604dbf549d7b14\", \"call_id\": \"fc-01M8QQC790S855HFDDZVG0C1RC\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"0e741718bd2b110a07dfabccd65076283b4c476a2dcb079d89a70c3ff70f80aa\", \"call_id\": \"fc-01M8QQCR0YQNCX3D3WBENZFKWT\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"4a13bcf0b1e7aea9c25ce45891477b599c0918239211a66eb9e62e56ea922ec3\", \"call_id\": \"fc-01M8QQDRTXB9WK7R64YFNF3EQD\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"67c39b4beb527f52aa9f75371b499225599bc1984048d951066a831e1274ddec\", \"call_id\": \"fc-01M8QQEDVCCA1D5H9FBCE3YSXQ\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"6c67b14dd42d3b8862b6890fb72803de13cf06b8629baa783c076aa3e59105c3\", \"call_id\": \"fc-01M8QQF2T2FKV21FZ7H2N1C65G\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"f957ac2e227c5e9f8600f67359a399b13b60aa64c067a893a461aefa8db501d0\", \"call_id\": \"fc-01M8QQFMCB27QFJC5ES2Y0DHZM\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"f710c1a5188768c3803b0ee4aef94ddc796eaf730f91ff279ffbbf5a4478bdbc\", \"call_id\": \"fc-01M8QQG679TYF41BFYNPBJCK59\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"4576453d0977c93641b545cd6becc4e9647b05bb24bb22c7833756789d7581a2\", \"call_id\": \"fc-01M8QQGQW5ZENR2K40YTB20Y7P\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"7ed77b91b2d7f097f485fa24377c3a806c58a05340e91614218d29a3c800e790\", \"call_id\": \"fc-01M8QQHTX39BMMAS18ZSW30BCA\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"d3899b71613094ed84f7f64b69070fab2499a324e83d0b97c54133b457279cf0\", \"call_id\": \"fc-01M8QQJH887VTVPZXV350A4FX2\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"eb790ffcba4b5664e9cdbca5208df24c5ff3899efacc3cf9cc27093bf706fc82\", \"call_id\": \"fc-01M8QQKK5EERF9E3Q1XT1VSAKM\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"c4dba1f1116821aef93a0e2ca8ae5f4dd6f0aa622e25ae700eb85c7de8cd8b8f\", \"call_id\": \"fc-01M8QQMP6VY47GVGS2FAWYSCVK\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"989c0e3d42a244daec878ccf2785d026d79a0d742a25e2229b7d69b0f80b33a4\", \"call_id\": \"fc-01M8QQN8C9DASN0TFXYTFSXAVH\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"5932a96034dd34dd0a9b5ea23e22057aa1ae8666d4e9e737b2f710d70f1513a9\", \"call_id\": \"fc-01M8QQNSZV0VVJ8RPYPTD7HTC4\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"e361792c2a5cf833a28bf3c54347a58d33674f8cb8cf16ea02caba6e0a96f8fb\", \"call_id\": \"fc-01M8QQPGV994MF9MA7QENYVH0V\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"1c68baec30d0b5827b11a55caa919ca4b3e9bfc9312bd21a2363dc9e9ee0ae46\", \"call_id\": \"fc-01M8QQQ1X680K78DE22S5C40W3\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"embedding\", \"status\": \"waiting_for_result\", \"request_id\": \"ec5d8fbd98ac17e743d206525c6be9e3715d5661580e0caa08a5463336781088\", \"call_id\": \"fc-01M8QQQYR7VPH19YFG6W7NPXP4\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"embedding\", \"status\": \"waiting_for_result\", \"request_id\": \"851faf661fb3b9d50a6daf289fcd12ec52f74200c697bc64c0410bb61bb9cee7\", \"call_id\": \"fc-01M8QQR1WMDTRW0D1P5WX7HVGB\", \"elapsed_seconds\": 0.0}"
+  ],
+  "stderr_non_pending_tail": [
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"e5f4811e83134dd492b980041321a22a06f02f4e9a747f755f3b61de4b57b0e6\", \"call_id\": \"fc-01M8QWDKENJ4QANPW0CEQCEBZD\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"b82be94cf40bce4cc8af269aa10e23aa7ad119587be674b7819274de39cdbe3f\", \"call_id\": \"fc-01M8QWDV6C86KEG7CMGRBXKG2J\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"70eabe0a427e09998e9ede80d7536be0d05edee0c58451917c1e817861085c0f\", \"call_id\": \"fc-01M8QWEJDQND0Q5GSXJSDBGMT0\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"82623feccbc5140b3cf7f3eea1cb6f01d85fc6b69f1472dc0eed127b1e456ed5\", \"call_id\": \"fc-01M8QWET29K5SVF7QFPA570AWZ\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"266a524cf58f52f8f4b899070b1e862ad1e3347191d8ea064bb99dac9e8abf55\", \"call_id\": \"fc-01M8QWF0Z0TDXKAV4NA27F66Y0\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"36d262d31c5bf2191f96de0d4ed4d0082074d240eeac5a5fdc6af98567729a99\", \"call_id\": \"fc-01M8QWFKJ927WC90WRWC5V5C53\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"10c52d89954fd1c5de45e1f98e478750a10b117882b604767e989b65e01af2a8\", \"call_id\": \"fc-01M8QWFTTZR43R40WJQFNJ2ZKD\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"c98de2db1309b844a8733fb00872b378302151e7878d3224d7683f5ee4b01aea\", \"call_id\": \"fc-01M8QWGBM8TCWA8AW55H8172EG\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"b3e795d41c5915ca791f28374d94904321d38b50e5473a8efdefb64df37c2e7f\", \"call_id\": \"fc-01M8QWGK3TKWM377AKFAYPSV9S\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"0409c3d799392ec55c1af81b24d2f8d04707a778e4f8e4d778b7ad2927d63c25\", \"call_id\": \"fc-01M8QWH4CREPQ3AVJHGY8VVKHT\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"70d1ceb5ad44e91cb4404ae2b070c385df156dcec73b1be47b7ef6428f6947e9\", \"call_id\": \"fc-01M8QWHD1FBFCG2N2N0B8GPBQQ\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"433cd65acb76896a10363e025a7738663811ab7dff5ec73b671a1604645037db\", \"call_id\": \"fc-01M8QWJ0YXRAHS9J14AJHVT25C\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"0a2bd463d278df3e3ca68b588c0f099ce5c32c6163accbcae6089fb2652a3050\", \"call_id\": \"fc-01M8QWJ8E9FC9YXGT98SDY2MY9\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"13d74698625e570cedd41e66d90943186ecb141978fcdb06760dfeccc543eb59\", \"call_id\": \"fc-01M8QWJFSFFRHW6M00FZVH5RFP\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"777093ec17579b59c12d542f6cc3a305dd474b5132e6a2d4e78244cffb09b330\", \"call_id\": \"fc-01M8QWK34DF3MGHF289MP4GSFE\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"1b14ec749d6b8bf79ec979701e2b6fdcb2f0c2f51bb0b3aa0f139ac86ef48df3\", \"call_id\": \"fc-01M8QWKAFQ94QZ2ACEP3HHZPT6\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"d0438f1b8a15d9ebb33a1e5b2ed4bcde88dc13505c22e83338e78eb23527932b\", \"call_id\": \"fc-01M8QWKTTT68CX2YGHG8FY1JHF\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"f74479d50303b32f3be4c18622301af513790ee88f8ad3a35442d9f83d4cea13\", \"call_id\": \"fc-01M8QWM25QDZB79J5BHS6521FN\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"f1bf54a3c1de17b800d6c00903742cf7cc11bbf82703bcbe3794dbb50060d36d\", \"call_id\": \"fc-01M8QWMNY8MHJN6Q2PP341YGX6\", \"elapsed_seconds\": 0.0}",
+    "{\"component\": \"modal_controller\", \"status\": \"waiting_for_result\", \"request_id\": \"08892339267215675c2d49cbf35deeb9c01468ba2fc8a5d6864afe8f4e219b6d\", \"call_id\": \"fc-01M8QWN3VJH8CR0B8T79ZH57JQ\", \"elapsed_seconds\": 0.0}"
+  ]
+}

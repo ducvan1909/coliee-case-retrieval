@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "case": "success",
+      "status": "PASS_REAL_ENGINE",
+      "requests": 1,
+      "actions": 1,
+      "input_tokens": 3006,
+      "output_tokens": 20,
+      "same_call_resolves": 0,
+      "delta_restore": true,
+      "duplicate_recovery_noop": true
+    },
+    {
+      "case": "known_call_pending",
+      "status": "PASS_REAL_ENGINE",
+      "requests": 1,
+      "actions": 1,
+      "input_tokens": 3006,
+      "output_tokens": 20,
+      "same_call_resolves": 1,
+      "delta_restore": true,
+      "duplicate_recovery_noop": true
+    },
+    {
+      "case": "missing_call_id",
+      "status": "PASS_HELD_UNKNOWN_NO_RESEND",
+      "requests": 1,
+      "actions": 0
+    },
+    {
+      "case": "invalid_policy",
+      "status": "PASS_REAL_ENGINE",
+      "requests": 1,
+      "actions": 0,
+      "input_tokens": 3006,
+      "output_tokens": 20,
+      "same_call_resolves": 0,
+      "delta_restore": true,
+      "duplicate_recovery_noop": true
+    },
+    {
+      "case": "truncated",
+      "status": "PASS_REAL_ENGINE",
+      "requests": 1,
+      "actions": 0,
+      "input_tokens": 3006,
+      "output_tokens": 1024,
+      "same_call_resolves": 0,
+      "delta_restore": true,
+      "duplicate_recovery_noop": true
+    },
+    {
+      "case": "runtime_mismatch",
+      "status": "PASS_REAL_ENGINE",
+      "requests": 1,
+      "actions": 0,
+      "input_tokens": 3006,
+      "output_tokens": 20,
+      "same_call_resolves": 0,
+      "delta_restore": true,
+      "duplicate_recovery_noop": true
+    }
+  ],
+  "new_provider_calls": 0,
+  "network_connect_attempts": 0,
+  "actual_gen412_recovered": false,
+  "fixture": "synthetic source A, real Engine and frozen tokenizer; not legal quality",
+  "reviewer_recipe": "test_worker_restart: independent six-case integration"
+}

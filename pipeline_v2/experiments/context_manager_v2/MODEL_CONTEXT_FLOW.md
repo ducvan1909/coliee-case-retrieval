@@ -6,17 +6,17 @@
 
 ```mermaid
 flowchart TD
-    A[Đọc raw A và bản đồ] --> G{Nhu cầu truy nguồn?}
+    A[Đọc raw query case và bản đồ] --> G{Nhu cầu truy nguồn?}
     G -->|Thiếu ngữ cảnh| A
     G -->|Không cần trong span đã đọc| A
     G -->|Có, kể cả chưa có citation| S[Tạo một search query]
     S --> P[Survey cards qua các trang]
     P --> Q{Đã cấp hết cards?}
     Q -->|Chưa| P
-    Q -->|Rồi| R[Chọn ưu tiên và mở raw B]
+    Q -->|Rồi| R[Chọn ưu tiên và mở raw candidate case]
     R --> E{Đủ evidence?}
     E -->|Cần thêm| R
-    E -->|Có thể đánh giá| V[Assessment A với B]
+    E -->|Có thể đánh giá| V[Assessment query case với candidate case]
     E -->|Chưa giải quyết| U[Ghi rõ thiếu hoặc hoãn candidate]
     V --> C{Tiếp tục đọc query này?}
     U --> C
@@ -24,25 +24,25 @@ flowchart TD
     C -->|Dừng đọc sâu| F[Kết luận query và kê khai phần còn tồn]
     F --> N{Cần query khác?}
     N -->|Có| A
-    N -->|Không| Z[Kiểm điều kiện hoàn thành review A]
+    N -->|Không| Z[Kiểm điều kiện hoàn thành review query case]
     W[Loop warning trong log] --> O[AG quyết định tiếp tục hoặc STOP]
     O -->|STOP| I[Interrupted, giữ receipts và kết quả partial]
 ```
 
 | Bước | Tools có thể được cấp | Điều kiện / tác dụng |
 |---|---|---|
-| Đọc A | `expand_query_map`, `read_query_passages`, continuation/context được cấp | Map preview chưa là raw; giữ source refs/hash/byte spans |
-| Ghép vùng A đã đọc | `read_query_span` | Chọn host-issued span_ref liên tục qua các cửa sổ đã giao, không vượt payload budget; không tự đặt offsets hoặc lấp vùng chưa thấy |
+| Đọc query case | `expand_query_map`, `read_query_passages`, continuation/context được cấp | Map preview chưa là raw; giữ source refs/hash/byte spans |
+| Ghép vùng query case đã đọc | `read_query_span` | Chọn host-issued span_ref liên tục qua các cửa sổ đã giao, không vượt payload budget; không tự đặt offsets hoặc lấp vùng chưa thấy |
 | Xác định nhu cầu | `assess_source_need` | `search_needed` chọn mệnh đề; signal tùy chọn; partial được phép nếu đủ ngữ cảnh. `no_search_needed` không phủ phần chưa đọc |
 | Tìm | `search_cases_by_issue` | Dùng permit và issue; chỉ issue gửi retrieval. Không được thực thi khi query trước còn mở |
-| Survey | `show_context_page`, `prioritize_query_results`, đọc A/recovery phù hợp | Xem hết tập hits trước deep B. Priority chỉ là chọn đọc, không phải assessment |
+| Survey | `show_context_page`, `prioritize_query_results`, đọc query case/recovery phù hợp | Xem hết tập hits trước deep candidate case. Priority chỉ là chọn đọc, không phải assessment |
 | Đọc sâu | `open_retrieved_passage`, `read_case_passages`, `open_candidate_header`, các continuation/reload đang được cấp | Chỉ ứng viên đúng query/need. Có thể quay lại kết quả để đổi ưu tiên; không mở query khác |
-| Đánh giá | `assess_case_link`, `record_missing_evidence`, `defer_case_pair`, `report_review_blocker` | Raw A/B hợp lệ; unknown và thiếu evidence được giữ rõ. Hoãn không tự đóng query |
+| Đánh giá | `assess_case_link`, `record_missing_evidence`, `defer_case_pair`, `report_review_blocker` | Raw query case / candidate case hợp lệ; unknown và thiếu evidence được giữ rõ. Hoãn không tự đóng query |
 | Kết luận search query | `conclude_search_query` | Chỉ sau survey đủ; host kê khai not_read/unresolved. Cho partial conclusion để tìm tiếp phần thiếu |
 | Tìm lại cùng nhu cầu | `revisit_source_need` | Chỉ sau conclusion; query trùng trả kết luận cũ, query khác mở tập kết quả mới |
-| Hoàn tất án A | `finish_case_review` | Chỉ khi case-level policy cho phép; khác với kết luận một search query |
+| Hoàn tất query case | `finish_case_review` | Chỉ khi case-level policy cho phép; khác với kết luận một search query |
 
-V27: bước xác định/sửa/defer/resume/revisit nhu cầu chỉ được cấp khi không có query đang mở. Đọc thêm A vẫn được cấp theo nguồn, nhưng không tạo các permits mới chưa thể thực thi. Trong survey, xem `survey_position` và chọn `show_context_page` với `next_unseen`; previous vẫn cho quay lại có chủ đích, return results không tự reset về trang đầu. Assignment priority không đổi không được cấp; một tool descriptor dùng eligibility theo giá trị priority. Xem [kiểm v27](../../reviews/cm4_survey_focus_fix_v1/REPORT.md).
+V27: bước xác định/sửa/defer/resume/revisit nhu cầu chỉ được cấp khi không có query đang mở. Đọc thêm query case vẫn được cấp theo nguồn, nhưng không tạo các permits mới chưa thể thực thi. Trong survey, xem `survey_position` và chọn `show_context_page` với `next_unseen`; previous vẫn cho quay lại có chủ đích, return results không tự reset về trang đầu. Assignment priority không đổi không được cấp; một tool descriptor dùng eligibility theo giá trị priority. Xem [kiểm v27](../../reviews/cm4_survey_focus_fix_v1/REPORT.md).
 
 Tool lặp lại qua nhiều bước nếu đủ điều kiện; bảng không phải lịch cứng gọi một lần/tool. Schema/refs của đúng request là nguồn quyết định cuối. `prioritize_query_results` xử lý một nhóm refs hiển thị với lý do chung để output vẫn trong cap 512.
 

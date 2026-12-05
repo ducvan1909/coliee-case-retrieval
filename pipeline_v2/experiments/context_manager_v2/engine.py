@@ -23,12 +23,17 @@ from .read_options import focused_action, focused_read_key, next_unread_expansio
 from .query_options import CONTROLLER_OUTPUT_TOKEN_CAP, MapFirstQueryTools
 from .model_view import project, restore_action
 from .read_options import execute_candidate_header, execute_retrieved_passage, opened_lead_keys, retrieved_passages
-from .tool_repair import bind_repair, repair_feedback, visible_repair
-from . import source_gate, query_review, passage_review, candidate_navigation
+from .tool_repair import bind_repair, repair_feedback, visible_repair, apply_repair_fallback, guard_repair_fallback
+from . import source_gate, query_review, passage_review, candidate_navigation, survey_policy, survey_budget, citation_contract, source_boundaries, survey_priority, survey_need_priority, survey_packet
 from .runtime_snapshot import RuntimeSnapshot, StateView, runtime_operation
 from .payload_planning import CompileFrame, memoized_leaf, memoized_feedback, memoized_record
+from .prompt_profiles import MODEL_SURVEY_EVIDENCE_POLICY, PromptBudgetExceeded
 
-VERSION = 'cm4-query-review-v31'
+VERSION = 'cm4-query-review-v32'
+
+
+class SurveyReadUnfit(HarnessError):
+    """No source-bearing survey payload fits; do not pay for an empty retry."""
 ASSESSMENT_TOOLS = ('assess_case_link', 'review_conflicting_link')
 SPEAKER_SIDE_REFS = ('speaker_evidence_refs', 'quote_chain_refs', 'container_refs')
 EVIDENCE_CHOICES = (('identity_support_choice', 'identity_support_refs'), ('counterevidence_choice', 'counterevidence'))
@@ -40,9 +45,11 @@ CONTEXT_ACTIONS.add('group_source_needs')
 CONTEXT_ACTIONS.add('defer_case_pair')
 CONTEXT_ACTIONS |= {'report_review_blocker', 'prioritize_query_results', 'conclude_search_query', 'revisit_source_need', 'read_query_span'}
 CONTEXT_ACTIONS |= passage_review.ACTIONS
+CONTEXT_ACTIONS |= survey_policy.ACTIONS
 GATE_MUTATIONS = {'assess_source_need', 'assess_source_needs', 'defer_source_need', 'defer_approved_source_need',
                   'resume_approved_source_need', 'revisit_source_need', 'show_source_need_page', 'choose_source_span', 'revise_source_need'}
 GATE_MUTATIONS.add('group_source_needs')
+GATE_MUTATIONS |= survey_policy.ACTIONS
 BLOCKER_RECOVERY = {
     'missing_identity': ('open_candidate_header', 'read_more_context', 'record_missing_evidence', 'defer_case_pair'),
     'no_readable_text': ('reload_pair_evidence', 'continue_raw_evidence', 'read_more_context',
@@ -59,8 +66,8 @@ def code_binding():
     directory = Path(__file__).parent
     files = [directory / name for name in ('engine.py', 'evidence.py', 'tool_repair.py', 'assessment_options.py',
                                            'read_options.py', 'query_options.py', 'model_view.py', 'anchor_quote.py',
-                                           'source_gate.py', 'query_review.py', 'passage_review.py', 'runtime_snapshot.py', 'payload_planning.py',
-                                           'catalog_descriptor.py', 'prompt_profiles.py', 'candidate_navigation.py')]
+                                           'citation_contract.py', 'citation_navigation.py', 'source_gate.py', 'query_review.py', 'passage_review.py', 'evidence_packet.py', 'shared_query_source_context.py', 'runtime_snapshot.py', 'payload_planning.py',
+                                           'catalog_descriptor.py', 'prompt_profiles.py', 'candidate_navigation.py', 'survey_policy.py', 'survey_budget.py', 'source_boundaries.py', 'survey_priority.py', 'survey_need_priority.py', 'survey_packet.py')]
     files += [directory.parent / 'context_manager_v1' / 'core.py']
     root = directory.parents[2]
     result = base_binding(root)
@@ -107,15 +114,50 @@ class IntegratedHarness(policy.AdaptiveHarness):
                           or row['conclusion']['remaining_source_need'].strip()]
             final['unresolved_search_query_count'] = len(unresolved)
             final['unresolved_search_query_ids'] = unresolved
-            if reason == 'complete' and unresolved:
+            final['semantic_unresolved_search_query_count'] = len(unresolved)
+            final['semantic_unresolved_search_query_ids'] = unresolved
+            unfinished = [key for key, row in rows.items() if not query_review.workflow_complete(row)
+                          or not row.get('passage_review') and key in unresolved]
+            final['unfinished_search_query_count'] = len(unfinished)
+            final['unfinished_search_query_ids'] = unfinished
+            final['pending_candidate_pair_count'] = sum(len(query_review.workflow_pending(row)) for row in rows.values())
+            if reason == 'complete' and unfinished:
                 final['review_status'] = 'partial_with_unresolved_queries'
+        context = self.engine.context()
+        if survey_policy.enabled(context):
+            report = survey_policy.status(self.engine, context)
+            remaining = [key for key,row in context.get('source_gate', {}).items()
+                         if row['status'] in ('unresolved', 'deferred', 'search_deferred')]
+            final.update(source_survey=report, survey_scope=report['survey_scope'],
+                         unresolved_source_need_ids=remaining,
+                         approved_source_need_ids=[key for key,row in context.get('source_gate', {}).items() if row['status']=='approved'])
+            if reason == 'complete' and (report['survey_scope'] != 'full' or remaining or context.get('anchor_drafts')):
+                final['review_status'] = 'partial_source_survey'
         if reason == 'complete' and final.get('review_status', '').startswith('partial_'):
             # Preserve the validated selection, rather than invoking the base
             # harness's fallback path for a non-complete stop reason.
             final['stop_reason'] = 'partial'
+        if citation_contract.enabled(self.engine):
+            citation = citation_contract.reduce(context)
+            final.update(citation, prediction_assessment_ids=[], fallback=False)
+            final['semantic_review_status'] = ('insufficient_evidence' if citation['unresolved_citation_decisions']
+                                               else 'resolved')
+            final['workflow_complete'] = final['stop_reason'] == 'complete'
         return final
 
     def _validate_stop(self, state, args):
+        context = self.engine.context()
+        if survey_policy.enabled(context) and args.get('reason') == 'complete':
+            queries = query_review.queries(self.engine._events(), context)
+            require(survey_policy.can_finish(context, queries.values())
+                    and all(query_review.workflow_complete(query) for query in queries.values()),
+                    'Finish requires a survey closure and no approved unprocessed needs or active queries')
+        if citation_contract.enabled(self.engine):
+            reason = args.get('reason')
+            require(reason in ('complete', 'budget', 'no_progress', 'failure') and set(args) == {'reason'},
+                    'Citation completion derives prediction only from accepted citation decisions')
+            citation_contract.verify_sources(context, state.catalog, self.engine.store.verify)
+            return self._final(reason, 'controller_stop')
         final = super()._validate_stop(state, args)
         if final['stop_reason'] not in ('complete', 'partial') or final['prediction'] is None:
             return final
@@ -128,6 +170,35 @@ class IntegratedHarness(policy.AdaptiveHarness):
         final['prediction'] = sorted(set(final['prediction']) | selected)
         final['prediction_host_citation_matches'] = sorted(matches)
         return final
+
+    def _repair_final(self, state):
+        """Validate existing selection without claiming case completion."""
+        final = self._final('no_progress','repeated_tool_input_rejection')
+        if citation_contract.enabled(self.engine) or self.selector is None:
+            return final
+        try:
+            decision = self.selector(state.snapshot())
+            require(isinstance(decision,dict) and set(decision)=={'prediction','assessment_ids'},
+                    'Shared selector must return prediction and assessment_ids')
+            validated = self._validate_prediction(state, decision, require_current=False)
+            matches = self.engine.context().get('host_citation_matches',{})
+            for match in matches.values():
+                self.engine.citation_lookup.verify(match)
+            validated['prediction'] = sorted(set(validated['prediction'] or []) | {match['b']['case_id'] for match in matches.values()})
+            if matches:
+                validated['prediction_host_citation_matches'] = sorted(matches)
+        except HarnessError:
+            final['selection_validation_failed'] = True
+            return final
+        validated.update(stop_reason='no_progress',stop_detail='repeated_tool_input_rejection',
+                         review_status='partial_tool_input_rejection',fallback=False)
+        return validated
+
+    def _stop(self, db, state, reason, detail):
+        if reason == 'no_progress' and detail == 'repeated_tool_input_rejection':
+            self._write(db,state,'run_stopped',final=self._repair_final(state))
+            return
+        return super()._stop(db,state,reason,detail)
 
     def _reuse_hybrid_search(self, state, action, actions, outcomes):
         """Locate a committed paid result with the same effective retrieval input."""
@@ -197,7 +268,7 @@ class IntegratedHarness(policy.AdaptiveHarness):
                 finally:
                     self._executing_action_id = previous
             def execute_search(bound):
-                lookup = getattr(self.engine, 'citation_lookup', None)
+                lookup = None if citation_contract.enabled(self.engine) else getattr(self.engine, 'citation_lookup', None)
                 if lookup is not None:
                     with measure('citation_lookup'):
                         match = lookup.match(bound['_m6_need'])
@@ -467,11 +538,61 @@ class Engine:
                  config=None, initial_observation=None, query_excerpt=None,
                  hybrid_search=None, counter_binding=None, page_size=5, execution_mode='offline', run_binding=None,
                  gate_enabled=False, selector=None, selector_fingerprint=None, loop_guard_mode=None,
-                 dual_search=None, embedding_profile=None, input_policy=None, deterministic_candidate_paging=False):
+                 dual_search=None, embedding_profile=None, input_policy=None, deterministic_candidate_paging=False,
+                 survey_completion_policy='full_coverage', decision_contract=citation_contract.LEGACY,
+                 source_query_contract=source_gate.BOUND_VERSION,
+                 survey_read_order='source_order', survey_pack_mode='single_v1',
+                 survey_boundary_policy='legacy_v1', survey_priority_group_size=3, survey_max_primary_windows=2,
+                 controller_budget=None, query_source_context_policy="legacy"):
         from pipeline_v2.m6 import AdaptiveConfig
         require(execution_mode in ('offline', 'live'), 'Invalid execution mode')
+        from . import shared_query_source_context
+        require(query_source_context_policy in ("legacy", shared_query_source_context.POLICY), "Unknown query source context policy")
+        self.query_source_context_policy = query_source_context_policy
         self.execution_mode = execution_mode
+        self.source_query_contract = source_gate.validate_query_contract(source_query_contract)
+        require(source_query_contract != source_gate.QUERY_CONTRACT
+                or survey_completion_policy == survey_policy.POLICY,
+                'One-way source contract requires model_controlled_v1')
+        require(source_query_contract == source_gate.BOUND_VERSION or gate_enabled and dual_search is not None,
+                'Retrieval-query contract requires source-bound passage review')
+        require(input_policy is None or getattr(input_policy,'source_query_contract',source_gate.BOUND_VERSION)==source_query_contract,
+                'Input policy and source-query contract differ')
+        require(source_query_contract != source_gate.QUERY_CONTRACT or input_policy is None
+                or getattr(input_policy,'survey_completion_policy',None) == survey_completion_policy,
+                'Input policy and one-way survey completion policy differ')
+        require(survey_read_order in survey_priority.MODES, 'Unknown survey read order')
+        require(survey_pack_mode in ('single_v1','multi_span_v1'), 'Unknown survey pack mode')
+        require(survey_boundary_policy in ('legacy_v1','sentence_v1'), 'Unknown survey boundary policy')
+        require(type(survey_priority_group_size) is int and 1 <= survey_priority_group_size <= 3, 'Invalid survey priority group size')
+        require(type(survey_max_primary_windows) is int and 1 <= survey_max_primary_windows <= 3, 'Invalid survey primary window limit')
+        require(survey_completion_policy == survey_policy.POLICY or (
+            survey_read_order == 'source_order' and survey_pack_mode == 'single_v1'
+            and survey_boundary_policy == 'legacy_v1'
+            and survey_priority_group_size == 3 and survey_max_primary_windows == 2),
+            'New survey reading options require model_controlled_v1')
+        self.survey_read_order = survey_read_order
+        self.survey_pack_mode = survey_pack_mode
+        self.survey_boundary_policy = ('sentence_v1' if survey_read_order != 'source_order' or survey_pack_mode != 'single_v1' else survey_boundary_policy)
+        self.survey_priority_group_size = survey_priority_group_size
+        self.survey_max_primary_windows = survey_max_primary_windows
+        self._source_boundary_cache = {}
+        self._survey_priority_index = None
+        self._survey_need_index = None
+
+        require(decision_contract in citation_contract.CONTRACTS, 'Unknown decision contract')
+        require(decision_contract == citation_contract.LEGACY or gate_enabled and dual_search is not None,
+                'Citation contract requires source-bound passage review')
+        self._decision_contract = decision_contract
+        self._citation_prompt_version = getattr(input_policy,'citation_prompt_version','citation_v1')
+        require(self._citation_prompt_version in ('citation_v1','citation_v2'), 'Unknown citation prompt version')
+        require(self._citation_prompt_version == 'citation_v1' or decision_contract == citation_contract.VERSION,
+                'Citation-v2 prompt requires the citation decision contract')
         self.gate_enabled = gate_enabled
+        require(survey_completion_policy in ('full_coverage', survey_policy.POLICY), 'Unknown survey completion policy')
+        require(survey_completion_policy == 'full_coverage' or (gate_enabled and dual_search is not None),
+                'Model-controlled survey requires source-bound passage review')
+        self.survey_completion_policy = survey_completion_policy
         self.dual_search = dual_search
         self.input_policy = input_policy
         self.deterministic_candidate_paging = bool(deterministic_candidate_paging)
@@ -489,7 +610,7 @@ class Engine:
         self.store = EvidenceStore(raw_reader)
         self.counter_binding = counter_binding
         self.harness = IntegratedHarness(directory, engine=self, identity=identity,
-            budget=Budget(2**60, 2**60, 2**60, 8500, CONTROLLER_OUTPUT_TOKEN_CAP, None, 0), m3_tools=tools,
+            budget=controller_budget or Budget(2**60, 2**60, 2**60, 8500, CONTROLLER_OUTPUT_TOKEN_CAP, None, 0), m3_tools=tools,
             transport=NoInferenceTransport(count_tokens), config=config or AdaptiveConfig(),
             initial_observation=initial_observation, query_excerpt=query_excerpt, hybrid_search=hybrid_search,
             selector=selector, selector_fingerprint=selector_fingerprint)
@@ -502,8 +623,25 @@ class Engine:
                                      'source_gate': source_gate.VERSION if gate_enabled else None,
                                      'provider_execution': 'forbidden_offline' if execution_mode == 'offline' else 'live_user_or_AG',
                                      'run_binding': run_binding,
+                                     **({'query_source_context_policy': query_source_context_policy} if query_source_context_policy != 'legacy' else {}),
+                                     **({'decision_contract': decision_contract} if decision_contract != citation_contract.LEGACY else {}),
+                                     **({'citation_schema_policy':citation_contract.NATIVE_SCHEMA_POLICY,
+                                         'citation_prompt_version':self.citation_prompt_version}
+                                        if decision_contract == citation_contract.VERSION else {}),
+                                     **({'survey_completion_policy': survey_completion_policy,
+                                         'survey_read_budget_policy': (input_policy.evidence_policy if input_policy is not None
+                                                                       else 'full_planner_fit_v1')}
+                                        if survey_completion_policy != 'full_coverage' else {}),
                                      **({'input_policy': input_policy.fingerprint} if input_policy is not None else {}),
+                                     **({'source_query_contract':source_query_contract} if source_query_contract != source_gate.BOUND_VERSION else {}),
                                      **({'deterministic_candidate_paging': True} if deterministic_candidate_paging else {})}
+        if (self.survey_read_order != 'source_order' or self.survey_pack_mode != 'single_v1'
+                or self.survey_boundary_policy != 'legacy_v1'):
+            self.harness.config['cm23']['survey_runtime'] = {
+                'read_order':self.survey_read_order, 'pack_mode':self.survey_pack_mode,
+                'boundary_policy':self.survey_boundary_policy, 'group_size':self.survey_priority_group_size,
+                'max_primary_windows':self.survey_max_primary_windows,
+                'rules':fingerprint([source_boundaries.VERSION,survey_priority.VERSION,survey_need_priority.VERSION,survey_packet.VERSION])}
         self._observed_excerpts = []
         for name, tool in list(self.harness.tools.items()):
             def observe(args, tool=tool):
@@ -518,8 +656,30 @@ class Engine:
             state = self._state(db)
             self.harness._start(db, state)
 
+    @property
+    def decision_contract(self):
+        return self._decision_contract
+
+    @property
+    def citation_prompt_version(self):
+        return self._citation_prompt_version
+
     def _events(self, db=None):
         return self._runtime.sync(db).events
+
+    def canonical_citation_query_summary(self, context, query, model_reason):
+        """Summarize locked labels; no new legal judgment or inference."""
+        decisions=context.get('candidate_conclusions',{}).get(query['query_id'],{})
+        ids=list(dict.fromkeys(query['candidate_ids']))
+        final={case:decisions[case]for case in ids
+               if decisions.get(case,{}).get('status')=='final'}
+        counts={label:sum(row.get('citation_relation')==label for row in final.values())
+                for label in citation_contract.RELATIONS}
+        return {'query_id':query['query_id'],'relation_counts':counts,
+                'selected':[case for case in ids if final.get(case,{}).get('citation_relation')=='cites_B'],
+                'unresolved':[case for case in ids if final.get(case,{}).get('citation_relation')=='unresolved'],
+                'pending':[case for case in ids if case not in final],
+                'scope':'This query only; finalized unresolved remains insufficient evidence.'}
 
     def events(self):
         return deepcopy(list(self._events()))
@@ -536,6 +696,10 @@ class Engine:
 
     def context(self):
         context = deepcopy(self._runtime.sync().context)
+        if self.survey_completion_policy == survey_policy.POLICY:
+            context.setdefault('survey', survey_policy.initial())
+            if survey_policy.one_way(self):
+                context['survey'].setdefault('source_query_contract', self.source_query_contract)
         self._sync_missing(context)
         return context
 
@@ -587,6 +751,8 @@ class Engine:
             need = args.get('_m6_need', {})
             gate_ref = need.get('source_gate_ref')
             if gate_ref:
+                if survey_policy.enabled(context) and status == 'success':
+                    survey_policy.consume(context, gate_ref, need['source_need_id'])
                 decision = context['source_gate'][gate_ref]
                 decision.update(status='searched', need_id=need['source_need_id'])
                 context.setdefault('source_gate_searches', {})[need['source_need_id']] = deepcopy(decision)
@@ -633,7 +799,7 @@ class Engine:
             return
         observation = (fields.get('result') or {}).get('observation', {})
         if name == 'search_corpus' and (match := observation.get('host_citation_match')):
-            require(getattr(self, 'citation_lookup', None) is not None, 'Host citation selection is disabled')
+            require(not citation_contract.enabled(self) and getattr(self, 'citation_lookup', None) is not None, 'Host citation selection is disabled')
             query_id, case = fields['action_id'], match['b']['case_id']
             need_id = args['_m6_need']['source_need_id']
             context.setdefault('host_citation_matches', {})[query_id] = deepcopy(match)
@@ -641,7 +807,7 @@ class Engine:
                 'decision': 'select', 'disposition': 'confirmed_identity', 'status': 'final',
                 'selection_origin': 'host_exact_citation', 'action_id': query_id, 'query_id': query_id,
                 'need_id': need_id, 'a_refs': [match['a']['ref']], 'identity_refs': [match['b']['ref']],
-                'reason': 'The approved A citation matches the self-identified decision B.'}}
+                'reason': 'The approved query case citation matches the self-identified candidate case.'}}
             context.setdefault('query_conclusions', {})[query_id] = {
                 'outcome': 'resolved', 'reason': 'Exact self-citation matched a unique corpus decision.',
                 'remaining_source_need': '', 'unresolved_reason': '', 'candidate_ids': [case],
@@ -919,7 +1085,7 @@ class Engine:
                 rows.append(part)
                 seen_cases.add(record['case_id'])
             coverage.append(spans)
-            # At most one A and one B window per current working view.
+            # At most one query case and one candidate case window per current working view.
             if context['candidate_id'] and len({r['case_id'] for r in rows}) == 2:
                 break
         if context['mode'] == 'assessment' and (header := progress.get('candidate_header')):
@@ -948,9 +1114,12 @@ class Engine:
 
     @staticmethod
     def _branch(name, properties):
+        # Decoder constraints and prompt descriptors are edited independently.
+        # Own the entire subtree: copying only the outer object still aliases
+        # nested fields and can apply a remove/rename twice during catalog build.
         return {'type': 'object', 'additionalProperties': False, 'required': ['action', 'args'],
                 'properties': {'action': {'const': name}, 'args': {'type': 'object', 'additionalProperties': False,
-                'properties': properties, 'required': list(properties)}}}
+                'properties': deepcopy(properties), 'required': list(properties)}}}
 
     @staticmethod
     def _speaker_supported_refs(payload, refs, quoted):
@@ -1132,6 +1301,8 @@ class Engine:
 
     @timed('catalog_and_schema')
     def _catalog(self, payload, state, context, coverage):
+        if source_gate.is_query_contract(self.source_query_contract):
+            payload['m6']['source_query_contract'] = self.source_query_contract
         lead_cursor = self._progress(context).get('lead_source_continuation')
         lead_can_continue = any(option['binding'] == lead_cursor for option in payload['m6']['expansions'].values())
         lead_waiting, revisit_lead = self._lead_review_status(context, coverage, lead_can_continue)
@@ -1142,7 +1313,9 @@ class Engine:
         tools, schema, citations, pairs = policy.catalog(payload)
         finish_tool = next(tool for tool in tools if tool['name'] == 'finish_case_review')
         if self.gate_enabled:
-            finish_tool['description'] = 'End evidence collection. The prediction uses the cases you assessed as supported.'
+            finish_tool['description'] = ('End review with accepted citation edges; pending and unresolved remain explicit.'
+                                          if citation_contract.enabled(self) else
+                                          'End evidence collection. The prediction uses the cases you assessed as supported.')
         finish_branch = next(branch for branch in schema['anyOf']
                              if branch['properties']['action']['const'] == 'finish_case_review')
         for params in (finish_tool['parameters'], finish_branch['properties']['args']):
@@ -1208,6 +1381,10 @@ class Engine:
                 for hit in operation['hits'] if hit['case_id'] in state.candidates)
             pending_pair_keys = state.pending_assessments.keys()
             accepted_pairs = (retrieved_pairs.keys() & state.active_assessments.keys()) - pending_pair_keys
+            if citation_contract.enabled(self):
+                accepted_pairs = {(row['need_id'], row['candidate_id'])
+                                  for row in citation_contract.decisions(context)}
+                pending_pair_keys = set()
             unreviewed_pairs = [pair for pair in retrieved_pairs
                                 if pair not in accepted_pairs and pair not in pending_pair_keys
                                 and pair not in deferred_keys]
@@ -1221,7 +1398,8 @@ class Engine:
             unfinished = set(unread) | {case for _, case in [*pending_pairs, *deferred_keys]}
             payload['last_action_feedback']['review_progress'] = {
                 'retrieved_candidates': len(state.candidates),
-                'accepted_candidates': len({case for _, case in state.active_assessments} - unfinished),
+                'accepted_candidates': len(({case for _, case in accepted_pairs}
+                    if citation_contract.enabled(self) else {case for _, case in state.active_assessments}) - unfinished),
                 'retrieval_only_candidates': len(unread), 'retrieval_only_examples': unread[:3],
                 'retrieved_pairs': len(retrieved_pairs), 'accepted_pairs': len(accepted_pairs),
                 'unreviewed_pairs': len(unreviewed_pairs),
@@ -1648,6 +1826,9 @@ class Engine:
             schema = self._gate_catalog(payload, state, context, schema, handles)
             schema = self._query_review_catalog(payload, state, context, schema, handles)
             schema = self._current_tool_catalog(payload, schema)
+            if survey_policy.enabled(context):
+                schema = survey_policy.catalog(self, state, context, payload, schema, handles)
+        schema = apply_repair_fallback(self._events(),payload,schema,context)
         payload['m6']['schema_fingerprint'] = fingerprint(schema if self.gate_enabled else policy.catalog(payload)[1])
         return schema, handles
 
@@ -1815,7 +1996,7 @@ class Engine:
             payload['m6']['candidates'] = {}
             payload['m6']['retrieved_passages'] = {}
             payload['m6']['cm_page']['candidates'] = []
-            # Source expansions in query-reading mode must belong to A.
+            # Source expansions in query-reading mode must belong to the query case.
             keep_expansions = {ref: option for ref, option in payload['m6']['expansions'].items()
                                if option.get('description', {}).get('case_id') == self.harness.identity.query_id}
             payload['m6']['expansions'] = keep_expansions
@@ -1825,10 +2006,11 @@ class Engine:
                 for branch in branches:
                     if branch['properties']['action']['const'] == 'read_more_context':
                         branch['properties']['args']['properties']['context_ref']['enum'] = list(keep_expansions)
-            # Continuations may only show A until the current review need is authorized.
+            # Continuations may only show the query case until the current review need is authorized.
+            projected_rows = {row['ref']: row for row in payload.get('excerpts', [])}
             allowed_continuations = [ref for ref, target in handles.items()
                                      if target['kind'] == 'continuation'
-                                     and state.catalog[target['ref']]['case_id'] == self.harness.identity.query_id]
+                                     and (projected_rows.get(target['ref']) or state.catalog.get(target['ref'], {})).get('case_id') == self.harness.identity.query_id]
             if not allowed_continuations:
                 remove.add('continue_raw_evidence')
             else:
@@ -1844,8 +2026,8 @@ class Engine:
                           'parameters': {'type': 'object', 'additionalProperties': False,
                                          'properties': properties, 'required': list(properties)}})
 
-        adjacent_spans = {} if context.get('_checking_query_span') else source_gate.span_options(state, payload)
-        if self.dual_search is not None and not context.get('_checking_query_span'):
+        adjacent_spans = {} if context.get('_checking_query_span') or survey_policy.enabled(context) else source_gate.span_options(state, payload)
+        if self.dual_search is not None and not context.get('_checking_query_span') and not survey_policy.enabled(context):
             # Small source-bound routes to received text with unfinished work.
             frame = getattr(self, '_compile_memo', None)
             settled_key = ('settled', fingerprint(context.get('source_gate', {})))
@@ -1919,6 +2101,11 @@ class Engine:
                                          'items': {'type': 'string', 'enum': list(visible_queue)}},
                     'reason': {'type': 'string', 'minLength': 8, 'maxLength': 240}},
                     'Confirm these spans cite the same decision using their source details. Keep separate quotations with different authorities separate. The first need supplies the main search span.')
+                if source_gate.is_query_contract(self.source_query_contract):
+                    for target in (branches[-1]['properties']['args'],tools[-1]['parameters']):
+                        target['properties'].pop('reason')
+                        target['properties']['retrieval_query']=source_gate.query_schema(self.source_query_contract)
+                        target['required']=[key for key in target['required']if key!='reason']+['retrieval_query']
         permits = source_gate.visible_permits(payload, context)
         if surveying and not ready:
             permits = {}
@@ -1942,17 +2129,22 @@ class Engine:
                 payload['m6']['settled_source_spans'] = [span for (digest,_),spans in source_gate._settled_spans(context).items()
                                                         if digest==self.harness.identity.query_source_hash for span in spans]
             payload['m6']['source_gate_proposition_refs'] = [ref for ref, row in segments.items() if row.get('proposition_selectable', True)]
+            payload['m6']['failed_selector_bindings'] = {
+                row['selector_resolution']['input_binding']:row['selector_resolution']['status']
+                for row in context.get('source_gate',{}).values()
+                if row.get('selector_resolution',{}).get('status') in ('not_found','ambiguous')
+                and row.get('selector_resolution',{}).get('input_binding')}
             description = ('Choose exactly one offered source ref or literal quote for search_needed or no_search_needed. '
                            'remaining_visible refs settle only their listed remaining ranges with no_search_needed. '
                            'Use need_more_context to read more. Typed supports do not settle their text.')
             if bound:
                 repair = visible_repair(self._events()) or {}
-                quote_recovery = repair.get('code') == 'source_span_required' or any(
-                    row['status'] == 'unresolved' and row.get('requested_args', {}).get('proposition_quote')
-                    and row['paragraph_handle'] in {p['paragraph_handle'] for p in payload['m6']['a_paragraphs'].values()}
-                    for row in context.get('source_gate', {}).values())
+                # Semantic uncertainty after a bound quote is not selector failure.
+                # Keep independent quote targets available; duplicate requests are
+                # guarded by target/evidence binding at validation time.
+                quote_recovery = repair.get('code') == 'source_span_required'
                 first_tool = len(tools)
-                for fields, required in source_gate.bound_assessment_variants(paragraphs, segments):
+                for fields, required in source_gate.bound_assessment_variants(paragraphs, segments, self.source_query_contract):
                     if quote_recovery and 'proposition_quote' in fields:
                         continue
                     add('assess_source_need', fields, description)
@@ -1973,6 +2165,8 @@ class Engine:
                         'required':[key for key in properties if key not in ('proposition_ref','proposition_quote','signal_ref',
                                                                           'sufficient_for_search','missing_context','a_supports')],
                         'additionalProperties':False}}]
+                    if source_gate.is_query_contract(self.source_query_contract):
+                        tools[first_tool]['parameters'] = {'anyOf':[deepcopy(entry['parameters']) for entry in entries]}
             else:
                 add('assess_source_need', source_gate.assessment_properties(paragraphs, segments),
                     'Decide whether the visible query span needs a source. Select proposition_ref for search_needed.')
@@ -1988,7 +2182,7 @@ class Engine:
                           if key in ('proposition_ref', 'signal_ref') else spec)
                     for key, spec in prompt['properties'].items()}
         if surveying and paragraphs and context['stage'] != 'reading' and not can_search and self.dual_search is not None:
-            variants = source_gate.bound_assessment_variants(paragraphs, segments)
+            variants = source_gate.bound_assessment_variants(paragraphs, segments, self.source_query_contract)
             if quote_recovery:
                 variants = [(fields, required) for fields, required in variants if 'proposition_quote' not in fields]
             item_schemas = [{'type': 'object', 'properties': fields, 'required': required,
@@ -1996,7 +2190,7 @@ class Engine:
             add('assess_source_needs', {'items': {'type': 'array', 'minItems': 1,
                                                 'maxItems': context.get('batch_item_limit', 3),
                                                 'items': {'anyOf': item_schemas}}},
-                'Screen one to three distinct visible source spans. Search decisions are queued until A survey completes.')
+                'Screen one to three distinct visible source spans. Search decisions are queued until query case survey completes.')
         if can_search:
             properties = {
                 'source_need_ref': {'type': 'string', 'enum': list(permits)},
@@ -2035,8 +2229,17 @@ class Engine:
                     break
             if choices:
                 payload['m6']['source_span_choices']=choices
-                add('choose_source_span',{'choice_ref':{'type':'string','enum':list(choices)}},
-                    'Confirm an exact canonical source suggestion for the saved decision; an approximate quote alone never authorizes retrieval.')
+                description='Confirm an exact canonical source suggestion for the saved decision; an approximate quote alone never authorizes retrieval.'
+                if source_gate.is_query_contract(self.source_query_contract):
+                    for positive in (True,False):
+                        offered=[ref for ref in choices if (context['source_gate'][handles[ref]['draft_ref']]['requested_args']['decision']=='search_needed')==positive]
+                        if offered:
+                            fields={'choice_ref':{'type':'string','enum':offered}}
+                            if positive:
+                                fields['retrieval_query']=source_gate.query_schema(self.source_query_contract)
+                            add('choose_source_span',fields,description+(' Write retrieval_query for the confirmed exact span in this action.' if positive else ''))
+                else:
+                    add('choose_source_span',{'choice_ref':{'type':'string','enum':list(choices)}},description)
             raw=self.store.raw_reader(self.harness.identity.query_id)
             context_options={}
             for key,draft in list(context.get('source_gate',{}).items())[-3:]:
@@ -2057,7 +2260,7 @@ class Engine:
             if context_options:
                 payload['m6']['source_context_options']=context_options
                 add('read_source_context',{'context_ref':{'type':'string','enum':list(context_options)}},
-                    'Read bounded literal A context around a pending source span. The saved decision and typed supports remain a draft; reading does not settle additional text.')
+                    'Read bounded literal query case context around a pending source span. The saved decision and typed supports remain a draft; reading does not settle additional text.')
         if query_review.active(self._events(), context) is None and self.dual_search is None:
             searched = source_gate.visible_permits(payload, context, status='searched')
             if searched:
@@ -2118,7 +2321,9 @@ class Engine:
                     'View another bounded page of unresolved source questions without changing the current '
                     'query region, candidate, evidence, or reading focus.')
             payload['m6']['unresolved_source_needs'] = {
-                key: {'paragraph_handle': deferrable[key]['paragraph_handle'], 'reason': deferrable[key]['reason'],
+                key: {'paragraph_handle': deferrable[key]['paragraph_handle'],
+                      'reason': deferrable[key].get('reason',deferrable[key].get('validation_message','Unresolved source span.')),
+                      **({'retrieval_query':deferrable[key]['retrieval_query']} if 'retrieval_query' in deferrable[key] else {}),
                       'validation_message': deferrable[key].get('validation_message')} for key in page_keys}
             payload['m6']['unresolved_source_need_page'] = {
                 'total': len(eligible), 'offset': start, 'count': len(page_keys),
@@ -2134,7 +2339,9 @@ class Engine:
         for tool in tools:
             if tool['name'] == 'finish_case_review':
                 tool['parameters']['properties']['reason']['enum'] = ['complete_policy']
-                tool['when'] = 'Use when the review is complete. The prediction uses the active supported assessments.'
+                tool['when'] = ('Finish with the union of accepted citation edges, preserving unresolved sources.'
+                                if citation_contract.enabled(self) else
+                                'Use when the review is complete. The prediction uses the active supported assessments.')
         for branch in branches:
             if branch['properties']['action']['const'] == 'finish_case_review':
                 branch['properties']['args']['properties']['reason']['enum'] = ['complete_policy']
@@ -2242,13 +2449,32 @@ class Engine:
         return deepcopy(preview)
 
     def _verify_gate_mutation(self, name, context):
+        if survey_policy.enabled(context) and survey_policy.one_way(self):
+            require(name != 'resume_source_survey', 'One-way survey cannot be reopened')
+            if name in survey_policy.MUTATIONS and (context['survey']['phase'] != 'survey'
+                    or context['survey'].get('closures')):
+                require(name in ('read_survey_region', 'show_survey_page', 'show_source_need_details',
+                                 'defer_approved_source_need', 'resume_approved_source_need'),
+                        'One-way survey locks source decisions after closure')
+        if survey_policy.enabled(context) and name in survey_policy.MUTATIONS:
+            if name not in ('resume_source_survey', 'read_survey_region', 'show_survey_page', 'show_source_need_details'):
+                require(context['survey']['phase'] == 'survey' or name in ('defer_approved_source_need',)
+                        or survey_policy.one_way(self) and name == 'resume_approved_source_need',
+                        'Return to survey before changing source decisions')
         if self.gate_enabled and name in GATE_MUTATIONS:
             require(query_review.active(self._events(), context) is None,
                     'Conclude the active search query before changing source screening decisions')
 
     def _verify_search_permit(self, action, context):
-        if getattr(self, 'survey_first', False):
-            require(source_gate.survey_ready(context, self.harness.query_paragraphs), 'Finish surveying A before retrieval')
+        if survey_policy.enabled(context):
+            need = action['args'].get('_m6_need', {})
+            entry = survey_policy.permit(context, need.get('source_gate_ref'))
+            require(entry is not None and need.get('survey_closure_id') == context['survey'].get('completion'),
+                    'Search requires the current unconsumed survey closure permit')
+            require(survey_policy.current_closure(context)['embedding_binding'] == survey_policy.embedding_binding(self),
+                    'Embedding profile changed after the survey closure')
+        elif getattr(self, 'survey_first', False):
+            require(source_gate.survey_ready(context, self.harness.query_paragraphs), 'Finish surveying query case before retrieval')
         require(action['action'] == 'search_corpus', 'Source gate disallows ungated identity retrieval')
         require(query_review.active(self._events(), context) is None, 'Conclude the active search query before another retrieval')
         need = action['args'].get('_m6_need', {})
@@ -2269,6 +2495,13 @@ class Engine:
                     'Retrieval query text differs from the locked canonical source')
             require(self._embedding_query_budget(expected)['accepted'],
                     'Approved source query exceeds the pinned embedding token/EOS cap')
+            if source_gate.is_query_contract(self.source_query_contract):
+                from pipeline_v2.experiments.cm4_modal_runtime.retrieval_policy import need_branches,QUERY_SOURCE_POLICY
+                require(need.get('source_query_contract')==self.source_query_contract
+                        and need.get('retrieval_policy')==QUERY_SOURCE_POLICY,
+                        'Search lost the retrieval-query contract')
+                require(all(self._embedding_query_budget(text)['accepted'] for _,text in need_branches(need,expected)),
+                        'Approved retrieval query exceeds pinned embedding cap')
         self.harness.m3.verify_source(self.harness.identity.query_id, decision['source_hash'])
 
     def _embedding_query_budget(self, text):
@@ -2299,19 +2532,76 @@ class Engine:
         frame = getattr(self, '_compile_memo', None)
         base = frame.base if frame is not None else {
             'query_id': self.harness.identity.query_id, 'query_source_hash': self.harness.identity.query_source_hash,
-            'max_output_tokens': CONTROLLER_OUTPUT_TOKEN_CAP, 'query_delivery': 'continuation',
+            'max_output_tokens': self.harness.budget.max_output_tokens, 'query_delivery': 'continuation',
             'observation_omitted': True, 'observation_scope': 'full_observation_omitted_bounded_feedback_included',
             'candidate_count': len(state.candidates), 'active_assessment_count': len(state.active_assessments)}
-        return {**base, 'excerpts': rows, 'current_payload_source_refs': [r['ref'] for r in rows],
+        payload = {**base, 'excerpts': rows, 'current_payload_source_refs': [r['ref'] for r in rows],
                 'pending_source_count': sum(bool(c['pending']) for c in coverage),
                 'last_action_feedback': feedback, 'cm_coverage': coverage}
+        return payload
+
+    def _project_model_view(self, payload, schema):
+        if getattr(getattr(self, 'input_policy', None), 'compact_v2', False):
+            return project(payload, schema, compact_v2=True)
+        return project(payload, schema)
 
     def _pack_payload(self, payload, schema):
         with measure('project_wire_payload'):
-            wire, wire_schema, aliases = project(payload, schema)
+            wire, wire_schema, aliases = self._project_model_view(payload, schema)
         with measure('serialize_wire_payload'):
             body = encode(wire)
         return wire, self.harness._count(body), wire_schema, aliases
+
+    def _fit_review_payload(self, payload, schema):
+        """One exact model representation for both review preflight and admission.
+
+        The operation memo key binds all literal inputs, policy and budget. It
+        never hashes the ledger/catalog and is not reused across operations.
+        """
+        policy = getattr(self, 'input_policy', None)
+        budget = self.harness.budget
+        memo = getattr(self, '_compile_memo', None)
+        transport = getattr(policy, 'transport', None)
+        context_cap = getattr(transport, 'max_context_tokens', None)
+        if context_cap is None and transport is not None and type(transport).__module__ == 'pipeline_v2.agent_harness.modal_qwen':
+            from pipeline_v2.agent_harness.modal_qwen import MAX_CONTEXT_TOKENS
+            context_cap = MAX_CONTEXT_TOKENS
+        key = ('review-exact-fit', fingerprint(payload), fingerprint(schema),
+               getattr(policy, 'fingerprint', None), self.counter_binding,
+               getattr(policy, 'catalog_profile', None), getattr(policy, 'instruction_profile', None),
+               sha256(getattr(policy, '_registry_bytes', b'')).hexdigest(),
+               getattr(transport, '_instructions', None),
+               getattr(transport, 'tokenizer_fingerprint', None),
+               getattr(transport, 'prompt_fingerprint', None),
+               budget.max_payload_tokens, budget.max_output_tokens, context_cap)
+        def build():
+            with measure('review_project'):
+                wire, wire_schema, aliases = self._project_model_view(payload, schema)
+            spec = None
+            if policy is not None:
+                try:
+                    with measure('review_exact_count'):
+                        wire, tokens, spec = policy.prepare(wire, wire_schema,
+                            max_payload_tokens=budget.max_payload_tokens)
+                except PromptBudgetExceeded as exc:
+                    return {'unfit': str(exc)}
+                if context_cap is not None and tokens + budget.max_output_tokens > context_cap:
+                    return {'unfit': 'Review input plus output exceeds model context cap'}
+            else:
+                with measure('review_exact_count'):
+                    tokens = self.harness._count(encode(wire))
+            if tokens > budget.max_payload_tokens:
+                return {'unfit': 'Review packet exceeds input budget'}
+            return wire, wire_schema, aliases, tokens, spec
+        result = memo.get_or_build(key, build) if memo is not None else build()
+        if isinstance(result, dict) and 'unfit' in result:
+            raise PromptBudgetExceeded(result['unfit'])
+        return result
+
+    def _fit_review_packet(self, state, context, query, packet):
+        """Preflight the actual identity phase, not canonical/raw packet JSON."""
+        payload, schema, _, _ = passage_review._identity_view(self, state, context, query, packet)
+        return self._fit_review_payload(payload, schema)
 
     @memoized_record
     def _combined_query_record(self, state, target):
@@ -2340,8 +2630,14 @@ class Engine:
                       else source_record(self.harness.m3.read_leaf(context['query_leaf_region']).excerpts[0]))
         self.store.verify(record)
         span = record['span_bytes']
-        rows = [record]
-        coverage = [{'requested': span, 'offered': span, 'pending': None, 'canonical_ref': record['ref']}]
+        windows = context.get('survey_packet_windows') or []
+        rows = ([survey_policy.record(self, item['offered_span']) for item in windows]
+                if windows else [record])
+        for support in context.get('survey_context_spans',[]):
+            extra=survey_policy.record(self,support)
+            if extra['ref'] not in {r['ref'] for r in rows}:rows.append(extra)
+        coverage = [{'requested': item['span_bytes'], 'offered': item['span_bytes'], 'pending': None,
+                     'canonical_ref': item['ref']} for item in rows]
         feedback = self._feedback(context)
         repair = feedback.get('tool_repair')
         if repair:
@@ -2357,9 +2653,35 @@ class Engine:
                     'cm_context': {key: context[key] for key in ('need_id', 'candidate_id', 'stage', 'mode')},
                     'cm_page': {'total': 0, 'offset': 0, 'count': 0, 'candidates': []}}
         payload['m6'] = dispatch
+        if survey_policy.enabled(context) and context.get('survey_read'):
+            dispatch['survey_read'] = deepcopy(context['survey_read'])
+            coverage[0]['requested'] = list(context['survey_read']['requested_span'])
+            coverage[0]['pending'] = (context['survey_read']['pending_spans'][0]
+                                      if context['survey_read']['pending_spans'] else None)
+        if windows:
+            dispatch['survey_read_batch'] = {'version':survey_packet.VERSION,'windows':deepcopy(windows)}
+            for row,item in zip(coverage,windows):
+                row['requested']=list(item['requested_span'])
+                row['pending']=(item['pending_spans'][0] if item.get('pending_spans') else None)
+        if getattr(self,'survey_boundary_policy','legacy_v1') == 'sentence_v1':
+            boundary = self._boundary_index()
+            dispatch['source_boundary_policy'] = source_boundaries.VERSION
+            dispatch['source_segment_spans'] = {ref:[list(v) for v in boundary.segment_spans(*p['span_bytes'])]
+                                               for ref,p in dispatch['a_paragraphs'].items()}
+            dispatch['source_window_boundaries'] = [{**boundary.flags(*row['span_bytes'],
+                next((p['span_bytes'] for p in self.harness.query_paragraphs
+                      if p['span_bytes'][0] <= row['span_bytes'][0] < p['span_bytes'][1]),row['span_bytes'])),
+                'source_ref':row['ref'],'span_bytes':row['span_bytes']} for row in rows]
+            draft=context.get('survey',{}).get('long_sentence_draft')
+            if draft:
+                dispatch['long_sentence_draft']={k:deepcopy(v) for k,v in draft.items()
+                    if k in ('scope','cursor','note','pending_conditions','attribution','source_refs','revision')}
+
         # Navigation at this reading step does not project evidence from other pairs.
         projected_context = {**context, 'pair_pins': {}, 'pair_targets': {}, 'pair_progress': {}}
         schema, handles = self._catalog(payload, state, projected_context, coverage)
+        if context.get('survey_minimal_catalog'):
+            payload, schema = survey_budget.minimal_source_packet(payload, schema)
         if progress_warning is not None:
             feedback['progress_warning'] = deepcopy(progress_warning)
         packed, tokens, wire_schema, aliases = self._pack_payload(payload, schema)
@@ -2405,10 +2727,505 @@ class Engine:
         packed, tokens, wire_schema, aliases = self._pack_payload(payload, schema)
         return packed, wire_schema, handles, [], tokens, [], dispatch, aliases
 
+    def _next_model_survey_read(self, state, context, progress_warning):
+        if context['survey']['phase'] != 'survey' or context['stage'] != 'ready':
+            return None
+        receipt = state.last_receipt or {}
+        if receipt.get('cm_tool_repair') or receipt.get('cm_batch_length_recovery') or context.get('active_anchor_draft'):
+            return None
+        pending = survey_policy.pending_intervals(context, self.harness.query_paragraphs,
+            self.harness.identity.query_source_hash)
+        if context['mode'] == 'query_span':
+            current = context['query_span_record']['span_bytes']
+            if survey_policy.intersection(pending, current):
+                return None
+            if any(row['status'] == 'unresolved' and survey_policy.intersection([row['visible_span_bytes']], current)
+                   for row in context.get('source_gate', {}).values()):
+                return None
+        elif context['mode'] not in ('query', 'query_leaf'):
+            return None
+        if not pending:
+            return None
+        # Compaction belongs to the current packet, not to all future regions.
+        context={**context,'survey_minimal_catalog':False}
+        ordered, diagnostic = self._ordered_survey_work(context,pending)
+        first=ordered[0]; start,end=first['span_bytes']
+        paragraph=next(row for row in self.harness.query_paragraphs
+                       if row['span_bytes'][0] <= start < row['span_bytes'][1])
+        end=min(end,paragraph['span_bytes'][1])
+        raw=self.store.raw_reader(self.harness.identity.query_id)
+        if getattr(self,'survey_boundary_policy','legacy_v1') == 'sentence_v1':
+            end=self._boundary_index().window_end(start,end)
+        else:
+            end=min(end,start+1024)
+            while end<len(raw) and raw[end]&0xc0==0x80:end-=1
+        view,packet=self._fit_model_survey_read(state,context,[start,end],progress_warning,
+            logical_scope=[start,paragraph['span_bytes'][1]],origin='automatic')
+        if view.get('survey_deferred_for_fit'):
+            updated={**context,**view}
+            redirects=context.get('_survey_fit_redirects',0)
+            if redirects<4 and survey_policy.pending_intervals(updated,self.harness.query_paragraphs,
+                                                               self.harness.identity.query_source_hash):
+                updated['_survey_fit_redirects']=redirects+1
+                following=self._next_model_survey_read(state,updated,progress_warning)
+                if following is not None:
+                    return following
+            return view,packet
+        view['survey_priority_diagnostic']=diagnostic
+        if (getattr(self,'survey_pack_mode','single_v1')=='multi_span_v1'
+                and view['survey_read']['offered_span'][1]==paragraph['span_bytes'][1]
+                and not context.get('batch_item_limit') and not context.get('survey',{}).get('long_sentence_draft')):
+            windows=[deepcopy(view['survey_read'])]
+            for follower in survey_packet.eligible_followers(ordered,first,mode=getattr(self,'survey_read_order','source_order'),
+                    max_windows=self.survey_max_primary_windows):
+                a,b=follower['span_bytes']
+                unit=next(p for p in self.harness.query_paragraphs if p['span_bytes'][0]<=a<p['span_bytes'][1])
+                b=min(b,unit['span_bytes'][1]); stop=self._boundary_index().window_end(a,b)
+                if stop!=b:break
+                window={'source_hash':self.harness.identity.query_source_hash,'logical_scope':[a,b],
+                    'requested_span':[a,b],'offered_span':[a,b],'pending_spans':[],'origin':'automatic'}
+                tentative={**context,**view,'survey_packet_windows':[*windows,window]}
+                candidate=self._query_leaf_payload(state,tentative,progress_warning)
+                if not self._survey_packet_fits(candidate):break
+                windows.append(window)
+                view['survey_packet_windows']=deepcopy(windows)
+                view['survey_packet_pending']=deepcopy(windows)
+                # Leaf builders and prepared packets use different historical
+                # tuple layouts. Preserve the admission layout here as in fit.
+                p,s,h,r,t,c,d,a=candidate
+                packet=(p,s,h,r,c,t,d,a)
+        return view,packet
+
+    def _boundary_index(self):
+        raw=self.store.raw_reader(self.harness.identity.query_id)
+        digest=sha256(raw).hexdigest()
+        require(digest==self.harness.identity.query_source_hash,'Survey boundary source changed')
+        cache=getattr(self,'_source_boundary_cache',None)
+        if cache is None:self._source_boundary_cache=cache={}
+        if digest not in cache:
+            cache[digest]=source_boundaries.BoundaryIndex(raw)
+            cache[digest].paragraph_ends={v for p in self.harness.query_paragraphs for v in p['span_bytes']}
+        return cache[digest]
+
+    def _ordered_survey_work(self,context,pending):
+        raw=self.store.raw_reader(self.harness.identity.query_id)
+        if getattr(self,'_survey_priority_index',None) is None:
+            self._survey_priority_index=survey_priority.PriorityIndex(raw,self.harness.query_paragraphs,
+                group_size=getattr(self,'survey_priority_group_size',3))
+        index=self._survey_priority_index
+        require(index.source_hash==self.harness.identity.query_source_hash,'Survey priority source changed')
+        mode=getattr(self,'survey_read_order','source_order'); relevance={};binding=None
+        if mode in ('mechanical_need_observe_v1','mechanical_need_local_v1'):
+            if getattr(self,'_survey_need_index',None) is None:self._survey_need_index=survey_need_priority.NeedIndex(raw,index.units)
+            relevance,binding=self._survey_need_index.relevance(context,index.source_hash)
+        ordered=index.order(pending,mode=mode,relevance=relevance)
+        local=index.order(pending,mode='mechanical_need_local_v1',relevance=relevance)
+        diagnostic={'mode':mode,'rules_fingerprint':index.rules_fingerprint,'query_binding':binding,
+            'pending_count':len(ordered),'selected':deepcopy(ordered[0]),'local_proposed':deepcopy(local[0])}
+        return ordered,diagnostic
+
+    def _survey_packet_fits(self,packet):
+        payload,schema,_,_,tokens,*_=packet
+        cap=self._source_input_cap()
+        if self.input_policy is not None:
+            try:_,tokens,_=self.input_policy.prepare(payload,schema,max_payload_tokens=cap)
+            except PromptBudgetExceeded:return False
+        return tokens<=cap
+
+    def _source_input_cap(self):
+        from pipeline_v2.agent_harness.modal_qwen import MAX_CONTEXT_TOKENS
+        cap=min(self.harness.budget.max_payload_tokens,
+                MAX_CONTEXT_TOKENS-self.harness.budget.max_output_tokens)
+        require(cap>0,'Survey output reservation leaves no input context')
+        return cap
+
+    def _resume_survey_packet(self,state,context,warning):
+        windows=context.get('survey_packet_pending') or context.get('survey_packet_windows') or []
+        if not windows:return None
+        pending=survey_policy.pending_intervals(context,self.harness.query_paragraphs,self.harness.identity.query_source_hash)
+        remaining=[]
+        for window in windows:
+            for gap in survey_policy.intersection(pending,window['logical_scope']):
+                remaining.append((window,gap))
+        if not remaining:
+            return {'survey_packet_windows':[],'survey_packet_pending':[],
+                    'mode':'query','query_span_record':None,'survey_read':{}},None
+        window,gap=remaining[0]
+        end=self._boundary_index().window_end(gap[0],gap[1])
+        view,packet=self._fit_model_survey_read(state,context,[gap[0],end],warning,
+            logical_scope=window['logical_scope'],origin=window.get('origin','automatic'))
+        view['survey_packet_pending']=deepcopy(windows)
+        return view,packet
+
+    def _model_survey_no_work_payload(self,state,context):
+        """Intentional browser-only view after explicit skips or settled work."""
+        payload=self._payload_base(state,[],[],self._feedback(context))
+        backend=self.harness.hybrid_search
+        dispatch={**asdict(self.harness.adaptive_config),'a_paragraphs':{},
+            'hybrid_budget_remaining':backend.remaining() if backend is not None else None,
+            'search_completed':self._runtime.has_search_results,
+            'candidates':{},'expansions':{},'reloads':{},'review_candidates':{},'review_count':0,
+            'query_targets':{},'citation_search_pages':{},
+            'cm_context':{key:context[key] for key in ('need_id','candidate_id','stage','mode')},
+            'cm_page':{'total':0,'offset':0,'count':0,'candidates':[]}}
+        payload['m6']=dispatch
+        projected={**context,'pair_pins':{},'pair_targets':{},'pair_progress':{}}
+        schema,handles=self._catalog(payload,state,projected,[])
+        payload['last_action_feedback']['survey_navigation_only']='No unskipped unsettled automatic source work remains. Read an offered hidden region or explicitly complete the survey; skipped text remains unassessed.'
+        packed,tokens,schema,aliases=self._pack_payload(payload,schema)
+        if self.input_policy is not None:
+            try:
+                _,tokens,_=self.input_policy.prepare(packed,schema,max_payload_tokens=self.harness.budget.max_payload_tokens)
+            except PromptBudgetExceeded:
+                tokens=self.harness.budget.max_payload_tokens+1
+        if tokens>self.harness.budget.max_payload_tokens:
+            raise SurveyReadUnfit('Survey navigation catalog cannot fit its input budget')
+        return packed,schema,handles,[],[],tokens,dispatch,aliases
+
+    def _fit_model_survey_read(self, state, context, requested, progress_warning=None, *, logical_scope=None, origin='explicit', context_request=None, _minimum_sentence_probe=False):
+        """Fit verified original UTF-8 text, preserving every omitted tail byte.
+
+        The model-controlled policy uses the frozen rendered prompt as its fit
+        oracle. Offline fixtures without a renderer retain conservative fitting.
+        """
+        raw = self.store.raw_reader(self.harness.identity.query_id)
+        survey_policy.record(self, requested)  # full requested range/source check
+        start, requested_end = requested
+        end = requested_end
+        rendered_fit = self.input_policy is not None
+        bounded_fit = bool(getattr(self.input_policy, 'bounded_survey', False))
+        sentence_fit = getattr(self,'survey_boundary_policy','legacy_v1') == 'sentence_v1'
+        input_cap=self._source_input_cap() if sentence_fit else self.harness.budget.max_payload_tokens
+        boundary=self._boundary_index() if sentence_fit else None
+        sentence_candidates=boundary.ends(start,requested_end) if sentence_fit else []
+        if sentence_fit and requested_end in boundary.paragraph_ends:
+            sentence_candidates=sorted(set([requested_end,*sentence_candidates]),reverse=True)
+        candidates = (iter(survey_budget.sparse_ends(sentence_candidates)) if sentence_fit else
+            iter(survey_budget.prefix_ends(raw,start,requested_end,logical_scope=logical_scope or requested)) if bounded_fit else None)
+        fragment_mode=False
+        if candidates is not None:
+            end = next(candidates, start)
+        if rendered_fit:
+            require(self.input_policy.evidence_policy == MODEL_SURVEY_EVIDENCE_POLICY,
+                    'Model-controlled source fitting requires its matching input policy')
+        if sentence_fit and end<=start:
+            if _minimum_sentence_probe:
+                return None
+            candidates=self._fragment_candidates(boundary,start,requested_end)
+            end=next(candidates,start);fragment_mode=True
+        while end > start:
+            record = survey_policy.record(self, [start, end])
+            read = {'source_hash': self.harness.identity.query_source_hash,
+                    'logical_scope':list(logical_scope or requested), 'origin':origin,
+                    'budget_policy': MODEL_SURVEY_EVIDENCE_POLICY if rendered_fit else 'full_planner_fit_v1',
+                    'requested_span': list(requested), 'offered_span': [start, end],
+                    'pending_spans': [[end, requested_end]] if end < requested_end else []}
+            view = {'mode': 'query_span', 'query_span_record': record, 'survey_read': read,
+                    'survey':deepcopy(context['survey']),
+                    'survey_minimal_catalog':bool(context.get('survey_minimal_catalog')),
+                    'survey_read_request': None, 'survey_packet_windows': [], 'offset': 0, 'back': [], 'revision': context['revision'] + 1}
+            if sentence_fit:
+                view['survey_deferred_for_fit']=False
+                scope=logical_scope or requested
+                canonical=next((p['span_bytes'] for p in self.harness.query_paragraphs
+                                if p['span_bytes'][0]<=start<p['span_bytes'][1]),scope)
+                lead=boundary.lead_in_span(start,canonical[0])
+                if lead:
+                    # A verified literal lead-in replaces raw overlap when both
+                    # would repeat prefix text. No semantic attribution follows.
+                    view['survey_context_spans']=[lead]
+            if context.get('survey_minimal_catalog'):
+                view['survey_minimal_catalog']=True
+            if sentence_fit:
+                read.update(boundary.flags(start,end,logical_scope or requested))
+                if read['missing_prefix'] or read['missing_suffix']:
+                    draft=deepcopy(view['survey'].get('long_sentence_draft',{}))
+                    scope=list(logical_scope or requested)
+                    sentence_scope=[max([scope[0],*[v for v in boundary.sentences if scope[0]<=v<=start]]),
+                        min([scope[1],*[v for v in boundary.sentences if end<=v<=scope[1]]])]
+                    if draft.get('scope')!=sentence_scope:
+                        draft={'scope':sentence_scope,'revision':0,'source_refs':[],
+                               'note':'','pending_conditions':[],'attribution':'unknown'}
+                    # Offered cursor is not received: committed only by the explicit continuation action.
+                    draft['offered_cursor']=end
+                    draft['source_hash']=self.harness.identity.query_source_hash
+                    view['survey']['long_sentence_draft']=draft
+                elif view['survey'].get('long_sentence_draft',{}).get('scope')!=list(logical_scope or requested):
+                    view['survey'].pop('long_sentence_draft',None)
+            if context_request:
+                request = next(row for row in view['survey']['context_requests'] if row['request_id'] == context_request)
+                request.update(status='offered',offered_span=[start,end])
+            projected = {**context, **view}
+            payload, schema, handles, rows, tokens, coverage, dispatch, aliases = self._query_leaf_payload(
+                state, projected, progress_warning)
+            if rendered_fit:
+                try:
+                    _, tokens, _ = self.input_policy.prepare(payload, schema,
+                        max_payload_tokens=input_cap)
+                except PromptBudgetExceeded:
+                    tokens = input_cap + 1
+            if tokens <= input_cap:
+                return view, (payload, schema, handles, rows, coverage, tokens, dispatch, aliases)
+            if candidates is not None:
+                end = next(candidates,start)
+                if sentence_fit and end<=start and not fragment_mode:
+                    if _minimum_sentence_probe:
+                        return None
+                    # Optional navigation metadata must not force a split of a
+                    # sentence which fits with the bounded control catalog.
+                    if not context.get('survey_minimal_catalog'):
+                        minimum=self._fit_model_survey_read(state,
+                            {**context,'survey_minimal_catalog':True},requested,progress_warning,
+                            logical_scope=logical_scope,origin=origin,context_request=context_request,
+                            _minimum_sentence_probe=True)
+                        if minimum is not None:
+                            return minimum
+                    candidates=self._fragment_candidates(boundary,start,requested_end)
+                    fragment_mode=True;end=next(candidates,start)
+                continue
+            next_end = start + (end-start)//2
+            while next_end > start and raw[next_end] & 0xc0 == 0x80:
+                next_end -= 1
+            if next_end == start:
+                # A multibyte first character can be larger than the halved
+                # prefix. Try that one codepoint once before reporting unfit.
+                next_end = start + 1
+                while next_end < requested_end and raw[next_end] & 0xc0 == 0x80:
+                    next_end += 1
+            if next_end >= end:
+                break
+            end = next_end
+        if _minimum_sentence_probe:
+            return None
+        if sentence_fit and not context.get('survey_minimal_catalog'):
+            return self._fit_model_survey_read(state,{**context,'survey_minimal_catalog':True},requested,
+                progress_warning,logical_scope=logical_scope,origin=origin,context_request=context_request)
+        if sentence_fit:
+            return self._defer_unfit_source(state,context,logical_scope or requested,progress_warning)
+        raise SurveyReadUnfit('No nonempty source interval fits the survey context budget')
+
+    def _defer_unfit_source(self,state,context,scope,warning):
+        """Atomic source content cannot fit: retain unresolved and keep working.
+
+        The projection is committed only by normal request admission; preview
+        remains pure. This never counts the parked bytes as received/assessed.
+        """
+        survey=deepcopy(context['survey'])
+        digest=self.harness.identity.query_source_hash
+        parks=survey.setdefault('deferred_regions',[])
+        if not any(r.get('source_hash')==digest and r['span_bytes']==list(scope) for r in parks):
+            parks.append({'source_hash':digest,'span_bytes':list(scope),
+                          'reason':'atomic_source_unit_exceeds_input_budget',
+                          'draft':deepcopy(survey.get('long_sentence_draft',{})),
+                          'host_observed_unfit':True})
+        survey.pop('long_sentence_draft',None)
+        for request in survey.get('context_requests',[]):
+            if request['status'] in ('pending','offered') and survey_policy.intersection([request['paragraph_scope']],scope):
+                request.update(status='blocked',blocker='parked_unresolved_atomic_input_unfit')
+        view={'survey':survey,'mode':'query','stage':'ready','query_span_record':None,
+              'survey_read':{},'survey_read_request':None,'survey_packet_windows':[],
+              'survey_context_spans':[],'survey_deferred_for_fit':True,'offset':0,'back':[]}
+        projected={**context,**view}
+        packet=self._model_survey_no_work_payload(state,projected)
+        payload,schema,handles,rows,coverage,tokens,dispatch,aliases=packet
+        payload['last_action_feedback']['survey_navigation_only']=(
+            'An atomic source unit cannot fit without cutting a word or protected citation. '
+            'It remains parked/unassessed; continue other work or explicitly revisit. This is not no_search_needed.')
+        # This packet is already projected. V2 must retain its original alias
+        # map and source structure when only literal feedback changes.
+        if getattr(self.input_policy,'compact_v2',False):
+            tokens=self.harness._count(encode(payload))
+        else:
+            payload,tokens,schema,aliases=self._pack_payload(payload,schema)
+        if self.input_policy is not None:
+            try:_,tokens,_=self.input_policy.prepare(payload,schema,max_payload_tokens=self._source_input_cap())
+            except PromptBudgetExceeded as exc:raise SurveyReadUnfit('Minimum source controls cannot fit configured budget') from exc
+        if tokens>self._source_input_cap():
+            raise SurveyReadUnfit('Minimum source controls cannot fit configured budget')
+        return view,(payload,schema,handles,rows,coverage,tokens,dispatch,aliases)
+
+    @staticmethod
+    def _fragment_candidates(boundary,start,end):
+        clauses=[v for v in boundary.clauses if start<v<=end]
+        clause_set=set(clauses)
+        words=[v for v in boundary.words if start<v<=end and v not in clause_set]
+        yield from survey_budget.sparse_ends(clauses)
+        yield from survey_budget.sparse_ends(words)
+
+    def _context_request_read(self, state, context, progress_warning):
+        if context['survey']['phase'] != 'survey':
+            return None
+        requests = context['survey'].get('context_requests', [])
+        pending = next((row for row in reversed(requests) if row['status'] == 'pending'), None)
+        if pending is None:
+            return None
+        survey = deepcopy(context['survey'])
+        request = next(row for row in survey['context_requests'] if row['request_id'] == pending['request_id'])
+        left, right = pending['evidence_span']
+        scope = pending['paragraph_scope']
+        raw = self.store.raw_reader(self.harness.identity.query_id)
+        end = (self._boundary_index().window_end(right,scope[1])
+               if right<scope[1] and getattr(self,'survey_boundary_policy','legacy_v1')=='sentence_v1'
+               else min(scope[1],right+1024))
+        while end < len(raw) and raw[end] & 0xc0 == 0x80:
+            end -= 1
+        extend_left = end == right and scope[0] < left
+        if end > right or extend_left:
+            view, packet = self._fit_model_survey_read(state, context, [scope[0] if extend_left else left,end], progress_warning,
+                logical_scope=scope, origin='context_request',context_request=pending['request_id'])
+            offered = view['survey_read']['offered_span']
+            if not extend_left and offered[1] <= right:
+                view, packet = self._fit_model_survey_read(state, context, [right,end], progress_warning,
+                    logical_scope=scope, origin='context_request',context_request=pending['request_id'])
+                offered = view['survey_read']['offered_span']
+            return view,packet
+        request.update(status='blocked', blocker='paragraph_fully_visible', offered_span=[left,right])
+        return {'survey':survey}, None
+
+    def _execute_survey_action(self, context, state, name, args, manifest, action_id):
+        survey = context['survey']
+        require(query_review.active(self._events(), context) is None,
+                'Conclude the active query before changing survey navigation or phase')
+        if name in ('continue_long_source','park_long_source'):
+            require(survey['phase']=='survey','Long-source controls require survey phase')
+            draft=survey.get('long_sentence_draft')
+            require(draft and draft.get('source_hash')==self.harness.identity.query_source_hash,'No current long-source draft')
+            offered=draft.get('offered_cursor',draft.get('cursor',draft['scope'][0]))
+            if name=='park_long_source':
+                reason=args['reason'].strip()
+                require(bool(reason),'Park requires an unresolved reason')
+                survey.setdefault('deferred_regions',[]).append({'source_hash':draft['source_hash'],
+                    'span_bytes':list(draft['scope']),'reason':reason,'draft':deepcopy(draft),'action_id':action_id})
+                for request in survey.get('context_requests',[]):
+                    if request['status'] in ('pending','offered') and survey_policy.intersection([request['paragraph_scope']],draft['scope']):
+                        request.update(status='blocked',blocker='explicitly_parked_long_source')
+                survey.pop('long_sentence_draft',None)
+                context.update(mode='query',query_span_record=None,survey_read={},survey_read_request=None,
+                               survey_packet_windows=[],survey_context_spans=[],survey_minimal_catalog=False,
+                               stage='ready',offset=0,back=[])
+                return
+            require(offered<draft['scope'][1],'Long source is fully received; assess or park it')
+            require(type(args['note']) is str and len(args['note'])<=240,'Long-source note too large')
+            require(len(args['pending_conditions'])<=3 and all(type(v) is str and len(v)<=96 for v in args['pending_conditions']),'Long-source pending conditions too large')
+            require(args['attribution'] in source_gate.ATTRIBUTIONS,'Invalid draft attribution')
+            refs=list(dict.fromkeys(args['source_refs']))
+            current_refs={r['ref'] for r in manifest['excerpts']
+                          if r['case_id']==self.harness.identity.query_id
+                          and r['source_hash']==self.harness.identity.query_source_hash}
+            retained=set(draft.get('source_refs',[])) & set(state.delivered)
+            require(len(refs)<=4 and all(ref in current_refs or ref in retained for ref in refs),
+                    'Draft refs must be received raw query evidence or retained source refs')
+            require(offered>draft.get('cursor',draft['scope'][0]),'Continue must advance received source cursor')
+            draft.update(note=args['note'],pending_conditions=list(args['pending_conditions']),attribution=args['attribution'],
+                         source_refs=refs,cursor=offered,revision=draft.get('revision',0)+1)
+            end=self._boundary_index().window_end(offered,draft['scope'][1])
+            # Bounded literal overlap is context, not a fabricated accepted proposition.
+            overlap=next((v for v in self._boundary_index().words if max(draft['scope'][0],offered-192)<=v<offered),offered)
+            context.update(mode='query_span',query_span_record=survey_policy.record(self,[offered,end]),
+                survey_read_request=[offered,end],survey_context_spans=([[overlap,offered]] if overlap<offered else []),
+                survey_packet_windows=[],stage='ready',offset=0,back=[])
+            return
+        if name == 'complete_source_survey':
+            survey_policy.close(self, context, args['reason'], action_id)
+            return
+        if name == 'resume_source_survey':
+            require(not survey_policy.one_way(self), 'One-way survey cannot be reopened')
+            require(survey['phase'] == 'retrieval' and bool(args['reason'].strip()), 'Resume requires a closed survey and reason')
+            survey['history'].append({'action_id': action_id, 'event': 'resume', 'reason': args['reason'],
+                                      'completion': survey.get('completion'), 'revision': survey['revision']})
+            survey.update(phase='survey', completion=None)
+            context.update(mode='query', candidate_id=None, need_id=None, stage='ready', offset=0, back=[])
+            return
+        if name == 'show_survey_page':
+            target = manifest['handles'][args['page_ref']]
+            require(target['kind'] == 'survey_page', 'Invalid survey page target')
+            survey['pages'][target['section']] = target['offset']
+            return
+        if name == 'show_source_need_details':
+            key, offset = args['source_need_ref'], args['member_offset']
+            row = context.get('source_gate', {}).get(key)
+            require(row is not None, 'Source need details are no longer available')
+            require(type(offset) is int and offset >= 0 and offset % 5 == 0
+                    and offset < len(row.get('group_members', [key])), 'Invalid source member page')
+            require(survey.get('need_details') != {'source_need_ref':key, 'member_offset':offset},
+                    'Source need details are already visible')
+            survey['need_details'] = {'source_need_ref': key, 'member_offset': offset}
+            return
+        if name == 'select_source_group_root':
+            key = args['source_need_ref']
+            require(survey['phase'] == 'survey' and key in context.get('source_gate', {})
+                    and context['source_gate'][key]['status'] == 'approved' and key not in survey['consumed'],
+                    'Grouping root must be an approved unconsumed source need')
+            require(survey.get('group_root') != key, 'Grouping root is already selected')
+            survey['group_root'] = key
+            return
+        target = manifest['handles'][args['region_ref']]
+        require(target['kind'] == 'survey_region' and target['source_hash'] == self.harness.identity.query_source_hash,
+                'Survey region source binding changed')
+        span = target['span_bytes']
+        # Skip/reopen are source-bound actions too, even though they do not
+        # expose or assess the bytes they reference.
+        if name != 'read_survey_region':
+            survey_policy.record(self, span)
+        if name == 'read_survey_region':
+            record = survey_policy.record(self, span)
+            context.update(mode='query_span', query_span_record=record, offset=0, back=[], stage='ready',
+                           survey_read_request=list(span),survey_read={})
+        elif name in ('skip_source_region', 'skip_before_survey_region'):
+            require(survey['phase'] == 'survey' and bool(args['reason'].strip()), 'Skip requires open survey and reason')
+            regions = ([span] if name == 'skip_source_region' else
+                survey_policy.intersection(survey_policy.domain(self.harness.query_paragraphs), [0, span[0]]))
+            spans = survey_policy.subtract(regions, survey_policy.assessed(context, target['source_hash']))
+            survey['skipped'].append({'action_id': action_id, 'spans': spans, 'reason': args['reason'],
+                                      'source_hash': target['source_hash'], 'revision': survey['revision']})
+            survey['reopened'] = survey_policy.subtract(survey['reopened'], spans)
+            for request in survey.get('context_requests',[]):
+                if request['status']=='pending' and not survey_policy.subtract(
+                        [request.get('target_span',request['evidence_span'])],spans):
+                    request.update(status='blocked',blocker='context_target_explicitly_skipped')
+            if name == 'skip_before_survey_region':
+                context.update(mode='query_span', query_span_record=survey_policy.record(self, span),
+                               offset=0, back=[], stage='ready', survey_read_request=list(span),survey_read={})
+        elif name == 'reopen_source_region':
+            require(survey['phase'] == 'survey', 'Return to survey before reopening map regions')
+            parks=[]
+            for parked in survey.get('deferred_regions',[]):
+                for gap in survey_policy.subtract([parked['span_bytes']],[span]):
+                    parks.append({**parked,'span_bytes':gap})
+            if 'deferred_regions' in survey:survey['deferred_regions']=parks
+            survey['reopened'] = survey_policy.union([*survey['reopened'], span])
+            survey['history'].append({'action_id': action_id, 'event': 'reopen', 'span_bytes': span,
+                                      'source_hash': target['source_hash'], 'revision': survey['revision']})
+        else:
+            raise HarnessError('Unsupported model-controlled survey action')
+
+    def _observe_long_source_progress(self,context,state,manifest,action_id):
+        """Park a repeated long-source scope without inventing an assessment."""
+        survey=context.get('survey',{})
+        draft=survey.get('long_sentence_draft')
+        if not draft or survey.get('phase')!='survey':
+            return
+        digest=self.harness.identity.query_source_hash
+        scope=draft['scope']
+        delivered=self._runtime.delivered.get((self.harness.identity.query_id,digest),[])
+        received=sum(b-a for a,b in survey_policy.intersection(delivered,scope))
+        assessed=sum(b-a for a,b in survey_policy.intersection(survey_policy.assessed(context,digest),scope))
+        signature=fingerprint([scope,received,assessed,draft.get('cursor',scope[0])])
+        repeated=draft.get('progress_signature')==signature
+        draft['no_progress_count']=draft.get('no_progress_count',0)+1 if repeated else 0
+        draft['progress_signature']=signature
+        if draft['no_progress_count']>=3:
+            self._execute_survey_action(context,state,'park_long_source',
+                {'reason':'No additional received source bytes or assessments across three accepted actions; retained unresolved.'},
+                manifest,action_id)
+            survey['last_progress_resolution']='parked_unresolved_after_no_progress'
+
     @timed('auto_survey_read')
     def _next_survey_read(self, state, context, progress_warning):
-        """Choose the first remaining A region when navigation needs no model decision."""
+        """Choose the first remaining query case region when navigation needs no model decision."""
         tools = self.harness.m3
+        if survey_policy.enabled(context):
+            return self._next_model_survey_read(state, context, progress_warning)
         if not getattr(self, 'survey_first', False) or not isinstance(tools, MapFirstQueryTools):
             return None
         receipt = state.last_receipt or {}
@@ -2466,8 +3283,10 @@ class Engine:
             state = self._state(db)
             require(state.final is None, 'Run already terminal')
             recovery = (state.last_receipt or {}).get('cm_batch_length_recovery')
+            continuation_authorization = getattr(self, '_continuation_authorization', None)
             require(not state.last_receipt or state.last_receipt['status'] == 'success'
-                    or state.last_receipt.get('cm_tool_repair', {}).get('retry_allowed') or recovery,
+                    or state.last_receipt.get('cm_tool_repair', {}).get('retry_allowed') or recovery
+                    or (callable(continuation_authorization) and continuation_authorization(state)),
                     'Prior error/unknown receipt blocks a new request; no resend')
             if state.in_flight or state.active_action:
                 self.harness._recover(db, state)
@@ -2476,6 +3295,8 @@ class Engine:
                 return {'status': 'blocked_unknown', 'model_requests': 0}
             require(state.pending_action is None, 'Execute pending action before new request')
             context = self.context()
+            review_prompt_spec = None
+            review_packet_reset = None
             if recovery:
                 context['batch_item_limit'] = recovery['max_items']
             self._compile_memo = CompileFrame(self, state)
@@ -2484,13 +3305,60 @@ class Engine:
             best, auto_query_view, auto_candidate_view = None, None, None
             try:
                 review = query_review.active(self._events(), context)
-                if review is None and (automatic := self._next_survey_read(state, context, progress_warning)):
-                    auto_query_view, best = automatic
-                    context.update(auto_query_view)
+                if review is None and survey_policy.enabled(context):
+                    if proposal := self._context_request_read(state,context,progress_warning):
+                        query_view,best = proposal
+                        auto_query_view={**(auto_query_view or {}),**query_view}
+                        context.update(query_view)
+                    if (best is None and context['survey']['phase']=='survey' and not context.get('survey_read_request')
+                            and not survey_policy.pending_intervals(context,self.harness.query_paragraphs,
+                                                                   self.harness.identity.query_source_hash)):
+                        best=self._model_survey_no_work_payload(state,context)
+                if (best is None and review is None and survey_policy.enabled(context)
+                        and (context.get('survey_packet_pending') or context.get('survey_packet_windows'))):
+                    proposal=self._resume_survey_packet(state,context,progress_warning)
+                    if proposal:
+                        query_view,best=proposal
+                        # Preparation can apply multiple navigation deltas. A
+                        # later read must retain earlier clears in admission,
+                        # otherwise replay differs from the frozen context.
+                        auto_query_view={**(auto_query_view or {}),**query_view}
+                        context.update(query_view)
+                if (best is None and review is None and survey_policy.enabled(context) and context['mode'] == 'query_span'
+                        and (context['survey']['phase'] == 'survey' or context.get('survey_read_request'))):
+                    requested = context.get('survey_read_request')
+                    if not requested:
+                        read = context.get('survey_read', {})
+                        requested = read.get('logical_scope',read.get('requested_span',context['query_span_record']['span_bytes']))
+                        if read.get('origin') == 'automatic':
+                            gaps = survey_policy.intersection(survey_policy.pending_intervals(context,
+                                self.harness.query_paragraphs,self.harness.identity.query_source_hash),requested)
+                        else:
+                            gaps = survey_policy.subtract([requested], survey_policy.assessed(
+                                context, self.harness.identity.query_source_hash))
+                        if not gaps:
+                            gaps = survey_policy.intersection(context['survey'].get('revision_work', []), requested)
+                        requested = ([gaps[0][0], self._boundary_index().window_end(gaps[0][0],min(requested[1],gaps[0][1]))]
+                            if gaps and getattr(self,'survey_boundary_policy','legacy_v1')=='sentence_v1'
+                            else [gaps[0][0],min(requested[1],gaps[0][0]+1024)] if gaps else None)
+                    if requested:
+                        read = context.get('survey_read', {})
+                        query_view, best = self._fit_model_survey_read(state, context, requested, progress_warning,
+                            logical_scope=read.get('logical_scope',requested),origin=read.get('origin','explicit'))
+                        auto_query_view={**(auto_query_view or {}),**query_view}
+                        context.update(query_view)
+                if best is None and review is None and (automatic := self._next_survey_read(state, context, progress_warning)):
+                    query_view, best = automatic
+                    auto_query_view={**(auto_query_view or {}),**query_view}
+                    context.update(query_view)
                 if passage_review.enabled(review):
-                    for byte_limit in (5000, 3000, 1800, 900, 450, 180):
+                    frozen = context.get('passage_session', {}).get('identity_packet')
+                    limits = (5000,) if frozen else (5000, 3000, 1800, 900, 450, 180)
+                    for byte_limit in limits:
                         payload, schema, handles, rows = passage_review.compile_view(
                             self, state, context, review, byte_limit)
+                        if survey_policy.enabled(context) and not frozen:
+                            payload['m6']['source_survey'] = survey_policy.status(self, context, payload=True)
                         if getattr(self, 'deterministic_candidate_paging', False) and auto_candidate_view is None:
                             proposal = candidate_navigation.propose(context, review, payload, schema, handles,
                                 blocked=bool(progress_warning or recovery or (self.directory.parent / 'STOP').is_file() or
@@ -2500,14 +3368,48 @@ class Engine:
                                 context.update(deepcopy(proposal))
                                 payload, schema, handles, rows = passage_review.compile_view(
                                     self, state, context, review, byte_limit)
+                                if survey_policy.enabled(context) and not frozen:
+                                    payload['m6']['source_survey'] = survey_policy.status(self, context, payload=True)
                         if progress_warning is not None:
                             payload['last_action_feedback']['progress_warning'] = deepcopy(progress_warning)
                         dispatch = payload['m6']
-                        payload, tokens, schema, aliases = self._pack_payload(payload, schema)
+                        try:
+                            payload, schema, aliases, tokens, fitted_spec = self._fit_review_payload(payload, schema)
+                        except PromptBudgetExceeded:
+                            continue
                         if tokens <= self.harness.budget.max_payload_tokens:
                             best = payload, schema, handles, rows, [], tokens, dispatch, aliases
+                            review_prompt_spec = fitted_spec
+                            break
+                    if best is None and frozen:
+                        # The actual feedback/profile may differ from preflight.
+                        # Preserve selections and return to preparation, never
+                        # pay for an oversized or silently truncated final call.
+                        from .evidence_packet import thaw
+                        review_packet_reset = {'packet_id': frozen['packet_id'],
+                            'reason': 'packet_unfit: packet retained; replace or drop selected refs explicitly'}
+                        thaw(context, review_packet_reset)
+                        for byte_limit in (5000, 3000, 1800, 900, 450, 180):
+                            payload, schema, handles, rows = passage_review.compile_view(self, state, context, review, byte_limit)
+                            if survey_policy.enabled(context):
+                                payload['m6']['source_survey'] = survey_policy.status(self, context, payload=True)
+                            if progress_warning is not None:
+                                payload['last_action_feedback']['progress_warning'] = deepcopy(progress_warning)
+                            dispatch = payload['m6']
+                            try:
+                                payload, schema, aliases, tokens, fitted_spec = self._fit_review_payload(payload, schema)
+                            except PromptBudgetExceeded:
+                                continue
+                            best = payload, schema, handles, rows, [], tokens, dispatch, aliases
+                            review_prompt_spec = fitted_spec
                             break
                 leaf_read = context['mode'] in ('query_leaf', 'query_span')
+                if best is None and leaf_read and not passage_review.enabled(review):
+                    if survey_policy.enabled(context):
+                        requested = context['query_span_record']['span_bytes'] if context['mode'] == 'query_span' else self.harness.m3.query_tree.region(context['query_leaf_region'])['span_bytes']
+                        query_view, best = self._fit_model_survey_read(state, context, requested, progress_warning)
+                        auto_query_view={**(auto_query_view or {}),**query_view}
+                        context.update(query_view)
                 if best is None and leaf_read and not passage_review.enabled(review):
                     payload, schema, handles, rows, tokens, coverage, dispatch, aliases = self._query_leaf_payload(
                         state, context, progress_warning)
@@ -2531,10 +3433,10 @@ class Engine:
                     schema, handles = self._catalog(payload, state, context, coverage)
                     dispatch_m6 = payload['m6']
                     payload, tokens, schema, aliases = self._pack_payload(payload, schema)
-                    if tokens <= 8500:
+                    if tokens <= self.harness.budget.max_payload_tokens:
                         if best is None:
                             best = payload, schema, handles, rows, coverage, tokens, dispatch_m6, aliases
-                        if tokens <= 7900:
+                        if tokens <= max(1, self.harness.budget.max_payload_tokens - 600):
                             best = payload, schema, handles, rows, coverage, tokens, dispatch_m6, aliases
                             break
                     # A candidate at this raw size already meets the hard cap.
@@ -2552,6 +3454,9 @@ class Engine:
                 self.harness._record_drift(db, state, exc.case_id)
                 return {'status': 'source_drift', 'model_requests': 0}
             except HarnessError as exc:
+                if isinstance(exc, SurveyReadUnfit):
+                    return {'status': 'unfit', 'reason': 'survey_minimum_source_payload_unfit',
+                            'model_requests': 0, 'admitted': False}
                 if str(exc) != 'Query map with nonempty literal previews cannot fit its explicit token cap':
                     raise
                 self.harness._stop(db, state, 'failure', 'query_navigation_map_unfit')
@@ -2565,10 +3470,12 @@ class Engine:
                     'common_frame_builds': frame.common_builds, 'source_opens': frame.source_opens,
                     'record_verifications': frame.record_verifications}
                 self._compile_memo = None
-            prompt_spec = None
-            if getattr(self, 'input_policy', None) is not None:
+            prompt_spec = review_prompt_spec
+            if getattr(self, 'input_policy', None) is not None and review_prompt_spec is None:
                 payload, tokens, prompt_spec = self.input_policy.prepare(
                     payload, schema, max_payload_tokens=self.harness.budget.max_payload_tokens)
+            if getattr(self,'survey_boundary_policy','legacy_v1')=='sentence_v1':
+                require(tokens<=self._source_input_cap(),'Frozen survey request exceeds input/context reservation')
             request_id = fingerprint([self.harness.identity.run_id, 'request', state.usage()['requests'] + 1])
             body = encode(payload)
             manifest = {'version': VERSION, 'request_id': request_id, 'context': context,
@@ -2586,7 +3493,7 @@ class Engine:
                 write_once(self.directory / relative, manifest)
             retry_of = state.last_receipt['request_id'] if recovery else None
             self.harness._write(db, state, 'request_admitted', request_id=request_id, retry_of=retry_of,
-                payload=body.decode('utf-8'), admitted_input_tokens=tokens, output_token_cap=CONTROLLER_OUTPUT_TOKEN_CAP,
+                payload=body.decode('utf-8'), admitted_input_tokens=tokens, output_token_cap=self.harness.budget.max_output_tokens,
                 consumed_refs=[], remaining_excerpts=[], excerpts=rows, current_payload_source_refs=[r['ref'] for r in rows],
                 cm_query_navigation=dispatch_m6.get('query_navigation'),
                 cm_search_query_id=dispatch_m6.get('query_review', {}).get('query_id'),
@@ -2595,6 +3502,7 @@ class Engine:
                 cm_scripted_offline=self.execution_mode == 'offline',
                 **({'cm_auto_query_view': auto_query_view} if auto_query_view else {}),
                 **({'cm_auto_candidate_view': auto_candidate_view} if auto_candidate_view else {}),
+                **({'cm_review_packet_reset': review_packet_reset} if review_packet_reset else {}),
                 **({'cm_prompt_spec': prompt_spec} if prompt_spec is not None else {}))
             return {'status': 'ready', 'request_id': request_id, 'input_tokens': tokens, 'soft_target_exceeded': tokens > 7900,
                     'payload': payload, 'manifest': deepcopy(manifest), 'model_requests': 0}
@@ -2621,6 +3529,9 @@ class Engine:
                 # A later payload can expose the same canonical quote in a
                 # different excerpt and narrow the visible paragraph range.
                 source = {key: need[key] for key in ('route', 'a_sources')}
+                if source_gate.is_query_contract(need.get('source_query_contract')):
+                    source.update({key:deepcopy(need.get(key)) for key in ('source_query_contract','retrieval_policy',
+                        'retrieval_query','retrieval_query_provenance','retrieval_branches','source_gate_ref','survey_closure_id','query_source_context')})
             else:
                 source = {key: value for key, value in need.items() if key != 'source_proposition'}
             return {**candidate, '_m6_need': source}
@@ -2712,7 +3623,10 @@ class Engine:
                             if Draft202012Validator(manifest['schema']).is_valid(probe):
                                 raise policy.ToolSemanticError('source_span_required')
                 Draft202012Validator(manifest['schema']).validate(action)
-                action = restore_action(action, manifest.get('wire_aliases', {}))
+                if getattr(getattr(self,'input_policy',None),'compact_v2',False):
+                    action = restore_action(action, manifest.get('wire_aliases', {}), compact_v2=True)
+                else:
+                    action = restore_action(action, manifest.get('wire_aliases', {}))
                 payload = json.loads(state.in_flight['payload'])
                 payload['m6'] = manifest['dispatch_m6']
                 payload['excerpts'] = state.in_flight['excerpts']
@@ -2725,6 +3639,7 @@ class Engine:
                 elif name in CONTEXT_ACTIONS:
                     internal = action
                     if name == 'assess_source_needs':
+                        guard_repair_fallback(self._events(db),action,manifest)
                         require(getattr(self, 'survey_first', False), 'Batch survey disabled')
                         try:
                             assessments = source_gate.evaluate_batch(payload, action['args']['items'],
@@ -2735,21 +3650,27 @@ class Engine:
                     elif name == 'group_source_needs':
                         try:
                             source_gate.group_needs(deepcopy(manifest['context']), action['args']['source_need_refs'],
-                                                    action['args']['reason'], self.harness.query_paragraphs)
+                                                    action['args'].get('reason',''), self.harness.query_paragraphs,
+                                                    retrieval_query=action['args'].get('retrieval_query'))
                         except HarnessError as exc:
                             raise policy.ToolSemanticError('invalid_source_group') from exc
                     elif name == 'assess_source_need':
                         require(self.gate_enabled, 'Source gate is disabled')
                         args = action['args']
                         evaluate = source_gate.evaluate_bound if self.dual_search is not None else source_gate.evaluate
-                        internal = {'action': name, 'args': {'assessment': evaluate(
-                            payload, args, self.harness.query_paragraphs)}}
+                        try:
+                            assessment = evaluate(payload,args,self.harness.query_paragraphs)
+                        except source_gate.RepeatedSelectorFailure as exc:
+                            raise policy.ToolSemanticError(exc.code) from exc
+                        internal = {'action': name, 'args': {'assessment': assessment}}
                     elif name == 'choose_source_span':
                         target = manifest['handles'][action['args']['choice_ref']]
                         draft = manifest['context']['source_gate'][target['draft_ref']]
                         candidate = target['candidate']
                         args = {**draft['requested_args'], 'paragraph_ref': candidate['paragraph_ref'],
                                 'proposition_quote': candidate['text']}
+                        if source_gate.is_query_contract(self.source_query_contract) and args['decision']=='search_needed':
+                            args['retrieval_query']=action['args']['retrieval_query']
                         # Confirmation is positional, including when literal text
                         # occurs at several sites in the visible source.
                         segment_ref='confirmed-source-choice'
@@ -2785,20 +3706,31 @@ class Engine:
                                   'a_sources':[{'case_id':self.harness.identity.query_id,
                                                 'source_hash':decision['source_hash'],'span_bytes':anchor['span_bytes']}],
                                   'a_anchor':anchor,'source_proposition':decision['proposition']['text']}
+                            if 'query_source_context' in decision:
+                                need['query_source_context'] = deepcopy(decision['query_source_context'])
                             need.update(source_bound=True,a_supports=deepcopy(decision.get('a_supports',[])),
                                         source_query_text=query_text,source_query_sha256=sha256(query_text.encode('utf-8')).hexdigest())
+                            if source_gate.is_query_contract(self.source_query_contract):
+                                from pipeline_v2.experiments.cm4_modal_runtime.retrieval_policy import (
+                                    QUERY_SOURCE_POLICY, branches, verify_accepted_queries)
+                                verified=verify_accepted_queries(manifest['context'],self._events(db))
+                                approved=verified['source_gate'][args['source_need_ref']]
+                                texts,proof=branches(approved,query_text,QUERY_SOURCE_POLICY)
+                                need.update(source_query_contract=self.source_query_contract,retrieval_policy=QUERY_SOURCE_POLICY,
+                                    retrieval_query=approved['retrieval_query'],retrieval_query_provenance=proof,
+                                    retrieval_branches=texts)
                             if decision.get('group_members'):
                                 need.update(group_members=deepcopy(decision['group_members']),
                                             group_kind=decision['group_kind'])
-                            need['source_need_id']='need-'+fingerprint([source_gate.BOUND_VERSION,
-                                decision['source_hash'],anchor['span_bytes'],
-                                [(row['role'],row['source_hash'],row['span_bytes']) for row in need['a_supports']]])[:24]
+                            need['source_need_id']=source_gate.search_need_id(decision,decision['source_hash'],anchor,need['a_supports'])
                             internal={'action':'search_corpus','args':{'text':query_text,
                                 'channel':self.harness.adaptive_config.channel,
                                 'limit':self.harness.adaptive_config.search_limit,'_m6_need':need}}
                         else:
                             internal = self._anchored_search(payload, args, permit['paragraph_ref'], anchor)
                         internal['args']['_m6_need']['source_gate_ref'] = args['source_need_ref']
+                        if survey_policy.enabled(manifest['context']):
+                            internal['args']['_m6_need']['survey_closure_id'] = manifest['context']['survey']['completion']
                     else:
                         resolved, _ = find_anchor(payload, args['anchor_quote'])
                     if not self.gate_enabled and resolved:
@@ -2855,12 +3787,9 @@ class Engine:
                         raise policy.ToolSemanticError('duplicate_missing_evidence')
             except policy.ToolSemanticError as exc:
                 feedback = repair_feedback(action, str(exc))
-                repair = bind_repair(self._events(db), feedback, manifest) if feedback else None
+                repair = bind_repair(self._events(db), feedback, manifest, action) if feedback else None
                 missing_selector = str(exc) == 'source_span_required'
                 if repair:
-                    if self.loop_guard_mode == 'warn' and not missing_selector:
-                        repair['warning_threshold_reached'] = not repair['retry_allowed']
-                        repair['retry_allowed'] = True
                     self._reply_metadata['cm_tool_repair'] = repair
                 self.harness._receipt(db, state, state.in_flight, 'malformed', received=True, telemetry=telemetry,
                                       started=started, error=str(exc),
@@ -2928,13 +3857,9 @@ class Engine:
                             feedback = repair_feedback(chosen, reason.split(':', 1)[1], provenance=True)
                             if feedback:
                                 admission = state_.requests[receipt['request_id']]
-                                repair = bind_repair(self._events(db_), feedback, self._manifest(admission))
-                                if self.loop_guard_mode == 'warn':
-                                    repair['warning_threshold_reached'] = not repair['retry_allowed']
-                                    repair['retry_allowed'] = True
+                                repair = bind_repair(self._events(db_), feedback, self._manifest(admission),chosen)
                                 fields['cm_tool_repair'] = repair
-                                fields['final'] = None if repair['retry_allowed'] else self.harness._final(
-                                    'no_progress', 'repeated_tool_input_rejection')
+                                fields['final'] = None if repair['retry_allowed'] else self.harness._repair_final(state_)
                                 return original(db_, state_, kind, **fields)
                         raw_rows = (fields.get('result') or {}).get('excerpts', [])
                         fresh_refs = [r['ref'] for r in raw_rows if r['text'].strip()]
@@ -2997,7 +3922,7 @@ class Engine:
                                                    and action['args'] == progress.get('lead_source_continuation'))
                                 retained = [r for r in prior if known[r]['case_id'] not in fresh_sides
                                             or (continuing_lead and r in progress.get('lead_windows', {}))]
-                                # Keep the exact active need's A anchor when only B is newly read.
+                                # Keep the exact active need's query case anchor when only candidate case is newly read.
                                 if self.harness.identity.query_id not in fresh_sides and not any(known[r]['case_id'] == self.harness.identity.query_id for r in retained):
                                     need = self._runtime.result_needs.get(cm['need_id'])
                                     retained.extend(r for r in (need or {}).get('a_refs', []) if r in known)
@@ -3048,7 +3973,21 @@ class Engine:
                         invalidated_assessments=[], assessments=[], pending_assessments=[], final=None,
                         local_elapsed_ms=0, cm_context=restored)
                 return deepcopy(state.snapshot())
-            if name == 'read_source_context':
+            if survey_policy.enabled(context) and name in survey_policy.ACTIONS:
+                try:
+                    self._execute_survey_action(context, state, name, args, manifest, action_id)
+                except SourceDrift as exc:
+                    self.harness._record_drift(db, state, exc.case_id)
+                    return deepcopy(state.snapshot())
+                except HarnessError as exc:
+                    restored = self.context()
+                    restored.setdefault('survey', survey_policy.initial())['last_error'] = str(exc)[:240]
+                    self.harness._write(db, state, 'action_result', action_id=action_id, status='error',
+                        result=None, reason=str(exc), reload_refs=[], invalidated_assessments=[],
+                        assessments=[], pending_assessments=[], final=None, local_elapsed_ms=0,
+                        cm_context=restored)
+                    return deepcopy(state.snapshot())
+            elif name == 'read_source_context':
                 target=manifest['handles'][args['context_ref']]
                 raw=self.store.raw_reader(self.harness.identity.query_id)
                 require(target['source_hash']==self.harness.identity.query_source_hash
@@ -3058,6 +3997,8 @@ class Engine:
                 record=source_record(SourceExcerpt(self.harness.identity.query_id,target['source_hash'],(left,right),text,
                     sha256(text.encode('utf-8')).hexdigest(),provenance={'extraction_method':source_gate.BOUND_VERSION}))
                 context.update(mode='query_span',offset=0,back=[],query_span_record=record)
+            elif name == 'revise_source_need' and survey_policy.enabled(context):
+                survey_policy.revise(context, args['source_need_ref'])
             elif name == 'revise_source_need':
                 decision=context['source_gate'][args['source_need_ref']]
                 require(decision['status']=='approved','Only an unconsumed permit can be revised')
@@ -3067,10 +4008,12 @@ class Engine:
                     if row and row.get('grouped_into') == args['source_need_ref']:
                         row.pop('grouped_into')
                         row['status'] = 'approved'
+                        source_gate.restore_ungrouped_query(row)
                 decision.pop('group_kind', None)
                 decision.pop('group_reason', None)
                 decision['a_supports'] = decision.pop('ungrouped_a_supports', [
                     row for row in decision.get('a_supports', []) if row['role'] != 'group_member'])
+                source_gate.restore_ungrouped_query(decision)
                 decision.update(status='unresolved',decision='need_more_context',resolution_choices=[],
                                 validation_message='Approval withdrawn for a revised source-span selection.')
             elif name == 'read_query_span':
@@ -3111,8 +4054,8 @@ class Engine:
                 reports[args['kind']] = report
             elif name == 'group_source_needs':
                 require(getattr(self, 'survey_first', False), 'Survey grouping disabled')
-                source_gate.group_needs(context, args['source_need_refs'], args['reason'],
-                                        self.harness.query_paragraphs)
+                source_gate.group_needs(context, args['source_need_refs'], args.get('reason',''),
+                                        self.harness.query_paragraphs,retrieval_query=args.get('retrieval_query'))
                 main = context['source_gate'][args['source_need_refs'][0]]
                 for support in main.pop('group_context', []):
                     support['case_id'] = self.harness.identity.query_id
@@ -3154,6 +4097,7 @@ class Engine:
                     context['source_return_focus']={'source_hash':assessment['source_hash'],
                         'span_bytes':assessment['visible_span_bytes'],'paragraph_handle':assessment['paragraph_handle']}
             elif name == 'revisit_source_need':
+                require(not survey_policy.enabled(context), 'Reopen source text or explicitly revise instead of reusing a consumed permit')
                 require(query_review.active(self._events(), context) is None, 'Conclude the current query first')
                 decision = context['source_gate'][args['source_need_ref']]
                 require(decision['status'] == 'searched', 'Only searched source needs may be revisited')
@@ -3321,6 +4265,21 @@ class Engine:
                     'assess_source_need', 'assess_source_needs', 'group_source_needs', 'defer_source_need',
                     'resume_approved_source_need', 'revisit_source_need', 'revise_source_need'):
                 source_gate.fit_query_permits(context, self.harness.identity.query_id, self._embedding_query_budget)
+            if action_status == 'success' and name in ('assess_source_need', 'assess_source_needs', 'group_source_needs', 'choose_source_span'):
+                shared_before = manifest['context']
+                from . import shared_query_source_context
+                shared_query_source_context.capture(self, context, shared_before, manifest, admission)
+            if survey_policy.enabled(context):
+                # Detailed history is a requested view, not a permanent tax on
+                # every later source read. A following accepted action leaves it.
+                if name != 'show_source_need_details':
+                    context['survey'].pop('need_details', None)
+                survey_policy.reconcile_context_requests(context)
+                survey_policy.refresh_revisions(context)
+                if name in survey_policy.MUTATIONS and name not in ('read_survey_region', 'show_survey_page', 'show_source_need_details', 'complete_source_survey'):
+                    context['survey']['revision'] += 1
+                if getattr(self,'survey_boundary_policy','legacy_v1')=='sentence_v1':
+                    self._observe_long_source_progress(context,state,manifest,action_id)
             self._sync_missing(context)
             context['revision'] += 1
             self.harness._write(db, state, 'action_result', action_id=action_id, status=action_status, result=None,
@@ -3356,10 +4315,17 @@ class Engine:
                 'unique_candidates': len({case for q in qs for case in q['candidate_ids']}),
                 'unique_survey_exposed': len({case for q in qs for case in q['survey_exposed']}),
                 'unique_raw_exposed': len({case for q in qs for case in q['raw_exposed']})}
-        matches = result['context'].get('host_citation_matches', {})
+        if survey_policy.enabled(result['context']):
+            result['source_survey'] = survey_policy.status(self, result['context'])
+        if citation_contract.enabled(self):
+            citation = citation_contract.reduce(result['context'])
+            result['citation_review'] = citation
+            if snapshot['stop_reason'] not in (None, 'complete'):
+                result['partial_supported_cases'] = citation['prediction']
+        matches = {} if citation_contract.enabled(self) else result['context'].get('host_citation_matches', {})
         if matches:
             result['host_citation_match_count'] = len(matches)
-        if self.gate_enabled and snapshot['stop_reason'] not in (None, 'complete'):
+        if self.gate_enabled and not citation_contract.enabled(self) and snapshot['stop_reason'] not in (None, 'complete'):
             result['partial_supported_cases'] = sorted({
                 case for case, row in snapshot['candidate_states'].items()
                 if row['case_relation'] == 'supported' and row.get('selection_assessment_id')}

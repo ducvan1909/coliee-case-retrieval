@@ -1,0 +1,143 @@
+{
+  "status": "LOCAL_PREPARED_MODEL_PENDING",
+  "run_dir": "cache\\cm4-citation-p2-native-small-20261126",
+  "provider_requests": 0,
+  "native_final": null,
+  "raw_delivered_refs": 0,
+  "citation_edges": 0,
+  "input_tokens": 1323,
+  "first_candidate_count": 1,
+  "full_permits": 58,
+  "full_pairs": 290,
+  "diagnostic_pairs": 7,
+  "diagnostic_unique_cases": 7,
+  "diagnostic_passage_hits": 10,
+  "full_closure_unchanged": true,
+  "native_can_finish": false,
+  "schema_policy": "citation_native_refs_v2",
+  "citation_prompt_version": "citation_v2",
+  "request_limit": 200,
+  "controller": {
+    "app": "coliee-qwen36-27b-fp8-l40s",
+    "function_id": "fu-sCh7xIUzGXV26SRHi0gRBi",
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "revision": "a56219b8202864dc6d3e565be5ff1eea01f54cb4",
+    "vllm_version": "0.19.1"
+  },
+  "selected_pairs": [
+    {
+      "case_id": "070847.txt",
+      "ordinal": 21,
+      "permit_ref": "gate-594154b0a437de20a584257e"
+    },
+    {
+      "case_id": "020605.txt",
+      "ordinal": 38,
+      "permit_ref": "gate-ba782570b2cf37642a8f835a"
+    },
+    {
+      "case_id": "008851.txt",
+      "ordinal": 39,
+      "permit_ref": "gate-bfef241da585eda10e196e2d"
+    },
+    {
+      "case_id": "087624.txt",
+      "ordinal": 49,
+      "permit_ref": "gate-e389391ca5371903a8227617"
+    },
+    {
+      "case_id": "038636.txt",
+      "ordinal": 52,
+      "permit_ref": "gate-e7ac634c0c5d2aee4dad96e4"
+    },
+    {
+      "case_id": "024069.txt",
+      "ordinal": 56,
+      "permit_ref": "gate-f6ed26fcba768f80a09ee8cf"
+    },
+    {
+      "case_id": "041791.txt",
+      "ordinal": 58,
+      "permit_ref": "gate-feb1beb155343d3757e60b7c"
+    }
+  ],
+  "historical_namespaces_byte_unchanged": 3,
+  "changed_alignment_files": [
+    "pipeline_v2\\experiments\\context_manager_v2\\citation_contract.py",
+    "pipeline_v2\\experiments\\context_manager_v2\\engine.py",
+    "pipeline_v2\\experiments\\context_manager_v2\\passage_review.py",
+    "pipeline_v2\\experiments\\context_manager_v2\\prompt_profiles.py"
+  ],
+  "other_change": "context_manager_v2/live.py optional safe-boundary callback; defaultNone",
+  "plan_sha256": "ab1c36f55a398bbe047d9354f2fe12fc248f8109a795eda66eb424adea79fc83",
+  "full_snapshot_sha256": "22e15be2a84e61c2b687cd998cf97d5e1ec1beb5fef4e94a0157fbceb6cf0e34",
+  "derived_snapshot_sha256": "6d8550ccf22db07b2bb797d40b02c282a509953d3cc818af0b034e3406ef446a",
+  "code_binding": {
+    "native": {
+      "native_cm4": {
+        "pipeline_v2/experiments/uncapped_probe/runner.py": "eb45ad598204af55e1f3c700e93c3a4594b87a1fb9b4048d19752a3f59771ec6",
+        "pipeline_v2/experiments/uncapped_probe/policy.py": "96693fbe316d5cd01b15a8c8835adf3b68cf9ec639f997c3896ec9fc5f1c65d9",
+        "pipeline_v2/experiments/uncapped_probe/replay_payload.py": "29b890b5dc17a481448249cbde71079ededb5a0998f4c785b3d587deff1fe75a",
+        "pipeline_v2/m6.py": "aa910bc4a13f21b7e6e5b9ba8e76c8915c30d4bf5f07d8b76508e718cdbd3a0e",
+        "pipeline_v2/m6_live.py": "adcaa460b7cac9bd4005c8eaa0ab51d2b98d458f539ff1ecbda4785a6b39f135",
+        "pipeline_v2/m6_hybrid.py": "f3b6209de8c1d82c1e7a9d2c445e273f05e5e6a56489bb5d604cdf60b10d6720",
+        "pipeline_v2/m4.py": "6e1552d78581801e86481b6f0fa60aa4c484d5d04e5bbbb8bfbcedb21a32a663",
+        "pipeline_v2/query_navigation.py": "e9878e70cc69cc9a91a2a59521c89f785e2c654826b6354c1c6aebc362c3ba63",
+        "pipeline_v2/retrieval_diagnostics.py": "2661026f0bcd42100d45f6a6f0fa82528a701eccdd9487552f612f9138315795",
+        "pipeline_v2/agent_harness/adaptive_policy.py": "abd7a3fae3e4e7d667a619a09d1ff0942c5a213e74aeb678373f9d823a66ec1a",
+        "pipeline_v2/agent_harness/harness.py": "4f461d51ee2bf24269f36ccc18f5e585215df76f5c0c8575c688365b10cd7ff6",
+        "pipeline_v2/agent_harness/ledger.py": "d131f1aa9e5263366f6942f0d2e42859df0a1fb661add5844580d34943a42f5c",
+        "pipeline_v2/agent_harness/contracts.py": "7768fe9e9676cb0daec7f512d20b111d927c24c1d207dee727c7ffedf5e3e2d0",
+        "pipeline_v2/agent_harness/evidence.py": "37053a2dcc2da25b2a9d5444ab3e062ba2c0d3949003d1491324aee4d086c2b2",
+        "pipeline_v2/agent_harness/schema.py": "2b4dca1666442e713a0d23611b9c1d6fe20fe061609408bde7153364308c305c",
+        "pipeline_v2/agent_harness/assessment.py": "49d9e906de38719e6fe9f3759ccf75ecdae1e3ed31ba5dfb1a90750d2bc31036",
+        "pipeline_v2/agent_harness/modal_qwen.py": "b1581996b1d3b7f01f7554ea2e33aa654e7c19152a10994b00aa8af8413a421d",
+        "pipeline_v2/deployments/modal_qwen36_27b/app.py": "fa077fffbe22bd1e551412180ebd50f3b420b0b7177104857cf303bebfb9fe51",
+        "pipeline_v2/experiments/context_manager_v2/engine.py": "d7eeb016e8ac3711bff4995882236eb96db1019a85b846c93093f200a4a04841",
+        "pipeline_v2/experiments/context_manager_v2/evidence.py": "c1afedaddb9a689c57f7c448629e8e15373bd8dfe4d8e200635aaf7703ba4ecb",
+        "pipeline_v2/experiments/context_manager_v2/tool_repair.py": "0b54da580a27fa8b421c9e1983d77d452d460fca1f4d57ad4357b559bde97749",
+        "pipeline_v2/experiments/context_manager_v2/assessment_options.py": "1104383cd253b13d33ad4c5b47a6e50eff7aadc97240e3d7c598f622808d759e",
+        "pipeline_v2/experiments/context_manager_v2/read_options.py": "68d1b41ad0e2f5603c240a5ad4a937c4b94a5a5cd67fbe5ff14f855294ec7866",
+        "pipeline_v2/experiments/context_manager_v2/query_options.py": "fc3f9620fb93a13d1e26460d72589cac298de6061a161578ee8641a11a3c439d",
+        "pipeline_v2/experiments/context_manager_v2/model_view.py": "64c0fe6e97d1535466804cc8c56e193efff7f99b3a59ca33cf2d7fb62977a9c5",
+        "pipeline_v2/experiments/context_manager_v2/anchor_quote.py": "50ec94af11ece52ab4e337d6260d40e984b6a998e0a5e29b8f388f085beccb11",
+        "pipeline_v2/experiments/context_manager_v2/citation_contract.py": "de208255233d144575baa5e32fe5a871aae14058d235fe32f15224c93c8146a1",
+        "pipeline_v2/experiments/context_manager_v2/source_gate.py": "944ff49c1616a2e8f42194e52e9823173da078d76a8ba2792e9a891ca5528d98",
+        "pipeline_v2/experiments/context_manager_v2/query_review.py": "8a2e4216a6bf7a1bb3702a984cfc0506654440bad794a83fe6624919ae672f16",
+        "pipeline_v2/experiments/context_manager_v2/passage_review.py": "e5205deb76601b6bd7ebb8d4887f4558c110105d971e00d6c44cbf111eb5042c",
+        "pipeline_v2/experiments/context_manager_v2/evidence_packet.py": "bd417cdc8847da78ee62fc373b6584a51e0ec6ea63cb92db3d800729e546b496",
+        "pipeline_v2/experiments/context_manager_v2/runtime_snapshot.py": "89fd60987476e5a4774fb4e7475117910aa6b005106a3a2c3e8c74e1d47a023f",
+        "pipeline_v2/experiments/context_manager_v2/payload_planning.py": "7c3fdcae8717f0b1d6ca2e21505114d2742fbcaa482a8e933d925ce1d55ff61a",
+        "pipeline_v2/experiments/context_manager_v2/catalog_descriptor.py": "fc0254cd6273eb6dba37dadbfa8ba9c729f3fceda536a131c0847c2c3d813b21",
+        "pipeline_v2/experiments/context_manager_v2/prompt_profiles.py": "1aa0606cdd425793309a39f65e08fe88500b562b697ca479199a9c0a3048d862",
+        "pipeline_v2/experiments/context_manager_v2/candidate_navigation.py": "b210f80f401d0f5c1e0672b9f095c77c9a9d240915e013c88a9cf3250eee77c5",
+        "pipeline_v2/experiments/context_manager_v2/survey_policy.py": "96213cd97d57026d89c28061d50d9378ffb405010c1c3d0af151d1a62cf97f2b",
+        "pipeline_v2/experiments/context_manager_v2/survey_budget.py": "942b4a4de3fd4cab36881b3d4b1c621c226bda521539bd72245d0a715bd4d2a2",
+        "pipeline_v2/experiments/context_manager_v1/core.py": "da73549cf0a244823763667e9749397c4320745456b7103efd817f54be11f339",
+        "pipeline_v2/experiments/context_manager_v2/live.py": "842129a528040770f258bb9daa4b01830adba615e27f7c8d7e991558e8794089",
+        "pipeline_v2/experiments/context_manager_v2/dual_search.py": "b666050bbf41fb9fb6b7471d1a64b5e3498fecad0fbf2740aa97c0356b7462fb",
+        "pipeline_v2/experiments/context_manager_v2/reranker_protocol.py": "1e33a3f68ca764a2da736862ba291dede1643d5750b8103b9146e0458afa9a28",
+        "pipeline_v2/experiments/context_manager_v2/reranker_modal.py": "7522154b6d0e76dbcc44c726f14c1101bf32489924ce12dd0ebd468d0aebe3f7",
+        "pipeline_v2/experiments/context_manager_v2/citation_lookup.py": "44de05d7c623eb0e745a11ac2cd2b0854a64d3992a44260e9c597347cd0bbaa9",
+        "pipeline_v2/runtime_timing.py": "9cfb651cc8283f0849daf975309328084a50dcfc64d41a2476d74e005f7809e6",
+        "pipeline_v2/deployments/modal_cm4_reranker/app.py": "8111b19cda055b7a441f18922bf0fac7eb2e23a2c02eeb9d444c079161b086c3",
+        "pipeline_v2/agent_harness/selection.py": "2aaeb23b26a0952b9dbef97175e533a4bc0846d353166909560bc4e8d4c3e538"
+      },
+      "import_adapter": {
+        "adapter.py": "9469eb9b97eaa15eaa7d0c2e955885eeb4f3ca89c53b00b007cfa885a004624c",
+        "core.py": "b71becc34e9ec9191a8b4309ec049c0adefcf46861ea313ca503c9df4cc82780",
+        "live.py": "be1ca55f71100bd2eb00bf89ba8230aa5932bd8b57b557f8036e063991693b16",
+        "__init__.py": "df80457e1656ae2fb747c96f52e1529f33664d1c70914af53a2834411e03d1c6"
+      }
+    },
+    "p2": {
+      "G:\\Git\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_citation_p2\\__init__.py": "85cadf41d29552ad013176caf72c348150aaf5533754706c72ddaff17ac2289e",
+      "G:\\Git\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_citation_p2\\core.py": "9b90e9b5dee2f5dce55b11fdb420fcd36fe5154cb2a7598651435dc5cdc9c106",
+      "G:\\Git\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_citation_p2\\live.py": "1bdb38aefc2cb917583ab61fb8200d4005cf0964920c2b031ea7451df7f304c0",
+      "G:\\Git\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_citation_probe\\prompts.py": "ae0a1777c2eb32323af90c80cefb001625f78bd0f08592324e1217a0e6f9501a"
+    }
+  },
+  "actual_model": "not_run",
+  "remote_decoder": "not_run",
+  "limits": "One ready first request plus separate scripted-path phase token checks; no semantic or F1 acceptance."
+}

@@ -1,0 +1,258 @@
+--- G:\Git\coliee-case-retrieval\pipeline_v2\reviews\cm4_citation_p2_20261126\baseline_source\citation_contract.py
++++ G:\Git\coliee-case-retrieval\pipeline_v2\experiments\context_manager_v2\citation_contract.py
+@@ -7,6 +7,7 @@
+ VERSION = 'citation_v1'
+ CONTRACTS = (LEGACY, VERSION)
+ RELATIONS = ('cites_B', 'cites_other', 'unresolved')
++NATIVE_SCHEMA_POLICY = 'citation_native_refs_v2'
+ INSTRUCTIONS = (
+     'Determine whether the source targeted by the supplied A reference context is this decision B. '
+     'Search leads and similar rules are not citation findings. Before the final check, choose A refs for '
+@@ -35,6 +36,32 @@
+             'a_refs': refs(a_refs, 1), 'identity_refs': refs(b_identity_refs),
+             'b_refs': refs(b_rule_refs),
+             'reason': {'type': 'string', 'minLength': 4, 'maxLength': 240}}
++
++
++def native_parameters(a_refs, b_identity_refs, b_rule_refs, *, target_status='bound',
++                      relations=RELATIONS, optional=None):
++    """Native-only label/ref dependency; frozen P0/P1 final_fields stays unchanged."""
++    if target_status not in ('bound','unbound') or not set(relations) <= set(RELATIONS):
++        raise HarnessError('Invalid native citation target or labels')
++    fields = final_fields(a_refs,b_identity_refs,b_rule_refs)
++    labels = [r for r in RELATIONS if r in relations
++              and (r == 'unresolved' or target_status == 'bound' and b_identity_refs)]
++    if not labels:
++        raise HarnessError('No native citation conclusion is available')
++    fields['citation_relation']['enum'] = labels
++    properties = {**fields,**deepcopy(optional or {})}
++    result = {'type':'object','properties':properties,'required':list(fields),'additionalProperties':False}
++    branches = []
++    for group,minimum in (([r for r in labels if r!='unresolved'],1),
++                          ([r for r in labels if r=='unresolved'],0)):
++        if not group: continue
++        branch_fields = deepcopy(properties)
++        branch_fields['citation_relation']['enum'] = group
++        branch_fields['identity_refs']['minItems'] = minimum
++        branches.append({'type':'object','properties':branch_fields,
++                         'required':list(fields),'additionalProperties':False})
++    result['anyOf'] = branches
++    return result
+ 
+ 
+ def hypothesis(query, source_hash, records, target_status):
+--- G:\Git\coliee-case-retrieval\pipeline_v2\reviews\cm4_citation_p2_20261126\baseline_source\engine.py
++++ G:\Git\coliee-case-retrieval\pipeline_v2\experiments\context_manager_v2\engine.py
+@@ -537,6 +537,10 @@
+         require(decision_contract == citation_contract.LEGACY or gate_enabled and dual_search is not None,
+                 'Citation contract requires source-bound passage review')
+         self._decision_contract = decision_contract
++        self._citation_prompt_version = getattr(input_policy,'citation_prompt_version','citation_v1')
++        require(self._citation_prompt_version in ('citation_v1','citation_v2'), 'Unknown citation prompt version')
++        require(self._citation_prompt_version == 'citation_v1' or decision_contract == citation_contract.VERSION,
++                'Citation-v2 prompt requires the citation decision contract')
+         self.gate_enabled = gate_enabled
+         require(survey_completion_policy in ('full_coverage', survey_policy.POLICY), 'Unknown survey completion policy')
+         require(survey_completion_policy == 'full_coverage' or (gate_enabled and dual_search is not None),
+@@ -573,6 +577,9 @@
+                                      'provider_execution': 'forbidden_offline' if execution_mode == 'offline' else 'live_user_or_AG',
+                                      'run_binding': run_binding,
+                                      **({'decision_contract': decision_contract} if decision_contract != citation_contract.LEGACY else {}),
++                                     **({'citation_schema_policy':citation_contract.NATIVE_SCHEMA_POLICY,
++                                         'citation_prompt_version':self.citation_prompt_version}
++                                        if decision_contract == citation_contract.VERSION else {}),
+                                      **({'survey_completion_policy': survey_completion_policy,
+                                          'survey_read_budget_policy': (input_policy.evidence_policy if input_policy is not None
+                                                                        else 'full_planner_fit_v1')}
+@@ -596,6 +603,10 @@
+     @property
+     def decision_contract(self):
+         return self._decision_contract
++
++    @property
++    def citation_prompt_version(self):
++        return self._citation_prompt_version
+ 
+     def _events(self, db=None):
+         return self._runtime.sync(db).events
+--- G:\Git\coliee-case-retrieval\pipeline_v2\reviews\cm4_citation_p2_20261126\baseline_source\passage_review.py
++++ G:\Git\coliee-case-retrieval\pipeline_v2\experiments\context_manager_v2\passage_review.py
+@@ -8,7 +8,7 @@
+ from pipeline_v2.agent_harness.evidence import SourceDrift, normalize_result, source_record
+ from pipeline_v2.agent_harness.assessment import validate_assessment_state
+ from . import evidence_packet, citation_contract
+-from .prompt_profiles import PromptBudgetExceeded
++from .prompt_profiles import PromptBudgetExceeded, citation_instructions
+ 
+ VERSION = 'cm4-passage-review-v5'
+ IDENTITY_RELATIONS = {
+@@ -307,10 +307,9 @@
+               'a_refs': refs(packet['a_refs']), 'b_refs': refs(packet['b_rule_refs']),
+               'identity_refs': refs(packet['b_identity_refs'])}
+     if citation_contract.enabled(engine):
+-        fields = citation_contract.final_fields(packet['a_refs'], packet['b_identity_refs'], packet['b_rule_refs'])
+-        if (packet['source_hypothesis']['target_status'] != 'bound'
+-                or not packet['b_identity_refs']):
+-            fields['citation_relation']['enum'] = ['unresolved']
++        native_args = citation_contract.native_parameters(packet['a_refs'],packet['b_identity_refs'],
++            packet['b_rule_refs'],target_status=packet['source_hypothesis']['target_status'])
++        fields = native_args['properties']
+     elif getattr(engine, 'survey_first', False):
+         fields.pop('decision')
+         fields.pop('disposition')
+@@ -329,7 +328,8 @@
+             'Use refs on both sides and explain the match, contradiction or missing fact briefly. '
+             'A shared rule or B quoting another case does not establish identity. The host maps your label to a conclusion.')
+     if citation_contract.enabled(engine):
+-        tools[0]['description'] = citation_contract.INSTRUCTIONS
++        tools[0]['description'] = citation_instructions(getattr(engine,'citation_prompt_version','citation_v1'))
++        tools[0]['parameters'] = deepcopy(native_args)
+     feedback = {'guidance': tools[0]['description'], 'next_options': ['conclude_candidate']}
+     payload = engine._payload_base(state, rows, [], feedback)
+     payload['available_tools'] = tools
+@@ -340,9 +340,14 @@
+     if citation_contract.enabled(engine):
+         payload['m6']['identity_check']['source_hypothesis'] = deepcopy(packet['source_hypothesis'])
+         payload['m6']['identity_check']['contract_version'] = citation_contract.VERSION
++        payload['m6']['identity_check']['schema_policy'] = citation_contract.NATIVE_SCHEMA_POLICY
++        payload['m6']['identity_check']['citation_prompt_version'] = getattr(engine,'citation_prompt_version','citation_v1')
+     if packet.get('missing_reason'):
+         payload['m6']['identity_check']['missing_reason'] = packet['missing_reason']
+-    return payload, {'type': 'object', 'anyOf': [engine._branch('conclude_candidate', fields)]}, {}, rows
++    branch = engine._branch('conclude_candidate',fields)
++    if citation_contract.enabled(engine):
++        branch['properties']['args'] = deepcopy(native_args)
++    return payload, {'type': 'object', 'anyOf': [branch]}, {}, rows
+ 
+ 
+ def compile_view(engine, state, context, query, byte_limit):
+@@ -525,14 +530,18 @@
+                         'Choose received evidence for all three roles. No proposed select reason is supplied.',
+                         evidence_packet.controls_schema())
+             elif role_refs['a_refs']:
+-                direct_fields = citation_contract.final_fields(role_refs['a_refs'],
+-                    role_refs['b_identity_refs'], role_refs['b_rule_refs'])
+-                direct_fields['citation_relation']['enum'] = ['cites_other', 'unresolved']
++                direct_args = citation_contract.native_parameters(role_refs['a_refs'],
++                    role_refs['b_identity_refs'],role_refs['b_rule_refs'],
++                    relations=('cites_other','unresolved'),optional=evidence_packet.controls_schema())
++                direct_fields = {key:direct_args['properties'][key] for key in
++                                 citation_contract.final_fields([],[],[])}
+                 add('conclude_candidate', direct_fields,
+                     'Finalize this source target as cites_other only with evidence it is not B; '
+                     'that label asserts a single clear source target in your chosen A refs. '
+                     'Otherwise use unresolved. This is not a whole-case negative. '
+                     'Select requires the existing final check first.', evidence_packet.controls_schema())
++                tools[-1]['parameters'] = deepcopy(direct_args)
++                branches[-1]['properties']['args'] = deepcopy(direct_args)
+                 fields = {role: {**references(refs), 'minItems': 1 if role == 'a_refs' else 0,
+                                   'maxItems': min(len(refs), evidence_packet.MAX_ROLE_REFS)}
+                           for role, refs in role_refs.items()}
+@@ -702,6 +711,9 @@
+     if local.get('search_feedback'):
+         payload['m6']['within_case_search'] = deepcopy(local['search_feedback'])
+     payload['available_tools'] = tools
++    if citation_contract.enabled(engine):
++        payload['m6']['citation_schema_policy'] = citation_contract.NATIVE_SCHEMA_POLICY
++        payload['m6']['citation_prompt_version'] = getattr(engine,'citation_prompt_version','citation_v1')
+     return payload, {'type':'object','anyOf':branches}, handles, rows
+ 
+ 
+--- G:\Git\coliee-case-retrieval\pipeline_v2\reviews\cm4_citation_p2_20261126\baseline_source\prompt_profiles.py
++++ G:\Git\coliee-case-retrieval\pipeline_v2\experiments\context_manager_v2\prompt_profiles.py
+@@ -10,6 +10,25 @@
+ PROFILES = ('full', 'phase_instructions_v1')
+ EVIDENCE_POLICY = 'legacy_evidence_plan_v1'
+ MODEL_SURVEY_EVIDENCE_POLICY = 'model_survey_rendered_fit_v1'
++CITATION_PROMPT_VERSIONS = ('citation_v1','citation_v2')
++CITATION_SCOPE_GUIDANCE = (
++    'Choose received A refs for one logical source target. target_status=bound means the source '
++    'scope is clear, not that its identity is known; otherwise choose unbound and keep the decision '
++    'unresolved. Use existing context reads when attribution or scope is missing. Missing identifiers '
++    'do not prevent a clear scope. Finish requested evidence or explicitly release it before finalizing. '
++    'cites_B and cites_other require at least one offered B self-identity ref; unresolved may omit it. '
++    'A negative is local to this target, not a finding that all of A never cites B. '
++    'Unopened B remains pending. No additional judge is called.'
++)
++
++
++def citation_instructions(version='citation_v1'):
++    if version not in CITATION_PROMPT_VERSIONS:
++        raise HarnessError('Unknown citation prompt version')
++    if version == 'citation_v2':
++        from pipeline_v2.experiments.cm4_citation_probe.prompts import CITATION_V2
++        return CITATION_V2
++    return citation_contract.INSTRUCTIONS
+ 
+ 
+ class PromptBudgetExceeded(HarnessError):
+@@ -134,21 +153,31 @@
+             'recovery_supplement': RECOVERY}
+ 
+ 
+-def registry(survey_completion_policy='full_coverage', decision_contract=citation_contract.LEGACY):
++def registry(survey_completion_policy='full_coverage', decision_contract=citation_contract.LEGACY,
++             citation_prompt_version='citation_v1'):
+     if decision_contract not in citation_contract.CONTRACTS:
+         raise HarnessError('Unknown decision contract')
++    citation_text = citation_instructions(citation_prompt_version)
++    if citation_prompt_version != 'citation_v1' and decision_contract != citation_contract.VERSION:
++        raise HarnessError('Citation-v2 prompt requires the citation decision contract')
+     result = _legacy_registry(survey_completion_policy)
+     if decision_contract == citation_contract.VERSION:
+         result['version'] += '-citation-v1'
+         result['decision_contract'] = decision_contract
++        result['citation_prompt_version'] = citation_prompt_version
++        if citation_prompt_version == 'citation_v2':
++            result['version'] += '-prompt-v2'
+         for name in result['templates']:
+-            result['templates'][name] = citation_contract.INSTRUCTIONS + ' ' + result['templates'][name]
+-        result['templates']['identity_only'] = citation_contract.INSTRUCTIONS
+-        result['templates']['candidate_review'] = citation_contract.INSTRUCTIONS + (
++            result['templates'][name] = citation_text + ' ' + result['templates'][name]
++        result['templates']['identity_only'] = (CORE + citation_text + ' ' + CITATION_SCOPE_GUIDANCE
++            if citation_prompt_version == 'citation_v2' else citation_text)
++        result['templates']['candidate_review'] = citation_text + (
+             ' Read the offered source context, retain useful received role refs, and finish requested evidence '
+             'or release it with a reason before finalizing. You can leave B pending and continue elsewhere. '
+             'For a positive, use the existing request_identity_check before the locked final decision. '
+             'Direct cites_other/unresolved use the same scoped citation contract and readiness checks.')
++        if citation_prompt_version == 'citation_v2':
++            result['templates']['candidate_review'] = CORE + result['templates']['candidate_review'] + ' ' + CITATION_SCOPE_GUIDANCE
+         result['templates']['source_survey'] += (
+             ' Broad discovery from a rule, quotation or reasoning fragment is allowed even before a citation '
+             'target is identified. Do not require a named case or reporter before retrieval. '
+@@ -187,11 +216,12 @@
+     """Freeze rendering; the opt-in survey may also use it as its fit oracle."""
+ 
+     def __init__(self, transport, *, catalog_profile='full', instruction_profile='full', frozen_registry=None,
+-                 survey_completion_policy='full_coverage', decision_contract=citation_contract.LEGACY):
++                 survey_completion_policy='full_coverage', decision_contract=citation_contract.LEGACY,
++                 citation_prompt_version='citation_v1'):
+         from .catalog_descriptor import PROFILES as catalog_profiles
+         if catalog_profile not in catalog_profiles or instruction_profile not in PROFILES:
+             raise HarnessError('Unknown CM4 input profile')
+-        expected = registry(survey_completion_policy, decision_contract)
++        expected = registry(survey_completion_policy, decision_contract, citation_prompt_version)
+         if frozen_registry is not None and frozen_registry != expected:
+             raise HarnessError('CM4 frozen instruction registry changed')
+         self.transport = transport
+@@ -199,6 +229,7 @@
+         self.instruction_profile = instruction_profile
+         self.survey_completion_policy = survey_completion_policy
+         self.decision_contract = decision_contract
++        self._citation_prompt_version = citation_prompt_version
+         self.evidence_policy = (MODEL_SURVEY_EVIDENCE_POLICY if survey_completion_policy == 'model_controlled_v1'
+                                 else EVIDENCE_POLICY)
+         self._registry_bytes = encode(expected)
+@@ -212,6 +243,10 @@
+             from .survey_budget import VERSION as survey_budget_version
+             self.fingerprint = fingerprint({'base': self.fingerprint,
+                                             'survey_projection_and_fit': survey_budget_version})
++
++    @property
++    def citation_prompt_version(self):
++        return self._citation_prompt_version
+ 
+     @property
+     def registry(self):

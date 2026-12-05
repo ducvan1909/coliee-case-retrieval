@@ -1,0 +1,81 @@
+{
+  "version": "cm4-v5-catalog-recovery-independent-review-v1",
+  "status": "PASS_LOCAL_READ_ONLY_AUDIT",
+  "source_contract_sha256": "26904fcbaadb610d978bf7d9bb39a8ca113a90f77306d68814d6d8bafe1b9a3d",
+  "source": {
+    "ledger_events": 117,
+    "controller_requests": 29,
+    "controller_actions": 29,
+    "embedding_completed_requests": 31,
+    "reranker_completed_requests": 21,
+    "approved_needs": 21,
+    "materialized_items": 21,
+    "controller_in_flight": false,
+    "pending_action": false,
+    "active_action": false,
+    "final_present": false,
+    "cumulative_known_input_tokens": 615775,
+    "cumulative_known_output_tokens": 4962,
+    "remaining_requests": {
+      "controller": 1080,
+      "embedding": 15,
+      "reranker": 3
+    }
+  },
+  "checks": {
+    "canonical_cache_lookup": {
+      "passed": 21,
+      "total": 21,
+      "uses_actual_source_context_and_canonical_actions": true,
+      "validates_permits_bindings_and_source_hashes": true
+    },
+    "catalog_service_unittest": {
+      "passed": 4,
+      "total": 4,
+      "module": "pipeline_v2.experiments.cm4_modal_runtime.tests.test_catalog_recovery_service",
+      "earlier_transient_run": "2 errors while test file was being revised; final rerun passed 4/4"
+    },
+    "independent_service_adversarial_probe": {
+      "passed": 8,
+      "total": 8,
+      "cases": [
+        "foreign_global_owner",
+        "changed_original_grant",
+        "existing_successor_fence",
+        "unfinished_predecessor_task",
+        "pending_predecessor_graph",
+        "child_in_predecessor_graph",
+        "foreign_predecessor_input",
+        "duplicate_new_call_claim"
+      ]
+    },
+    "service_owner_lifecycle": {
+      "initial_claim_retains_original_owner": true,
+      "failure_retains_original_owner": true,
+      "clean_terminal_marker_precedes_release": true
+    },
+    "engine_catalog_regression_and_related_tests": {
+      "passed": 22,
+      "total": 22
+    }
+  },
+  "findings": {
+    "confirmed_p1_p2": [],
+    "host_failure_cause": "Shared nested properties dict between decoder schema and tool descriptor caused repeated reason removal; deep-copy ownership repair verified with actual Engine and at least two approved needs.",
+    "historical_quality_caution": "Host-failed final=[] / F1=0 does not measure semantic quality.",
+    "p10_status": "plan only; no P10 semantic change audited or implemented"
+  },
+  "limitations": [
+    "No remote takeover or live provider execution was performed.",
+    "Worker integration tests were assigned to a different agent; this report does not independently claim their results.",
+    "Report records previously executed checks; no rerun was performed to create this artifact."
+  ],
+  "effects": {
+    "provider_calls": 0,
+    "remote_writes": 0,
+    "inference_calls": 0,
+    "deploy_calls": 0,
+    "production_file_edits": 0,
+    "report_file_writes": 1
+  }
+}

@@ -16,6 +16,7 @@ from pipeline_v2.agent_harness.harness import AgentHarness
 from pipeline_v2.agent_harness.ledger import Ledger, RunState
 from pipeline_v2.m6 import AdaptiveConfig
 from pipeline_v2.m6_live import _load, _settings
+from pipeline_v2.runtime_timing import measure
 from .policy import AdaptiveHarness, INSTRUCTIONS
 
 VERSION = 'experimental-supervised-m6-rt4-rt5-compact-registry-v2'
@@ -92,11 +93,16 @@ class Trace:
                'elapsed_seconds': round(perf_counter() - self.started, 3),
                'event': event_name, **fields}
         with self.lock:
-            self.run_dir.mkdir(parents=True, exist_ok=True)
-            with self.path.open('ab') as stream:
-                stream.write(encode(row) + b'\n')
-                stream.flush()
-            print(json.dumps(row, ensure_ascii=False), flush=True)
+            with measure('trace_serialize'):
+                encoded = encode(row) + b'\n'
+                console = json.dumps(row, ensure_ascii=False)
+            with measure('trace_write'):
+                self.run_dir.mkdir(parents=True, exist_ok=True)
+                with self.path.open('ab') as stream:
+                    stream.write(encoded)
+                    stream.flush()
+            with measure('trace_console'):
+                print(console, flush=True)
 
     @contextmanager
     def stage(self, name, *, call_id=None, **fields):

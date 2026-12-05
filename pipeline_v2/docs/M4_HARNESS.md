@@ -26,7 +26,7 @@ Run mới dùng contract assessment ở [mục 2.1 của kế hoạch](plan/AGEN
 `validate_model_response()` dùng chính schema đó để parse và kiểm đầu ra. Kiểm refs trùng, provenance và trạng thái nguồn thuộc host. Ledger cũ giữ contract gốc khi đọc hoặc resume.
 
 - `speaker.role=unknown` bỏ `type`. Các vai trò xác định nhận `type` theo từng nhánh. `case_relation` và `passage_location` là hai trục độc lập, nên `unknown` có thể đi cùng `pinpoint`.
-- Host kiểm lại JSON và xác nhận refs thuộc raw text trong payload hiện tại, đúng vai trò A/B và đúng provenance. Host dựng ID assessment, phiên bản, raw quote và byte offsets từ refs. Dấu hiệu cấu trúc quan sát từ M3 hỗ trợ kiểm tra provenance. Độ đúng của kết luận về người nói và quan hệ A→B cần đánh giá trên dữ liệu có nhãn.
+- Host kiểm lại JSON và xác nhận refs thuộc raw text trong payload hiện tại, đúng vai trò query case / candidate case và đúng provenance. Host dựng ID assessment, phiên bản, raw quote và byte offsets từ refs. Dấu hiệu cấu trúc quan sát từ M3 hỗ trợ kiểm tra provenance. Độ đúng của kết luận về người nói và quan hệ query case → candidate case cần đánh giá trên dữ liệu có nhãn.
 - Ứng viên chỉ có retrieval giữ quan hệ `unknown`. Hồ sơ thiếu bằng chứng giữ trạng thái `pending_evidence` cùng thông tin còn thiếu. Output sai schema hoặc refs bị từ chối và ghi lý do cùng usage vào ledger. Host áp dụng fallback theo chính sách run, với 0 request sửa output tự động. Retry lỗi transport vẫn theo budget đã khóa.
 
 ## Kiểm local
@@ -49,7 +49,7 @@ $tokenizer = 'cache/tokenizers/qwen36_27b_fp8'
 & .venv/Scripts/python.exe -m unittest pipeline_v2.tests.test_m4_corpus_action_policy pipeline_v2.tests.test_m4_modal_qwen pipeline_v2.tests.test_m4_harness pipeline_v2.tests.test_m4_tools -q
 ```
 
-Sau khi kiểm local đạt, chạy probe một request. Payload chỉ chứa dữ liệu tổng hợp. Prompt cố yêu cầu `speaker.role=unknown` cùng `type`. PASS cần engine trả đúng nhánh ở lần đầu, harness ghi ref A hợp lệ, trạng thái `pending_evidence` do thiếu đoạn B, usage đầy đủ và 0 retry.
+Sau khi kiểm local đạt, chạy probe một request. Payload chỉ chứa dữ liệu tổng hợp. Prompt cố yêu cầu `speaker.role=unknown` cùng `type`. PASS cần engine trả đúng nhánh ở lần đầu, harness ghi ref query case hợp lệ, trạng thái `pending_evidence` do thiếu đoạn candidate case, usage đầy đủ và 0 retry.
 
 ```powershell
 $stamp = [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssfffZ')
@@ -57,7 +57,7 @@ $probe = "pipeline_v2/reviews/m4_live_$stamp/probe"
 & .venv/Scripts/python.exe -m pipeline_v2.m4_live probe --tokenizer-dir $tokenizer --run-dir $probe
 ```
 
-Chỉ khi probe PASS, chạy một query kỹ thuật đã dùng trong kiểm local, `017984.txt`. Có thể dùng lại [probe đã đạt](../reviews/m4_live_20261112T081741491Z/probe/report.json) khi model, adapter và schema probe giữ nguyên. Runner dùng BM25 local và giới hạn tối đa sáu request model, 0 retry. Host giới hạn schema theo trạng thái của lượt. Lượt đầu tìm một hit, lượt sau mở hit nếu có `open_ref`, rồi nạp lại raw refs khi cần. Nhánh assessment chỉ mở khi A/B cùng có raw excerpts trong payload. Nhánh dừng xử lý khi đã có assessment hoặc không còn bước hợp lệ. Host kiểm lại schema của lượt trước khi thực thi action. PASS cần mọi response hợp lệ ngay lần đầu, ít nhất một assessment có raw refs cả A và B được validator chấp nhận, usage đầy đủ và kết thúc theo contract hoặc ngân sách.
+Chỉ khi probe PASS, chạy một query kỹ thuật đã dùng trong kiểm local, `017984.txt`. Có thể dùng lại [probe đã đạt](../reviews/m4_live_20261112T081741491Z/probe/report.json) khi model, adapter và schema probe giữ nguyên. Runner dùng BM25 local và giới hạn tối đa sáu request model, 0 retry. Host giới hạn schema theo trạng thái của lượt. Lượt đầu tìm một hit, lượt sau mở hit nếu có `open_ref`, rồi nạp lại raw refs khi cần. Nhánh assessment chỉ mở khi query case / candidate case cùng có raw excerpts trong payload. Nhánh dừng xử lý khi đã có assessment hoặc không còn bước hợp lệ. Host kiểm lại schema của lượt trước khi thực thi action. PASS cần mọi response hợp lệ ngay lần đầu, ít nhất một assessment có raw refs cả query case và candidate case được validator chấp nhận, usage đầy đủ và kết thúc theo contract hoặc ngân sách.
 
 Model nhận `available_tool` gồm tên, mô tả, lúc dùng, tham số và kết quả của tool được phép. `search_cases_by_issue` nhận `issue`. `read_case_passages`, `reload_delivered_passages` và `finish_case_review` nhận args rỗng khi host đã xác định tham số. Khi payload có đúng một đoạn gốc mỗi phía, `assess_case_link` chỉ nhận `case_relation`, `passage_location` và `reason` tối đa 120 ký tự. Host điền ID và raw refs từ payload, giữ speaker `unknown` trong lượt corpus một cặp. Probe schema vẫn kiểm nhánh speaker. Host kiểm schema ngoài rồi chuyển về action nội bộ của harness. Token count trước admission tính cả định nghĩa tool trong prompt. Report lưu tên tool model thấy, action nội bộ và fingerprint schema theo lượt.
 

@@ -1,0 +1,48 @@
+{
+  "status": "BASELINE_PROFILE_ONLY_HARNESS_PREPARATION_FAILED",
+  "source": "independent tester inline read-only benchmark",
+  "provider_calls": 0,
+  "session_initialization_seconds": null,
+  "items": [
+    {
+      "id": "d15b6ab62e987c97",
+      "wall_seconds": 33.192025499998635,
+      "dense_query_seconds": 27.807203399999707,
+      "dense_validation_seconds": 4.028087599999708,
+      "metadata_get_many_seconds": 3.1083643000019947,
+      "shard_misses": 100,
+      "cache_batch_seconds": 0.8114134999941598
+    },
+    {
+      "id": "e1f1b4366dbe61d9",
+      "wall_seconds": 5.534839699999793,
+      "dense_query_seconds": 0.8663061000006564,
+      "dense_validation_seconds": 3.5613047999995615,
+      "metadata_get_many_seconds": 2.6470550000012736,
+      "shard_misses": 100,
+      "cache_batch_seconds": 0.8036647999961133
+    },
+    {
+      "id": "94c103d0f96fef06",
+      "wall_seconds": 5.390653200000088,
+      "dense_query_seconds": 0.654197199999544,
+      "dense_validation_seconds": 3.6758198000006814,
+      "metadata_get_many_seconds": 2.665491600013411,
+      "shard_misses": 99,
+      "cache_batch_seconds": 0.8572396000054141
+    },
+    {
+      "id": "9dcd645c6514a9e8",
+      "wall_seconds": 4.844125199999326,
+      "dense_query_seconds": 0.6641963999991276,
+      "dense_validation_seconds": 3.0359668000000966,
+      "metadata_get_many_seconds": 2.111373399997319,
+      "shard_misses": 100,
+      "cache_batch_seconds": 0.7686467999992601
+    }
+  ],
+  "wall_seconds": 48.96164359999784,
+  "hybrid_parity": "PASS exact for all4: channels coverage hits policy query_case query_sha256 query_vector full_manifest_sha256 embedding_fingerprint collection",
+  "preparation_limit": "First item omitted required source-local fallback in this initial harness, so documents/passages parity failed; other3 matched. Do not use as full preparation acceptance. Fixed in benchmark.py.",
+  "gw3_unchanged": true
+}

@@ -1,0 +1,48 @@
+{
+  "status": "READY_FOR_AG_CODE_AND_LOCAL_GATES_COMPLETE",
+  "campaign": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-completion\\71f970457ee019a897087cb9.json",
+  "campaign_sha256": "64af661bd024058c56b73bfb7988c60d2dcf024693ba11390715b9ade003afb0",
+  "argv": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "-m",
+    "pipeline_v2.experiments.cm4_modal_runtime.handoff",
+    "completion",
+    "run",
+    "--plan",
+    "cache\\cm4-completion\\71f970457ee019a897087cb9.json"
+  ],
+  "bundle_id": "3299d4a43edafd3712164507",
+  "stage_order": [
+    "retrieval-compare",
+    "fresh-case"
+  ],
+  "provider_request_caps_by_stage": {
+    "retrieval-compare": {
+      "controller": 0,
+      "embedding": 46,
+      "reranker": 24
+    },
+    "fresh-case": {
+      "controller": 1109,
+      "embedding": 46,
+      "reranker": 24
+    }
+  },
+  "active_modules_verified": 163,
+  "code_and_compatibility_pins_verified": 250,
+  "actual_fresh_worker_status": "PASS_CLOUD_FRESH_CASE_PREFLIGHT",
+  "actual_input_tokens": 4526,
+  "actual_worker_seconds": 67.13789170000018,
+  "archived_deleted_source_files": 41,
+  "archived_deleted_source_bytes": 312735,
+  "protected_sealed_files_unchanged": 7,
+  "new_provider_calls_by_codex": 0,
+  "remote_operations_by_codex": 0,
+  "dry_run_no_children_or_rpc": true,
+  "deployed": false,
+  "submitted": false,
+  "quality_results_available": false,
+  "execution_actor": "AG/user",
+  "independent_gate": "20PASS plus localized fix1affectedPASS; no confirmedP1/P2 in reviewed scope"
+}

@@ -1,6 +1,8 @@
 # M6: điều phối thích ứng trên M4
 
-## RT3: bản đồ cấu trúc phân cấp của A (opt-in)
+<a id="rt3-bản-đồ-cấu-trúc-phân-cấp-của-a-opt-in"></a>
+
+## RT3: bản đồ cấu trúc phân cấp của query case (opt-in)
 
 Profile mới có thể khai báo đầy đủ:
 
@@ -34,12 +36,12 @@ trên tiến trình mới, từ chối source/config/case khác hoặc đường
 Mỗi vùng ghi byte length, số paragraph giao vùng và số paragraph chỉ phủ một
 phần; đây là thống kê cấu trúc theo spans, không phải nhãn nội dung.
 
-Root map hiện toàn A. `expand_query_map(map_ref)` mở cấp nhỏ hơn hoặc quay lại
+Root map hiện toàn query case. `expand_query_map(map_ref)` mở cấp nhỏ hơn hoặc quay lại
 parent/root; từ parent có thể chọn sibling. `read_query_passages(query_ref)` đọc
 raw ở current node hoặc child ngay ở bất kỳ cấp nào, không bắt buộc xuống leaf.
 Host chuyển ref thành `hit_spans` cho M3; byte cap và continuation hiện hành giữ
 nguyên. M3 có thể trả thêm context theo contract nguồn; coverage tính theo bytes
-thực sự giao, không tự coi toàn vùng đã đọc. A ngắn vẫn được giao toàn văn nếu
+thực sự giao, không tự coi toàn vùng đã đọc. query case ngắn vẫn được giao toàn văn nếu
 vừa payload; hierarchical mode không ép seed paragraph như đường cũ.
 
 Map chỉ dùng nhãn trung tính, heading có thật và snippets nguyên văn với raw
@@ -53,7 +55,7 @@ và headings, không bỏ child hoặc tạo lỗ coverage. Mọi child (hoặc 
 phải còn literal không rỗng; `snippet_chars=0` bị từ chối. Nếu metadata và literal
 tối thiểu vẫn không vừa thì báo unfit, không trả map chỉ có refs. Harness kiểm
 tiếp toàn prompt/catalog/schema/raw với payload cap hiện hành; các route map/read
-của mọi child được giữ khi trim. Khi có raw A, map dùng một literal tối đa 24 ký
+của mọi child được giữ khi trim. Khi có raw query case, map dùng một literal tối đa 24 ký
 tự mỗi child; dưới áp lực toàn payload có thể thu ngắn thêm nhưng không về rỗng,
 để phần raw và tool tìm từ paragraph partial còn vào được lượt tiếp theo.
 
@@ -64,7 +66,7 @@ là unread/partial/full theo union raw spans trong các payload đã nhận resp
 `raw_offered` là none/partial/full của payload đang chuẩn bị. Vì vậy raw vừa mở
 nhưng chưa có lượt model tiếp theo vẫn chưa được tính đã đọc. Có thêm cờ
 `preview_currently_offered`, `search_used` và totals hữu hạn; đã thấy map không
-đồng nghĩa đã đọc/hiểu A. State được dựng lại từ ledger, không cần cache trong RAM.
+đồng nghĩa đã đọc/hiểu query case. State được dựng lại từ ledger, không cần cache trong RAM.
 Để tránh lặp metadata, page giữ `status_defaults`; status hiệu lực của một nút là
 defaults cộng `node.status` (các field khác mặc định). Cờ preview đang offer ở cấp
 page không được tính thành raw read hoặc seen trước receipt.
@@ -93,7 +95,7 @@ timings và query-vector provenance đã trả về, kể cả án ngoài top K 
 
 Journal embedding ghi path tương đối/hash/bindings trong `search_returned`, không
 đưa các channel lists này vào observation hoặc payload model. Liên kết `action_id`
-tới `action_started` trong ledger M6 cho biết query và `args._m6_need` cùng nguồn A
+tới `action_started` trong ledger M6 cho biết query và `args._m6_need` cùng nguồn query case
 làm căn cứ. RT1 không thêm trường mệnh đề debug, không đổi prompt/schema, caps,
 thứ tự/candidate pool hoặc gọi thêm retrieval/embedding.
 
@@ -132,34 +134,34 @@ Model nhận `available_tools` cùng JSON Schema chỉ chứa các nhánh hợp 
 
 | Tool model nhận | Model chọn | Host giữ |
 |---|---|---|
-| `search_cases_by_issue` | Cụm vấn đề và `a_paragraph_ref` từ A | Kênh, limits, loại query khỏi ứng viên, kiểm đoạn A và ghi provenance vào source need |
-| `find_citation_matches` | Ref của citation nguyên văn trong A hiện tại | Chuỗi thật, byte spans/hash, matching method và scan limits |
+| `search_cases_by_issue` | Cụm vấn đề và `a_paragraph_ref` từ query case | Kênh, limits, loại query khỏi ứng viên, kiểm đoạn query case và ghi provenance vào source need |
+| `find_citation_matches` | Ref của citation nguyên văn trong query case hiện tại | Chuỗi thật, byte spans/hash, matching method và scan limits |
 | `continue_citation_search` | Ref trang tìm citation chưa phủ hết | Cursor, citation/need gốc và kích thước trang |
-| `read_case_passages` | Candidate ref và trọng tâm đọc | Case ID, lead đã xác minh; mở lead lần đầu, tìm trong B theo focus ở lần sau |
-| `read_query_passages` | Ref vùng A hoặc trang bản đồ | Handle/offset, mô tả preview/heading/role và provenance |
+| `read_case_passages` | Candidate ref và trọng tâm đọc | Case ID, lead đã xác minh; mở lead lần đầu, tìm trong candidate case theo focus ở lần sau |
+| `read_query_passages` | Ref vùng query case hoặc trang bản đồ | Handle/offset, mô tả preview/heading/role và provenance |
 | `read_more_context` | Ref ngữ cảnh có mô tả parent/neighbor/continuation | Handle/cursor đã quan sát; không dùng marker cộng/trừ |
 | `reload_evidence` | Ref bộ raw evidence cần giao lại | Các source refs đã giao hoặc đang trong payload |
-| `assess_case_link` | Pair ref, quan hệ, location, lý do; attribution/evidence bổ sung khi có | Need/candidate ID, refs A/B và validator M4 |
+| `assess_case_link` | Pair ref, quan hệ, location, lý do; attribution/evidence bổ sung khi có | Need/candidate ID, refs query case / candidate case và validator M4 |
 | `review_conflicting_link` | Pair được trigger, nhãn và finding cụ thể | Trigger, tổng cap review, refs và assessment revision |
 | `finish_case_review` | Dừng theo policy, không tiến triển hoặc lỗi | Selector, prediction và fallback |
 
 Đặt `adaptive_config.channel=hybrid` để dùng trực tiếp M3 hybrid. Mỗi issue mới được gửi qua query embedding Qwen V2 đã khóa. M3 chạy case BM25, passage BM25 và dense exact trên Qdrant, rồi xếp hạng theo RRF với `k=60`. Giữ trần M3 là 100 án mỗi kênh, 4.096 dense hits và tối đa 20 án sau fusion. Host giữ điểm RRF, thứ hạng từng kênh, coverage và passage refs để đọc nguồn.
 
 `search_cases_by_issue(issue, a_paragraph_ref)` giữ nguyên hai trường model chọn.
-`m6.a_paragraphs` gắn ref với phần raw A hiện có, preview, khoảng byte, source hash
+`m6.a_paragraphs` gắn ref với phần raw query case hiện có, preview, khoảng byte, source hash
 và source excerpt. Host kiểm ref và hash trước khi tìm; `issue` tiếp tục là query.
 
 RT2 ngày 14/11/2026 (policy v7) cho phép cả phần paragraph bị cắt làm căn cứ tìm.
 Quy tắc cũ chỉ cấp handle khi toàn paragraph nằm trong một raw excerpt được thay
-bằng giao không rỗng giữa paragraph M2 và từng excerpt A thuộc
-`current_payload_source_refs`, đúng query ID và source hash. Không có raw A hiện
+bằng giao không rỗng giữa paragraph M2 và từng excerpt query case thuộc
+`current_payload_source_refs`, đúng query ID và source hash. Không có raw query case hiện
 tại thì không cấp ref tìm theo issue. Preview bản đồ vẫn chỉ là điều hướng.
 
 Paragraph đầy đủ giữ handle gốc; phần bị cắt dùng `<handle-gốc>@<start>:<end>`.
 Mỗi row có `span_bytes`, `source_ref`, `text_sha256` và preview của đúng phần raw
 đó; đồng thời giữ `paragraph_handle`, `paragraph_span_bytes` gốc và
 `paragraph_coverage=full|partial`. Source need `a_paragraph` giữ nguyên các field
-này để debug và chọn lại đúng phần A bên cạnh B. Ref partial không chứng minh đã
+này để debug và chọn lại đúng phần query case bên cạnh candidate case. Ref partial không chứng minh đã
 đọc toàn paragraph hoặc đủ ngữ cảnh; model có thể tìm ngay hoặc mở thêm theo nhu cầu.
 
 Các phần rời/overlap không chứa nhau vẫn là lựa chọn riêng, không ghép bytes từ
@@ -173,7 +175,7 @@ mới vì code/policy binding đã đổi; không resume run khóa dưới v6.
 
 Schema v4 bỏ regex `\S` khỏi các trường văn bản tự do M6 để tránh lỗi chuyển JSON Schema sang grammar. `issue` và `focus` cần ít nhất bốn ký tự và hai từ sau trim. Host từ chối lý do, finding hoặc mô tả bằng chứng thiếu nếu chỉ gồm khoảng trắng. Rà soát các schema decoder của M4 và M5 cho thấy các trường văn bản ở đó dùng giới hạn độ dài và không dùng regex này.
 
-Khi M6 vừa mở B, lượt tiếp theo ưu tiên ghép raw B với đúng đoạn A đã dùng để tìm ra B. Payload bỏ bớt lựa chọn điều hướng khi cần để chừa chỗ cho cặp nguồn. Nếu B phải cắt, phần còn lại vẫn chờ giao. Tool assessment chỉ xuất hiện khi có raw refs hợp lệ của cả hai phía. Nếu không ghép được trong cap, M6 quay về cách giao nguồn thông thường và vẫn ghi trạng thái coverage.
+Khi M6 vừa mở candidate case, lượt tiếp theo ưu tiên ghép raw candidate case với đúng đoạn query case đã dùng để tìm ra candidate case. Payload bỏ bớt lựa chọn điều hướng khi cần để chừa chỗ cho cặp nguồn. Nếu candidate case phải cắt, phần còn lại vẫn chờ giao. Tool assessment chỉ xuất hiện khi có raw refs hợp lệ của cả hai phía. Nếu không ghép được trong cap, M6 quay về cách giao nguồn thông thường và vẫn ghi trạng thái coverage.
 
 `lexical_both` vẫn là mặc định cho profile local cũ. Các profile BM25 cấp án, BM25 passage và hai kênh lexical vẫn dùng được. Khi đã chọn hybrid, lỗi tìm kiếm đi vào ledger và kết thúc theo policy lỗi hiện hành. Các lịch M5/M6 cần cùng toolbox, giới hạn, budget và selector khi so sánh.
 
@@ -181,11 +183,11 @@ Hybrid yêu cầu `embedding_budget` có `max_requests` và `max_input_tokens`. 
 
 Citation matcher chỉ quan sát một số định dạng neutral citation và SCR bằng regex (`m6-citation-regex-v1`). Nó không phát hiện đầy đủ tên án, citation mọi định dạng hoặc xác minh identity. Hit giữ `observed_not_identity_verified`, method, offsets và coverage; trang scan tiếp theo có tool riêng. Không dùng cả paragraph làm citation string.
 
-Source need giữ search intent/route, refs A và source/hash/spans lúc tìm; mỗi candidate giữ các need đưa nó vào pool cùng tối đa ba mô tả lead/rank/score/kênh và preview tối đa 320 ký tự (ghi rõ bị cắt, không phải evidence). Assessment chỉ mở khi current A tương ứng need và current B cùng có trong payload. Nếu raw A bị cắt thành ref mới, need vẫn giữ nguyên, pair ghi `context_coverage=partial`; đây không phải chứng nhận đủ ngữ cảnh.
+Source need giữ search intent/route, refs query case và source/hash/spans lúc tìm; mỗi candidate giữ các need đưa nó vào pool cùng tối đa ba mô tả lead/rank/score/kênh và preview tối đa 320 ký tự (ghi rõ bị cắt, không phải evidence). Assessment chỉ mở khi current query case tương ứng need và current candidate case cùng có trong payload. Nếu raw query case bị cắt thành ref mới, need vẫn giữ nguyên, pair ghi `context_coverage=partial`; đây không phải chứng nhận đủ ngữ cảnh.
 
 ## Attribution và targeted review
 
-Assessment có thể dùng speaker schema phân nhánh M4: unknown không kèm type; role xác định cần các refs speaker/container/quote chain phù hợp để validator kiểm. Các refs bổ sung phải thuộc A hoặc đúng B của pair, đều hiện diện trong payload. `missing_evidence` là danh sách mô tả context cụ thể cần đọc tiếp; M4 giữ hồ sơ pending. Counterevidence được model chọn bằng current refs đã nằm trong assessment dependencies, host kiểm đúng pair rồi materialize raw records/provenance vào note M4; không chuyển counterevidence thành identity support.
+Assessment có thể dùng speaker schema phân nhánh M4: unknown không kèm type; role xác định cần các refs speaker/container/quote chain phù hợp để validator kiểm. Các refs bổ sung phải thuộc query case hoặc đúng candidate case của pair, đều hiện diện trong payload. `missing_evidence` là danh sách mô tả context cụ thể cần đọc tiếp; M4 giữ hồ sơ pending. Counterevidence được model chọn bằng current refs đã nằm trong assessment dependencies, host kiểm đúng pair rồi materialize raw records/provenance vào note M4; không chuyển counterevidence thành identity support.
 
 Review trigger hiện gồm quan hệ mâu thuẫn giữa need, context có quoted paragraph và một mẫu audit deterministic trong nhóm chưa trigger. Finding được ghi trong assessment revision; số review dùng chung cap requests/tokens với controller và `max_reviews`. Chưa có trigger sát cutoff vì selector chưa chốt. Trigger quote là heuristic quan sát, reviewer vẫn là model inference, không phải gold hay chứng nhận attribution đúng.
 
@@ -216,7 +218,7 @@ Settings JSON có các trường `query_id`, `tokenizer_dir`, `byte_budget`, `ma
 & .venv/Scripts/python.exe -m pipeline_v2.m6_live run --run-dir pipeline_v2/reviews/m6_local_v1/live_preflight_20261112_v2
 ```
 
-`run` kiểm code/source/index/profile binding và hash preview trước khi xử lý. Resume cùng lệnh giữ ledger/caps và dừng khi receipt unknown, không tự reset hoặc gửi lại request không rõ kết quả. CLI hiện phục vụ gate controller/evidence, chưa nối selector hoặc baseline đã khóa; prediction tiếp tục null. Muốn kiểm semantic phải đối chiếu evidence thật riêng, không lấy schema PASS làm đúng quan hệ A→B.
+`run` kiểm code/source/index/profile binding và hash preview trước khi xử lý. Resume cùng lệnh giữ ledger/caps và dừng khi receipt unknown, không tự reset hoặc gửi lại request không rõ kết quả. CLI hiện phục vụ gate controller/evidence, chưa nối selector hoặc baseline đã khóa; prediction tiếp tục null. Muốn kiểm semantic phải đối chiếu evidence thật riêng, không lấy schema PASS làm đúng quan hệ query case → candidate case.
 
 Chạy hybrid live theo [pilot discovery và quy trình đối chiếu gold](../reviews/m6_discovery_pilot/README.md). Profile chẩn đoán cũ ở `m6_hybrid_local_v1` dùng cap payload 24.000 cho replay local. Pilot giới hạn payload theo cửa sổ 8.192 token của deployment hiện tại.
 

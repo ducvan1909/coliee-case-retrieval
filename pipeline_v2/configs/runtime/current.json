@@ -1,0 +1,61 @@
+{
+  "schema_version": "coliee-runtime-entry-v1",
+  "models": {
+    "controller": "pipeline_v2/configs/models/controller-qwen38.json",
+    "embedding": "pipeline_v2/configs/models/embedding-current.json",
+    "reranker": "pipeline_v2/configs/models/reranker-current.json"
+  },
+  "policy": "pipeline_v2/configs/policies/cm4-current.json",
+  "target": {
+    "workspace": "ducvan122006",
+    "environment": "main",
+    "apps": {
+      "controller": {
+        "app": "coliee-qwen38-27b-fp8-l40s",
+        "class": "Qwen",
+        "method": "generate"
+      },
+      "embedding": {
+        "app": "coliee-pipeline-v2-embed-m3-opt-v2",
+        "class": "Embedder",
+        "method": "encode"
+      },
+      "reranker": {
+        "app": "coliee-cm4-qwen3-reranker-l4",
+        "class": "Reranker",
+        "method": "score"
+      },
+      "cpu": {
+        "app": "coliee-cm4-configured-qwen38-v1",
+        "class": "",
+        "method": "execute"
+      }
+    },
+    "storage": {
+      "inputs": "coliee-cm4-runtime-input-v1",
+      "state": "coliee-cm4-runtime-state-v1",
+      "owners": "coliee-cm4-runtime-owners-v1",
+      "controller_cache": "coliee-qwen38-27b-fp8-hf-v1",
+      "reranker_cache": "coliee-cm4-reranker-hf-v1",
+      "embedding_cache": "coliee-pipeline-v2-qwen3-4b-cache-v1"
+    },
+    "function_ids": {
+      "controller": null,
+      "embedding": null,
+      "reranker": null,
+      "cpu": null
+    }
+  },
+  "resources": {
+    "qdrant_url": "http://127.0.0.1:6333",
+    "sidecar_host": "127.0.0.1",
+    "sidecar_http_port": 6333,
+    "sidecar_grpc_port": 6334,
+    "qdrant_binary": "/qdrant/qdrant",
+    "vector_cache_mib": 128,
+    "vector_workers": 2,
+    "result_poll_seconds": 30,
+    "result_reconnect_seconds": 5,
+    "qdrant_grpc_port": 6334
+  }
+}

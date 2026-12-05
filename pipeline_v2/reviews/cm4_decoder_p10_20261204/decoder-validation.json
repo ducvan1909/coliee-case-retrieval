@@ -1,0 +1,58 @@
+{
+  "status": "PASS_EXACT_XGRAMMAR_CPU",
+  "xgrammar_version": "0.1.33",
+  "decoder_format": {
+    "any_whitespace": false,
+    "separators": [
+      ",",
+      ":"
+    ]
+  },
+  "schema": {
+    "historical": {
+      "type": "string",
+      "description": "Use the same rendered embedding-token allowance as a source query; the host checks tokens, not characters.",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "current": {
+      "type": "string",
+      "description": "Use the same rendered embedding-token allowance as a source query; the host checks tokens, not characters."
+    }
+  },
+  "acceptance": {
+    "historical": {
+      "single_character": true,
+      "standalone_query": false,
+      "quoted_authority": false,
+      "unicode_authority": false,
+      "multiline": false,
+      "empty": false,
+      "whitespace": false
+    },
+    "current": {
+      "single_character": true,
+      "standalone_query": true,
+      "quoted_authority": true,
+      "unicode_authority": true,
+      "multiline": true,
+      "empty": true,
+      "whitespace": true
+    }
+  },
+  "host_nonblank_rejected": {
+    "empty": true,
+    "whitespace": true
+  },
+  "actual_engine_action_acceptance": {
+    "single_character": true,
+    "standalone_query": true,
+    "quoted_authority": true,
+    "unicode_authority": true,
+    "multiline": true
+  },
+  "actual_engine_schema_sha256": "a0030228efd1a5a3ac5a5c803de1ca3d62c7276ba075753396629cb77657712f",
+  "provider_calls": 0,
+  "model_loads": 0,
+  "network_calls": 0
+}

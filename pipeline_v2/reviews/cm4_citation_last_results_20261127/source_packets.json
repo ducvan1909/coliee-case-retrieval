@@ -1,0 +1,2415 @@
+{
+  "Q58_041791": {
+    "pair": {
+      "case_id": "041791.txt",
+      "ordinal": 58,
+      "permit_ref": "gate-feb1beb155343d3757e60b7c"
+    },
+    "edge": {
+      "action_id": "3075999ea038e76404e8714fe9a5c843401e4f10086fbc251e3aa68ab431b617",
+      "candidate_id": "041791.txt",
+      "hypothesis_id": "citation-target-c02be87f64c9eaabdc4240a1",
+      "original_anchor_span": [
+        29532,
+        30258
+      ],
+      "packet_id": "80742057b4bd6774cc5eb21eec4248a9cca38ccda7e9db5d01c6b51804086991",
+      "query_id": "eb5ca8ea2badd35b95268864e1ebae6c23e014dac9b9270e4eecb9b76200e8b8",
+      "reason": "A (r6485313535) quotes a Federal Court of Appeal decision regarding interlocutory appeals. B (r078131f1b3) is a Federal Court decision (Shore, J.) that quotes Justice Pelletier in Wang. The quoted text in A matches the text in B, but B is a",
+      "refs": {
+        "a_refs": [
+          "bac78404254629d2690f5e2d6088fdef40df4f860ed10c1c02b8f4c0c8f76c65"
+        ],
+        "b_refs": [
+          "f3fb6ce14268b78f4a509ec356b66e88a4194c7452b0c405d4e96a289c26777b",
+          "91fe99f75d2fe95c9caf2dd40c928050151fd6efbb890f5979f166d36c4a13f3"
+        ],
+        "identity_refs": []
+      },
+      "relation": "unresolved",
+      "request_id": "377fd5ec4191abd4cf49360a30586e05b5357df449fd9a929225ce2ccb88be26",
+      "revision": "1923e469c416947d0b72dff509d224cdd45101004924a685c2163169297c6123",
+      "scope_change_semantics": "Span differences are recorded, not a host semantic finding of target drift.",
+      "scope_equals_original_anchor": true,
+      "selected_scope": {
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "spans": [
+          [
+            29532,
+            30258
+          ]
+        ]
+      },
+      "target_status": "unbound"
+    },
+    "receipt": {
+      "seq": 81,
+      "action": {
+        "action": "conclude_candidate",
+        "args": {
+          "a_refs": [
+            "bac78404254629d2690f5e2d6088fdef40df4f860ed10c1c02b8f4c0c8f76c65"
+          ],
+          "b_refs": [
+            "f3fb6ce14268b78f4a509ec356b66e88a4194c7452b0c405d4e96a289c26777b",
+            "91fe99f75d2fe95c9caf2dd40c928050151fd6efbb890f5979f166d36c4a13f3"
+          ],
+          "citation_relation": "unresolved",
+          "identity_refs": [],
+          "reason": "A (r6485313535) quotes a Federal Court of Appeal decision regarding interlocutory appeals. B (r078131f1b3) is a Federal Court decision (Shore, J.) that quotes Justice Pelletier in Wang. The quoted text in A matches the text in B, but B is a"
+        }
+      },
+      "at_utc": "2026-11-27T04:25:51.313637+00:00",
+      "cm_scripted_offline": false,
+      "error": null,
+      "input_tokens": 6024,
+      "kind": "request_result",
+      "output_tokens": 185,
+      "provider_latency_ms": 18296.518639999987,
+      "raw_model_reply": "{\n  \"action\": \"conclude_candidate\",\n  \"args\": {\n    \"citation_relation\": \"unresolved\",\n    \"a_refs\": [\n      \"r6485313535\"\n    ],\n    \"identity_refs\": [],\n    \"b_refs\": [\n      \"rb0b903ba08\",\n      \"r078131f1b3\"\n    ],\n    \"reason\": \"A (r6485313535) quotes a Federal Court of Appeal decision regarding interlocutory appeals. B (r078131f1b3) is a Federal Court decision (Shore, J.) that quotes Justice Pelletier in Wang. The quoted text in A matches the text in B, but B is a\"\n  }\n}",
+      "raw_model_reply_encoding": "native",
+      "received_response": true,
+      "request_id": "377fd5ec4191abd4cf49360a30586e05b5357df449fd9a929225ce2ccb88be26",
+      "schema_validation": "passed",
+      "status": "success",
+      "telemetry_error": null,
+      "transport_elapsed_ms": 19848.1898,
+      "transport_metadata": {
+        "call_id": "fc-01M8DM0MFGAMFHFVF1EVJQVTP8",
+        "connection_errors": 0,
+        "error_code": null,
+        "expected_input_tokens": 6024,
+        "finish_reason": "stop",
+        "gpu": "NVIDIA L40S",
+        "input_policy_fingerprint": "5c79d5f10d59d825fb0417364638e7f499108fb09a84d826959d2a8cdb425ea2",
+        "input_tokens": 6024,
+        "instruction_sha256": "ac66c2283278547c4a5329aeed33dce6cd073c2816eb993f8d1171ab1f6bc192",
+        "latency_ms": 18296.518639999987,
+        "model": "Qwen/Qwen3.6-27B-FP8",
+        "output_token_cap": 1024,
+        "output_tokens": 185,
+        "pending_polls": 0,
+        "prompt_profile_id": "candidate_review",
+        "rendered_prompt_sha256": "0a2a24c25667942890b6ebd43065e603bf77371fa69da45d72ec54d35d097016",
+        "request_id": "377fd5ec4191abd4cf49360a30586e05b5357df449fd9a929225ce2ccb88be26",
+        "revision": "a56219b8202864dc6d3e565be5ff1eea01f54cb4",
+        "startup_seconds": 140.473644087,
+        "status": "received",
+        "submission_attempted": true,
+        "vllm_version": "0.19.1",
+        "wait_policy": "poll_same_call"
+      }
+    },
+    "decision_manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/377fd5ec4191abd4cf49360a30586e05b5357df449fd9a929225ce2ccb88be26.json",
+    "decision_payload_sha256": "cc9abe58c9c864aa1d103fa26ecbc79813202d43e505de602b83028cd10b93a9",
+    "excerpts": [
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Literal query proposition"
+        },
+        "provenance_overlay": true,
+        "ref": "bac78404254629d2690f5e2d6088fdef40df4f860ed10c1c02b8f4c0c8f76c65",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          29532,
+          30258
+        ],
+        "text": "[58]\r\nThe Federal Court of Appeal has held that it is not necessary or desirable to dispose of appeals (such as the one brought by the Respondent) on the basis of the merits of the contentions made before the motions judge and again before the Court of Appeal:\r\n\"In my respectful view, where, as here, an appeal is taken from a discretionary order of the Motions Judge in an interlocutory matter, a disposition most consistent with the optimum use of judicial resources and the optimum conservation of judicial time should focus not on the merits of the contentions before the Motions Judge, but rather on the question of whether or not the Motions Judge exercised his or her discretion judicially in the making of the order. ",
+        "text_sha256": "43a33e6c7974f6243fce7ecb5fc0e2af06f5e548e0b32ab586138322afacbbba"
+      },
+      {
+        "case_id": "041791.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Literal candidate opening for checking B identity; match unverified; Literal candidate opening; observed identity fields require semantic checking"
+        },
+        "provenance_overlay": true,
+        "ref": "f3fb6ce14268b78f4a509ec356b66e88a4194c7452b0c405d4e96a289c26777b",
+        "source_hash": "2bb6e08f5c5f4825c121195be685ebea856a9722b9e0fb52037aa4deb1742e91",
+        "span_bytes": [
+          0,
+          900
+        ],
+        "text": " \r\n \r\n \r\n \r\n \r\n \r\n \r\n \r\n  <FRAGMENT_SUPPRESSED> ) \r\n \r\n \r\n \r\n  <FRAGMENT_SUPPRESSED>  \r\n \r\n \r\n \r\n Federal Court \r\n \r\n Shore, J. \r\n \r\n January 31, 2007. \r\n \r\n \r\n \r\n Counsel: \r\n \r\n Peter Shams, for the applicants; \r\n \r\n Zoe Richard, for the respondent. \r\n \r\n \r\n \r\n Solicitors of Record: \r\n \r\n Saint-Pierre Grenier, Montreal, Quebec, for the applicants; \r\n \r\n John H. Sims, Q.C, Deputy Attorney General of Canada, Ottawa, Ontario, for the respondent. \r\n \r\n \r\n \r\n Summary: \r\n \r\n This case is unedited, therefore contains no summary. Any footnotes found in this case will appear below end of document. \r\n \r\n \r\n \r\n INTRODUCTION \r\n \r\n \r\n \r\n [1] \r\n   \r\n Shore, J. \r\n : [10] …I am therefore of the view that where a motion for a stay is made from a Removal Officer's refusal to defer removal, the judge hearing the motion ought not simply apply the \"serious issue\" test, but should go further and closely ex",
+        "text_sha256": "e7d8b4e52fa3d2072f914b0906de400e5252d265297097e015002cdcb1c9727b"
+      },
+      {
+        "case_id": "041791.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Literal Background excerpt, automatically selected; meaning unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "f5fe9ee5e55b0a1d0754488e7cb74cf741fac411029b269fe3d55f76d3c6189d",
+        "source_hash": "2bb6e08f5c5f4825c121195be685ebea856a9722b9e0fb52037aa4deb1742e91",
+        "span_bytes": [
+          3743,
+          4643
+        ],
+        "text": "\n [5] \r\n  The Affidavit of Ms. Josée Groulx offers a detailed chronology of the Applicants’ file to which reference is made in respect of the salient points in the analysis portion of the decision. \r\n \r\n \r\n \r\n issue \r\n \r\n \r\n \r\n [6] \r\n  Do the Applicants meet the tri-partite test established by this Court to decide motions to stay the execution of removal orders? \r\n \r\n \r\n \r\n ANALYSIS \r\n \r\n \r\n \r\n [7] \r\n  In order to be granted a stay of their removal, the Applicants must demonstrate that they meet all three criteria of the tri-partite test established by the Federal Court of Appeal in  <FRAGMENT_SUPPRESSED>  (QL), they need to demonstrate (1) a serious issue to be tried, (2) that they will suffer irreparable harm if the deportation order is executed and (3) that the balance of convenience favours them instead of the  <FRAGMENT_SUPPRESSED>  (QL).) \r\n \r\n \r\n \r\n SERIOUS ISSUE \r\n \r\n \r\n \r\n [8",
+        "text_sha256": "9d843cb73d10fd27e1910cf93b9fb874887631b15b06228241158c095c738154"
+      },
+      {
+        "case_id": "041791.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Retrieved passage and adjacent source context"
+        },
+        "provenance_overlay": true,
+        "ref": "68ed98f281bb09e5604c45002341d23ea7e7cb85111a77363f58a59ed4e730cb",
+        "source_hash": "2bb6e08f5c5f4825c121195be685ebea856a9722b9e0fb52037aa4deb1742e91",
+        "span_bytes": [
+          4933,
+          6162
+        ],
+        "text": "oval, the judge hearing the motion ought not simply apply the \"serious issue\" test, but should go further and closely examine the merits of the underlying application. \r\n \r\n \r\n \r\n [11] \r\n  In RJR-MacDonald Inc., supra, the Supreme Court of Canada held that, in the context of constitutional issues, motions judges faced with a request for an interlocutory injunction ought not to delve into the merits of the underlying application other than to determine that there is indeed a serious issue to be tried. But the Court went on to identify two circumstances where the Court should address the merits, one of which is where the interlocutory application will effectively decide the underlying application. In that case, the Court said, the motions judge should address the merits of the application… It is that the test of serious issue becomes the likelihood of success on the underlying application since granting the relief sought in the interlocutory application will give the applicant the relief sought in the application for judicial review. \r\n \r\n \r\n \r\n [9] \r\n  Therefore, the Court hearing the Applicants’ motion, not only applies the \"serious issue\" test, but, goes further and closely examines the merits of the unde",
+        "text_sha256": "ec8d2107737596b54ab98780dd0a28487e2a5352c32480206771b9147ea11e87"
+      },
+      {
+        "case_id": "041791.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "original_B_hit; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "82fc37c4a11913ce436ea5cd72a48d271b14deec33269bd2e410718cd49ffbfc",
+        "source_hash": "2bb6e08f5c5f4825c121195be685ebea856a9722b9e0fb52037aa4deb1742e91",
+        "span_bytes": [
+          5113,
+          5982
+        ],
+        "text": "[11] \r\n  In RJR-MacDonald Inc., supra, the Supreme Court of Canada held that, in the context of constitutional issues, motions judges faced with a request for an interlocutory injunction ought not to delve into the merits of the underlying application other than to determine that there is indeed a serious issue to be tried. But the Court went on to identify two circumstances where the Court should address the merits, one of which is where the interlocutory application will effectively decide the underlying application. In that case, the Court said, the motions judge should address the merits of the application… It is that the test of serious issue becomes the likelihood of success on the underlying application since granting the relief sought in the interlocutory application will give the applicant the relief sought in the application for judicial review.",
+        "text_sha256": "de498a8a68741a8c137ec2ea21bda292360eb8aff47d2fc5c6ff67c3f5bf2c80"
+      },
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "be92f4d4bc150f04863f2cb48becc516bd3b3a1f872139cc639c3ddc892d83bc",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          28889,
+          29532
+        ],
+        "text": "[57]\r\nThe Applicants also point out that it is well settled that the Court will not interfere with the discretion of a prothonotary making an interlocutory order unless it is demonstrated to the satisfaction of the Court that the prothonotary either erred in the application of the pleadings, or erred in law by misapplying a principle of law or applying an erroneous principle. If this standard is not met the Court cannot allow the appeal, even where it would have decided otherwise had it heard the matter at first instance (\r\n <FRAGMENT_SUPPRESSED> ; 209 N.R. 342 (F.C.A.), Isaac, C.J., McDonald, J., and Henry, D.J. (F.C.A.), para. 10).\r\n",
+        "text_sha256": "ad1b4526358938a937cf84df1804baadbe92020f8aa7a77d6b188d7f3ca9f75d"
+      },
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "c94769473ba0d7e9df469ff11c5b51d7a56f63e46aa183d3c588c02e4baab204",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          30258,
+          31056
+        ],
+        "text": "In other words, on appeal, the merits of the contentions should only be dealt with by counsel to the extent required in order to demonstrate that the discretion of the Motions Judge was not exercised judicially.\"\r\nVisx Inc.\r\n, supra, at para. 9\r\n[59]\r\nThe Applicants are of the view that the Respondent has filed an extensive compilation of documents that were not filed before Prothonotary Hargrave when he decided the Applicant's motion for leave to file a reply affidavit. For the hearing of that motion, the Respondent filed written representations consisting of 10 paragraphs and attached two cases. Clearly what the Respondent has filed on this appeal, even if taken from the court record, is not confined to the motion material that was before Prothonotary Hargrave when he made the Order.\r\n",
+        "text_sha256": "5fde77a7a9f25d26792621df782babb1616a7a33139788416a0be8d58c4c5c74"
+      },
+      {
+        "case_id": "041791.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "91fe99f75d2fe95c9caf2dd40c928050151fd6efbb890f5979f166d36c4a13f3",
+        "source_hash": "2bb6e08f5c5f4825c121195be685ebea856a9722b9e0fb52037aa4deb1742e91",
+        "span_bytes": [
+          4640,
+          5113
+        ],
+        "text": " [8] \r\n  In response to the Applicants, the threshold to be met is very low concerning the serious issue in their case. Justice Pelletier in Wang, above, stated: \r\n \r\n \r\n \r\n [10] …I am therefore of the view that where a motion for a stay is made from a Removal Officer's refusal to defer removal, the judge hearing the motion ought not simply apply the \"serious issue\" test, but should go further and closely examine the merits of the underlying application. \r\n \r\n \r\n \r\n ",
+        "text_sha256": "a80e7c7044b15ea4b3fe48caa7b99e5a0c3537c3f05d4a409aff25bb3df94634"
+      },
+      {
+        "case_id": "041791.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "962d49f0f6616edcc6543b3939de275e935f83a54bbc1a29aa13fe4f623d3023",
+        "source_hash": "2bb6e08f5c5f4825c121195be685ebea856a9722b9e0fb52037aa4deb1742e91",
+        "span_bytes": [
+          5982,
+          6193
+        ],
+        "text": " \r\n \r\n \r\n \r\n [9] \r\n  Therefore, the Court hearing the Applicants’ motion, not only applies the \"serious issue\" test, but, goes further and closely examines the merits of the underlying application. \r\n \r\n \r\n \r\n",
+        "text_sha256": "61492174342daced4691d18265a9a07e65f201864ba27d22c8f480e42470b282"
+      },
+      {
+        "case_id": "041791.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Literal candidate self-identity context; match unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "0c221a619350404bcabc4537baf45a3acb0736d86ed28206843ca0a28537094c",
+        "source_hash": "2bb6e08f5c5f4825c121195be685ebea856a9722b9e0fb52037aa4deb1742e91",
+        "span_bytes": [
+          98,
+          111
+        ],
+        "text": "Federal Court",
+        "text_sha256": "e227e3dd60699157d578e815a27d274dc5d99f6ce06c82d5f9185788dbcc0540"
+      },
+      {
+        "case_id": "041791.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Literal candidate self-identity context; match unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "0d0e268d8c9c8241814b8e2f09968a6893ca779ed77873975f266675710d6f34",
+        "source_hash": "2bb6e08f5c5f4825c121195be685ebea856a9722b9e0fb52037aa4deb1742e91",
+        "span_bytes": [
+          134,
+          151
+        ],
+        "text": "January 31, 2007.",
+        "text_sha256": "28612dbeced9e46754f52cecaca3bddc78f58d979b0b8ba788292131e7a254cb"
+      }
+    ],
+    "source_bytes_verified": true,
+    "p1_comparison": {
+      "p1_label": "cites_other",
+      "p1_payload_sha256": "6b74c67a0a10c756f4371024e726892e049d807d6f6b01e9b48a2a3d78fff8b7",
+      "same_excerpt_span_set": false,
+      "p2_spans": [
+        [
+          "021095.txt",
+          28889,
+          29532
+        ],
+        [
+          "021095.txt",
+          29532,
+          30258
+        ],
+        [
+          "021095.txt",
+          30258,
+          31056
+        ],
+        [
+          "041791.txt",
+          0,
+          900
+        ],
+        [
+          "041791.txt",
+          98,
+          111
+        ],
+        [
+          "041791.txt",
+          134,
+          151
+        ],
+        [
+          "041791.txt",
+          3743,
+          4643
+        ],
+        [
+          "041791.txt",
+          4640,
+          5113
+        ],
+        [
+          "041791.txt",
+          4933,
+          6162
+        ],
+        [
+          "041791.txt",
+          5113,
+          5982
+        ],
+        [
+          "041791.txt",
+          5982,
+          6193
+        ]
+      ],
+      "p1_spans": [
+        [
+          "021095.txt",
+          28332,
+          29532
+        ],
+        [
+          "021095.txt",
+          29532,
+          30258
+        ],
+        [
+          "021095.txt",
+          30258,
+          31458
+        ],
+        [
+          "041791.txt",
+          0,
+          900
+        ],
+        [
+          "041791.txt",
+          98,
+          111
+        ],
+        [
+          "041791.txt",
+          134,
+          151
+        ],
+        [
+          "041791.txt",
+          900,
+          1311
+        ],
+        [
+          "041791.txt",
+          1311,
+          1351
+        ],
+        [
+          "041791.txt",
+          1351,
+          2100
+        ],
+        [
+          "041791.txt",
+          3733,
+          4933
+        ],
+        [
+          "041791.txt",
+          4933,
+          6162
+        ],
+        [
+          "041791.txt",
+          6162,
+          7362
+        ]
+      ],
+      "causal_comparison": false,
+      "binary_expected": null
+    }
+  },
+  "Q38_020605": {
+    "pair": {
+      "case_id": "020605.txt",
+      "ordinal": 38,
+      "permit_ref": "gate-ba782570b2cf37642a8f835a"
+    },
+    "edge": {
+      "action_id": "423db0ec10feea5ce7994ea0597c408ff273eace5120a65635f3b6344ee2d5bc",
+      "candidate_id": "020605.txt",
+      "hypothesis_id": "citation-target-461cac50f6896de6335124b1",
+      "original_anchor_span": [
+        34629,
+        34921
+      ],
+      "packet_id": "f6394e5d4806ee9624f50f72e6c6c6eb8f254aea7ab7273a5718ccf7c3f0f8fc",
+      "query_id": "6f7b5019a9c974a5cb4eb3c5f26c8748eaa844ff3aa536c9fad21fb81e8ed998",
+      "reason": "A cites 'Walker, supra, at para. 4'. B is Reed J. in 020605.txt. The text in B para 4 matches A's quote, but A attributes it to Walker. B is not Walker; B is the source of the quote A attributes to Walker. Thus A cites Walker (other), not B",
+      "refs": {
+        "a_refs": [
+          "af1e1ef0da811ad579044a3815bb47a07988ebc4cedc70fe239e2de19cf2b9a2"
+        ],
+        "b_refs": [
+          "8046ca6987cc3e3161c3dc3de4f353716ff5748036e11870d9365735f31ee231"
+        ],
+        "identity_refs": [
+          "f53f0e335b49f3a87c033d1378eeb91c1a83943b3875837142cd525e81051acc"
+        ]
+      },
+      "relation": "cites_other",
+      "request_id": "ef86081fa46373505984abc4d9ad6b72a1fd5551798c479d490460cf76da4a61",
+      "revision": "d23c8aed1e1a852ce95c582254b643cf11044be70febe1c2cad148a89d41a87e",
+      "scope_change_semantics": "Span differences are recorded, not a host semantic finding of target drift.",
+      "scope_equals_original_anchor": true,
+      "selected_scope": {
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "spans": [
+          [
+            34629,
+            34921
+          ]
+        ]
+      },
+      "target_status": "bound"
+    },
+    "receipt": {
+      "seq": 11,
+      "action": {
+        "action": "conclude_candidate",
+        "args": {
+          "a_refs": [
+            "af1e1ef0da811ad579044a3815bb47a07988ebc4cedc70fe239e2de19cf2b9a2"
+          ],
+          "b_refs": [
+            "8046ca6987cc3e3161c3dc3de4f353716ff5748036e11870d9365735f31ee231"
+          ],
+          "citation_relation": "cites_other",
+          "identity_refs": [
+            "f53f0e335b49f3a87c033d1378eeb91c1a83943b3875837142cd525e81051acc"
+          ],
+          "ready": true,
+          "reason": "A cites 'Walker, supra, at para. 4'. B is Reed J. in 020605.txt. The text in B para 4 matches A's quote, but A attributes it to Walker. B is not Walker; B is the source of the quote A attributes to Walker. Thus A cites Walker (other), not B"
+        }
+      },
+      "at_utc": "2026-11-27T04:23:16.827949+00:00",
+      "cm_scripted_offline": false,
+      "error": null,
+      "input_tokens": 6821,
+      "kind": "request_result",
+      "output_tokens": 193,
+      "provider_latency_ms": 19398.916078000013,
+      "raw_model_reply": "{\n  \"action\": \"conclude_candidate\",\n  \"args\": {\n    \"citation_relation\": \"cites_other\",\n    \"a_refs\": [\n      \"r4b42b23c20\"\n    ],\n    \"identity_refs\": [\n      \"r89fe132b07\"\n    ],\n    \"b_refs\": [\n      \"r63bbf5131b\"\n    ],\n    \"reason\": \"A cites 'Walker, supra, at para. 4'. B is Reed J. in 020605.txt. The text in B para 4 matches A's quote, but A attributes it to Walker. B is not Walker; B is the source of the quote A attributes to Walker. Thus A cites Walker (other), not B\",\n    \"ready\": true\n  }\n}",
+      "raw_model_reply_encoding": "native",
+      "received_response": true,
+      "request_id": "ef86081fa46373505984abc4d9ad6b72a1fd5551798c479d490460cf76da4a61",
+      "schema_validation": "passed",
+      "status": "success",
+      "telemetry_error": null,
+      "transport_elapsed_ms": 21201.667899999848,
+      "transport_metadata": {
+        "call_id": "fc-01M8DKVWHG6MKQ5EP8C63P3RB2",
+        "connection_errors": 0,
+        "error_code": null,
+        "expected_input_tokens": 6821,
+        "finish_reason": "stop",
+        "gpu": "NVIDIA L40S",
+        "input_policy_fingerprint": "5c79d5f10d59d825fb0417364638e7f499108fb09a84d826959d2a8cdb425ea2",
+        "input_tokens": 6821,
+        "instruction_sha256": "ac66c2283278547c4a5329aeed33dce6cd073c2816eb993f8d1171ab1f6bc192",
+        "latency_ms": 19398.916078000013,
+        "model": "Qwen/Qwen3.6-27B-FP8",
+        "output_token_cap": 1024,
+        "output_tokens": 193,
+        "pending_polls": 0,
+        "prompt_profile_id": "candidate_review",
+        "rendered_prompt_sha256": "bfaf0c45e951133041c1b914702c7de43f3c23f7b6efa50ca560188752a024f6",
+        "request_id": "ef86081fa46373505984abc4d9ad6b72a1fd5551798c479d490460cf76da4a61",
+        "revision": "a56219b8202864dc6d3e565be5ff1eea01f54cb4",
+        "startup_seconds": 140.473644087,
+        "status": "received",
+        "submission_attempted": true,
+        "vllm_version": "0.19.1",
+        "wait_policy": "poll_same_call"
+      }
+    },
+    "decision_manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/ef86081fa46373505984abc4d9ad6b72a1fd5551798c479d490460cf76da4a61.json",
+    "decision_payload_sha256": "628d3c1a94560a88bd65c8fe7d161e890398845e5bc732905183662fdffeec06",
+    "excerpts": [
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Literal query proposition"
+        },
+        "provenance_overlay": true,
+        "ref": "af1e1ef0da811ad579044a3815bb47a07988ebc4cedc70fe239e2de19cf2b9a2",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          34629,
+          34921
+        ],
+        "text": "Reed, J., indicated in\r\nWalker\r\n, supra, at para. 4 as follows:\r\n\"I am not persuaded that it is necessary for the Court to first see the affidavit before leave is granted in order to be able to determine that leave should be granted in accordance with the principles set out in\r\nEli Lilly\r\n.\"",
+        "text_sha256": "d8ae93474458e1f7aa18cd74e1c3d42f4b96b5d961fa59b278bb26af27ba9026"
+      },
+      {
+        "case_id": "020605.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Retrieved passage and adjacent source context; Literal candidate opening for checking B identity; match unverified; Literal opening paragraph excerpt, automatically selected; meaning unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "f53f0e335b49f3a87c033d1378eeb91c1a83943b3875837142cd525e81051acc",
+        "source_hash": "065c773dc72ec16ac33af405c63cc8caffcd18758c0ba7acd5a63160efa654ad",
+        "span_bytes": [
+          0,
+          1456
+        ],
+        "text": "[1]\r\nReed, J.\r\n: The applicant seeks to file a reply affidavit to answer the affidavit filed by George Kolk on July 24, 1998. Mr. Kolk resides in Ottawa. The applicant resides in Vancouver. The applicant is acting on her own behalf. While the respondents are willing to consent to an extension of time to allow the applicant to cross-examine Mr. Kolk on his affidavit (the applicant missed the time period prescribed by the\r\nRules\r\n), counsel for the respondents took the position that the cross-examination should take place in Ottawa. The applicant says she is unable to go to Ottawa for this purpose and seeks to file a reply affidavit instead of cross-examining Mr. Kolk (presumably her \"inability\" is linked to the expense and the amount of time that would be required to travel to Ottawa).\r\n[2]\r\nCounsel for the respondents is unwilling to consent to the filing of a reply affidavit without seeing the affidavit that the applicant wishes to file. Counsel for the respondents asserts that it is improper for the court to grant leave to file a reply affidavit without first reviewing the content of that affidavit to determine whether its filing will serve the interest of justice and assist the court: two of the three criteria set out in\r\n <FRAGMENT_SUPPRESSED>  (T.D.).\r\n[3]\r\nThe jurisprudence does not indicate that it is a requirement that the affidavit be in existence when leave to file reply affidavit under what is now rule 312 is sought. Inde",
+        "text_sha256": "f92c1bbd0732a190b71444f9edd16850e8c55f4dacfd75fe3cf786247d7f13b6"
+      },
+      {
+        "case_id": "020605.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Retrieved passage and adjacent source context"
+        },
+        "provenance_overlay": true,
+        "ref": "e7ab3fc3cf4e6a8341025008d6e7ef434fed4a41bbcd17e796857851c5b565d9",
+        "source_hash": "065c773dc72ec16ac33af405c63cc8caffcd18758c0ba7acd5a63160efa654ad",
+        "span_bytes": [
+          3105,
+          3992
+        ],
+        "text": "t purposes, I understand it to mean that one must still weigh the seriousness of the delay against the potential value of the affidavits and that either may outweigh the other.'\"\r\n[4]\r\nIn the present case, delay is not in issue (the respondents have agreed not to hold the applicant to the time limits under the\r\nRules\r\n). The applicant has given a good explanation as to why she wishes to file a reply affidavit: expense, distance and time make cross-examining Mr. Kolk difficult. I am not persuaded that it is necessary for the court to first see the affidavit before leave is granted in order to be able to determine that leave should be granted in accordance with the principles set out in\r\nEli Lilly\r\n.\r\n[5]\r\nThe respondents are concerned that the reply affidavit that is filed may be an improper one in that it will seek to add to the record before the court material that was not ",
+        "text_sha256": "6c9ba6bedf846c52445b7fcf06f480c20ec5056fc92d7b4270ca4a3d771319bb"
+      },
+      {
+        "case_id": "020605.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "original_B_hit; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "8046ca6987cc3e3161c3dc3de4f353716ff5748036e11870d9365735f31ee231",
+        "source_hash": "065c773dc72ec16ac33af405c63cc8caffcd18758c0ba7acd5a63160efa654ad",
+        "span_bytes": [
+          3285,
+          3812
+        ],
+        "text": "[4]\r\nIn the present case, delay is not in issue (the respondents have agreed not to hold the applicant to the time limits under the\r\nRules\r\n). The applicant has given a good explanation as to why she wishes to file a reply affidavit: expense, distance and time make cross-examining Mr. Kolk difficult. I am not persuaded that it is necessary for the court to first see the affidavit before leave is granted in order to be able to determine that leave should be granted in accordance with the principles set out in\r\nEli Lilly\r\n.",
+        "text_sha256": "9e7ac540b1753cc7e101b553eea59abf1d15660ec556cc58855066a39e94721e"
+      },
+      {
+        "case_id": "020605.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "original_B_hit; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "9c657e6810711bf6b00d0e88fc317b84dd6d419b99cc5a3ce42f49913cd853eb",
+        "source_hash": "065c773dc72ec16ac33af405c63cc8caffcd18758c0ba7acd5a63160efa654ad",
+        "span_bytes": [
+          797,
+          1276
+        ],
+        "text": "[2]\r\nCounsel for the respondents is unwilling to consent to the filing of a reply affidavit without seeing the affidavit that the applicant wishes to file. Counsel for the respondents asserts that it is improper for the court to grant leave to file a reply affidavit without first reviewing the content of that affidavit to determine whether its filing will serve the interest of justice and assist the court: two of the three criteria set out in\r\n <FRAGMENT_SUPPRESSED>  (T.D.).",
+        "text_sha256": "87c730ac0b739402b0ac337eb4237498f5c69608606826c8b05bba9f522e9d53"
+      },
+      {
+        "case_id": "020605.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "f2d8f5b9c8aa2e77503fb1991857848ce184d235d4b85f411c53b811935a72b8",
+        "source_hash": "065c773dc72ec16ac33af405c63cc8caffcd18758c0ba7acd5a63160efa654ad",
+        "span_bytes": [
+          3812,
+          3814
+        ],
+        "text": "\r\n",
+        "text_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+      },
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "0098b57b9c3efca123666cdbca8bebd9fb4be801e74c574429e60e039b2e4673",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          33878,
+          34629
+        ],
+        "text": "[69]\r\nThe only other material filed in the reply affidavit with five new exhibits now objected to by the Respondent consisted of material found in the records of the Applicant crucial to the case. The Executive Director of PIWA, responsible for assisting in this case, left her employment and now works for the AHI. The materials found at PIWA's headquarters after the Executive Director's departure were never made available to counsel for the Applicants until the filing of the motion seeking leave to file a reply affidavit.\r\n[70]\r\nThe Applicants did file a draft reply affidavit with the motion seeking leave of the Court to file the same. The Court may grant leave to file a reply affidavit without first reviewing the content of that affidavit. ",
+        "text_sha256": "8ae9471289f9260837c17ad61c7ba8c95defe2f9f846e185408538eaedbcf79d"
+      },
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "f8e4763470446b995e5cc2fcf7c44d40993b956c279c2842cd80897c9c906d0f",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          34921,
+          35297
+        ],
+        "text": "\r\n[71]\r\nHence, the Applicants say that where a prothonotary has granted leave to file a reply affidavit the other party should be given the opportunity to cross-examine on it and extend the time limit for doing so accordingly. In this case, Prothonotary Hargrave did provide for both an opportunity to cross-examine on the reply affidavit and extended the time for doing so.\r\n",
+        "text_sha256": "fd2a8ceef4b8b88eebd46306aee04eedd318f0754fae4ce1962606db1b115109"
+      },
+      {
+        "case_id": "020605.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "f71af7108fd159b521bf58c1e26ad008373368bbf207e289b50b47650a9d7df3",
+        "source_hash": "065c773dc72ec16ac33af405c63cc8caffcd18758c0ba7acd5a63160efa654ad",
+        "span_bytes": [
+          1278,
+          3285
+        ],
+        "text": "[3]\r\nThe jurisprudence does not indicate that it is a requirement that the affidavit be in existence when leave to file reply affidavit under what is now rule 312 is sought. Indeed, the order given in the\r\nEli Lilly\r\ncase gave the applicants seven days within which to file such evidence (p. 231). If the affidavits were before the court at the date of the hearing of the request for leave to file them, it would not have been necessary to allow for a further period of time for their filing. Also, the decision in\r\n <FRAGMENT_SUPPRESSED>  (F.C.A.), is not directly relevant. It relates to a request for an extension of time within which to file affidavits when the time for doing so had expired. Indeed, the affidavits in the <FRAGMENT_SUPPRESSED> case were not even \"reply affidavits\" in the same sense as that to which the present motion relates. They were affidavits in reply to the appellant's affidavits which had been filed pursuant to rule 704, with the appellant's originating notice of appeal, in a trademark appeal case. I quote from Mr. Justice Décary's decision:\r\n\"[19] A party asking the court for leave to file a document out of time pursuant to rule 704(8) must meet the test which Strayer, J., defined as follows in\r\n <FRAGMENT_SUPPRESSED>  C.P.R.(3d) 240, at p. 242 C.P.R.:\r\n'The jurisprudence is clear that in an application for an extension of time under rule 704(8), the court should take into account both the reasons for the delay and the intrinsic worth of the affidavits (i.e., relevance, admissibility, and potential use to the court). It has been said in some of the cases that both factors must be weighed together: see\r\n <FRAGMENT_SUPPRESSED> , at pp. 479-480; 16 C.I.P.R. 107 ( <FRAGMENT_SUPPRESSED> , at p. 284; 13 A.C.W.S.(3d) 36 (F.C.T.D.). Accepting this to be the correct approach for present purposes, I understand it to mean that one must still weigh the seriousness of the delay against the potential value of the affidavits and that either may outweigh the other.'\"\r\n",
+        "text_sha256": "7a4be042c21cffe26db2eabc1e8327c711756d89349013bc6f9b70f6e7f611fb"
+      },
+      {
+        "case_id": "020605.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "b9c802c18ca5e12652b3ad86695bd0913da7de81915dbefe0f231759a892494c",
+        "source_hash": "065c773dc72ec16ac33af405c63cc8caffcd18758c0ba7acd5a63160efa654ad",
+        "span_bytes": [
+          3814,
+          4463
+        ],
+        "text": "[5]\r\nThe respondents are concerned that the reply affidavit that is filed may be an improper one in that it will seek to add to the record before the court material that was not before the decision maker. If this is the case, the respondents can make that argument on that hearing of the application and the judge hearing the application will either accept or ignore the material, depending upon the validity of the respondents' objection. The respondents of course must be given an opportunity to cross-examine on the reply affidavit that is filed, and the time limits for further steps in the proceeding must be adjusted in accordance therewith.\r\n",
+        "text_sha256": "478a58c2e62091913fc4a62317190abc3211be662d2c7e0ee3366165981ebf4b"
+      },
+      {
+        "case_id": "020605.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "5c304ddac24800733b5cd02014a842e18cd6364b2d03f28c36f35312a0de6214",
+        "source_hash": "065c773dc72ec16ac33af405c63cc8caffcd18758c0ba7acd5a63160efa654ad",
+        "span_bytes": [
+          0,
+          797
+        ],
+        "text": "[1]\r\nReed, J.\r\n: The applicant seeks to file a reply affidavit to answer the affidavit filed by George Kolk on July 24, 1998. Mr. Kolk resides in Ottawa. The applicant resides in Vancouver. The applicant is acting on her own behalf. While the respondents are willing to consent to an extension of time to allow the applicant to cross-examine Mr. Kolk on his affidavit (the applicant missed the time period prescribed by the\r\nRules\r\n), counsel for the respondents took the position that the cross-examination should take place in Ottawa. The applicant says she is unable to go to Ottawa for this purpose and seeks to file a reply affidavit instead of cross-examining Mr. Kolk (presumably her \"inability\" is linked to the expense and the amount of time that would be required to travel to Ottawa).\r\n",
+        "text_sha256": "de40e055d1b6eb6b7969dfac85f69892d9d83bb87b87bd21ef4aa8055cbab554"
+      },
+      {
+        "case_id": "020605.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "b3f4f025658d8a89b863e59c31086649b7f9a8b0efb9a8e8743bca4e7bf12a32",
+        "source_hash": "065c773dc72ec16ac33af405c63cc8caffcd18758c0ba7acd5a63160efa654ad",
+        "span_bytes": [
+          1276,
+          1278
+        ],
+        "text": "\r\n",
+        "text_sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+      },
+      {
+        "case_id": "020605.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Literal candidate self-identity context; match unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "d239d447acd1b5a65e321bc0431f8a813e5708a088ee6c550f8dafec12f978b4",
+        "source_hash": "065c773dc72ec16ac33af405c63cc8caffcd18758c0ba7acd5a63160efa654ad",
+        "span_bytes": [
+          0,
+          900
+        ],
+        "text": "[1]\r\nReed, J.\r\n: The applicant seeks to file a reply affidavit to answer the affidavit filed by George Kolk on July 24, 1998. Mr. Kolk resides in Ottawa. The applicant resides in Vancouver. The applicant is acting on her own behalf. While the respondents are willing to consent to an extension of time to allow the applicant to cross-examine Mr. Kolk on his affidavit (the applicant missed the time period prescribed by the\r\nRules\r\n), counsel for the respondents took the position that the cross-examination should take place in Ottawa. The applicant says she is unable to go to Ottawa for this purpose and seeks to file a reply affidavit instead of cross-examining Mr. Kolk (presumably her \"inability\" is linked to the expense and the amount of time that would be required to travel to Ottawa).\r\n[2]\r\nCounsel for the respondents is unwilling to consent to the filing of a reply affidavit without see",
+        "text_sha256": "e83bca2bc5190cc9e974f450d55ee57e7bc8d153992e026fd7b5a9a190d7cb7d"
+      }
+    ],
+    "source_bytes_verified": true,
+    "p1_comparison": {
+      "p1_label": "cites_B",
+      "p1_payload_sha256": "1f6b3b772deb08b859235140b0353e152694d4ff09dfe694ab11cad60e09fe60",
+      "same_excerpt_span_set": false,
+      "p2_spans": [
+        [
+          "020605.txt",
+          0,
+          797
+        ],
+        [
+          "020605.txt",
+          0,
+          900
+        ],
+        [
+          "020605.txt",
+          0,
+          1456
+        ],
+        [
+          "020605.txt",
+          797,
+          1276
+        ],
+        [
+          "020605.txt",
+          1276,
+          1278
+        ],
+        [
+          "020605.txt",
+          1278,
+          3285
+        ],
+        [
+          "020605.txt",
+          3105,
+          3992
+        ],
+        [
+          "020605.txt",
+          3285,
+          3812
+        ],
+        [
+          "020605.txt",
+          3812,
+          3814
+        ],
+        [
+          "020605.txt",
+          3814,
+          4463
+        ],
+        [
+          "021095.txt",
+          33878,
+          34629
+        ],
+        [
+          "021095.txt",
+          34629,
+          34921
+        ],
+        [
+          "021095.txt",
+          34921,
+          35297
+        ]
+      ],
+      "p1_spans": [
+        [
+          "020605.txt",
+          0,
+          900
+        ],
+        [
+          "020605.txt",
+          0,
+          1456
+        ],
+        [
+          "020605.txt",
+          1456,
+          1905
+        ],
+        [
+          "020605.txt",
+          1905,
+          2085
+        ],
+        [
+          "020605.txt",
+          2085,
+          2100
+        ],
+        [
+          "020605.txt",
+          2100,
+          2656
+        ],
+        [
+          "020605.txt",
+          2656,
+          3105
+        ],
+        [
+          "020605.txt",
+          3105,
+          3992
+        ],
+        [
+          "020605.txt",
+          3992,
+          4488
+        ],
+        [
+          "020605.txt",
+          4488,
+          4643
+        ],
+        [
+          "021095.txt",
+          33429,
+          34629
+        ],
+        [
+          "021095.txt",
+          34629,
+          34921
+        ],
+        [
+          "021095.txt",
+          34921,
+          36121
+        ]
+      ],
+      "causal_comparison": false,
+      "binary_expected": null
+    }
+  },
+  "Q56_024069": {
+    "pair": {
+      "case_id": "024069.txt",
+      "ordinal": 56,
+      "permit_ref": "gate-f6ed26fcba768f80a09ee8cf"
+    },
+    "edge": {
+      "action_id": "5211ec23a5f462829570d8c73b4e3136dcc36f5e59206d748ae8074fe272fdb5",
+      "candidate_id": "024069.txt",
+      "hypothesis_id": "citation-target-107273db0a9b0c7bb67373f3",
+      "original_anchor_span": [
+        31323,
+        31483
+      ],
+      "packet_id": "f50e1dc1d957cd1f0af7251e8aaca93fb54743e7cbb7fb32b8bc871608e0d92a",
+      "query_id": "da1d0f3d90624cd4e49e6aefdec7c5ddef7a0aa9beeb02f7118a03bc4d7bda83",
+      "reason": "A cites 'Visx Inc., supra, at para. 17'. B is a Visx Inc. decision, but para 17 in B (r4a9dcd175d) concerns expert Dr. Gimbel, whereas A's context (r5b593bae1c, re7671ba788) concerns procedural reply affidavits. The mismatch in subject and ",
+      "refs": {
+        "a_refs": [
+          "5211a2411f49bc617b8e5d02f92a84463a6118ed8cbf4483b44058f0b1f3eee2"
+        ],
+        "b_refs": [],
+        "identity_refs": []
+      },
+      "relation": "unresolved",
+      "request_id": "4b2fdda440b93cfdd9930e2ee668dfa5e315ad86ee04c854273e391f3f5c167a",
+      "revision": "26f538703f5ba73a5c171399ad0b57c4c31adb705b4f456e72586db611c1145a",
+      "scope_change_semantics": "Span differences are recorded, not a host semantic finding of target drift.",
+      "scope_equals_original_anchor": true,
+      "selected_scope": {
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "spans": [
+          [
+            31323,
+            31483
+          ]
+        ]
+      },
+      "target_status": "unbound"
+    },
+    "receipt": {
+      "seq": 67,
+      "action": {
+        "action": "conclude_candidate",
+        "args": {
+          "a_refs": [
+            "5211a2411f49bc617b8e5d02f92a84463a6118ed8cbf4483b44058f0b1f3eee2"
+          ],
+          "b_refs": [],
+          "citation_relation": "unresolved",
+          "identity_refs": [],
+          "reason": "A cites 'Visx Inc., supra, at para. 17'. B is a Visx Inc. decision, but para 17 in B (r4a9dcd175d) concerns expert Dr. Gimbel, whereas A's context (r5b593bae1c, re7671ba788) concerns procedural reply affidavits. The mismatch in subject and "
+        }
+      },
+      "at_utc": "2026-11-27T04:25:21.537280+00:00",
+      "cm_scripted_offline": false,
+      "error": null,
+      "input_tokens": 6819,
+      "kind": "request_result",
+      "output_tokens": 167,
+      "provider_latency_ms": 17589.648709000016,
+      "raw_model_reply": "{\n  \"action\": \"conclude_candidate\",\n  \"args\": {\n    \"citation_relation\": \"unresolved\",\n    \"a_refs\": [\n      \"ra751c16d86\"\n    ],\n    \"identity_refs\": [],\n    \"b_refs\": [],\n    \"reason\": \"A cites 'Visx Inc., supra, at para. 17'. B is a Visx Inc. decision, but para 17 in B (r4a9dcd175d) concerns expert Dr. Gimbel, whereas A's context (r5b593bae1c, re7671ba788) concerns procedural reply affidavits. The mismatch in subject and \"\n  }\n}",
+      "raw_model_reply_encoding": "native",
+      "received_response": true,
+      "request_id": "4b2fdda440b93cfdd9930e2ee668dfa5e315ad86ee04c854273e391f3f5c167a",
+      "schema_validation": "passed",
+      "status": "success",
+      "telemetry_error": null,
+      "transport_elapsed_ms": 19048.072799999318,
+      "transport_metadata": {
+        "call_id": "fc-01M8DKZR3HARJ3V9W4SAH1CC8R",
+        "connection_errors": 0,
+        "error_code": null,
+        "expected_input_tokens": 6819,
+        "finish_reason": "stop",
+        "gpu": "NVIDIA L40S",
+        "input_policy_fingerprint": "5c79d5f10d59d825fb0417364638e7f499108fb09a84d826959d2a8cdb425ea2",
+        "input_tokens": 6819,
+        "instruction_sha256": "ac66c2283278547c4a5329aeed33dce6cd073c2816eb993f8d1171ab1f6bc192",
+        "latency_ms": 17589.648709000016,
+        "model": "Qwen/Qwen3.6-27B-FP8",
+        "output_token_cap": 1024,
+        "output_tokens": 167,
+        "pending_polls": 0,
+        "prompt_profile_id": "candidate_review",
+        "rendered_prompt_sha256": "293b14404d92095eb4362209e3e5dce21b47f6ba83f59bed57d87907b7f0f1a8",
+        "request_id": "4b2fdda440b93cfdd9930e2ee668dfa5e315ad86ee04c854273e391f3f5c167a",
+        "revision": "a56219b8202864dc6d3e565be5ff1eea01f54cb4",
+        "startup_seconds": 140.473644087,
+        "status": "received",
+        "submission_attempted": true,
+        "vllm_version": "0.19.1",
+        "wait_policy": "poll_same_call"
+      }
+    },
+    "decision_manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/4b2fdda440b93cfdd9930e2ee668dfa5e315ad86ee04c854273e391f3f5c167a.json",
+    "decision_payload_sha256": "aef2d15fd0de7b84c8b0dec5cef490fdb1552f2efc175f657c39c037e66c8699",
+    "excerpts": [
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Literal query proposition"
+        },
+        "provenance_overlay": true,
+        "ref": "5211a2411f49bc617b8e5d02f92a84463a6118ed8cbf4483b44058f0b1f3eee2",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          31323,
+          31483
+        ],
+        "text": "[61]\r\nHence, the Applicants say that the Order allowing the Applicants to file a reply affidavit ought not to be overturned (\r\nVisx Inc.\r\n, supra, at para. 17).",
+        "text_sha256": "1e1b681c8625807fbf6e683e1d921ab79b1adf659ea2b255fb4d7d7ba1bf0f61"
+      },
+      {
+        "case_id": "024069.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Retrieved passage and adjacent source context; Literal candidate opening for checking B identity; match unverified; Literal candidate opening; observed identity fields require semantic checking; Literal opening paragraph excerpt, automatically selected; meaning unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "c7b28d039c8969b4212082b2e3c30522c3780974d1bfd84e2170f931a0662515",
+        "source_hash": "2bf032c922d3b2d19f2611c9b3157f154a7dbd0b290f1f4305bafdc81a644ab8",
+        "span_bytes": [
+          0,
+          942
+        ],
+        "text": "1. Background\r\n[1]\r\nDubé, J.\r\n: This rather complex patent infringement case involves claims in three Canadian patents owned by the plaintiff (\"VISX\") and generally directed to an apparatus used in performing surgical operations upon the cornea of the eye by means of an excimer laser so as to correct conditions such as myopia (nearsightedness) and astigmatism (irregular curvature).\r\n[2]\r\nVISX is a corporation incorporated in June 1988, pursuant to the laws of the State of Delaware, U.S.A., with head office at Santa Clara, California. It manufactures and sells apparatus for performing ophthalmological surgery of the cornea in Canada and abroad and holds a number of patents relating to the methods and apparatus for such surgery in various jurisdictions.\r\n[3]\r\nThe defendant (\"Nidek\") is a corporation based in Gamagori, Japan. It manufactures an apparatus for performing ophthalmological surgery known as the EC-5000 which is sold in",
+        "text_sha256": "e7c58578377b3041bd512c60397429840bdc85d8227e9ed9ac47de8e68e0daca"
+      },
+      {
+        "case_id": "024069.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Retrieved passage and adjacent source context"
+        },
+        "provenance_overlay": true,
+        "ref": "7611f33192561f2c98e9da2e79679e7abd37ab93c7d9b1adba3bef6d0c0f2057",
+        "source_hash": "2bf032c922d3b2d19f2611c9b3157f154a7dbd0b290f1f4305bafdc81a644ab8",
+        "span_bytes": [
+          67933,
+          68943
+        ],
+        "text": "d that there can be no patent granted for merely an \"idea\". For an invention to be patentable there must be an \"idea\" reduced to a definite and practical shape [see footnote 11].\r\n[135]\r\nIn that context, Nidek points out that the inventor, Dr. Francis L'Esperance, was not called upon by Visx to testify as to the nature of his invention. And there are no charts, no tables, no photographs, no drawings showing what tests or trials, if any, were carried out by the inventor in his progression towards the invention. Dr. Sher, on behalf of Visx, agreed on cross-examination that the normal progression leading to this type of invention would have been to use the excimer laser, first on dead animals, then on blind persons and afterwards on fully sighted eyes of persons \"bold enough ... to take that first giant step for mankind\".\r\n[136]\r\nI cannot subscribe to the proposition that there is no invention. Section 2 of the\r\nPatent Act\r\ndefines \"invention\" as \"any new and useful art, process, machine, manufactu",
+        "text_sha256": "99d2f1032000f2d21e08a4778f7f785d4457b28f6ab938658d14fcc156318d9f"
+      },
+      {
+        "case_id": "024069.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "original_B_hit; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "4f8814133f327ecd091c1a5ea1c7df39313569b54d82fcce8e1a040c08c78d5c",
+        "source_hash": "2bf032c922d3b2d19f2611c9b3157f154a7dbd0b290f1f4305bafdc81a644ab8",
+        "span_bytes": [
+          387,
+          762
+        ],
+        "text": "[2]\r\nVISX is a corporation incorporated in June 1988, pursuant to the laws of the State of Delaware, U.S.A., with head office at Santa Clara, California. It manufactures and sells apparatus for performing ophthalmological surgery of the cornea in Canada and abroad and holds a number of patents relating to the methods and apparatus for such surgery in various jurisdictions.",
+        "text_sha256": "737976c45118d717c0c7ff028fc92880881e75a6263fac5fd3fa712352e96e42"
+      },
+      {
+        "case_id": "024069.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "original_B_hit; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "6d38e47aac75fe8ac37cf51e927907be83460a57163299ac78b3acacbcc057f2",
+        "source_hash": "2bf032c922d3b2d19f2611c9b3157f154a7dbd0b290f1f4305bafdc81a644ab8",
+        "span_bytes": [
+          68113,
+          68763
+        ],
+        "text": "[135]\r\nIn that context, Nidek points out that the inventor, Dr. Francis L'Esperance, was not called upon by Visx to testify as to the nature of his invention. And there are no charts, no tables, no photographs, no drawings showing what tests or trials, if any, were carried out by the inventor in his progression towards the invention. Dr. Sher, on behalf of Visx, agreed on cross-examination that the normal progression leading to this type of invention would have been to use the excimer laser, first on dead animals, then on blind persons and afterwards on fully sighted eyes of persons \"bold enough ... to take that first giant step for mankind\".",
+        "text_sha256": "1028360565fa27c2ec93fb07d6bb69df1de106d82e8caba0c9fdc35e2f03fcdc"
+      },
+      {
+        "case_id": "024069.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "863947e0bb06826e7f1acacfb2b2835c89b0d6cdfbd29926eea648e458b48c7b",
+        "source_hash": "2bf032c922d3b2d19f2611c9b3157f154a7dbd0b290f1f4305bafdc81a644ab8",
+        "span_bytes": [
+          7960,
+          8147
+        ],
+        "text": "[17]\r\nThe defendant, Dr. Howard Gimbel, is a Clinical Assistant Professor, Department of Surgery, University of Calgary, Alberta. He gave expert evidence on photorefractive keratectomy.\r\n",
+        "text_sha256": "5a7417dfd1cfa0a0ccb686325304ff3b48b6f86d865b727218fd2af593f748ca"
+      },
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "b7b9dcd987885dd2428703c50443b3f7f2c8acaaeb3b903bc1df66ec05bac951",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          31056,
+          31323
+        ],
+        "text": "[60]\r\nIn the Order, Prothonotary Hargrave allowed the Respondent to cross-examine on any reply affidavit to be filed by the Applicants within 20 days, and allowed the Respondent to file its own reply affidavit, which constitutes due consideration to the Respondent.\r\n",
+        "text_sha256": "9f34f63b474b4e9ab2796c0041c0dd285ebb7923be5f1d0b58cf7a98c1229e94"
+      },
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "c9f621f620f3fc43d34a186daf7ebee845e0cd4428e5b47c6d6b838241f4f1fd",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          31483,
+          31926
+        ],
+        "text": "\r\n[62]\r\nThe Respondent's Motion Record and Written Representations contain arguments against the filing of a reply affidavit that were not contained in the submissions it placed before Prothonotary Hargrave when he considered the motion for leave to file a reply affidavit. Hence, the new legal arguments ought not to be considered in appealing the order in this motion ( <FRAGMENT_SUPPRESSED> , supra, at para. 17).\r\nFiling Reply Affidavits\r\n",
+        "text_sha256": "ca44b1dfd6d6b2e515491e1bf12696bbb4c719b1459de68aa1d356d410d5800b"
+      },
+      {
+        "case_id": "024069.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "1b8310d8de39beb9091ef67a596c853b29059d42392f7184ab12d4ad54c51217",
+        "source_hash": "2bf032c922d3b2d19f2611c9b3157f154a7dbd0b290f1f4305bafdc81a644ab8",
+        "span_bytes": [
+          15,
+          387
+        ],
+        "text": "[1]\r\nDubé, J.\r\n: This rather complex patent infringement case involves claims in three Canadian patents owned by the plaintiff (\"VISX\") and generally directed to an apparatus used in performing surgical operations upon the cornea of the eye by means of an excimer laser so as to correct conditions such as myopia (nearsightedness) and astigmatism (irregular curvature).\r\n",
+        "text_sha256": "4db790b2cafa8f23e358a441b39ca17e917e057c2305b3e893b30673169d0e17"
+      },
+      {
+        "case_id": "024069.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "b3f19967d9801223f7b07ea49a436269a8842999637518436d21e568fa0d40d5",
+        "source_hash": "2bf032c922d3b2d19f2611c9b3157f154a7dbd0b290f1f4305bafdc81a644ab8",
+        "span_bytes": [
+          762,
+          1152
+        ],
+        "text": "\r\n[3]\r\nThe defendant (\"Nidek\") is a corporation based in Gamagori, Japan. It manufactures an apparatus for performing ophthalmological surgery known as the EC-5000 which is sold in many countries, including Canada, for the performance of operations upon the eyes of patients. Some of the operations are known as PRK (photorefractive-keratectomy) and LASIK (laser in-stitu keratomileusis).\r\n",
+        "text_sha256": "71e2ea1c1e7189a47c7940a6948e58cf37cc1d6da760620b0f502dc9149cbd47"
+      },
+      {
+        "case_id": "024069.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "49d4eb1be6aa2472842f8260ef0ea090d565324e2df194f245eebb91def3aedc",
+        "source_hash": "2bf032c922d3b2d19f2611c9b3157f154a7dbd0b290f1f4305bafdc81a644ab8",
+        "span_bytes": [
+          67886,
+          68113
+        ],
+        "text": "[134]\r\nThe jurisprudence has clearly established that there can be no patent granted for merely an \"idea\". For an invention to be patentable there must be an \"idea\" reduced to a definite and practical shape [see footnote 11].\r\n",
+        "text_sha256": "6982597ff702ae997972f5c8ac5648fd7b7c77132552598dc809e085185ea2c2"
+      },
+      {
+        "case_id": "024069.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "9b884f513811c2639dacc2e74fcbf66d39b45dafe235927f36eed16962eea330",
+        "source_hash": "2bf032c922d3b2d19f2611c9b3157f154a7dbd0b290f1f4305bafdc81a644ab8",
+        "span_bytes": [
+          68763,
+          69181
+        ],
+        "text": "\r\n[136]\r\nI cannot subscribe to the proposition that there is no invention. Section 2 of the\r\nPatent Act\r\ndefines \"invention\" as \"any new and useful art, process, machine, manufacture or composition of matter\". An invention must show sufficient skill and ingenuity exercised in the discovery thereof so as to be patentable. It must not be obvious to the workmen skilled in the field of endeavour to which it pertains.\r\n",
+        "text_sha256": "a8bb03bde9e02fb664bb4eb4842ef1e310d4b1491345f5c48cb48d92aeddfab3"
+      },
+      {
+        "case_id": "024069.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Literal candidate self-identity context; match unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "262758c787e8dc6632c68d1e3d76d43ae1c4eb2d790d743aa5feab827f95ac6a",
+        "source_hash": "2bf032c922d3b2d19f2611c9b3157f154a7dbd0b290f1f4305bafdc81a644ab8",
+        "span_bytes": [
+          0,
+          900
+        ],
+        "text": "1. Background\r\n[1]\r\nDubé, J.\r\n: This rather complex patent infringement case involves claims in three Canadian patents owned by the plaintiff (\"VISX\") and generally directed to an apparatus used in performing surgical operations upon the cornea of the eye by means of an excimer laser so as to correct conditions such as myopia (nearsightedness) and astigmatism (irregular curvature).\r\n[2]\r\nVISX is a corporation incorporated in June 1988, pursuant to the laws of the State of Delaware, U.S.A., with head office at Santa Clara, California. It manufactures and sells apparatus for performing ophthalmological surgery of the cornea in Canada and abroad and holds a number of patents relating to the methods and apparatus for such surgery in various jurisdictions.\r\n[3]\r\nThe defendant (\"Nidek\") is a corporation based in Gamagori, Japan. It manufactures an apparatus for performing ophthalmological sur",
+        "text_sha256": "17f38d14279dc3b0be8e1f2c2f2bf4fa3acf494435d249858eba4d230f96ec16"
+      }
+    ],
+    "source_bytes_verified": true,
+    "p1_comparison": {
+      "p1_label": "cites_B",
+      "p1_payload_sha256": "da9149ea3517de4b6696b1d0d4c31a534ef4a44024782ea4313af99feca8506d",
+      "same_excerpt_span_set": false,
+      "p2_spans": [
+        [
+          "021095.txt",
+          31056,
+          31323
+        ],
+        [
+          "021095.txt",
+          31323,
+          31483
+        ],
+        [
+          "021095.txt",
+          31483,
+          31926
+        ],
+        [
+          "024069.txt",
+          0,
+          900
+        ],
+        [
+          "024069.txt",
+          0,
+          942
+        ],
+        [
+          "024069.txt",
+          15,
+          387
+        ],
+        [
+          "024069.txt",
+          387,
+          762
+        ],
+        [
+          "024069.txt",
+          762,
+          1152
+        ],
+        [
+          "024069.txt",
+          7960,
+          8147
+        ],
+        [
+          "024069.txt",
+          67886,
+          68113
+        ],
+        [
+          "024069.txt",
+          67933,
+          68943
+        ],
+        [
+          "024069.txt",
+          68113,
+          68763
+        ],
+        [
+          "024069.txt",
+          68763,
+          69181
+        ]
+      ],
+      "p1_spans": [
+        [
+          "021095.txt",
+          30123,
+          31323
+        ],
+        [
+          "021095.txt",
+          31323,
+          31483
+        ],
+        [
+          "021095.txt",
+          31483,
+          32683
+        ],
+        [
+          "024069.txt",
+          0,
+          900
+        ],
+        [
+          "024069.txt",
+          0,
+          942
+        ],
+        [
+          "024069.txt",
+          942,
+          2100
+        ],
+        [
+          "024069.txt",
+          2100,
+          2142
+        ],
+        [
+          "024069.txt",
+          6760,
+          9164
+        ],
+        [
+          "024069.txt",
+          66733,
+          67933
+        ],
+        [
+          "024069.txt",
+          67933,
+          68943
+        ],
+        [
+          "024069.txt",
+          68943,
+          70143
+        ]
+      ],
+      "causal_comparison": false,
+      "binary_expected": null
+    }
+  },
+  "Q39_008851": {
+    "pair": {
+      "case_id": "008851.txt",
+      "ordinal": 39,
+      "permit_ref": "gate-bfef241da585eda10e196e2d"
+    },
+    "edge": {
+      "action_id": "707f8cf73f2df26c01719b74592a9bb304d3215b8587a851da41ff91295f7197",
+      "candidate_id": "008851.txt",
+      "hypothesis_id": "citation-target-e525d59ae14d59590ecb4f88",
+      "original_anchor_span": [
+        33618,
+        33876
+      ],
+      "packet_id": "db8eb814e9976da1bd2abe52ac73fc0e32ac859205effc5a4a944dc3cadaad88",
+      "query_id": "77a2695bd46141a61cd8da8713367aa2ad04869e68f2370f6cf24d4979ebf263",
+      "reason": "A cites 'Hargrave, Proth. at para. 7'. B is a decision by Hargrave, Prothonotary, but its text only contains paragraphs [1] through [6]. The reference to paragraph 7 indicates A cites a different decision by Hargrave, not B.",
+      "refs": {
+        "a_refs": [
+          "d5070973fa249e75ed08d56ba81629e21fcb90fc99d661a0beda23b20994e7b7"
+        ],
+        "b_refs": [
+          "f08ec5dbb21f0f1234d2876d7a2da81e66924a49743bcf6fa3ea8b2233b11efd",
+          "95509193eb7e7adba7ff2938ecb8aa8fa9ce334392278cd8963eff198cb4790a"
+        ],
+        "identity_refs": [
+          "f08ec5dbb21f0f1234d2876d7a2da81e66924a49743bcf6fa3ea8b2233b11efd"
+        ]
+      },
+      "relation": "cites_other",
+      "request_id": "b711f6c1af53b80b272a6ab225d51cb936c8bddf412c3296388d118fa32e7cf3",
+      "revision": "78dd44288a64345248b9c88bd758d3705c27cdcfc529766574fb2a892387b02b",
+      "scope_change_semantics": "Span differences are recorded, not a host semantic finding of target drift.",
+      "scope_equals_original_anchor": true,
+      "selected_scope": {
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "spans": [
+          [
+            33618,
+            33876
+          ]
+        ]
+      },
+      "target_status": "bound"
+    },
+    "receipt": {
+      "seq": 25,
+      "action": {
+        "action": "conclude_candidate",
+        "args": {
+          "a_refs": [
+            "d5070973fa249e75ed08d56ba81629e21fcb90fc99d661a0beda23b20994e7b7"
+          ],
+          "b_refs": [
+            "f08ec5dbb21f0f1234d2876d7a2da81e66924a49743bcf6fa3ea8b2233b11efd",
+            "95509193eb7e7adba7ff2938ecb8aa8fa9ce334392278cd8963eff198cb4790a"
+          ],
+          "citation_relation": "cites_other",
+          "identity_refs": [
+            "f08ec5dbb21f0f1234d2876d7a2da81e66924a49743bcf6fa3ea8b2233b11efd"
+          ],
+          "ready": true,
+          "reason": "A cites 'Hargrave, Proth. at para. 7'. B is a decision by Hargrave, Prothonotary, but its text only contains paragraphs [1] through [6]. The reference to paragraph 7 indicates A cites a different decision by Hargrave, not B."
+        }
+      },
+      "at_utc": "2026-11-27T04:23:51.728983+00:00",
+      "cm_scripted_offline": false,
+      "error": null,
+      "input_tokens": 5187,
+      "kind": "request_result",
+      "output_tokens": 195,
+      "provider_latency_ms": 19133.489827000005,
+      "raw_model_reply": "{\n  \"action\": \"conclude_candidate\",\n  \"args\": {\n    \"citation_relation\": \"cites_other\",\n    \"a_refs\": [\n      \"re2d522efad\"\n    ],\n    \"identity_refs\": [\n      \"r3c1717b72e\"\n    ],\n    \"b_refs\": [\n      \"r3c1717b72e\",\n      \"r48429ea689\"\n    ],\n    \"reason\": \"A cites 'Hargrave, Proth. at para. 7'. B is a decision by Hargrave, Prothonotary, but its text only contains paragraphs [1] through [6]. The reference to paragraph 7 indicates A cites a different decision by Hargrave, not B.\",\n    \"ready\": true\n  }\n}",
+      "raw_model_reply_encoding": "native",
+      "received_response": true,
+      "request_id": "b711f6c1af53b80b272a6ab225d51cb936c8bddf412c3296388d118fa32e7cf3",
+      "schema_validation": "passed",
+      "status": "success",
+      "telemetry_error": null,
+      "transport_elapsed_ms": 20605.567699999483,
+      "transport_metadata": {
+        "call_id": "fc-01M8DKWYWXB2CWKG1DX66D3ZG9",
+        "connection_errors": 0,
+        "error_code": null,
+        "expected_input_tokens": 5187,
+        "finish_reason": "stop",
+        "gpu": "NVIDIA L40S",
+        "input_policy_fingerprint": "5c79d5f10d59d825fb0417364638e7f499108fb09a84d826959d2a8cdb425ea2",
+        "input_tokens": 5187,
+        "instruction_sha256": "ac66c2283278547c4a5329aeed33dce6cd073c2816eb993f8d1171ab1f6bc192",
+        "latency_ms": 19133.489827000005,
+        "model": "Qwen/Qwen3.6-27B-FP8",
+        "output_token_cap": 1024,
+        "output_tokens": 195,
+        "pending_polls": 0,
+        "prompt_profile_id": "candidate_review",
+        "rendered_prompt_sha256": "fe1192fccd356382084af7b04484221ca2b7b28e7672d8d88ad49ac8baac229f",
+        "request_id": "b711f6c1af53b80b272a6ab225d51cb936c8bddf412c3296388d118fa32e7cf3",
+        "revision": "a56219b8202864dc6d3e565be5ff1eea01f54cb4",
+        "startup_seconds": 140.473644087,
+        "status": "received",
+        "submission_attempted": true,
+        "vllm_version": "0.19.1",
+        "wait_policy": "poll_same_call"
+      }
+    },
+    "decision_manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/b711f6c1af53b80b272a6ab225d51cb936c8bddf412c3296388d118fa32e7cf3.json",
+    "decision_payload_sha256": "8e88407127687ed17834983ceb5b5a04b1fb77ab243f2e2f78b2bcbbeab53ae8",
+    "excerpts": [
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Literal query proposition"
+        },
+        "provenance_overlay": true,
+        "ref": "d5070973fa249e75ed08d56ba81629e21fcb90fc99d661a0beda23b20994e7b7",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          33618,
+          33876
+        ],
+        "text": "[68]\r\nThe Applicants say that this Court has allowed the filing of a supplementary affidavit dealing with material that was available at an earlier date in order to correct a mistake (\r\n <FRAGMENT_SUPPRESSED>  per Hargrave, Proth. at para. 7 (T.D. Protho.)).",
+        "text_sha256": "8dc3c0e3b7bf861f5df51b2bc730352db9c948a815f834fcf9b69b29fe0ce71f"
+      },
+      {
+        "case_id": "008851.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Retrieved passage and adjacent source context; Literal candidate opening for checking B identity; match unverified; Literal opening paragraph excerpt, automatically selected; meaning unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "f08ec5dbb21f0f1234d2876d7a2da81e66924a49743bcf6fa3ea8b2233b11efd",
+        "source_hash": "374463d9994da90c499f461d8fcf33e02ca80fa17d65394135bf3359d3b4f0ac",
+        "span_bytes": [
+          0,
+          1451
+        ],
+        "text": "[1]\r\nHargrave, Prothonotary\r\n: By written motion, dated the 18th day of January, 1999, the applicant seeks leave to file a supplementary record, leave to file an affidavit in support and an extension of time for filing a \"Requisition For a Hearing\" until after the supplementary record and affidavit are filed.\r\n[2]\r\nThe applicant's material does not include a draft of either the supplementary affidavit or of the supplementary record, which he wishes to file. The applicant's submissions are disjointed and difficult to follow.\r\n[3]\r\nThe new\r\nFederal Court Rules\r\nallow the filing of a supplementary affidavit and of a supplementary record, however such should only be allowed in limited instances and special circumstances, for to do otherwise would not be in the spirit of judicial review proceedings, which are designed to obtain quick relief through a summary procedure. While the general test for such supplementary material is whether the additional material will serve the interests of justice, will assist the court and will not seriously prejudice the other side, it is also important that any supplementary affidavit and supplementary record neither deal with material which could have been made available at an earlier date, nor unduly delay the proceedings.\r\n[4]\r\nIn the present instance, while the applicant's material is difficult to follow, I do not see that he is referring to new events, but rather he seems to be going over past ev",
+        "text_sha256": "36c23d4edf0e0dcb84bd2c6fbfab21e4c3037a8463389da0aefc16bb5478b657"
+      },
+      {
+        "case_id": "008851.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "original_B_hit; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "2fb97843736ea667ee1c96367a9c570307df7882c9206585b31da04a6a62b0ca",
+        "source_hash": "374463d9994da90c499f461d8fcf33e02ca80fa17d65394135bf3359d3b4f0ac",
+        "span_bytes": [
+          0,
+          310
+        ],
+        "text": "[1]\r\nHargrave, Prothonotary\r\n: By written motion, dated the 18th day of January, 1999, the applicant seeks leave to file a supplementary record, leave to file an affidavit in support and an extension of time for filing a \"Requisition For a Hearing\" until after the supplementary record and affidavit are filed.",
+        "text_sha256": "0c3ff47803c67846bfaa8dae6721b6e2b8c87a0ae5d33a0e0f5cb8695996e891"
+      },
+      {
+        "case_id": "008851.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "original_B_hit; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "95509193eb7e7adba7ff2938ecb8aa8fa9ce334392278cd8963eff198cb4790a",
+        "source_hash": "374463d9994da90c499f461d8fcf33e02ca80fa17d65394135bf3359d3b4f0ac",
+        "span_bytes": [
+          531,
+          1271
+        ],
+        "text": "[3]\r\nThe new\r\nFederal Court Rules\r\nallow the filing of a supplementary affidavit and of a supplementary record, however such should only be allowed in limited instances and special circumstances, for to do otherwise would not be in the spirit of judicial review proceedings, which are designed to obtain quick relief through a summary procedure. While the general test for such supplementary material is whether the additional material will serve the interests of justice, will assist the court and will not seriously prejudice the other side, it is also important that any supplementary affidavit and supplementary record neither deal with material which could have been made available at an earlier date, nor unduly delay the proceedings.",
+        "text_sha256": "a0f321c33ffb4dcf1eec0df7f42a6d929ad540304ad523b7a9cd405681a720af"
+      },
+      {
+        "case_id": "008851.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "016831cf4ab0031c23f414eb4db311702fb35b850b96d6eb2714132044a45145",
+        "source_hash": "374463d9994da90c499f461d8fcf33e02ca80fa17d65394135bf3359d3b4f0ac",
+        "span_bytes": [
+          310,
+          531
+        ],
+        "text": "\r\n[2]\r\nThe applicant's material does not include a draft of either the supplementary affidavit or of the supplementary record, which he wishes to file. The applicant's submissions are disjointed and difficult to follow.\r\n",
+        "text_sha256": "2ead790fc8a13fe8c2bea9787c773da1d698db87645ea2922d83ad97997b638e"
+      },
+      {
+        "case_id": "008851.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "a8065e3f6bf51beb3e14993a71eaf8b5af20193a9c6a720bcda83c58fde7433a",
+        "source_hash": "374463d9994da90c499f461d8fcf33e02ca80fa17d65394135bf3359d3b4f0ac",
+        "span_bytes": [
+          1271,
+          2264
+        ],
+        "text": "\r\n[4]\r\nIn the present instance, while the applicant's material is difficult to follow, I do not see that he is referring to new events, but rather he seems to be going over past events. Further, to allow what appear to be a substantial number of disjointed assertions to be added, at this point, by a supplemental affidavit, would be conducive to substantial delay.\r\n[5]\r\nTaking all of these factors into consideration, this is not an appropriate instance in which to grant leave to file either further affidavit material or a supplementary record, for this is not a situation such as that in\r\n <FRAGMENT_SUPPRESSED>  (T.D.), the special circumstances there being a straight forward and brief supplemental affidavit setting out an important and contemporaneous change of circumstances.\r\nOrder\r\n[6]\r\nThe applicant may have 15 days within which to file a requisition for hearing, however the balance of the motion is denied.\r\nOrder accordingly.\r\nEditor: Gary W. McLaughlin/saf\r\n[End of document]",
+        "text_sha256": "46fa5258cd0e72ad62855f26dbd2866fbff3154b4cc3914f9db527cf53f97072"
+      },
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "974fc5a1fc5b79877e35841016d85b717c8ccd1979eb88e7cb0a4de4dfc8559b",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          33375,
+          33618
+        ],
+        "text": "[67]\r\nInstead of bringing a fourth motion to have the affidavit of November 2001 moved from file T-1520-01 to file T-1523-01, a minimum of that evidence was put into the reply affidavit because it is crucial to the central issue of the case.\r\n",
+        "text_sha256": "7f686816b68c5945ee688cef364c8d5a442213a6dc19ea153a35dbb083008d0d"
+      },
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "8e78f96ea72eee493bbcc7ec49b3794b148b28eb28d39a097966a0253b1bab57",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          33876,
+          34407
+        ],
+        "text": "\r\n[69]\r\nThe only other material filed in the reply affidavit with five new exhibits now objected to by the Respondent consisted of material found in the records of the Applicant crucial to the case. The Executive Director of PIWA, responsible for assisting in this case, left her employment and now works for the AHI. The materials found at PIWA's headquarters after the Executive Director's departure were never made available to counsel for the Applicants until the filing of the motion seeking leave to file a reply affidavit.\r\n",
+        "text_sha256": "4079374b5a7433bf44847316262c21538094471723a7d2c2a604298733ab6c6d"
+      },
+      {
+        "case_id": "008851.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Literal candidate self-identity context; match unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "b2e9df8c4c15561fce8eee1e5bc867a77f63ce470ddf4e1a2c7787214d87d13c",
+        "source_hash": "374463d9994da90c499f461d8fcf33e02ca80fa17d65394135bf3359d3b4f0ac",
+        "span_bytes": [
+          0,
+          900
+        ],
+        "text": "[1]\r\nHargrave, Prothonotary\r\n: By written motion, dated the 18th day of January, 1999, the applicant seeks leave to file a supplementary record, leave to file an affidavit in support and an extension of time for filing a \"Requisition For a Hearing\" until after the supplementary record and affidavit are filed.\r\n[2]\r\nThe applicant's material does not include a draft of either the supplementary affidavit or of the supplementary record, which he wishes to file. The applicant's submissions are disjointed and difficult to follow.\r\n[3]\r\nThe new\r\nFederal Court Rules\r\nallow the filing of a supplementary affidavit and of a supplementary record, however such should only be allowed in limited instances and special circumstances, for to do otherwise would not be in the spirit of judicial review proceedings, which are designed to obtain quick relief through a summary procedure. While the general test ",
+        "text_sha256": "9ec9f344af913750b2853d09209228eda1a6b12b3756bda03026ae5078ec04db"
+      }
+    ],
+    "source_bytes_verified": true,
+    "p1_comparison": {
+      "p1_label": "cites_B",
+      "p1_payload_sha256": "92f34d12293df9c6baae797b80214b3a397b6278cd431d863cf69fdb1ad89de7",
+      "same_excerpt_span_set": false,
+      "p2_spans": [
+        [
+          "008851.txt",
+          0,
+          310
+        ],
+        [
+          "008851.txt",
+          0,
+          900
+        ],
+        [
+          "008851.txt",
+          0,
+          1451
+        ],
+        [
+          "008851.txt",
+          310,
+          531
+        ],
+        [
+          "008851.txt",
+          531,
+          1271
+        ],
+        [
+          "008851.txt",
+          1271,
+          2264
+        ],
+        [
+          "021095.txt",
+          33375,
+          33618
+        ],
+        [
+          "021095.txt",
+          33618,
+          33876
+        ],
+        [
+          "021095.txt",
+          33876,
+          34407
+        ]
+      ],
+      "p1_spans": [
+        [
+          "008851.txt",
+          0,
+          900
+        ],
+        [
+          "008851.txt",
+          0,
+          1451
+        ],
+        [
+          "008851.txt",
+          1451,
+          2100
+        ],
+        [
+          "008851.txt",
+          2100,
+          2264
+        ],
+        [
+          "021095.txt",
+          32418,
+          33618
+        ],
+        [
+          "021095.txt",
+          33618,
+          33876
+        ],
+        [
+          "021095.txt",
+          33876,
+          35076
+        ]
+      ],
+      "causal_comparison": false,
+      "binary_expected": null
+    }
+  },
+  "Q49_087624": {
+    "pair": {
+      "case_id": "087624.txt",
+      "ordinal": 49,
+      "permit_ref": "gate-e389391ca5371903a8227617"
+    },
+    "edge": {
+      "action_id": "a758d3c2c60b8ee959600cfc9a43dc049c84811ebdc0fcde20a5102cdb0f4a91",
+      "candidate_id": "087624.txt",
+      "hypothesis_id": "citation-target-a88758a2304a2f7ee18d382d",
+      "original_anchor_span": [
+        35751,
+        36035
+      ],
+      "packet_id": "0e990cc654e638fd25c5f57d9094ed8c04926959ab1eeeebd94302afd948c3c5",
+      "query_id": "cfed2af3f683708528dbcdbcbf3476b4ae441f9a451f6645c3333753668fcae6",
+      "reason": "A cites 'Cote' (124 F.T.R. 251) for the three tests. B is Dubé J. (087624.txt), not Cote. B quotes the tests from an unnamed 1992 decision, distinct from Cote. Thus A's reference is to Cote, not B.",
+      "refs": {
+        "a_refs": [
+          "48f6a607f568f79a3b0863b8529d5f762d566ce444b5d67810266c7de681f31a"
+        ],
+        "b_refs": [
+          "1630748c938588d24264a6b2cc345bc204f6902cc0f077696d1b2880211459fb"
+        ],
+        "identity_refs": [
+          "e99fb2f1e1fbcdd26960c510fa2202d9794f824dd23c24669c6883a0446fe0f3"
+        ]
+      },
+      "relation": "cites_other",
+      "request_id": "035314aa6df1aa9c4e45c7668430ec5d096b71f5a5443a306fd206a88c7365ea",
+      "revision": "33003d726f1db074800baf58b0a50febbb29b72c553cddd6df30da99fd80a852",
+      "scope_change_semantics": "Span differences are recorded, not a host semantic finding of target drift.",
+      "scope_equals_original_anchor": false,
+      "selected_scope": {
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "spans": [
+          [
+            36258,
+            36741
+          ]
+        ]
+      },
+      "target_status": "bound"
+    },
+    "receipt": {
+      "seq": 39,
+      "action": {
+        "action": "conclude_candidate",
+        "args": {
+          "a_refs": [
+            "48f6a607f568f79a3b0863b8529d5f762d566ce444b5d67810266c7de681f31a"
+          ],
+          "b_refs": [
+            "1630748c938588d24264a6b2cc345bc204f6902cc0f077696d1b2880211459fb"
+          ],
+          "citation_relation": "cites_other",
+          "identity_refs": [
+            "e99fb2f1e1fbcdd26960c510fa2202d9794f824dd23c24669c6883a0446fe0f3"
+          ],
+          "reason": "A cites 'Cote' (124 F.T.R. 251) for the three tests. B is Dubé J. (087624.txt), not Cote. B quotes the tests from an unnamed 1992 decision, distinct from Cote. Thus A's reference is to Cote, not B."
+        }
+      },
+      "at_utc": "2026-11-27T04:24:23.385502+00:00",
+      "cm_scripted_offline": false,
+      "error": null,
+      "input_tokens": 5393,
+      "kind": "request_result",
+      "output_tokens": 184,
+      "provider_latency_ms": 18332.466980999983,
+      "raw_model_reply": "{\n  \"action\": \"conclude_candidate\",\n  \"args\": {\n    \"citation_relation\": \"cites_other\",\n    \"a_refs\": [\n      \"r1bf684f0e8\"\n    ],\n    \"identity_refs\": [\n      \"r9cded09973\"\n    ],\n    \"b_refs\": [\n      \"rb677c488fc\"\n    ],\n    \"reason\": \"A cites 'Cote' (124 F.T.R. 251) for the three tests. B is Dubé J. (087624.txt), not Cote. B quotes the tests from an unnamed 1992 decision, distinct from Cote. Thus A's reference is to Cote, not B.\"\n  }\n}",
+      "raw_model_reply_encoding": "native",
+      "received_response": true,
+      "request_id": "035314aa6df1aa9c4e45c7668430ec5d096b71f5a5443a306fd206a88c7365ea",
+      "schema_validation": "passed",
+      "status": "success",
+      "telemetry_error": null,
+      "transport_elapsed_ms": 19869.064399999843,
+      "transport_metadata": {
+        "call_id": "fc-01M8DKXYJPZHBTK9V44WMG2AEG",
+        "connection_errors": 0,
+        "error_code": null,
+        "expected_input_tokens": 5393,
+        "finish_reason": "stop",
+        "gpu": "NVIDIA L40S",
+        "input_policy_fingerprint": "5c79d5f10d59d825fb0417364638e7f499108fb09a84d826959d2a8cdb425ea2",
+        "input_tokens": 5393,
+        "instruction_sha256": "ac66c2283278547c4a5329aeed33dce6cd073c2816eb993f8d1171ab1f6bc192",
+        "latency_ms": 18332.466980999983,
+        "model": "Qwen/Qwen3.6-27B-FP8",
+        "output_token_cap": 1024,
+        "output_tokens": 184,
+        "pending_polls": 0,
+        "prompt_profile_id": "candidate_review",
+        "rendered_prompt_sha256": "07cb0fb6ac942e6332c4c8b367f74d0c6131124cc0ea13d8f3735463108573ef",
+        "request_id": "035314aa6df1aa9c4e45c7668430ec5d096b71f5a5443a306fd206a88c7365ea",
+        "revision": "a56219b8202864dc6d3e565be5ff1eea01f54cb4",
+        "startup_seconds": 140.473644087,
+        "status": "received",
+        "submission_attempted": true,
+        "vllm_version": "0.19.1",
+        "wait_policy": "poll_same_call"
+      }
+    },
+    "decision_manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/035314aa6df1aa9c4e45c7668430ec5d096b71f5a5443a306fd206a88c7365ea.json",
+    "decision_payload_sha256": "fb691e5d7919fb178323786e4b3ea776035789faed4d3e6bb3b58d297ee0af55",
+    "excerpts": [
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Literal query support: group_member"
+        },
+        "provenance_overlay": true,
+        "ref": "ec7a383b6570b891fffe8f32152d06a5ba85eced0a4f5fc6304f8b442dc38991",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          35621,
+          35751
+        ],
+        "text": "[73]\r\nThe most important consideration for a court in deciding on whether a reply affidavit can be filed is that justice be done. ",
+        "text_sha256": "e5aaa4e29f4e2a33f8730c7d004f356849677340e25389730b63d2f08a63d988"
+      },
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Literal query proposition"
+        },
+        "provenance_overlay": true,
+        "ref": "1c05ce788317da7bd447947e79164d5db344892818b0c7e5e69adc5606557b05",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          35751,
+          36035
+        ],
+        "text": "The Court can grant leave to file a supplementary affidavit provided the party concerned seeks leave to do so (as the Applicants did) and satisfies the three tests stated in\r\nCote\r\n, supra, at page 3:\r\n\"1) was the information in the affidavit available before the cross-examination?\r\n",
+        "text_sha256": "067521321d7d53ba2dfb04ac1f54dbde44ceb65151b43a903df1029eecdca1a9"
+      },
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Literal query support: citation"
+        },
+        "provenance_overlay": true,
+        "ref": "880e5b332cbaa2fc1e966c7e309fcb89ac1a9b873e3b82f38e055f0c15996233",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          36244,
+          36258
+        ],
+        "text": "124 F.T.R. 251",
+        "text_sha256": "4d76cb4b3ca75bb498d6cdb4361bc773de576a71fa0ab1a19b1e3211990b8b69"
+      },
+      {
+        "case_id": "087624.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Literal candidate opening for checking B identity; match unverified; Literal opening paragraph excerpt, automatically selected; meaning unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "e99fb2f1e1fbcdd26960c510fa2202d9794f824dd23c24669c6883a0446fe0f3",
+        "source_hash": "f8f1c70da2439ce410cad7f90067642ed65b90e35d6eda177dbb4722b2675078",
+        "span_bytes": [
+          0,
+          900
+        ],
+        "text": "[1]\r\nDubé, J.\r\n[Translation]: In this motion, the respondent is asking the court to dismiss the applicant's reply affidavit, which was served and filed with this court in response to the respondent's reply affidavits of November 7, 1996, on the ground that the\r\nFederal Court Rules\r\n(\"the\r\nRules\r\n\") do not specifically provide for the filing of reply affidavits by applicants.\r\n[2]\r\nIn the case at bar, the applicant filed an originating motion under s. 77 of the\r\nOfficial Languages Act\r\n(the\r\nAct\r\n), R.S.C., 1985, c. 31 (4th Supp.), which provides for a remedy against a decision of the Commissioner of Official Languages (the Commissioner). Section 80 of the\r\nAct\r\nprovides that an application for the remedy in question must be heard and determined in a summary manner in accordance with any special rules made in respect of such applications pursuant to s. 46 of the\r\nFederal Court Act\r\n, R.S",
+        "text_sha256": "5ab5b63002eb558319627395938b4f8593acafa128fe7b9b0f05ce5e3f06a314"
+      },
+      {
+        "case_id": "087624.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Retrieved passage and adjacent source context"
+        },
+        "provenance_overlay": true,
+        "ref": "1630748c938588d24264a6b2cc345bc204f6902cc0f077696d1b2880211459fb",
+        "source_hash": "f8f1c70da2439ce410cad7f90067642ed65b90e35d6eda177dbb4722b2675078",
+        "span_bytes": [
+          4346,
+          5343
+        ],
+        "text": "ct\r\n, R.S.C. 1985, c. F-7.\r\nAs no such rules have been promulgated, general rules pertaining to applications made to the court are applicable\r\n[see footnote 2].\" (emphasis added)\r\n[9]\r\nI therefore conclude that the\r\nRules\r\nof this court do not provide for the automatic filing of a reply affidavit by the applicant in the case of an originating motion. What is important is that justice be done. Thus, the court can grant leave to file a supplementary affidavit provided that the party concerned seeks leave to do so and satisfies the three tests stated in\r\n <FRAGMENT_SUPPRESSED>  27, 1992 (at p. 3):\r\n1) was the information in the affidavit available before the cross-examination?\r\n2) are the facts established by the supplementary affidavit relevant to the case?\r\n3) might the filing of the supplementary affidavit cause serious prejudice to the other parties?\r\n[10]\r\nThe motion is accordingly allowed and the applicant's reply affidavit is dismissed.\r\nMotion allowed.\r\nEditor: Janette Blue/saf",
+        "text_sha256": "538450ecbac158ddc1d99fc261d258f74db63e306270981c6640e2433345f985"
+      },
+      {
+        "case_id": "087624.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "original_B_hit; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "cd0f1d79bdcbc1334e5a314848bc4acca0d62bb5ed0aa60400a43b5f44dd99ba",
+        "source_hash": "f8f1c70da2439ce410cad7f90067642ed65b90e35d6eda177dbb4722b2675078",
+        "span_bytes": [
+          4526,
+          5209
+        ],
+        "text": "[9]\r\nI therefore conclude that the\r\nRules\r\nof this court do not provide for the automatic filing of a reply affidavit by the applicant in the case of an originating motion. What is important is that justice be done. Thus, the court can grant leave to file a supplementary affidavit provided that the party concerned seeks leave to do so and satisfies the three tests stated in\r\n <FRAGMENT_SUPPRESSED>  27, 1992 (at p. 3):\r\n1) was the information in the affidavit available before the cross-examination?\r\n2) are the facts established by the supplementary affidavit relevant to the case?\r\n3) might the filing of the supplementary affidavit cause serious prejudice to the other parties?",
+        "text_sha256": "3f82f008f5b89697fdf1f3fc920a19064f0a96b8dd194cb03f9128c35d955638"
+      },
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "f9bbd21ef0dad7af69604cd2ad697fc43d48cc36770c6c9700db50fe38122db5",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          35297,
+          35621
+        ],
+        "text": "[72]\r\nThe Applicants say that the appropriate time to object to the contents of a reply affidavit (after being given leave to cross-examine, extra time to do so, and the opportunity to file its own reply affidavit) is at the hearing where the judge can either accept or ignore the material (\r\nWalker\r\n, supra, at para. 5).\r\n",
+        "text_sha256": "bd88b6536e8ef40a654d744acabc1cce108662e132e482615141d76331bb0757"
+      },
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "020a3e2e685e9b89908802235833954e60f8bb6ed2f9d292372c834c01b71402",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          36035,
+          36244
+        ],
+        "text": "\"2) are the facts established by the supplementary affidavit relevant to the case?\r\n\"3) might the filing of the supplementary affidavit cause serious prejudice to the other parties?\"\r\n <FRAGMENT_SUPPRESSED> ; ",
+        "text_sha256": "3e848184b36403a682bc4ea8aa0a48874afeb70762b0de1680497f9f8e159e89"
+      },
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "48f6a607f568f79a3b0863b8529d5f762d566ce444b5d67810266c7de681f31a",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          36258,
+          36741
+        ],
+        "text": " (T.D.), per Dube, J., at para. 9.\r\n[74]\r\nProthonotary Hargrave did not err in law by failing to consider whether the reply evidence in the case at bar could have been made available earlier because he was familiar with the entire case, having been the case manager from the beginning in 2001. He did consider whether the filing of the reply affidavit by the Applicant was in the interests of justice. (\r\n <FRAGMENT_SUPPRESSED> ; 229 F.T.R. 292, per Noël, J., at para. 19 (T.D.)).\r\n",
+        "text_sha256": "816412094ccc5996ec9d38fc3cde97e6826b44cc5c2c17fe40068d72c0c7b2b4"
+      },
+      {
+        "case_id": "087624.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "9768413445e5579a8852f7a794f2565a5a786f770023c6247848cbbed1355f1e",
+        "source_hash": "f8f1c70da2439ce410cad7f90067642ed65b90e35d6eda177dbb4722b2675078",
+        "span_bytes": [
+          3432,
+          4526
+        ],
+        "text": "[8]\r\nMore recently, on May 15, 1995, Noël, J., of this court discussed the very case of an originating motion under s. 77 of the\r\nAct\r\nin\r\n <FRAGMENT_SUPPRESSED>  (T.D.). He stated the following (at p. 70):\r\n\"[2] The applicant, who is unrepresented, filed an originating notice of motion on August 23, 1994 [see footnote 1], seeking various relief pursuant to s. 77 et seq. of the\r\nOfficial Languages Act\r\n. The dispute arises from the applicant's employment with the respondent Human Resources Canada (formerly Health and Welfare Canada) and related complaints filed with the Commissioner of Official Languages (the 'Commissioner'). Section 77 provides that a person who has made a complaint to the Commissioner may thereafter apply to this court for a remedy. Section 80 provides that such an application is to be heard in a summary manner in accordance with rules made pursuant to s. 46 of the\r\nFederal Court Act\r\n, R.S.C. 1985, c. F-7.\r\nAs no such rules have been promulgated, general rules pertaining to applications made to the court are applicable\r\n[see footnote 2].\" (emphasis added)\r\n",
+        "text_sha256": "9eef67d4bc93b6fb565ab1589a8ee4915fc57817d825e1d0f6d53e9553193193"
+      },
+      {
+        "case_id": "087624.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "fecf43d4bd4337404a5ff4d79f3b24a6279a5648895e51c796045c362567ccad",
+        "source_hash": "f8f1c70da2439ce410cad7f90067642ed65b90e35d6eda177dbb4722b2675078",
+        "span_bytes": [
+          5209,
+          5343
+        ],
+        "text": "\r\n[10]\r\nThe motion is accordingly allowed and the applicant's reply affidavit is dismissed.\r\nMotion allowed.\r\nEditor: Janette Blue/saf",
+        "text_sha256": "5aa2e61e765a92be973039b93496c09a8906cc24ae5f1710f20186384fe774ac"
+      }
+    ],
+    "source_bytes_verified": true,
+    "p1_comparison": {
+      "p1_label": "cites_B",
+      "p1_payload_sha256": "51dc79279a36f0075c0090dde2a422c8174a545422733ae681cf393f7828d1a9",
+      "same_excerpt_span_set": false,
+      "p2_spans": [
+        [
+          "021095.txt",
+          35297,
+          35621
+        ],
+        [
+          "021095.txt",
+          35621,
+          35751
+        ],
+        [
+          "021095.txt",
+          35751,
+          36035
+        ],
+        [
+          "021095.txt",
+          36035,
+          36244
+        ],
+        [
+          "021095.txt",
+          36244,
+          36258
+        ],
+        [
+          "021095.txt",
+          36258,
+          36741
+        ],
+        [
+          "087624.txt",
+          0,
+          900
+        ],
+        [
+          "087624.txt",
+          3432,
+          4526
+        ],
+        [
+          "087624.txt",
+          4346,
+          5343
+        ],
+        [
+          "087624.txt",
+          4526,
+          5209
+        ],
+        [
+          "087624.txt",
+          5209,
+          5343
+        ]
+      ],
+      "p1_spans": [
+        [
+          "021095.txt",
+          34421,
+          34551
+        ],
+        [
+          "021095.txt",
+          34551,
+          35044
+        ],
+        [
+          "021095.txt",
+          35044,
+          35621
+        ],
+        [
+          "021095.txt",
+          35621,
+          35751
+        ],
+        [
+          "021095.txt",
+          35751,
+          36035
+        ],
+        [
+          "021095.txt",
+          36035,
+          36244
+        ],
+        [
+          "021095.txt",
+          36244,
+          36258
+        ],
+        [
+          "021095.txt",
+          36258,
+          36951
+        ],
+        [
+          "021095.txt",
+          36951,
+          37235
+        ],
+        [
+          "021095.txt",
+          37235,
+          37458
+        ],
+        [
+          "087624.txt",
+          0,
+          900
+        ],
+        [
+          "087624.txt",
+          900,
+          2100
+        ],
+        [
+          "087624.txt",
+          3146,
+          4346
+        ],
+        [
+          "087624.txt",
+          4346,
+          5343
+        ]
+      ],
+      "causal_comparison": false,
+      "binary_expected": null
+    }
+  },
+  "Q52_038636": {
+    "pair": {
+      "case_id": "038636.txt",
+      "ordinal": 52,
+      "permit_ref": "gate-e7ac634c0c5d2aee4dad96e4"
+    },
+    "edge": {
+      "action_id": "c17ee3750919662fef6733657ee4eefa32da050fd4599437e737a5f0abef9eb2",
+      "candidate_id": "038636.txt",
+      "hypothesis_id": "citation-target-c50fc8f580f3e7b91e5759b3",
+      "original_anchor_span": [
+        38039,
+        38157
+      ],
+      "packet_id": "f1c44c07a81c399a6cae37cfa9c8680d43e3fd565aadfa277c349cf519f4abd4",
+      "query_id": "2c20d5adf48d2ff130af10fb8385aa0b0f3058b0d69d9b44975ac022ed9bda0b",
+      "reason": "A (r47ad49ec61) refers to an order of Prothonotary Hargrave. B (rf1e1123ef7) is an appeal of that order, not the order itself. A cites the lower court decision, while B is the appellate decision reviewing it. Thus A cites a different source",
+      "refs": {
+        "a_refs": [
+          "0a4e93c4dbbf30242bc0effe5cd5d8f126b3a7e590435c8c08dc311e137e1524"
+        ],
+        "b_refs": [
+          "092601d17f078e24f018c76adbf8a111ac3da773ae99fa8b9e2b5182cd13bae9",
+          "d0a4a40c3a3ff97481bf01ad6942acf4ef43d54bc9e98ea36acdfd7a0d02e482"
+        ],
+        "identity_refs": [
+          "092601d17f078e24f018c76adbf8a111ac3da773ae99fa8b9e2b5182cd13bae9"
+        ]
+      },
+      "relation": "cites_other",
+      "request_id": "6f76dcd436b9de02bd6d23c7f3bac43331917b42ec5bff697a40fca98ff7964a",
+      "revision": "6c94934a8f46e7100c6983408c924ad86b1e6271877a3be7ae6031e3ea1f2b5a",
+      "scope_change_semantics": "Span differences are recorded, not a host semantic finding of target drift.",
+      "scope_equals_original_anchor": true,
+      "selected_scope": {
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "spans": [
+          [
+            38039,
+            38157
+          ]
+        ]
+      },
+      "target_status": "bound"
+    },
+    "receipt": {
+      "seq": 53,
+      "action": {
+        "action": "conclude_candidate",
+        "args": {
+          "a_refs": [
+            "0a4e93c4dbbf30242bc0effe5cd5d8f126b3a7e590435c8c08dc311e137e1524"
+          ],
+          "b_refs": [
+            "092601d17f078e24f018c76adbf8a111ac3da773ae99fa8b9e2b5182cd13bae9",
+            "d0a4a40c3a3ff97481bf01ad6942acf4ef43d54bc9e98ea36acdfd7a0d02e482"
+          ],
+          "citation_relation": "cites_other",
+          "identity_refs": [
+            "092601d17f078e24f018c76adbf8a111ac3da773ae99fa8b9e2b5182cd13bae9"
+          ],
+          "ready": true,
+          "reason": "A (r47ad49ec61) refers to an order of Prothonotary Hargrave. B (rf1e1123ef7) is an appeal of that order, not the order itself. A cites the lower court decision, while B is the appellate decision reviewing it. Thus A cites a different source"
+        }
+      },
+      "at_utc": "2026-11-27T04:24:52.680458+00:00",
+      "cm_scripted_offline": false,
+      "error": null,
+      "input_tokens": 4956,
+      "kind": "request_result",
+      "output_tokens": 200,
+      "provider_latency_ms": 19171.357829000015,
+      "raw_model_reply": "{\n  \"action\": \"conclude_candidate\",\n  \"args\": {\n    \"citation_relation\": \"cites_other\",\n    \"a_refs\": [\n      \"r47ad49ec61\"\n    ],\n    \"identity_refs\": [\n      \"rf1e1123ef7\"\n    ],\n    \"b_refs\": [\n      \"rf1e1123ef7\",\n      \"r3cfc5dab04\"\n    ],\n    \"reason\": \"A (r47ad49ec61) refers to an order of Prothonotary Hargrave. B (rf1e1123ef7) is an appeal of that order, not the order itself. A cites the lower court decision, while B is the appellate decision reviewing it. Thus A cites a different source\",\n    \"ready\": true\n  }\n}",
+      "raw_model_reply_encoding": "native",
+      "received_response": true,
+      "request_id": "6f76dcd436b9de02bd6d23c7f3bac43331917b42ec5bff697a40fca98ff7964a",
+      "schema_validation": "passed",
+      "status": "success",
+      "telemetry_error": null,
+      "transport_elapsed_ms": 20669.48179999963,
+      "transport_metadata": {
+        "call_id": "fc-01M8DKYTC0SEEYVJ6CZH0T2Y4B",
+        "connection_errors": 0,
+        "error_code": null,
+        "expected_input_tokens": 4956,
+        "finish_reason": "stop",
+        "gpu": "NVIDIA L40S",
+        "input_policy_fingerprint": "5c79d5f10d59d825fb0417364638e7f499108fb09a84d826959d2a8cdb425ea2",
+        "input_tokens": 4956,
+        "instruction_sha256": "ac66c2283278547c4a5329aeed33dce6cd073c2816eb993f8d1171ab1f6bc192",
+        "latency_ms": 19171.357829000015,
+        "model": "Qwen/Qwen3.6-27B-FP8",
+        "output_token_cap": 1024,
+        "output_tokens": 200,
+        "pending_polls": 0,
+        "prompt_profile_id": "candidate_review",
+        "rendered_prompt_sha256": "ae38765aa1b3dce773bdeb7849b60f1c95cb04f7c2de3d95e0eb548e8894e0f6",
+        "request_id": "6f76dcd436b9de02bd6d23c7f3bac43331917b42ec5bff697a40fca98ff7964a",
+        "revision": "a56219b8202864dc6d3e565be5ff1eea01f54cb4",
+        "startup_seconds": 140.473644087,
+        "status": "received",
+        "submission_attempted": true,
+        "vllm_version": "0.19.1",
+        "wait_policy": "poll_same_call"
+      }
+    },
+    "decision_manifest": "cache/cm4-citation-last-auto-20261127/session/manifests/6f76dcd436b9de02bd6d23c7f3bac43331917b42ec5bff697a40fca98ff7964a.json",
+    "decision_payload_sha256": "abdf3a883384478feb330cb726e2613b16bb4f9ad6fe4210dccdd36334172596",
+    "excerpts": [
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Literal query proposition"
+        },
+        "provenance_overlay": true,
+        "ref": "0a4e93c4dbbf30242bc0effe5cd5d8f126b3a7e590435c8c08dc311e137e1524",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          38039,
+          38157
+        ],
+        "text": "[78]\r\nThe Respondent is asking the Court to alter the Order of Prothonotary Hargrave and to substitute its own order. ",
+        "text_sha256": "fc973a537ddbe6e73543d064e72d136dda4fef27021ade2263244787cd140b42"
+      },
+      {
+        "case_id": "038636.txt",
+        "provenance": {
+          "extraction_method": "cm4-passage-review-v5",
+          "semantic_status": "unverified",
+          "source_label": "Retrieved passage and adjacent source context; Literal candidate opening for checking B identity; match unverified; Literal opening paragraph excerpt, automatically selected; meaning unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "092601d17f078e24f018c76adbf8a111ac3da773ae99fa8b9e2b5182cd13bae9",
+        "source_hash": "e99d49fca73c01e8f90ad34381058082beeb17aaa63432405a6c038941c38fdb",
+        "span_bytes": [
+          0,
+          900
+        ],
+        "text": "[1]\r\nRouleau, J.\r\n: This is an appeal of the order of Prothonotary Hargrave dated June 11, 1999 which order dealt with the priori­ties of in rem claimants to the sale proceeds of the \"Atlantis Two\" a vessel which had been arrested in January of 1998 and sold by a Court order in August of 1998.\r\n[2]\r\nThe decision itself is some 85 pages long divided into 212 paragraphs; it dealt with various in rem claimants, the establishment and the ranking of their priorities. The only party appealing the decision is Mega Marine Services Ltd. whose maritime lien was denied and the reasons dealing with their claim are outlined in paragraphs 78 to 82 inclusively.\r\n\"[78] The claim of Mega Marine Services Ltd. ('Mega Marine') is for the price of two engine cylinder heads, invoices as supplied to the 'Atlantis Two', F.O.B. Houston, Texas, in September and Decem­ber of 1997. The invoices, of roughly equal ",
+        "text_sha256": "bb5eae474ce25fcec99e269892f4d5646e6eddd186a235aa9e30aec927376846"
+      },
+      {
+        "case_id": "038636.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "original_B_hit; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "d0a4a40c3a3ff97481bf01ad6942acf4ef43d54bc9e98ea36acdfd7a0d02e482",
+        "source_hash": "e99d49fca73c01e8f90ad34381058082beeb17aaa63432405a6c038941c38fdb",
+        "span_bytes": [
+          0,
+          295
+        ],
+        "text": "[1]\r\nRouleau, J.\r\n: This is an appeal of the order of Prothonotary Hargrave dated June 11, 1999 which order dealt with the priori­ties of in rem claimants to the sale proceeds of the \"Atlantis Two\" a vessel which had been arrested in January of 1998 and sold by a Court order in August of 1998.",
+        "text_sha256": "430f837a111be625b8c4eb23118ce9ef814678140b50364e63519d3a9b24c201"
+      },
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "2b0a3e396fcf390afa07810f7fbb75e94978cb543a69701a384d44d109b67a69",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          37598,
+          38039
+        ],
+        "text": "[77]\r\n <FRAGMENT_SUPPRESSED>  (T.D.), Rouleau, J., noted as follows in para. 11:\r\n\"This court has the discretion to allow reply affidavits to be filed when it will not cause unreasonable delay, serve the interest of justice and assist the court in making a final determination. I am also persuaded that it would cause substantial prejudice to the applicant should I deny this motion.\"\r\nRestricting The Subject Matter Of The Reply Affidavit\r\n",
+        "text_sha256": "4c2c2a893a3869465da428039ee9342212cf0f1eb8e8d0b9da2b763f3e585fbe"
+      },
+      {
+        "case_id": "021095.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "cb981c464e73b459f2140f0862add098ee07c7903d35927acf509613ed40a15e",
+        "source_hash": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+        "span_bytes": [
+          38157,
+          38863
+        ],
+        "text": "Given that the Respondent was granted leave to cross-examine on the Applicants' reply affidavit, was granted an extension of time of 20 days to complete the cross-examination, and was given leave to file its own reply affidavit, the Applicants say that Prothonotary Hargrave exercised his discretion in a manner that was fair to both parties. Unless there is a legal error proven by the Respondent, the Court cannot exercise its discretion de novo (\r\nHayden Manufacturing Co.\r\n, supra, at para. 8).\r\n[79]\r\nThe Respondent argues that Prothonotary Hargrave erred by not confining the matters to be put into the reply affidavit of the Applicant, but the Respondent does not refer to this as an error of law.\r\n",
+        "text_sha256": "b2d284d11d3327604f172901e2d220514979d9f3e503049ac364f1c9bc3053fa"
+      },
+      {
+        "case_id": "038636.txt",
+        "provenance": {
+          "extraction_method": "citation-last-automatic-evidence-v1",
+          "semantic_status": "unverified",
+          "source_label": "supplemental_gap; literal evidence only, attribution and identity unverified"
+        },
+        "provenance_overlay": true,
+        "ref": "71fe1d7f0fe3e095de712ebd38888b078878151d91ce4db252af5912f276e590",
+        "source_hash": "e99d49fca73c01e8f90ad34381058082beeb17aaa63432405a6c038941c38fdb",
+        "span_bytes": [
+          295,
+          4301
+        ],
+        "text": "\r\n[2]\r\nThe decision itself is some 85 pages long divided into 212 paragraphs; it dealt with various in rem claimants, the establishment and the ranking of their priorities. The only party appealing the decision is Mega Marine Services Ltd. whose maritime lien was denied and the reasons dealing with their claim are outlined in paragraphs 78 to 82 inclusively.\r\n\"[78] The claim of Mega Marine Services Ltd. ('Mega Marine') is for the price of two engine cylinder heads, invoices as supplied to the 'Atlantis Two', F.O.B. Houston, Texas, in September and Decem­ber of 1997. The invoices, of roughly equal size, total $41,577. Each contains a substantial item for freight. It appears that one cylinder head went to Australia and the other to Vancouver. From the reference to freight and from the shipping directions on the invoice, F.O.B. Houston, it is clear that neither cylinder head was\r\nsupplied directly\r\nto a ship.\r\n\"[79] Counsel for Mega Marine character­izes the transaction as one in which goods were delivered in the United States, ie. F.O.B. Houston. The difficulty is in deter­mining whether an American maritime lien arises at all. In this instance the invoices are addressed to 'Master of M/V \"Atlantis Two\" and or Owners c/o Off-Shore Oil Services (UK) Ltd.', of London, England. There is nothing in the material to show the cylinder heads were in fact delivered to the 'Atlantis Two', but rather merely the F.O.B. Houston direction: the 'Atlantis Two' was not at Houston.\r\n\"[80] There is a requirement, under Ameri­can law, that necessaries must be furnished to a ship. The requirement does not mean, for example, that putting bunkers aboard a third party's barge and then delivering them to a ship in an American port insu­lates a ship from a maritime lien merely because a middleman was involved. Rather, this American rule, of having to actually furnish the necessary to the ship, is based upon the wording of section 971 of the\r\nUnites States Code\r\n, requiring ne­ces­saries to be furnished to a vessel, word­ing which has not changed appreciably in its current version. This is summed up in\r\nTetley on Maritime Liens and Claims\r\n(supra), at page 595:\r\n'Section 971 used the phrase \"furnishing ... to any vessel\", which meant that the goods or services must have actually been furnished to a vessel, if not a speci­fic vessel. In the leading case of\r\n <FRAGMENT_SUPPRESSED>  at page 8, the U.S. Supreme Court ruled that coal, delivered to bins on shore owned by the owner of several ships, was not \"necessaries\". The coal was to be distributed to those ships and in fact some or all of it was even­tually loaded on board. Yet this did not comply with the term \"furnishing to any vessel\", because the necessaries men were furnishing coal to the shipowner, and not directly to the ships.'\r\n\"\r\nPiedmont Coal\r\n, referred to by Mr. Tet­ley, is still good law: see for example\r\n <FRAGMENT_SUPPRESSED> .\r\n\"[81] In the present instance there is no evidence that the cylinder heads were furnished to the 'Atlantis Two'. The matter falls outside of those cases involving a middleman, such as a bunker barge opera­tor, delivering the bunker supplier's fuel in which case the supplier of the fuel does in fact have a maritime lien against the ship receiving the fuel. Rather the situation is closer to that described in\r\nPiedmont Coal\r\n. Mega Marine, by selling F.O.B. Houston, did not itself, or by an agent, furnish the cylinder heads directly to the 'Atlantis Two'. Mega Marine may have some in personam right, but has not proven a mari­time lien against the 'Atlantis Two'. Mega Marine will not share in the sale proceeds.\r\n\"[82] Having determined that there is no maritime lien I do not have to consider, in the context of Mega Marine, whether necessaries delivered by an American supplier to a ship which is in an off-shore port gives rise to a maritime lien, however that is one of the issues which arises in the claim of Unitor ASA, to which I will now turn.\" (my underlining)\r\n",
+        "text_sha256": "6f169c4a2cdf8ed770eebb37aff61cd18e79871b6511138f06fe0e96b2bc14b6"
+      }
+    ],
+    "source_bytes_verified": true,
+    "p1_comparison": {
+      "p1_label": "cites_B",
+      "p1_payload_sha256": "fcb40adb6ee106e371cac5e9084c02bc2feabfff7b2616a1598fcb9b82d07e97",
+      "same_excerpt_span_set": false,
+      "p2_spans": [
+        [
+          "021095.txt",
+          37598,
+          38039
+        ],
+        [
+          "021095.txt",
+          38039,
+          38157
+        ],
+        [
+          "021095.txt",
+          38157,
+          38863
+        ],
+        [
+          "038636.txt",
+          0,
+          295
+        ],
+        [
+          "038636.txt",
+          0,
+          900
+        ],
+        [
+          "038636.txt",
+          295,
+          4301
+        ]
+      ],
+      "p1_spans": [
+        [
+          "021095.txt",
+          36839,
+          38039
+        ],
+        [
+          "021095.txt",
+          38039,
+          38157
+        ],
+        [
+          "021095.txt",
+          38157,
+          39357
+        ],
+        [
+          "038636.txt",
+          0,
+          900
+        ],
+        [
+          "038636.txt",
+          900,
+          2100
+        ]
+      ],
+      "causal_comparison": false,
+      "binary_expected": null
+    }
+  }
+}

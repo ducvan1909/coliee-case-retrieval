@@ -1,0 +1,146 @@
+{"component": "configured_cpu", "phase": "extracting_bundle", "run_id": "run-test", "elapsed_seconds": 0.02, "bundle_id": "3414dfd3a8d6736b3843e7c3"}
+{"component": "configured_cpu", "phase": "bundle_extracted_and_verified", "run_id": "run-test", "elapsed_seconds": 0.02, "files": null}
+{"component": "configured_cpu", "phase": "extracting_bundle", "run_id": "run-service", "elapsed_seconds": 0.019, "bundle_id": "c58348b186dcad899a3f174c"}
+{"component": "configured_cpu", "phase": "bundle_extracted_and_verified", "run_id": "run-service", "elapsed_seconds": 0.019, "files": null}
+{"component": "configured_cpu", "phase": "configured_native_launch_validated", "run_id": "run-service", "elapsed_seconds": 0.196, "spec_version": "cm4-configured-fresh-v2"}
+{"component": "configured_cpu", "phase": "finding_verified_qdrant_snapshot", "run_id": "run-service", "elapsed_seconds": 0.197}
+{"component": "configured_cpu", "phase": "qdrant_snapshot_lookup_complete", "run_id": "run-service", "elapsed_seconds": 0.197, "found": false}
+{"component": "configured_cpu", "phase": "restoring_and_verifying_qdrant", "run_id": "run-service", "elapsed_seconds": 0.197, "points": 1}
+{"component": "configured_cpu", "phase": "qdrant_restore_verified", "run_id": "run-service", "elapsed_seconds": 0.197, "points": 1}
+{"component": "configured_cpu", "phase": "saving_verified_qdrant_snapshot", "run_id": "run-service", "elapsed_seconds": 0.204}
+{"component": "configured_cpu", "phase": "qdrant_snapshot_committed", "run_id": "run-service", "elapsed_seconds": 0.205, "bytes": 20, "sha256": "c0bf254ccb055184c43cfc4f4fa0455aab18b0196e1b7cdaafcb87fd33414ac5"}
+{"component": "configured_cpu", "phase": "qdrant_snapshot_reuse_verified", "run_id": "run-service", "elapsed_seconds": 0.205}
+{"component": "configured_cpu", "phase": "launching_native_query_case_worker", "run_id": "run-service", "elapsed_seconds": 0.205}
+{"component": "configured_cpu", "phase": "extracting_bundle", "run_id": "run-service-hit", "elapsed_seconds": 0.02, "bundle_id": "c58348b186dcad899a3f174c"}
+{"component": "configured_cpu", "phase": "bundle_extracted_and_verified", "run_id": "run-service-hit", "elapsed_seconds": 0.02, "files": null}
+{"component": "configured_cpu", "phase": "configured_native_launch_validated", "run_id": "run-service-hit", "elapsed_seconds": 0.193, "spec_version": "cm4-configured-fresh-v2"}
+{"component": "configured_cpu", "phase": "finding_verified_qdrant_snapshot", "run_id": "run-service-hit", "elapsed_seconds": 0.194}
+{"component": "configured_cpu", "phase": "qdrant_snapshot_lookup_complete", "run_id": "run-service-hit", "elapsed_seconds": 0.194, "found": true}
+{"component": "configured_cpu", "phase": "verifying_restored_qdrant_snapshot", "run_id": "run-service-hit", "elapsed_seconds": 0.194}
+{"component": "configured_cpu", "phase": "restored_qdrant_snapshot_verified", "run_id": "run-service-hit", "elapsed_seconds": 0.194}
+{"component": "configured_cpu", "phase": "launching_native_query_case_worker", "run_id": "run-service-hit", "elapsed_seconds": 0.194}
+{"component": "configured_cpu", "phase": "extracting_bundle", "run_id": "run-service-undiscoverable", "elapsed_seconds": 0.02, "bundle_id": "ecc9fc0457de946aa13070d0"}
+{"component": "configured_cpu", "phase": "bundle_extracted_and_verified", "run_id": "run-service-undiscoverable", "elapsed_seconds": 0.02, "files": null}
+{"component": "configured_cpu", "phase": "configured_native_launch_validated", "run_id": "run-service-undiscoverable", "elapsed_seconds": 0.199, "spec_version": "cm4-configured-fresh-v2"}
+{"component": "configured_cpu", "phase": "finding_verified_qdrant_snapshot", "run_id": "run-service-undiscoverable", "elapsed_seconds": 0.199}
+{"component": "configured_cpu", "phase": "qdrant_snapshot_lookup_complete", "run_id": "run-service-undiscoverable", "elapsed_seconds": 0.2, "found": false}
+{"component": "configured_cpu", "phase": "restoring_and_verifying_qdrant", "run_id": "run-service-undiscoverable", "elapsed_seconds": 0.2, "points": 1}
+{"component": "configured_cpu", "phase": "qdrant_restore_verified", "run_id": "run-service-undiscoverable", "elapsed_seconds": 0.2, "points": 1}
+{"component": "configured_cpu", "phase": "saving_verified_qdrant_snapshot", "run_id": "run-service-undiscoverable", "elapsed_seconds": 0.207}
+{"component": "configured_cpu", "phase": "qdrant_snapshot_committed", "run_id": "run-service-undiscoverable", "elapsed_seconds": 0.208, "bytes": 20, "sha256": "c0bf254ccb055184c43cfc4f4fa0455aab18b0196e1b7cdaafcb87fd33414ac5"}
+test_claim_preserves_admitted_allowance_when_same_run_requests_more (pipeline_v2.tests.test_configured_cloud_gate.ConfiguredCloudGateTests.test_claim_preserves_admitted_allowance_when_same_run_requests_more) ... ok
+test_configured_launch_validation_rejects_bad_hash_source_authorization_and_ceiling (pipeline_v2.tests.test_configured_cloud_gate.ConfiguredCloudGateTests.test_configured_launch_validation_rejects_bad_hash_source_authorization_and_ceiling) ... ok
+test_coordinator_validates_configured_launch_before_snapshot_or_qdrant (pipeline_v2.tests.test_configured_cloud_gate.ConfiguredCloudGateTests.test_coordinator_validates_configured_launch_before_snapshot_or_qdrant)
+Service-level configured gate rejects a changed worker spec pre-Qdrant. ... ok
+test_legacy_native_still_requires_legacy_preflight_gate (pipeline_v2.tests.test_configured_cloud_gate.ConfiguredCloudGateTests.test_legacy_native_still_requires_legacy_preflight_gate) ... ok
+test_service_commits_first_snapshot_before_actual_native_prepare_subprocess (pipeline_v2.tests.test_configured_cloud_gate.ConfiguredCloudGateTests.test_service_commits_first_snapshot_before_actual_native_prepare_subprocess) ... ok
+test_v1_and_v2_reach_real_run_native_subprocess_without_legacy_preflight (pipeline_v2.tests.test_configured_cloud_gate.ConfiguredCloudGateTests.test_v1_and_v2_reach_real_run_native_subprocess_without_legacy_preflight) ... ok
+test_alternate_target_and_environment_drive_all_provider_lookups (pipeline_v2.tests.test_configuration_integration.ConfiguredExecutionTests.test_alternate_target_and_environment_drive_all_provider_lookups) ... ok
+test_configured_lookup_uses_selected_app_environment_and_pin_for_each_role (pipeline_v2.tests.test_configuration_integration.ConfiguredExecutionTests.test_configured_lookup_uses_selected_app_environment_and_pin_for_each_role) ... ok
+test_controller_receipt_uses_admitted_model_profile_exactly (pipeline_v2.tests.test_configuration_integration.ConfiguredExecutionTests.test_controller_receipt_uses_admitted_model_profile_exactly) ... ok
+test_engine_prepare_uses_configured_input_and_output_caps (pipeline_v2.tests.test_configuration_integration.ConfiguredExecutionTests.test_engine_prepare_uses_configured_input_and_output_caps) ... ok
+test_execution_requires_complete_deployment_binding_receipts (pipeline_v2.tests.test_configuration_integration.ConfiguredExecutionTests.test_execution_requires_complete_deployment_binding_receipts) ... ok
+test_finalization_binds_previously_unresolved_function_ids (pipeline_v2.tests.test_configuration_integration.ConfiguredExecutionTests.test_finalization_binds_previously_unresolved_function_ids) ... ok
+test_lookup_rejects_wrong_workspace_and_wrong_deployed_object (pipeline_v2.tests.test_configuration_integration.ConfiguredExecutionTests.test_lookup_rejects_wrong_workspace_and_wrong_deployed_object) ... ok
+test_spec_freezes_target_model_and_policy_when_alias_changes (pipeline_v2.tests.test_configuration_integration.ConfiguredExecutionTests.test_spec_freezes_target_model_and_policy_when_alias_changes) ... ok
+test_spec_tampering_query_or_source_is_rejected_before_execution (pipeline_v2.tests.test_configuration_integration.ConfiguredExecutionTests.test_spec_tampering_query_or_source_is_rejected_before_execution) ... ok
+test_actual_sealed_local_checkpoint_and_spec_prove_zero_provider_prefix (pipeline_v2.tests.test_configured_preprovider_recovery.ConfiguredPreproviderRecoveryTests.test_actual_sealed_local_checkpoint_and_spec_prove_zero_provider_prefix) ... ok
+test_changed_old_owner_or_grant_blocks_before_any_new_claim (pipeline_v2.tests.test_configured_preprovider_recovery.ConfiguredPreproviderRecoveryTests.test_changed_old_owner_or_grant_blocks_before_any_new_claim) ... ok
+test_first_claim_keeps_every_old_owner_grant_and_unspent_allowance (pipeline_v2.tests.test_configured_preprovider_recovery.ConfiguredPreproviderRecoveryTests.test_first_claim_keeps_every_old_owner_grant_and_unspent_allowance) ... ok
+test_graph_may_fill_only_the_expected_predecessor_task_id (pipeline_v2.tests.test_configured_preprovider_recovery.ConfiguredPreproviderRecoveryTests.test_graph_may_fill_only_the_expected_predecessor_task_id) ... ok
+test_modified_claimed_zero_prefix_is_not_trusted (pipeline_v2.tests.test_configured_preprovider_recovery.ConfiguredPreproviderRecoveryTests.test_modified_claimed_zero_prefix_is_not_trusted) ... ok
+test_old_task_active_or_graph_child_or_unknown_call_blocks (pipeline_v2.tests.test_configured_preprovider_recovery.ConfiguredPreproviderRecoveryTests.test_old_task_active_or_graph_child_or_unknown_call_blocks) ... ok
+test_only_known_successor_terminal_releases_matching_owner_not_old_grants (pipeline_v2.tests.test_configured_preprovider_recovery.ConfiguredPreproviderRecoveryTests.test_only_known_successor_terminal_releases_matching_owner_not_old_grants) ... ok
+test_operator_preflight_blocks_admitted_successor_before_redeploy (pipeline_v2.tests.test_configured_preprovider_recovery.ConfiguredPreproviderRecoveryTests.test_operator_preflight_blocks_admitted_successor_before_redeploy) ... ok
+test_operator_preflight_verifies_remote_bytes_and_old_owner_without_writes (pipeline_v2.tests.test_configured_preprovider_recovery.ConfiguredPreproviderRecoveryTests.test_operator_preflight_verifies_remote_bytes_and_old_owner_without_writes) ... ok
+test_optional_preflight_rejection_precedes_cpu_deployment_admission_or_subprocess (pipeline_v2.tests.test_configured_preprovider_recovery.ConfiguredPreproviderRecoveryTests.test_optional_preflight_rejection_precedes_cpu_deployment_admission_or_subprocess) ... ok
+test_postclaim_changed_owner_blocks_and_preserves_grant_for_inspection (pipeline_v2.tests.test_configured_preprovider_recovery.ConfiguredPreproviderRecoveryTests.test_postclaim_changed_owner_blocks_and_preserves_grant_for_inspection) ... ok
+test_same_call_terminal_task_takeover_keeps_grant_and_blocks_competing_live_writer (pipeline_v2.tests.test_configured_preprovider_recovery.ConfiguredPreproviderRecoveryTests.test_same_call_terminal_task_takeover_keeps_grant_and_blocks_competing_live_writer) ... ok
+test_second_cpu_call_cannot_claim_a_second_allowance (pipeline_v2.tests.test_configured_preprovider_recovery.ConfiguredPreproviderRecoveryTests.test_second_cpu_call_cannot_claim_a_second_allowance) ... ok
+test_unaccounted_restart_edge_or_new_state_file_blocks (pipeline_v2.tests.test_configured_preprovider_recovery.ConfiguredPreproviderRecoveryTests.test_unaccounted_restart_edge_or_new_state_file_blocks) ... ok
+test_validate_one_fixed_query_case_successor_without_caps_or_model_changes (pipeline_v2.tests.test_configured_preprovider_recovery.ConfiguredPreproviderRecoveryTests.test_validate_one_fixed_query_case_successor_without_caps_or_model_changes) ... ok
+test_admitted_without_saved_call_is_unknown_and_run_will_not_resubmit (pipeline_v2.tests.test_configured_operator.ConfiguredOperatorTests.test_admitted_without_saved_call_is_unknown_and_run_will_not_resubmit) ... ok
+test_bound_plan_must_exactly_match_launch_targets_and_upload_scope (pipeline_v2.tests.test_configured_operator.ConfiguredOperatorTests.test_bound_plan_must_exactly_match_launch_targets_and_upload_scope) ... ok
+test_collect_after_source_drift_polls_saved_call_and_persists_valid_result (pipeline_v2.tests.test_configured_operator.ConfiguredOperatorTests.test_collect_after_source_drift_polls_saved_call_and_persists_valid_result) ... ok
+test_collect_wrong_query_response_is_saved_as_unexpected_same_call (pipeline_v2.tests.test_configured_operator.ConfiguredOperatorTests.test_collect_wrong_query_response_is_saved_as_unexpected_same_call) ... ok
+test_cpu_dry_run_only_targets_cpu_role (pipeline_v2.tests.test_configured_operator.ConfiguredOperatorTests.test_cpu_dry_run_only_targets_cpu_role) ... ok
+test_current_configured_v2_spec_activates_writer_source_context_without_provider (pipeline_v2.tests.test_configured_operator.ConfiguredOperatorTests.test_current_configured_v2_spec_activates_writer_source_context_without_provider) ... ok
+test_existing_remote_run_fence_blocks_alternate_local_plan_with_same_run_id (pipeline_v2.tests.test_configured_operator.ConfiguredOperatorTests.test_existing_remote_run_fence_blocks_alternate_local_plan_with_same_run_id) ... ok
+test_lost_atomic_claim_race_never_spawns (pipeline_v2.tests.test_configured_operator.ConfiguredOperatorTests.test_lost_atomic_claim_race_never_spawns) ... ok
+test_preparation_contract_is_fresh_current_qwen38_and_keeps_declared_allowances (pipeline_v2.tests.test_configured_operator.ConfiguredOperatorTests.test_preparation_contract_is_fresh_current_qwen38_and_keeps_declared_allowances) ... ok
+test_profile_and_workspace_mismatch_fail_before_operator_calls (pipeline_v2.tests.test_configured_operator.ConfiguredOperatorTests.test_profile_and_workspace_mismatch_fail_before_operator_calls) ... ok
+test_source_pin_drift_blocks_a_new_operation (pipeline_v2.tests.test_configured_operator.ConfiguredOperatorTests.test_source_pin_drift_blocks_a_new_operation) ... ok
+test_spawn_unknown_keeps_fence_and_admission_and_does_not_retry (pipeline_v2.tests.test_configured_operator.ConfiguredOperatorTests.test_spawn_unknown_keeps_fence_and_admission_and_does_not_retry) ... ok
+test_successful_submit_uses_one_atomic_run_fence_and_never_resubmits (pipeline_v2.tests.test_configured_operator.ConfiguredOperatorTests.test_successful_submit_uses_one_atomic_run_fence_and_never_resubmits) ... ok
+test_tampered_saved_result_is_rejected_against_returned_raw (pipeline_v2.tests.test_configured_operator.ConfiguredOperatorTests.test_tampered_saved_result_is_rejected_against_returned_raw) ... ok
+test_upload_rejects_changed_remote_bytes_without_overwriting (pipeline_v2.tests.test_configured_operator.ConfiguredOperatorTests.test_upload_rejects_changed_remote_bytes_without_overwriting) ... ok
+test_changed_config_same_run_id_is_rejected_before_second_grant (pipeline_v2.tests.test_configuration_deployment.ConfigurationDeploymentTests.test_changed_config_same_run_id_is_rejected_before_second_grant) ... ok
+test_cli_bootstrap_preserves_module_argv_and_cleans_stale_auth_without_secret_files (pipeline_v2.tests.test_configuration_deployment.ConfigurationDeploymentTests.test_cli_bootstrap_preserves_module_argv_and_cleans_stale_auth_without_secret_files) ... ok
+test_cli_run_uses_explicit_module_and_does_not_write_or_send_configuration_file (pipeline_v2.tests.test_configuration_deployment.ConfigurationDeploymentTests.test_cli_run_uses_explicit_module_and_does_not_write_or_send_configuration_file) ... ok
+test_configured_cli_passes_resolved_snapshot_content_to_child (pipeline_v2.tests.test_configuration_deployment.ConfigurationDeploymentTests.test_configured_cli_passes_resolved_snapshot_content_to_child) ... ok
+test_configured_deployment_imports_require_snapshot_and_follow_storage_serving_profiles (pipeline_v2.tests.test_configuration_deployment.ConfigurationDeploymentTests.test_configured_deployment_imports_require_snapshot_and_follow_storage_serving_profiles) ... ok
+test_portable_spec_allows_only_checkout_path_relocation (pipeline_v2.tests.test_configuration_deployment.ConfigurationDeploymentTests.test_portable_spec_allows_only_checkout_path_relocation) ... ok
+test_present_but_wrong_or_missing_snapshot_fails_without_legacy_fallback (pipeline_v2.tests.test_configuration_deployment.ConfigurationDeploymentTests.test_present_but_wrong_or_missing_snapshot_fails_without_legacy_fallback) ... ok
+test_profile_closure_is_exact_transitive_allowlist_and_overlay_is_versioned (pipeline_v2.tests.test_configuration_deployment.ConfigurationDeploymentTests.test_profile_closure_is_exact_transitive_allowlist_and_overlay_is_versioned) ... ok
+test_profile_closure_tracks_alias_dependencies_and_rejects_env_paths (pipeline_v2.tests.test_configuration_deployment.ConfigurationDeploymentTests.test_profile_closure_tracks_alias_dependencies_and_rejects_env_paths) ... ok
+test_qdrant_endpoint_rejects_non_loopback_and_bad_ports (pipeline_v2.tests.test_configuration_deployment.ConfigurationDeploymentTests.test_qdrant_endpoint_rejects_non_loopback_and_bad_ports) ... ok
+test_sidecar_config_health_and_snapshot_urls_share_overridden_endpoint (pipeline_v2.tests.test_configuration_deployment.ConfigurationDeploymentTests.test_sidecar_config_health_and_snapshot_urls_share_overridden_endpoint) ... ok
+test_terminal_repeat_does_not_reacquire_or_reset_configured_grant (pipeline_v2.tests.test_configuration_deployment.ConfigurationDeploymentTests.test_terminal_repeat_does_not_reacquire_or_reset_configured_grant) ... ok
+test_terminal_result_finalization_keeps_grant_and_releases_only_matching_owner (pipeline_v2.tests.test_configuration_deployment.ConfigurationDeploymentTests.test_terminal_result_finalization_keeps_grant_and_releases_only_matching_owner) ... ok
+test_validate_launch_binds_run_manifest_scope_and_deployed_snapshot (pipeline_v2.tests.test_configuration_deployment.ConfigurationDeploymentTests.test_validate_launch_binds_run_manifest_scope_and_deployed_snapshot) ... ok
+test_legacy_fresh_profile_is_unchanged (pipeline_v2.tests.test_shared_context_configured.SharedContextConfiguredTests.test_legacy_fresh_profile_is_unchanged) ... ok
+test_legacy_spec_reconstruction_keeps_original_policy (pipeline_v2.tests.test_shared_context_configured.SharedContextConfiguredTests.test_legacy_spec_reconstruction_keeps_original_policy) ... ok
+test_new_spec_pins_shared_context_and_native_validates_it (pipeline_v2.tests.test_shared_context_configured.SharedContextConfiguredTests.test_new_spec_pins_shared_context_and_native_validates_it) ... ok
+test_restart_allows_only_portable_path_relocation (pipeline_v2.tests.test_shared_context_configured.SharedContextConfiguredTests.test_restart_allows_only_portable_path_relocation) ... ok
+test_archive_links_and_unlisted_members_rejected (pipeline_v2.experiments.cm4_modal_runtime.tests.test_runtime.MigrationChecks.test_archive_links_and_unlisted_members_rejected) ... ok
+test_archive_roundtrip_and_hash_validation (pipeline_v2.experiments.cm4_modal_runtime.tests.test_runtime.MigrationChecks.test_archive_roundtrip_and_hash_validation) ... ok
+test_blocked_parent_embedding_not_sent (pipeline_v2.experiments.cm4_modal_runtime.tests.test_runtime.MigrationChecks.test_blocked_parent_embedding_not_sent) ... ok
+test_checkpoint_sqlite_backup_locks_excluded_and_latest_restored (pipeline_v2.experiments.cm4_modal_runtime.tests.test_runtime.MigrationChecks.test_checkpoint_sqlite_backup_locks_excluded_and_latest_restored) ... ok
+test_cloud_stage_failure_keeps_diagnostic_checkpoint (pipeline_v2.experiments.cm4_modal_runtime.tests.test_runtime.MigrationChecks.test_cloud_stage_failure_keeps_diagnostic_checkpoint) ... ok
+test_commit_failure_prevents_spawn (pipeline_v2.experiments.cm4_modal_runtime.tests.test_runtime.MigrationChecks.test_commit_failure_prevents_spawn) ... ok
+test_direct_legacy_fresh_spec_is_rejected (pipeline_v2.experiments.cm4_modal_runtime.tests.test_runtime.MigrationChecks.test_direct_legacy_fresh_spec_is_rejected) ... ok
+test_failed_collect_preserves_same_call_and_unknown_cpu_usage (pipeline_v2.experiments.cm4_modal_runtime.tests.test_runtime.MigrationChecks.test_failed_collect_preserves_same_call_and_unknown_cpu_usage) ... ok
+test_incomplete_latest_checkpoint_never_rewinds (pipeline_v2.experiments.cm4_modal_runtime.tests.test_runtime.MigrationChecks.test_incomplete_latest_checkpoint_never_rewinds) ... ok
+test_legacy_factory_is_retired_before_creating_spec (pipeline_v2.experiments.cm4_modal_runtime.tests.test_runtime.MigrationChecks.test_legacy_factory_is_retired_before_creating_spec) ... ok
+test_only_declared_origin_paths_projected (pipeline_v2.experiments.cm4_modal_runtime.tests.test_runtime.MigrationChecks.test_only_declared_origin_paths_projected) ... ok
+test_same_call_get_and_raw_are_checkpointed_once (pipeline_v2.experiments.cm4_modal_runtime.tests.test_runtime.MigrationChecks.test_same_call_get_and_raw_are_checkpointed_once) ... ok
+test_spawn_gap_is_unknown_and_never_retried (pipeline_v2.experiments.cm4_modal_runtime.tests.test_runtime.MigrationChecks.test_spawn_gap_is_unknown_and_never_retried) ... ok
+test_unsafe_paths_rejected_on_any_os (pipeline_v2.experiments.cm4_modal_runtime.tests.test_runtime.MigrationChecks.test_unsafe_paths_rejected_on_any_os) ... ok
+test_worker_exports_changes_before_ack_and_terminal_result_before_finish (pipeline_v2.experiments.cm4_modal_runtime.tests.test_delta_ipc.IPCTests.test_worker_exports_changes_before_ack_and_terminal_result_before_finish) ... ok
+test_actual_mount_symlinks_do_not_allow_snapshot_file_link (pipeline_v2.experiments.cm4_modal_runtime.tests.test_snapshot_reuse.SnapshotReuseTests.test_actual_mount_symlinks_do_not_allow_snapshot_file_link) ... skipped "Creating real mount symlinks is unavailable: [WinError 1314] A required privilege is not held by the client: 'G:\\\\Git\\\\coliee-case-retrieval\\\\cache\\\\tmpqijd00fa\\\\inputs' -> 'G:\\\\Git\\\\coliee-case-retrieval\\\\cache\\\\tmpqijd00fa\\\\input-mount'"
+test_actual_mount_symlinks_reuse_and_adopt_original_snapshot (pipeline_v2.experiments.cm4_modal_runtime.tests.test_snapshot_reuse.SnapshotReuseTests.test_actual_mount_symlinks_reuse_and_adopt_original_snapshot) ... skipped "Creating real mount symlinks is unavailable: [WinError 1314] A required privilege is not held by the client: 'G:\\\\Git\\\\coliee-case-retrieval\\\\cache\\\\tmpkkiviwlr\\\\inputs' -> 'G:\\\\Git\\\\coliee-case-retrieval\\\\cache\\\\tmpkkiviwlr\\\\input-mount'"
+test_changed_corpus_does_not_reuse_snapshot (pipeline_v2.experiments.cm4_modal_runtime.tests.test_snapshot_reuse.SnapshotReuseTests.test_changed_corpus_does_not_reuse_snapshot) ... ok
+test_code_and_runtime_changes_reuse_original_snapshot_without_copy (pipeline_v2.experiments.cm4_modal_runtime.tests.test_snapshot_reuse.SnapshotReuseTests.test_code_and_runtime_changes_reuse_original_snapshot_without_copy) ... ok
+test_corrupt_snapshot_is_error_never_silent_reingest (pipeline_v2.experiments.cm4_modal_runtime.tests.test_snapshot_reuse.SnapshotReuseTests.test_corrupt_snapshot_is_error_never_silent_reingest) ... ok
+test_full_proof_required_and_corrupt_reference_rejected (pipeline_v2.experiments.cm4_modal_runtime.tests.test_snapshot_reuse.SnapshotReuseTests.test_full_proof_required_and_corrupt_reference_rejected) ... ok
+test_missing_or_file_mount_root_rejected_before_snapshot_work (pipeline_v2.experiments.cm4_modal_runtime.tests.test_snapshot_reuse.SnapshotReuseTests.test_missing_or_file_mount_root_rejected_before_snapshot_work) ... ok
+test_platform_mount_root_flag_is_not_a_descendant_link (pipeline_v2.experiments.cm4_modal_runtime.tests.test_snapshot_reuse.SnapshotReuseTests.test_platform_mount_root_flag_is_not_a_descendant_link) ... ok
+test_trusted_mount_link_does_not_disable_descendant_checks (pipeline_v2.experiments.cm4_modal_runtime.tests.test_snapshot_reuse.SnapshotReuseTests.test_trusted_mount_link_does_not_disable_descendant_checks) ... ok
+test_preinit_restart_without_ledger_and_final_checkpoint_restore_use_real_worker (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.ActualWorkerInitializationTests.test_preinit_restart_without_ledger_and_final_checkpoint_restore_use_real_worker) ... ok
+test_baseline_is_original_not_the_usage_at_restart (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.BaselineAndTerminalTests.test_baseline_is_original_not_the_usage_at_restart) ... ok
+test_crash_after_terminal_marker_before_release_is_idempotent (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.BaselineAndTerminalTests.test_crash_after_terminal_marker_before_release_is_idempotent) ... ok
+test_survey_successor_terminal_replay_keeps_parent_grants_and_foreign_owner (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.BaselineAndTerminalTests.test_survey_successor_terminal_replay_keeps_parent_grants_and_foreign_owner) ... ok
+test_terminal_replay_after_release_never_pops_a_later_owner (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.BaselineAndTerminalTests.test_terminal_replay_after_release_never_pops_a_later_owner) ... ok
+test_attempt_suffix_changes_keep_raw_ids_and_takeover_once (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.ClaimTests.test_attempt_suffix_changes_keep_raw_ids_and_takeover_once) ... ok
+test_attempt_suffix_is_not_authorization_for_other_invocations (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.ClaimTests.test_attempt_suffix_is_not_authorization_for_other_invocations) ... ok
+test_input_parser_accepts_only_base_or_numeric_attempt_suffix (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.ClaimTests.test_input_parser_accepts_only_base_or_numeric_attempt_suffix) ... ok
+test_legacy_grant_cannot_be_adopted_and_original_task_cannot_reenter (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.ClaimTests.test_legacy_grant_cannot_be_adopted_and_original_task_cannot_reenter) ... ok
+test_live_predecessor_or_other_app_or_other_invocation_is_blocked (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.ClaimTests.test_live_predecessor_or_other_app_or_other_invocation_is_blocked) ... ok
+test_multiple_preemptions_follow_the_latest_writer (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.ClaimTests.test_multiple_preemptions_follow_the_latest_writer) ... ok
+test_takeover_proof_checks_base_call_version_and_edge_config (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.ClaimTests.test_takeover_proof_checks_base_call_version_and_edge_config) ... ok
+test_no_call_id_never_resends_or_creates_receipt (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.ControllerRecoveryTests.test_no_call_id_never_resends_or_creates_receipt) ... ok
+test_paid_raw_is_validated_and_used_once_without_provider (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.ControllerRecoveryTests.test_paid_raw_is_validated_and_used_once_without_provider) ... ok
+test_policy_or_length_errors_preserve_paid_usage_without_action (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.ControllerRecoveryTests.test_policy_or_length_errors_preserve_paid_usage_without_action) ... ok
+test_saved_call_is_polled_without_spawning (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.ControllerRecoveryTests.test_saved_call_is_polled_without_spawning) ... {"component": "modal_controller", "status": "waiting_for_result", "request_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "call_id": "fc-existing", "elapsed_seconds": 0.0}
+ok
+test_tampered_raw_capture_or_provider_raw_is_blocked (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.ControllerRecoveryTests.test_tampered_raw_capture_or_provider_raw_is_blocked) ... ok
+test_sealed_corruption_seal_only_and_foreign_tail_not_quarantined (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.PublicationTests.test_sealed_corruption_seal_only_and_foreign_tail_not_quarantined) ... ok
+test_unsealed_tail_preserved_then_sealed_prefix_restored (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.PublicationTests.test_unsealed_tail_preserved_then_sealed_prefix_restored) ... ok
+test_real_checkpoint_service_reentry_returns_saved_result_without_repeating_work (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart.ServiceRestartTests.test_real_checkpoint_service_reentry_returns_saved_result_without_repeating_work) ... ok
+test_recovery_rejects_symlinked_metadata_and_forensic_paths_before_tail_removal (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart_edges.PublicationEdgeTests.test_recovery_rejects_symlinked_metadata_and_forensic_paths_before_tail_removal) ... ok
+test_second_preemption_after_forensic_commit_keeps_first_proof_and_can_restore (pipeline_v2.experiments.cm4_modal_runtime.tests.test_worker_restart_edges.PublicationEdgeTests.test_second_preemption_after_forensic_commit_keeps_first_proof_and_can_restore) ... ok
+
+----------------------------------------------------------------------
+Ran 109 tests in 56.114s
+
+OK (skipped=2)

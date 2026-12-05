@@ -1,0 +1,135 @@
+{
+  "actual_helper_limits": {
+    "embedding": {
+      "max_input_tokens": 522720,
+      "max_logical_items": 46,
+      "max_requests": 46
+    },
+    "reranker": {
+      "max_logical_items": 24,
+      "max_requests": 24,
+      "max_reserved_tokens": 149684224
+    }
+  },
+  "elapsed_seconds": 58.99557240000013,
+  "manifest_sha256": "6a02714926cf58b78c4f0bcf8d126f5cc1d1b3e1e006e562f6ebb37d53702f0a",
+  "network_forbidden": true,
+  "package": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\188531034f82aeabdb3a4ec9-97637f2e8053",
+  "production_code_pins_checked": 231,
+  "protected_paths_checked": 8,
+  "provider_calls": 0,
+  "result": {
+    "cache": {
+      "blocked_items": 0,
+      "blocked_refs": [],
+      "cache_reads": 0,
+      "components": {
+        "embedding": {
+          "completed": 0,
+          "invalid_calls": 0,
+          "known_input_tokens": 0,
+          "known_output_tokens": 0,
+          "logical_items": 0,
+          "physical_requests": 0,
+          "provider_seconds": 0.0,
+          "reserved_input_tokens": 0,
+          "reserved_pair_tokens": 0,
+          "unknown_calls": 0,
+          "unknown_input_calls": 0,
+          "unknown_output_calls": 0,
+          "unknown_provider_time_calls": 0
+        },
+        "reranker": {
+          "completed": 0,
+          "invalid_calls": 0,
+          "known_input_tokens": 0,
+          "known_output_tokens": 0,
+          "logical_items": 0,
+          "physical_requests": 0,
+          "provider_seconds": 0.0,
+          "reserved_input_tokens": 0,
+          "reserved_pair_tokens": 0,
+          "unknown_calls": 0,
+          "unknown_input_calls": 0,
+          "unknown_output_calls": 0,
+          "unknown_provider_time_calls": 0
+        }
+      },
+      "current_missing_items": 0,
+      "known_input_tokens": 0,
+      "known_output_tokens": 0,
+      "ownership": "New helper admissions charged once globally; legacy helpers already in campaign; cache reads charge zero.",
+      "ready_items": 0,
+      "reconciliation": [],
+      "remote_provider_seconds": 0.0,
+      "retrieval_policy": "reason_plus_locked_source_v1",
+      "unknown": {
+        "input": false,
+        "output": false,
+        "provider_time": false
+      }
+    },
+    "controller_baseline": {
+      "actions": 0,
+      "admitted_input_tokens": 0,
+      "charged_input_tokens": 0,
+      "charged_output_tokens": 0,
+      "observed_tool_elapsed_ms": 0,
+      "observed_transport_elapsed_ms": 0,
+      "repeated_source_refs": 0,
+      "reported_input_tokens": 0,
+      "reported_output_tokens": 0,
+      "reported_provider_latency_ms": 0,
+      "requests": 0,
+      "retries": 0,
+      "tool_calls": 0,
+      "unknown_input_token_requests": 0,
+      "unknown_output_token_requests": 0,
+      "unknown_provider_latency_requests": 0,
+      "unknown_receipts": 0,
+      "unknown_tool_elapsed_calls": 0,
+      "unknown_transport_elapsed_requests": 0
+    },
+    "fresh_case_restart": true,
+    "inherited_parent_state": false,
+    "old_cache_live_consumer_enabled": false,
+    "prediction": [],
+    "prepared_input_tokens": 4526,
+    "provider_calls": 0,
+    "query_id": "053591.txt",
+    "runtime_profile": {
+      "citation_prompt_version": "citation_v2",
+      "decision_contract": "citation_v1",
+      "helper_allowance": {
+        "embedding": {
+          "max_input_tokens": 522720,
+          "max_requests": 46
+        },
+        "reranker": {
+          "max_requests": 24,
+          "max_reserved_tokens": 149684224
+        },
+        "version": "cm4-fresh-dual-helper-allowance-v1"
+      },
+      "max_input_tokens": 8500,
+      "max_output_tokens": 1024,
+      "retrieval_policy": "reason_plus_locked_source_v1",
+      "shortlist": {
+        "kind": "passage_top_then_case_dedup",
+        "rerank_pool_limit": 50,
+        "rerank_query": "locked_source",
+        "review_hit_limit": 10
+      },
+      "survey_options": {
+        "survey_boundary_policy": "sentence_v1",
+        "survey_completion_policy": "model_controlled_v1",
+        "survey_max_primary_windows": 2,
+        "survey_pack_mode": "multi_span_v1",
+        "survey_priority_group_size": 3,
+        "survey_read_order": "mechanical_need_observe_v1"
+      },
+      "version": "cm4-consolidated-runtime-v2"
+    },
+    "status": "PASS_CLOUD_FRESH_CASE_PREFLIGHT"
+  }
+}

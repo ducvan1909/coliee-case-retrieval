@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-25",
+  "status": "PASS",
+  "original_freeze_unchanged": true,
+  "new_provider_calls": 0,
+  "test_command": ".venv/Scripts/python.exe -m unittest discover -s pipeline_v2/reviews/cm4_no_review_aggregation_20261125/tests -p test_*.py -v",
+  "tests": 11,
+  "test_result": "PASS",
+  "elapsed_test_seconds": 11.967,
+  "final_artifact_hashes": {
+    "run-final\\config.json": "79644c6e001fc567553be69d46792365bf135588f621030307a090970ce32441",
+    "run-final\\rankings.json": "6ee77f44ca56c2bafd4494d644e646d5c6ef61fdefd00620d315c1dc4a4d2e15",
+    "run-final\\seal.json": "3e00e0db0dd41793b10d66a099ab758c8b316ec301d9d92cdb8b3f0176679336",
+    "run-final\\metrics.json": "e490edd5f74006d58bdc0388c024d335e3eca2825efb15efbf8401c05d0bf5c6",
+    "false_positive_audit.json": "8578d9cae4f24e238109b8cd779b37665a12cc41ee257f4e93ee129488f24114",
+    "aggregate.py": "c31ed0e619e76ec08177b81f31abbfc6ac8fca51830164290b2ce6e056e0553b",
+    "audit_falsepositives.py": "5e2eb2abe910ddb68e4b8f4b0ef364f1d4448bf413503754a91080717ea51892"
+  },
+  "groups": 57,
+  "permits": 58,
+  "prior_attempt": "run-v1 script hash rejection before labels; artifacts preserved",
+  "limitations": "One previously exposed discovery case; no production change or independent quality claim.",
+  "final_test_stdout": "",
+  "final_test_stderr": "test_build_seals_config_and_rankings_before_gold_and_score_checks_seal (test_aggregate.BuildSealTests.test_build_seals_config_and_rankings_before_gold_and_score_checks_seal) ... ok\ntest_exact_locked_query_groups_but_repeated_reason_does_not (test_aggregate.GroupingTests.test_exact_locked_query_groups_but_repeated_reason_does_not) ... ok\ntest_real_58_permit_snapshot_has_only_the_two_expected_group_reductions (test_aggregate.GroupingTests.test_real_58_permit_snapshot_has_only_the_two_expected_group_reductions) ... ok\ntest_recorded_group_member_overlap_unions_permits_once (test_aggregate.GroupingTests.test_recorded_group_member_overlap_unions_permits_once) ... ok\ntest_all_passages_contribute_max_case_score_even_if_after_first_ten (test_aggregate.RankingTests.test_all_passages_contribute_max_case_score_even_if_after_first_ten) ... ok\ntest_equal_scores_use_competition_ranks_and_boundary_reports_tp_range (test_aggregate.RankingTests.test_equal_scores_use_competition_ranks_and_boundary_reports_tp_range) ... ok\ntest_global_max_and_group_rrf_are_distinct_and_group_duplicate_needs_vote_once (test_aggregate.RankingTests.test_global_max_and_group_rrf_are_distinct_and_group_duplicate_needs_vote_once) ... ok\ntest_missing_need_case_adds_no_vote_and_is_not_encoded_as_negative (test_aggregate.RankingTests.test_missing_need_case_adds_no_vote_and_is_not_encoded_as_negative) ... ok\ntest_result_with_unscored_pool_members_keeps_pool_but_no_score (test_aggregate.RankingTests.test_result_with_unscored_pool_members_keeps_pool_but_no_score) ... ok\ntest_actual_frozen_run_builds_57_groups_without_opening_gold (test_aggregate.RealInputTests.test_actual_frozen_run_builds_57_groups_without_opening_gold) ... ok\ntest_saved_run_final_rankings_match_independent_reconstruction_from_checkpoints (test_aggregate.RealInputTests.test_saved_run_final_rankings_match_independent_reconstruction_from_checkpoints)\nRecompute case max and grouped RRF from every frozen per-need passage list. ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 15.021s\n\nOK\n",
+  "test_returncode": 0,
+  "independent_recomputation": "Every ordered case and grouped-RRF score matches checkpoint-level independent implementation in both modes"
+}

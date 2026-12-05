@@ -1,0 +1,73 @@
+{
+  "status": "PASS_LOCAL_BUDGET_REPAIR",
+  "local_unit_tests": 57,
+  "scripted_native_scenarios": 12,
+  "real_provider_calls": 0,
+  "network_forbidden_during_scripted_runs": true,
+  "preflight": [
+    {
+      "arm": "legacy_current_snapshot",
+      "input_tokens": 4239,
+      "controller_requests": 0,
+      "enforcement": {
+        "caps": {
+          "max_actions": 1,
+          "max_input_tokens": 8500,
+          "max_output_tokens": 1024,
+          "max_payload_tokens": 8500,
+          "max_requests": 1,
+          "max_retries": 0,
+          "max_total_tokens": 9524
+        },
+        "policy": "p3-controller-boundary-budget-v1"
+      }
+    },
+    {
+      "arm": "citation_native_v2",
+      "input_tokens": 4289,
+      "controller_requests": 0,
+      "enforcement": {
+        "caps": {
+          "max_actions": 1,
+          "max_input_tokens": 8500,
+          "max_output_tokens": 1024,
+          "max_payload_tokens": 8500,
+          "max_requests": 1,
+          "max_retries": 0,
+          "max_total_tokens": 9524
+        },
+        "policy": "p3-controller-boundary-budget-v1"
+      }
+    }
+  ],
+  "arm_solver_bytes_unchanged": true,
+  "p2_acceptance": "NOT_PASSED_CLOSED",
+  "execution_ready": false,
+  "historical_files_verified": 700,
+  "run_dir": "cache\\cm4-citation-p3-budgetfix-local-v2-20261127",
+  "scripted_reports": [
+    {
+      "path": "citation_worker_run.json",
+      "sha256": "1a0548e31024ef3b191466360b6f2abe338c5db72352f4a5b43b3f701002652d",
+      "cases": 6
+    },
+    {
+      "path": "legacy_worker_run.json",
+      "sha256": "803927b49ac156609c82fbbd666117e5bed5e20e6c7f5fb3e04c43913f10585b",
+      "cases": 6
+    }
+  ],
+  "code_binding": {
+    "__init__.py": "e99812480c13747d0acd708aa03dd88683fcf13161cec718cd91c5ae4b674828",
+    "cli.py": "5a3249c50293c434378ec4233d0bafd08aa5618eda37cf003272ee53d06a3cc1",
+    "controller_budget.py": "6c9237c672006796e961d963c4f0304de240fcea19bff2c8b564843ec67b2644",
+    "core.py": "27bfb7fc5febbf0b4429a197c762da18cc8f8ebd084bcc568349bf1a72611f01",
+    "evaluator.py": "4c85b6ed0a2113d3ef555f1879eeacfce525edd3d9743a9edcd7db84dcbf7913",
+    "execution.py": "33114fa3214e290cb9d3d380982d5ff86417ae6d98b9b16665d64614d6f18fcd",
+    "native_adapter.py": "05a644fec9515afd2575d35e446e9e79bce4d206dbf45757a1abbe0fc7384be8",
+    "provider_budget.py": "8ed0b96ca10e1afae1baddca2cce11270a85b83fef7cbb5b6a1bb0239a94e3ae",
+    "runner.py": "0f7cd42a059d1a338d17c89617d9926110444a2da022df22d8ecc4b066007886",
+    "worker.py": "620d74a46502b8e53dbf1daa3f5212944c03ff9ab0899c079eb16655fe9a56e8"
+  },
+  "limits": "Local real-native loop with fake controller; not actual provider/decoder/retrieval/semantic/F1 validation."
+}

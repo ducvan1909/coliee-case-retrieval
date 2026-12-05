@@ -16,7 +16,7 @@ Không cần framework/checkpointer mới. Ledger tiếp tục là nguồn sự 
 
 **Ưu tiên 2, bổ sung theo yêu cầu:** dựng phần payload dùng chung một lần, cache projection theo đầy đủ dependency của state/context/span, giảm dựng thử vùng đọc và kiểm token chính xác trước admission. Thiết kế chi tiết ở [mục 13](#13-ưu-tiên-2--giảm-dựng-thử-payload-khi-chọn-span-vừa-context). Mục 1–12 tập trung vào runtime/ledger; mục 13 xử lý riêng phần dựng payload còn lặp sau khi đã có runtime.
 
-**Ưu tiên 3, bổ sung sau audit catalog trên HEAD hiện tại:** giảm mô tả lặp trong catalog khảo sát A, dùng instructions theo pha và chỉ tự chuyển trang khi không còn lựa chọn cần model. Thiết kế ở mục 14–18. Những thay đổi này chủ động đổi prompt hoặc navigation policy, nên có gate riêng; không được dùng PASS byte-parity của snapshot để tuyên bố model suy luận không kém đi. Đợt đầu giữ nguyên packet bằng chứng và decoder, giữ cả API đánh giá đơn; chưa tăng lượng raw để dùng hết phần context vừa tiết kiệm.
+**Ưu tiên 3, bổ sung sau audit catalog trên HEAD hiện tại:** giảm mô tả lặp trong catalog khảo sát query case, dùng instructions theo pha và chỉ tự chuyển trang khi không còn lựa chọn cần model. Thiết kế ở mục 14–18. Những thay đổi này chủ động đổi prompt hoặc navigation policy, nên có gate riêng; không được dùng PASS byte-parity của snapshot để tuyên bố model suy luận không kém đi. Đợt đầu giữ nguyên packet bằng chứng và decoder, giữ cả API đánh giá đơn; chưa tăng lượng raw để dùng hết phần context vừa tiết kiệm.
 
 Yêu cầu “không giảm hiệu suất suy luận” được hiểu là giữ quyền truy cập bằng chứng, điều kiện phân biệt nguồn và các quyết định cần model, đồng thời không làm giảm chất lượng quyết định. Phần đầu kiểm được offline; phần chất lượng của prompt mới cần model/pilot do người dùng hoặc AG chạy sau này. Hiện chỉ đề xuất tài liệu, không cấp thêm authorization triển khai hoặc gọi provider.
 
@@ -288,7 +288,7 @@ Không giao hai agent sửa cùng file. Tester viết ca độc lập trước �
 | LoopGuard resume | Cùng chuỗi event ở hai chế độ chạy liên tục và restart, gồm repair boundary và auto-query admission | So bản mới với baseline trong từng chế độ: `no_progress`, cycles, seen, warning/stop/reason phải bằng. Không ép liên tục và resume bằng nhau nếu baseline vốn khác; không thay semantics quan sát context. |
 | Hai Engine | Engine A nhả lock, B append, A lấy lock lại; direct append ở scratch fixture | A thấy suffix trước quyết định tiếp theo; không replay từ đầu; cùng event apply đúng một lần. |
 | Invalidation | Head lùi, binding drift, DB thay, event không hợp lệ, cache hỏng | Bỏ cache và kiểm lại; mismatch frozen identity phải chặn, không tự tiếp tục bằng state cũ. |
-| Query và B | Survey, reused/duplicate/no-hit, passage đọc nhóm, identity pending/final, partial/complete | Candidate order, phase, refs, conclusion, selection và unresolved giữ nguyên. |
+| Query và candidate case | Survey, reused/duplicate/no-hit, passage đọc nhóm, identity pending/final, partial/complete | Candidate order, phase, refs, conclusion, selection và unresolved giữ nguyên. |
 | Source drift | Cache đã ấm rồi raw nguồn đổi | Validator vẫn phát hiện; cache không bỏ kiểm hash/offset. |
 | Hash | Empty list, nhiều prefix, Unicode, escaped text, null, nested context, event có seq | Exact digest bằng `fingerprint(full_events)`; không dùng chain hash thay thế. |
 
@@ -535,24 +535,24 @@ Trạng thái: **đề xuất chi tiết, chưa triển khai**. Bổ sung ngày 
 
 ### 14.1. Bằng chứng từ pipeline hiện tại
 
-Audit local [summary.json](../../../cache/cm4-catalog-audit-0c2da9f-20261123/summary.json), [audit.py](../../../cache/cm4-catalog-audit-0c2da9f-20261123/audit.py) có 17 payload; 0 controller/embedding/reranker requests. Bốn payload A dùng `MapFirstQueryTools` và nguyên văn `021095.txt`. Các pha sau dùng pool hai hit được script, nhưng text/hash/absolute offsets lấy từ nguồn thật `021095.txt`, `070847.txt`, `011064.txt`. Quyết định và điểm xếp hạng đều được script, không phải suy luận pháp lý hoặc retrieval thật.
+Audit local [summary.json](../../../cache/cm4-catalog-audit-0c2da9f-20261123/summary.json), [audit.py](../../../cache/cm4-catalog-audit-0c2da9f-20261123/audit.py) có 17 payload; 0 controller/embedding/reranker requests. Bốn payload query case dùng `MapFirstQueryTools` và nguyên văn `021095.txt`. Các pha sau dùng pool hai hit được script, nhưng text/hash/absolute offsets lấy từ nguồn thật `021095.txt`, `070847.txt`, `011064.txt`. Quyết định và điểm xếp hạng đều được script, không phải suy luận pháp lý hoặc retrieval thật.
 
-Đã đối chiếu binding code, prompt, tokenizer và nguồn của các mẫu A đã lưu; đếm lại input bằng counter pin. Đọc mẫu đã lưu để tiếp tục audit không phải chạy lại toàn pipeline. `elapsed_seconds` của invocation cuối có cache reuse, không dùng làm số đo latency pipeline.
+Đã đối chiếu binding code, prompt, tokenizer và nguồn của các mẫu query case đã lưu; đếm lại input bằng counter pin. Đọc mẫu đã lưu để tiếp tục audit không phải chạy lại toàn pipeline. `elapsed_seconds` của invocation cuối có cache reuse, không dùng làm số đo latency pipeline.
 
 | Payload hiện hành | Tổng input | Catalog: delta khi bỏ `available_tools` | Raw text trong `excerpts`, đếm riêng |
 | --- | ---: | ---: | ---: |
-| A đầu tiên, `[0,929)` | 6.546 | 3.901 | 231 |
-| A tiếp theo, `[929,2551)` | 7.621 | 4.511 | 363 |
+| query case đầu tiên, `[0,929)` | 6.546 | 3.901 | 231 |
+| query case tiếp theo, `[929,2551)` | 7.621 | 4.511 | 363 |
 | Chọn permit | 2.525 | 307 | 181 |
-| Danh sách hai B, page size mặc định 5 | 2.071 | 158 | 0; thẻ có preview ngoài `excerpts` |
-| Đọc B | 3.969 | 706 | 1.117 |
-| Chốt định danh B | 2.860 | 279 | 772 |
+| Danh sách hai candidate case, page size mặc định 5 | 2.071 | 158 | 0; thẻ có preview ngoài `excerpts` |
+| Đọc candidate case | 3.969 | 706 | 1.117 |
+| Chốt định danh candidate case | 2.860 | 279 | 772 |
 
-Catalog của survey A chiếm khoảng 59–60% input ở hai mẫu này. Riêng descriptor batch trong mẫu đầu có 3.188 token standalone, descriptor đơn có 574 token. `bound_assessment_variants()` sinh tối đa 7 nhánh decision/ref/quote; `_gate_catalog()` đã compact descriptor đơn nhưng còn nhúng các object gần giống nhau vào `assess_source_needs`. Batch đã nhận từ 1 đến 3 item. Không kết luận các pha B đều có catalog lớn hoặc mọi tool đều được gửi trong mọi lượt.
+Catalog của survey query case chiếm khoảng 59–60% input ở hai mẫu này. Riêng descriptor batch trong mẫu đầu có 3.188 token standalone, descriptor đơn có 574 token. `bound_assessment_variants()` sinh tối đa 7 nhánh decision/ref/quote; `_gate_catalog()` đã compact descriptor đơn nhưng còn nhúng các object gần giống nhau vào `assess_source_needs`. Batch đã nhận từ 1 đến 3 item. Không kết luận các pha candidate case đều có catalog lớn hoặc mọi tool đều được gửi trong mọi lượt.
 
 Thử trên **bản sao prompt**, giữ nguyên decoder schema:
 
-| Thử nghiệm dung lượng | A đầu tiên | A tiếp theo |
+| Thử nghiệm dung lượng | query case đầu tiên | query case tiếp theo |
 | --- | ---: | ---: |
 | Hiện tại | 6.546 | 7.621 |
 | Thay mô tả item batch bằng bộ trường chung, vẫn giữ tool đơn | 3.938 | 4.639 |
@@ -570,8 +570,8 @@ Instructions cố định đóng góp delta khoảng 1.259 token/request trong c
 - Phân biệt lời đương sự, nguồn được trích, quyết định cấp dưới và lập luận của tòa đang xét. Giữ điều kiện/ngoại lệ trong proposition; một chủ đề pháp lý rộng chưa đủ là nhu cầu nguồn cụ thể.
 - Có đường `need_more_context`, sửa span, quote recovery, defer và giữ pending. Không ép kết luận ngắn hoặc tăng số item mỗi lượt để đạt số request thấp hơn.
 - `no_search_needed` chỉ xử lý các byte được chọn; typed supports không tự settle phần text của chúng. Đã cấp/đã nhận raw không đồng nghĩa đã screened, assessed hoặc chốt.
-- A phải viện dẫn/dựa vào chính B; quan hệ ngược hoặc cùng trích án C không đủ. Ref tự định danh B khác ref quy tắc trong thân B. Các mâu thuẫn về quyết định thực phải còn đường model xem xét.
-- Khóa conclude một lần theo query–B, identity-only trước select, và phân biệt pending/partial/complete. Không bỏ lượt định danh bằng cách nhét thêm cờ select vào action khác.
+- query case phải viện dẫn/dựa vào chính candidate case; quan hệ ngược hoặc cùng trích án C không đủ. Ref tự định danh candidate case khác ref quy tắc trong thân candidate case. Các mâu thuẫn về quyết định thực phải còn đường model xem xét.
+- Khóa conclude một lần theo query–candidate case, identity-only trước select, và phân biệt pending/partial/complete. Không bỏ lượt định danh bằng cách nhét thêm cờ select vào action khác.
 - Giữ nguyên trường output, enums, bounds, host semantic validation và source validation. Metadata host có thể compact như hiện có, nhưng không cắt căn cứ model cần chỉ vì host đã giữ một bản đầy đủ.
 
 Không thể chứng minh chất lượng suy luận bằng việc output vẫn qua JSON schema. Model có thể chọn span sai hoặc bỏ sót nhu cầu dù schema/ref đều hợp lệ; gate mục 17 phải theo dõi riêng.
@@ -630,15 +630,15 @@ Hiện `live.runtime()` chọn một `SURVEY_FIRST_INSTRUCTIONS` cho cả sessio
 
 | Profile | Hướng dẫn phải xuất hiện | Có thể bỏ khỏi request pha này |
 | --- | --- | --- |
-| `source_survey` | Proposition đủ ý; court/party/quoted-source/lower-tribunal; ref/quote; remaining-visible; batch; scoped citations; survey trước search; unresolved không tự settle. | Cú pháp đọc B, tìm trong B và cách gửi final identity label chưa dùng ở lượt này. |
-| `source_resolution` | Ý nghĩa nhu cầu đang vướng, nguyên văn/refs, quote recovery và các lựa chọn revise/read/defer thực được offer. | Hướng dẫn toàn bộ candidate lifecycle nếu đang sửa A. |
-| `permit_selection` | Chọn/group/defer/revise permit đã khóa; scoped citation; không viết lại query; grouping cần bằng chứng cùng quyết định; source-bound query và cap do host kiểm. | Chi tiết batch survey và nội bộ schema identity khi chưa có B. |
-| `candidate_list` | Chọn B từ cards hoặc xem trang khác; preview là lead; chưa mở/chưa chốt vẫn pending; kết thúc search chỉ theo tool hợp lệ và có thể partial. | Cú pháp đánh dấu span A; fields của final identity packet. |
-| `candidate_review` | A → chính B; first identity check bằng raw; chronology/attribution/counterevidence; đọc thêm/rời tạm; chốt một lần; trước select phải request packet; có đủ căn cứ cho quyết định, không buộc đọc hết mọi passage. | Chi tiết chọn/group source need đã hoàn tất. |
-| `identity_only` | So sánh đúng A authority với B tự định danh, rule refs và counterevidence trong packet; bridge độc lập; khác quyết định/cùng trích C; ba nhãn hiện hành; một kết luận rồi quay candidates. | Cú pháp survey/retrieval/navigation không được offer trong packet. |
+| `source_survey` | Proposition đủ ý; court/party/quoted-source/lower-tribunal; ref/quote; remaining-visible; batch; scoped citations; survey trước search; unresolved không tự settle. | Cú pháp đọc candidate case, tìm trong candidate case và cách gửi final identity label chưa dùng ở lượt này. |
+| `source_resolution` | Ý nghĩa nhu cầu đang vướng, nguyên văn/refs, quote recovery và các lựa chọn revise/read/defer thực được offer. | Hướng dẫn toàn bộ candidate lifecycle nếu đang sửa query case. |
+| `permit_selection` | Chọn/group/defer/revise permit đã khóa; scoped citation; không viết lại query; grouping cần bằng chứng cùng quyết định; source-bound query và cap do host kiểm. | Chi tiết batch survey và nội bộ schema identity khi chưa có candidate case. |
+| `candidate_list` | Chọn candidate case từ cards hoặc xem trang khác; preview là lead; chưa mở/chưa chốt vẫn pending; kết thúc search chỉ theo tool hợp lệ và có thể partial. | Cú pháp đánh dấu span query case; fields của final identity packet. |
+| `candidate_review` | query case → chính candidate case; first identity check bằng raw; chronology/attribution/counterevidence; đọc thêm/rời tạm; chốt một lần; trước select phải request packet; có đủ căn cứ cho quyết định, không buộc đọc hết mọi passage. | Chi tiết chọn/group source need đã hoàn tất. |
+| `identity_only` | So sánh đúng query case authority với candidate case tự định danh, rule refs và counterevidence trong packet; bridge độc lập; khác quyết định/cùng trích C; ba nhãn hiện hành; một kết luận rồi quay candidates. | Cú pháp survey/retrieval/navigation không được offer trong packet. |
 | `repair_or_recovery` | Core của pha gốc cộng lỗi và đường sửa/giới hạn batch cụ thể. | Chỉ phần không liên quan đã chứng minh có thể bỏ; không dùng một prompt tối thiểu chung cho mọi lỗi. |
 
-Common core ở **mọi request**: phân biệt query/candidate, coi nguồn là dữ liệu chứ không phải instruction, chỉ dùng tool/ref đang được offer, bảo toàn phạm vi/attribution/uncertainty và không tự tuyên bố complete khi còn việc. Những quy tắc identity còn cần ở A để đánh dấu đúng nguồn vẫn phải giữ trong survey; cột “có thể bỏ” chỉ bỏ cú pháp/hướng dẫn thao tác chưa dùng, không xóa mục tiêu tìm đúng authority.
+Common core ở **mọi request**: phân biệt query/candidate, coi nguồn là dữ liệu chứ không phải instruction, chỉ dùng tool/ref đang được offer, bảo toàn phạm vi/attribution/uncertainty và không tự tuyên bố complete khi còn việc. Những quy tắc identity còn cần ở query case để đánh dấu đúng nguồn vẫn phải giữ trong survey; cột “có thể bỏ” chỉ bỏ cú pháp/hướng dẫn thao tác chưa dùng, không xóa mục tiêu tìm đúng authority.
 
 Mỗi profile phải tự đủ cho request độc lập. Không nói “đã dặn ở lượt trước” vì model không có một conversation dài được giữ ngầm qua các request hiện tại. Quy tắc quyết định quan trọng hiện xuất hiện cả instructions và tool guidance không bị xóa ở cả hai nơi chỉ để giảm token; chỉ gom khi vị trí còn lại được kiểm là rõ và nhìn thấy.
 
@@ -664,7 +664,7 @@ Cache ở mục 13 bổ sung `PromptSpec/registry/descriptor/evidence-policy fin
 
 ### 15.3. Không dùng token vừa tiết kiệm để tự thay evidence packet
 
-Prompt nhỏ hơn có thể khiến một ancestor lớn hơn trở thành first fit, dù code chọn cây không đổi. Nó cũng có thể làm giữ được nhiều cards/đoạn B hơn trong một lần. Vì vậy chỉ “không sửa chunk/first-fit” chưa đủ để đảm bảo model nhận cùng căn cứ.
+Prompt nhỏ hơn có thể khiến một ancestor lớn hơn trở thành first fit, dù code chọn cây không đổi. Nó cũng có thể làm giữ được nhiều cards/đoạn candidate case hơn trong một lần. Vì vậy chỉ “không sửa chunk/first-fit” chưa đủ để đảm bảo model nhận cùng căn cứ.
 
 Đợt so sánh descriptor/instructions đầu phải khóa cùng `RegionPlan`: ordered rows, source spans/hash, quotation/attribution structure, supports, coverage, current refs, page/byte limit và ordered eligible actions như baseline. Phần tiết kiệm tạo headroom, chưa tự mở rộng raw hoặc thay menu. Giữ original offsets và source order; không bỏ phản chứng để packet nhỏ hơn.
 
@@ -676,21 +676,21 @@ Sau khi B/C có evidence chất lượng, việc dùng headroom để đọc vù
 
 ### 16.1. Cái đã có và phần đề xuất thêm
 
-Current HEAD đã auto cấp vùng A đầu/tiếp theo khi đủ điều kiện; gom passage cùng B; auto quay về candidates sau conclude B trong survey-first. Probe A có chuỗi chỉ gồm các action đánh giá, không có open/page chen giữa hai vùng đã settled. Do đó 107/178 action điều hướng lịch sử không phải baseline tần suất hiện hành, cũng không phải số action có thể cắt hết.
+Current HEAD đã auto cấp vùng query case đầu/tiếp theo khi đủ điều kiện; gom passage cùng candidate case; auto quay về candidates sau conclude candidate case trong survey-first. Probe query case có chuỗi chỉ gồm các action đánh giá, không có open/page chen giữa hai vùng đã settled. Do đó 107/178 action điều hướng lịch sử không phải baseline tần suất hiện hành, cũng không phải số action có thể cắt hết.
 
-Phần mới giới hạn ở bước phân trang B bắt buộc. Audit `page_size=1` tái hiện sau chốt B payload 1.822 token chỉ còn `show_context_page`; thêm một model call chỉ để chọn trang kế tiếp. Đây là edge case có chủ đích, không đại diện page size mặc định 5 hoặc phân bố top 10 thật. Cần fixture mặc định với đủ B/trang trước khi nghiệm thu integration.
+Phần mới giới hạn ở bước phân trang candidate case bắt buộc. Audit `page_size=1` tái hiện sau chốt candidate case payload 1.822 token chỉ còn `show_context_page`; thêm một model call chỉ để chọn trang kế tiếp. Đây là edge case có chủ đích, không đại diện page size mặc định 5 hoặc phân bố top 10 thật. Cần fixture mặc định với đủ candidate case/trang trước khi nghiệm thu integration.
 
 ### 16.2. Điều kiện auto và những việc vẫn để model
 
 Chỉ auto khi đồng thời đúng:
 
-1. Đang ở danh sách của cùng active search query, không có B đang đọc, identity packet chưa chốt, anchor draft, repair/recovery hoặc action/request chưa giải quyết.
-2. Mọi B ở trang hiện tại đã có kết luận cuối hợp lệ. Không coi default not_select, đã xem card, rời tạm hoặc pending là đã xong.
-3. Catalog/action-space sau khi áp điều kiện hiện hành không có lựa chọn khác cần phán đoán, và chỉ có **một page target hợp lệ**. `next_unseen_page` là hint không đủ để auto khi còn B cần mở hoặc còn nhiều page target khác nhau.
+1. Đang ở danh sách của cùng active search query, không có candidate case đang đọc, identity packet chưa chốt, anchor draft, repair/recovery hoặc action/request chưa giải quyết.
+2. Mọi candidate case ở trang hiện tại đã có kết luận cuối hợp lệ. Không coi default not_select, đã xem card, rời tạm hoặc pending là đã xong.
+3. Catalog/action-space sau khi áp điều kiện hiện hành không có lựa chọn khác cần phán đoán, và chỉ có **một page target hợp lệ**. `next_unseen_page` là hint không đủ để auto khi còn candidate case cần mở hoặc còn nhiều page target khác nhau.
 4. Target tiến tới cards chưa giao trong cùng query; source/pool/query/page bindings hợp lệ, không đổi order/rank policy và không vượt giới hạn context.
 5. Không có STOP, terminal hoặc guard đang yêu cầu dừng; không tạo vòng chuyển trang vô hạn.
 
-Nếu các điều kiện không đạt, giữ tool/model decision như hiện hành. Đặc biệt vẫn để model chọn B, lượng đọc, sửa nguồn, group needs, defer hoặc kết thúc search partial. Không tự drain toàn hàng chờ tìm kiếm, không auto-not-select B chưa mở, không tự complete sau khi hết trang. Giữ identity-only turn theo contract hiện hành.
+Nếu các điều kiện không đạt, giữ tool/model decision như hiện hành. Đặc biệt vẫn để model chọn candidate case, lượng đọc, sửa nguồn, group needs, defer hoặc kết thúc search partial. Không tự drain toàn hàng chờ tìm kiếm, không auto-not-select candidate case chưa mở, không tự complete sau khi hết trang. Giữ identity-only turn theo contract hiện hành.
 
 V1 chỉ chuyển một bước trước một admission thực. Theo dõi visited bằng khóa ổn định `(query_id, immutable_pool_fingerprint, page_offset)`; revision trước/sau lưu riêng để audit, không đưa revision tăng dần vào khóa phát hiện vòng. Nếu trang đích lại không có việc hoặc quay lại target đã auto thăm, trả đường xử lý hiện hành hoặc blocker có lý do; không lặp host transition không giới hạn. Ca nhiều page target cần policy ưu tiên riêng và đánh giá sau, không âm thầm chọn theo một hint.
 
@@ -700,9 +700,9 @@ Làm tương tự auto-query admission: tính navigation proposal trong working 
 
 `prepare(admit=False)` không ghi navigation, expose card hoặc thay query progress. Nếu trang đích không fit hay admission thất bại, không publish overlay. Runtime/context reducer, full replay oracle và guard phải xử lý overlay ở đúng thứ tự và đúng một lần sau commit; không chỉ sửa code đường chạy liên tục mà bỏ resume. Việc thêm metadata là thay đổi contract/navigation riêng, không gộp vào đợt snapshot giữ schema cũ.
 
-Cards chỉ được tính đã giao theo điều kiện payload/receipt hiện hành; admission hoặc host chuyển trang chưa tự tăng `survey_exposed`. Không tạo `request_result` giả, token giả, action count/controller request giả hoặc dấu `review_complete` cho B. STOP sau admission trước send vẫn theo receipt known-zero hiện tại; unknown remote call vẫn theo dõi cùng call.
+Cards chỉ được tính đã giao theo điều kiện payload/receipt hiện hành; admission hoặc host chuyển trang chưa tự tăng `survey_exposed`. Không tạo `request_result` giả, token giả, action count/controller request giả hoặc dấu `review_complete` cho candidate case. STOP sau admission trước send vẫn theo receipt known-zero hiện tại; unknown remote call vẫn theo dõi cùng call.
 
-Trace ghi riêng số host auto transitions và controller navigation calls còn lại. So saved request trên cùng danh sách, cùng số B đã chốt và cùng pending/partial status. Không quy một action bị cắt thành mức tiết kiệm latency cố định khi chưa có run thật.
+Trace ghi riêng số host auto transitions và controller navigation calls còn lại. So saved request trên cùng danh sách, cùng số candidate case đã chốt và cùng pending/partial status. Không quy một action bị cắt thành mức tiết kiệm latency cố định khi chưa có run thật.
 
 ## 17. Nghiệm thu: nhanh và ít input hơn nhưng không đánh mất năng lực đánh giá
 
@@ -732,19 +732,19 @@ Không buộc input token parity ở B/C hoặc chuỗi action parity nguyên xi
 | Host accounting | Auto navigation không tăng model usage/coverage/selection; pending card chưa giao vẫn pending. Cả failure/fallback/unknown được giữ, không báo saved call chưa biết. |
 | Tương tác với runtime | Prefix hash, state/context overlay và các index có parity đúng policy; cache keyed theo descriptor/profile/evidence plan; không đọc full history trong emitter/probe. |
 
-Dùng original passages với hashes/offsets cho các ca cần nguồn pháp lý; fixture được script chỉ chứng minh contract/navigation. Tối thiểu giữ các ca `[2](a)/(b)`, các khối trích riêng ở [18] của `021095.txt`, mở đầu Prothonotary của `070847.txt`, và body quote Aqua-Gem của `011064.txt` khác tự định danh B. Không biến kết luận model trong pilot cũ thành gold.
+Dùng original passages với hashes/offsets cho các ca cần nguồn pháp lý; fixture được script chỉ chứng minh contract/navigation. Tối thiểu giữ các ca `[2](a)/(b)`, các khối trích riêng ở [18] của `021095.txt`, mở đầu Prothonotary của `070847.txt`, và body quote Aqua-Gem của `011064.txt` khác tự định danh candidate case. Không biến kết luận model trong pilot cũ thành gold.
 
-Mục tiêu engineering đề xuất cho B: trên hai packet A đã khóa ở audit, giảm ít nhất 25% total input sau khi descriptor có đủ điều kiện và vẫn giữ tool đơn; đo thêm packet ref/quote nhiều lựa chọn, unresolved/recovery và context dài. Đây là mục tiêu cần kiểm, không phải kết quả ablation đã đạt cho descriptor hoàn chỉnh. Nếu không đạt, báo chi phí thực và cân nhắc mức compact; không cắt raw/quy tắc để vượt ngưỡng. B/C không được tăng lỗi local hay làm mất action hợp lệ để đổi lấy token ít hơn.
+Mục tiêu engineering đề xuất cho bước B: trên hai packet query case đã khóa ở audit, giảm ít nhất 25% total input sau khi descriptor có đủ điều kiện và vẫn giữ tool đơn; đo thêm packet ref/quote nhiều lựa chọn, unresolved/recovery và context dài. Đây là mục tiêu cần kiểm, không phải kết quả ablation đã đạt cho descriptor hoàn chỉnh. Nếu không đạt, báo chi phí thực và cân nhắc mức compact; không cắt raw/quy tắc để vượt ngưỡng. Các bước B/C không được tăng lỗi local hay làm mất action hợp lệ để đổi lấy token ít hơn.
 
 ### 17.3. Kiểm chất lượng suy luận khi có authorization/pilot sau này
 
 Offline không chứng minh model không suy giảm khi thay prompt. Đề xuất trước khi đổi default: người dùng/AG chạy paired-packet comparison trên cùng nguyên văn/refs/context, rồi integrated pilot namespace mới cho từng stage đã qua local. Codex chỉ chuẩn bị code/lệnh và phân tích receipts theo phân công hiện hành.
 
-Paired-packet so baseline với B, rồi B với C, không đổi cùng lúc batch API, raw packet và prompt. Đánh giá có evidence nguồn về: proposition có đủ điều kiện/ngoại lệ; attribution đúng; các ý độc lập vẫn được đánh dấu; ref/quote chọn đúng phạm vi; yêu cầu thêm context khi thiếu; identity bridge liên kết A tới chính B; không chọn chỉ vì cùng quy tắc hoặc cùng trích C; counterevidence không bị bỏ.
+Paired-packet so baseline với bước B, rồi bước B với bước C, không đổi cùng lúc batch API, raw packet và prompt. Đánh giá có evidence nguồn về: proposition có đủ điều kiện/ngoại lệ; attribution đúng; các ý độc lập vẫn được đánh dấu; ref/quote chọn đúng phạm vi; yêu cầu thêm context khi thiếu; identity bridge liên kết query case tới chính candidate case; không chọn chỉ vì cùng quy tắc hoặc cùng trích C; counterevidence không bị bỏ.
 
 Không yêu cầu output JSON giống hệt baseline để coi đúng, và cũng không coi agreement với baseline là gold. Dùng người review/evaluator tách khỏi solver, giữ gold chỉ ở evaluator. Query/case set và tiêu chí quyết định phải freeze trước khi xem kết quả; không tune theo lỗi trên holdout. Khi chưa đủ mẫu/nguồn chuẩn để kết luận không kém hơn, ghi **chưa xác minh không suy giảm**, giữ full profile làm default. Fallback sang full chạy trong namespace mới, hoặc qua nhánh fallback đã được bind/version từ prepare; không thay prompt policy giữa run hoặc render lại instructions của admission cũ. Không tuyên bố đạt từ vài fixture.
 
-Integrated pilot phải báo theo cùng lượng công việc đã hoàn tất: byte A được screened hợp lệ, source needs/grouping, query đã chạy, B pending/đã đọc/đã chốt và prediction availability. Báo schema/ref repairs, malformed/length, retry, lỗi source/identity, premature complete/partial, omissions, controller/embedding/reranker requests, actual/unknown tokens và latency cả run lỗi/STOP. Khi có gold, báo pool/shortlist retention và prediction precision/recall/F1 riêng; token/latency ít hơn nhưng thiếu evidence hoặc kết thúc sớm không đạt.
+Integrated pilot phải báo theo cùng lượng công việc đã hoàn tất: byte query case được screened hợp lệ, source needs/grouping, query đã chạy, candidate case pending/đã đọc/đã chốt và prediction availability. Báo schema/ref repairs, malformed/length, retry, lỗi source/identity, premature complete/partial, omissions, controller/embedding/reranker requests, actual/unknown tokens và latency cả run lỗi/STOP. Khi có gold, báo pool/shortlist retention và prediction precision/recall/F1 riêng; token/latency ít hơn nhưng thiếu evidence hoặc kết thúc sớm không đạt.
 
 Không đặt kết luận thống kê từ một án hay một lần gọi. Số mẫu/lần lặp và ngưỡng không suy giảm phải được định trước theo evaluator và baseline noise có thật; nếu dữ liệu chỉ đủ engineering acceptance thì chốt đúng mức đó. Nếu xuất hiện lỗi mới làm mất nguồn/attribution hoặc sai identity do prompt, không mặc định đổ cho model: giữ receipts và exact prompt, rollback stage gây lỗi, kiểm lại obligation coverage trước khi thử tiếp.
 
@@ -754,12 +754,12 @@ Không đặt kết luận thống kê từ một án hay một lần gọi. S�
 
 - Host: p50/p95 compile theo mode/prefix, full/tail reads, frame/probe/tokenizer counts, cache hit/miss, context copies, RSS; không suy ra từ thời gian model.
 - Input: exact total mỗi request, delta catalog/instructions, raw và metadata, phân bố theo pha; cộng cả retry/repair và unknown riêng. Không cộng component standalone như thể bằng exact total.
-- Calls: model navigation còn lại, host auto transitions, assessment/identity/search calls, cùng số byte/B được xử lý. Không dùng số 107/178 cũ làm kết quả tiết kiệm current HEAD.
+- Calls: model navigation còn lại, host auto transitions, assessment/identity/search calls, cùng số byte/candidate case được xử lý. Không dùng số 107/178 cũ làm kết quả tiết kiệm current HEAD.
 - Remote: provider-reported generation và client transport wait tách riêng; phase prompts có thể đổi prefix-cache hit rate nên ít token chưa tự bảo đảm latency giảm tương ứng. Chỉ kết luận sau đo actual receipts; không tự đổi vLLM/GPU/scale-down trong đợt này.
 
 ## 18. Kế hoạch thực hiện và phạm vi bàn giao bổ sung
 
-1. **Freeze baseline và obligations:** lưu binding, packet/source refs, descriptor/schema, instruction text và counter; dùng 17 mẫu audit làm điểm khởi đầu, bổ sung default shortlist nhiều B và history dài. Lập bảng obligation ↔ phase/descriptor trước khi rút text.
+1. **Freeze baseline và obligations:** lưu binding, packet/source refs, descriptor/schema, instruction text và counter; dùng 17 mẫu audit làm điểm khởi đầu, bổ sung default shortlist nhiều candidate case và history dài. Lập bảng obligation ↔ phase/descriptor trước khi rút text.
 2. **Làm A theo mục 9/13:** runtime/read view và common frame/cache có parity trong full policy. Không dùng compact prompt để che một lỗi chọn vùng/cache.
 3. **Làm B1 độc lập:** emitter descriptor mới, giữ tool đơn, packet/schema/validation nguyên contract. So exact token và các ca điều kiện; không đổi instructions ở commit này.
 4. **So hành vi B1 khi có pilot:** trước mắt có thể hoàn tất local/preflight và chuẩn bị lệnh. Chưa có inference evidence thì profile mới là opt-in experimental, chưa thay default vì token size đẹp.
@@ -787,6 +787,64 @@ Mục này cập nhật trạng thái sau yêu cầu triển khai; các câu “
 
 Nghiệm thu engineering cuối: **228/228 CM4 + 85/85 shared PASS**; script differential 10 stage so baseline `0c2da9f` giữ exact wire/schema/handles/dispatch/aliases/coverage/excerpts/context và state trừ code binding được khai báo. Preflight namespace `cache/cm4-incremental-compact-final-20261124` giữ span `[0,929)` của `021095.txt`, input **3.443 token**, spec/count và code binding khớp, **0 provider calls**. Lệnh run inference chỉ chuẩn bị trong báo cáo, chưa thực thi.
 
-Trên hai packet A audit cố định: compact catalog 6.546 → 4.392 và 7.621 → 5.176 token; ghép phase instructions thành 3.437/4.221 token. Đây là size test cùng nguồn/schema, không là kết quả chất lượng model. Projection state/context/hash ledger 716 event p50 1.434,376 → 12,407 ms, bootstrap 3,081 s; working-set trước/sau bootstrap khoảng 68,0 → 176,3 MiB. Không lấy số này làm speedup toàn run hoặc hứa RAM hằng số.
+Trên hai packet query case audit cố định: compact catalog 6.546 → 4.392 và 7.621 → 5.176 token; ghép phase instructions thành 3.437/4.221 token. Đây là size test cùng nguồn/schema, không là kết quả chất lượng model. Projection state/context/hash ledger 716 event p50 1.434,376 → 12,407 ms, bootstrap 3,081 s; working-set trước/sau bootstrap khoảng 68,0 → 176,3 MiB. Không lấy số này làm speedup toàn run hoặc hứa RAM hằng số.
 
 **Chưa nghiệm thu:** noninferiority của prompt mới, speedup live, recall/F1, benchmark full compile nhiều prefix dài/RSS để chứng minh mọi mục tiêu hiệu năng của mục 10/13. Giữ các profile thay prompt opt-in và full baseline, không tự đổi default theo token savings. Dùng namespace mới khi đổi binding; không ép resume run lịch sử. Paid reuse còn duyệt cached search outcomes để kiểm journal/provenance; không loại kiểm nguồn/usage vì cache.
+
+## 20. Giới hạn metadata survey và giữ ngân sách cho nguyên văn — 25/11/2026
+
+### 20.1. Bằng chứng và phạm vi
+
+Pilot AG `cache/cm4-host-fixes-pilot-20261125-002954` đã vượt điểm tắc `[1899,1953)` nhưng dừng `context_unfit` trước T130. 129 request dùng 950.777 input/23.867 output token; assessed 39.647/48.346 byte, chưa retrieval, prediction null. Tổng chờ controller khoảng 3.440 giây, compile 82,143 giây; đây là run lỗi, không phải phép đo tiết kiệm. Metadata chiếm dần context khiến nguyên văn co xuống 1 byte. Không quy việc model chưa chốt survey thành nguyên nhân bắt buộc: pipeline phải cho phép model tiếp tục đọc hết query case.
+
+Triển khai theo yêu cầu người dùng: giảm lịch sử gửi lại, browser/catalog/feedback trùng và chống fit từng codepoint. Phạm vi là profile opt-in `model_controlled_v1` + `compact_catalog_v1`; giữ baseline `full_coverage` và profile full. Không đổi controller/chunk retrieval/reranker, cap 8.500 input/1.024 output, batch tối đa 3, không tự inference/deploy. Đây là thay đổi prompt/read policy, không được dùng kiểm tra protocol để tuyên bố suy luận tương đương.
+
+### 20.2. Projection có giới hạn, dữ liệu canonical giữ đầy đủ
+
+- Giữ source gate, settled intervals, hash, offsets, lineage, context-request guard, closure và consumed snapshots ở host. Validation không được dùng bản tóm tắt model để cho phép quote/decision trùng.
+- Chỉ trên model view tách rời: hợp nhất settled intervals để tính summary và clip danh sách vào các query windows đang hiện. Tổng assessed/unknown/skipped giữ đúng nghĩa; summary không biến delivered thành assessed.
+- Browser vẫn có tổng số và route qua trang. Mỗi need card chỉ mang trạng thái, vị trí, preview ngắn, số thành viên/consumed và ref cần dùng. Preview cắt phải được đánh dấu; không được dùng preview như receipt nguyên văn.
+- Chi tiết proposition, stable ID/revision, nhóm và raw support mở theo yêu cầu. Nội dung nhóm dài cũng phân trang; ghim root/gom qua trang, đọc lại/revise/reopen vẫn truy cập được theo đúng eligibility hiện hành.
+- Context-request model view chỉ giữ trạng thái, target/evidence/offered span, lý do và blocker cần cho lần đọc hiện tại. Binding/lineage vẫn đầy đủ ở host. Feedback giữ lỗi/repair/progress; bỏ danh sách tool lặp khi catalog đã có cùng lựa chọn.
+
+### 20.3. Descriptor công cụ survey
+
+Profile compact cũ chủ yếu nén `assess_source_needs`; mới bổ sung descriptor cho công cụ browser/region/group/revise. Intern các enum trùng vào một bảng lựa chọn và dùng lookup path rõ ràng. Mỗi đường dẫn phải tương ứng **đúng** enum của công cụ, gồm điều kiện root hiện hành, consumed, revision và scope; không lấy toàn browser thay cho tập hợp eligible. Giữ required fields/selector alternatives/conditional rules. Response schema, canonical dispatch và host validation không bỏ enum hay điều kiện.
+
+### 20.4. Fit văn bản và tiếp tục đọc
+
+1. Dựng đủ requested source cùng projection metadata gọn trước khi kiểm token.
+2. Nếu chưa vừa, thử các prefix theo ranh giới câu/clause có ích và UTF-8 hợp lệ; không tiếp tục chia đôi đến từng ký tự. Không coi dấu chấm trong citation/abbreviation là bằng chứng câu đã kết thúc.
+3. Phần cuối thực sự ngắn vẫn có thể đọc nguyên vẹn. Phân biệt nó với requested span ngắn do cap/budget trong logical scope dài; fragment quá ngắn trong scope còn tiếp không đạt điều kiện fit. Giữ các route đọc context hiện có và pending tails rõ ràng.
+4. Không có vùng đọc đủ điều kiện vừa ngân sách thì typed unfit **trước admission**. Không auto-close survey, ghi assessment giả, mất unread work hoặc phát request raw rỗng.
+
+Chỉ tự tiếp tục công việc cơ học đã xác định được; quyền chọn nguồn, đánh giá, gộp ngữ nghĩa và chốt survey vẫn thuộc model. Không mở rộng raw packet/batch trong đợt này.
+
+### 20.5. Nghiệm thu và giới hạn môi trường
+
+Review/test phải kiểm canonical validation giữ nguyên; ref/alias và eligibility; detail/group/paging; current context + receipt; coverage/skip/unresolved; preview purity/admission/restart; UTF-8, abbreviation và short complete remainder; bounded history theo các prefix dài. New projection/read policy phải có version và fingerprint trong frozen request; prepare namespace mới sau đổi binding.
+
+Script [measure_prefixes.py](../../reviews/cm4_survey_budget_20261125/measure_prefixes.py) chuẩn bị so T01/T64/T109/T129 và trạng thái trước T130 bằng source `021095.txt`/tokenizer thật. Nó seed canonical context/exposure từ SQLite read-only vào fixture engine riêng, **không phải full ledger replay hay model inference**; feedback/history đầy đủ chưa được phục hồi. Không gọi số đo này là token toàn run hoặc chất lượng COLIEE.
+
+Ban đầu môi trường chặn DLL `rpds` bằng Application Control và Git executable thoát trước output; về sau import/Git chạy bình thường, không thay dependency hay bypass chính sách. Các kiểm tra đã được chạy lại trên code freeze cuối; lỗi fixture/helper trung gian giữ trong report mới, không bị tính là PASS.
+
+### 20.6. Checkpoint triển khai và nghiệm thu local — 25/11/2026
+
+Đã triển khai projection/fitter version `cm4-survey-budget-projection-v1`, descriptor lookup giữ exact eligibility, công cụ `show_source_need_details` với member pages 5 và read refs, detail tự hết hiệu lực sau accepted action kế tiếp. Canonical validation giữ dữ liệu đầy đủ; default/full không bật bounded policy. [Báo cáo](../../reviews/cm4_survey_budget_20261125/REPORT.md) ghi file, encoding, lệnh và giới hạn.
+
+- **412/412 test PASS**: 320 CM4 + 92 shared/evaluator. 7 kiểm tra stdlib độc lập, 6 pure projection và 47 selected Engine checks đã chạy riêng nhưng nằm trong/overlap full suite, không cộng lại. Review độc lập bổ sung group 8 members qua trang, pin root, detail/member read routes, preview/restart và canonical validation.
+- Seed context thật trước T129 cấp `[39912,40220)` **308 byte/6.192 token**, trước T130 cấp `[39913,40220)` **307 byte/6.188 token**, assessed 39.647 byte giữ nguyên. Đây là fixture Engine với context/exposure/source/tokenizer thật, thiếu full historical feedback/replay; không phải model continuation hay token saving toàn run.
+- Metadata-only projection trên packet T129 giữ raw cũ, JSON wire **19.861 → 15.467 byte** (~22,1%). Không quy đổi byte sang token; packet đầu có thêm overhead summary.
+- Fresh real preflight `cache/cm4-survey-budget-final-20261125`: **4.635 token**, source `[0,927)`, frozen body/schema/count và code/source binding verified, 0 provider calls. Differential baseline 10 stage đạt với normalization H3/H4 đã khai báo từ trước; không gọi là strict parity của mọi nhánh mới.
+
+Chưa inference/deploy/commit/push, chưa xác minh noninferiority/F1 hay tốc độ end-to-end. Không cần deploy worker cho thay đổi host này; dùng prepare mới hoặc namespace preflight trên nếu binding còn khớp, không resume run cũ đã dừng.
+
+## 21. Progress guard host — 26/11/2026
+
+Theo yêu cầu sửa host trước, đã thực hiện đo + tối ưu riêng progress guard; không đổi retrieval/model/prompt/semantic policy. Xem [report](../../reviews/cm4_progress_guard_20261126/REPORT.md) để có baseline giữ nguyên, từng phase, benchmark và giới hạn.
+
+- Bind catalog/assessment collections một lần; runtime tích lũy unique fetched/delivered intervals và dirty assessment projection theo durable event/received receipt.
+- Trace thường xuyên ghi delta query/kết luận và counters; snapshot đầy đủ ở startup/resume, mỗi 64 observation và cuối run. Ledger/admission/manifests vẫn là provenance đầy đủ; trace giữ seq, prefix hash, request/action và source refs.
+- Guard outcome online trên original stream giữ parity 832/832; final prediction/usage/query review giữ nguyên. Resume sửa hai sai lệch cũ: replay auto-view ở admission, không đếm các import trong prepare kế tiếp như một action boundary model.
+- Ba snapshot benchmark đầu/giữa/cuối chứng minh guard giảm thời gian offline; cache update, dirty rebuild, checkpoint và startup nhỏ được báo riêng. Chưa suy ra tốc độ run model mới hoặc savings tổng token.
+- Local-only; source binding đổi cần prepare namespace mới. Không sửa snapshot lịch sử hoặc tự inference/deploy.

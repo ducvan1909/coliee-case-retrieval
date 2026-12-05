@@ -1,0 +1,330 @@
+--- before/passage_review.py
++++ after/passage_review.py
+@@ -7,8 +7,10 @@
+ from pipeline_v2.agent_harness.contracts import HarnessError, fingerprint, encode
+ from pipeline_v2.agent_harness.evidence import SourceDrift, normalize_result, source_record
+ from pipeline_v2.agent_harness.assessment import validate_assessment_state
+-
+-VERSION = 'cm4-passage-review-v4'
++from . import evidence_packet
++from .prompt_profiles import PromptBudgetExceeded
++
++VERSION = 'cm4-passage-review-v5'
+ IDENTITY_RELATIONS = {
+     'same_decision': ('select', 'confirmed_identity'),
+     'different_decision': ('not_select', 'different_decision'),
+@@ -125,7 +127,8 @@
+     events = engine._events()
+     runtime = getattr(events, 'runtime', None)
+     if runtime is not None:
+-        return deepcopy(runtime.delivered.get((case, digest), []))
++        coverage = getattr(runtime, 'received_coverage', runtime.delivered)
++        return deepcopy(coverage.get((case, digest), []))
+     requests = {row['request_id']: row for row in events if row['kind'] == 'request_admitted'}
+     for event in events:
+         if event['kind'] != 'request_result' or not event.get('received_response'):
+@@ -258,6 +261,25 @@
+     }
+ 
+ 
++def _review_role_refs(rows, query, qcase, case, identities, value):
++    """Qualification on originals, including purpose-bound supplementary reads."""
++    rows = list(rows)
++    allowed = _identity_role_refs(rows, query, qcase, case, identities)
++    for role in evidence_packet.ROLES:
++        allowed[role] = list(dict.fromkeys([*allowed[role], *value['roles'][role]]))
++    for request in value['read_requests']:
++        role = request['role']
++        left, right = request['requested_span']
++        for row in rows:
++            a, b = row['span_bytes']
++            if (row['case_id'] == request['case_id'] and row['source_hash'] == request['source_hash']
++                    and (left <= a < b <= right if role == 'b_identity_refs'
++                         else max(left, a) < min(right, b))):
++                if row['ref'] not in allowed[role]:
++                    allowed[role].append(row['ref'])
++    return allowed
++
++
+ def _target(engine, query, case, kind, span):
+     digest = (engine.harness.identity.query_source_hash if case == engine.harness.identity.query_id
+               else next(hit['source_hash'] for hit in query['hits'] if hit['case_id'] == case))
+@@ -268,7 +290,7 @@
+ def _identity_view(engine, state, context, query, packet):
+     if packet['query_id'] != query['query_id'] or packet['case_id'] != context['passage_session']['candidate_id']:
+         raise HarnessError('Identity packet belongs to a different query or candidate')
+-    rows = deepcopy(packet['rows'])
++    rows = evidence_packet.rows_for_packet(engine, state, query, context['passage_session'], packet)
+     for row in rows:
+         engine.store.verify(row)
+     def refs(values):
+@@ -303,6 +325,8 @@
+                      'query_review': {'query_id': query['query_id']},
+                      'identity_check': {'packet_id': packet['packet_id'], 'roles': {
+                          key: packet[key] for key in ('a_refs', 'b_identity_refs', 'b_rule_refs')}}}
++    if packet.get('missing_reason'):
++        payload['m6']['identity_check']['missing_reason'] = packet['missing_reason']
+     return payload, {'type': 'object', 'anyOf': [engine._branch('conclude_candidate', fields)]}, {}, rows
+ 
+ 
+@@ -314,11 +338,14 @@
+         return _identity_view(engine, state, context, query, local['identity_packet'])
+     active_case = local.get('candidate_id')
+     rows, handles, tools, branches = [], {}, [], []
+-    def add(name, fields, description):
++    def add(name, fields, description, optional=None):
++        optional = optional or {}
+         tools.append({'name': name, 'description': description,
+-                      'parameters': {'type': 'object', 'properties': fields,
++                      'parameters': {'type': 'object', 'properties': {**fields, **optional},
+                                      'required': list(fields), 'additionalProperties': False}})
+-        branches.append(engine._branch(name, fields))
++        branch = engine._branch(name, {**fields, **optional})
++        branch['properties']['args']['required'] = list(fields)
++        branches.append(branch)
+     def choice(values):
+         return {'type': 'string', 'enum': list(values)}
+     def references(values):
+@@ -416,7 +443,7 @@
+             rows.append(_record(engine,case,primary['source_hash'],
+                                 [at,min(primary['span_bytes'][1],at+byte_limit)],
+                                 'Retrieved passage for comparison with additional evidence'))
+-        for ref in local.get('support_refs',[]):
++        for ref in (() if identity_enabled else local.get('support_refs', [])):
+             if ref in state.catalog:
+                 rows.append(deepcopy(state.catalog[ref]))
+         if not extra:
+@@ -443,26 +470,41 @@
+         ranges += [r['span_bytes'] for r in rows if r['case_id'] == case]
+         b_refs = [r['ref'] for r in rows if r['case_id'] == case]
+         conclusion = conclusions(context, query).get(case)
++        review_draft = evidence_packet.draft(engine, local, query, case) if identity_enabled else None
++        if review_draft:
++            evidence_packet.refresh(review_draft, lambda c, h: delivered(engine, c, h))
++        role_refs = (_review_role_refs(rows, query, qcase, case, identity_spans, review_draft)
++                     if review_draft else _identity_role_refs(rows, query, qcase, case, identity_spans))
+         for hit in sorted(query['hits'], key=lambda row: (row['case_id'], row['span_bytes'], hit_id(row))):
+             if hit['case_id'] == case:
+                 hit_view.append({'hit_ref': hit_id(hit), 'source_span': hit['span_bytes'],
+                                  'read_complete': _contains(hit['span_bytes'], ranges)})
+         if conclusion is None:
+             # xgrammar rejects uniqueItems; execute() validates duplicate refs.
+-            add('conclude_candidate', {
++            negative_fields = {
+                 'decision': choice(('not_select',) if identity_enabled else ('select', 'not_select')),
+                 'reason': {'type': 'string', 'minLength': 4, 'maxLength': 240},
+                 'a_refs': references(r['ref'] for r in rows if r['case_id'] == qcase),
+                 'b_refs': references(b_refs),
+-                'identity_refs': references(r['ref'] for r in rows)},
++                'identity_refs': references((ref for ref in role_refs['b_identity_refs']
++                                             if ref in {r['ref'] for r in rows})
++                                            if identity_enabled else (r['ref'] for r in rows))}
++            if identity_enabled:
++                can_compare_identity = bool(negative_fields['a_refs']['items']['enum']
++                                            and negative_fields['identity_refs']['items']['enum'])
++                negative_fields['disposition'] = choice(('different_decision', 'insufficient_identity')
++                                                       if can_compare_identity else ('insufficient_identity',))
++            add('conclude_candidate', negative_fields,
+                 'Finalize not_select once for this search after your identity review. If evidence is still missing and you want to keep checking, read more or leave temporarily.'
+-                if identity_enabled else 'Finalize this candidate once for this search with current evidence.')
+-            role_refs = _identity_role_refs(rows, query, qcase, case, identity_spans)
++                if identity_enabled else 'Finalize this candidate once for this search with current evidence.',
++                evidence_packet.controls_schema() if identity_enabled else None)
+             if identity_enabled and all(role_refs.values()):
+-                add('request_identity_check', {role: {**references(refs), 'minItems': 1}
++                add('request_identity_check', {role: {**references(refs), 'minItems': 1,
++                                                    'maxItems': min(len(refs), evidence_packet.MAX_ROLE_REFS)}
+                                                for role, refs in role_refs.items()},
+                     'After reading, request one identity-only decision using A authority context, B self-identity and B rule context. '
+-                    'Choose received evidence for all three roles. No proposed select reason is supplied.')
++                    'Choose received evidence for all three roles. No proposed select reason is supplied.',
++                    evidence_packet.controls_schema())
+         reading = {}
+         if extra and end < right:
+             ref = 'continue-' + fingerprint([query['query_id'],extra,end])[:16]
+@@ -570,6 +612,23 @@
+             'conclusion_status': 'final' if conclusion else 'pending',
+             'decision': conclusion['decision'] if conclusion else 'not_select',
+             'conclusion': deepcopy(conclusion)}
++        if identity_enabled:
++            selected = evidence_packet.selected_refs(review_draft)
++            if selected:
++                payload['m6']['retained_evidence'] = review_draft['roles']
++            pending = [r for r in review_draft['read_requests'] if r['status'] == 'pending']
++            if pending:
++                payload['m6']['requested_evidence'] = [
++                    {'request_key': r['request_key'], 'role': r['role'],
++                     'span_bytes': r['requested_span']} for r in pending]
++            # Full optional decoder contract is retained. The prompt projection
++            # factors its repeated descriptors into one shared short instruction.
++            for tool, branch in zip(tools, branches):
++                if tool['name'] in evidence_packet.READ_ACTIONS:
++                    optionals = {'retain_evidence': evidence_packet.retain_schema(),
++                                 **evidence_packet.controls_schema()}
++                    tool['parameters']['properties'].update(deepcopy(optionals))
++                    branch['properties']['args']['properties'].update(deepcopy(optionals))
+     if local.get('search_feedback'):
+         payload['m6']['within_case_search'] = deepcopy(local['search_feedback'])
+     payload['available_tools'] = tools
+@@ -585,6 +644,23 @@
+     local = context.setdefault('passage_session', {})
+     local.pop('last_read_feedback', None)
+     accepted, invalidated = [], []
++    identity_enabled = getattr(engine, 'identity_check_enabled', False)
++    active_case = local.get('candidate_id')
++    if identity_enabled and active_case:
++        value = evidence_packet.draft(engine, local, query, active_case)
++        evidence_packet.refresh(value, lambda c, h: delivered(engine, c, h))
++        if args.get('release_requests'):
++            evidence_packet.release(value, args['release_requests'])
++        if 'retain_evidence' in args:
++            current, catalog, received = state.current_records, state.catalog, state.delivered
++            candidates = [*current.values(), *(catalog[ref] for ref in evidence_packet.selected_refs(value)
++                                                if ref in catalog and ref not in current)]
++            allowed = _review_role_refs(candidates, query, engine.harness.identity.query_id,
++                active_case, _self_identity_spans(_raw(engine, active_case, value['binding']['candidate_source_hash'])), value)
++            value = evidence_packet.replace(value, args['retain_evidence'], current, catalog, received, allowed)
++            for ref in evidence_packet.selected_refs(value):
++                engine.store.verify(catalog.get(ref) or current[ref])
++        local['review_evidence'] = value
+     if name == 'show_context_page':
+         local['survey_offset'] = manifest['handles'][args['page_ref']]['offset']
+     elif name == 'open_candidate_passages':
+@@ -598,6 +674,9 @@
+         local.update(candidate_id=case, survey_offset=offset)
+         local.setdefault('region_index', 0)
+         local.pop('leave_reason', None)
++        context.get('passage_positions', {}).get(query['query_id'], {}).pop(case, None)
++        if identity_enabled:
++            local['review_evidence'] = evidence_packet.draft(engine, local, query, case)
+         context.update(candidate_id=case,mode='assessment',stage='reading')
+     elif name == 'return_to_candidates':
+         if not args['reason'].strip():
+@@ -615,7 +694,7 @@
+         if target['kind']=='extra_continuation':
+             local['extra_cursor']=target['cursor']
+         else:
+-            if local.get('extra_target'):
++            if local.get('extra_target') and not identity_enabled:
+                 extra=local['extra_target']
+                 supporting=[row['ref'] for row in manifest['excerpts']
+                             if row['case_id']==extra['case_id']
+@@ -628,7 +707,14 @@
+         if local.get('extra_target'):
+             previous = local['extra_target']
+             local.setdefault('purpose_positions',{})[fingerprint(previous)] = local.get('extra_cursor',previous['span_bytes'][0])
++            if identity_enabled:
++                while len(local['purpose_positions']) > evidence_packet.MAX_READ_REQUESTS:
++                    local['purpose_positions'].pop(next(iter(local['purpose_positions'])))
+         target = deepcopy(manifest['handles'][args['target_ref']])
++        if identity_enabled:
++            role = {'read_candidate_identity': 'b_identity_refs', 'read_passage_attribution': 'b_rule_refs',
++                    'read_query_citation_context': 'a_refs'}[name]
++            evidence_packet.add_request(local['review_evidence'], target, role)
+         local['extra_target'] = target
+         saved = local.get('purpose_positions',{}).get(fingerprint(target),target['span_bytes'][0])
+         local['extra_cursor'] = saved if saved < target['span_bytes'][1] else target['span_bytes'][0]
+@@ -643,6 +729,8 @@
+         if not _contains(target['span_bytes'], delivered(engine, case, digest)):
+             raise HarnessError('Revisit target has not been received')
+         local['extra_target'] = deepcopy(target)
++        if identity_enabled:
++            evidence_packet.add_request(local['review_evidence'], target, 'b_rule_refs')
+         local.pop('extra_cursor', None)
+     elif name == 'read_case_passages':
+         case = local['candidate_id']
+@@ -673,6 +761,8 @@
+             target, gaps = fresh[0]
+             local['extra_target'] = target
+             local['extra_cursor'] = gaps[0][0]
++            if identity_enabled:
++                evidence_packet.add_request(local['review_evidence'], target, 'b_rule_refs')
+             local['search_feedback'] = {'status': 'new_content', 'span_bytes': target['span_bytes'],
+                                         'new_spans': gaps, 'new_bytes': sum(r-l for l,r in gaps),
+                                         'note': 'Located source bytes not yet received at search time. Delivery is counted only after the next payload receipt; legal relevance remains unverified.'}
+@@ -686,29 +776,30 @@
+             raise HarnessError('Identity check unavailable for this candidate')
+         if local.get('identity_packet'):
+             raise HarnessError('Identity packet is already frozen')
+-        roles = {'a_refs': engine.harness.identity.query_id, 'b_identity_refs': case, 'b_rule_refs': case}
+-        for key, side in roles.items():
+-            if not args[key] or len(args[key]) != len(set(args[key])):
+-                raise HarnessError('Identity check needs nonempty distinct references for all three roles; read missing evidence first')
+-            for ref in args[key]:
+-                row = state.current_records.get(ref)
+-                if row is None or row['case_id'] != side or ref not in state.delivered:
+-                    raise HarnessError('Identity check evidence must be received in the current pair')
+-                engine.store.verify(row)
+-        digest = next(h['source_hash'] for h in query['hits'] if h['case_id'] == case)
+-        role_refs = _identity_role_refs(state.current_records.values(), query, engine.harness.identity.query_id,
+-                                        case, _self_identity_spans(_raw(engine, case, digest)))
+-        for role, allowed in role_refs.items():
+-            if not set(args[role]) <= set(allowed):
+-                raise HarnessError(f'Invalid identity packet role {role}; read the corresponding source context first')
+-        packet = {**deepcopy(args), 'query_id': query['query_id'], 'case_id': case,
+-                  'rows': [deepcopy(state.current_records[ref]) for ref in dict.fromkeys(
+-                      args['a_refs'] + args['b_identity_refs'] + args['b_rule_refs'])]}
+-        packet['packet_id'] = fingerprint(packet)
+-        payload, _, _, _ = _identity_view(engine, state, context, query, packet)
+-        if engine.harness._count(encode(payload)) > engine.harness.budget.max_payload_tokens:
+-            raise HarnessError('Identity packet exceeds payload budget; choose shorter source evidence before entering the check')
+-        local['identity_packet'] = packet
++        current, catalog = state.current_records, state.catalog
++        value = local['review_evidence']
++        candidates = [*current.values(), *(catalog[ref] for ref in evidence_packet.selected_refs(value)
++                                           if ref in catalog and ref not in current)]
++        digest = value['binding']['candidate_source_hash']
++        allowed = _review_role_refs(candidates, query, engine.harness.identity.query_id,
++                                   case, _self_identity_spans(_raw(engine, case, digest)), value)
++        roles = {role: args[role] for role in evidence_packet.ROLES}
++        if not all(roles.values()):
++            raise HarnessError('Identity check needs nonempty references for all three roles')
++        value = evidence_packet.replace(value, roles, current, catalog, state.delivered, allowed)
++        evidence_packet.require_ready(value, ready=args.get('ready', True),
++                                      missing_reason=args.get('missing_reason', ''))
++        packet, _ = evidence_packet.packet(engine, query, case, value, catalog)
++        try:
++            engine._fit_review_packet(state, context, query, packet)
++        except PromptBudgetExceeded as exc:
++            # The selection itself was valid. Persist it as a draft so an unfit
++            # freeze cannot lose refs selected for the first time in this action.
++            local['review_evidence'] = value
++            local['last_read_feedback'] = ('packet_unfit: selected evidence retained; choose shorter received refs or drop explicitly. ' + str(exc))[:240]
++        else:
++            local['review_evidence'] = value
++            local['identity_packet'] = packet
+     elif name == 'conclude_candidate':
+         case = local.get('candidate_id')
+         if case not in query['candidate_ids']:
+@@ -716,6 +807,21 @@
+         if case_done(context, query, case):
+             raise HarnessError('Candidate conclusion is already final and locked')
+         packet = local.get('identity_packet')
++        if identity_enabled and packet is None and args['decision'] == 'not_select':
++            value = local['review_evidence']
++            evidence_packet.require_ready(value, ready=args.get('ready', True),
++                                          missing_reason=args.get('missing_reason', ''))
++            disposition = args.get('disposition')
++            if disposition not in ('different_decision', 'insufficient_identity'):
++                raise HarnessError('Direct not_select requires an explicit identity disposition')
++            if disposition == 'different_decision' and (not args['a_refs'] or not args['identity_refs']):
++                raise HarnessError('Different decision requires received A and candidate identity evidence')
++            current = state.current_records
++            permitted = _review_role_refs(current.values(), query, engine.harness.identity.query_id, case,
++                _self_identity_spans(_raw(engine, case, value['binding']['candidate_source_hash'])), value)
++            if (not set(args['identity_refs']) <= set(permitted['b_identity_refs'])
++                    or not set(args['a_refs']) <= set(permitted['a_refs'])):
++                raise HarnessError('Direct conclusion requires A context and B self-identity role evidence')
+         if getattr(engine, 'survey_first', False) and packet:
+             relation = args.get('identity_relation')
+             if relation not in IDENTITY_RELATIONS or 'decision' in args or 'disposition' in args:
+@@ -785,6 +891,9 @@
+             local.clear()
+             local['survey_offset'] = offset
+             context.update(candidate_id=None, mode='results', stage='ready')
++        else:
++            local.pop('review_evidence', None)
++        context.get('passage_positions', {}).get(query['query_id'], {}).pop(case, None)
+     elif name == 'assess_passages':
+         raise HarnessError('Per-passage assessment is unavailable; candidates have one final conclusion')
+     elif name == 'conclude_search_query':

@@ -1,0 +1,90 @@
+{
+  "actual_modal_recovery_executed": false,
+  "admitted": false,
+  "bundle_id": "9f6f805280ee903bdb28f204",
+  "bundle_manifest_sha256": "9f6f805280ee903bdb28f204d52eb6c7649049b83a99a827e7edc8dea553304b",
+  "codex_deploy_calls": 0,
+  "codex_remote_calls": 0,
+  "config_sha256": "d02962e523ed693ef68d30941ddb01e945bcccef7ccd47bf60652af10e09ccc5",
+  "evidence_hashes": {
+    "G:\\Git\\coliee-case-retrieval\\cache\\cm4-modal-overlay-20261130-recovery-final\\final-update.json": "88be4dca845963adbff4c1266ffd6f6d365ccee784f7fc184ae0634de6d2e73f",
+    "cache\\cm4-cloud-recovery-20261130-final\\plan.json": "75c0e5e55adccd6a2fae128bd742f51f84822690e8feba08f6cae288f7025fa8",
+    "cache\\cm4-cloud-recovery-20261130-final\\source-proof.json": "0994dbd64ab76b1baac78926b70f73a6f87164dd6837ce632b6485c7d5169cf8",
+    "pipeline_v2\\reviews\\cm4_cloud_recovery_20261130\\cli.py": "6c38de9ceff37eed52ae7875b4293fae20c807dc723675fc559bb39ed7417922",
+    "pipeline_v2\\reviews\\cm4_cloud_recovery_20261130\\test_dispatch.py": "083d5e3f317f9e32a366408370430132e6091ba84d5e2bf982c64a1082bea8f3"
+  },
+  "final_overlay_data_rehashed_locally": false,
+  "full_cloud_inventory_verification_required": true,
+  "independent_review": {
+    "dispatch_seconds": 0.006,
+    "dispatch_tests": 3,
+    "service_cache_seconds": 14.069,
+    "service_cache_tests": 3,
+    "status": "no_confirmed_blocker_in_reviewed_scope",
+    "worker_acceptance_run_by_main": true
+  },
+  "limitations": [
+    "one_shot_specific_source377_not_general_automatic_resume",
+    "owner_handover_requires_operator_quiescence_no_CAS",
+    "failure_keeps_owner_and_grant_no_automatic_retry",
+    "historical_unknowns_cjson1_and_dee22_preserved"
+  ],
+  "model_semantic_quality_assessed": false,
+  "overlay_bytes": 460800,
+  "production_code_pins_verified": 195,
+  "provider_calls": 0,
+  "reused_archive_bytes": 12428840960,
+  "source_db_unchanged": true,
+  "source_generation_sha256": "ce6b295feebe7e02994ac22ae7a132a12d76943f0c9c439675ff59331c7517c0",
+  "source_proof_sha256": "0994dbd64ab76b1baac78926b70f73a6f87164dd6837ce632b6485c7d5169cf8",
+  "status": "PASS_LOCAL_RECOVERY_IMPLEMENTATION_READY_FOR_AG_ONE_SHOT",
+  "target_run_id": "cpu-recovery-20261130-01",
+  "targeted_final_checks": [
+    {
+      "passed": true,
+      "seconds": 68.088,
+      "test": "actual_usage_and_allowance_final_field"
+    },
+    {
+      "passed": true,
+      "seconds": 113.581,
+      "test": "crash_after_import_before_receipt_commit_and_idempotent_completion"
+    },
+    {
+      "passed": true,
+      "source_proof_mocked_from_saved_actual_audit": true,
+      "test": "spec_wiring_and_changed_cap_rejection"
+    }
+  ],
+  "tests": [
+    {
+      "passed": 6,
+      "seconds": 111.405,
+      "suite": "test_recovery"
+    },
+    {
+      "passed": 2,
+      "seconds": 9.111,
+      "suite": "test_recovery_service"
+    },
+    {
+      "local_bulk_sparse_plan_scan_mocked": true,
+      "network_forbidden": true,
+      "passed": 1,
+      "seconds": 133.956,
+      "suite": "test_recovery_worker"
+    },
+    {
+      "passed": 24,
+      "seconds": 5.937,
+      "suite": "resume_service+progress_guard_performance+citation_contract"
+    },
+    {
+      "passed": 3,
+      "seconds": 0.007,
+      "suite": "test_dispatch_final_plan"
+    }
+  ],
+  "unique_main_tests_passed": 36,
+  "update_local_upload_bytes": 19769847
+}

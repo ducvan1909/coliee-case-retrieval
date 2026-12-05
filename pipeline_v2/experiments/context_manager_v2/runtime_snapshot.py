@@ -72,6 +72,7 @@ class RuntimeSnapshot:
         self._reset()
 
     def _reset(self):
+        self.projection_epoch = getattr(self, 'projection_epoch', 0) + 1
         self.events = EventLog(self)
         self.state = RunState()
         self.context = default_context()
@@ -84,6 +85,10 @@ class RuntimeSnapshot:
         self.receipts = {}
         self.queries = {}
         self.delivered = {}
+        # Exact byte union, including whitespace. Unlike guard coverage, this
+        # projection supports logical read obligations and never grows merely
+        # because an already received span was shown again.
+        self.received_coverage = {}
         self.needs = {}
         self.result_needs = {}
         self.successful_search_actions = []
@@ -94,6 +99,7 @@ class RuntimeSnapshot:
         self.opened_leads = []
         self.opened_lead_keys = set()
         self.repair_scopes = set()
+        self.repair_fallbacks = {}
         self.latest_boundary = {}
         self.observations = []
         self.priority_observations = []
@@ -109,6 +115,12 @@ class RuntimeSnapshot:
         self.navigation_maps = {}
         self.navigation_received = {}
         self.navigation_searches = {}
+        self.query_versions = {}
+        self._guard_catalog_refs = set()
+        self._guard_fetched = {}
+        self._guard_delivered = {}
+        self._guard_assessments = []
+        self._guard_assessments_dirty = True
 
     def invalidate(self):
         self.valid = False
@@ -166,6 +178,12 @@ class RuntimeSnapshot:
     def _apply(self, event, *, already_applied):
         if event['seq'] <= self.last_seq:
             raise HarnessError('Runtime events must advance strictly')
+        if event['kind']=='survey_packet_context_repaired':
+            from pipeline_v2.experiments.cm4_modal_runtime.survey_b_resume import validate_repair_context
+            validate_repair_context(self,event)
+        if event['kind']=='frozen_survey_queries_replayed':
+            from pipeline_v2.experiments.cm4_modal_runtime.query_replay import validate_import_context
+            validate_import_context(self,event)
         if event['kind'] == 'run_created':
             if self.events:
                 raise HarnessError('Runtime ledger contains more than one run header')
@@ -178,6 +196,7 @@ class RuntimeSnapshot:
             self.state.apply(deepcopy(event))
         owned = deepcopy(event)
         self._index(owned)
+        self._index_guard(owned)
         if owned.get('cm_context'):
             self.context = deepcopy(owned['cm_context'])
         for key in ('cm_auto_query_view', 'cm_auto_candidate_view'):
@@ -220,11 +239,16 @@ class RuntimeSnapshot:
         kind = event['kind']
         if event.get('cm_tool_repair', {}).get('scope'):
             self.repair_scopes.add(event['cm_tool_repair']['scope'])
-        if kind in ('request_result', 'action_result'):
+            if event['cm_tool_repair'].get('fallback'):
+                self.repair_fallbacks[event['cm_tool_repair']['scope']] = event['cm_tool_repair']
+        if kind in ('request_result', 'request_reconciled', 'action_result'):
             self.latest_boundary = event
         if kind == 'run_created':
             self.observations.append(event['initial_result']['observation'])
         elif kind == 'request_admitted':
+            if event.get('cm_review_packet_reset'):
+                from .evidence_packet import thaw
+                thaw(self.context, event['cm_review_packet_reset'])
             self.requests[event['request_id']] = event
             if 'cm_query_navigation' in event:
                 page = event['cm_query_navigation']
@@ -240,7 +264,7 @@ class RuntimeSnapshot:
             self.navigation_evidence[event['request_id']] = [
                 (row.get('case_id'), row.get('source_hash'), row['span_bytes']) for row in nav_rows
                 if row.get('ref') in nav_current and row.get('source_hash')]
-        elif kind == 'request_result':
+        elif kind in ('request_result', 'request_reconciled'):
             self.receipts[event['request_id']] = event
             if event.get('received_response'):
                 admission = self.requests[event['request_id']]
@@ -253,15 +277,21 @@ class RuntimeSnapshot:
                     nav['previews'].update(row['region_ref'] for row in (page['current'], *page['children']))
                 for row in admission['excerpts']:
                     if row['ref'] in admission['current_payload_source_refs']:
-                        self.delivered.setdefault((row['case_id'], row['source_hash']), []).append(row['span_bytes'])
+                        key = row['case_id'], row['source_hash']
+                        self.delivered.setdefault(key, []).append(row['span_bytes'])
+                        self._add_received_span(key, row['span_bytes'])
                 query = self.queries.get(admission.get('cm_search_query_id'))
                 if query is not None:
+                    previous_exposure = (query['survey_exposed'], query['raw_exposed'])
                     query['survey_exposed'] = list(dict.fromkeys([*query['survey_exposed'],
                         *(case for case in admission.get('cm_survey_candidates', []) if case in query['candidate_ids'])]))
                     query['raw_exposed'] = list(dict.fromkeys([*query['raw_exposed'],
                         *(row['case_id'] for row in admission['excerpts']
                           if row['ref'] in admission['current_payload_source_refs']
                           and row['case_id'] in query['candidate_ids'] and row['text'].strip())]))
+                    if previous_exposure != (query['survey_exposed'], query['raw_exposed']):
+                        key = query['query_id']
+                        self.query_versions[key] = self.query_versions.get(key, 0) + 1
         elif kind == 'action_started':
             self.actions[event['action_id']] = event
             action = event['action']
@@ -312,6 +342,7 @@ class RuntimeSnapshot:
                         'query_sha256': observation.get('query_sha256'), 'search_reuse': observation.get('search_reuse'),
                         'hits': observation['hits'], 'survey_exposed': [], 'raw_exposed': [],
                         'passage_review': bool(observation.get('cm4_passage_review'))}
+                    self.query_versions[key] = self.query_versions.get(key, 0) + 1
             if event['status'] == 'success' and action['action'] == 'open_source' and 'm6_candidate' in action['args']:
                 args, result = action['args'], event.get('result') or {}
                 candidate = args['m6_candidate']
@@ -352,6 +383,99 @@ class RuntimeSnapshot:
                 row['leads'].append(hit)
             if hit.get('open_ref'):
                 row['open_ref'] = hit['open_ref']
+
+    @staticmethod
+    def _guard_add(groups, row):
+        if not row['text'].strip():
+            return
+        key = row['case_id'], row['source_hash']
+        spans = sorted([*groups.get(key, []), list(row['span_bytes'])])
+        merged = []
+        for left, right in spans:
+            if merged and left <= merged[-1][1]:
+                merged[-1][1] = max(merged[-1][1], right)
+            else:
+                merged.append([left, right])
+        groups[key] = merged
+
+    def _add_received_span(self, key, span):
+        left, right = span
+        prior = self.received_coverage.get(key, [])
+        # Repeated visible anchors/headers are the common case. Avoid sorting
+        # or allocating a replacement list when there is no new coverage.
+        for a, b in prior:
+            if a <= left and right <= b:
+                return
+            if a > right:
+                break
+        merged, inserted = [], False
+        for a, b in prior:
+            if b < left:
+                merged.append([a, b])
+            elif right < a:
+                if not inserted:
+                    merged.append([left, right])
+                    inserted = True
+                merged.append([a, b])
+            else:
+                left, right = min(left, a), max(right, b)
+        if not inserted:
+            merged.append([left, right])
+        self.received_coverage[key] = merged
+
+    def _index_guard(self, event):
+        """Accumulate immutable source coverage; receipts alone establish delivery."""
+        kind = event['kind']
+        result = event.get('result') or event.get('initial_result') or {}
+        records = list(result.get('excerpts', []))
+        admission = None
+        if kind in ('request_result', 'request_reconciled') and event.get('received_response'):
+            admission = self.requests[event['request_id']]
+            records.extend(admission.get('remaining_excerpts', []))
+            records.extend(admission.get('excerpts', []))
+        for record in records:
+            ref = record['ref']
+            if ref not in self._guard_catalog_refs:
+                # RunState uses setdefault: the first durable record owns a ref.
+                self._guard_add(self._guard_fetched, self.state.catalog[ref])
+                self._guard_catalog_refs.add(ref)
+                self._guard_assessments_dirty = True
+        if admission is not None:
+            for ref in admission['current_payload_source_refs']:
+                if ref in self.state.catalog:
+                    self._guard_add(self._guard_delivered, self.state.catalog[ref])
+        if (kind == 'source_drift' or event.get('assessments') or event.get('pending_assessments')
+                or event.get('invalidated_assessments')):
+            self._guard_assessments_dirty = True
+
+    def guard_observation(self):
+        """Detached substantive progress, without copying source text/catalogs.
+
+        Catalog additions can resolve an older assessment's refs, so they also
+        invalidate the assessment projection. Pending replacement/removal and
+        source drift are rebuilt from current RunState, never inferred as work.
+        """
+        if not self.valid:
+            raise HarnessError('Cannot inspect progress of an invalid runtime')
+        if self._guard_assessments_dirty:
+            unique = {}
+            catalog = self.state.catalog
+            for row in [*self.state.assessments.values(), *self.state.pending_assessments.values()]:
+                groups = {}
+                for key in ('a_context_refs', 'b_passage_refs'):
+                    for ref in row.get(key, []):
+                        if ref in catalog:
+                            self._guard_add(groups, catalog[ref])
+                summary = {'candidate_id': row.get('candidate_id'),
+                           'raw': [[*key, spans] for key, spans in sorted(groups.items())],
+                           'status': row.get('status')}
+                unique[fingerprint(summary)] = summary
+            self._guard_assessments = [unique[key] for key in sorted(unique)]
+            self._guard_assessments_dirty = False
+        return deepcopy({'candidates': sorted(self.state.candidates),
+                         'fetched': [[*key, spans] for key, spans in sorted(self._guard_fetched.items())],
+                         'delivered': [[*key, spans] for key, spans in sorted(self._guard_delivered.items())],
+                         'assessments': self._guard_assessments})
 
     def snapshot(self):
         """Trusted history-derived Snapshot fields without replay or full-prefix hashing."""

@@ -1,5 +1,16 @@
 # Pipeline V2 — COLIEE Task 1
 
+**Thuật ngữ từ 05/12/2026:** dùng **query case** cho án đầu vào và **candidate case** cho án ứng viên trong toàn pipeline. [Quy ước và tương thích checkpoint](docs/CASE_TERMINOLOGY.md). Những khóa protocol và bản ghi lịch sử được pin giữ nguyên theo contract cũ.
+
+## Cấu hình tập trung — 04/12/2026
+
+Luồng fresh có shared `.env`/profile loader và sealed configured spec: xem [hướng dẫn](configuration/README.md), [báo cáo triển khai/local validation](reviews/config_env_implementation_20261204/REPORT.md). Chưa tạo gói/lệnh AG hoặc chạy remote. Các CLI/manifest lịch sử tiếp tục theo frozen contract của chúng.
+
+
+**Điểm vào CM4 ngày 03/12/2026:** [CM4_CURRENT](docs/CM4_CURRENT.md), gồm fresh profile mới đã tích hợp local và paid continuation giữ spec cũ; [kết quả cuối và lệnh AG](reviews/cm4_completion_20261203/REPORT.md), [kế hoạch/status](docs/plan/CM4_CONSOLIDATION_20261203.md). Các hướng dẫn theo ngày bên dưới là lịch sử, không tự dùng để chạy lại old run.
+
+**Tài liệu review tổng hợp ngày 25/11/2026:** [Pipeline V2 / CM4 — từ tổng quan đến từng bước, công cụ, trạng thái và điểm yếu](docs/PIPELINE_V2_REVIEW_GUIDE_20261125.md). Mô tả code/profile thực tế, nguồn bằng chứng và survey audit; phân biệt rõ các checkpoint lịch sử bên dưới với luồng CM4 hiện hành.
+
 **Tiến độ hiện hành ngày 10/11/2026** nằm trong [bảng M0–M7](docs/PROGRESS.md). M3 đã có full ingestion và kết quả hybrid trên Qdrant. Chỉ mục BM25 sparse đã qua đối chiếu trên toàn corpus. Các đoạn trạng thái cũ bên dưới mô tả checkpoint lịch sử.
 
 Namespace triển khai mới, độc lập tại root repo: `E:/Git/coliee-case-retrieval/pipeline_v2/`.
@@ -79,3 +90,4 @@ pipeline_v2/
 - Logic cũ có thể được tham khảo/port có kiểm tra vào V2; không mặc định phụ thuộc runtime V1.
 - Toàn bộ code/config/test/artifact mới cho lần triển khai này nằm dưới `pipeline_v2/`. Kế hoạch cũ được bảo toàn; bản trong `docs/plan/` là bản dùng để triển khai.
 - Việc chọn namespace không tự mở quyền chạy paid inference, deploy hoặc workload ngoài scope được giao.
+

@@ -1,0 +1,73 @@
+{
+  "production_sha256": {
+    "engine.py": "bd43748cac0edd955a9b3cb9dbc1eb6738698d138c52c7592ad29af00e56adcd",
+    "model_view.py": "f62a26e3e1afc05eab3c9763d5515a43b1f55ae13a963754c5b70b001b9fec1d",
+    "catalog_descriptor.py": "fc0254cd6273eb6dba37dadbfa8ba9c729f3fceda536a131c0847c2c3d813b21",
+    "survey_policy.py": "96213cd97d57026d89c28061d50d9378ffb405010c1c3d0af151d1a62cf97f2b",
+    "prompt_profiles.py": "f1c53d75a9d7674d173eeb084c918e59da428e101b9c9b926ac4bfd88530075b",
+    "survey_budget.py": "942b4a4de3fd4cab36881b3d4b1c621c226bda521539bd72245d0a715bd4d2a2"
+  },
+  "production_unchanged_during_checks": true,
+  "syntax_files": [
+    "engine.py",
+    "model_view.py",
+    "catalog_descriptor.py",
+    "survey_policy.py",
+    "prompt_profiles.py",
+    "survey_budget.py"
+  ],
+  "syntax_status": "passed",
+  "checks": [
+    {
+      "name": "stdlib_acceptance",
+      "command": [
+        "G:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "pipeline_v2/experiments/context_manager_v2/tests/test_survey_budget_stdlib.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "log": "stdlib_acceptance.txt"
+    },
+    {
+      "name": "projection_unit",
+      "command": [
+        "G:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "pipeline_v2.experiments.context_manager_v2.tests.test_survey_budget_projection.SurveyBudgetPureTests"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "log": "projection_unit.txt"
+    },
+    {
+      "name": "integrated_tests",
+      "command": [
+        "G:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "pipeline_v2.experiments.context_manager_v2.tests.test_survey_budget_projection.SurveyBudgetIntegrationTests",
+        "pipeline_v2.experiments.context_manager_v2.tests.test_context_request_runtime",
+        "pipeline_v2.experiments.context_manager_v2.tests.test_host_stall_fixes",
+        "pipeline_v2.experiments.context_manager_v2.tests.test_model_controlled_survey",
+        "pipeline_v2.experiments.context_manager_v2.tests.test_prompt_profiles",
+        "pipeline_v2.experiments.context_manager_v2.tests.test_catalog_descriptor"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "log": "integrated_tests.txt"
+    },
+    {
+      "name": "prefix_measurements",
+      "command": [
+        "G:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "G:\\Git\\coliee-case-retrieval\\pipeline_v2\\reviews\\cm4_survey_budget_20261125\\measure_prefixes.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "log": "prefix_measurements.txt"
+    }
+  ],
+  "provider_requests": 0,
+  "limitations": "Standalone pure-Python tests do not replace integrated host/schema/tokenizer/admission/resume tests or semantic model validation."
+}

@@ -1,0 +1,23 @@
+{
+  "reviewer": "tester_advanced subagent; read-only",
+  "final_static_review": "No remaining correctness blocker found in engine/model_view/passage_review/runtime_snapshot/evidence_packet after reported fixes.",
+  "executed_independent_checks": [
+    "5 supplemental B slices retained across leave/restart/reopen/freeze; all original refs and exact disjoint intervals survive; no raw text in draft.",
+    "Overlapping supplemental original refs produce a new derived union ref; absent from delivered at freeze/admission, present only after final response; native select accepts final display refs.",
+    "Pinned real Qwen tokenizer + production InputPolicy identity-only packet: exactly1118 tokens; 1119/1118 input caps pass,1117 fails; frozen spec recomputes identical body/schema/instructions binding.",
+    "Fake-counter wiring cache hits once per identical key; profile/registry/instructions/tokenizer/prompt/counter/schema/feedback/context-cap changes invalidate; unfit memoized by exact key."
+  ],
+  "findings_fixed": [
+    "Nested retain_evidence/release_requests aliases restored without altering free-form reasons.",
+    "Original supplemental attribution refs can qualify through purpose-bound read scopes; originals validated before union roles.",
+    "Direct different_decision requires actual current A and B identity refs, not A masquerading as identity.",
+    "Frozen overflow thaw is durable on request admission and pure on preview.",
+    "Receipt coverage union incremental including whitespace; repeated spans do not increase readiness cost; coverage fetched once/source.",
+    "Empty identity enum replaced by items:string,maxItems0 as semantic-equivalent decoder compatibility prevention."
+  ],
+  "limits": [
+    "No provider/model semantic/F1 tests; deployed xgrammar validation unavailable locally.",
+    "Reviewer final tool turn hit runtime usage limit after static and edge-check messages; Main persisted equivalent automated regression tests and completed final validation separately."
+  ],
+  "provider_calls": 0
+}

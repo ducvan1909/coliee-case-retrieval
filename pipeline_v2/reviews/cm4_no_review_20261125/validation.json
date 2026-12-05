@@ -1,0 +1,145 @@
+{
+  "date": "2026-11-25",
+  "status": "PASS",
+  "tests": [
+    {
+      "command": [
+        "G:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "pipeline_v2/experiments/cm4_no_review/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "stdout": "{\"query\": 1, \"total\": 2, \"mode\": \"single\", \"selected\": [\"P1-1\", \"P1-2\", \"P1-3\", \"P1-4\", \"P1-5\"], \"reused\": false}\n{\"query\": 1, \"total\": 2, \"mode\": \"dual\", \"selected\": [\"P1D-1\", \"P1D-2\", \"P1D-3\", \"P1D-4\", \"P1D-5\"], \"reused\": false}\n{\"query\": 1, \"total\": 2, \"mode\": \"single\", \"selected\": [\"P1-1\", \"P1-2\", \"P1-3\", \"P1-4\", \"P1-5\"], \"reused\": true}\n{\"query\": 1, \"total\": 2, \"mode\": \"dual\", \"selected\": [\"P1D-1\", \"P1D-2\", \"P1D-3\", \"P1D-4\", \"P1D-5\"], \"reused\": true}\n{\"query\": 2, \"total\": 2, \"mode\": \"single\", \"selected\": [\"P2-1\", \"P2-2\", \"P2-3\", \"P2-4\", \"P2-5\"], \"reused\": false}\n{\"query\": 2, \"total\": 2, \"mode\": \"dual\", \"selected\": [\"P2D-1\", \"P2D-2\", \"P2D-3\", \"P2D-4\", \"P2D-5\"], \"reused\": false}\n{\"query\": 1, \"total\": 2, \"mode\": \"single\", \"selected\": [\"P1-1\", \"P1-2\", \"P1-3\", \"P1-4\", \"P1-5\"], \"reused\": false}\n{\"query\": 1, \"total\": 2, \"mode\": \"dual\", \"selected\": [\"P1D-1\", \"P1D-2\", \"P1D-3\", \"P1D-4\", \"P1D-5\"], \"reused\": false}\n{\"query\": 2, \"total\": 2, \"mode\": \"single\", \"selected\": [\"P2-1\", \"P2-2\", \"P2-3\", \"P2-4\", \"P2-5\"], \"reused\": false}\n{\"query\": 2, \"total\": 2, \"mode\": \"dual\", \"selected\": [\"P2D-1\", \"P2D-2\", \"P2D-3\", \"P2D-4\", \"P2D-5\"], \"reused\": false}\n{\"query\": 1, \"total\": 2, \"mode\": \"single\", \"selected\": [\"P1-1\", \"P1-2\", \"P1-3\", \"P1-4\", \"P1-5\"], \"reused\": true}\n{\"query\": 1, \"total\": 2, \"mode\": \"dual\", \"selected\": [\"P1D-1\", \"P1D-2\", \"P1D-3\", \"P1D-4\", \"P1D-5\"], \"reused\": true}\n{\"query\": 2, \"total\": 2, \"mode\": \"single\", \"selected\": [\"P2-1\", \"P2-2\", \"P2-3\", \"P2-4\", \"P2-5\"], \"reused\": true}\n{\"query\": 2, \"total\": 2, \"mode\": \"dual\", \"selected\": [\"P2D-1\", \"P2D-2\", \"P2D-3\", \"P2D-4\", \"P2D-5\"], \"reused\": true}\n",
+      "stderr": "test_case_top5_is_deterministic_for_ties_and_handles_empty_or_short_lists (test_core_acceptance.CoreAcceptanceTests.test_case_top5_is_deterministic_for_ties_and_handles_empty_or_short_lists) ... ok\ntest_case_top5_rejects_nonfinite_score (test_core_acceptance.CoreAcceptanceTests.test_case_top5_rejects_nonfinite_score) ... ok\ntest_late_passage_can_win_its_case_even_when_outside_top_ten_passage_order (test_core_acceptance.CoreAcceptanceTests.test_late_passage_can_win_its_case_even_when_outside_top_ten_passage_order) ... ok\ntest_max_per_case_uses_every_scored_passage_and_returns_five_unique_cases (test_core_acceptance.CoreAcceptanceTests.test_max_per_case_uses_every_scored_passage_and_returns_five_unique_cases) ... ok\ntest_real_snapshot_is_first_completed_survey_and_preserves_58_frozen_permits (test_core_acceptance.CoreAcceptanceTests.test_real_snapshot_is_first_completed_survey_and_preserves_58_frozen_permits) ... ok\ntest_score_pool_empty_and_fewer_than_five_case_results_stay_bounded (test_core_acceptance.CoreAcceptanceTests.test_score_pool_empty_and_fewer_than_five_case_results_stay_bounded) ... ok\ntest_score_pool_keeps_both_branches_deduplicates_passage_and_reranks_with_same_source_query (test_core_acceptance.CoreAcceptanceTests.test_score_pool_keeps_both_branches_deduplicates_passage_and_reranks_with_same_source_query) ... ok\ntest_score_pool_rejects_incomplete_or_nonfinite_reranker_response (test_core_acceptance.CoreAcceptanceTests.test_score_pool_rejects_incomplete_or_nonfinite_reranker_response) ... ok\ntest_admission_without_result_blocks_retry_and_preserves_unknown (test_durable_acceptance.DurableCallTests.test_admission_without_result_blocks_retry_and_preserves_unknown) ... ok\ntest_completed_operation_reuses_saved_value_without_calling_provider_again (test_durable_acceptance.DurableCallTests.test_completed_operation_reuses_saved_value_without_calling_provider_again) ... ok\ntest_corrupt_cached_result_is_rejected_without_provider_call (test_durable_acceptance.DurableCallTests.test_corrupt_cached_result_is_rejected_without_provider_call) ... ok\ntest_unknown_exception_is_journaled_and_blocks_retry (test_durable_acceptance.DurableCallTests.test_unknown_exception_is_journaled_and_blocks_retry) ... ok\ntest_malformed_rewrite_is_persisted_as_failure_and_never_becomes_query (test_durable_acceptance.RewriteReceiptTests.test_malformed_rewrite_is_persisted_as_failure_and_never_becomes_query) ... ok\ntest_nonterminal_truncated_rewrite_blocks_search_and_retry (test_durable_acceptance.RewriteReceiptTests.test_nonterminal_truncated_rewrite_blocks_search_and_retry) ... ok\ntest_valid_rewrite_is_cached_and_reports_source_query_and_usage (test_durable_acceptance.RewriteReceiptTests.test_valid_rewrite_is_cached_and_reports_source_query_and_usage) ... ok\ntest_freeze_requires_both_modes_complete_and_unions_all_permit_checkpoints (test_evaluator_acceptance.EvaluatorAcceptanceTests.test_freeze_requires_both_modes_complete_and_unions_all_permit_checkpoints) ... ok\ntest_partial_summary_cannot_be_frozen (test_evaluator_acceptance.EvaluatorAcceptanceTests.test_partial_summary_cannot_be_frozen) ... ok\ntest_post_freeze_checkpoint_drift_is_rejected_before_labels_are_opened (test_evaluator_acceptance.EvaluatorAcceptanceTests.test_post_freeze_checkpoint_drift_is_rejected_before_labels_are_opened) ... ok\ntest_summary_union_mismatch_cannot_be_frozen (test_evaluator_acceptance.EvaluatorAcceptanceTests.test_summary_union_mismatch_cannot_be_frozen) ... ok\ntest_max_queries_returns_partial_predictions_and_later_resume_completes (test_live_acceptance.LiveAcceptanceTests.test_max_queries_returns_partial_predictions_and_later_resume_completes) ... ok\ntest_modified_pool_or_reranker_plan_is_rejected_before_run (test_live_acceptance.LiveAcceptanceTests.test_modified_pool_or_reranker_plan_is_rejected_before_run) ... ok\ntest_run_executes_paired_modes_shares_source_search_and_resume_adds_no_calls (test_live_acceptance.LiveAcceptanceTests.test_run_executes_paired_modes_shares_source_search_and_resume_adds_no_calls) ... ok\n\n----------------------------------------------------------------------\nRan 22 tests in 1.693s\n\nOK\n"
+    },
+    {
+      "command": [
+        "G:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "pipeline_v2.experiments.context_manager_v2.tests.test_dual_search",
+        "-v"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_case_without_passage_uses_bounded_local_fallback_or_is_reported_missing (pipeline_v2.experiments.context_manager_v2.tests.test_dual_search.DualSearchTests.test_case_without_passage_uses_bounded_local_fallback_or_is_reported_missing) ... ok\ntest_identical_issue_and_exact_query_reuses_one_branch (pipeline_v2.experiments.context_manager_v2.tests.test_dual_search.DualSearchTests.test_identical_issue_and_exact_query_reuses_one_branch) ... ok\ntest_rejects_changed_query_source_and_bad_reranker_response (pipeline_v2.experiments.context_manager_v2.tests.test_dual_search.DualSearchTests.test_rejects_changed_query_source_and_bad_reranker_response) ... ok\ntest_rerank_limit_is_passage_level_and_keeps_interleaved_cases (pipeline_v2.experiments.context_manager_v2.tests.test_dual_search.DualSearchTests.test_rerank_limit_is_passage_level_and_keeps_interleaved_cases) ... ok\ntest_runs_issue_and_exact_raw_span_through_independent_hybrid_branches (pipeline_v2.experiments.context_manager_v2.tests.test_dual_search.DualSearchTests.test_runs_issue_and_exact_raw_span_through_independent_hybrid_branches) ... ok\ntest_same_source_passage_found_in_both_branches_is_reranked_once_with_both_origins (pipeline_v2.experiments.context_manager_v2.tests.test_dual_search.DualSearchTests.test_same_source_passage_found_in_both_branches_is_reranked_once_with_both_origins) ... ok\ntest_source_bound_reranker_receives_the_same_locked_query_as_retrieval (pipeline_v2.experiments.context_manager_v2.tests.test_dual_search.DualSearchTests.test_source_bound_reranker_receives_the_same_locked_query_as_retrieval) ... ok\ntest_source_bound_tampered_support_is_rejected_before_retrieval_or_rerank (pipeline_v2.experiments.context_manager_v2.tests.test_dual_search.DualSearchTests.test_source_bound_tampered_support_is_rejected_before_retrieval_or_rerank) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.007s\n\nOK\n"
+    }
+  ],
+  "preflight": {
+    "run_dir": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-no-review-021095-final-20261125",
+    "query_case": "021095.txt",
+    "closure_id": "survey-closure-791c133d9bc5631e7ff12142",
+    "closure_seq": 557,
+    "permits": 58,
+    "source_sha256": "a2d761afdaad90294cd8cc595dee8c3d2229902c8b0b0570beea04b6be2da3bf",
+    "code_plan_source_tokenizer_frozen_checks": "PASS",
+    "historical_survey_snapshot_unchanged": true,
+    "rewrite_input_tokens_min": 112,
+    "rewrite_input_tokens_max": 249,
+    "provider_admissions": 0,
+    "files": {
+      "plan.json": "5b0e35d1319674d0ce8a6a47d720cabfd88774ef75b318d2ede7428b684c28a2",
+      "plan.sha256.json": "0194d1c02bc553818d6e53f243d14b8cdfc630f199853908086c4f6a0e6577a8",
+      "survey.json": "06f8087926497aa99f821c73ad5c969fbe83b1a49bd232454b47684ad8d8f0a7"
+    }
+  },
+  "survey_usage_shared_historical": {
+    "failed_replies": 6,
+    "first_admission_to_closure_seconds": 4019.021147,
+    "known_input_tokens": 794926,
+    "known_output_tokens": 27818,
+    "known_provider_latency_ms": 3498504.2193479985,
+    "observed_transport_elapsed_ms": 3900056.920699995,
+    "replies": 142,
+    "requests": 142,
+    "unknown_input_token_replies": 0,
+    "unknown_output_token_replies": 0
+  },
+  "binding": {
+    "cm4": {
+      "pipeline_v2/agent_harness/adaptive_policy.py": "abd7a3fae3e4e7d667a619a09d1ff0942c5a213e74aeb678373f9d823a66ec1a",
+      "pipeline_v2/agent_harness/assessment.py": "49d9e906de38719e6fe9f3759ccf75ecdae1e3ed31ba5dfb1a90750d2bc31036",
+      "pipeline_v2/agent_harness/contracts.py": "7768fe9e9676cb0daec7f512d20b111d927c24c1d207dee727c7ffedf5e3e2d0",
+      "pipeline_v2/agent_harness/evidence.py": "37053a2dcc2da25b2a9d5444ab3e062ba2c0d3949003d1491324aee4d086c2b2",
+      "pipeline_v2/agent_harness/harness.py": "4f461d51ee2bf24269f36ccc18f5e585215df76f5c0c8575c688365b10cd7ff6",
+      "pipeline_v2/agent_harness/ledger.py": "d131f1aa9e5263366f6942f0d2e42859df0a1fb661add5844580d34943a42f5c",
+      "pipeline_v2/agent_harness/modal_qwen.py": "b1581996b1d3b7f01f7554ea2e33aa654e7c19152a10994b00aa8af8413a421d",
+      "pipeline_v2/agent_harness/schema.py": "2b4dca1666442e713a0d23611b9c1d6fe20fe061609408bde7153364308c305c",
+      "pipeline_v2/agent_harness/selection.py": "2aaeb23b26a0952b9dbef97175e533a4bc0846d353166909560bc4e8d4c3e538",
+      "pipeline_v2/deployments/modal_cm4_reranker/app.py": "8111b19cda055b7a441f18922bf0fac7eb2e23a2c02eeb9d444c079161b086c3",
+      "pipeline_v2/deployments/modal_qwen36_27b/app.py": "fa077fffbe22bd1e551412180ebd50f3b420b0b7177104857cf303bebfb9fe51",
+      "pipeline_v2/experiments/context_manager_v1/core.py": "da73549cf0a244823763667e9749397c4320745456b7103efd817f54be11f339",
+      "pipeline_v2/experiments/context_manager_v2/anchor_quote.py": "50ec94af11ece52ab4e337d6260d40e984b6a998e0a5e29b8f388f085beccb11",
+      "pipeline_v2/experiments/context_manager_v2/assessment_options.py": "1104383cd253b13d33ad4c5b47a6e50eff7aadc97240e3d7c598f622808d759e",
+      "pipeline_v2/experiments/context_manager_v2/candidate_navigation.py": "b210f80f401d0f5c1e0672b9f095c77c9a9d240915e013c88a9cf3250eee77c5",
+      "pipeline_v2/experiments/context_manager_v2/catalog_descriptor.py": "fc0254cd6273eb6dba37dadbfa8ba9c729f3fceda536a131c0847c2c3d813b21",
+      "pipeline_v2/experiments/context_manager_v2/citation_lookup.py": "44de05d7c623eb0e745a11ac2cd2b0854a64d3992a44260e9c597347cd0bbaa9",
+      "pipeline_v2/experiments/context_manager_v2/dual_search.py": "b666050bbf41fb9fb6b7471d1a64b5e3498fecad0fbf2740aa97c0356b7462fb",
+      "pipeline_v2/experiments/context_manager_v2/engine.py": "bd43748cac0edd955a9b3cb9dbc1eb6738698d138c52c7592ad29af00e56adcd",
+      "pipeline_v2/experiments/context_manager_v2/evidence.py": "c1afedaddb9a689c57f7c448629e8e15373bd8dfe4d8e200635aaf7703ba4ecb",
+      "pipeline_v2/experiments/context_manager_v2/live.py": "60a4b8fa659269e540372abea4ce0f9b8999b73c4b3eb85ee7b7f030120a5bad",
+      "pipeline_v2/experiments/context_manager_v2/model_view.py": "f62a26e3e1afc05eab3c9763d5515a43b1f55ae13a963754c5b70b001b9fec1d",
+      "pipeline_v2/experiments/context_manager_v2/passage_review.py": "e6440ccde30664338de2a416379cf345fab09f3dc050891c41bb52a2f51a844b",
+      "pipeline_v2/experiments/context_manager_v2/payload_planning.py": "7c3fdcae8717f0b1d6ca2e21505114d2742fbcaa482a8e933d925ce1d55ff61a",
+      "pipeline_v2/experiments/context_manager_v2/prompt_profiles.py": "f1c53d75a9d7674d173eeb084c918e59da428e101b9c9b926ac4bfd88530075b",
+      "pipeline_v2/experiments/context_manager_v2/query_options.py": "fc3f9620fb93a13d1e26460d72589cac298de6061a161578ee8641a11a3c439d",
+      "pipeline_v2/experiments/context_manager_v2/query_review.py": "777897e1a4e4c480232891a15f698d3af0e034b08956c1e4530dc5dbe6fde7d9",
+      "pipeline_v2/experiments/context_manager_v2/read_options.py": "68d1b41ad0e2f5603c240a5ad4a937c4b94a5a5cd67fbe5ff14f855294ec7866",
+      "pipeline_v2/experiments/context_manager_v2/reranker_modal.py": "7522154b6d0e76dbcc44c726f14c1101bf32489924ce12dd0ebd468d0aebe3f7",
+      "pipeline_v2/experiments/context_manager_v2/reranker_protocol.py": "1e33a3f68ca764a2da736862ba291dede1643d5750b8103b9146e0458afa9a28",
+      "pipeline_v2/experiments/context_manager_v2/runtime_snapshot.py": "5ee9b9a806e0cf56565fa2b0cd632217e0d791c6cddfed9b9f7a2b9ed0876c2f",
+      "pipeline_v2/experiments/context_manager_v2/source_gate.py": "fa2cd5e32f33fc9eae8b4de0b2e0adb1576552525c71675369f2e1eecfb41b89",
+      "pipeline_v2/experiments/context_manager_v2/survey_budget.py": "942b4a4de3fd4cab36881b3d4b1c621c226bda521539bd72245d0a715bd4d2a2",
+      "pipeline_v2/experiments/context_manager_v2/survey_policy.py": "96213cd97d57026d89c28061d50d9378ffb405010c1c3d0af151d1a62cf97f2b",
+      "pipeline_v2/experiments/context_manager_v2/tool_repair.py": "0b54da580a27fa8b421c9e1983d77d452d460fca1f4d57ad4357b559bde97749",
+      "pipeline_v2/experiments/uncapped_probe/policy.py": "96693fbe316d5cd01b15a8c8835adf3b68cf9ec639f997c3896ec9fc5f1c65d9",
+      "pipeline_v2/experiments/uncapped_probe/replay_payload.py": "29b890b5dc17a481448249cbde71079ededb5a0998f4c785b3d587deff1fe75a",
+      "pipeline_v2/experiments/uncapped_probe/runner.py": "d984ce3551c23714d8944868e77936f46c92add1c68168062890433b4005d2e1",
+      "pipeline_v2/m4.py": "6e1552d78581801e86481b6f0fa60aa4c484d5d04e5bbbb8bfbcedb21a32a663",
+      "pipeline_v2/m6.py": "aa910bc4a13f21b7e6e5b9ba8e76c8915c30d4bf5f07d8b76508e718cdbd3a0e",
+      "pipeline_v2/m6_hybrid.py": "f3b6209de8c1d82c1e7a9d2c445e273f05e5e6a56489bb5d604cdf60b10d6720",
+      "pipeline_v2/m6_live.py": "adcaa460b7cac9bd4005c8eaa0ab51d2b98d458f539ff1ecbda4785a6b39f135",
+      "pipeline_v2/query_navigation.py": "e9878e70cc69cc9a91a2a59521c89f785e2c654826b6354c1c6aebc362c3ba63",
+      "pipeline_v2/retrieval_diagnostics.py": "2661026f0bcd42100d45f6a6f0fa82528a701eccdd9487552f612f9138315795",
+      "pipeline_v2/runtime_timing.py": "9cfb651cc8283f0849daf975309328084a50dcfc64d41a2476d74e005f7809e6"
+    },
+    "experiment": {
+      "__init__.py": "bbe2388bd47b629c8e60486cededb928ed4c3e4501b33324607ed50962cca7cb",
+      "core.py": "c67dd1067ab12845059a8a551ccef44acf2612603c38b39970cb09720ad152bf",
+      "durable.py": "6d4e51472ada249dfb9ed8e6a1513490602fedde654abc7aba9efa287cdb7891",
+      "live.py": "2fc6cc8cff1dd2b198967b2991c4e4030fdd2e31eff973b22ac29b1998fa9b78"
+    },
+    "hybrid": {
+      "channel_budget": 100,
+      "default_output_cap": 20,
+      "dense_cap": 4096,
+      "dense_http_connect_timeout_seconds": 10,
+      "dense_http_read_timeout_seconds": null,
+      "dense_server_timeout_seconds": 86400,
+      "files": {
+        "pipeline_v2/configs/qwen3_embedding_4b_tokenizer.lock.json": "2ce6b78aefd3415e1a06ab1fc5fe3e88b3a565e175227b7ee055054db3382dd8",
+        "pipeline_v2/full_search/hybrid.py": "d2fa15b3af68293b693b3762034b5e13c7fd452e573021cfc0d84294b7a9f648",
+        "pipeline_v2/m6_hybrid.py": "f3b6209de8c1d82c1e7a9d2c445e273f05e5e6a56489bb5d604cdf60b10d6720",
+        "pipeline_v2/optimization_v2/runtime.py": "e24ff55f76e2529cdc5dacbf5cc1f26b2cc461f35f78101da91e779e4a9cd64e",
+        "pipeline_v2/retrieval_diagnostics.py": "2661026f0bcd42100d45f6a6f0fa82528a701eccdd9487552f612f9138315795",
+        "pipeline_v2/sparse_bm25/index.py": "0b6ad4035ade3f0604cb7f1187d6cd839aec858e0122d0dbb5a2954ced9f18c8"
+      },
+      "output_cap": 50,
+      "policy": "m3-full-hybrid-exact-rrf-v1",
+      "rrf_k": 60,
+      "version": "m6-live-hybrid-v3"
+    }
+  },
+  "scope": "Local snapshot/tokenizer checks and fixture providers only; no real inference/deployment or COLIEE score. Gold used only in temporary evaluator fixtures.",
+  "earlier_attempts": [
+    "Initial rewrite fixture assertions used a nonexistent nested path; corrected test paths.",
+    "Initial evaluator fixture omitted new open_ref field; corrected fixture encoding.",
+    "Intermediate preflight accepted58, then rejected after code drift; preserved and replaced by fresh final namespace."
+  ]
+}

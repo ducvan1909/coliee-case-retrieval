@@ -1,0 +1,387 @@
+{
+  "all_evidence_unchanged": true,
+  "blockers_for_resume": [
+    "Original ledger is terminal failure at1190; never delete/filter unknown1189 or stop1190.",
+    "Raw call300 is now bound and validates offline, but must be reconciled by an explicit append-only event in a new audited child before dispatch.",
+    "The16newcache results and32helper journal receipts must migrate byte-exact with historical runtime bindings and global budgets; never recompute.",
+    "Owner/native/successor grants require an explicit preemption recovery lineage, not the old before-provider release helper."
+  ],
+  "checkpoint_generation_reverified": true,
+  "costs": {
+    "campaign_known_floor_before_reconciliation": {
+      "input_tokens": 2295543,
+      "output_tokens": 47802
+    },
+    "charged_controller_slots_campaign": 371,
+    "new_known_controller": {
+      "input_tokens": 334817,
+      "output_tokens": 6197
+    },
+    "projection_only_after_reconciled_raw_before_dispatch": {
+      "actions_before_any_dispatch": 294,
+      "campaign_known_floor": {
+        "input_tokens": 2301944,
+        "output_tokens": 47953
+      },
+      "charged_input_tokens": 1379288,
+      "charged_output_tokens": 33748,
+      "committed": false,
+      "remaining_total_tokens_before_action": 10663428,
+      "reported_input_tokens": 1379288,
+      "reported_output_tokens": 33748,
+      "unknown_controller_receipts": 0
+    },
+    "remaining_controller_before_reconciliation": {
+      "actions": 1030,
+      "input_tokens": 9448461,
+      "requests": 1029,
+      "total_tokens": 10662555
+    }
+  },
+  "dispatch_performed": false,
+  "events": {
+    "canonical_prefix_sha256": "163823de4569abcdd4fb02c05881b8ee935235802480f29aacde9661bd35ce8a",
+    "citation_summary": {
+      "citation_contract": "citation_v1",
+      "citation_decisions": 100,
+      "prediction": [
+        "004268.txt"
+      ],
+      "unresolved_citation_decisions": 89
+    },
+    "count": 1190,
+    "current_context_sha256": "f18563d1ea30f182603079e352466189a3e1d4a85ce8a46c6667d457fe551b1e",
+    "max_seq": 1190,
+    "sha256": "4ad9bc69b2ec8afb5fc522fd2cf006f22eb239e27895027f0b9770aed97b662b",
+    "terminal": {
+      "approved_source_need_ids": [
+        "gate-35631fd644567d2993ffe86e",
+        "gate-3d919760010852695b92a520",
+        "gate-44899b294c41e0cd40781aa5",
+        "gate-587c6759517557aba567219b",
+        "gate-73ad83eea736a6b46d81bfcd",
+        "gate-80cb6b9bc1f14b77f7d372eb",
+        "gate-92abd7cc3661867877240315",
+        "gate-9415a20ba3f581a77fe8167b",
+        "gate-9a7c9617ae62f53772c80828",
+        "gate-a9ba171d9c0a4768ef91b462",
+        "gate-ad21008f9972881dd67ab227",
+        "gate-b545d72d016d335ed5017534",
+        "gate-bb49ccaa8021a56b7c96cd44",
+        "gate-d03839a18399bbb25dc5dcdd",
+        "gate-d7c66aea013a466cf7f77a82",
+        "gate-edf37670d862035bab78ea2d",
+        "gate-f209a24a48d791a9ba2db0dd"
+      ],
+      "citation_contract": "citation_v1",
+      "citation_decisions": 100,
+      "fallback": false,
+      "fallback_unavailable": true,
+      "prediction": [
+        "004268.txt"
+      ],
+      "prediction_assessment_ids": [],
+      "selection_status": "pending_selection",
+      "source_survey": {
+        "completion": "survey-closure-1b3872f8821f4d5b428fec51",
+        "coverage": {
+          "assessed_bytes": 21403,
+          "exposed_bytes": 21403,
+          "scope": "full",
+          "skipped_unassessed_bytes": 0,
+          "source_hash": "08c6f76c2686603667857d7519c2291dde5571f74455b0f33c5e841360fc136b",
+          "total_bytes": 21403,
+          "unassessed_bytes": 0,
+          "unassessed_spans": []
+        },
+        "label": "RETRIEVAL PHASE",
+        "phase": "retrieval",
+        "policy": "model_controlled_v1",
+        "survey_completed_by_model": true,
+        "survey_completion_count": 1,
+        "survey_revision": 49,
+        "survey_scope": "full"
+      },
+      "stop_detail": "transport_unknown",
+      "stop_reason": "failure",
+      "survey_scope": "full",
+      "unresolved_citation_decisions": 89,
+      "unresolved_search_query_count": 12,
+      "unresolved_search_query_ids": [
+        "ccc4fa1f21633e19760f2a8628069c1f6ba7f0fb09146073852991e946e6f8ae",
+        "d331f010ac6d05fb9cf7d3a649db1ca21cd7663c41716f8fdaf255480e677dee",
+        "bc4a04343e8460bb7e31ebc2514c88c4b69d38e1550a36f4f12a52b27680b116",
+        "11b1b1f97414401753ad12685cb20664fc43dc911abcc3db5d6c587b11b754fb",
+        "a6ef306b004d92b396484b0273640a47d4a65d3afbd4b0baf5dc1ca0d4d52215",
+        "d0d2b600c5cf310c09fd1ab478bc474f4972f158c7c91f0ae620078a5cfa7576",
+        "13f4cdf3320d86aae6509ac5eb27b93a8b13d4c34c74f62fee1eb3b2279a7e77",
+        "9f8d249557a176da866810acd0268cd65a2aac089979673f34b5dab7ab1d07cb",
+        "a8f3dcecfa66c6f3f7824873f8de47cb29e19af9128752dacc583c5b57d8d15b",
+        "e6bb86cdd8e68c9d954c89351b1070a865143a8970dd68992e11bf0005374b05",
+        "230afea950e0996b01a577260b69a117af7491f3933451719d6364b6816e6851",
+        "f237192372cde368d0b3782dbc659bcde89b1b0ca747d3c25e51d8951193720e"
+      ],
+      "unresolved_source_need_ids": []
+    },
+    "usage": {
+      "actions": 294,
+      "admitted_input_tokens": 1379288,
+      "charged_input_tokens": 1379288,
+      "charged_output_tokens": 34621,
+      "observed_tool_elapsed_ms": 6005895.63231298,
+      "observed_transport_elapsed_ms": 7860623.347789061,
+      "repeated_source_refs": 183,
+      "reported_input_tokens": 1372887,
+      "reported_output_tokens": 33597,
+      "reported_provider_latency_ms": 4078369.254599999,
+      "requests": 300,
+      "retries": 0,
+      "tool_calls": 13,
+      "unknown_input_token_requests": 1,
+      "unknown_output_token_requests": 1,
+      "unknown_provider_latency_requests": 1,
+      "unknown_receipts": 1,
+      "unknown_tool_elapsed_calls": 1,
+      "unknown_transport_elapsed_requests": 0
+    }
+  },
+  "generation": {
+    "bytes": 302576874,
+    "conventional_seals_verified": 514,
+    "extra": [],
+    "files": 1492,
+    "generation": 377,
+    "mismatches": [],
+    "missing": [],
+    "sha256": "ce6b295feebe7e02994ac22ae7a132a12d76943f0c9c439675ff59331c7517c0"
+  },
+  "helpers": {
+    "components": {
+      "embedding": {
+        "completed": 16,
+        "invalid_calls": 0,
+        "known_input_tokens": 1497,
+        "known_output_tokens": 0,
+        "logical_items": 16,
+        "physical_requests": 16,
+        "provider_seconds": 1.2226545299999945,
+        "reserved_input_tokens": 1497,
+        "reserved_pair_tokens": 0,
+        "unknown_calls": 0,
+        "unknown_input_calls": 0,
+        "unknown_output_calls": 0,
+        "unknown_provider_time_calls": 0
+      },
+      "reranker": {
+        "completed": 16,
+        "invalid_calls": 0,
+        "known_input_tokens": 321803,
+        "known_output_tokens": 0,
+        "logical_items": 16,
+        "physical_requests": 16,
+        "provider_seconds": 22.662716224999997,
+        "reserved_input_tokens": 0,
+        "reserved_pair_tokens": 8372224,
+        "unknown_calls": 0,
+        "unknown_input_calls": 0,
+        "unknown_output_calls": 0,
+        "unknown_provider_time_calls": 0
+      }
+    },
+    "correction_to_ag_narrative": "Genuine377 receipt matching: newwave3 consumed/13 pending; legacygw3 1 consumed/3 pending, not legacy4/new0.",
+    "journal_admissions": 32,
+    "legacy_gw3_reconciliation": {
+      "ambiguous_receipt_matches": [],
+      "consumed_from_matching_native_receipts": 1,
+      "limits": "Not-yet-consumed is not necessarily wasted; final unused cost requires terminal/revision accounting.",
+      "materialized": 4,
+      "materialized_not_yet_consumed": 3
+    },
+    "limits": {
+      "embedding": {
+        "max_input_tokens": 261360,
+        "max_logical_items": 23,
+        "max_requests": 23
+      },
+      "reranker": {
+        "max_logical_items": 24,
+        "max_requests": 24,
+        "max_reserved_tokens": 74842112
+      }
+    },
+    "remaining": {
+      "embedding_input_tokens": 259863,
+      "embedding_requests": 7,
+      "reranker_requests": 8,
+      "reranker_reserved_tokens": 66469888
+    },
+    "waves": [
+      {
+        "elapsed_seconds": 2284.1632227339996,
+        "items": 16,
+        "materialized_result_hashes": {
+          "0382d50ae4322d958a5a507841033d8db1593c9a656346b6906e3fd8856ad866": "58ccab75011e227ce38aaa9a284f07b595072868e93271e9b6cf3937a8e9e791",
+          "0e575ea0d5bf2c771ac8ba44d4cb6afd5edd15c5a1df85a817ca46fce47b4a82": "96488a3c10e1ddca3a109de5904b3104d01c925933a5145296f8f65822814569",
+          "0ea35d4013d43112618d9c132cdbc83d99b5303e104b5300566af16f71ba3840": "92b99360a9cefa489e91b027de611f5682e6c8378d9075aea188ee554326f4b8",
+          "11ee6522148b10b303b1e8ed0311c7e6e27ddb6e5a4f7dcc9a9f524db03a7110": "f5eeabb0cb31aa818b045da80ddf2e6567b1bee56f71c2f0b927c7fd955c5b3f",
+          "1b2d3794ecb238f82d62ab2e7aa7df113b04df38e5658dde880c8e0b31d04f24": "5958c28278089b5a0ec3db68c9f4cfbd26fc0db4147df37cb46dcbd4479d894d",
+          "2f4880e5a3a9388b32ca79eee18700b4e54c22c3f64d34c95eebdf985434ee00": "7db9677e626587d8983db87703adce1e23f475c79de72061d06a830c7708cd1b",
+          "32bb9a6fba79f713fa4c2cf8a761172781d1292171257c3890b2012fb697fd74": "85f61559d479d217543b62cba154deaae5a97bb460be752837013790a9defa2e",
+          "8dce2517ab9daf2c959b69c3270aaa1035714fd84e0b880c3d5f88dd7303d831": "381cfecd43ab4fc530b1dc18d087d3bc56d24486e0ae702303228007205821cc",
+          "956d6b5553e32a43b25d2c9e10e648dfb0da03d54b14fdbe139776080da81e51": "4e6d49c3b2a2fd9377ad81ed91630296e7675acb8c4f2448f5d3188945af497f",
+          "bd96474b90021a95c55a42766a861e24dcfe1b9605c79c3cc557929296d6e0e2": "0c652db730bd5bb211e1281466055c95542c11284f9c34a74ceadf9f5294ddc0",
+          "c2f752922a608c4bcf344aaf8d93d61854be869110c6a18728cce0aba8370c2f": "ef00564d39d38875916148901276f9118381abc1c34d9273ccd2ebc772e6789c",
+          "cae57d0c8e2744161ea7cdae16f1d59e2ca0c8315f2321d50d358509dff6f7bf": "115222611e9af124520aef0036b08dedce448a42640b42015c30f6b89310623f",
+          "de7eaa606b3377df5b424c71e59503de635ab497659456e7e137f55a48caee87": "b0637fb88fb7937a0e3c294adbd0e4a37489cb6a9d1eeddd9e123820ca001361",
+          "e5b6f3da8e8aa63b62d8a901a17b254d5f40b3700cca348483d50f37c1e6c93c": "8cae8b9481a53a7dc87d98e00cb6905ec055b37ccf32a72850a103aa4e24025f",
+          "eb4c614b4bd2ae6b4c6f4f7b9f0bdae519e9855ac4c68f2715e3fc7e7f83a064": "ed594d24802cf39efb4920cd12280944eff53caf162c24839ddc06ac379a181d",
+          "f117e029a5513b72481e623bc5d675f7472037b60efaa1c2dc3a85c2abbff489": "b533bfea226db740eceaa88bf209af9ed52579e842d2942b08371c348f2d17ed"
+        },
+        "plan_sha256": "6b7c799ba929c025773c9021b414037864b25c90477c182b9a4570415d3c568b",
+        "reconciliation": {
+          "ambiguous_receipt_matches": [],
+          "consumed_from_matching_native_receipts": 3,
+          "limits": "Not-yet-consumed is not necessarily wasted; final unused cost requires terminal/revision accounting.",
+          "materialized": 16,
+          "materialized_not_yet_consumed": 13
+        },
+        "timing": {
+          "dense_cpu_seconds": 32.11229732799984,
+          "embedding_wave_with_lexical_seconds": 1709.406803242,
+          "reranker_wave_seconds": 542.5732617239998
+        }
+      }
+    ]
+  },
+  "last_raw_binding": {
+    "action_executed_in_ledger": false,
+    "call_id": "fc-01M8MB3VT4B96TA1X6JNY0T9SQ",
+    "candidate_id": "023642.txt",
+    "canonical_action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "980c5587f1781a5a4ba876f59339d84ba933539e6365675ad1e9ed0b704d812c"
+        ],
+        "b_refs": [
+          "4f8d73e0f879462044ea6cb1a988b60a52d9086282987e6dfad985a409e2b7cd",
+          "b25a87c6e8940b6db24151ac041e7bfc1935ab69a8f4b7fb669c5616b6963a3a"
+        ],
+        "citation_relation": "unresolved",
+        "identity_refs": [
+          "4f8d73e0f879462044ea6cb1a988b60a52d9086282987e6dfad985a409e2b7cd"
+        ],
+        "reason": "A's excerpt [26] derives a rule from 'these decisions' but does not name the source. B (Hughes, J.) discusses H&C factors in [20] and [26], but the text in B does not match A's specific phrasing, nor does A explicitly cite B. The link is un"
+      }
+    },
+    "effect_attempt_sha256": "e3ad0f90bdbcfb55797dcd639c560b75a2707376fc0af16374a2c375f707d295",
+    "hypothetical_received_projection_only": true,
+    "hypothetical_validated_decision": {
+      "a_refs": [
+        "980c5587f1781a5a4ba876f59339d84ba933539e6365675ad1e9ed0b704d812c"
+      ],
+      "b_refs": [
+        "4f8d73e0f879462044ea6cb1a988b60a52d9086282987e6dfad985a409e2b7cd",
+        "b25a87c6e8940b6db24151ac041e7bfc1935ab69a8f4b7fb669c5616b6963a3a"
+      ],
+      "candidate_id": "023642.txt",
+      "citation_relation": "unresolved",
+      "contract_version": "citation_v1",
+      "decision": "not_select",
+      "disposition": "unresolved",
+      "hypothesis_id": "citation-target-8671413fb6bd4efda7b3ecac",
+      "identity_packet_id": "a560716ee9d6e4789e49595bd00d30c276b75685bb094726d18f0297ba47f9a6",
+      "identity_refs": [
+        "4f8d73e0f879462044ea6cb1a988b60a52d9086282987e6dfad985a409e2b7cd"
+      ],
+      "need_id": "need-28f767e82d1431a1443aee3d",
+      "origin_need_id": "need-28f767e82d1431a1443aee3d",
+      "query_id": "f237192372cde368d0b3782dbc659bcde89b1b0ca747d3c25e51d8951193720e",
+      "reason": "A's excerpt [26] derives a rule from 'these decisions' but does not name the source. B (Hughes, J.) discusses H&C factors in [20] and [26], but the text in B does not match A's specific phrasing, nor does A explicitly cite B. The link is un",
+      "revision": "e671ccc9c45dfdcfa56ac62b1f9b7ce54a93c5c927dd685fad8442df8b658c61",
+      "scope": {
+        "source_hash": "08c6f76c2686603667857d7519c2291dde5571f74455b0f33c5e841360fc136b",
+        "spans": [
+          [
+            16080,
+            16287
+          ]
+        ]
+      },
+      "status": "final",
+      "target_status": "unbound"
+    },
+    "input_tokens": 6401,
+    "manifest_fingerprint": "3bb905c7a5c702a081059dae9e6b0c6089fa60678f42dfb72143b2bf732c778c",
+    "manifest_sha256": "3bb905c7a5c702a081059dae9e6b0c6089fa60678f42dfb72143b2bf732c778c",
+    "manifest_vs_durable_context_differences": [
+      "pair_progress"
+    ],
+    "need_id": "need-28f767e82d1431a1443aee3d",
+    "output_tokens": 151,
+    "payload_sha256": "be7d852be5eea8ba7d9a6e2cf16a2f62c6d13fecd6ed296c6a384b0d535a2e78",
+    "provider_generate_wall_seconds": 18.97844222899994,
+    "query_id": "f237192372cde368d0b3782dbc659bcde89b1b0ca747d3c25e51d8951193720e",
+    "raw_sha256": "a8245ee2f5c27ca2dec2c5eecb6e1f06c48bf7c01d15e402fba224caa76a78e8",
+    "reason_characters": 240,
+    "reason_text_changed": false,
+    "refs": {
+      "4f8d73e0f879462044ea6cb1a988b60a52d9086282987e6dfad985a409e2b7cd": {
+        "case_id": "023642.txt",
+        "source_hash": "8c6370dbd31f3a2542a3c5ed9efa58e8bf45447134d7bdc62b3499e9f13ca52a",
+        "span_bytes": [
+          0,
+          900
+        ],
+        "text_sha256": "bf5bf4d400de1c9d218f03d9d73469d87d976544ea26595660a03085ee420de6"
+      },
+      "980c5587f1781a5a4ba876f59339d84ba933539e6365675ad1e9ed0b704d812c": {
+        "case_id": "065831.txt",
+        "source_hash": "08c6f76c2686603667857d7519c2291dde5571f74455b0f33c5e841360fc136b",
+        "span_bytes": [
+          16080,
+          16287
+        ],
+        "text_sha256": "4ef406348b2254c70a3622c2d3de8e49bbd752eb4e2fa885594f91c02ada4d0e"
+      },
+      "b25a87c6e8940b6db24151ac041e7bfc1935ab69a8f4b7fb669c5616b6963a3a": {
+        "case_id": "023642.txt",
+        "source_hash": "8c6370dbd31f3a2542a3c5ed9efa58e8bf45447134d7bdc62b3499e9f13ca52a",
+        "span_bytes": [
+          12707,
+          14689
+        ],
+        "text_sha256": "dee1874973b96ba03b2f8c8950f99e5d9da4789c3c7f93538be0682275001976"
+      }
+    },
+    "rendered_prompt_sha256": "8b65f1e2fc7b3365078cc8520ded6993ffec699b74eee360e0ed57185fab5e2a",
+    "request_id": "ca87bd951d5ca6d700ac778c0ce2d67f9a3f70085615f1890ff21fa475b3c4e1",
+    "schema_sha256": "352f56f959643bc6dd0e4fe9bbefead56ac3bde4af415e4c2827185ecf8edce8",
+    "source_final_is_not_cleared": true,
+    "status": "PASS_BOUND_RAW_AND_OFFLINE_ACTION_VALIDATION_NOT_DISPATCHED",
+    "token_truncation_proven": false,
+    "unknown_receipt_and_terminal_failure_preserved": true,
+    "wire_action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "r43dd768c17"
+        ],
+        "b_refs": [
+          "r2ead7ec6e3",
+          "r2ae02a2a72"
+        ],
+        "citation_relation": "unresolved",
+        "identity_refs": [
+          "r2ead7ec6e3"
+        ],
+        "reason": "A's excerpt [26] derives a rule from 'these decisions' but does not name the source. B (Hughes, J.) discusses H&C factors in [20] and [26], but the text in B does not match A's specific phrasing, nor does A explicitly cite B. The link is un"
+      }
+    }
+  },
+  "model_inference_calls": 0,
+  "production_changed": false,
+  "remote_calls": 0,
+  "semantics_quality_assessed": false,
+  "status": "PASS_GEN377_INTEGRITY_AND_RAW_RECONCILIATION_AUDIT_NOT_DISPATCHED"
+}

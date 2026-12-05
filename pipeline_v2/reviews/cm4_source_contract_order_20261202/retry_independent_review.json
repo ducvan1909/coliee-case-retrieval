@@ -1,0 +1,29 @@
+{
+  "status": "NO_CONFIRMED_P1_P2_IN_REVIEWED_SCOPE",
+  "reviewer": "/root/review_approved_continuation",
+  "role": "tester_advanced",
+  "evidence_type": "Main transcription of independent read-only review and test results",
+  "bundle_id": "6920525583f690949cdc44a9",
+  "tests": {
+    "retry_tests": 7,
+    "result": "PASS",
+    "elapsed_seconds": 6.572,
+    "extra_ephemeral_case": "A second manifest/call/input after the initial retry grant was rejected; the original fence remained unchanged."
+  },
+  "verified": [
+    "Sealed service/restart/app/handoff code pins match the working tree",
+    "Paid source contract and 1014/5/6 caps unchanged",
+    "All five source and two failed predecessor grants retained",
+    "Terminal predecessor and complete trusted taskchain checked before provider",
+    "Target path absence checked before and after the initial atomic retry claim",
+    "Authenticated same-input restart may restore the retry checkpoint",
+    "Fixed once fence prevents another retry by changing bundle or invocation",
+    "Ready and outer result carry predecessor retry lineage"
+  ],
+  "predecessor_attestation_sha256": "3179167a90eb937849273bf48c71999ff1c08d5289a1927b81945315e82f5e26",
+  "limitations": [
+    "Reviewer made no Modal RPC, deployment or inference calls",
+    "Remote preflight and final actual-worker gate are separate Main artifacts",
+    "Does not establish cloud preemption execution or semantic COLIEE quality"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "model_pin": {
+    "model": "Qwen/Qwen3.6-27B-FP8",
+    "revision": "a56219b8202864dc6d3e565be5ff1eea01f54cb4",
+    "vllm_version": "0.19.1"
+  },
+  "retrieval_pin": {
+    "policy": "Same candidate universe/model/chunk/reranker/search knobs across arms; proposed pending approval",
+    "expected_snapshot": {
+      "collection": "coliee_m3_full_ef2f4d6950a5b9fd",
+      "embedding_fingerprint": "9105955758bda2eba37350535866f9b217e1b9650b1a3f081496a7c4a9965c49",
+      "full_manifest_sha256": "7bdf2bb5dda4b324147f5332f4c4a0ed95b15a953b2d3c40fe9f184ca74d45b0",
+      "sparse_manifest_sha256": "d273aa5272ebd240628f63bcaea941bf13d1cdbf1f66bec33fc31e4f2feac2b5"
+    },
+    "adaptive_config": {
+      "audit_untriggered": 0,
+      "channel": "hybrid",
+      "max_reviews": 0,
+      "no_progress_actions": 1152921504606846976,
+      "read_limit": 2,
+      "search_limit": 50
+    },
+    "reranker": {
+      "app": "coliee-cm4-qwen3-reranker-l4",
+      "model": "Qwen/Qwen3-Reranker-0.6B",
+      "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "function_id": "fu-iyM7JdEhLXeZ7H2d7LqDN9",
+      "deployment_live_verified": false
+    }
+  },
+  "budget_policy": {
+    "max_jobs": null,
+    "max_input_tokens": null,
+    "max_output_tokens": null,
+    "max_latency_ms": null
+  },
+  "native_settings_template": {
+    "adaptive_config": {
+      "audit_untriggered": 0,
+      "channel": "hybrid",
+      "max_reviews": 0,
+      "no_progress_actions": 1152921504606846976,
+      "read_limit": 2,
+      "search_limit": 50
+    },
+    "byte_budget": 1024,
+    "experiment_mode": "uncapped",
+    "map_limit": 2,
+    "query_navigation": {
+      "leaf_bytes": 1024,
+      "map_max_tokens": 2400,
+      "max_children": 6,
+      "mode": "hierarchical",
+      "snippet_chars": 96
+    },
+    "tokenizer_dir": "cache/tokenizers/qwen36_27b_fp8"
+  },
+  "generation_proposal": {
+    "controller": {
+      "app": "coliee-qwen36-27b-fp8-l40s",
+      "function_id": "fu-sCh7xIUzGXV26SRHi0gRBi",
+      "model": "Qwen/Qwen3.6-27B-FP8",
+      "revision": "a56219b8202864dc6d3e565be5ff1eea01f54cb4",
+      "vllm_version": "0.19.1"
+    },
+    "input_cap": 8500,
+    "output_cap": 1024,
+    "enable_thinking": false,
+    "worker_sampling_and_budget_confirmation": "PENDING"
+  },
+  "arm_proposal": {
+    "legacy_current_snapshot": {
+      "decision_contract": "legacy_identity_v1",
+      "citation_prompt_version": "citation_v1"
+    },
+    "citation_native_v2": {
+      "decision_contract": "citation_v1",
+      "citation_prompt_version": "citation_v2"
+    }
+  },
+  "runtime_adapter": "PENDING_P2_RESULT_AND_NATIVE_V2_WIRING"
+}

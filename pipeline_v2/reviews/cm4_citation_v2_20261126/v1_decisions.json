@@ -1,0 +1,1784 @@
+[
+  {
+    "case_id": "Q01_011064",
+    "arm": "legacy_frozen",
+    "label": "insufficient_evidence",
+    "reason": "A's rule matches B's discussion of Aqua-Gem, but B does not identify itself as the source of A's rule. No identity bridge exists.",
+    "refs": {
+      "a_refs": [
+        "r7287244b7d"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "r0241b0085a"
+      ]
+    },
+    "input_tokens": 2139,
+    "output_tokens": 188,
+    "provider_latency_ms": 28839.840237999993,
+    "call_id": "fc-01M8BKRVXJ2ERSE34F2FQT4XHW",
+    "job_id": "1fb79215aea4f62fade9bcf07851a0562cbef57970144fbfecaf638f903a5d8e",
+    "review_state": "insufficient_identity_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q01_011064",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A states the rule that a court must not exercise discretion de novo unless legal error is established. B (r0241b0085a) explicitly articulates this same standard of review for prothonotary decisions, stating that a judge ought to exercise de",
+    "refs": {
+      "a_refs": [
+        "r7287244b7d"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "r0241b0085a"
+      ]
+    },
+    "input_tokens": 2377,
+    "output_tokens": 174,
+    "provider_latency_ms": 18751.285200000013,
+    "call_id": "fc-01M8BKYMVDQDD7AH0NVHAECG3G",
+    "job_id": "4bc1e430a08175ce734dfef82183c6514b9c46282fb9f320f3be1e945b3c35d0",
+    "review_state": "insufficient_identity_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q04_011064",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "The quote in A ('A further affidavit is not designed to repair answers...') appears verbatim in B (ref rf350eda533) within the reasoning of the decision identified in B's identity context.",
+    "refs": {
+      "a_refs": [
+        "r6f6b35a37e"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "rf350eda533"
+      ]
+    },
+    "input_tokens": 2232,
+    "output_tokens": 159,
+    "provider_latency_ms": 15751.41781000002,
+    "call_id": "fc-01M8BKZ8FX5376GH604XJR6H1Z",
+    "job_id": "72384f237bc67c1d1daf4ed1c75f505d224fb4a3d201a44644b61d3567af5ebc",
+    "review_state": "unresolved_identity_attribution_chain",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q04_011064",
+    "arm": "legacy_frozen",
+    "label": "insufficient_evidence",
+    "reason": "A relies on a rule quoted in B, but B attributes the rule to another decision. No evidence links A to B's specific case identity.",
+    "refs": {
+      "a_refs": [
+        "r6f6b35a37e"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "rf350eda533"
+      ]
+    },
+    "input_tokens": 1994,
+    "output_tokens": 211,
+    "provider_latency_ms": 20162.805421,
+    "call_id": "fc-01M8BKZS7Q8M9GDA1DVNJK2MSA",
+    "job_id": "5c3a70cd3e885a7a55ae1430000a2ddbb2d206f01ae63d1663f5f6dd76531405",
+    "review_state": "unresolved_identity_attribution_chain",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q04_042319",
+    "arm": "legacy_frozen",
+    "label": "same_decision",
+    "reason": "The specific phrasing in A is found in B's text. B is Spagnol's Wine v. Mondavi (2001). The quote matches B's reasoning on Rule 84(2).",
+    "refs": {
+      "a_refs": [
+        "r6f6b35a37e"
+      ],
+      "identity_refs": [
+        "rdb62a75093"
+      ],
+      "b_refs": [
+        "r4fc8fd2204"
+      ]
+    },
+    "input_tokens": 2740,
+    "output_tokens": 211,
+    "provider_latency_ms": 22789.84631100002,
+    "call_id": "fc-01M8BM1EJVBRNZEXG60CAT3XMG",
+    "job_id": "466ae5adc42cc9e14b0628889a8cfb276cfc53d290ade1621e7d54616f575ee8",
+    "review_state": "different_decision_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q04_042319",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "The quote in A ('A further affidavit is not designed to repair answers which cross-examining counsel wishes he did not get') appears verbatim in B (ref r4fc8fd2204, para 18), confirming B is the source.",
+    "refs": {
+      "a_refs": [
+        "r6f6b35a37e"
+      ],
+      "identity_refs": [
+        "rdb62a75093"
+      ],
+      "b_refs": [
+        "r4fc8fd2204"
+      ]
+    },
+    "input_tokens": 2978,
+    "output_tokens": 170,
+    "provider_latency_ms": 18308.242764999988,
+    "call_id": "fc-01M8BM266GH50K20GFDZWJXG70",
+    "job_id": "f998da077ab2f91764162156d459b1223a17d76404fd17a63f391e121d9ddbd7",
+    "review_state": "different_decision_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q07_028933",
+    "arm": "citation_v1",
+    "label": "unresolved",
+    "reason": "A references Federal Court Rules 51 and 312, which are statutory rules, not a judicial decision. B is a decision (Dawe v. Canada) that applies Rule 51 but is not the source of the rule itself.",
+    "refs": {
+      "a_refs": [
+        "r809bb07965"
+      ],
+      "identity_refs": [
+        "r40c725758e"
+      ],
+      "b_refs": []
+    },
+    "input_tokens": 2152,
+    "output_tokens": 150,
+    "provider_latency_ms": 14743.675225000005,
+    "call_id": "fc-01M8BM2SF3SW3MB0CP9K3CBVJ9",
+    "job_id": "8a72b2cc8e3378dc4f1dfdf7c03656e8f80feb025fe6808a8ffdea7ed6c1cbf6",
+    "review_state": "insufficient_identity_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q07_028933",
+    "arm": "legacy_frozen",
+    "label": "insufficient_evidence",
+    "reason": "A only cites general rules. B is a specific case (Dawe v. RCMP). No bridge links A's authority to B's specific decision.",
+    "refs": {
+      "a_refs": [
+        "r809bb07965"
+      ],
+      "identity_refs": [
+        "r40c725758e"
+      ],
+      "b_refs": [
+        "r7385fe0863"
+      ]
+    },
+    "input_tokens": 1914,
+    "output_tokens": 216,
+    "provider_latency_ms": 20892.779010000027,
+    "call_id": "fc-01M8BM397TX3Q2VDMXJRJ1CDQZ",
+    "job_id": "1c93b6d51e198a0321931e4485198fbbd393537debe9b765681354d121a04a0c",
+    "review_state": "insufficient_identity_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q08_011064",
+    "arm": "legacy_frozen",
+    "label": "different_decision",
+    "reason": "A cites Lemieux J.'s reasoning. B is O'Keefe J.'s decision (011064.txt) which quotes Lemieux J. from another case. A is not the decision in B.",
+    "refs": {
+      "a_refs": [
+        "r337ffee32a"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "rf350eda533"
+      ]
+    },
+    "input_tokens": 1993,
+    "output_tokens": 215,
+    "provider_latency_ms": 20427.550292000036,
+    "call_id": "fc-01M8BM3Z0AFBBTTBX54SHW2RW7",
+    "job_id": "ba8ebe34625600f8124457ba9d43810b6b78090fefabe0d0d63425d112be4a97",
+    "review_state": "unresolved_identity_review_needed",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q08_011064",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A quotes Lemieux, J. stating a further affidavit is not designed to repair answers counsel wishes he did not get. B (O'Keefe, J.) cites Lemieux, J. for this exact proposition in paragraph [39], confirming A references the decision in B.",
+    "refs": {
+      "a_refs": [
+        "r337ffee32a"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "rf350eda533"
+      ]
+    },
+    "input_tokens": 2231,
+    "output_tokens": 168,
+    "provider_latency_ms": 16324.165547999997,
+    "call_id": "fc-01M8BM4MB4QJ465F1116V0RR6B",
+    "job_id": "3a4e9942734b6f14cf8e0b1ae75def0af7f47eb1f6292edf04b213735ac9db39",
+    "review_state": "unresolved_identity_review_needed",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q13_011064",
+    "arm": "citation_v1",
+    "label": "cites_other",
+    "reason": "A cites a 1997 T.D. order (77 C.P.R. (3d) 154) regarding Prothonotary Hargrave. B is a 2003 decision by O'Keefe J. regarding Prothonotary Aronovitch. The dates, judges, and prothonotaries differ, indicating A cites a different decision.",
+    "refs": {
+      "a_refs": [
+        "r03c88cc058"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": []
+    },
+    "input_tokens": 2314,
+    "output_tokens": 180,
+    "provider_latency_ms": 17402.463895999972,
+    "call_id": "fc-01M8BM55QK9NH1ME96RPJXMD71",
+    "job_id": "574eff6d7e54841792f147059858cba1b4e6ed12e533d4ac11d5643cfad680dc",
+    "review_state": "unresolved_identity_review_needed",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q13_011064",
+    "arm": "legacy_frozen",
+    "label": "different_decision",
+    "reason": "A relies on an order by Prothonotary Hargrave. B is a decision by O'Keefe J. regarding an order by Prothonotary Aronovitch. The judicial actors and specific procedural history differ, indicating distinct decisions.",
+    "refs": {
+      "a_refs": [
+        "r03c88cc058"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "rf350eda533"
+      ]
+    },
+    "input_tokens": 2076,
+    "output_tokens": 203,
+    "provider_latency_ms": 19096.764115999973,
+    "call_id": "fc-01M8BM5R24NXF2PG3EMPVSWXEF",
+    "job_id": "3ab2466708d437f46d87cd592349fc2386152e8f862ef620b591f490894dfd62",
+    "review_state": "unresolved_identity_review_needed",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q17_011064",
+    "arm": "legacy_frozen",
+    "label": "insufficient_evidence",
+    "reason": "A relies on an unnamed prior decision. B is Apotex Inc. v. Canada (011064.txt). A's case ID (021095.txt) differs from B. No evidence links A's citation to B's identity.",
+    "refs": {
+      "a_refs": [
+        "r1363aec4d7"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "rcd9e217ea2"
+      ]
+    },
+    "input_tokens": 1971,
+    "output_tokens": 244,
+    "provider_latency_ms": 23311.690990999978,
+    "call_id": "fc-01M8BM6C1N3ADZG0TVHAQ5CCB2",
+    "job_id": "645b115e9d20c60274d1efd87e2e1339618bd1e4cc9f38869bd6b54afbf5adc2",
+    "review_state": "insufficient_identity_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q17_011064",
+    "arm": "citation_v1",
+    "label": "cites_other",
+    "reason": "A references 'supra' for the standard of review rule. B (011064.txt) explicitly attributes this rule to 'Aqua-Gem, supra' and quotes MacGuigan J.A., indicating B cites Aqua-Gem, not itself, as the source of the rule referenced in A.",
+    "refs": {
+      "a_refs": [
+        "r1363aec4d7"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "rcd9e217ea2"
+      ]
+    },
+    "input_tokens": 2209,
+    "output_tokens": 177,
+    "provider_latency_ms": 17206.39776600001,
+    "call_id": "fc-01M8BM746YDB887G7G72APWJDE",
+    "job_id": "af514de92724cc4e858b743d74a172b6128ef2c9962f73634b850bca067dc2e4",
+    "review_state": "insufficient_identity_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q18_038540",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A cites a decision by Noël, J. at para. 19 in 229 F.T.R. 292. B is a decision by Noël, J. dated Dec 24, 2002, where para. 19 discusses the 'interest of justice' test for filing affidavits, matching the context in A.",
+    "refs": {
+      "a_refs": [
+        "r862fbbb92f"
+      ],
+      "identity_refs": [
+        "rcdfa0e387e",
+        "r93a1920cce"
+      ],
+      "b_refs": [
+        "r9eac4190ab"
+      ]
+    },
+    "input_tokens": 2192,
+    "output_tokens": 201,
+    "provider_latency_ms": 21717.02527000002,
+    "call_id": "fc-01M8BM7PCBMQB0WG37ZHV5ATCX",
+    "job_id": "1d114117417812398db8bf805cdba59fb0e1b7014207e0b3473ddae1d0fd8b25",
+    "review_state": "unresolved_identity_partial_bridge",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q18_038540",
+    "arm": "legacy_frozen",
+    "label": "same_decision",
+    "reason": "A explicitly cites the decision in B (Noël, J., para 19) regarding the interests of justice for filing a reply affidavit. B's text at para 19 confirms this discussion.",
+    "refs": {
+      "a_refs": [
+        "r862fbbb92f"
+      ],
+      "identity_refs": [
+        "rcdfa0e387e",
+        "r93a1920cce"
+      ],
+      "b_refs": [
+        "r9eac4190ab"
+      ]
+    },
+    "input_tokens": 1954,
+    "output_tokens": 244,
+    "provider_latency_ms": 25437.49985300002,
+    "call_id": "fc-01M8BM8CXKW6NAN7G2X5JM5HHM",
+    "job_id": "623f8ff86f3f3bb15dd3d8848579967c0df965b8773851ce84b198ab189536ef",
+    "review_state": "unresolved_identity_partial_bridge",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q19_011064",
+    "arm": "legacy_frozen",
+    "label": "different_decision",
+    "reason": "A relies on Lemieux J. (244 F.T.R. 256). B is O'Keefe J. (011064.txt) quoting Lemieux. B is not the decision cited in A.",
+    "refs": {
+      "a_refs": [
+        "rff5d9b3e5f",
+        "rbc5312c7c3"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "rf350eda533"
+      ]
+    },
+    "input_tokens": 2158,
+    "output_tokens": 245,
+    "provider_latency_ms": 25372.362602000067,
+    "call_id": "fc-01M8BM974KVSFTYTFFE306J22Z",
+    "job_id": "4cf90369858010d176ded76316d4aeba1d510594b6908ddddf8c3d40ad28d5bc",
+    "review_state": "unresolved_identity_attribution_chain",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q19_011064",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A quotes Lemieux J. on supplementary affidavits and cites 244 F.T.R. 256. B (O'Keefe J.) quotes the identical Lemieux J. passage and cites the same reporter volume/page, confirming B is the source A references.",
+    "refs": {
+      "a_refs": [
+        "rff5d9b3e5f",
+        "rbc5312c7c3"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "rf350eda533"
+      ]
+    },
+    "input_tokens": 2396,
+    "output_tokens": 185,
+    "provider_latency_ms": 19487.874123000096,
+    "call_id": "fc-01M8BMA18RAVA43FYHHNDNWNN5",
+    "job_id": "bc72100fdb411b431cb6a6dcfd0bd452ccb4d6236a5fb7e68a3f5fc0a9f6deba",
+    "review_state": "unresolved_identity_attribution_chain",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q19_059569",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A quotes Lemieux, J. on affidavit rules, citing 244 F.T.R. 256. B is a decision by Lemieux, J. containing the identical quoted text and context, confirming B is the source.",
+    "refs": {
+      "a_refs": [
+        "rff5d9b3e5f",
+        "rbc5312c7c3"
+      ],
+      "identity_refs": [
+        "r9f78f8a3fc"
+      ],
+      "b_refs": [
+        "ra9f8e9516a"
+      ]
+    },
+    "input_tokens": 2094,
+    "output_tokens": 179,
+    "provider_latency_ms": 17010.210952999954,
+    "call_id": "fc-01M8BMANNNR6B9T6YMC3B7QG63",
+    "job_id": "8dd73ec75c1be88ffef94719a120834ebbee666b8bd92f1d2d410c2ecaee96dd",
+    "review_state": "strong_textual_link_identity_unresolved",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q19_059569",
+    "arm": "legacy_frozen",
+    "label": "same_decision",
+    "reason": "A cites 244 F.T.R. 256 and quotes Lemieux J. B is 059569.txt, authored by Lemieux J., containing the exact same quote and context. The citation matches the candidate.",
+    "refs": {
+      "a_refs": [
+        "rff5d9b3e5f",
+        "rbc5312c7c3"
+      ],
+      "identity_refs": [
+        "r9f78f8a3fc"
+      ],
+      "b_refs": [
+        "ra9f8e9516a"
+      ]
+    },
+    "input_tokens": 1856,
+    "output_tokens": 250,
+    "provider_latency_ms": 23171.15659000001,
+    "call_id": "fc-01M8BMB7NC307K3CXAT3SBP7XD",
+    "job_id": "7c180eae1810b5dff855facc3003501335d483e7c87eb8ac9ca3cff924727725",
+    "review_state": "strong_textual_link_identity_unresolved",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q20_061836",
+    "arm": "legacy_frozen",
+    "label": "insufficient_evidence",
+    "reason": "A lacks specific identifiers (case name, date, judge) to link to B. B is Marshall (2001), but A's quote could be from any case applying similar principles. No unique bridge exists.",
+    "refs": {
+      "a_refs": [
+        "r21cb423459"
+      ],
+      "identity_refs": [
+        "r6e17ecf9b4"
+      ],
+      "b_refs": [
+        "raf0c00ccc1"
+      ]
+    },
+    "input_tokens": 2005,
+    "output_tokens": 217,
+    "provider_latency_ms": 20503.081844000008,
+    "call_id": "fc-01M8BMBZQ4BX255ZKYC7M8N118",
+    "job_id": "0500e926b86db8d5852c855be5759350c3fbc4b86d4f17f312ed6fc3e77a3e96",
+    "review_state": "different_decision_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q20_061836",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A quotes principles on supplementary affidavits that B explicitly attributes to Prothonotary Hargrave in 182 F.T.R. 100, which is the decision identified in B's context.",
+    "refs": {
+      "a_refs": [
+        "r21cb423459"
+      ],
+      "identity_refs": [
+        "r6e17ecf9b4"
+      ],
+      "b_refs": [
+        "raf0c00ccc1"
+      ]
+    },
+    "input_tokens": 2243,
+    "output_tokens": 157,
+    "provider_latency_ms": 15061.401321999938,
+    "call_id": "fc-01M8BMCN2GF1Y5A7QPFT9HF109",
+    "job_id": "1698e8a64f16f6e3dbeaf044086fb1779f61fac0c6701c2653df291460d229d3",
+    "review_state": "different_decision_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q21_070847",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A references a T.D. by Dube J. regarding affidavit evidence. B (r1191ba7d69) discusses the same issue, citing a T.D. by Mr. Justice Dubé on the same point, confirming B is the source referenced in A.",
+    "refs": {
+      "a_refs": [
+        "r5bf8ab429f"
+      ],
+      "identity_refs": [
+        "r91dd2b4923"
+      ],
+      "b_refs": [
+        "r1191ba7d69"
+      ]
+    },
+    "input_tokens": 2214,
+    "output_tokens": 173,
+    "provider_latency_ms": 16337.656820999997,
+    "call_id": "fc-01M8BMD56DF67EN4GWRS35PP5R",
+    "job_id": "e85526ebc4b7a6381b309b45eb3b37e64f298fda59282b3e9d2045903722721e",
+    "review_state": "unresolved_identity_scope_mismatch",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q21_070847",
+    "arm": "legacy_frozen",
+    "label": "different_decision",
+    "reason": "A relies on a decision by Dube J. B is a decision by Hargrave P. (T-1520-01 et al.). B cites a different Dube J. decision as precedent, but B itself is not the authority A relies on.",
+    "refs": {
+      "a_refs": [
+        "r5bf8ab429f"
+      ],
+      "identity_refs": [
+        "r91dd2b4923"
+      ],
+      "b_refs": [
+        "r1191ba7d69"
+      ]
+    },
+    "input_tokens": 1976,
+    "output_tokens": 249,
+    "provider_latency_ms": 23516.08795300001,
+    "call_id": "fc-01M8BMDPKWSD6FCWMBRZGD4FJ7",
+    "job_id": "db298bc9a886905764574508ff1c7e9e88573f48623d3b9d95fbf340019acc19",
+    "review_state": "unresolved_identity_scope_mismatch",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q22_032817",
+    "arm": "legacy_frozen",
+    "label": "insufficient_evidence",
+    "reason": "A provides only a rule fragment without case citation. B is Apotex v. Merck (2004), which quotes the rule from Aqua-Gem. A does not cite B, nor does B's self-identity match A's source. The shared text is a legal standard, not an identity of",
+    "refs": {
+      "a_refs": [
+        "r8edd209a40"
+      ],
+      "identity_refs": [
+        "rdd711706dc"
+      ],
+      "b_refs": [
+        "rc95ef8bf5f",
+        "r093dd9eba1"
+      ]
+    },
+    "input_tokens": 1938,
+    "output_tokens": 255,
+    "provider_latency_ms": 23734.685679999984,
+    "call_id": "fc-01M8BMEEYEG2S6WX0V3WJEQ2EN",
+    "job_id": "3a689c4d37c54b6a647ee627e68603266506273de5f59e32f6f42219f5cd3ca6",
+    "review_state": "different_decision_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q22_032817",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A quotes the first limb of the test for appealing prothonotary decisions. B (para 36) explicitly attributes this exact test to Justice Décary in a Court of Appeal decision related to the case, confirming B is the source of the rule quoted.",
+    "refs": {
+      "a_refs": [
+        "r8edd209a40"
+      ],
+      "identity_refs": [
+        "rdd711706dc"
+      ],
+      "b_refs": [
+        "rc95ef8bf5f"
+      ]
+    },
+    "input_tokens": 2176,
+    "output_tokens": 165,
+    "provider_latency_ms": 15638.20832099998,
+    "call_id": "fc-01M8BMF7GNEK9ZMB6755C5TPB4",
+    "job_id": "6ee5bd7c782e424eca492fcbe0dfa86a0726658efe35c2d31246d944304056c6",
+    "review_state": "different_decision_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q23_011064",
+    "arm": "citation_v1",
+    "label": "cites_other",
+    "reason": "A references Prothonotary Hargrave, while B involves Prothonotary Aronovitch; different officials indicate different decisions.",
+    "refs": {
+      "a_refs": [
+        "refcc54d35f"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": []
+    },
+    "input_tokens": 2460,
+    "output_tokens": 124,
+    "provider_latency_ms": 11914.793644999918,
+    "call_id": "fc-01M8BMFRHAJ074W1JX8D06P6PK",
+    "job_id": "94c5dd7b05e7ea85cf9521babcabda1d7cb9d89f28b8918000b33ec6a9b7971e",
+    "review_state": "unresolved_identity_review_needed",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q23_011064",
+    "arm": "legacy_frozen",
+    "label": "different_decision",
+    "reason": "A involves Prothonotary Hargrave; B involves Prothonotary Aronovitch. The officials differ, indicating different decisions.",
+    "refs": {
+      "a_refs": [
+        "refcc54d35f"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "r2f3edfec07",
+        "r69fc3f4c56"
+      ]
+    },
+    "input_tokens": 2222,
+    "output_tokens": 183,
+    "provider_latency_ms": 17216.98139399996,
+    "call_id": "fc-01M8BMG5HF4E6V61SB2F9YKPCZ",
+    "job_id": "f5a798c9674d3f2125359f2696c00fd5b1a66f3c9a23e1d4631d424867bb33d1",
+    "review_state": "unresolved_identity_review_needed",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q32_020665",
+    "arm": "legacy_frozen",
+    "label": "insufficient_evidence",
+    "reason": "A cites a general rule without identifying the source case. B is a specific decision (020665.txt) applying similar principles. No bridge links A's anonymous citation to B's specific identity.",
+    "refs": {
+      "a_refs": [
+        "rf39aa821bb"
+      ],
+      "identity_refs": [
+        "r6c0ef3bbd2"
+      ],
+      "b_refs": [
+        "r198a57b19b"
+      ]
+    },
+    "input_tokens": 1811,
+    "output_tokens": 225,
+    "provider_latency_ms": 21001.181108999957,
+    "call_id": "fc-01M8BMGPQ1SW7HS4YJAECP3AH8",
+    "job_id": "c0bcac84b41205bc30d0cf6597110fa6c47a90ea9baefd023a349705e3d8413b",
+    "review_state": "unresolved_identity_unsupported_selection",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q32_020665",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A quotes a rule on striking non-compliant affidavits. B (O'Keefe, J.) applies this exact rule in para [41] to strike documents, confirming B is the source of the quoted principle.",
+    "refs": {
+      "a_refs": [
+        "rf39aa821bb"
+      ],
+      "identity_refs": [
+        "r6c0ef3bbd2"
+      ],
+      "b_refs": [
+        "r198a57b19b"
+      ]
+    },
+    "input_tokens": 2049,
+    "output_tokens": 160,
+    "provider_latency_ms": 14976.38990200005,
+    "call_id": "fc-01M8BMHD22NA5RRT9GFW8MAQPA",
+    "job_id": "23277de43787851231c5900748ff88485d9940078d9610fbdd60416dda12000b",
+    "review_state": "unresolved_identity_unsupported_selection",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q34_008851",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A quotes Prothonotary Hargrave at para 3 regarding supplementary affidavits. B is a decision by Hargrave where para 3 contains the identical text quoted in A.",
+    "refs": {
+      "a_refs": [
+        "r788777c96c"
+      ],
+      "identity_refs": [
+        "r82918966c8"
+      ],
+      "b_refs": [
+        "r3c1717b72e"
+      ]
+    },
+    "input_tokens": 2136,
+    "output_tokens": 158,
+    "provider_latency_ms": 14933.066186000018,
+    "call_id": "fc-01M8BMHX1GPAE87NVZESTDR6ZH",
+    "job_id": "bfa7216b797c06a247d0f5b8ba031bf31b01e209ad5d63cd263cc556a5815b08",
+    "review_state": "strong_textual_link_identity_unresolved",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q34_008851",
+    "arm": "legacy_frozen",
+    "label": "same_decision",
+    "reason": "A quotes Hargrave's specific language on 'limited instances and special circumstances' for supplementary records. B contains the identical text and context (Jan 1999 motion), confirming B is the source decision cited in A.",
+    "refs": {
+      "a_refs": [
+        "r788777c96c"
+      ],
+      "identity_refs": [
+        "r82918966c8"
+      ],
+      "b_refs": [
+        "r3c1717b72e"
+      ]
+    },
+    "input_tokens": 1898,
+    "output_tokens": 225,
+    "provider_latency_ms": 20355.904467000073,
+    "call_id": "fc-01M8BMJCZSR3GGX14BT8BNGG6H",
+    "job_id": "65941b25de1ba059198da1e617f96e807b81a7284e5e191da05256f7a1dba804",
+    "review_state": "strong_textual_link_identity_unresolved",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q37_011064",
+    "arm": "legacy_frozen",
+    "label": "different_decision",
+    "reason": "A relies on Wetson, J. (161 F.T.R. 57). B is O'Keefe, J. (011064.txt). The judges and case identities do not match.",
+    "refs": {
+      "a_refs": [
+        "raae3fe7e75"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "r0241b0085a"
+      ]
+    },
+    "input_tokens": 2192,
+    "output_tokens": 219,
+    "provider_latency_ms": 20300.263344000086,
+    "call_id": "fc-01M8BMK285R2D7ZX7QHY2XQQZ5",
+    "job_id": "2c1469b29d5d9420c518b64c104ad13ddaae8774b53de8dadc23fa98257777ca",
+    "review_state": "unresolved_identity_review_needed",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q37_011064",
+    "arm": "citation_v1",
+    "label": "cites_other",
+    "reason": "A cites Wetson, J. in 161 F.T.R. 57 (T.D.). B is a decision by O'Keefe, J. (011064.txt). The judges and citations differ, indicating A targets a different decision.",
+    "refs": {
+      "a_refs": [
+        "raae3fe7e75"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": []
+    },
+    "input_tokens": 2430,
+    "output_tokens": 153,
+    "provider_latency_ms": 14135.503250000056,
+    "call_id": "fc-01M8BMKQE9N25Y89HSGFWKFZW3",
+    "job_id": "b3b0ea5c5359f7d2ceef6dea44e3f534b40b5b5c1ea8d1555de8342a38ed2063",
+    "review_state": "unresolved_identity_review_needed",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q38_020605",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A quotes Reed, J. in 'Walker' at para. 4. B is a decision by Reed, J. where the identical quote appears in paragraph 4, confirming B is the source 'Walker'.",
+    "refs": {
+      "a_refs": [
+        "r4b42b23c20"
+      ],
+      "identity_refs": [
+        "r019d83095b"
+      ],
+      "b_refs": [
+        "rf0f0d33c0c"
+      ]
+    },
+    "input_tokens": 2410,
+    "output_tokens": 162,
+    "provider_latency_ms": 15109.531660000015,
+    "call_id": "fc-01M8BMM6KZZGJ7HVP5FZWD8G8N",
+    "job_id": "23e9d2af5bfa278b2c6ca759b0aae53cc12e54eff99e263681e05d73ccd3e0c0",
+    "review_state": "strong_textual_link_identity_unresolved",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q38_020605",
+    "arm": "legacy_frozen",
+    "label": "same_decision",
+    "reason": "A cites Reed, J. in Walker. B is Reed, J. in Walker (020605.txt). The specific quote in A matches B's para 4 exactly, confirming identity.",
+    "refs": {
+      "a_refs": [
+        "r4b42b23c20"
+      ],
+      "identity_refs": [
+        "r019d83095b"
+      ],
+      "b_refs": [
+        "r89fe132b07",
+        "rf0f0d33c0c"
+      ]
+    },
+    "input_tokens": 2172,
+    "output_tokens": 218,
+    "provider_latency_ms": 20076.343124000006,
+    "call_id": "fc-01M8BMMPS2MT2PJEZ4NH0YVF55",
+    "job_id": "0b51e9369a4861166d7fd3b46be95b73d9f09128b1bb4acae6ed8b2da6151d87",
+    "review_state": "strong_textual_link_identity_unresolved",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q39_008851",
+    "arm": "legacy_frozen",
+    "label": "same_decision",
+    "reason": "A cites Hargrave, Prothonotary at para 7. B is a decision by Hargrave, Prothonotary discussing supplementary affidavits. The context matches.",
+    "refs": {
+      "a_refs": [
+        "re2d522efad"
+      ],
+      "identity_refs": [
+        "r82918966c8"
+      ],
+      "b_refs": [
+        "r3c1717b72e"
+      ]
+    },
+    "input_tokens": 1836,
+    "output_tokens": 223,
+    "provider_latency_ms": 20388.67287100004,
+    "call_id": "fc-01M8BMNBQ1SBJ43H96G487MZEY",
+    "job_id": "31b399285b3d2fb21bd8797a7cf4a461e0f7ed32e784e07466f7d08e83a2116c",
+    "review_state": "different_decision_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q39_008851",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A cites 'Hargrave, Proth. at para. 7' regarding supplementary affidavits. B is a decision by Hargrave, Prothonotary discussing the same topic and rules, with the relevant reasoning appearing in the early paragraphs (including para 3-4) of B",
+    "refs": {
+      "a_refs": [
+        "re2d522efad"
+      ],
+      "identity_refs": [
+        "r82918966c8"
+      ],
+      "b_refs": [
+        "r3c1717b72e"
+      ]
+    },
+    "input_tokens": 2074,
+    "output_tokens": 178,
+    "provider_latency_ms": 16593.21644399995,
+    "call_id": "fc-01M8BMP1FARK1RG6EJZ527MMES",
+    "job_id": "8068270548602adacc71745bcbcb2b2afbbbee12d4675617fa239acb2236e234",
+    "review_state": "different_decision_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q39_050313",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A cites 'Hargrave, Proth. at para. 7' regarding supplementary affidavits. B is a decision by Hargrave, Prothonotary (r5c5196ce85) discussing supplementary affidavits under Rule 312 (r029f3bbd10). The context and author match.",
+    "refs": {
+      "a_refs": [
+        "re2d522efad"
+      ],
+      "identity_refs": [
+        "r5c5196ce85"
+      ],
+      "b_refs": [
+        "r029f3bbd10"
+      ]
+    },
+    "input_tokens": 2028,
+    "output_tokens": 190,
+    "provider_latency_ms": 17712.63590500007,
+    "call_id": "fc-01M8BMPK16XZC9Q4GWJMGACERQ",
+    "job_id": "6eb8d3499f698b0984be5d36d7f96bca7bc2fbf54226bf243d63af61fa81880a",
+    "review_state": "unresolved_identity_unsupported_selection",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q39_050313",
+    "arm": "legacy_frozen",
+    "label": "same_decision",
+    "reason": "A cites Hargrave, Prothonotary at para 7 regarding supplementary affidavits. B is a decision by Hargrave, Prothonotary discussing the same topic. The citation in A matches the author and subject matter of B.",
+    "refs": {
+      "a_refs": [
+        "re2d522efad"
+      ],
+      "identity_refs": [
+        "r5c5196ce85"
+      ],
+      "b_refs": [
+        "r029f3bbd10"
+      ]
+    },
+    "input_tokens": 1790,
+    "output_tokens": 253,
+    "provider_latency_ms": 23444.66601599993,
+    "call_id": "fc-01M8BMQ4MVESW299B01NPB8CZX",
+    "job_id": "569dddfd3b5df215d95f1f8f4fc099b4db89d13cf7591109b492921500af1dd5",
+    "review_state": "unresolved_identity_unsupported_selection",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q40_008851",
+    "arm": "legacy_frozen",
+    "label": "same_decision",
+    "reason": "A cites the specific legal test articulated in B. The phrasing in A matches B's text exactly, indicating A relies on B as the authority for this rule.",
+    "refs": {
+      "a_refs": [
+        "r6aa486e3d7"
+      ],
+      "identity_refs": [
+        "r82918966c8"
+      ],
+      "b_refs": [
+        "r3c1717b72e"
+      ]
+    },
+    "input_tokens": 1825,
+    "output_tokens": 201,
+    "provider_latency_ms": 18694.92979600011,
+    "call_id": "fc-01M8BMQXAAJEEXX16C54XJMBAV",
+    "job_id": "b7fb1efa9c51e1e952a44ca73afa9a40e818b4c06c0611beda37d0d9aeb5ef5e",
+    "review_state": "strong_textual_link_identity_unresolved",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q40_008851",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "The text in A is a verbatim excerpt from the decision in B, specifically matching the language in paragraph [3] regarding the test for supplementary material.",
+    "refs": {
+      "a_refs": [
+        "r6aa486e3d7"
+      ],
+      "identity_refs": [
+        "r82918966c8"
+      ],
+      "b_refs": [
+        "r3c1717b72e"
+      ]
+    },
+    "input_tokens": 2063,
+    "output_tokens": 149,
+    "provider_latency_ms": 14049.69238800004,
+    "call_id": "fc-01M8BMRGXDG556RC89EA7416MG",
+    "job_id": "547fea08ce38bd515e74967a112a18e6ec6190def46614b1b81c2808676d3e29",
+    "review_state": "strong_textual_link_identity_unresolved",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q41_025361",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A quotes the 'clearly wrong' standard for Prothonotary discretion, which is explicitly stated in B's paragraph [2] as the governing rule.",
+    "refs": {
+      "a_refs": [
+        "rb467a25748"
+      ],
+      "identity_refs": [
+        "rc5afe756cb",
+        "rb50891f4ca",
+        "r5b47dca784"
+      ],
+      "b_refs": [
+        "rbd9d989678"
+      ]
+    },
+    "input_tokens": 2456,
+    "output_tokens": 172,
+    "provider_latency_ms": 17944.329186999996,
+    "call_id": "fc-01M8BMS01YHGHX80MBK6JP3Q4G",
+    "job_id": "3b1eeb54623f21624361ecce4ea9de36e7c85520e12c33c7266a7ddcaa470ba0",
+    "review_state": "different_decision_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q41_025361",
+    "arm": "legacy_frozen",
+    "label": "insufficient_evidence",
+    "reason": "A cites a legal principle ('clearly wrong' test for Prothonotary discretion) found in B. However, A provides no case-specific identifiers (court, date, docket, parties) to establish that A is relying on B specifically. B is a 2009 Federal C",
+    "refs": {
+      "a_refs": [
+        "rb467a25748"
+      ],
+      "identity_refs": [
+        "rc5afe756cb",
+        "rb50891f4ca",
+        "r5b47dca784"
+      ],
+      "b_refs": [
+        "rbd9d989678"
+      ]
+    },
+    "input_tokens": 2218,
+    "output_tokens": 277,
+    "provider_latency_ms": 27643.635814999925,
+    "call_id": "fc-01M8BMSJYP8R4N234MV206TMT9",
+    "job_id": "6904f10d8169cf8f39859b2531fac6fd53e6ed3666c84a4487dca5c9b5028637",
+    "review_state": "different_decision_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q45_027999",
+    "arm": "legacy_frozen",
+    "label": "same_decision",
+    "reason": "A cites Hargrave P. in a 1999 F.C.J. case. B is Hargrave P.'s 1999 decision (r6c0b2378b0) with the exact quoted text (r8971a72cf9). Identity confirmed.",
+    "refs": {
+      "a_refs": [
+        "r127fd5ac64"
+      ],
+      "identity_refs": [
+        "r6c0b2378b0"
+      ],
+      "b_refs": [
+        "r8971a72cf9"
+      ]
+    },
+    "input_tokens": 1783,
+    "output_tokens": 264,
+    "provider_latency_ms": 34545.820609999966,
+    "call_id": "fc-01M8BMTE9DNM89GXYETNJA5N95",
+    "job_id": "eeac03d4e94cd73ddd906ff6f7870326ce656b122f8fc71de416d60f6dc157e2",
+    "review_state": "unresolved_identity_unsupported_selection",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q45_027999",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A cites Prothonotary Hargrave's decision affirmed at [1999] F.C.J. No. 645. B is authored by Hargrave, Prothonotary, and contains the identical quoted reasoning from para 3 found in A, confirming B is the targeted source.",
+    "refs": {
+      "a_refs": [
+        "r127fd5ac64"
+      ],
+      "identity_refs": [
+        "r6c0b2378b0"
+      ],
+      "b_refs": [
+        "r8971a72cf9"
+      ]
+    },
+    "input_tokens": 2021,
+    "output_tokens": 180,
+    "provider_latency_ms": 18611.864550000064,
+    "call_id": "fc-01M8BMVHBQFHXDRT2RPBT3MER5",
+    "job_id": "5fcc78df6e78b60f4798e9c3a7875f0afb7f1d0b50de52f72b5a77ea287b65d6",
+    "review_state": "unresolved_identity_unsupported_selection",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q46_087624",
+    "arm": "citation_v1",
+    "label": "unresolved",
+    "reason": "A discusses a rationale regarding judicial review delays but does not cite a specific case. B is a decision on reply affidavits under the Official Languages Act. There is no evidence A targets B.",
+    "refs": {
+      "a_refs": [
+        "r0c1181bda7"
+      ],
+      "identity_refs": [
+        "r9cded09973"
+      ],
+      "b_refs": []
+    },
+    "input_tokens": 1967,
+    "output_tokens": 136,
+    "provider_latency_ms": 13124.61833400016,
+    "call_id": "fc-01M8BMW4XWSF3P6KCF2QE35XJ4",
+    "job_id": "8f4b45a373e6a7fac98a659d5a7b14a0517cfb4d734842f493ab8b03a1e937da",
+    "review_state": "insufficient_identity_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q46_087624",
+    "arm": "legacy_frozen",
+    "label": "insufficient_evidence",
+    "reason": "A lacks specific identifiers (docket, date, parties) to link to B. B is a distinct Federal Court case (Official Languages Act). No identity bridge exists.",
+    "refs": {
+      "a_refs": [
+        "r0c1181bda7"
+      ],
+      "identity_refs": [
+        "r9cded09973"
+      ],
+      "b_refs": [
+        "rc5dff4aec4"
+      ]
+    },
+    "input_tokens": 1729,
+    "output_tokens": 195,
+    "provider_latency_ms": 18138.19015800004,
+    "call_id": "fc-01M8BMWJ2X47C8PC6DTTE9MBJ1",
+    "job_id": "6a5af667b3a71023bab790bc69e12890c46bb00e611eddc7768175434e53db09",
+    "review_state": "insufficient_identity_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q47_018712",
+    "arm": "legacy_frozen",
+    "label": "insufficient_evidence",
+    "reason": "A cites a specific T.D. decision by Mosley, J. B discusses the same legal principle but cites another suppressed T.D. case. B's self-identity (r39d0449ef5) does not confirm it is the Mosley, J. decision; it appears to be a different case (0",
+    "refs": {
+      "a_refs": [
+        "r9fc294df3f"
+      ],
+      "identity_refs": [
+        "r39d0449ef5"
+      ],
+      "b_refs": [
+        "r7c9d2066e0"
+      ]
+    },
+    "input_tokens": 1908,
+    "output_tokens": 264,
+    "provider_latency_ms": 27524.313972000073,
+    "call_id": "fc-01M8BMX431WW82N9G290Z7V8KX",
+    "job_id": "ca584cd0a4a0f405bb3c7cce7594118ebaf6e267b46a78a19ffcd95204db1d2c",
+    "review_state": "different_decision_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q47_018712",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A cites a decision by Mosley, J. (T.D.) regarding no new evidence on appeal. B is a decision by Mosley, J. (T.D.) discussing the same rule and explicitly referencing 'decisions in ... (T.D.)' consistent with the citation context.",
+    "refs": {
+      "a_refs": [
+        "r9fc294df3f"
+      ],
+      "identity_refs": [
+        "r39d0449ef5"
+      ],
+      "b_refs": [
+        "r7c9d2066e0"
+      ]
+    },
+    "input_tokens": 2146,
+    "output_tokens": 174,
+    "provider_latency_ms": 17785.125251999943,
+    "call_id": "fc-01M8BMY0C0VEBJ3Z8JGMDTYDV4",
+    "job_id": "44091ec668920d2138c8af8a103b55960bcf2026e1dddcda632f3c91c5f0b25e",
+    "review_state": "different_decision_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q48_011064",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A quotes the standard of review for prothonotaries. B (011064.txt) explicitly cites Aqua-Gem and quotes the identical text found in A, confirming B is the source containing this reference.",
+    "refs": {
+      "a_refs": [
+        "rda014ed476"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "rcd9e217ea2"
+      ]
+    },
+    "input_tokens": 2173,
+    "output_tokens": 158,
+    "provider_latency_ms": 15748.389839999845,
+    "call_id": "fc-01M8BMYK409RWE87JSBRK2V9KS",
+    "job_id": "ebecc0f952b487140a081391e85e5400b980b9c1627c785bb104534c5261421b",
+    "review_state": "unresolved_identity_review_needed",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q48_011064",
+    "arm": "legacy_frozen",
+    "label": "different_decision",
+    "reason": "B is Apotex (011064.txt), citing Aqua-Gem. A quotes same rule but is distinct case (021095.txt). No identity bridge.",
+    "refs": {
+      "a_refs": [
+        "rda014ed476"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "rcd9e217ea2"
+      ]
+    },
+    "input_tokens": 1935,
+    "output_tokens": 197,
+    "provider_latency_ms": 19590.286164999954,
+    "call_id": "fc-01M8BMZ3VR6PSDAS7X2JBXTA99",
+    "job_id": "aa01a5ab0fa293277c1036823a0e54bd5e4b0c82ca7853d737f403dffacabfc5",
+    "review_state": "unresolved_identity_review_needed",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q49_011064",
+    "arm": "legacy_frozen",
+    "label": "different_decision",
+    "reason": "A relies on Cote (124 F.T.R. 251). B is a different decision (O'Keefe J.) discussing similar rules but citing Lemieux J., not identifying as Cote.",
+    "refs": {
+      "a_refs": [
+        "r01649add37",
+        "rfbf641ce98"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "rf350eda533"
+      ]
+    },
+    "input_tokens": 2254,
+    "output_tokens": 225,
+    "provider_latency_ms": 21328.657109000007,
+    "call_id": "fc-01M8BMZRBJVF0NYZMEZBJW9JE5",
+    "job_id": "b9138ada984a05ffb8abcd0c72dfa1e930da96b8a03956e1204136d4972ed7c7",
+    "review_state": "unresolved_identity_review_needed",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q49_011064",
+    "arm": "citation_v1",
+    "label": "cites_other",
+    "reason": "A cites 'Cote' (124 F.T.R. 251) for the three tests on supplementary affidavits. B (011064.txt) discusses Rule 84(2) and cites Lemieux J., but does not match the 'Cote' citation or the specific three-test framework attributed to Cote in A.",
+    "refs": {
+      "a_refs": [
+        "rfbf641ce98",
+        "r01649add37"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": []
+    },
+    "input_tokens": 2492,
+    "output_tokens": 185,
+    "provider_latency_ms": 18071.823271000085,
+    "call_id": "fc-01M8BN0EK9PDYSV2BDAAEQXFVC",
+    "job_id": "421aa09db5912401184c4dd806a327e14e4e4851f18ba003f805652727a9675f",
+    "review_state": "unresolved_identity_review_needed",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q49_087624",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A cites 'Cote, supra' with reporter '124 F.T.R. 251' for the three tests on reply affidavits. B (Dubé, J.) contains the identical three tests and context, identifying B as the Cote decision referenced by A.",
+    "refs": {
+      "a_refs": [
+        "rfbf641ce98",
+        "r01649add37"
+      ],
+      "identity_refs": [
+        "r9cded09973"
+      ],
+      "b_refs": [
+        "rb677c488fc"
+      ]
+    },
+    "input_tokens": 2261,
+    "output_tokens": 184,
+    "provider_latency_ms": 17495.805047999966,
+    "call_id": "fc-01M8BN11MNCMXYGJS6Q3V9BHQH",
+    "job_id": "038489d8dba6faf68f2ae08a51a536c2e9b740ca27a84d75f75b262376632467",
+    "review_state": "strong_textual_link_identity_unresolved",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q49_087624",
+    "arm": "legacy_frozen",
+    "label": "different_decision",
+    "reason": "A relies on Cote (124 F.T.R. 251) for the legal test. B (087624.txt) is a later decision by Dubé J. that applies Cote's test. B is not Cote; it is a different decision citing the authority A uses.",
+    "refs": {
+      "a_refs": [
+        "r01649add37",
+        "rfbf641ce98"
+      ],
+      "identity_refs": [
+        "r9cded09973"
+      ],
+      "b_refs": [
+        "rb677c488fc"
+      ]
+    },
+    "input_tokens": 2023,
+    "output_tokens": 265,
+    "provider_latency_ms": 24998.15801699992,
+    "call_id": "fc-01M8BN1MFGX3H03XHA7N432N4J",
+    "job_id": "d70cc7b25776d47e377c691509e44e9150db622d5534f5274065b8659db57da2",
+    "review_state": "strong_textual_link_identity_unresolved",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q52_038636",
+    "arm": "legacy_frozen",
+    "label": "same_decision",
+    "reason": "A quotes para [78] of the Prothonotary Hargrave order. B is the appeal of that specific order and contains the identical text in para [78]. The identity bridge is the exact textual match and shared procedural history.",
+    "refs": {
+      "a_refs": [
+        "r47ad49ec61"
+      ],
+      "identity_refs": [
+        "rf1e1123ef7"
+      ],
+      "b_refs": [
+        "rf1e1123ef7"
+      ]
+    },
+    "input_tokens": 1465,
+    "output_tokens": 232,
+    "provider_latency_ms": 22556.53774799998,
+    "call_id": "fc-01M8BN2D7KKQ4TWAF7A4WGZ55W",
+    "job_id": "7ce66291e750ab7bc438d57e566dfbfab29f9c11ac86c2f6164f0e7b3fd1a467",
+    "review_state": "different_decision_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q52_038636",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A references paragraph [78] of an order by Prothonotary Hargrave. B is an appeal of that specific order, and paragraph [78] in B contains the exact text quoted in A, confirming B is the source.",
+    "refs": {
+      "a_refs": [
+        "r47ad49ec61"
+      ],
+      "identity_refs": [
+        "rf1e1123ef7"
+      ],
+      "b_refs": [
+        "rf1e1123ef7"
+      ]
+    },
+    "input_tokens": 1703,
+    "output_tokens": 163,
+    "provider_latency_ms": 15855.873366999958,
+    "call_id": "fc-01M8BN33HR4ENWA2HPTAPTP24X",
+    "job_id": "98aa3792ade45b488b6335a0907f8284238277203838549dd7c60377af273166",
+    "review_state": "different_decision_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q54_011064",
+    "arm": "citation_v1",
+    "label": "cites_other",
+    "reason": "A cites '209 N.R. 342' for the prothonotary discretion rule. B (011064.txt) is a 2003 decision citing older cases like Jala Godavari (1991). 209 N.R. 342 is a distinct, later decision (likely 2004-2005) not identical to B.",
+    "refs": {
+      "a_refs": [
+        "rdfdf673539",
+        "r41d75db08d"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": []
+    },
+    "input_tokens": 2700,
+    "output_tokens": 201,
+    "provider_latency_ms": 21293.77813100018,
+    "call_id": "fc-01M8BN3ME3ZJ0S7ZC90S7WJ40M",
+    "job_id": "a348328d15982931e3a64dadd1bab923a0a420980d4c4568a53c882f7433ccd8",
+    "review_state": "unresolved_identity_review_needed",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q54_011064",
+    "arm": "legacy_frozen",
+    "label": "insufficient_evidence",
+    "reason": "A cites 209 N.R. 342. B is a 2003 F.C.A. decision (011064.txt). No evidence links the citation in A to the decision in B. Shared rule on prothonotary discretion is insufficient for identity.",
+    "refs": {
+      "a_refs": [
+        "rdfdf673539",
+        "r41d75db08d"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "r55de751373",
+        "rd7cbb8f42e"
+      ]
+    },
+    "input_tokens": 2462,
+    "output_tokens": 260,
+    "provider_latency_ms": 27186.45325800003,
+    "call_id": "fc-01M8BN4AJKGZH8CR5VRQE8896K",
+    "job_id": "9d021893143353a97a555f6e6738c90652bd5f57b5d38dbaf91235fc55160188",
+    "review_state": "unresolved_identity_review_needed",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q56_024069",
+    "arm": "legacy_frozen",
+    "label": "insufficient_evidence",
+    "reason": "A cites 'Visx Inc., supra' for a procedural point. B is a substantive patent decision by Dubé, J. involving VISX. While parties match, A's reference to a specific procedural order ('reply affidavit') and 'supra' citation style suggests A is",
+    "refs": {
+      "a_refs": [
+        "ra751c16d86"
+      ],
+      "identity_refs": [
+        "r9a50273df4"
+      ],
+      "b_refs": [
+        "r9a50273df4",
+        "r90bd61c167",
+        "rc609072fc5"
+      ]
+    },
+    "input_tokens": 2110,
+    "output_tokens": 264,
+    "provider_latency_ms": 27727.268770000137,
+    "call_id": "fc-01M8BN56HBZGRQ08F98H63HV4W",
+    "job_id": "0291ce3c868f1929321d63f9d54632190929d0be3850490aad8b48201f8f43d5",
+    "review_state": "different_decision_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q56_024069",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A cites 'Visx Inc., supra', and B is a decision involving VISX as the plaintiff, confirming the target is B.",
+    "refs": {
+      "a_refs": [
+        "ra751c16d86"
+      ],
+      "identity_refs": [
+        "r9a50273df4"
+      ],
+      "b_refs": [
+        "r9a50273df4"
+      ]
+    },
+    "input_tokens": 2348,
+    "output_tokens": 143,
+    "provider_latency_ms": 25408.36786,
+    "call_id": "fc-01M8BN632THSKQ7VK2BC01Y644",
+    "job_id": "36f1910197b6efda8a56aeaf96c388140b5448cf5132f07beadd4af6e312b63a",
+    "review_state": "different_decision_evidence",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q57_011064",
+    "arm": "citation_v1",
+    "label": "cites_B",
+    "reason": "A quotes a passage regarding disclosure obligations before cross-examination that appears verbatim in B (rf350eda533) as part of the court's reasoning, indicating A cites B.",
+    "refs": {
+      "a_refs": [
+        "r8e7a7a4a65"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "rf350eda533"
+      ]
+    },
+    "input_tokens": 2263,
+    "output_tokens": 154,
+    "provider_latency_ms": 15468.315147000112,
+    "call_id": "fc-01M8BN6XM9CBQJX2KGZ2KXMZVX",
+    "job_id": "17ca239d1190e1d9cd2be535d9b2e043cd28d077b9f2d52a8ea7b8fe831105b0",
+    "review_state": "unresolved_identity_invalid_rejection_reason",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q57_011064",
+    "arm": "legacy_frozen",
+    "label": "insufficient_evidence",
+    "reason": "A cites a legal principle found in B, but B attributes it to another case. A does not identify B's case (Apotex, 2003). No evidence A relies on B itself.",
+    "refs": {
+      "a_refs": [
+        "r8e7a7a4a65"
+      ],
+      "identity_refs": [
+        "r1ad846ee0c"
+      ],
+      "b_refs": [
+        "rf350eda533"
+      ]
+    },
+    "input_tokens": 2025,
+    "output_tokens": 242,
+    "provider_latency_ms": 23211.185512999917,
+    "call_id": "fc-01M8BN7E87N2F2TC1KN44EV82E",
+    "job_id": "1c76cc7c60012f96e4822cc62173579e41212dd96f2cd9aa23dbdd54acfbd887",
+    "review_state": "unresolved_identity_invalid_rejection_reason",
+    "binary_expected_label": null
+  },
+  {
+    "case_id": "Q58_003112",
+    "arm": "legacy_frozen",
+    "label": "different_decision",
+    "reason": "A relies on a Federal Court of Appeal decision. B is a 1988 Associate Senior Prothonotary decision by McNair J that cites a different FCA case (C.I.P.R. 40) as authority. B is not the decision A cites.",
+    "refs": {
+      "a_refs": [
+        "r6485313535"
+      ],
+      "identity_refs": [
+        "r8b5796c40a"
+      ],
+      "b_refs": [
+        "r82c5325490"
+      ]
+    },
+    "input_tokens": 1985,
+    "output_tokens": 232,
+    "provider_latency_ms": 22252.874438999926,
+    "call_id": "fc-01M8BN86E67KKYS7SJW71BCBQC",
+    "job_id": "04167228a909bc3be283b6da18acaabfafc130f2cdd6852c8b8dbba7ad03397f",
+    "review_state": "supported_nonselect_for_this_need",
+    "binary_expected_label": "not_select"
+  },
+  {
+    "case_id": "Q58_003112",
+    "arm": "citation_v1",
+    "label": "cites_other",
+    "reason": "A quotes a Federal Court of Appeal decision regarding discretionary orders. B (r82c5325490) cites 'C.I.P.R. 40 (F.C.A.)' for this principle, indicating A references that cited case, not B itself.",
+    "refs": {
+      "a_refs": [
+        "r6485313535"
+      ],
+      "identity_refs": [
+        "r8b5796c40a"
+      ],
+      "b_refs": [
+        "r82c5325490"
+      ]
+    },
+    "input_tokens": 2223,
+    "output_tokens": 176,
+    "provider_latency_ms": 17039.43253300008,
+    "call_id": "fc-01M8BN8XN1HMWQM5D2QNZ6RPB8",
+    "job_id": "d16bb6da6fad7cc67f5b2481d10d3ca5ab12d8ebe0eaaf551f297af658ab48a9",
+    "review_state": "supported_nonselect_for_this_need",
+    "binary_expected_label": "not_select"
+  },
+  {
+    "case_id": "Q58_018972",
+    "arm": "citation_v1",
+    "label": "cites_other",
+    "reason": "A quotes a Federal Court of Appeal decision regarding discretionary orders. B (Gore v. Bard) is a Federal Court decision that cites Sanofi-Aventis and NOV for this standard, indicating A references the higher court precedent (Sanofi) rather",
+    "refs": {
+      "a_refs": [
+        "r6485313535"
+      ],
+      "identity_refs": [
+        "raccbfd0009"
+      ],
+      "b_refs": [
+        "rb18b69ed39"
+      ]
+    },
+    "input_tokens": 2198,
+    "output_tokens": 164,
+    "provider_latency_ms": 15844.561247000001,
+    "call_id": "fc-01M8BN9FRNZ237QA6GS2905R7B",
+    "job_id": "7d58f46aaed7e5bc18292aed3cdec1baba9a8616294d15d4e3d1597f63878bc5",
+    "review_state": "supported_nonselect_for_this_need",
+    "binary_expected_label": "not_select"
+  },
+  {
+    "case_id": "Q58_018972",
+    "arm": "legacy_frozen",
+    "label": "insufficient_evidence",
+    "reason": "A quotes a general principle from the Federal Court of Appeal. B applies a similar principle but is a distinct Federal Court case (Gore v. Bard). No evidence identifies A's cited authority as B.",
+    "refs": {
+      "a_refs": [
+        "r6485313535"
+      ],
+      "identity_refs": [
+        "raccbfd0009"
+      ],
+      "b_refs": [
+        "rb18b69ed39"
+      ]
+    },
+    "input_tokens": 1960,
+    "output_tokens": 211,
+    "provider_latency_ms": 20232.367458,
+    "call_id": "fc-01M8BNA0QY9W7GTSBDF7G4QHZ7",
+    "job_id": "737de4eb563ed081ff054acb4786c73ef6572df8d3e3462fd2c9c179ba31bfc6",
+    "review_state": "supported_nonselect_for_this_need",
+    "binary_expected_label": "not_select"
+  },
+  {
+    "case_id": "Q58_041791",
+    "arm": "legacy_frozen",
+    "label": "different_decision",
+    "reason": "A references Federal Court of Appeal. B is a Federal Court decision from Jan 31, 2007. The courts and dates do not match, indicating different decisions.",
+    "refs": {
+      "a_refs": [
+        "r6485313535"
+      ],
+      "identity_refs": [
+        "rb0b903ba08",
+        "r40e4c428ac",
+        "r4c53a45e61"
+      ],
+      "b_refs": [
+        "r80d281fa79"
+      ]
+    },
+    "input_tokens": 2208,
+    "output_tokens": 215,
+    "provider_latency_ms": 21433.092424000053,
+    "call_id": "fc-01M8BNANXFD8REW1HHVF8VFY3G",
+    "job_id": "6d66960ebb34db12a09820472705c73955caaf35790366ece14c9c4f67ecf0b3",
+    "review_state": "supported_nonselect_for_this_need",
+    "binary_expected_label": "not_select"
+  },
+  {
+    "case_id": "Q58_041791",
+    "arm": "citation_v1",
+    "label": "cites_other",
+    "reason": "A quotes the Federal Court of Appeal regarding discretionary orders, while B is a Federal Court decision by Shore J. discussing stay motions and citing RJR-MacDonald. The courts and specific legal contexts differ.",
+    "refs": {
+      "a_refs": [
+        "r6485313535"
+      ],
+      "identity_refs": [
+        "rb0b903ba08",
+        "r40e4c428ac",
+        "r4c53a45e61"
+      ],
+      "b_refs": []
+    },
+    "input_tokens": 2446,
+    "output_tokens": 169,
+    "provider_latency_ms": 16480.77926699989,
+    "call_id": "fc-01M8BNBC8AB86QCR2CGZ5QKAVE",
+    "job_id": "c948ebfd6ce40b346fe8b424691a5ad78ee3b211e4bc87d71799841f271aee24",
+    "review_state": "supported_nonselect_for_this_need",
+    "binary_expected_label": "not_select"
+  },
+  {
+    "case_id": "Q58_046598",
+    "arm": "citation_v1",
+    "label": "cites_other",
+    "reason": "A quotes a Federal Court of Appeal decision regarding discretionary interlocutory orders. B is a decision by Judge Martineau regarding a judicial inquiry under the Judges Act, which is a different case and context.",
+    "refs": {
+      "a_refs": [
+        "r6485313535"
+      ],
+      "identity_refs": [
+        "red71a0535f"
+      ],
+      "b_refs": []
+    },
+    "input_tokens": 2129,
+    "output_tokens": 139,
+    "provider_latency_ms": 14667.17579200008,
+    "call_id": "fc-01M8BNBXV006K31F5AXSMBV8RZ",
+    "job_id": "bf39b6c56fa6f9b4bb95547211af9f36b375ac24540f3947b50eba8b49f71d7b",
+    "review_state": "supported_nonselect_for_this_need",
+    "binary_expected_label": "not_select"
+  },
+  {
+    "case_id": "Q58_046598",
+    "arm": "legacy_frozen",
+    "label": "insufficient_evidence",
+    "reason": "A quotes a general FCA principle on discretionary orders. B (Girouard) applies a similar principle but cites different authorities (Canadian Pacific). No evidence A relies on B specifically.",
+    "refs": {
+      "a_refs": [
+        "r6485313535"
+      ],
+      "identity_refs": [
+        "red71a0535f"
+      ],
+      "b_refs": [
+        "r460263e75c"
+      ]
+    },
+    "input_tokens": 1891,
+    "output_tokens": 210,
+    "provider_latency_ms": 21642.005120000023,
+    "call_id": "fc-01M8BNCDMARMZ8830J64WEP2Y0",
+    "job_id": "9be89f18d4092a5607a80e8dbd0caafa613f9f0a7d8b2f87f2a385f257d2fd3b",
+    "review_state": "supported_nonselect_for_this_need",
+    "binary_expected_label": "not_select"
+  },
+  {
+    "case_id": "Q58_092225",
+    "arm": "legacy_frozen",
+    "label": "insufficient_evidence",
+    "reason": "A cites an FCA holding on discretionary appeals. B is a 2008 FC decision (Dawson J.) discussing similar principles but citing Jazz Air/MacGuigan. No evidence identifies B as the specific FCA decision cited in A.",
+    "refs": {
+      "a_refs": [
+        "r6485313535"
+      ],
+      "identity_refs": [
+        "rd25a94267b"
+      ],
+      "b_refs": [
+        "r604d855d64"
+      ]
+    },
+    "input_tokens": 2294,
+    "output_tokens": 233,
+    "provider_latency_ms": 25219.545644999926,
+    "call_id": "fc-01M8BND49C9YJ5P7TR8T90XA59",
+    "job_id": "34967302f1dce52a9276f501903f99c9234ef31fea9cf2bf24703ebf88c82006",
+    "review_state": "supported_nonselect_for_this_need",
+    "binary_expected_label": "not_select"
+  },
+  {
+    "case_id": "Q58_092225",
+    "arm": "citation_v1",
+    "label": "cites_other",
+    "reason": "A quotes a Federal Court of Appeal decision regarding the standard of review for discretionary orders. B (092225.txt) is a Federal Court decision by Justice Dawson that cites Jazz Air and other cases for this standard, but A's quote doesnot",
+    "refs": {
+      "a_refs": [
+        "r6485313535"
+      ],
+      "identity_refs": [
+        "rd25a94267b"
+      ],
+      "b_refs": []
+    },
+    "input_tokens": 2532,
+    "output_tokens": 150,
+    "provider_latency_ms": 16341.653491999978,
+    "call_id": "fc-01M8BNDYC21MME28EFAQ3XRH7R",
+    "job_id": "1b35510e05f7a21ef508be21516239d3c7d3fc5783fc22d498a6d4364076138f",
+    "review_state": "supported_nonselect_for_this_need",
+    "binary_expected_label": "not_select"
+  }
+]

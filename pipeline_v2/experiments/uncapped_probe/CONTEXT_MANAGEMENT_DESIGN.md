@@ -15,7 +15,7 @@ Không đổi model, passages, embedding, fusion, K retrieval, selector hoặc h
 
 Run `cache/m6-uncapped-021095-20261114-200422096` dừng trước request 3 do
 `payload_token_cap`. Bản sửa serialization đã được AG kiểm: request 3 dùng 7.399
-token; sau một bước đọc B giả lập, payload A/B dùng 8.285/8.500 token. Đây là
+token; sau một bước đọc candidate case giả lập, payload query case / candidate case dùng 8.285/8.500 token. Đây là
 bằng chứng sửa được trạng thái đã ghi, chưa bảo đảm pool lớn hoặc nhiều needs sẽ vừa.
 
 Không mặc định cửa sổ lớn hơn, tóm tắt bằng LLM hoặc chia subagent sẽ giải quyết
@@ -42,12 +42,12 @@ không thu hồi eligibility và không sửa assessment đã lưu.
 
 ## 3. Đơn vị công việc: query → need → candidate → evidence pair
 
-`query_id` giữ án A. Một source need giữ các vùng A làm căn cứ, issue thực tìm,
+`query_id` giữ query case. Một source need giữ các vùng query case làm căn cứ, issue thực tìm,
 source_proposition do model diễn đạt, search history và pending context. Một need
-có thể dẫn tới nhiều B; một B có thể liên quan nhiều needs. Không gán một trạng
-thái assessed chung cho B rồi coi mọi nhu cầu về B đã xong.
+có thể dẫn tới nhiều candidate case; một candidate case có thể liên quan nhiều needs. Không gán một trạng
+thái assessed chung cho candidate case rồi coi mọi nhu cầu về candidate case đã xong.
 
-Focus gồm `mode`, `need_id|null`, `candidate_id|null`, vùng A/B đang đọc, cursor
+Focus gồm `mode`, `need_id|null`, `candidate_id|null`, vùng query case / candidate case đang đọc, cursor
 và lịch sử chuyển focus có giới hạn trong view. Host ghi focus và lý do chuyển
 quan sát được; model annotations không trở thành gold.
 
@@ -58,15 +58,15 @@ khác nhau. Không gộp thành một cờ relevant/irrelevant.
 ## 4. Model view theo công việc hiện tại
 
 Mode là mặc định phân bổ context, không phải một chuỗi bước cứng buộc model đi hết.
-Mỗi mode có đường thoát: quay về tổng quan A, chuyển need, xem pool và dừng.
+Mỗi mode có đường thoát: quay về tổng quan query case, chuyển need, xem pool và dừng.
 
 | Mode | Nội dung ưu tiên | Nội dung giữ ngoài prompt |
 |---|---|---|
-| Khảo sát A | Map hiện tại với literal snippets, coverage, raw A nếu đang mở | Toàn cây, mọi map đã xem, mọi candidate dossier |
-| Tạo/tìm theo need | Raw A được chọn, need hiện tại, lịch sử tìm ngắn của need | Toàn bộ needs và các bảng kênh |
+| Khảo sát query case | Map hiện tại với literal snippets, coverage, raw query case nếu đang mở | Toàn cây, mọi map đã xem, mọi candidate dossier |
+| Tạo/tìm theo need | Raw query case được chọn, need hiện tại, lịch sử tìm ngắn của need | Toàn bộ needs và các bảng kênh |
 | Nhận kết quả | Các hits vừa trả, rank/lead preview gọn, tổng pool, lựa chọn đọc hoặc tìm tiếp | Metadata đầy đủ của toàn pool |
-| Đọc B | Need hiện tại, A anchor đã kiểm, raw B/continuation, các bước đọc tiếp | Dossiers của B khác và map A mở rộng đầy đủ |
-| Assessment/review | Raw A/B hiện tại, attribution/quotation/counterevidence được yêu cầu, pair handles và trạng thái thiếu | Lịch sử mở nguồn không cần cho lượt này |
+| Đọc candidate case | Need hiện tại, query case anchor đã kiểm, raw candidate case/continuation, các bước đọc tiếp | Dossiers của candidate case khác và map query case mở rộng đầy đủ |
+| Assessment/review | Raw query case / candidate case hiện tại, attribution/quotation/counterevidence được yêu cầu, pair handles và trạng thái thiếu | Lịch sử mở nguồn không cần cho lượt này |
 
 Kết quả search mới phải được hiển thị trong view kết quả của operation đó; không
 đưa model về trang đầu pool rồi để hits mới nằm ngoài màn hình. Ghi riêng hit đã
@@ -117,13 +117,13 @@ duyệt kho tổng; không coi nó là chính sách ưu tiên đã chốt hoặc
 | Kết quả một operation mới | Hiện ngay các hits vừa trả, giữ rank RRF gốc của operation và need tương ứng |
 | Kho pool tổng | First-seen ổn định; cùng operation theo rank gốc; dùng cho tra cứu/cursor, không tự coi án đến trước quan trọng hơn |
 | Công việc chưa xử lý giữa các needs | Giữ focus qua một bước có ích rồi model cân nhắc tiếp tục/chuyển/quay lại; host cung cấp trạng thái và cảnh báo. Luân phiên là variant so sánh, không phải lịch ép mặc định |
-| Payload assessment | Ưu tiên raw A/B của focus hiện tại, phần thiếu và đường đọc tiếp; các án khác mở lại qua view kho |
+| Payload assessment | Ưu tiên raw query case / candidate case của focus hiện tại, phần thiếu và đường đọc tiếp; các án khác mở lại qua view kho |
 
 ### Chính sách điều phối đã thống nhất để đưa vào kế hoạch
 
 Theo yêu cầu người dùng ngày 14/11/2026:
 
-1. **Giữ focus qua một bước có ích:** tìm → nhận kết quả → đọc B → assessment
+1. **Giữ focus qua một bước có ích:** tìm → nhận kết quả → đọc candidate case → assessment
    hoặc ghi rõ evidence còn thiếu. Assessment có thể là unknown/pending theo
    contract; không ép kết luận có liên hệ để được chuyển focus. Bước có ích là
    một tiến triển của need–candidate, không bắt buộc xử lý hết mọi ứng viên của need.
@@ -147,7 +147,7 @@ sánh sau khi khóa protocol/ngân sách; chỉ chuyển tại ranh giới an to
 luân phiên từng action hoặc từng trang trong policy mặc định.
 
 Ứng viên xuất hiện lại được bổ sung provenance nhưng không tự chuyển lên đầu
-kho tổng hay cộng votes qua nhiều query. Một B có thể thuộc nhiều hàng công việc
+kho tổng hay cộng votes qua nhiều query. Một candidate case có thể thuộc nhiều hàng công việc
 need–candidate nhưng vẫn là một unique case trong pool. Không so trực tiếp điểm
 RRF giữa các issue khác nhau rồi coi đó là global relevance score. Chưa thêm
 reranker/MMR hoặc đổi fusion trong bước quản lý context này.
@@ -176,24 +176,24 @@ bằng chứng loại bỏ bias. Phân trang có thể không đổi pool recall
 
 ## 6. Pin, park và mở lại evidence
 
-Pin là lựa chọn host chuẩn bị giao, chưa phải model đã đọc. Pin ưu tiên A anchor
-của need, B đoạn đang xét, continuation vừa được yêu cầu và attribution hoặc
-counterevidence liên quan. Khi đổi B, park raw B cũ và lưu cursor/coverage; không
-ghim mọi B đã mở. Khi quay lại, materialize nguyên văn từ source refs đã bind.
+Pin là lựa chọn host chuẩn bị giao, chưa phải model đã đọc. Pin ưu tiên query case anchor
+của need, candidate case đoạn đang xét, continuation vừa được yêu cầu và attribution hoặc
+counterevidence liên quan. Khi đổi candidate case, park raw candidate case cũ và lưu cursor/coverage; không
+ghim mọi candidate case đã mở. Khi quay lại, materialize nguyên văn từ source refs đã bind.
 
 Gỡ evidence khỏi context không làm mất assessment đã hợp lệ. Assessment giữ
 dependencies và phiên bản riêng; source drift hoặc evidence thay thế theo contract
-mới là lý do invalidation. Muốn assess/review lại thì đưa raw A/B liên quan vào
+mới là lý do invalidation. Muốn assess/review lại thì đưa raw query case / candidate case liên quan vào
 payload hiện tại. Summary, search preview và nhãn model cũ không thay được raw.
 
 Giữ riêng: source đã fetch; raw đã offer; raw đã giao khi có response; raw đang
 có trong lượt hiện tại. Provider trả response không chứng minh model hiểu đúng.
 Timeout/unknown không được tự ghi thành đã đọc thành công.
 
-Nếu A anchor dài: ưu tiên cấp đủ phần đã làm căn cứ tìm. Nếu không vừa, trả route
+Nếu query case anchor dài: ưu tiên cấp đủ phần đã làm căn cứ tìm. Nếu không vừa, trả route
 để model chọn một subspan/window qua reader hoặc chia việc đọc; giữ ref parent,
 exact span/hash phần hiện tại và pending coverage. Không cắt ngầm rồi gọi là full.
-Nếu cả A và B dài, phân trang có overlap/context refs theo policy đọc được khai
+Nếu cả query case và candidate case dài, phân trang có overlap/context refs theo policy đọc được khai
 báo. Mỗi assessment vẫn phải gắn với những phần raw thực sự đang hiện và giữ
 uncertainty khi thiếu attribution/negation/exception hoặc continuation.
 
@@ -208,14 +208,14 @@ View đang xem khác với trạng thái công việc: xem pool/map không tự 
 
 | Trạng thái | Lựa chọn hợp lệ | Điều kiện và kết quả |
 |---|---|---|
-| Khảo sát A | Mở map, đọc A, xem needs/pool, dừng | Chỉ refs được cấp; xem preview không thành raw evidence |
-| Có raw A hiện tại | Tìm issue/citation, đọc thêm A | Query bind exact raw hiện tại; proposition chỉ debug; ghi operation/need |
-| Nhận search results | Đọc B thuộc need, xem thêm, đọc A hoặc tìm tiếp cùng need | Hits mới giữ rank gốc; đọc B giữ focus need–candidate |
-| Đang đọc B | Đọc thêm B/A, mở context, reload, xem trang, ghi thiếu evidence | Giữ focus; không cấp đổi sang B/need khác giữa bước |
-| Raw A/B hiện tại | Assess, đọc thêm, ghi thiếu evidence | Pair refs đúng payload; đủ raw không chứng minh đủ căn cứ pháp lý |
-| Đã ghi thiếu evidence | Bổ sung, tìm tiếp, đọc B khác, chuyển need, dừng | Giữ hồ sơ pending và phần thiếu, không tự kết luận irrelevant |
-| Assessment được host chấp nhận | Tiếp tục/review có trigger, B khác, need khác, dừng | Kết thúc một bước có ích, không tự hoàn tất toàn need |
-| Search no-hit | Query khác cùng need, đọc A, need khác, dừng | Ghi no-hit; không mắc kẹt đòi assessment khi không có B |
+| Khảo sát query case | Mở map, đọc query case, xem needs/pool, dừng | Chỉ refs được cấp; xem preview không thành raw evidence |
+| Có raw query case hiện tại | Tìm issue/citation, đọc thêm query case | Query bind exact raw hiện tại; proposition chỉ debug; ghi operation/need |
+| Nhận search results | Đọc candidate case thuộc need, xem thêm, đọc query case hoặc tìm tiếp cùng need | Hits mới giữ rank gốc; đọc candidate case giữ focus need–candidate |
+| Đang đọc candidate case | Đọc thêm candidate case/query case, mở context, reload, xem trang, ghi thiếu evidence | Giữ focus; không cấp đổi sang candidate case/need khác giữa bước |
+| Raw query case / candidate case hiện tại | Assess, đọc thêm, ghi thiếu evidence | Pair refs đúng payload; đủ raw không chứng minh đủ căn cứ pháp lý |
+| Đã ghi thiếu evidence | Bổ sung, tìm tiếp, đọc candidate case khác, chuyển need, dừng | Giữ hồ sơ pending và phần thiếu, không tự kết luận irrelevant |
+| Assessment được host chấp nhận | Tiếp tục/review có trigger, candidate case khác, need khác, dừng | Kết thúc một bước có ích, không tự hoàn tất toàn need |
+| Search no-hit | Query khác cùng need, đọc query case, need khác, dừng | Ghi no-hit; không mắc kẹt đòi assessment khi không có candidate case |
 | Tool lỗi đã rõ kết quả | Sửa tham số, đường khác, ghi blocker, chuyển focus, dừng | Giữ usage/lỗi; không tự gửi lại action không an toàn |
 | Request/action in-flight hoặc unknown | Chờ/đối chiếu call hiện có, AG có thể dừng | Không cấp model request mới hoặc resend ngầm |
 | Run terminal | Chỉ inspect/report | Không resume bằng sửa ledger hoặc profile |
@@ -223,12 +223,12 @@ View đang xem khác với trạng thái công việc: xem pool/map không tự 
 | Lựa chọn | Ràng buộc cần thể hiện |
 |---|---|
 | Trang next/previous | Chỉ đổi view, không đổi focus/evidence; previous quay đúng mốc đã xem kể cả khi trang co |
-| Pool tổng | Card báo thuộc need hiện tại hay không; B khác need không xuất hiện trong enum đọc trực tiếp |
+| Pool tổng | Card báo thuộc need hiện tại hay không; candidate case khác need không xuất hiện trong enum đọc trực tiếp |
 | Đổi need | Chỉ needs khác đang được cấp và tại safe stage; không cấp thao tác no-op đổi về cùng need |
-| Đọc B | Enum chỉ các B thuộc need hiện tại; khi reading chỉ B đang focus được phép đọc tiếp |
+| Đọc candidate case | Enum chỉ các candidate case thuộc need hiện tại; khi reading chỉ candidate case đang focus được phép đọc tiếp |
 | Ghi thiếu evidence | Chỉ focus đang reading, lý do cụ thể không rỗng; không ghi assessment hoàn tất |
 | Reload/continuation | Chỉ source refs đã quan sát/bind, không tự suy offsets hoặc đổi nguồn |
-| Assessment/review | Raw A/B đúng pair hiện tại; review có trigger; host giữ canonical dependencies |
+| Assessment/review | Raw query case / candidate case đúng pair hiện tại; review có trigger; host giữ canonical dependencies |
 | Dừng | Báo việc chưa xử lý; AG vẫn được dừng ở mọi giai đoạn theo STOP/unknown contract |
 
 CM1 sửa ngay eligibility của context commands, previous và metrics. Các nhánh
@@ -240,8 +240,8 @@ Mỗi tool cần mô tả mục đích, lúc dùng, kết quả, bảng chứa h
 
 Giữ tên các tool hiện có khi hành vi không đổi. Có thể thêm các action trình bày
 như xem trang candidates/needs, đổi focus hoặc quay lại map; chỉ thêm khi không
-thể biểu đạt rõ bằng action đang có. Việc chọn B để đọc có thể đồng thời chuyển
-focus và nạp A, tránh bắt model trả thêm một lượt chỉ để host đổi màn hình.
+thể biểu đạt rõ bằng action đang có. Việc chọn candidate case để đọc có thể đồng thời chuyển
+focus và nạp query case, tránh bắt model trả thêm một lượt chỉ để host đổi màn hình.
 
 Model chỉ nhận handles cho lựa chọn hiện tại. Host giữ binding đầy đủ ở admission
 manifest: case, raw source hash, offsets, cursor, need, config và phiên bản.
@@ -282,7 +282,7 @@ Trình tự compile:
 5. Nếu quá target: bỏ display trùng, giảm optional previews và page size; giữ controls,
    coverage và raw bắt buộc. Không xóa candidate hoặc evidence khỏi canonical store.
 6. Nếu raw cần thiết chưa vừa: chia thành phần exact UTF-8 với continuation, hoặc
-   trả một view phục hồi nhỏ yêu cầu chọn vùng/đổi focus. Không giả vờ có đủ cặp A/B.
+   trả một view phục hồi nhỏ yêu cầu chọn vùng/đổi focus. Không giả vờ có đủ cặp query case / candidate case.
 7. Kiểm lại raw refs, schema, exact token count và tổng ngân sách còn lại, rồi admission.
 8. Ghi delivery/coverage sau receipt theo quy tắc hiện hành.
 
@@ -335,7 +335,7 @@ raw byte ranges, coverage, tool names, schema/manifest hashes và query thực g
 Token breakdown theo component chỉ phục vụ chẩn đoán; total prompt là quyết định.
 
 Giữ controller/embedding/dense/source-read stage, call/request IDs, thời gian chờ,
-provider usage và unknown riêng. Đếm thêm số lượt đổi trang/need/B, số lần đọc lại,
+provider usage và unknown riêng. Đếm thêm số lượt đổi trang/need/candidate case, số lần đọc lại,
 context-unfit recoveries và raw byte hữu ích được giao. Local compile/trim không
 là một request model; action phân trang do model chọn vẫn tốn lượt controller.
 
@@ -350,14 +350,14 @@ giữ đúng giới hạn đã ghi trong README.
 | Nhóm | Kiểm bắt buộc |
 |---|---|
 | Pool tăng | Fixture 3/50/500/10.000 candidates, nhiều needs; view/page không tăng theo toàn pool; không mất eligibility; duyệt hết bằng cursor |
-| Nguồn dài | A/B dài, quoted/unknown, UTF-8 nhiều byte, tiếp nối; không cắt hash/span sai, không báo full khi partial |
-| Tập trung công việc | Cùng B qua nhiều needs; đổi B rồi quay lại; không trộn pair/need và không bỏ quên needs cũ |
+| Nguồn dài | query case / candidate case dài, quoted/unknown, UTF-8 nhiều byte, tiếp nối; không cắt hash/span sai, không báo full khi partial |
+| Tập trung công việc | Cùng candidate case qua nhiều needs; đổi candidate case rồi quay lại; không trộn pair/need và không bỏ quên needs cũ |
 | Evidence | Chỉ raw hiện tại đủ điều kiện assess; summary/preview/ref của lượt trước không được dùng ngầm |
 | Phục hồi | Crash ở manifest/admission/response/action; cursor revision cũ, source drift, unknown receipts; không gửi trùng |
 | Schema | Prompt gọn nhưng decoder/host validation đầy đủ; stale handles/tamper/collision bị từ chối |
 | Recall | Pool đầy đủ và metrics RT1 không đổi trong cùng scripted actions; view pruning không trở thành retrieval pruning |
 | Bias do thứ tự | Trên cùng frozen pool/needs và ngân sách, so first-seen, policy luân phiên và các hoán vị khóa seed; đo phần được hiển thị/đọc/assess, kết quả và cost; giữ các trang/needs chưa được xem trong báo cáo |
-| Khả năng model dùng | Live discovery kiểm model tìm lại thông tin đã park, chuyển need/B, tiếp tục đọc và assessment đúng source refs |
+| Khả năng model dùng | Live discovery kiểm model tìm lại thông tin đã park, chuyển need/candidate case, tiếp tục đọc và assessment đúng source refs |
 
 Tách hai loại đánh giá: (a) cùng actions để kiểm cơ chế và parity; (b) model tự
 chọn actions để đo tác động context tới recall/cost. Một replay PASS không thay
@@ -392,7 +392,7 @@ nhận không chặn cần rà soát trước CM4. **Chưa mở CM4 hoặc gọi
    bias/thứ tự, focus, cursor/revision, phần chưa hiển thị và replay với tokenizer
    thật. Adapter CM1 chỉ kiểm điều hướng/dispatch intents offline; chưa là runner
    inference hoặc cơ chế pin/park evidence mới của CM2.
-3. **CM2 — Evidence lifecycle:** pin/park/reload A/B, continuation, current-payload
+3. **CM2 — Evidence lifecycle:** pin/park/reload query case / candidate case, continuation, current-payload
    validation; kiểm các tình huống quay lại evidence và attribution.
 4. **CM3 — Tích hợp:** replay đường đã lỗi, scripted nhiều vòng tìm/đọc/assess và
    thử áp lực context và các thứ tự trình bày khác nhau bằng scripted actions.
@@ -410,15 +410,15 @@ module/snapshot đã bind hash. Chỉ chuyển vào đường chạy chính sau 
 ## 14. Các quyết định đề xuất chốt cho V1
 
 - Host state đầy đủ; model view có giới hạn và có đường mở lại.
-- Một focus need/B ở một thời điểm; chuyển focus do model hoặc kết quả action
+- Một focus need/candidate case ở một thời điểm; chuyển focus do model hoặc kết quả action
   rõ ràng, không dùng gold hoặc LLM hậu trường để xếp lại ưu tiên.
 - Trang tối đa 5 candidate cards khởi đầu; tổng pool giữ nguyên; có token cap.
 - First-seen chỉ phục vụ kho tổng/audit. Giữ RRF trong từng operation, hiện hits
   mới ngay. Policy thiết kế đã thống nhất: giữ focus qua tìm → nhận kết quả → đọc
-  B → assessment hoặc ghi rõ thiếu evidence; sau đó model cân nhắc tiếp tục,
+  candidate case → assessment hoặc ghi rõ thiếu evidence; sau đó model cân nhắc tiếp tục,
   chuyển need hoặc quay lại pending. Host báo trạng thái/cảnh báo, AG được dừng.
   Kiểm với variant luân phiên và hoán vị khóa seed; chưa coi thứ tự nào trung lập.
-- Assessment ưu tiên raw A/B và đường đọc tiếp; map lớn chỉ nạp khi khảo sát A.
+- Assessment ưu tiên raw query case / candidate case và đường đọc tiếp; map lớn chỉ nạp khi khảo sát query case.
 - Giữ cap 8.500/512, thử soft target 7.900; chưa tăng context/model/GPU.
 - V1 không thêm LLM summary hay subagent; không đổi selector/fusion/K.
 - Nghiệm thu theo CM0–CM4 và dừng tại từng gate; đây là đề xuất, chưa là lệnh chạy.

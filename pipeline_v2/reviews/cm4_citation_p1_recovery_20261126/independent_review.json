@@ -1,0 +1,30 @@
+{
+  "reviewer": "/root/citation_acceptance",
+  "role": "tester_advanced_read_only",
+  "status": "no_confirmed_blocker",
+  "independently_verified": {
+    "actual_parent_attempts": 10,
+    "parent_strict_success": 9,
+    "parent_invalid": 1,
+    "duplicate_only_recovery": "Q19_059569 b_refs exact duplicate, removes occurrence index 1 only",
+    "new_jobs": 27,
+    "request_files_byte_equal_parent": 108,
+    "parent_files_pinned": 181,
+    "new_admissions": 0,
+    "new_results": 0,
+    "remaining_planned_input_tokens": 129529
+  },
+  "reviewed_properties": [
+    "Original schema must validate before stable per-role exact-string dedup",
+    "Relation/reason/ref-set preserved; cross-role refs are retained; duplicate JSON object keys rejected",
+    "Parent invalid status/raw/usage remains immutable; derived recovery is separate and not semantic approval",
+    "Only unadmitted work is copied, every original request byte unchanged",
+    "Reference/raw/source/result inventory mutation blocks before admission",
+    "Received work has a contiguous parent prefix; unknown/pending and nonduplicate invalid cannot be skipped",
+    "Strict/recovered/new denominators and costs must remain separate"
+  ],
+  "test_execution": "Main local_validation.json is authoritative final 38/38 suite. Reviewer ran read-only actual normalization and invalid-schema/JSON mutation checks and audited final namespace.",
+  "files_written_by_reviewer": 0,
+  "provider_calls_by_reviewer": 0,
+  "limits": "Formatting recovery and no-resend continuation only; not semantic, gold, native readiness or F1 acceptance."
+}

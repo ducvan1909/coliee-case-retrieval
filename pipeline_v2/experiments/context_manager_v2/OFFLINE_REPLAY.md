@@ -46,12 +46,12 @@ chỉ hiện một trang tối đa 5 ứng viên; shrink cards trước khi gi�
 vừa cap. Results giữ native order của operation tương ứng. Pool là kho first-seen,
 không dùng điểm RRF giữa nhiều queries như global rank. Đây không phải reranker.
 
-Trong stage reading, không cấp tool search tạo need mới hoặc chọn B khác.
+Trong stage reading, không cấp tool search tạo need mới hoặc chọn candidate case khác.
 Model có thể đọc tiếp, assessment hoặc ghi rõ evidence thiếu rồi chuyển focus.
 Page controls không đổi focus; cursor bind revision và immutable request manifest.
 
 Mỗi need–candidate có queue canonical root refs riêng. Khi park, giữ đầy đủ root
-refs, offsets và pair targets bên ngoài prompt. Raw hiện tại chỉ có A/B của focus;
+refs, offsets và pair targets bên ngoài prompt. Raw hiện tại chỉ có query case / candidate case của focus;
 park không invalidates assessment. `reload_pair_evidence` nạp lại cặp hiện tại;
 `resume_pair_evidence` ở trang parked đưa cặp cũ trở lại mà không search/source-read
 lại. Trang parked có next/previous để các cặp ngoài trang vẫn truy cập được.
@@ -67,7 +67,7 @@ của tập evidence focus, không phải toàn bộ queue nội bộ RunState. 
 canonical dữ liệu toàn run; phần không ở prompt không bị xóa khỏi pool/catalog.
 
 Assessment đi qua `validate_assessment_state`: chỉ raw refs trong payload hiện tại,
-đúng A/B và canonical catalog. Missing attribution/container/quotation giữ pending;
+đúng query case / candidate case và canonical catalog. Missing attribution/container/quotation giữ pending;
 unknown có thể accepted về giao thức, không trở thành human gold. `prediction`
 giữ pending_selection khi chưa có selector được nghiệm thu.
 
@@ -118,10 +118,10 @@ scripted turns, 0 inference mới, chi phí lịch sử và unknown rõ ràng.
 Hiện kiểm source-aware byte windows và context fitting, chưa chứng minh model
 chọn vùng đủ ngữ cảnh hay đủ raw cho pháp lý. Nếu tối thiểu catalog/window vẫn
 không vừa, trả unfit và không admission. Metadata host/ledger vẫn tăng theo run;
-Model view hiện ưu tiên một cửa sổ A và một cửa sổ B, không tự ghép nhiều đoạn
+Model view hiện ưu tiên một cửa sổ query case và một cửa sổ candidate case, không tự ghép nhiều đoạn
 attribution rời vào cùng payload. Các roots còn lại phải mở qua continuation;
 nếu chưa đủ quotation/attribution thì giữ pending/unknown theo validator. Việc
-cửa sổ có chứa raw A/B không chứng minh đủ ngữ nghĩa pháp lý.
+cửa sổ có chứa raw query case / candidate case không chứng minh đủ ngữ nghĩa pháp lý.
 prompt bounded không phải bảo đảm CPU/RAM host bounded. Không tự thêm LLM summary,
 subagent, MMR/reranker, đổi K/fusion/model/chunk/selector hay dùng holdout.
 

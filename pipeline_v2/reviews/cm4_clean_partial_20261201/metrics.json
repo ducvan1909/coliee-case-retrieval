@@ -1,0 +1,85 @@
+{
+  "arms": {
+    "citation_native_v2": {
+      "all_results_model_execution": true,
+      "completed_queries": 0,
+      "cost": {
+        "known_sums": {
+          "input_tokens": 419805,
+          "latency_ms": 0,
+          "output_tokens": 8198
+        },
+        "not_submitted_jobs": 0,
+        "submitted_unknown_jobs": {
+          "input_tokens": 0,
+          "latency_ms": 1,
+          "output_tokens": 0
+        }
+      },
+      "final_micro": null,
+      "full_denominator": true,
+      "observed_metrics_full_denominator": {
+        "f1": 0.0,
+        "fp": 1,
+        "gold_denominator": 5,
+        "precision": 0.0,
+        "predicted_edges": 1,
+        "recall": 0.0,
+        "tp": 0,
+        "unrecovered_gold": 5
+      },
+      "query_count": 1,
+      "recall_bounds_from_incomplete_outputs": {
+        "lower": 0.0,
+        "partial_edges_counted_in_lower_only_when_explicitly_locked": true,
+        "upper": 1.0
+      },
+      "status_counts": {
+        "partial": 1
+      }
+    }
+  },
+  "gold_opened_offline_only": true,
+  "limits": "Observed micro metrics use the entire frozen gold denominator. Null outputs remain pending or failed work, not model negatives. Observed F1 is provisional, not a lower bound. Costs sum known usage and retain submitted unknowns; local fixtures are not model quality evidence.",
+  "mode": "absolute",
+  "paired": {
+    "claim_scope": "Observed difference on this frozen cohort only, not general superiority.",
+    "comparable": false,
+    "diagnostic_pilot": false,
+    "p2_acceptance": null,
+    "per_query_observed_changes": [],
+    "reason": "Incomplete, local-only, unconfirmed baseline/settings or pending gates; no superiority claim.",
+    "rows_complete": false,
+    "superiority_claim_allowed": false
+  },
+  "per_query": [
+    {
+      "arm": "citation_native_v2",
+      "complete": false,
+      "coverage": {
+        "accepted_edges_locked": false,
+        "whole_case_complete": false
+      },
+      "execution_kind": "model",
+      "observed_metrics_full_denominator": {
+        "f1": 0.0,
+        "fp": 1,
+        "gold_denominator": 5,
+        "precision": 0.0,
+        "predicted_edges": 1,
+        "recall": 0.0,
+        "tp": 0,
+        "unrecovered_gold": 5
+      },
+      "output_available": true,
+      "prediction": [
+        "004268.txt"
+      ],
+      "query_id": "065831.txt",
+      "status": "partial"
+    }
+  ],
+  "query_ids": [
+    "065831.txt"
+  ]
+}

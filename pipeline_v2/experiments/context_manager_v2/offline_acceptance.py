@@ -90,7 +90,7 @@ def acceptance(root, source, output, *, exercise_repair=False):
     plan = json.loads((source / 'plan.json').read_bytes())
     output.mkdir(parents=True)
     trace = Trace(output)
-    with patch.object(ModalQwenTransport, 'send_structured', side_effect=AssertionError('No provider in acceptance')), \
+    with patch.object(ModalQwenTransport, 'send_structured', side_effect=AssertionError('No provider in acceptance')),\
             runtime(root, output, plan['settings'], plan['options'], trace) as (engine, tokenizer):
         recorded = RecordedHybrid(source, engine.harness.m3.lexical)
         controller = ScriptedController(tokenizer.count_tokens, historical_events(source),

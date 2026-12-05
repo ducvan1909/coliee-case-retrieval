@@ -1,0 +1,34 @@
+{
+  "version": "p3-runtime-config-v1",
+  "purpose": "diagnostic_whole_pipeline",
+  "controller_budget": {
+    "max_requests": 1,
+    "max_actions": 1,
+    "max_input_tokens": 8500,
+    "max_payload_tokens": 8500,
+    "max_output_tokens": 1024,
+    "max_total_tokens": 9524,
+    "max_retries": 0
+  },
+  "embedding_budget": {
+    "max_requests": 1,
+    "max_input_tokens": 8192
+  },
+  "reranker_budget": {
+    "max_requests": 1,
+    "max_reserved_tokens": 409600
+  },
+  "global_budget": {
+    "max_jobs": 20,
+    "max_requests": 60,
+    "max_input_tokens": 8525840,
+    "max_output_tokens": 20480
+  },
+  "approvals": {
+    "cohort": false,
+    "baseline": false,
+    "budget": false,
+    "config": false,
+    "known_p2_limitations": false
+  }
+}

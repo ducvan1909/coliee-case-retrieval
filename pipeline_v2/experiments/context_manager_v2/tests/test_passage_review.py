@@ -195,7 +195,8 @@ class PassageReviewTests(unittest.TestCase):
     def identity_check_fields(self, opened):
         branch = next(row for row in opened['manifest']['schema']['anyOf']
                       if row['properties']['action']['const'] == 'request_identity_check')
-        return branch['properties']['args']['properties']
+        fields = branch['properties']['args']['properties']
+        return {role: fields[role] for role in ('a_refs', 'b_identity_refs', 'b_rule_refs')}
 
     def test_identity_review_starts_on_open_even_without_a_recognized_title(self):
         tools = PassageTools()
@@ -310,10 +311,10 @@ class PassageReviewTests(unittest.TestCase):
             engine.step(lambda p: choose(p, 'show_context_page', page_ref=nav['next_unseen_page']))
             last_page = engine.prepare(admit=False)
             self.assertEqual(last_page['payload']['m6']['cm_page']['candidates'][0]['case_id'], 'B_B')
-            engine.step(lambda p: choose(p, 'conclude_search_query', reason='The remaining candidates stay pending.'))
+            self.assertNotIn('conclude_search_query', [t['name'] for t in last_page['payload']['available_tools']])
             query = next(iter(query_review.queries(engine.events(), engine.context()).values()))
-            self.assertEqual(query['conclusion']['outcome'], 'partially_resolved')
-            self.assertIn('B_B', query['conclusion']['not_read_candidate_ids'])
+            self.assertIsNone(query['conclusion'])
+            self.assertIn('B_B', query_review.workflow_pending(query))
             self.assertEqual(engine.prepare(admit=False)['status'], 'ready')
 
     def test_permit_only_dispatches_the_real_multiline_source_and_scoped_citation(self):
@@ -352,11 +353,12 @@ class PassageReviewTests(unittest.TestCase):
             self.assertTrue(observed.startswith(primary.rstrip()))
             self.assertIn(b'315 N.R. 175', observed)
             self.assertIn(excerpt[support_span[0]:support_span[1]], observed)
-            engine.step(lambda p: choose(p, 'conclude_search_query', reason='Leave remaining candidates pending.'))
             resumed = engine.prepare(admit=False)
             self.assertEqual(resumed['status'], 'ready')
-            self.assertEqual(resumed['payload']['query_anchor']['paragraph_ref'], 'p000001')
-            self.assertEqual(resumed['payload']['query_anchor']['span_bytes'], [first, end - (len(primary) - len(primary.rstrip()))])
+            query = query_review.active(engine.events(), engine.context())
+            self.assertEqual(query['source_need']['a_paragraph']['handle'], 'p000001')
+            self.assertEqual(query['source_need']['a_anchor']['span_bytes'], [first, end - (len(primary) - len(primary.rstrip()))])
+            self.assertNotIn('conclude_search_query', [t['name'] for t in resumed['payload']['available_tools']])
 
     def test_real_heading_cannot_search_and_negative_covers_only_the_selected_item(self):
         source_path = Path('data/task1_train_files_2026/cases/021095.txt')
@@ -404,10 +406,15 @@ class PassageReviewTests(unittest.TestCase):
 
     def conclusion(self, prepared, decision='select'):
         rows = prepared['payload']['excerpts']
-        return {'decision': decision, 'reason': 'The current evidence supports this final case conclusion.',
+        result = {'decision': decision, 'reason': 'The current evidence supports this final case conclusion.',
                 'a_refs': [next(r['ref'] for r in rows if r['case_id'] == 'A')],
                 'b_refs': [next(r['ref'] for r in rows if r['case_id'] == 'B_A' and r['span_bytes'][0] > 0)],
                 'identity_refs': [next(r['ref'] for r in rows if r['case_id'] == 'B_A' and r['span_bytes'][0] == 0)] if decision == 'select' else []}
+        branch = next((b for b in prepared['manifest']['schema']['anyOf']
+                       if b['properties']['action']['const'] == 'conclude_candidate'), None)
+        if branch and 'disposition' in branch['properties']['args']['required'] and decision == 'not_select':
+            result['disposition'] = 'insufficient_identity'
+        return result
 
     def search_hits(self, engine, tools, spans):
         hits = [{'case_id': 'B_A', 'source_hash': tools.b.source_hash, 'span_bytes': span} for span in spans]
@@ -550,13 +557,15 @@ class PassageReviewTests(unittest.TestCase):
             resumed, _ = self.survey_then_open(engine, 'B_A')
             self.assertIn('conclude_candidate', [t['name'] for t in resumed['payload']['available_tools']])
             engine.step(lambda p: choose(p, 'return_to_candidates', reason='Keep this candidate pending.'))
-            engine.step(lambda p: choose(p, 'conclude_search_query', reason='Insufficient evidence; candidates remain pending.'))
+            pending = engine.prepare(admit=False)
+            self.assertNotIn('conclude_search_query', [t['name'] for t in pending['payload']['available_tools']])
             query = next(iter(query_review.queries(engine.events(), engine.context()).values()))
             progress = query_review.progress(query, engine.state())
-            self.assertEqual(query['conclusion']['outcome'], 'partially_resolved')
+            self.assertIsNone(query['conclusion'])
             self.assertEqual(progress['candidates_pending'], 2)
             self.assertEqual(progress['final_not_select_candidates'], 0)
             self.assertFalse(engine.context().get('candidate_conclusions'))
+            self.assertEqual(query_review.active(engine.events(), engine.context())['query_id'], query['query_id'])
 
     def test_final_negative_without_evidence_is_not_pending(self):
         with TemporaryDirectory() as directory:

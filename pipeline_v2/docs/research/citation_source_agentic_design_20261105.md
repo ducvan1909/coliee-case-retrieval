@@ -17,9 +17,9 @@ Trạng thái: đề xuất thiết kế; chưa sửa runtime, chạy inference,
 
 | Quan sát | Hệ quả thiết kế |
 |---|---|
-| Batch V3 xác định lại Baron/Mizani/Ghaedi nhờ vị trí citation trong A | Lập giả thuyết nguồn tại A trước, rồi tìm đoạn B; không lấy đoạn B giống nhất để suy ngược nguồn |
+| Batch V3 xác định lại Baron/Mizani/Ghaedi nhờ vị trí citation trong query case | Lập giả thuyết nguồn tại query case trước, rồi tìm đoạn candidate case; không lấy đoạn candidate case giống nhất để suy ngược nguồn |
 | Phần lớn kết quả V3 của Abdallah có citation index hỗ trợ | Tách discovery mở gold/nguồn ngoài khỏi runtime corpus-only; không coi 18/19 là accuracy hoặc khả năng giải khi bị che |
-| Một đoạn A viện dẫn nhiều B; B có thể trích C | Quan hệ nhiều–nhiều; tách A→B với B→C; không loại mọi nguồn trung gian |
+| Một đoạn query case viện dẫn nhiều candidate case; candidate case có thể trích C | Quan hệ nhiều–nhiều; tách query case → candidate case với candidate case→C; không loại mọi nguồn trung gian |
 | Nhầm lời đương sự, số đoạn lồng, danh tính và bản song ngữ | Giữ heading, voice, quotation container, language, identity evidence; model không tự tính offsets |
 | BM25 top30 của mẫu rule study chỉ có khoảng 30% gold | Tìm ở cấp passage/nguyên tắc và nhiều search intent; không coi top30 là trần cứng cho mọi query |
 | Trial 043625 đã tìm thêm gold nhưng final RRF không đưa nó lên | Tách discovery với selection; không để lịch sử search/baseline rank quyết định thay evidence |
@@ -35,7 +35,7 @@ Query + candidate manifest
   ├─ Truy hồi cơ sở → baseline độc lập
   └─ Đọc query/lập nhu cầu nguồn
        → tìm toàn corpus → union ứng viên
-       → mở đoạn A/B, mở rộng ngữ cảnh
+       → mở đoạn query case / candidate case, mở rộng ngữ cảnh
        → đối chiếu các nguồn cạnh tranh
        → hồ sơ nguồn + điều còn thiếu
        ↺ tìm/đọc tiếp nếu cần và còn ngân sách
@@ -58,7 +58,7 @@ Một controller cho mỗi query là đủ ở phiên bản đầu. Reader, sear
 
 Đọc query theo structural map, có quyền mở toàn văn và vùng xa. Tạo `source_need` gọn:
 
-- context handle trong A, heading/language;
+- context handle trong query case, heading/language;
 - nội dung hoặc vấn đề cần nguồn, kèm nguyên văn;
 - attribution/pinpoint/voice/quotation cues quan sát được;
 - phần còn chưa rõ và search intent ban đầu.
@@ -99,9 +99,9 @@ speaker + paragraph_container + quoted_paragraph + quote_chain
 relationship_reason + missing_evidence + next_action
 ```
 
-Host dựng quote/offsets từ handles. Giữ riêng **bằng chứng A→B** và **độ chắc chắn passage trong B**. Không bắt passage_verified mới được positive: references bị che có thể khiến không xác định được pinpoint dù B là gold. Ngược lại, câu trùng không tự xác nhận A→B.
+Host dựng quote/offsets từ handles. Giữ riêng **bằng chứng query case → candidate case** và **độ chắc chắn passage trong candidate case**. Không bắt passage_verified mới được positive: references bị che có thể khiến không xác định được pinpoint dù candidate case là gold. Ngược lại, câu trùng không tự xác nhận query case → candidate case.
 
-Không yêu cầu B là tác giả đầu tiên của nguyên tắc. B→C không chứng minh A→B, nhưng cũng không phủ định A→B. Citation trong lời đương sự hoặc án bị phân biệt vẫn được xét, ghi đúng cách tòa xử lý.
+Không yêu cầu candidate case là tác giả đầu tiên của nguyên tắc. candidate case→C không chứng minh query case → candidate case, nhưng cũng không phủ định query case → candidate case. Citation trong lời đương sự hoặc án bị phân biệt vẫn được xét, ghi đúng cách tòa xử lý.
 
 ### 3.5. Chọn án cuối
 

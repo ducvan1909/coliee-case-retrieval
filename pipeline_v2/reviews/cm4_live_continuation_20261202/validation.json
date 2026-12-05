@@ -1,0 +1,51 @@
+{
+  "suite": "pipeline_v2.experiments.cm4_modal_runtime.tests.test_live_checkpoint_core",
+  "command": ".venv/Scripts/python.exe -m unittest pipeline_v2.experiments.cm4_modal_runtime.tests.test_live_checkpoint_core -v",
+  "exit_code": 0,
+  "result": {
+    "tests_run": 10,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 1,
+    "elapsed_seconds": 89.158,
+    "skip_reason": "Windows environment does not permit symlink creation for the inventory escape test"
+  },
+  "actual_checkpoint_evidence": {
+    "source_run_id": "cpu-survey-053591-B-resume-20261201-01",
+    "sealed_tip_ordinal": 412,
+    "events": 379,
+    "controller_requests": 95,
+    "controller_actions": 94,
+    "admitted_input_tokens": 465531,
+    "charged_input_tokens": 465531,
+    "charged_output_tokens": 10872,
+    "unknown_input_token_requests": 1,
+    "unknown_output_token_requests": 1,
+    "embedding_physical_requests": 18,
+    "reranker_physical_requests": 18,
+    "remaining_controller_requests": 1014,
+    "remaining_controller_actions": 1015,
+    "remaining_embedding_requests": 5,
+    "remaining_reranker_requests": 6,
+    "unresolved_effect": "000082-36df2f1ed7924a18",
+    "unresolved_call_id": null,
+    "actual_source_changed": false
+  },
+  "covered_behaviors": [
+    "actual source audit counters, charged tokens, unresolved effect, and paid helper usage",
+    "actual terminal worker proof and rejection of live or nonterminal workers",
+    "actual missing provider call ID fails closed, including valid-shaped hash-only attestations",
+    "mutated unresolved effect payload is rejected even when its local payload hash is recomputed",
+    "test-only clone imports the exact 379-event prefix and preserves the original request13 run binding and context",
+    "paid-state carry is idempotent, preserves helper allowance and M3 bytes, and does not clone the child ledger",
+    "logical SQLite identity tolerates page rewrite while detecting changed rows",
+    "inventory excludes writer lock files"
+  ],
+  "limitations": [
+    "No Modal RPC, deployment, controller inference, embedding inference, or reranker inference was performed.",
+    "Export inspection found no registered M3 runtime files; actual-source audit used an empty M3 input tree, so it does not test carrying an original M3 runtime payload.",
+    "Positive contract/seed path uses a disposable source-work copy with a test-only fake call ID; this is synthetic protocol evidence, not proof that the real unknown provider call completed or can be recovered.",
+    "Symlink escape behavior was not exercised because Windows denied symlink creation.",
+    "This focused suite does not validate the pending provider-execution service/worker/handoff integration or semantic COLIEE quality."
+  ]
+}

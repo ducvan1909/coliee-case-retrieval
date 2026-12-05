@@ -1,0 +1,68 @@
+{
+  "status": "PROTOCOL_PASS_SEMANTIC_ACCEPTANCE_INCOMPLETE_NATIVE_HELD",
+  "calls": 37,
+  "unique_call_ids": 37,
+  "labels": {
+    "unresolved": 13,
+    "cites_other": 8,
+    "cites_B": 16
+  },
+  "input_tokens": 94357,
+  "output_tokens": 6348,
+  "provider_latency_ms": 494541.3882760004,
+  "reason_at_240_characters": 22,
+  "cites_other_missing_identity_refs": [
+    "Q22_032817",
+    "Q49_011064"
+  ],
+  "controls": {
+    "binary_not_selected": 5,
+    "false_positive_selections": 0,
+    "cites_other": 1,
+    "unresolved": 4,
+    "adjudicated_positives": 0
+  },
+  "transitions": [
+    {
+      "v1": "cites_B",
+      "v2": "unresolved",
+      "count": 5
+    },
+    {
+      "v1": "cites_B",
+      "v2": "cites_other",
+      "count": 3
+    },
+    {
+      "v1": "cites_B",
+      "v2": "cites_B",
+      "count": 16
+    },
+    {
+      "v1": "unresolved",
+      "v2": "unresolved",
+      "count": 2
+    },
+    {
+      "v1": "cites_other",
+      "v2": "cites_other",
+      "count": 5
+    },
+    {
+      "v1": "cites_other",
+      "v2": "unresolved",
+      "count": 6
+    }
+  ],
+  "cumulative_cost": {
+    "calls": 111,
+    "input_tokens": 252583,
+    "output_tokens": 20989,
+    "provider_latency_ms": 1958853.6202370012
+  },
+  "reference_seals_valid": true,
+  "namespace_unchanged": true,
+  "source_bytes_checked_for_examples": true,
+  "new_calls_by_Codex": 0,
+  "scope": "Read-only audit. Native precondition failures are distinct from P0 schema validity; none of these raw probe outputs is a native committed citation edge. Unsupported reporter matching is not proof the true reporter is different."
+}

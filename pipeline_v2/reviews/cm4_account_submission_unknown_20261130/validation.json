@@ -1,0 +1,53 @@
+{
+  "status": "PASS_LOCAL_TESTS_AND_SAVED_RECEIPT_AUDIT_REMOTE_DIAGNOSTICS_PENDING",
+  "local_tests": {
+    "count": 27,
+    "elapsed_seconds": 0.824,
+    "passed": true,
+    "scope": {
+      "exporter": 12,
+      "quickcollector": 12,
+      "production_proxy_transport_offline_boundaries": 3
+    }
+  },
+  "independent_review": {
+    "status": "UNAVAILABLE_USAGE_LIMIT",
+    "passed": false,
+    "replacement_model_used": false
+  },
+  "local_audit": "PASS_LOCAL_CUTOVER_RESULT_AUDIT_NOT_FULL_GEN88_REPLAY",
+  "gen88_downloaded": false,
+  "quickcollection_run": false,
+  "full_db_replay_performed": false,
+  "actual_submission_root_cause_known": false,
+  "semantic_COLIEE_evaluation": false,
+  "production_files_modified_this_objective": [],
+  "updated_status_files": [
+    "CODEX_HANDOFF.md",
+    "pipeline_v2/docs/PROGRESS.md",
+    "pipeline_v2/docs/plan/CM4_ALL_MODAL_RUNTIME_20261129.md"
+  ],
+  "codex_new_remote_calls": 0,
+  "codex_new_inference_calls": 0,
+  "codex_deploys": 0,
+  "codex_source_mutations": 0,
+  "resend_authorized": false,
+  "next": "AG read-only quickcollect then stop; do not rerun cutover",
+  "review_file_sha256": {
+    "AG_RUN.md": "378ec449694cb382778913aeefa887dff34362396aa8e81ed586cec5abd43c1b",
+    "audit.json": "edce449ff743408d086ad82b104bcab5ab4e28b16c814829b5602ec4706c66a3",
+    "audit.py": "e0be2f3648a556c8e2ac29bfa0e900b1a2bb40bdf43d5a86466bd82700d1a642",
+    "export_checkpoint.py": "4a858ebb485c215ad274f5e1c97a916c301e19339e3e745ebf773bdc164d592f",
+    "quickcollect.py": "e352f2266ad1b1b67f94546408aa810c97e3bd4567328db07161f2c3b5d94231",
+    "REPORT.md": "b948201fdaccb63e3d2e8d73060a8a08bd672ea42abf4df06ef26944a6a49736",
+    "test_export.py": "9fa4795b53015a44e598096153359fba89d799930cbd49d4a88c91b93ef94ff3",
+    "test_quickcollect.py": "a793afab1556558ff9e518a96fd362cfea20bf19cecd35197dbe47d64644b1b9",
+    "test_submission_boundary.py": "3e6a073f8aee00864b47570e0e34ea6771887d3237cbd0256dc8cd75ed54c632"
+  },
+  "syntax_check": "PASS_ALL_NEW_PYTHON_AST",
+  "review_files_whitespace": "PASS_NO_TRAILING_WHITESPACE",
+  "git_diff_check": {
+    "status": "UNAVAILABLE",
+    "error": "this operation must be run in a work tree"
+  }
+}

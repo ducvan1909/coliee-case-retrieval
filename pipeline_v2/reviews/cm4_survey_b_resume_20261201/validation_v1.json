@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "tests_run": 175,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [
+    {
+      "test": "test_post_t02_explicit_read_fits_nonempty_source_and_resumes_without_assessing (pipeline_v2.experiments.context_manager_v2.tests.test_survey_read_fit_acceptance.SurveyReadFitAcceptanceTests.test_post_t02_explicit_read_fits_nonempty_source_and_resumes_without_assessing)",
+      "reason": "Historical CM4 survey pilot ledger is unavailable"
+    },
+    {
+      "test": "setUpClass (pipeline_v2.experiments.context_manager_v2.tests.test_context_request_progress.ContextRequestProgressTests)",
+      "reason": "Requires the original stopped rendered-fit pilot/source"
+    }
+  ],
+  "elapsed_seconds": 151.02862040000036,
+  "network_connections_prohibited": true,
+  "blocked_connect_attempts": 0,
+  "new_inference_or_deploy_calls": 0,
+  "actual_source_B_replayed": false,
+  "independent_review": "16 tests plus static review completed before reviewer usage limit",
+  "worker_integration_scope": "real compiler/cache wiring with mocked prefix gate; not actual B replay",
+  "source_hashes": {
+    "pipeline_v2/experiments/context_manager_v2/engine.py": "ee534a23c026eb0dc1bd1958ecad53c97eaa72734b4a1ab92d435a985316fda6",
+    "pipeline_v2/experiments/context_manager_v2/source_gate.py": "1a7a5b05e1fed1e4d2ab91609945c3c6957e4bf10a9d5c162801267b2f81891d",
+    "pipeline_v2/experiments/context_manager_v2/survey_policy.py": "036f4aa8546746ec41072dc09b1d1f387d07e1e185b77a1fcefd994d00a66503",
+    "pipeline_v2/experiments/context_manager_v2/survey_budget.py": "9440ad5e6b73f8c26d33e6f43c3b8924e21f3b699247e1c8def401cf3aad7e2d",
+    "pipeline_v2/experiments/context_manager_v2/source_boundaries.py": "c070e332f1c75900f3760bf981841a14dae057a7db602ee50ef5725b6af7af75",
+    "pipeline_v2/experiments/context_manager_v2/survey_priority.py": "33dd2ee8ebf3cb37d1beeb725082d60708be91884949ee87881014a5c03407de",
+    "pipeline_v2/experiments/context_manager_v2/survey_need_priority.py": "a18bcc9f30e1b54be0985880740d2ecc30a3f7342560b168bc4de79b4bfb2e2a",
+    "pipeline_v2/experiments/context_manager_v2/survey_packet.py": "80a8d4e0f4f93a78b39f2099f47af8027859950a581b1fe681222b114f4f80d3",
+    "pipeline_v2/experiments/context_manager_v2/live.py": "f735db86459fb600bbb0f4ee7cf71711288b6a44358b5bde7ba677bf7cbfd46f",
+    "pipeline_v2/experiments/cm4_citation_p3/worker.py": "5f4c512503df479c4ae840d67fa8506806289e95caff7794bc27c85f01275f27",
+    "pipeline_v2/experiments/cm4_modal_runtime/worker.py": "771de7596ab7a941010fdd1f50c38c2cf03db97b58d78e65d1820794d7211f96",
+    "pipeline_v2/docs/plan/CM4_PASSAGE_PRIORITY_SURVEY_PROPOSAL_20261201.md": "cfea930f608bd87cdf8af32f878fc279aed7e541b4f7ecd83bbcbf13e4f4301e",
+    "pipeline_v2/experiments/cm4_modal_runtime/fresh_case.py": "be72a18623be67cd201c075bbd3181865e1951afe3c835417aca6c209986037e",
+    "pipeline_v2/experiments/cm4_modal_runtime/survey_ab.py": "a6e019c087821155e699f15e6542e9565f5c9e732a95f47390ae32ff7eedbd53",
+    "pipeline_v2/experiments/cm4_modal_runtime/survey_audit.py": "ffc3b2cd0bec9d49f0c439ebae3bc66922995b69a43e4746a4158d92f9efa1b9",
+    "pipeline_v2/deployments/modal_cm4_runtime/fresh_case_service.py": "dbb3a9300e3b7e5cdad87161adf3869e3adb1fa779e065c00376fb6d5d5e53b4",
+    "pipeline_v2/experiments/cm4_modal_runtime/tests/test_survey_ab.py": "6cb9cba5c498333a8d2436e7a334c3bd93f724dc214993a26b758a435753059b",
+    "pipeline_v2/reviews/cm4_survey_ab_20261201/run.py": "b9f1f632d577a65973dac4220b8ceb5427f243eba0fac2a314d2d08e3cbffa4f",
+    "pipeline_v2/reviews/cm4_survey_ab_20261201/test_run.py": "6154c19521560ac402bb5199d524ae4986bf3990c77c980eb1fb5ccb00e47fc9",
+    "pipeline_v2/agent_harness/ledger.py": "3c3a01cf810196da8f7d233733550cba0de681dbe06cd8ae2589398298aed775",
+    "pipeline_v2/experiments/context_manager_v2/runtime_snapshot.py": "0b13482ce094954d78ace06b576c751fd7385ae5eedd7b185065b6ccd871dd64",
+    "pipeline_v2/experiments/context_manager_v2/tests/test_survey_streaming.py": "10ac3d4205fb930302c161a835f9dd6ca37efd9bed1efe0fcf95ca14e4048e55",
+    "pipeline_v2/experiments/cm4_modal_runtime/survey_b_resume.py": "8730c75ba74b44043b80d6df79cc6c2b6c36cf8ae376165e929c6f194be2dce2",
+    "pipeline_v2/experiments/cm4_modal_runtime/native.py": "3f7d151a18e7810222c0b616613ff8017af0d28f4e516e7772528f17577b0536",
+    "pipeline_v2/experiments/cm4_modal_runtime/runtime.py": "7280cf78ab69ac3e54588a9b07505b476297f0dc5289bc89c2eb633a7cbdaf1f",
+    "pipeline_v2/deployments/modal_cm4_runtime/app.py": "4d7f3d4d25f07bf69a9ab51243a141e26d69685caa3796bf59c9cfe38957db70",
+    "pipeline_v2/deployments/modal_cm4_runtime/survey_b_resume_service.py": "2e4c2165450b52d2e829ec70713922460b064ce7edb51934497f2e688dc5d476",
+    "pipeline_v2/reviews/cm4_survey_b_resume_20261201/run.py": "f96bb302c0f36b8b08141a9a2011f12db1b6ee315b5b277b916c81654205ada7"
+  }
+}

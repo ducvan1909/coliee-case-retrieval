@@ -36,7 +36,7 @@ def _citation_record(case, digest, raw, start, end):
 def self_citation(raw):
     """Only a labelled citation in the leading, structured decision header qualifies.
 
-    Stop at the first prose, section, or other non-header line. A citation in an
+    Stop at the first prose, section, or other non-header line. query case citation in an
     appendix, headnote or cited-authority list cannot enter this index.
     """
     position = 0
@@ -74,7 +74,7 @@ def explicit_citation_key(text):
 
 
 def approved_citation(need, raw_reader):
-    """Require one exact scoped citation support from the approved A need."""
+    """Require one exact scoped citation support from the approved query case need."""
     if not need.get('source_bound'):
         return None
     supports = [row for row in need.get('a_supports', ()) if row.get('role') == 'citation']
@@ -95,7 +95,7 @@ def approved_citation(need, raw_reader):
     raw = raw_reader(case)
     digest = sha256(raw).hexdigest()
     if digest != source['source_hash'] or raw[left:right] != citation['text'].encode('utf-8'):
-        raise HarnessError('Citation support differs from canonical A bytes')
+        raise HarnessError('Citation support differs from canonical query case bytes')
     return key, _citation_record(case, digest, raw, left, right)
 
 

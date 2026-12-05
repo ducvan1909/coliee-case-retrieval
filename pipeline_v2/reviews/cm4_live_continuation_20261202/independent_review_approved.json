@@ -1,0 +1,41 @@
+{
+  "reviewer_role": "tester_advanced",
+  "task": "/root/review_approved_continuation",
+  "status": "NO_CONFIRMED_P1_P2_REMAINING_IN_REVIEWED_SCOPE",
+  "findings": [
+    {
+      "priority": "P1",
+      "problem": "Recovery could apply an old completed effect to a new request with identical provider payload before a new effect attempt existed.",
+      "before_fix_reproduction": {
+        "old_request_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "new_request_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "actual_effect_count": 1,
+        "receipt_call_id": "fc-existing",
+        "applied_old_completed_raw": true,
+        "new_provider_calls": 0
+      },
+      "fix": "Persist request ID and sealed raw capture attempt hash before provider dispatch; require exact request/effect binding during recovery.",
+      "after_fix": "Independent reproduction raises UnknownEffectError with zero replies and zero RPC; five binding cases pass."
+    },
+    {
+      "priority": "P2",
+      "problem": "Runtime parent rejected the new live-checkpoint prepare success status.",
+      "fix": "Accept the stage-specific prepare status."
+    }
+  ],
+  "other_reviewed_invariants": [
+    "Exact source prefix/context/snapshot/usage and original repair52 binding",
+    "Idempotent abandonment bootstrap through cuts 380, 381, 382",
+    "Paid helper state 18+18, complete allowance seals, original95 baseline",
+    "Exact five retained source grants, same-input takeover and saved result",
+    "Only generation95 operational exclusion, unknown reservation retained",
+    "Current helper function IDs for the paid source cache",
+    "Incremental new cost floor separated from cumulative campaign floor"
+  ],
+  "evidence_type": "Main transcription of independent reviewer messages and local test results; not a raw provider receipt",
+  "limitations": [
+    "Read-only review and local no-provider checks only",
+    "No Modal preemption execution or semantic COLIEE quality claim",
+    "Actual worker gate on final package remains a separate acceptance artifact"
+  ]
+}

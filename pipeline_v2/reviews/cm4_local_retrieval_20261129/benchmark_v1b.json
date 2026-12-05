@@ -1,0 +1,497 @@
+{
+  "method": "shared validated session; fresh vector cache per variant; no OS cache flush",
+  "provider_calls": 0,
+  "workers": 2,
+  "variants": [
+    {
+      "variant": "optimized",
+      "items": [
+        {
+          "item_id": "d15b6ab62e987c97d74bd0838dba3dfdf02fc6ebc8dab7c971c2f0723db47013",
+          "timings": {
+            "case_bm25_seconds": 0.24535400000013396,
+            "passage_bm25_seconds": 0.3781847000000198,
+            "dense_readiness_seconds": 0.17724830000042857,
+            "query_vector_seconds": 0.6974597000007634,
+            "dense_query_seconds": 0.6983311000003596,
+            "dense_validation_seconds": 3.1665835000003426,
+            "total_seconds": 5.022136099998534
+          },
+          "prepared_differences": [
+            {
+              "path": "$.passages[48].origins[0].score",
+              "actual": 13.40484951858415,
+              "expected": 13.404849518584154
+            },
+            {
+              "path": "$.passages[49].origins[0].score",
+              "actual": 11.744895872106756,
+              "expected": 11.744895872106754
+            },
+            {
+              "path": "$.passages[51].origins[0].score",
+              "actual": 14.187819745279715,
+              "expected": 14.187819745279713
+            },
+            {
+              "path": "$.passages[52].origins[0].score",
+              "actual": 12.40124886603739,
+              "expected": 12.401248866037392
+            },
+            {
+              "path": "$.passages[55].origins[0].score",
+              "actual": 15.743775429108295,
+              "expected": 15.743775429108297
+            },
+            {
+              "path": "$.passages[56].origins[0].score",
+              "actual": 11.080274251032396,
+              "expected": 11.080274251032398
+            },
+            {
+              "path": "$.passages[57].origins[0].score",
+              "actual": 10.937204010859737,
+              "expected": 10.937204010859736
+            },
+            {
+              "path": "$.passages[60].origins[0].score",
+              "actual": 12.366055272370417,
+              "expected": 12.366055272370415
+            }
+          ],
+          "wall_seconds": 5.84889800000019,
+          "parity": "PASS",
+          "historical_origin_score_jitter": [
+            {
+              "path": "$.passages[48].origins[0].score",
+              "actual": 13.40484951858415,
+              "expected": 13.404849518584154
+            },
+            {
+              "path": "$.passages[49].origins[0].score",
+              "actual": 11.744895872106756,
+              "expected": 11.744895872106754
+            },
+            {
+              "path": "$.passages[51].origins[0].score",
+              "actual": 14.187819745279715,
+              "expected": 14.187819745279713
+            },
+            {
+              "path": "$.passages[52].origins[0].score",
+              "actual": 12.40124886603739,
+              "expected": 12.401248866037392
+            },
+            {
+              "path": "$.passages[55].origins[0].score",
+              "actual": 15.743775429108295,
+              "expected": 15.743775429108297
+            },
+            {
+              "path": "$.passages[56].origins[0].score",
+              "actual": 11.080274251032396,
+              "expected": 11.080274251032398
+            },
+            {
+              "path": "$.passages[57].origins[0].score",
+              "actual": 10.937204010859737,
+              "expected": 10.937204010859736
+            },
+            {
+              "path": "$.passages[60].origins[0].score",
+              "actual": 12.366055272370417,
+              "expected": 12.366055272370415
+            }
+          ],
+          "documents_sha256": "b326d60ecd55581d20bdd9c218de6948b42125c186620d2ae51c162e3246989f"
+        },
+        {
+          "item_id": "e1f1b4366dbe61d9427ffb167e7f3923e0383c5b7a69820000fca6d8c6feabd9",
+          "timings": {
+            "case_bm25_seconds": 0.1925447000000986,
+            "passage_bm25_seconds": 0.45683099999996557,
+            "dense_readiness_seconds": 0.06137449999914679,
+            "query_vector_seconds": 0.6711087999992742,
+            "dense_query_seconds": 0.4443029000012757,
+            "dense_validation_seconds": 2.737911600001098,
+            "total_seconds": 4.213371399999232
+          },
+          "wall_seconds": 4.291148299998895,
+          "parity": "PASS",
+          "historical_origin_score_jitter": [],
+          "documents_sha256": "9953fb42f71679858e0fe7b7f0987f098032141d7496f6e93d5836eabd9a7fc2"
+        },
+        {
+          "item_id": "94c103d0f96fef06b224f9b2116b022038aadb2c80d3b0eedebb089028c903f6",
+          "timings": {
+            "case_bm25_seconds": 0.22483299999998962,
+            "passage_bm25_seconds": 0.3816772000000128,
+            "dense_readiness_seconds": 0.1003800999988016,
+            "query_vector_seconds": 0.6868716000008135,
+            "dense_query_seconds": 0.5092296000002534,
+            "dense_validation_seconds": 2.8491737999993347,
+            "total_seconds": 4.444421700000021
+          },
+          "wall_seconds": 4.512203000000227,
+          "parity": "PASS",
+          "historical_origin_score_jitter": [],
+          "documents_sha256": "a84d6ed26c28e48672f43f27d08ade5a4649ef914cfe24ee1adee3c6083952f7"
+        },
+        {
+          "item_id": "9dcd645c6514a9e8099ba1a349ce0a37bbf69a9feed7395f9825272db5e2725b",
+          "timings": {
+            "case_bm25_seconds": 0.24568440000007286,
+            "passage_bm25_seconds": 0.40839249999999083,
+            "dense_readiness_seconds": 0.06795969999984663,
+            "query_vector_seconds": 0.6916251000002376,
+            "dense_query_seconds": 0.6329979000001913,
+            "dense_validation_seconds": 2.359951099999307,
+            "total_seconds": 4.009218499999406
+          },
+          "wall_seconds": 4.072812700000213,
+          "parity": "PASS",
+          "historical_origin_score_jitter": [],
+          "documents_sha256": "08eb8358c7290b05e31f5cb2612e9ae15ecffda1d0154a51e64cb2555e797a88"
+        }
+      ],
+      "status": "PASS",
+      "wall_seconds": 18.72922430000108,
+      "vector_stats": {
+        "shard_loads": 394,
+        "cache_hits": 5,
+        "raw_bytes_read": 274354794,
+        "load_seconds": 3.3207449999845267,
+        "cache_hit_verify_seconds": 0.010387600003014086,
+        "schedule_lookup_seconds": 0.07868730000154756,
+        "shard_metadata_seconds": 6.982953600003384,
+        "cached_bytes": 123863040,
+        "peak_managed_bytes": 133650400
+      }
+    },
+    {
+      "variant": "baseline",
+      "items": [
+        {
+          "item_id": "d15b6ab62e987c97d74bd0838dba3dfdf02fc6ebc8dab7c971c2f0723db47013",
+          "timings": {
+            "case_bm25_seconds": 0.24535400000013396,
+            "passage_bm25_seconds": 0.3781847000000198,
+            "dense_readiness_seconds": 0.1072519999997894,
+            "query_vector_seconds": 0.6120375999998942,
+            "dense_query_seconds": 0.5917191999997158,
+            "dense_validation_seconds": 0.9033739999995305,
+            "total_seconds": 2.4542496999983996
+          },
+          "prepared_differences": [
+            {
+              "path": "$.passages[48].origins[0].score",
+              "actual": 13.40484951858415,
+              "expected": 13.404849518584154
+            },
+            {
+              "path": "$.passages[49].origins[0].score",
+              "actual": 11.744895872106756,
+              "expected": 11.744895872106754
+            },
+            {
+              "path": "$.passages[51].origins[0].score",
+              "actual": 14.187819745279715,
+              "expected": 14.187819745279713
+            },
+            {
+              "path": "$.passages[52].origins[0].score",
+              "actual": 12.40124886603739,
+              "expected": 12.401248866037392
+            },
+            {
+              "path": "$.passages[55].origins[0].score",
+              "actual": 15.743775429108295,
+              "expected": 15.743775429108297
+            },
+            {
+              "path": "$.passages[56].origins[0].score",
+              "actual": 11.080274251032396,
+              "expected": 11.080274251032398
+            },
+            {
+              "path": "$.passages[57].origins[0].score",
+              "actual": 10.937204010859737,
+              "expected": 10.937204010859736
+            },
+            {
+              "path": "$.passages[60].origins[0].score",
+              "actual": 12.366055272370417,
+              "expected": 12.366055272370415
+            }
+          ],
+          "wall_seconds": 3.2629174000012426,
+          "parity": "PASS",
+          "historical_origin_score_jitter": [
+            {
+              "path": "$.passages[48].origins[0].score",
+              "actual": 13.40484951858415,
+              "expected": 13.404849518584154
+            },
+            {
+              "path": "$.passages[49].origins[0].score",
+              "actual": 11.744895872106756,
+              "expected": 11.744895872106754
+            },
+            {
+              "path": "$.passages[51].origins[0].score",
+              "actual": 14.187819745279715,
+              "expected": 14.187819745279713
+            },
+            {
+              "path": "$.passages[52].origins[0].score",
+              "actual": 12.40124886603739,
+              "expected": 12.401248866037392
+            },
+            {
+              "path": "$.passages[55].origins[0].score",
+              "actual": 15.743775429108295,
+              "expected": 15.743775429108297
+            },
+            {
+              "path": "$.passages[56].origins[0].score",
+              "actual": 11.080274251032396,
+              "expected": 11.080274251032398
+            },
+            {
+              "path": "$.passages[57].origins[0].score",
+              "actual": 10.937204010859737,
+              "expected": 10.937204010859736
+            },
+            {
+              "path": "$.passages[60].origins[0].score",
+              "actual": 12.366055272370417,
+              "expected": 12.366055272370415
+            }
+          ],
+          "documents_sha256": "b326d60ecd55581d20bdd9c218de6948b42125c186620d2ae51c162e3246989f"
+        },
+        {
+          "item_id": "e1f1b4366dbe61d9427ffb167e7f3923e0383c5b7a69820000fca6d8c6feabd9",
+          "timings": {
+            "case_bm25_seconds": 0.1925447000000986,
+            "passage_bm25_seconds": 0.45683099999996557,
+            "dense_readiness_seconds": 0.04900359999919601,
+            "query_vector_seconds": 0.6634408000008989,
+            "dense_query_seconds": 0.3400201000004017,
+            "dense_validation_seconds": 1.000325500001054,
+            "total_seconds": 2.3556386999989627
+          },
+          "wall_seconds": 2.4358713000001444,
+          "parity": "PASS",
+          "historical_origin_score_jitter": [],
+          "documents_sha256": "9953fb42f71679858e0fe7b7f0987f098032141d7496f6e93d5836eabd9a7fc2"
+        },
+        {
+          "item_id": "94c103d0f96fef06b224f9b2116b022038aadb2c80d3b0eedebb089028c903f6",
+          "timings": {
+            "case_bm25_seconds": 0.22483299999998962,
+            "passage_bm25_seconds": 0.3816772000000128,
+            "dense_readiness_seconds": 0.1298652999994374,
+            "query_vector_seconds": 0.6786284999998315,
+            "dense_query_seconds": 0.6245324999999866,
+            "dense_validation_seconds": 0.8534657000000152,
+            "total_seconds": 2.535978800000521
+          },
+          "wall_seconds": 2.618726400000014,
+          "parity": "PASS",
+          "historical_origin_score_jitter": [],
+          "documents_sha256": "a84d6ed26c28e48672f43f27d08ade5a4649ef914cfe24ee1adee3c6083952f7"
+        },
+        {
+          "item_id": "9dcd645c6514a9e8099ba1a349ce0a37bbf69a9feed7395f9825272db5e2725b",
+          "timings": {
+            "case_bm25_seconds": 0.24568440000007286,
+            "passage_bm25_seconds": 0.40839249999999083,
+            "dense_readiness_seconds": 0.04804340000009688,
+            "query_vector_seconds": 0.8019994999995106,
+            "dense_query_seconds": 0.4798840999992535,
+            "dense_validation_seconds": 0.9339861999997083,
+            "total_seconds": 2.505648000000292
+          },
+          "wall_seconds": 2.570105099999637,
+          "parity": "PASS",
+          "historical_origin_score_jitter": [],
+          "documents_sha256": "08eb8358c7290b05e31f5cb2612e9ae15ecffda1d0154a51e64cb2555e797a88"
+        }
+      ],
+      "status": "PASS",
+      "wall_seconds": 10.891979800000627,
+      "vector_stats": {}
+    },
+    {
+      "variant": "optimized",
+      "items": [
+        {
+          "item_id": "d15b6ab62e987c97d74bd0838dba3dfdf02fc6ebc8dab7c971c2f0723db47013",
+          "timings": {
+            "case_bm25_seconds": 0.24535400000013396,
+            "passage_bm25_seconds": 0.3781847000000198,
+            "dense_readiness_seconds": 0.06623570000010659,
+            "query_vector_seconds": 0.7126623000003747,
+            "dense_query_seconds": 0.5612165000002278,
+            "dense_validation_seconds": 0.7555382000009558,
+            "total_seconds": 2.3611307999999553
+          },
+          "prepared_differences": [
+            {
+              "path": "$.passages[48].origins[0].score",
+              "actual": 13.40484951858415,
+              "expected": 13.404849518584154
+            },
+            {
+              "path": "$.passages[49].origins[0].score",
+              "actual": 11.744895872106756,
+              "expected": 11.744895872106754
+            },
+            {
+              "path": "$.passages[51].origins[0].score",
+              "actual": 14.187819745279715,
+              "expected": 14.187819745279713
+            },
+            {
+              "path": "$.passages[52].origins[0].score",
+              "actual": 12.40124886603739,
+              "expected": 12.401248866037392
+            },
+            {
+              "path": "$.passages[55].origins[0].score",
+              "actual": 15.743775429108295,
+              "expected": 15.743775429108297
+            },
+            {
+              "path": "$.passages[56].origins[0].score",
+              "actual": 11.080274251032396,
+              "expected": 11.080274251032398
+            },
+            {
+              "path": "$.passages[57].origins[0].score",
+              "actual": 10.937204010859737,
+              "expected": 10.937204010859736
+            },
+            {
+              "path": "$.passages[60].origins[0].score",
+              "actual": 12.366055272370417,
+              "expected": 12.366055272370415
+            }
+          ],
+          "wall_seconds": 3.1553994999994757,
+          "parity": "PASS",
+          "historical_origin_score_jitter": [
+            {
+              "path": "$.passages[48].origins[0].score",
+              "actual": 13.40484951858415,
+              "expected": 13.404849518584154
+            },
+            {
+              "path": "$.passages[49].origins[0].score",
+              "actual": 11.744895872106756,
+              "expected": 11.744895872106754
+            },
+            {
+              "path": "$.passages[51].origins[0].score",
+              "actual": 14.187819745279715,
+              "expected": 14.187819745279713
+            },
+            {
+              "path": "$.passages[52].origins[0].score",
+              "actual": 12.40124886603739,
+              "expected": 12.401248866037392
+            },
+            {
+              "path": "$.passages[55].origins[0].score",
+              "actual": 15.743775429108295,
+              "expected": 15.743775429108297
+            },
+            {
+              "path": "$.passages[56].origins[0].score",
+              "actual": 11.080274251032396,
+              "expected": 11.080274251032398
+            },
+            {
+              "path": "$.passages[57].origins[0].score",
+              "actual": 10.937204010859737,
+              "expected": 10.937204010859736
+            },
+            {
+              "path": "$.passages[60].origins[0].score",
+              "actual": 12.366055272370417,
+              "expected": 12.366055272370415
+            }
+          ],
+          "documents_sha256": "b326d60ecd55581d20bdd9c218de6948b42125c186620d2ae51c162e3246989f"
+        },
+        {
+          "item_id": "e1f1b4366dbe61d9427ffb167e7f3923e0383c5b7a69820000fca6d8c6feabd9",
+          "timings": {
+            "case_bm25_seconds": 0.1925447000000986,
+            "passage_bm25_seconds": 0.45683099999996557,
+            "dense_readiness_seconds": 0.04966290000083973,
+            "query_vector_seconds": 0.6458736999993562,
+            "dense_query_seconds": 0.30982569999832776,
+            "dense_validation_seconds": 0.6946616999994149,
+            "total_seconds": 1.9573457000005874
+          },
+          "wall_seconds": 2.0175529000007373,
+          "parity": "PASS",
+          "historical_origin_score_jitter": [],
+          "documents_sha256": "9953fb42f71679858e0fe7b7f0987f098032141d7496f6e93d5836eabd9a7fc2"
+        },
+        {
+          "item_id": "94c103d0f96fef06b224f9b2116b022038aadb2c80d3b0eedebb089028c903f6",
+          "timings": {
+            "case_bm25_seconds": 0.22483299999998962,
+            "passage_bm25_seconds": 0.3816772000000128,
+            "dense_readiness_seconds": 0.04327530000045954,
+            "query_vector_seconds": 0.6882439000000886,
+            "dense_query_seconds": 0.5789386999986164,
+            "dense_validation_seconds": 0.6348839000002044,
+            "total_seconds": 2.198274299998957
+          },
+          "wall_seconds": 2.2532172999999602,
+          "parity": "PASS",
+          "historical_origin_score_jitter": [],
+          "documents_sha256": "a84d6ed26c28e48672f43f27d08ade5a4649ef914cfe24ee1adee3c6083952f7"
+        },
+        {
+          "item_id": "9dcd645c6514a9e8099ba1a349ce0a37bbf69a9feed7395f9825272db5e2725b",
+          "timings": {
+            "case_bm25_seconds": 0.24568440000007286,
+            "passage_bm25_seconds": 0.40839249999999083,
+            "dense_readiness_seconds": 0.04637130000082834,
+            "query_vector_seconds": 0.6069766000000527,
+            "dense_query_seconds": 0.4939337000014348,
+            "dense_validation_seconds": 0.6541178999996191,
+            "total_seconds": 2.0699805000003835
+          },
+          "wall_seconds": 2.124847099999897,
+          "parity": "PASS",
+          "historical_origin_score_jitter": [],
+          "documents_sha256": "08eb8358c7290b05e31f5cb2612e9ae15ecffda1d0154a51e64cb2555e797a88"
+        }
+      ],
+      "status": "PASS",
+      "wall_seconds": 9.55616960000043,
+      "vector_stats": {
+        "shard_loads": 394,
+        "cache_hits": 5,
+        "raw_bytes_read": 274354794,
+        "load_seconds": 1.8751326000001427,
+        "cache_hit_verify_seconds": 0.01249649999954272,
+        "schedule_lookup_seconds": 0.08167429998502485,
+        "shard_metadata_seconds": 1.4176951999907033,
+        "cached_bytes": 123863040,
+        "peak_managed_bytes": 133650400
+      }
+    }
+  ],
+  "historical_dense_phase_seconds": 100.05770489999986,
+  "gw3_unchanged": true,
+  "status": "PASS",
+  "session_initialization_seconds": 33.24259069999971,
+  "adapter_sha256": "8054be00cc95dfeee5cf7f2553ae72d0818f1890d75098ee285c6915f08606d1"
+}

@@ -1,0 +1,640 @@
+{
+  "scope": "new configured fresh plus opt-in configured query generation APIs; historical run factories remain exact pinned",
+  "files": [
+    {
+      "file": "pipeline_v2/configuration/core.py",
+      "classification": "configured_path",
+      "relevant_lines": [
+        {
+          "line": 11,
+          "text": "VERSION = 'coliee-effective-configuration-v1'"
+        },
+        {
+          "line": 45,
+          "text": "raise ConfigurationError('Credential field forbidden in configuration')"
+        },
+        {
+          "line": 77,
+          "text": "raise ConfigurationError('Cannot read configuration JSON') from None"
+        },
+        {
+          "line": 87,
+          "text": "raise ConfigurationError('Unknown configuration version')"
+        },
+        {
+          "line": 280,
+          "text": "def load_configuration(root=None, *, config=None, env_file=None, environ=None):"
+        },
+        {
+          "line": 366,
+          "text": "return {'version':'coliee-configuration-binding-v1','configuration':value,"
+        },
+        {
+          "line": 367,
+          "text": "'configuration_sha256':sha256(canonical(value)).hexdigest(),'deployment_receipts':checked,"
+        }
+      ]
+    },
+    {
+      "file": "pipeline_v2/configuration/bootstrap.py",
+      "classification": "configured_path",
+      "relevant_lines": [
+        {
+          "line": 15,
+          "text": "def build_launch(configuration, module, args, *, root=None, legacy_env_file=None, parent=None, resolved_snapshot_file=None):"
+        },
+        {
+          "line": 18,
+          "text": "raise ConfigurationError('Module is not allowed by configuration bootstrap')"
+        },
+        {
+          "line": 27,
+          "text": "if any(a in ('--config','--env-file','--configuration-snapshot') or a.startswith(('--config=','--env-file=','--configuration-snapshot=')) for a in args):"
+        },
+        {
+          "line": 28,
+          "text": "raise ConfigurationError('Select configuration on the bootstrap')"
+        },
+        {
+          "line": 29,
+          "text": "args=[*args,'--configuration-snapshot',str(resolved_snapshot_file)]"
+        },
+        {
+          "line": 39,
+          "text": "environment=configuration.environment(parent)"
+        },
+        {
+          "line": 44,
+          "text": "def run_module(configuration,module,args,*,root=None,parent=None):"
+        },
+        {
+          "line": 45,
+          "text": "\"\"\"Runs only at the operator's explicit `configuration run` invocation.\"\"\""
+        },
+        {
+          "line": 49,
+          "text": "resolved = Path(temporary)/'configuration.json'"
+        },
+        {
+          "line": 51,
+          "text": "resolved.write_bytes(canonical(configuration.snapshot()))"
+        },
+        {
+          "line": 52,
+          "text": "command,environment=build_launch(configuration,module,args,root=root,"
+        }
+      ]
+    },
+    {
+      "file": "pipeline_v2/configuration/deployment.py",
+      "classification": "configured_path",
+      "relevant_lines": [
+        {
+          "line": 61,
+          "text": "for relative in ('pipeline_v2/__init__.py', 'pipeline_v2/configuration/__init__.py',"
+        },
+        {
+          "line": 62,
+          "text": "'pipeline_v2/configuration/core.py', 'pipeline_v2/configuration/deployment.py'):"
+        }
+      ]
+    },
+    {
+      "file": "pipeline_v2/experiments/cm4_modal_runtime/configured.py",
+      "classification": "configured_path",
+      "relevant_lines": [
+        {
+          "line": 6,
+          "text": "from pipeline_v2.configuration import validate_snapshot, validate_binding"
+        },
+        {
+          "line": 7,
+          "text": "from pipeline_v2.configuration.core import canonical"
+        },
+        {
+          "line": 121,
+          "text": "def build_spec(root, manifest, manifest_sha, workdir, configuration, query_id, *,"
+        },
+        {
+          "line": 126,
+          "text": "snapshot = snapshot_of(configuration)"
+        },
+        {
+          "line": 156,
+          "text": "result.update(version=VERSION, configuration=snapshot, configuration_sha256=sha256(canonical(snapshot)).hexdigest(),"
+        },
+        {
+          "line": 163,
+          "text": "blocked_queries=[], fresh_case={'independent_case':True, 'configuration_version':VERSION},"
+        },
+        {
+          "line": 175,
+          "text": "def prepare_spec(root, manifest_path, workdir, output, configuration, query_id, **kwargs):"
+        },
+        {
+          "line": 177,
+          "text": "spec = build_spec(root, manifest, digest(manifest_path), workdir, configuration, query_id, **kwargs)"
+        },
+        {
+          "line": 187,
+          "text": "from pipeline_v2.configuration import load_configuration"
+        },
+        {
+          "line": 194,
+          "text": "parser.add_argument('--configuration-snapshot', type=Path)"
+        },
+        {
+          "line": 202,
+          "text": "if args.configuration_snapshot:"
+        },
+        {
+          "line": 205,
+          "text": "from pipeline_v2.configuration.core import _read"
+        },
+        {
+          "line": 206,
+          "text": "cfg = snapshot_of(_read(args.configuration_snapshot))"
+        },
+        {
+          "line": 208,
+          "text": "cfg = load_configuration(args.root, config=args.config, env_file=args.env_file)"
+        },
+        {
+          "line": 213,
+          "text": "print(json.dumps({'status':'local_configured_spec_valid', 'configuration_sha256':spec['configuration_sha256'],"
+        },
+        {
+          "line": 225,
+          "text": "expected = build_spec(root, manifest, spec['manifest_sha256'], workdir, spec['configuration'], spec['query_id'],"
+        }
+      ]
+    },
+    {
+      "file": "pipeline_v2/experiments/cm4_modal_runtime/worker.py",
+      "classification": "configured_path",
+      "relevant_lines": [
+        {
+          "line": 90,
+          "text": "from pipeline_v2.agent_harness.modal_qwen import ModalQwenTransport, APP_NAME"
+        },
+        {
+          "line": 112,
+          "text": "snapshot = spec.get('configuration') if configured else None"
+        },
+        {
+          "line": 228,
+          "text": "instance = modal.Cls.from_name(APP_NAME, 'Qwen',"
+        },
+        {
+          "line": 282,
+          "text": "from pipeline_v2.agent_harness.modal_qwen import ProfiledQwenTransport"
+        },
+        {
+          "line": 283,
+          "text": "transport_type = wrap_transport(ProfiledQwenTransport if configured else ModalQwenTransport, job,"
+        },
+        {
+          "line": 288,
+          "text": "**({'model_profile':snapshot['models']['controller'],'resources':snapshot['resources']} if configured else {}))"
+        },
+        {
+          "line": 324,
+          "text": "modal.Cls.from_name(reranker_protocol.APP_NAME, 'Reranker',"
+        }
+      ]
+    },
+    {
+      "file": "pipeline_v2/agent_harness/modal_qwen.py",
+      "classification": "configurednewexecution_with_explicit_legacy_compatibility",
+      "relevant_lines": [
+        {
+          "line": 24,
+          "text": "from pipeline_v2.deployments.modal_qwen36_27b.app import ("
+        },
+        {
+          "line": 25,
+          "text": "APP_NAME,"
+        },
+        {
+          "line": 56,
+          "text": "def _profile_values(model_profile):"
+        },
+        {
+          "line": 58,
+          "text": "if model_profile is None:"
+        },
+        {
+          "line": 62,
+          "text": "if (not isinstance(model_profile, dict) or not required <= model_profile.keys()"
+        },
+        {
+          "line": 63,
+          "text": "or not isinstance(model_profile.get('assets'), dict)"
+        },
+        {
+          "line": 64,
+          "text": "or set(model_profile['assets']) != set(ASSET_SHA256)"
+        },
+        {
+          "line": 65,
+          "text": "or any(not isinstance(model_profile[k], str) or not model_profile[k]"
+        },
+        {
+          "line": 68,
+          "text": "if (not re.fullmatch(r'[a-f0-9]{40}',model_profile['revision'])"
+        },
+        {
+          "line": 70,
+          "text": "for pin in model_profile['assets'].values())"
+        },
+        {
+          "line": 71,
+          "text": "or any(not integer(model_profile[k],minimum=1) for k in ('context_tokens','output_tokens'))"
+        },
+        {
+          "line": 72,
+          "text": "or model_profile['output_tokens']>model_profile['context_tokens']):"
+        },
+        {
+          "line": 74,
+          "text": "return model_profile"
+        },
+        {
+          "line": 83,
+          "text": "def prepare_tokenizer_assets(directory, *, model_profile=None):"
+        },
+        {
+          "line": 85,
+          "text": "active = _profile_values(model_profile)"
+        },
+        {
+          "line": 130,
+          "text": "remote = modal.Cls.from_name(APP_NAME, \"Qwen\")()"
+        },
+        {
+          "line": 145,
+          "text": "remote_factory=None, wait_seconds=DEFAULT_WAIT_SECONDS, model_profile=None):"
+        },
+        {
+          "line": 152,
+          "text": "self.model_profile = deepcopy(model_profile) if model_profile is not None else None"
+        },
+        {
+          "line": 153,
+          "text": "active = _profile_values(self.model_profile)"
+        },
+        {
+          "line": 179,
+          "text": "if remote_factory is None and self.model_profile is not None:"
+        },
+        {
+          "line": 400,
+          "text": "def _model_reply(result, expected_input_tokens, max_tokens, receipt, *, model_profile=None):"
+        },
+        {
+          "line": 421,
+          "text": "profile = _profile_values(model_profile)"
+        },
+        {
+          "line": 446,
+          "text": "class ProfiledQwenTransport(ModalQwenTransport):"
+        },
+        {
+          "line": 448,
+          "text": "def __init__(self, *args, model_profile, resources=None, **kwargs):"
+        },
+        {
+          "line": 449,
+          "text": "if not isinstance(model_profile, dict) or not model_profile:"
+        },
+        {
+          "line": 452,
+          "text": "super().__init__(*args, model_profile=model_profile, **kwargs)"
+        },
+        {
+          "line": 456,
+          "text": "model_profile=self.model_profile)"
+        }
+      ]
+    },
+    {
+      "file": "pipeline_v2/experiments/context_manager_v2/prompt_profiles.py",
+      "classification": "configured_path",
+      "relevant_lines": []
+    },
+    {
+      "file": "pipeline_v2/experiments/cm4_modal_runtime/query_replay.py",
+      "classification": "configured_path",
+      "relevant_lines": [
+        {
+          "line": 116,
+          "text": "configuration=None,structured_outputs_policy=None):"
+        },
+        {
+          "line": 120,
+          "text": "if configuration is not None:"
+        },
+        {
+          "line": 121,
+          "text": "from pipeline_v2.configuration import validate_snapshot"
+        },
+        {
+          "line": 123,
+          "text": "snapshot=validate_snapshot(configuration)"
+        },
+        {
+          "line": 149,
+          "text": "if snapshot is not None:plan['configuration']=snapshot"
+        },
+        {
+          "line": 156,
+          "text": "def run_generations(root,manifest,workdir,part,checkpoint,*,configuration=None,"
+        },
+        {
+          "line": 160,
+          "text": "configuration=configuration,structured_outputs_policy=structured_outputs_policy)"
+        }
+      ]
+    },
+    {
+      "file": "pipeline_v2/experiments/cm4_modal_runtime/query_replay_generation.py",
+      "classification": "configurednewexecution_with_explicit_legacy_compatibility",
+      "relevant_lines": [
+        {
+          "line": 11,
+          "text": "from pipeline_v2.agent_harness.modal_qwen import ModalQwenTransport,ProfiledQwenTransport,APP_NAME,PAYLOAD_HEADER"
+        },
+        {
+          "line": 34,
+          "text": "def transport(root,configuration=None):"
+        },
+        {
+          "line": 35,
+          "text": "if configuration is not None:"
+        },
+        {
+          "line": 36,
+          "text": "from pipeline_v2.configuration import validate_snapshot"
+        },
+        {
+          "line": 37,
+          "text": "snapshot=validate_snapshot(configuration)"
+        },
+        {
+          "line": 39,
+          "text": "return ProfiledQwenTransport(Path(root)/profile['tokenizer_dir'],model_profile=profile,"
+        },
+        {
+          "line": 41,
+          "text": "return ModalQwenTransport(Path(root)/'cache/tokenizers/qwen36_27b_fp8',remote_factory=lambda:None)"
+        },
+        {
+          "line": 44,
+          "text": "def _configuration(plan):"
+        },
+        {
+          "line": 45,
+          "text": "if 'configuration' not in plan:return None"
+        },
+        {
+          "line": 46,
+          "text": "from pipeline_v2.configuration import validate_snapshot"
+        },
+        {
+          "line": 48,
+          "text": "snapshot=validate_snapshot(plan['configuration'])"
+        },
+        {
+          "line": 73,
+          "text": "snapshot=_configuration(plan)"
+        },
+        {
+          "line": 75,
+          "text": "model_profile=snapshot['models']['controller']if snapshot is not None else None)"
+        },
+        {
+          "line": 108,
+          "text": "_configuration(plan)"
+        },
+        {
+          "line": 174,
+          "text": "snapshot=_configuration(plan)"
+        },
+        {
+          "line": 183,
+          "text": "else:method=modal.Cls.from_name(APP_NAME,'Qwen',environment_name='main')().generate.hydrate()"
+        }
+      ]
+    },
+    {
+      "file": "pipeline_v2/experiments/cm4_modal_runtime/query_attribution_compare.py",
+      "classification": "configurednewexecution_with_explicit_legacy_compatibility",
+      "relevant_lines": [
+        {
+          "line": 18,
+          "text": "from pipeline_v2.agent_harness.modal_qwen import ModalQwenTransport,ProfiledQwenTransport,PAYLOAD_HEADER,APP_NAME"
+        },
+        {
+          "line": 104,
+          "text": "def _configuration(plan):"
+        },
+        {
+          "line": 105,
+          "text": "if 'configuration' not in plan:return None"
+        },
+        {
+          "line": 106,
+          "text": "from pipeline_v2.configuration import validate_snapshot"
+        },
+        {
+          "line": 108,
+          "text": "snapshot=validate_snapshot(plan['configuration'])"
+        },
+        {
+          "line": 125,
+          "text": "def _transport(root,configuration=None):"
+        },
+        {
+          "line": 126,
+          "text": "if configuration is not None:"
+        },
+        {
+          "line": 127,
+          "text": "from pipeline_v2.configuration import validate_snapshot"
+        },
+        {
+          "line": 128,
+          "text": "snapshot=validate_snapshot(configuration);profile=snapshot['models']['controller']"
+        },
+        {
+          "line": 129,
+          "text": "return ProfiledQwenTransport(Path(root)/profile['tokenizer_dir'],model_profile=profile,"
+        },
+        {
+          "line": 131,
+          "text": "return ModalQwenTransport(Path(root)/'cache/tokenizers/qwen36_27b_fp8',remote_factory=lambda:None)"
+        },
+        {
+          "line": 135,
+          "text": "configuration=None,structured_outputs_policy=None):"
+        },
+        {
+          "line": 140,
+          "text": "if configuration is not None:"
+        },
+        {
+          "line": 141,
+          "text": "from pipeline_v2.configuration import validate_snapshot"
+        },
+        {
+          "line": 142,
+          "text": "if saved.get('configuration')!=validate_snapshot(configuration):"
+        },
+        {
+          "line": 143,
+          "text": "raise HarnessError('Existing comparison configuration differs; new experiment required')"
+        },
+        {
+          "line": 163,
+          "text": "if configuration is not None:"
+        },
+        {
+          "line": 164,
+          "text": "from pipeline_v2.configuration import validate_snapshot"
+        },
+        {
+          "line": 166,
+          "text": "configuration=validate_snapshot(configuration);target=target_of(configuration)"
+        },
+        {
+          "line": 169,
+          "text": "transport=_transport(root,configuration)"
+        },
+        {
+          "line": 181,
+          "text": "if configuration is not None:"
+        },
+        {
+          "line": 182,
+          "text": "plan['configuration']=deepcopy(configuration)"
+        },
+        {
+          "line": 184,
+          "text": "_configuration(plan)"
+        },
+        {
+          "line": 209,
+          "text": "configuration=_configuration(plan)"
+        },
+        {
+          "line": 210,
+          "text": "transport=_transport(root,configuration)"
+        },
+        {
+          "line": 216,
+          "text": "if configuration is None:matched._validate_execution_target(root,plan)"
+        },
+        {
+          "line": 224,
+          "text": "self.configuration=_configuration(plan)"
+        },
+        {
+          "line": 225,
+          "text": "self.transport=_transport(root,self.configuration)"
+        },
+        {
+          "line": 231,
+          "text": "if self.configuration is not None:"
+        },
+        {
+          "line": 234,
+          "text": "else:method=modal.Cls.from_name(APP_NAME,'Qwen',environment_name='main')().generate.hydrate()"
+        },
+        {
+          "line": 238,
+          "text": "if self.configuration is not None and getattr(self.method,'object_id',None)!=self.plan['execution_target']['function_ids']['controller']:"
+        },
+        {
+          "line": 274,
+          "text": "if self.configuration is not None and raw.get('structured_outputs_policy')!=self.plan['expected_structured_outputs_policy']:"
+        },
+        {
+          "line": 444,
+          "text": "snapshot=_configuration(plan)"
+        }
+      ]
+    },
+    {
+      "file": "pipeline_v2/deployments/configured_controller/app.py",
+      "classification": "configured_path",
+      "relevant_lines": [
+        {
+          "line": 1,
+          "text": "\"\"\"Controller deployment bound to an explicit frozen configuration snapshot.\"\"\""
+        },
+        {
+          "line": 12,
+          "text": "from pipeline_v2.configuration.deployment import ("
+        },
+        {
+          "line": 23,
+          "text": "APP_NAME = TARGET['apps']['controller']['app']"
+        },
+        {
+          "line": 33,
+          "text": "app = modal.App(APP_NAME)"
+        }
+      ]
+    },
+    {
+      "file": "pipeline_v2/deployments/configured_reranker/app.py",
+      "classification": "configured_path",
+      "relevant_lines": [
+        {
+          "line": 8,
+          "text": "from pipeline_v2.configuration.deployment import ("
+        },
+        {
+          "line": 19,
+          "text": "APP_NAME = TARGET['apps']['reranker']['app']"
+        },
+        {
+          "line": 25,
+          "text": "app = modal.App(APP_NAME)"
+        }
+      ]
+    },
+    {
+      "file": "pipeline_v2/deployments/modal_cm4_runtime/app.py",
+      "classification": "configured_path",
+      "relevant_lines": [
+        {
+          "line": 13,
+          "text": "APP_NAME = 'coliee-cm4-full-runtime-v1'"
+        },
+        {
+          "line": 18,
+          "text": "from pipeline_v2.configuration.deployment import optional_deployment_snapshot, include_deployment_snapshot, SNAPSHOT_ENV"
+        },
+        {
+          "line": 21,
+          "text": "APP_NAME = CONFIGURATION['target']['apps']['cpu']['app']"
+        },
+        {
+          "line": 25,
+          "text": "app = modal.App(APP_NAME)"
+        }
+      ]
+    }
+  ],
+  "legacy_execution_entrypoints": [
+    "fresh_case.py static factories",
+    "historical handoff/retry services",
+    "standalone historical modal_qwen36 app and canary"
+  ],
+  "new_account": "ducvan122006",
+  "baseline_model": "Qwen/Qwen3.6-27B-FP8",
+  "treatment_model": "Qwen/Qwen3.8-27B-FP8",
+  "all_phases_use_single_frozen_transport": true,
+  "provider_calls": 0
+}

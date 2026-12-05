@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-27",
+  "mode": "read_only",
+  "reviewers": [
+    {
+      "agent": "/root/citation_acceptance",
+      "scope": "27 actual decision excerpts, source hashes and UTF-8 spans; seven semantic reasons",
+      "findings": [
+        "Q21 local target distinction and Q38 positive bridge are grounded in received evidence; this is not binary gold adjudication.",
+        "Q39 partial B, Q49 incomplete A attribution, Q52 absent A identity details and Q56 unread B[17] do not support assertive different-decision conclusions.",
+        "Q49 second A span is original citation support, not automatic source drift.",
+        "Q58 unresolved keeps the binary negative control; optional extra reads are not mandatory when evidence suffices.",
+        "P1/P2 model-visible payloads differ; positive count changes do not measure quality or isolate causes."
+      ]
+    },
+    {
+      "agent": "/root/citation_implement",
+      "scope": "Actual query-closing payloads and instructions, received wire schemas and receipts",
+      "findings": [
+        "All seven closing payloads retain prior final decision/selected status but omit citation relation/reason/ref summary.",
+        "candidate_list receives full citation-decision instructions even when only conclude_search_query is offered.",
+        "Q38 closing reason claims no evidence while its card records select; host outcome/prediction remain resolved/selected.",
+        "22 raw responses validate against actual wire schemas; eight requests contain nested anyOf. Not all schema branches or read tools were exercised."
+      ]
+    }
+  ],
+  "new_provider_calls": 0,
+  "production_edits": 0,
+  "protocol_acceptance": "pass_for_observed_paths",
+  "semantic_acceptance": "not_established",
+  "full_290": "held"
+}

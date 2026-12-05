@@ -1,0 +1,531 @@
+{
+  "variant": "current",
+  "tokenizer_fingerprint": "5bf37a9c1d09e202af2a5f146076103048b02cfea492a4685675b9483621907e",
+  "policy_fingerprint": "1edfa0c2b6f6bae014cc057584514512581a4ad817211b538a857726dbe5a764",
+  "warmups": 2,
+  "repeats": 10,
+  "preliminary_and_final_counters": "Both real pinned ModalQwenTransport counters",
+  "results": [
+    {
+      "label": "minimal",
+      "historical_prefix_seq": null,
+      "prepare_ms_samples": [
+        25.893499987432733,
+        25.530099985189736,
+        25.500799994915724,
+        26.23049999237992,
+        25.16509999986738,
+        26.38749999459833,
+        26.35349999764003,
+        25.41699999710545,
+        24.947800004156306,
+        25.325800001155585
+      ],
+      "median_ms": 25.51544999005273,
+      "p95_ms": 26.38749999459833,
+      "exact_input_tokens": [
+        2195,
+        2195,
+        2195,
+        2195,
+        2195,
+        2195,
+        2195,
+        2195,
+        2195,
+        2195
+      ],
+      "raw_excerpt_bytes": [
+        3743,
+        3743,
+        3743,
+        3743,
+        3743,
+        3743,
+        3743,
+        3743,
+        3743,
+        3743
+      ],
+      "tokenizer_calls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "catalog_records": 1,
+      "draft_bytes": 479,
+      "cold_replay_ms": null,
+      "prepare_pure": true,
+      "provider_calls": 0,
+      "paired": {
+        "samples": [
+          {
+            "baseline_ms": 33.982799999648705,
+            "current_ms": 25.893499987432733,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 32.36809998634271,
+            "current_ms": 25.530099985189736,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 32.18390000984073,
+            "current_ms": 25.500799994915724,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 31.69279999565333,
+            "current_ms": 26.23049999237992,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 31.988400005502626,
+            "current_ms": 25.16509999986738,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 34.021500003291294,
+            "current_ms": 26.38749999459833,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 32.803499983856454,
+            "current_ms": 26.35349999764003,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 32.6370999973733,
+            "current_ms": 25.41699999710545,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 30.792800011113286,
+            "current_ms": 24.947800004156306,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          },
+          {
+            "baseline_ms": 32.228399999439716,
+            "current_ms": 25.325800001155585,
+            "baseline_tokens": 2161,
+            "current_tokens": 2195
+          }
+        ],
+        "baseline_median_ms": 32.298249992891215,
+        "baseline_p95_ms": 34.021500003291294,
+        "median_gate_pass": true,
+        "p95_gate_pass": true,
+        "token_gate_pass": true,
+        "same_raw_evidence": true,
+        "method": "Captured baseline Engine.prepare/_pack_payload and passage_review/model_view modules, current unchanged shared dependencies, same immutable current runtime and SQLite prefix. No provider; byte/text parity asserted."
+      }
+    },
+    {
+      "label": "early",
+      "historical_prefix_seq": 345,
+      "prepare_ms_samples": [
+        111.76879997947253,
+        100.41610000189394,
+        114.05630002263933,
+        330.36329998867586,
+        107.04040000564419,
+        106.75850001280196,
+        101.35900002205744,
+        113.42059998423792,
+        112.74449998745695,
+        104.05809999792837
+      ],
+      "median_ms": 109.40459999255836,
+      "p95_ms": 330.36329998867586,
+      "exact_input_tokens": [
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939,
+        2939
+      ],
+      "raw_excerpt_bytes": [
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243,
+        3243
+      ],
+      "tokenizer_calls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "catalog_records": 81,
+      "draft_bytes": 2,
+      "cold_replay_ms": 11485.101700003725,
+      "prepare_pure": true,
+      "provider_calls": 0,
+      "paired": {
+        "samples": [
+          {
+            "baseline_ms": 112.26019999594428,
+            "current_ms": 111.76879997947253,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 110.9580000047572,
+            "current_ms": 100.41610000189394,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 116.31939999642782,
+            "current_ms": 114.05630002263933,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 113.33779999404214,
+            "current_ms": 330.36329998867586,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 116.78270000265911,
+            "current_ms": 107.04040000564419,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 109.24590000649914,
+            "current_ms": 106.75850001280196,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 110.43050000444055,
+            "current_ms": 101.35900002205744,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 113.1009999953676,
+            "current_ms": 113.42059998423792,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 114.81499997898936,
+            "current_ms": 112.74449998745695,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          },
+          {
+            "baseline_ms": 112.15440000523813,
+            "current_ms": 104.05809999792837,
+            "baseline_tokens": 2895,
+            "current_tokens": 2939
+          }
+        ],
+        "baseline_median_ms": 112.68059999565594,
+        "baseline_p95_ms": 116.78270000265911,
+        "median_gate_pass": true,
+        "p95_gate_pass": false,
+        "token_gate_pass": true,
+        "same_raw_evidence": true,
+        "method": "Captured baseline Engine.prepare/_pack_payload and passage_review/model_view modules, current unchanged shared dependencies, same immutable current runtime and SQLite prefix. No provider; byte/text parity asserted."
+      }
+    },
+    {
+      "label": "middle",
+      "historical_prefix_seq": 1721,
+      "prepare_ms_samples": [
+        147.42729999125004,
+        133.68689999333583,
+        135.32560001476668,
+        137.3162000090815,
+        134.10990001284517,
+        139.77870001690462,
+        143.26800001435913,
+        154.7712000028696,
+        144.19469999847934,
+        214.11870000883937
+      ],
+      "median_ms": 141.52335001563188,
+      "p95_ms": 214.11870000883937,
+      "exact_input_tokens": [
+        3350,
+        3350,
+        3350,
+        3350,
+        3350,
+        3350,
+        3350,
+        3350,
+        3350,
+        3350
+      ],
+      "raw_excerpt_bytes": [
+        4402,
+        4402,
+        4402,
+        4402,
+        4402,
+        4402,
+        4402,
+        4402,
+        4402,
+        4402
+      ],
+      "tokenizer_calls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "catalog_records": 380,
+      "draft_bytes": 2,
+      "cold_replay_ms": 77680.45029998757,
+      "prepare_pure": true,
+      "provider_calls": 0,
+      "paired": {
+        "samples": [
+          {
+            "baseline_ms": 146.56429999740794,
+            "current_ms": 147.42729999125004,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 140.97399997990578,
+            "current_ms": 133.68689999333583,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 148.19499998702668,
+            "current_ms": 135.32560001476668,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 147.60029999888502,
+            "current_ms": 137.3162000090815,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 150.1177000172902,
+            "current_ms": 134.10990001284517,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 153.11689997906797,
+            "current_ms": 139.77870001690462,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 155.14950000215322,
+            "current_ms": 143.26800001435913,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 150.36259999033064,
+            "current_ms": 154.7712000028696,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 169.29890000028536,
+            "current_ms": 144.19469999847934,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          },
+          {
+            "baseline_ms": 256.43949999357574,
+            "current_ms": 214.11870000883937,
+            "baseline_tokens": 3317,
+            "current_tokens": 3350
+          }
+        ],
+        "baseline_median_ms": 150.2401500038104,
+        "baseline_p95_ms": 256.43949999357574,
+        "median_gate_pass": true,
+        "p95_gate_pass": true,
+        "token_gate_pass": true,
+        "same_raw_evidence": true,
+        "method": "Captured baseline Engine.prepare/_pack_payload and passage_review/model_view modules, current unchanged shared dependencies, same immutable current runtime and SQLite prefix. No provider; byte/text parity asserted."
+      }
+    },
+    {
+      "label": "late",
+      "historical_prefix_seq": 3435,
+      "prepare_ms_samples": [
+        178.28530000406317,
+        185.2499000087846,
+        185.50930000492372,
+        179.20480002067052,
+        188.96379999932833,
+        180.9695000119973,
+        193.02750000497326,
+        177.51800001133233,
+        180.48650000127964,
+        181.6813000186812
+      ],
+      "median_ms": 181.32540001533926,
+      "p95_ms": 193.02750000497326,
+      "exact_input_tokens": [
+        3009,
+        3009,
+        3009,
+        3009,
+        3009,
+        3009,
+        3009,
+        3009,
+        3009,
+        3009
+      ],
+      "raw_excerpt_bytes": [
+        3601,
+        3601,
+        3601,
+        3601,
+        3601,
+        3601,
+        3601,
+        3601,
+        3601,
+        3601
+      ],
+      "tokenizer_calls": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "catalog_records": 653,
+      "draft_bytes": 2,
+      "cold_replay_ms": 237132.93649998377,
+      "prepare_pure": true,
+      "provider_calls": 0,
+      "paired": {
+        "samples": [
+          {
+            "baseline_ms": 213.27810001093894,
+            "current_ms": 178.28530000406317,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 199.19189999927767,
+            "current_ms": 185.2499000087846,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 240.62759999651462,
+            "current_ms": 185.50930000492372,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 195.38220000686124,
+            "current_ms": 179.20480002067052,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 216.88049999647774,
+            "current_ms": 188.96379999932833,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 202.7753999864217,
+            "current_ms": 180.9695000119973,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 215.50270001171157,
+            "current_ms": 193.02750000497326,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 197.454299981473,
+            "current_ms": 177.51800001133233,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 211.17520000552759,
+            "current_ms": 180.48650000127964,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          },
+          {
+            "baseline_ms": 204.05999998911284,
+            "current_ms": 181.6813000186812,
+            "baseline_tokens": 2969,
+            "current_tokens": 3009
+          }
+        ],
+        "baseline_median_ms": 207.6175999973202,
+        "baseline_p95_ms": 240.62759999651462,
+        "median_gate_pass": true,
+        "p95_gate_pass": true,
+        "token_gate_pass": true,
+        "same_raw_evidence": true,
+        "method": "Captured baseline Engine.prepare/_pack_payload and passage_review/model_view modules, current unchanged shared dependencies, same immutable current runtime and SQLite prefix. No provider; byte/text parity asserted."
+      }
+    }
+  ],
+  "limits": "Actual prepare with pinned local tokenizer. Historical prefixes copied to temporary ledgers; no provider or semantic evaluation. Timings exclude prefix copy/cold replay; cold replay reported separately."
+}

@@ -1,0 +1,43 @@
+{
+  "status": "PASS_LOCAL_SAMPLER_ONLY",
+  "checks": [
+    {
+      "case": "valid_local_source",
+      "pass": true,
+      "generations_sampled": 44,
+      "tail_events_decoded": 50,
+      "last_tail_seq": 51,
+      "full_chain_restored": false
+    },
+    {
+      "case": "corrupt_generation_seal",
+      "pass": true,
+      "rejected_before_output": true
+    },
+    {
+      "case": "corrupt_tail_blob",
+      "pass": true,
+      "rejected_before_output": true
+    },
+    {
+      "case": "foreign_binding_with_valid_seal",
+      "pass": true,
+      "rejected_before_output": true
+    }
+  ],
+  "network_connect_attempts": 0,
+  "new_remote_calls": 0,
+  "actual_gen412_restored": false,
+  "cloud_sampler_executed": false,
+  "remote_read_block_reason": "automatic approval review could not complete: usage limit; not bypassed",
+  "sampler_sha256": "c2d0f0f0fb05b94dd10e246617241efabeef27c1376898cbace1f173b3ab0b5b",
+  "AG_report_sha256": "c10fb3cafccc861bfed0356ba83bd65b3e0d1c74a7820583fb9784ab211b9fd6",
+  "calculated_from_reported_figures": {
+    "A_survey_requests": 38,
+    "B_survey_requests_AG_reported": 29,
+    "survey_requests_reduction_pct": 23.68421052631579,
+    "survey_input_reduction_pct": 12.32909604519774,
+    "helper_input_increase_pct": 18.828154898388412,
+    "survey_plus_helper_input_increase_pct": 6.055511915124401
+  }
+}

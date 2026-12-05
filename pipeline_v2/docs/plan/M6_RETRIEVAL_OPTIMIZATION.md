@@ -7,7 +7,7 @@ Trạng thái ngày 14/11/2026: người dùng đã cho phép triển khai theo 
 ## 1. Phân công và phạm vi
 
 - Máy còn lại tối ưu phần chọn đúng án khi vòng truy hồi đã đưa đủ gold vào candidate pool.
-- Máy này phân tích và đề xuất tối ưu vòng truy hồi: mô hình thấy và chọn đoạn A nào, tạo query thế nào, tìm ứng viên và hình thành pool ra sao. Bao gồm chẩn đoán top K, cap embedding và đối chiếu ranks từng kênh/sau RRF trước khi quyết định thay đổi.
+- Máy này phân tích và đề xuất tối ưu vòng truy hồi: mô hình thấy và chọn đoạn query case nào, tạo query thế nào, tìm ứng viên và hình thành pool ra sao. Bao gồm chẩn đoán top K, cap embedding và đối chiếu ranks từng kênh/sau RRF trước khi quyết định thay đổi.
 - Authorization mới ngày 14/11/2026: triển khai theo kế hoạch, chia mốc nghiệm thu; dừng ở gate mỗi mốc trước khi mở mốc sau. Giai đoạn chỉ viết tài liệu đã kết thúc. Inference/deploy vẫn do người dùng hoặc AG chạy.
 - Phân công Modal giữ nguyên: Codex chuẩn bị code/lệnh khi được giao; người dùng hoặc AG thực thi inference/deploy.
 
@@ -15,7 +15,7 @@ Trạng thái ngày 14/11/2026: người dùng đã cho phép triển khai theo 
 
 ## 2. Nhận định chính
 
-Ưu tiên kiểm tra khả năng nhìn và chọn đoạn A trước, rồi mới tối ưu câu tìm và xếp hạng. Đây là thứ tự đề xuất, chưa phải kết luận nguyên nhân lỗi.
+Ưu tiên kiểm tra khả năng nhìn và chọn đoạn query case trước, rồi mới tối ưu câu tìm và xếp hạng. Đây là thứ tự đề xuất, chưa phải kết luận nguyên nhân lỗi.
 
 Hiện chưa đủ evidence để quy gold bị hụt cho mô hình hoặc bộ truy hồi. Chọn đúng đoạn cũng chưa bảo đảm tìm đúng án: query có thể quá chung, tín hiệu nguồn có thể bị mất, hoặc gold đã được kênh tìm thấy nhưng bị cắt trước khi vào pool.
 
@@ -23,7 +23,7 @@ Hiện chưa đủ evidence để quy gold bị hụt cho mô hình hoặc bộ 
 
 | Điểm yếu hoặc giới hạn | Ảnh hưởng có thể xảy ra | Hướng đề xuất |
 |---|---|---|
-| Khi toàn văn không vừa, khởi đầu ưu tiên anchor ở trang map đầu hoặc đoạn đầu vừa ngân sách | Mô hình có thể tìm từ phần mở đầu, chưa thấy vấn đề pháp lý quan trọng phía sau | Cho mô hình khảo sát bản đồ toàn A, chọn vài vùng có nhu cầu tìm nguồn rồi mở raw |
+| Khi toàn văn không vừa, khởi đầu ưu tiên anchor ở trang map đầu hoặc đoạn đầu vừa ngân sách | Mô hình có thể tìm từ phần mở đầu, chưa thấy vấn đề pháp lý quan trọng phía sau | Cho mô hình khảo sát bản đồ toàn query case, chọn vài vùng có nhu cầu tìm nguồn rồi mở raw |
 | Chỉ cấp handle tìm theo issue cho paragraph nằm nguyên trong một excerpt hiện tại | Đoạn dài bị phân trang có nguy cơ không trở thành lựa chọn | Xem xét chọn vùng con đủ ý, có provenance, và mở thêm ngữ cảnh khi cần |
 | Kiểm handle/hash/offset không kiểm được ý nghĩa của câu tìm | Chọn đúng đoạn nhưng query vẫn có thể quá chung hoặc lệch ý | Tách rõ mệnh đề cần tìm nguồn trước khi diễn đạt query |
 | Pilot chỉ lấy top 3 án mỗi lượt và cho tối đa 2 request embedding | Gold có thể có trong kênh hoặc RRF nhưng bị cắt trước pool; số lượt tìm ít có thể chưa phủ nhu cầu nguồn | Đối chiếu ranks từng kênh và sau RRF trước khi đổi prompt hoặc tăng K |
@@ -50,7 +50,7 @@ Giới hạn top 3 và hai embedding là cấu hình pilot, không phải giới
 | `090579.txt` | 35 | 1 | 1.060 byte |
 | `021095.txt` | 101 | 8 | 2.518 byte |
 
-Đây là inventory của navigation, không phải nghiệm thu lại toàn bộ snapshot hoặc phép đo payload thực tế. Các đoạn dài chưa chắc bị ẩn: nếu toàn văn A vừa token budget, chúng có thể vẫn được giao nguyên vẹn. Cần kiểm payload thực tế với tokenizer đã pin trước khi kết luận mức ảnh hưởng.
+Đây là inventory của navigation, không phải nghiệm thu lại toàn bộ snapshot hoặc phép đo payload thực tế. Các đoạn dài chưa chắc bị ẩn: nếu toàn văn query case vừa token budget, chúng có thể vẫn được giao nguyên vẹn. Cần kiểm payload thực tế với tokenizer đã pin trước khi kết luận mức ảnh hưởng.
 
 Tại thời điểm phân tích, checkout local chưa có các thư mục run live pilot, query embedding runtime hoặc tokenizer controller dùng trên máy kia. Vì vậy chưa thể chấm lại recall hiện hành hoặc xác nhận toàn bộ đường đọc thực tế từ evidence local.
 
@@ -70,20 +70,20 @@ Không loại cứng đoạn trích dẫn, role `quoted` hoặc `unknown`, hay l
 
 Luồng đề xuất để thảo luận:
 
-1. Khảo sát bản đồ đủ rộng của A, có theo dõi vùng đã thấy và chưa thấy.
+1. Khảo sát bản đồ đủ rộng của query case, có theo dõi vùng đã thấy và chưa thấy.
 2. Chọn một số vùng có nhu cầu truy nguồn khác nhau.
 3. Mở raw và đủ ngữ cảnh để hiểu mệnh đề, chủ thể phát biểu và quotation khi liên quan.
 4. Chỉ rõ mệnh đề cần tìm nguồn rồi mới tạo query.
 
 Với mỗi lựa chọn, cần giữ handle, source hash, UTF-8 byte span, raw text hash và lý do chọn. Lý do do model sinh là giả thuyết, không phải gold.
 
-Chưa chốt số vùng, cách ưu tiên, ngân sách đọc hay cách xử lý paragraph dài. Không mặc định phải đọc toàn bộ A qua model nếu một policy navigation có thể đạt độ phủ tương đương với chi phí thấp hơn.
+Chưa chốt số vùng, cách ưu tiên, ngân sách đọc hay cách xử lý paragraph dài. Không mặc định phải đọc toàn bộ query case qua model nếu một policy navigation có thể đạt độ phủ tương đương với chi phí thấp hơn.
 
 ## 5. Hướng dẫn tạo query bám mệnh đề pháp lý
 
 Thống nhất ngày 14/11/2026: bỏ đề xuất nhánh riêng “có citation hoặc tên nguồn rõ” khỏi mục này; đưa phần hướng dẫn tạo query còn lại vào kế hoạch. Chưa sửa prompt thực thi hoặc code. Việc bỏ đề xuất không đồng nghĩa xóa tool citation hiện có.
 
-Phần bổ sung vào prompt/mô tả tool tìm theo issue: tạo query cho một mệnh đề pháp lý cụ thể, bám phần raw A được chọn:
+Phần bổ sung vào prompt/mô tả tool tìm theo issue: tạo query cho một mệnh đề pháp lý cụ thể, bám phần raw query case được chọn:
 
 - Giữ thuật ngữ hoặc cụm diễn đạt giúp phân biệt nguồn.
 - Hạn chế chi tiết sự kiện không giúp tìm nguồn.
@@ -92,9 +92,9 @@ Phần bổ sung vào prompt/mô tả tool tìm theo issue: tạo query cho mộ
 
 Không áp dụng loại bỏ sự kiện một cách cứng nhắc: giữ tình tiết nếu nó giúp phân biệt nguồn. Đây là hướng dẫn diễn đạt query, không phải điều kiện tất định để host từ chối query dựa trên ngữ nghĩa. Không thêm lượt model riêng; mệnh đề debug và query vẫn theo JSON ở mục 8.3.
 
-Phần đã có cần giữ: host/ledger lưu query thực sự gửi, query hash và ref/span/hash của đoạn A làm căn cứ. Không yêu cầu model tạo hash hoặc offsets; không coi binding hiện có là tính năng cần xây mới.
+Phần đã có cần giữ: host/ledger lưu query thực sự gửi, query hash và ref/span/hash của đoạn query case làm căn cứ. Không yêu cầu model tạo hash hoặc offsets; không coi binding hiện có là tính năng cần xây mới.
 
-Không mặc định query ngắn hơn tốt hơn, hoặc paraphrase luôn tốt hơn nguyên văn. Có thể so query dùng cụm nguyên văn với query diễn đạt nhu cầu pháp lý trên cùng đoạn A, trong một thí nghiệm riêng.
+Không mặc định query ngắn hơn tốt hơn, hoặc paraphrase luôn tốt hơn nguyên văn. Có thể so query dùng cụm nguyên văn với query diễn đạt nhu cầu pháp lý trên cùng đoạn query case, trong một thí nghiệm riêng.
 
 BM25 và dense hiện nhận cùng text query. Chỉ cân nhắc query view riêng cho từng kênh sau khi có evidence rằng query chung làm yếu một kênh.
 
@@ -104,9 +104,9 @@ Việc so query nguyên văn với paraphrase và query view riêng là thí ngh
 
 | Bước | Thay đổi hoặc đo gì? | Giữ cố định gì? |
 |---|---|---|
-| 1. Xác định điểm rơi gold và kiểm đầu vào model | Ngoài danh sách kênh đã quan sát, ngoài top RRF hay ngoài top K được giao; vùng A/raw/ref nào model đã nhận | Raw kết quả, query, source snapshot, channels và fusion hiện hành |
-| 2. So cách chọn đoạn | Độ phủ A và policy chọn nhu cầu nguồn | Cách tạo query, số lượt tìm, indices, fusion và K |
-| 3. So cách diễn đạt query | Cụm nguyên văn hoặc query theo mệnh đề pháp lý | Cùng đoạn A, số lượt, indices, fusion và K |
+| 1. Xác định điểm rơi gold và kiểm đầu vào model | Ngoài danh sách kênh đã quan sát, ngoài top RRF hay ngoài top K được giao; vùng query case/raw/ref nào model đã nhận | Raw kết quả, query, source snapshot, channels và fusion hiện hành |
+| 2. So cách chọn đoạn | Độ phủ query case và policy chọn nhu cầu nguồn | Cách tạo query, số lượt tìm, indices, fusion và K |
+| 3. So cách diễn đạt query | Cụm nguyên văn hoặc query theo mệnh đề pháp lý | Cùng đoạn query case, số lượt, indices, fusion và K |
 | 4. Chỉnh lịch tìm | Phủ nhu cầu nguồn mới, chống lặp, điều kiện dừng | Model/profile và tổng cap so sánh |
 | 5. Xem xét K hoặc fusion | Chỉ khi evidence cho thấy gold đã có trong kênh nhưng bị cắt/xếp hạng thấp | Các biến khác trong thí nghiệm tương ứng |
 
@@ -120,7 +120,7 @@ Tiêu chí chính: recall của candidate pool trên toàn gold discovery, theo 
 
 Cần báo:
 
-- Độ phủ bản đồ/raw A, đoạn hoặc phần đoạn được chọn, mệnh đề debug và query thực sự gửi.
+- Độ phủ bản đồ/raw query case, đoạn hoặc phần đoạn được chọn, mệnh đề debug và query thực sự gửi.
 - Recall từng kênh, union các kênh đã quan sát, sau RRF và pool thực giao.
 - Recall theo K, union qua nhiều lượt và đóng góp mới của từng lượt tìm.
 - Requests, input/output tokens, latency, lỗi và retry; usage chưa biết giữ riêng.
@@ -131,7 +131,7 @@ Gold không có trong danh sách kênh đã lưu chưa chứng minh gold thiếu
 
 Chọn query từ discovery đã seal trước khi xem chất lượng. Có thể bắt đầu ba query pilot đã exposed, sau đó kiểm variant đã khóa trên toàn bộ mười query discovery. Không dùng holdout để chọn prompt/policy.
 
-Freeze cấu hình, nguồn/truy vấn và kết quả trước khi evaluator đọc nhãn. Gold cấp cặp án không chỉ định paragraph đúng; review đoạn A phải có evidence riêng, không gọi nhãn suy luận từ model là passage gold.
+Freeze cấu hình, nguồn/truy vấn và kết quả trước khi evaluator đọc nhãn. Gold cấp cặp án không chỉ định paragraph đúng; review đoạn query case phải có evidence riêng, không gọi nhãn suy luận từ model là passage gold.
 
 Không gộp kết quả dùng vector passage cache với query embedding thật để so chất lượng; hai loại input có ý nghĩa khác nhau.
 
@@ -150,7 +150,7 @@ Hành vi mong muốn:
 - Một phần paragraph có raw text trong payload hiện tại cũng có thể được cấp ref để model chọn làm căn cứ cho `search_cases_by_issue`.
 - Không bắt buộc đọc đủ các trang hoặc mở rộng ngữ cảnh trước khi tìm. Model có thể chọn đọc thêm khi thấy cần.
 - Bỏ yêu cầu nguyên vẹn không có nghĩa bỏ byte/token budget, cho tìm từ preview bản đồ hoặc cho viện dẫn raw chỉ có ở lượt trước.
-- Giữ kiểm tra đúng án A, source hash, raw ref hiện tại, UTF-8 byte offsets và hash của chính phần text được giao.
+- Giữ kiểm tra đúng query case, source hash, raw ref hiện tại, UTF-8 byte offsets và hash của chính phần text được giao.
 - Phân biệt span phần đang thấy với span paragraph gốc; ghi rõ phần bị cắt trong provenance để không diễn giải thành đã đọc toàn paragraph.
 - Nếu nhiều phần rời của cùng paragraph hiện đồng thời, cách cấp ref phải phân biệt rõ từng phần. Không ghép qua khoảng raw chưa được giao để tạo ra một đoạn liên tục giả.
 
@@ -158,7 +158,7 @@ Phạm vi triển khai dự kiến:
 
 - Cách tạo các lựa chọn trong `AdaptiveHarness._visible_paragraphs()`.
 - Mô tả tool và metadata truyền vào source need nếu cần để biểu đạt phần bị cắt.
-- Kiểm thử provenance, lựa chọn đoạn và đường ghép lại evidence A/B; cập nhật tài liệu hành vi.
+- Kiểm thử provenance, lựa chọn đoạn và đường ghép lại evidence query case / candidate case; cập nhật tài liệu hành vi.
 - Không đổi model, embedding, chỉ mục, fusion, K hoặc selector trong thay đổi này.
 
 Tiêu chí kiểm tra khi được giao triển khai:
@@ -173,16 +173,16 @@ Cho phép tìm từ phần bị cắt chỉ gỡ giới hạn về cấp tool. N
 
 ### 8.2. Bản đồ cấu trúc phân cấp, mở rộng theo lựa chọn của model
 
-Thống nhất ngày 13/11/2026: bản đồ A có nhiều cấp; model có thể mở rộng từng vùng để xem chi tiết hơn khi muốn. Chỉ cập nhật kế hoạch, chưa triển khai code.
+Thống nhất ngày 13/11/2026: bản đồ query case có nhiều cấp; model có thể mở rộng từng vùng để xem chi tiết hơn khi muốn. Chỉ cập nhật kế hoạch, chưa triển khai code.
 
-Mục tiêu là cho model điều hướng trên toàn A mà không phải đưa preview của mọi paragraph vào một payload. Không cố định số cấp cho mọi án: án dài hơn có thể cần cây sâu hơn, nhưng từng trang bản đồ phải vừa ngân sách token.
+Mục tiêu là cho model điều hướng trên toàn query case mà không phải đưa preview của mọi paragraph vào một payload. Không cố định số cấp cho mọi án: án dài hơn có thể cần cây sâu hơn, nhưng từng trang bản đồ phải vừa ngân sách token.
 
 #### Nội dung bản đồ và giới hạn ngữ nghĩa
 
 Đây là bản đồ cấu trúc, chưa phải bản đồ vấn đề pháp lý do xử lý ngữ nghĩa trước. Mỗi nút gồm:
 
 - Ref để mở rộng hoặc đọc vùng.
-- Vị trí trong A, phạm vi paragraph hoặc phần paragraph và độ dài.
+- Vị trí trong query case, phạm vi paragraph hoặc phần paragraph và độ dài.
 - Heading nguyên văn nếu có.
 - Một số snippets nguyên văn ngắn kèm source spans/hashes.
 
@@ -192,7 +192,7 @@ Snippets phân bố ở đầu/giữa/cuối vùng là phương án khởi đầ
 
 #### Cấu trúc cây và hai lựa chọn điều hướng
 
-Cấp đầu gồm các vùng liên tiếp phủ toàn A. Ưu tiên ranh giới cấu trúc thật khi có và phù hợp; vùng quá lớn được chia tiếp theo thứ tự nguồn, ưu tiên giữ paragraph. Không lấy 1–2 câu của mọi paragraph rồi nối thành một danh sách không giới hạn.
+Cấp đầu gồm các vùng liên tiếp phủ toàn query case. Ưu tiên ranh giới cấu trúc thật khi có và phù hợp; vùng quá lớn được chia tiếp theo thứ tự nguồn, ưu tiên giữ paragraph. Không lấy 1–2 câu của mọi paragraph rồi nối thành một danh sách không giới hạn.
 
 Model có hai lựa chọn riêng:
 
@@ -206,7 +206,7 @@ Không bắt buộc đi xuống cấp cuối mới được đọc raw. Model c�
 Ví dụ đường đi, không phải thứ tự bắt buộc:
 
 ```text
-Bản đồ toàn A
+Bản đồ toàn query case
 ├─ Vùng 1
 ├─ Vùng 2 → mở rộng
 │  ├─ Vùng 2.1
@@ -221,21 +221,21 @@ Paragraph quá dài có thể chia thành các phần liên tiếp, giữ UTF-8 
 #### Ngân sách và trạng thái khảo sát
 
 - Khóa trần token cho từng trang bản đồ, tính cả snippets và overhead của payload/tool. Số nút con và số cấp cụ thể chưa chốt.
-- Khi cần nhiều nút hơn khả năng hiển thị, thêm nhóm cha hoặc cấp chi tiết thay vì nối danh sách vượt trần. Vẫn phải giữ đường đi đến mọi phần của A.
+- Khi cần nhiều nút hơn khả năng hiển thị, thêm nhóm cha hoặc cấp chi tiết thay vì nối danh sách vượt trần. Vẫn phải giữ đường đi đến mọi phần của query case.
 - Khi mở bản đồ con, thay phần chi tiết không còn cần trong payload; giữ đường dẫn hiện tại và trạng thái khảo sát ngắn gọn thay vì tích lũy mọi bản đồ đã mở.
 - Phân biệt vùng đã thấy preview, đã mở bản đồ con, đã đọc raw một phần/toàn vùng và đã dùng để tạo query.
-- Hiển thị vùng chưa khảo sát; xem tổng quan không được tính thành đã đọc hoặc hiểu toàn A.
+- Hiển thị vùng chưa khảo sát; xem tổng quan không được tính thành đã đọc hoặc hiểu toàn query case.
 - Không bắt buộc khảo sát toàn bộ các cấp trước lượt tìm đầu tiên. Model được chọn mở rộng hoặc đọc thêm theo nhu cầu và ngân sách.
 
 #### Quan hệ với raw và vòng tìm
 
 Bản đồ/snippets chỉ phục vụ điều hướng. Query phải bind với phần raw thực sự có trong payload hiện tại; không bind cả vùng lớn chỉ vì model đã xem preview của vùng đó. Đọc raw xong, model có thể tạo query, đọc thêm ngữ cảnh hoặc bỏ vùng để chuyển chỗ khác; chưa thêm bước xác nhận bằng một lượt model riêng.
 
-Với A ngắn vừa ngân sách, tiếp tục cho phép giao toàn văn trực tiếp. Không bắt buộc mọi án qua bước bản đồ trước. Bản đồ phân cấp chủ yếu phục vụ A dài và điều hướng trở lại khi cần.
+Với query case ngắn vừa ngân sách, tiếp tục cho phép giao toàn văn trực tiếp. Không bắt buộc mọi án qua bước bản đồ trước. Bản đồ phân cấp chủ yếu phục vụ query case dài và điều hướng trở lại khi cần.
 
 #### Tiêu chí kiểm tra khi được giao triển khai
 
-1. Cây phủ toàn A; không làm mất phần giữa/cuối nguồn, kể cả án rất dài, không có heading hoặc có paragraph dài.
+1. Cây phủ toàn query case; không làm mất phần giữa/cuối nguồn, kể cả án rất dài, không có heading hoặc có paragraph dài.
 2. Mỗi payload bản đồ tuân thủ token cap; số nút hoặc độ dài nguồn tăng không làm một trang phình không giới hạn.
 3. Ref cha/con/raw round-trip đúng nguồn, hashes và UTF-8 spans; không tạo nhãn nội dung ngữ nghĩa chưa được xác minh.
 4. Model có thể mở rộng, đọc trực tiếp từ các cấp, quay lên/chuyển vùng và đọc continuation; trạng thái preview/raw/coverage được phân biệt.
@@ -252,7 +252,7 @@ Action tìm theo issue dự kiến:
 {
   "action": "search_cases_by_issue",
   "args": {
-    "a_paragraph_ref": "ref-cua-phan-raw-A-dang-hien",
+    "a_paragraph_ref": "ref-cua-phan-raw-query-case-dang-hien",
     "source_proposition": "Mệnh đề ngắn mà model muốn tìm nguồn làm căn cứ.",
     "issue": "query thực sự dùng để truy hồi"
   }
@@ -271,7 +271,7 @@ Kiểm tra cần thực hiện: structured output và validator nhận đúng tr
 
 ### 8.4. Tăng embedding cap lên 5 request mỗi run
 
-Yêu cầu ngày 13/11/2026: tăng `embedding_budget.max_requests` từ 2 lên **5** cho mỗi run của một query case A trong profile thử nghiệm mới. Chỉ ghi kế hoạch, chưa sửa cấu hình chạy hoặc code.
+Yêu cầu ngày 13/11/2026: tăng `embedding_budget.max_requests` từ 2 lên **5** cho mỗi run của một query case trong profile thử nghiệm mới. Chỉ ghi kế hoạch, chưa sửa cấu hình chạy hoặc code.
 
 - Đây là tối đa 5 request tạo query embedding để tìm hybrid, không phải embed lại corpus hoặc giới hạn 5 án kết quả. Không bắt buộc phải dùng đủ 5 request.
 - Dự kiến tăng `embedding_budget.max_input_tokens` từ 896 lên **2240**, theo cùng tỉ lệ ngân sách cũ (`896 × 5 / 2`), để cap token không vô tình giữ mức dự trù của hai request. Đây là tổng input token embedding cho cả run, gồm instruction/special tokens theo tokenizer đã pin; vẫn áp giới hạn từng input của profile embedding hiện hành. Đủ request cap không bảo đảm đủ token cap cho mọi bộ query.
@@ -291,7 +291,7 @@ Hành vi dự kiến:
 
 - Lưu nguyên raw M3 hybrid response trước bước rút gọn thành observation M6: các danh sách `case_bm25`, `passage_bm25`, `dense_passage`, ranks/scores và passage leads, fused hits, coverage, timings và query-vector provenance đã trả về.
 - “Đầy đủ” là toàn bộ kết quả mà runtime đã trả theo cap của từng kênh, không phải toàn corpus hoặc mọi dense point đã quét. Không khẳng định gold thiếu khỏi index chỉ vì không có trong các danh sách đã lưu.
-- Lưu bên ngoài payload model, trong artifact riêng write-once của run; ledger giữ đường dẫn/hash và liên kết tới run, action, M3 request, query text/hash, đoạn hoặc phần raw A làm căn cứ, mệnh đề debug nếu có và snapshot/profile/implementation bindings.
+- Lưu bên ngoài payload model, trong artifact riêng write-once của run; ledger giữ đường dẫn/hash và liên kết tới run, action, M3 request, query text/hash, đoạn hoặc phần raw query case làm căn cứ, mệnh đề debug nếu có và snapshot/profile/implementation bindings.
 - Không đưa danh sách dài từng kênh vào prompt, không tự thêm những án chỉ có trong diagnostic vào candidate pool hoặc làm thay đổi thứ tự kết quả. Lưu telemetry không gọi thêm embedding/model và không thực hiện lại retrieval.
 - Khi không thể lưu/ghi liên kết, phải ghi rõ diagnostic thiếu hoặc lỗi, không báo đã có evidence đầy đủ. Lưu usage, lỗi và unknown receipt hiện hành; nếu không có raw response do lượt tìm thất bại thì không tạo kết quả giả. Các kết quả kênh có trước lỗi, nếu có thể lưu, phải đánh dấu partial và thiếu kênh nào.
 - Giữ nguyên lịch sử, không ghi đè response/seal/receipt cũ; dùng namespace mới khi triển khai.
@@ -307,14 +307,14 @@ Nếu raw response chỉ lưu fused hits theo K đã yêu cầu, có thể tính
 
 Tiêu chí kiểm tra khi được giao triển khai:
 
-- Lần ngược được action/query/đoạn A → raw response → từng kênh → RRF → hits giao → pool; refs/hashes khớp và phát hiện artifact thiếu hoặc bị thay đổi.
+- Lần ngược được action/query/đoạn query case → raw response → từng kênh → RRF → hits giao → pool; refs/hashes khớp và phát hiện artifact thiếu hoặc bị thay đổi.
 - Dùng fixture có ứng viên nằm ngoài top K giao, bị loại bởi fusion, hoặc không có trong kênh quan sát được để kiểm các kết luận khác nhau; chấm unique case IDs, không đếm passage lặp thành nhiều án.
 - Bật ghi diagnostic không làm đổi payload model, kết quả retrieval, pool, admission/resume hoặc số request inference; chi phí lưu local được báo riêng nếu có ý nghĩa.
 - Lỗi, response partial và unknown giữ nguyên trạng thái; không bỏ query lỗi khỏi mẫu đánh giá hoặc coi missing evidence là kết quả rỗng thành công.
 
 ### 8.6. Bổ sung hướng dẫn tạo query theo mục 5
 
-Yêu cầu ngày 14/11/2026: đưa hướng dẫn giữ thuật ngữ phân biệt, hạn chế sự kiện không hữu ích, tránh query quá chung và không gộp nhiều nhu cầu nguồn vào một query vào đợt sửa dự kiến. Áp dụng cho prompt/mô tả `search_cases_by_issue`, chưa triển khai. Giữ nguyên binding query/hash/đoạn A đã có; không thêm nhánh literal/identity mới theo đề xuất đã bỏ khỏi mục 5.
+Yêu cầu ngày 14/11/2026: đưa hướng dẫn giữ thuật ngữ phân biệt, hạn chế sự kiện không hữu ích, tránh query quá chung và không gộp nhiều nhu cầu nguồn vào một query vào đợt sửa dự kiến. Áp dụng cho prompt/mô tả `search_cases_by_issue`, chưa triển khai. Giữ nguyên binding query/hash/đoạn query case đã có; không thêm nhánh literal/identity mới theo đề xuất đã bỏ khỏi mục 5.
 
 Khi được triển khai, kiểm prompt/schema/token budgets và việc `issue` vẫn là query thực sự gửi; không ghép mệnh đề debug vào query. So chất lượng query và retrieval trên discovery trong profile kiểm soát; hướng dẫn mới chưa tự chứng minh recall tốt hơn. Ba nhóm đầu mối chọn đoạn ở mục 4 vẫn để sau.
 
@@ -352,9 +352,9 @@ Người dùng yêu cầu ngày 14/11/2026: thực hiện sửa theo kế hoạc
 | Mốc | Phạm vi | Evidence và tiêu chí qua gate | Trạng thái |
 |---|---|---|---|
 | RT1 — Quan sát kết quả truy hồi | Mục 8.5: lưu full response từng kênh ngoài payload, liên kết operation/action/request bằng hash/ref, đọc kiểm lại artifact | Fixture/integration không inference; kết quả/payload/call count không đổi; lưu lỗi rõ; integrity và resume không replay; AG review và kiểm cached hybrid trên corpus khi runtime local sẵn sàng | Nghiệm thu engineering cached corpus; receipt `reviews/m6_retrieval_rt1_v1/main_acceptance.json` |
-| RT2 — Tìm từ raw A bị cắt | Mục 8.1; giữ span/hash phần thật đã giao, không yêu cầu nguyên paragraph | Test UTF-8, nhiều phần rời, stale/foreign refs, ghép lại evidence; kiểm nguồn thật đoạn dài; AG kiểm kết quả sau triển khai | Nghiệm thu engineering scripted corpus; receipt `reviews/m6_retrieval_rt2_v1/main_acceptance.json` |
-| RT3 — Bản đồ phân cấp | Mục 8.2: cây cấu trúc, ref mở rộng/đọc, cap token, coverage; giữ đường toàn văn cho A ngắn | Phủ toàn nguồn, ref round-trip, payload bounded trên án dài/cực dài; test điều hướng; AG xem payload thực với tokenizer pin và đọc vùng đầu/giữa/cuối | Local PASS: 73 tests (1 skip), 159 trang corpus và scripted navigation; chờ AG final gate tại `reviews/m6_retrieval_rt3_v1/` |
-| RT4 — JSON debug và hướng dẫn query | Mục 8.3 và 8.6: source_proposition do model diễn đạt chỉ để debug, issue giữ query; output 512 và tổng ngân sách tương ứng | Test schema/ledger/query không bị ghép, context accounting; AG canary structured output live theo cap và raw A thật; xem query/mệnh đề, usage và lỗi | Chưa triển khai |
+| RT2 — Tìm từ raw query case bị cắt | Mục 8.1; giữ span/hash phần thật đã giao, không yêu cầu nguyên paragraph | Test UTF-8, nhiều phần rời, stale/foreign refs, ghép lại evidence; kiểm nguồn thật đoạn dài; AG kiểm kết quả sau triển khai | Nghiệm thu engineering scripted corpus; receipt `reviews/m6_retrieval_rt2_v1/main_acceptance.json` |
+| RT3 — Bản đồ phân cấp | Mục 8.2: cây cấu trúc, ref mở rộng/đọc, cap token, coverage; giữ đường toàn văn cho query case ngắn | Phủ toàn nguồn, ref round-trip, payload bounded trên án dài/cực dài; test điều hướng; AG xem payload thực với tokenizer pin và đọc vùng đầu/giữa/cuối | Local PASS: 73 tests (1 skip), 159 trang corpus và scripted navigation; chờ AG final gate tại `reviews/m6_retrieval_rt3_v1/` |
+| RT4 — JSON debug và hướng dẫn query | Mục 8.3 và 8.6: source_proposition do model diễn đạt chỉ để debug, issue giữ query; output 512 và tổng ngân sách tương ứng | Test schema/ledger/query không bị ghép, context accounting; AG canary structured output live theo cap và raw query case thật; xem query/mệnh đề, usage và lỗi | Chưa triển khai |
 | RT5 — Profile 5 embedding và pilot discovery | Mục 8.4: profile mới 5 request/2240 embedding input token; controller cap phải được kiểm feasibility; dùng diagnostic RT1 để chấm | Test cap request/token và recovery; AG chạy profile đã freeze, báo đầy đủ lỗi/usage, recall và ranks theo query; tách ảnh hưởng tăng ngân sách khỏi thay prompt/navigation | Chưa triển khai |
 
 ### Quy tắc nghiệm thu
@@ -368,7 +368,7 @@ Người dùng yêu cầu ngày 14/11/2026: thực hiện sửa theo kế hoạc
 
 ### RT1 — Phạm vi kiểm và giới hạn đã xác định
 
-- Nối artifact với `action_id` trong journal; dùng action ledger M6 hiện có để truy về query và `_m6_need` (đoạn A/provenance). Không cần đưa source need vào schema model hoặc sửa selector.
+- Nối artifact với `action_id` trong journal; dùng action ledger M6 hiện có để truy về query và `_m6_need` (đoạn query case/provenance). Không cần đưa source need vào schema model hoặc sửa selector.
 - Chụp full response thành công tại biên `HybridSearch.search()` trước observation rút gọn. “Full” chỉ là mọi danh sách mà M3 thực sự trả theo cap hiện hành, không phải toàn universe.
 - Lỗi trước khi M3 trả response được ghi diagnostic không có dữ liệu; RT1 chưa sửa adapter M3 đã khóa để lấy lexical partial trước lỗi dense. Không gọi missing response là kết quả rỗng hoặc partial thành công.
 - Lưu diagnostic lỗi phải phân biệt với search/provider lỗi, giữ kết quả tìm hợp lệ và usage. Artifact tồn tại nhưng thiếu liên kết ledger phải được nhận diện là evidence chưa đủ; không tự resend operation.
@@ -383,5 +383,5 @@ Người dùng yêu cầu ngày 14/11/2026: thực hiện sửa theo kế hoạc
 - Page phủ cả các vùng heading/gap/đuôi raw, chia tiếp khi cần; paragraph cực dài có thể chia UTF-8-safe. Giữ heading/snippets literal với spans/hash, không thêm tóm tắt ngữ nghĩa hoặc regex citation mới.
 - Có hai lựa chọn phân biệt: mở rộng bản đồ và đọc raw ở bất kỳ cấp nào. Parent/root/back, sibling và continuation phải hoạt động qua ref host cấp và resume từ ledger, không dựa bộ nhớ adapter đã mở.
 - Giữ current page/breadcrumb và summary coverage có giới hạn thay vì cộng dồn toàn bộ cây vào prompt. Phân biệt map đã fetch, map đã giao cho model, raw đã giao một phần/toàn vùng và raw hiện đang được offer. Last-open chưa có lượt model nhận không được tính là đã đọc.
-- Giữ whole-query delivery cho A vừa payload. Với hierarchical fallback, không tự seed paragraph đầu để thay lựa chọn điều hướng của model. Raw thực giao vẫn đi ref partial của RT2.
+- Giữ whole-query delivery cho query case vừa payload. Với hierarchical fallback, không tự seed paragraph đầu để thay lựa chọn điều hướng của model. Raw thực giao vẫn đi ref partial của RT2.
 - Mốc này không đổi output cap, request/embedding cap hoặc selector. Test điều hướng nhiều lượt là engineering fixture có budget riêng, không tự khẳng định controller pilot 8 lượt đủ khảo sát án cực dài.

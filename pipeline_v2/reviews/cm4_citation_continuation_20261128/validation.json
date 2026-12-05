@@ -1,0 +1,90 @@
+{
+  "status": "PASS_CONTINUATION_PRE_FIRST_RUN",
+  "execution_ready": true,
+  "new_provider_calls": 0,
+  "new_admissions": 0,
+  "inherited_controller_requests": 68,
+  "inherited_actions": 64,
+  "inherited_decisions": 5,
+  "inherited_survey_bytes": 21403,
+  "first_candidate": "047054.txt",
+  "first_input_tokens": 6717,
+  "incremental_caps": {
+    "approvals": {
+      "baseline": true,
+      "budget": true,
+      "cohort": true,
+      "config": true,
+      "known_p2_limitations": true
+    },
+    "controller_budget": {
+      "max_actions": 63,
+      "max_input_tokens": 535500,
+      "max_output_tokens": 1024,
+      "max_payload_tokens": 8500,
+      "max_requests": 63,
+      "max_retries": 0,
+      "max_total_tokens": 600012
+    },
+    "embedding_budget": {
+      "max_input_tokens": 114688,
+      "max_requests": 14
+    },
+    "global_budget": {
+      "max_input_tokens": 19753932,
+      "max_jobs": 1,
+      "max_output_tokens": 64512,
+      "max_requests": 84
+    },
+    "purpose": "diagnostic_whole_pipeline",
+    "reranker_budget": {
+      "max_requests": 7,
+      "max_reserved_tokens": 19103744
+    },
+    "version": "p3-runtime-config-v1"
+  },
+  "combined_controller_caps": {
+    "max_actions": 127,
+    "max_input_tokens": 893464,
+    "max_output_tokens": 1024,
+    "max_payload_tokens": 8500,
+    "max_requests": 131,
+    "max_retries": 0,
+    "max_total_tokens": 971522
+  },
+  "fresh_cost": {
+    "input_tokens": 0,
+    "latency_ms": 0.0,
+    "output_tokens": 0
+  },
+  "baseline_maps_unchanged": true,
+  "changed_frozen_treatment_files": [
+    "pipeline_v2/experiments/context_manager_v2/engine.py"
+  ],
+  "historical_namespaces_unchanged": true,
+  "code_binding": {
+    "__init__.py": "e99812480c13747d0acd708aa03dd88683fcf13161cec718cd91c5ae4b674828",
+    "cli.py": "5426de83cbe2ef49bce28a742a16bd11d13933dcd1fe798b37fab260d719f922",
+    "continuation.py": "f38a471847a36e2c7f3c34349a46a767906af34843dd3e2b94541e4926bf4cd5",
+    "controller_budget.py": "6c9237c672006796e961d963c4f0304de240fcea19bff2c8b564843ec67b2644",
+    "core.py": "27bfb7fc5febbf0b4429a197c762da18cc8f8ebd084bcc568349bf1a72611f01",
+    "evaluator.py": "4c85b6ed0a2113d3ef555f1879eeacfce525edd3d9743a9edcd7db84dcbf7913",
+    "execution.py": "e26f80421431108f6b47a75804bf56f347d49eba41c4832397d479a6bf1e2da5",
+    "native_adapter.py": "66573f2f6af0779e11ce7d20662be2fcc53e4bd3a1cc323c3bb901ac83b9ff7a",
+    "path_budget.py": "fcb566e559622f432e7a85b782672184e37800ea7c3e99e54772972d7b8da5c9",
+    "provider_budget.py": "8ed0b96ca10e1afae1baddca2cce11270a85b83fef7cbb5b6a1bb0239a94e3ae",
+    "raw_capture.py": "6dc105d9445c493cf454c7b2fac4a7b59d77d80caa675bf396ac58bb2cf77553",
+    "runner.py": "0f7cd42a059d1a338d17c89617d9926110444a2da022df22d8ecc4b066007886",
+    "worker.py": "8582d219823c16f89d246a01b44157923312b30af8928cb9c47c034a61313be6"
+  },
+  "path_budget": {
+    "checked_directories": 86,
+    "checked_files": 414,
+    "enforced": true,
+    "longest_file": "G:\\Git\\coliee-case-retrieval\\cache\\c3c1\\jobs\\39d494f4c9ec2b298667b66c05d0cd7e741df3223561440fcb8889c7c512ca88\\native\\raw_requests\\ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\\provider_result.json.sha256.json",
+    "longest_file_units": 227,
+    "policy": "p3-classic-windows-path-budget-v1",
+    "violations": 0
+  },
+  "limits": "Local-only preflight/seed checks. No provider generation, full-case completion, or semantic acceptance."
+}

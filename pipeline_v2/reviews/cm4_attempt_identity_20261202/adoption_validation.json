@@ -1,0 +1,34 @@
+{
+  "elapsed_seconds": 54.127607700000226,
+  "errors": 0,
+  "failures": 0,
+  "modules": [
+    "test_paid_adoption",
+    "test_worker_restart",
+    "test_worker_restart_edges",
+    "test_live_checkpoint_retry",
+    "test_handoff_prepare",
+    "test_handoff_operator",
+    "test_deploy_module_identity"
+  ],
+  "network_attempts": 0,
+  "new_provider_calls": 0,
+  "production_changed_during_tests": false,
+  "remote_mutations": 0,
+  "skips": [
+    {
+      "reason": "symlinks unavailable on this Windows volume",
+      "test": "test_rejects_escaping_and_symlinked_inputs (pipeline_v2.experiments.cm4_modal_runtime.tests.test_handoff_prepare.HandoffPrepareTests.test_rejects_escaping_and_symlinked_inputs)"
+    }
+  ],
+  "source_hashes": {
+    "pipeline_v2/deployments/modal_cm4_runtime/app.py": "cc1cba5ba3ef68cc1989733aebbe99e4339ba445ec1977960e0aac2480f2f272",
+    "pipeline_v2/deployments/modal_cm4_runtime/paid_adoption_service.py": "c0c49df7cd73ef4391fb2529e76f8bcae2ecc5ad24336a77e4213aab93470aef",
+    "pipeline_v2/experiments/cm4_modal_runtime/handoff_operator.py": "720ced819639a0ab9c1ea34b351ff53612e0be4502b4cb802abe374986ef4ff1",
+    "pipeline_v2/experiments/cm4_modal_runtime/handoff_prepare.py": "e0793a1fdaad1655a9c3a040695475f8307d81b7852b25a1bdad1bc64b24b0b4",
+    "pipeline_v2/experiments/cm4_modal_runtime/paid_adoption.py": "9e64db00bd56d7658a3a1db79ae61e6cb30407c0235a8e702ea9df54e2e748eb",
+    "pipeline_v2/experiments/cm4_modal_runtime/worker_restart.py": "ff20727eb45733ad4234a52e572b7da1e24a63c100f9d6d26731a31842ee79dc"
+  },
+  "status": "PASS",
+  "tests_run": 63
+}

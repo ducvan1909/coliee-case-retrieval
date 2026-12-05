@@ -1,0 +1,42 @@
+--- before/model_view.py
++++ after/model_view.py
+@@ -133,6 +133,24 @@
+         m6['assessment_ref_sides'] = {'query case': sides['A'], 'candidate case': sides['B_by_candidate']}
+     if 'available_tools' in wire:
+         wire['available_tools'] = _tool_guidance(wire['available_tools'])
++        retained = False
++        controls = False
++        for tool in wire['available_tools']:
++            fields = tool.get('parameters', {}).get('properties', {})
++            if 'retain_evidence' in fields:
++                retained = True
++                fields.pop('retain_evidence')
++            for name in ('ready', 'missing_reason', 'release_requests'):
++                if name in fields:
++                    controls = True
++                    fields.pop(name)
++        if retained or controls:
++            # Decoder retains exact optional schemas; describe common controls
++            # once instead of copying the object into every reading tool.
++            wire['m6']['evidence_controls'] = (
++                'Optional read retain_evidence={a_refs:[],b_identity_refs:[],b_rule_refs:[]} replaces selection; '
++                'omit keeps. Use current/retained refs. Optional ready, missing_reason, '
++                'release_requests:[{request_key,reason}] releases unread scopes.')
+     for key in _M6_HOST_FIELDS:
+         m6.pop(key, None)
+     for row in m6.get('source_needs', {}).values():
+@@ -231,6 +249,14 @@
+     for field, value in args.items():
+         if field.endswith(('_ref', '_refs')) or field == 'counterevidence':
+             args[field] = resolve(value)
++        elif field == 'retain_evidence' and isinstance(value, dict):
++            for role in ('a_refs', 'b_identity_refs', 'b_rule_refs'):
++                if role in value:
++                    value[role] = resolve(value[role])
++        elif field == 'release_requests' and isinstance(value, list):
++            for request in value:
++                if isinstance(request, dict) and 'request_key' in request:
++                    request['request_key'] = resolve(request['request_key'])
+         elif field in _SIDE_FIELDS and isinstance(value, str):
+             args[field] = _INTERNAL_SIDES.get(value, value)
+         elif field == 'speaker' and isinstance(value, dict) and isinstance(side := value.get('side'), str):

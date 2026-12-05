@@ -1,0 +1,58 @@
+{
+  "source": "User-supplied AG report; remote receipts/logs were not independently fetched by Codex in this audit",
+  "deployment": {
+    "app_id": "ap-QlORLRYmTKGLk3tERmm22b",
+    "function_id": "fu-O4N52KjXa9x8FWLc9H4EeP",
+    "image_id": "im-RbAc0I5lLHXkWzplF6Y4u6",
+    "elapsed_seconds": 5.352,
+    "status": "PASS"
+  },
+  "upload": {
+    "seconds": 375.723,
+    "file_sizes": {
+      "base-manifest.json": 9652148,
+      "manifest.json": 9652872,
+      "overlay.tar": 51200,
+      "bundle.tar": 12428840960
+    },
+    "sum_stored_file_bytes": 12448197180
+  },
+  "collect": {
+    "seconds": 1754.865,
+    "pending_polls": 57,
+    "connection_errors": 0
+  },
+  "scratch": {
+    "free_bytes": 549755813888,
+    "floor_bytes": 68719476736
+  },
+  "preflight": {
+    "status": "PASS_CLOUD_PREFLIGHT",
+    "files": 46419,
+    "bytes": 12348839664,
+    "elapsed_seconds": 44.924138,
+    "provider_calls": 0
+  },
+  "qdrant_verification": {
+    "status": "PASS",
+    "qdrant_version": "1.20.0",
+    "points": 415693,
+    "method": "all_expected_unique_ids_payload_vectors_plus_exact_count_batched64",
+    "new_embedding_calls": 0,
+    "new_provider_calls": 0
+  },
+  "snapshot": {
+    "bytes": 5054873088,
+    "sha256": "d224fa8c2e9f8e9211a5efb2cf9ae9eb22a6c475563e34f0340543937f9e2ad7",
+    "volume": "coliee-cm4-runtime-state-v1",
+    "relative_path": "verified-snapshots/5ac3a7ee7e9d0cf687f34730/collection.snapshot"
+  },
+  "postrun": {
+    "tasks_all_apps": 0,
+    "active_containers": 0,
+    "owner_dict_empty": true
+  },
+  "billing_cpu_seconds_peak_ram": null,
+  "model_calls": 0,
+  "model_tokens": 0
+}

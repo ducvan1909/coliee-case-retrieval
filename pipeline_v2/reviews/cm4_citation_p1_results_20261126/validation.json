@@ -1,0 +1,73 @@
+{
+  "status": "P1_COMPLETE_NATIVE_HELD_FOR_SEMANTIC_AND_PROTOCOL_ALIGNMENT",
+  "physical_calls": 37,
+  "unique_call_ids": 37,
+  "strict_success": 36,
+  "original_invalid_retained": 1,
+  "offline_format_recovered": 1,
+  "parent_cost": {
+    "reported_input_tokens": 49951,
+    "reported_output_tokens": 2402,
+    "provider_latency_ms": 259782.78529400003
+  },
+  "continuation_cost": {
+    "reported_input_tokens": 129529,
+    "reported_output_tokens": 7192,
+    "provider_latency_ms": 791224.0270200003
+  },
+  "total_input_tokens": 179480,
+  "total_output_tokens": 9594,
+  "total_provider_latency_ms": 1051006.8123140002,
+  "input_increase_vs_p0_v2": 85123,
+  "output_increase_vs_p0_v2": 3246,
+  "labels": {
+    "cites_B": 19,
+    "unresolved": 2,
+    "cites_other": 16
+  },
+  "transitions": [
+    {
+      "p0_v2": "unresolved",
+      "p1": "cites_B",
+      "count": 1
+    },
+    {
+      "p0_v2": "cites_other",
+      "p1": "cites_B",
+      "count": 2
+    },
+    {
+      "p0_v2": "cites_B",
+      "p1": "cites_B",
+      "count": 16
+    },
+    {
+      "p0_v2": "unresolved",
+      "p1": "unresolved",
+      "count": 2
+    },
+    {
+      "p0_v2": "cites_other",
+      "p1": "cites_other",
+      "count": 6
+    },
+    {
+      "p0_v2": "unresolved",
+      "p1": "cites_other",
+      "count": 10
+    }
+  ],
+  "negative_controls_5_not_selected": true,
+  "missing_native_required_B_refs": [
+    "Q20_061836",
+    "Q22_032817",
+    "Q46_087624",
+    "Q48_011064"
+  ],
+  "reasons_at_240_characters": 21,
+  "source_bytes_verified_all_packets": true,
+  "native_bound_scope_readiness": "not_assessed",
+  "canonical_edges_written": 0,
+  "new_calls_by_Codex": 0,
+  "limits": "Model labels are diagnostic, not binary adjudication. All 16 previous cites_B remain cites_B; fewer unresolved alone is not quality or F1 evidence."
+}

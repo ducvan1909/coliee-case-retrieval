@@ -1,0 +1,3707 @@
+{
+  "validation_version": "cm4-source-authority-audit-validation-v1",
+  "generated_at_utc": "2026-12-04T18:55:56.609764+00:00",
+  "command": ".venv/Scripts/python.exe -B pipeline_v2/reviews/cm4_source_authority_audit_20261205/verify_audit.py",
+  "exit_code": 0,
+  "overall_verified_scope_status": "PASS",
+  "scope_limitations": [
+    "Chỉ kiểm chứng trên dữ liệu tĩnh checkpoint 358 (117 events, 29 controller requests) và bundle đóng băng overlay.tar + bundle.tar cho case 053591.txt.",
+    "Không chạy model inference, deployment, embedding/reranker hay survey lại; stub hybrid_search/lexical sparse BM25 không dùng trong phase survey (mã tools.query_tree, tokenizer và 44 module code_binding được verify SHA-256 đầy đủ).",
+    "Các phân loại ngữ nghĩa (speaker attribution, target clarity, A-F, mức độ liên kết viện dẫn) là nhận định của người audit, không phải assertion tự động."
+  ],
+  "code_binding_used": {
+    "run_id": "cpu-fresh-053591-query-token448-20261204-01",
+    "bundle_sha256": "ea28fe3a43c24dc8d0895d52b9fbc187394a528f488679cb28e417843b76ef48",
+    "overlay_tar": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+    "base_bundle_tar": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+    "bundle_manifest": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/manifest.json",
+    "historical_source_gate_sha256": "5206323cbceda66878d9e22e76ef9773189ecf541a24f37133a451a784464e2c",
+    "workspace_source_gate_sha256": "58db23c3341a34d1687efaeb27d51401e33c6e2589eb630adbc01e4fa89b0255",
+    "historical_source_gate_matches_workspace": false,
+    "zero_workspace_pipeline_v2_imports": true,
+    "loaded_modules_count": 92,
+    "loaded_modules": [
+      {
+        "module": "pipeline_v2",
+        "rel_path": "pipeline_v2/__init__.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "cba6773346436a34c53103696a268bac0877ab781809966517c5223292323785",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2._probe_rt4_m6",
+        "rel_path": "pipeline_v2/m6.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "aa910bc4a13f21b7e6e5b9ba8e76c8915c30d4bf5f07d8b76508e718cdbd3a0e",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.agent_harness",
+        "rel_path": "pipeline_v2/agent_harness/__init__.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "3a8a424efee804c0351c85a94b358dccf6592b3f40f0f274377c49cf6b4dd1dd",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.agent_harness._probe_base_policy",
+        "rel_path": "pipeline_v2/agent_harness/adaptive_policy.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "abd7a3fae3e4e7d667a619a09d1ff0942c5a213e74aeb678373f9d823a66ec1a",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.agent_harness._probe_rt4_policy",
+        "rel_path": "pipeline_v2/agent_harness/adaptive_policy.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "abd7a3fae3e4e7d667a619a09d1ff0942c5a213e74aeb678373f9d823a66ec1a",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.agent_harness.adaptive_policy",
+        "rel_path": "pipeline_v2/agent_harness/adaptive_policy.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "abd7a3fae3e4e7d667a619a09d1ff0942c5a213e74aeb678373f9d823a66ec1a",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.agent_harness.assessment",
+        "rel_path": "pipeline_v2/agent_harness/assessment.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "49d9e906de38719e6fe9f3759ccf75ecdae1e3ed31ba5dfb1a90750d2bc31036",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.agent_harness.contracts",
+        "rel_path": "pipeline_v2/agent_harness/contracts.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "7768fe9e9676cb0daec7f512d20b111d927c24c1d207dee727c7ffedf5e3e2d0",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.agent_harness.evidence",
+        "rel_path": "pipeline_v2/agent_harness/evidence.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "37053a2dcc2da25b2a9d5444ab3e062ba2c0d3949003d1491324aee4d086c2b2",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.agent_harness.harness",
+        "rel_path": "pipeline_v2/agent_harness/harness.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "4f461d51ee2bf24269f36ccc18f5e585215df76f5c0c8575c688365b10cd7ff6",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.agent_harness.ledger",
+        "rel_path": "pipeline_v2/agent_harness/ledger.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "7b4e2b43a6b3e974b9074b07b17daeac10611bb323d290b3df64f7aac8c63737",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.agent_harness.modal_qwen",
+        "rel_path": "pipeline_v2/agent_harness/modal_qwen.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "b1581996b1d3b7f01f7554ea2e33aa654e7c19152a10994b00aa8af8413a421d",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.agent_harness.schema",
+        "rel_path": "pipeline_v2/agent_harness/schema.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "2b4dca1666442e713a0d23611b9c1d6fe20fe061609408bde7153364308c305c",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.agent_harness.selection",
+        "rel_path": "pipeline_v2/agent_harness/selection.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "2aaeb23b26a0952b9dbef97175e533a4bc0846d353166909560bc4e8d4c3e538",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.checkpoint_tracking",
+        "rel_path": "pipeline_v2/checkpoint_tracking.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "0f8b7afb867709172043733ab971f7341ab401732e795efeb58afd15a9e6f922",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.deployments.modal_qwen36_27b.app",
+        "rel_path": "pipeline_v2/deployments/modal_qwen36_27b/app.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "f75ce64a5c39a58660b0bcb8c64fc59f405a6a40207120a78efe09d9c22b887e",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.cm4_citation_probe",
+        "rel_path": "pipeline_v2/experiments/cm4_citation_probe/__init__.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "d6638ca2eaa363ee89bbf9261fe77a8b99ddd839290788039cb308ba632512ea",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.experiments.cm4_citation_probe.prompts",
+        "rel_path": "pipeline_v2/experiments/cm4_citation_probe/prompts.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "ae0a1777c2eb32323af90c80cefb001625f78bd0f08592324e1217a0e6f9501a",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v1",
+        "rel_path": "pipeline_v2/experiments/context_manager_v1/__init__.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "ca99b9ca07f9711251c502c2867745dd6585a30dda86913424e6cc3ad1ea3b5c",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v1.core",
+        "rel_path": "pipeline_v2/experiments/context_manager_v1/core.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "02d237b4a2e865bdcfa551535b7b1147d167b6cab159b94d674440de786f1aff",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/__init__.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "9778a2fdb62ef7641ec1e37bdba3936a52c96f7a1e7dadc5ace5db6144d3aa7f",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.anchor_quote",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/anchor_quote.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "50ec94af11ece52ab4e337d6260d40e984b6a998e0a5e29b8f388f085beccb11",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.assessment_options",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/assessment_options.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "1104383cd253b13d33ad4c5b47a6e50eff7aadc97240e3d7c598f622808d759e",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.candidate_navigation",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/candidate_navigation.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "b210f80f401d0f5c1e0672b9f095c77c9a9d240915e013c88a9cf3250eee77c5",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.catalog_descriptor",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/catalog_descriptor.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "02a5a8ac7ea75a97e79de7a81b6e81dab2af4518acbeda61ab774045f87a6fb1",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.citation_contract",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/citation_contract.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "de208255233d144575baa5e32fe5a871aae14058d235fe32f15224c93c8146a1",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.citation_lookup",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/citation_lookup.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "44de05d7c623eb0e745a11ac2cd2b0854a64d3992a44260e9c597347cd0bbaa9",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.citation_navigation",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/citation_navigation.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "9a21838b57caaff7c91d7df6e27740a50cee4529e2793576ec116eb7cde288cd",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.dual_search",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/dual_search.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "3c9fc335e002fb0b1585c04cc1706f8882f9bddd63e51530531cb003cdb2b3b3",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.engine",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/engine.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "97407a7a618c90798ef8c5b356296fbd71cb5fd3533c84af1f4171d40dc13fd2",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.evidence",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/evidence.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "c1afedaddb9a689c57f7c448629e8e15373bd8dfe4d8e200635aaf7703ba4ecb",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.evidence_packet",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/evidence_packet.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "bd417cdc8847da78ee62fc373b6584a51e0ec6ea63cb92db3d800729e546b496",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.input_compaction",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/input_compaction.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "684f5e3b2657568b9774a9fc3c52d0b05062d1750d1eed9fd465fd9486027f43",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.model_view",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/model_view.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "b68aadf9551b0d85d8846bc0fb1ddb0817cc7dd36fe6309f49d9b3df5c935b19",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.passage_review",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/passage_review.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "f13ff4bfde4c363cf5cf4e0b3a7be5cb11dda98b0bb9b7de0806c21ff95b8390",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.payload_planning",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/payload_planning.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "7c3fdcae8717f0b1d6ca2e21505114d2742fbcaa482a8e933d925ce1d55ff61a",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.prompt_profiles",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/prompt_profiles.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "03c14a7d740813a79f45aa6dc9071f9b738cd226876ba0d8068cea1cfc1a9920",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.query_options",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/query_options.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "fc3f9620fb93a13d1e26460d72589cac298de6061a161578ee8641a11a3c439d",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.query_review",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/query_review.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "9557373de4b3fdea7376214ad7e9998a814e865fdba28796f712ac7e6c9b2f12",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.read_options",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/read_options.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "68d1b41ad0e2f5603c240a5ad4a937c4b94a5a5cd67fbe5ff14f855294ec7866",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.runtime_snapshot",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/runtime_snapshot.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "0b13482ce094954d78ace06b576c751fd7385ae5eedd7b185065b6ccd871dd64",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.source_boundaries",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/source_boundaries.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "c070e332f1c75900f3760bf981841a14dae057a7db602ee50ef5725b6af7af75",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.source_gate",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/source_gate.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "5206323cbceda66878d9e22e76ef9773189ecf541a24f37133a451a784464e2c",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.survey_budget",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/survey_budget.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "9440ad5e6b73f8c26d33e6f43c3b8924e21f3b699247e1c8def401cf3aad7e2d",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.survey_need_priority",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/survey_need_priority.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "a18bcc9f30e1b54be0985880740d2ecc30a3f7342560b168bc4de79b4bfb2e2a",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.survey_packet",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/survey_packet.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "80a8d4e0f4f93a78b39f2099f47af8027859950a581b1fe681222b114f4f80d3",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.survey_policy",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/survey_policy.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "9f7c88c7d3dbf61c75a2c0285cdb7651096fbd1dde7d0500facd52f1836b4c64",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.survey_priority",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/survey_priority.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "33dd2ee8ebf3cb37d1beeb725082d60708be91884949ee87881014a5c03407de",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.context_manager_v2.tool_repair",
+        "rel_path": "pipeline_v2/experiments/context_manager_v2/tool_repair.py",
+        "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+        "sha256": "69710dab17210459edc5aa598bc62d08d9800d39c302f38f828497b6c35b40d1",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.uncapped_probe.policy",
+        "rel_path": "pipeline_v2/experiments/uncapped_probe/policy.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "96693fbe316d5cd01b15a8c8835adf3b68cf9ec639f997c3896ec9fc5f1c65d9",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.experiments.uncapped_probe.runner",
+        "rel_path": "pipeline_v2/experiments/uncapped_probe/runner.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "eb45ad598204af55e1f3c700e93c3a4594b87a1fb9b4048d19752a3f59771ec6",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.full_corpus",
+        "rel_path": "pipeline_v2/full_corpus/__init__.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "5fae404070e360bd41882eff7adc6f8b6a3e51c83f4f18dd52dcbba7fd392240",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.full_corpus.common",
+        "rel_path": "pipeline_v2/full_corpus/common.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "601312a69f364f902da02af4246a35637cbf4ee63704b1d88df06acad07d41d6",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.full_corpus.runner",
+        "rel_path": "pipeline_v2/full_corpus/runner.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "96849d5d0d736179a21ad5adc49b4aca0a724c9440597c739abd1bdfbc8f94c8",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.full_corpus.storage",
+        "rel_path": "pipeline_v2/full_corpus/storage.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "294abc096ebd5d0a24675d15cbb7367c95c818ec7c80be262e1f77376521f3ac",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.full_search",
+        "rel_path": "pipeline_v2/full_search/__init__.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "c805c7afaef4635cec147ca3a97b7ebe3e56805ee0a1aa3d275ff47039101a44",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.full_search.hybrid",
+        "rel_path": "pipeline_v2/full_search/hybrid.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "d2fa15b3af68293b693b3762034b5e13c7fd452e573021cfc0d84294b7a9f648",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.full_search.lexical",
+        "rel_path": "pipeline_v2/full_search/lexical.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "a706cd707a5ea1900594454be22e4c1a996e3abc27ac7a618057afc52e2b4b0f",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.m4",
+        "rel_path": "pipeline_v2/m4.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "6e1552d78581801e86481b6f0fa60aa4c484d5d04e5bbbb8bfbcedb21a32a663",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.m6",
+        "rel_path": "pipeline_v2/m6.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "aa910bc4a13f21b7e6e5b9ba8e76c8915c30d4bf5f07d8b76508e718cdbd3a0e",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.m6_hybrid",
+        "rel_path": "pipeline_v2/m6_hybrid.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "f3b6209de8c1d82c1e7a9d2c445e273f05e5e6a56489bb5d604cdf60b10d6720",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.m6_live",
+        "rel_path": "pipeline_v2/m6_live.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "adcaa460b7cac9bd4005c8eaa0ab51d2b98d458f539ff1ecbda4785a6b39f135",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.navigation",
+        "rel_path": "pipeline_v2/navigation/__init__.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "2255c12a40cebb6fc45aaedf3b5db2265741266964d0a8064ff04be25153c5bf",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.navigation.core",
+        "rel_path": "pipeline_v2/navigation/core.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "a4960ba495c28649485dc32cfff8fa8aa8e1a4e58e16436db4fe7fd2ea04a731",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.navigation.store",
+        "rel_path": "pipeline_v2/navigation/store.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "bcecd7a7cf8977db89220b64cac71143551c8decff4d5ccf9679986532e1356e",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.optimization",
+        "rel_path": "pipeline_v2/optimization/__init__.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "50577ddb95c74099497aff2be431e908fb8b069ef7e541c218a6185e77ba7886",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.optimization.common",
+        "rel_path": "pipeline_v2/optimization/common.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "24e02102a5544fb6b26339877e7f6ff0e2ab12dde0011d60e56ecea36bb01013",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.optimization.index",
+        "rel_path": "pipeline_v2/optimization/index.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "fd42e0151498a38286af5c7094e8c8fdc9ec904b5047f9e409e542871cb3147a",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.optimization_v2",
+        "rel_path": "pipeline_v2/optimization_v2/__init__.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "ae4903cd669bac14717761080f24969dddfed9416dcc9d0b7f3bef5ba9c0822b",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.optimization_v2.common",
+        "rel_path": "pipeline_v2/optimization_v2/common.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "ba2b3bc7cc89ff528eb9989e5098029acc411465c3ac6b34c998712023ae6970",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.optimization_v2.index",
+        "rel_path": "pipeline_v2/optimization_v2/index.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "d2587d56c8d0418e509580822c2bf88c889398c9914e23ac239b42877dc85e8c",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.optimization_v2.runtime",
+        "rel_path": "pipeline_v2/optimization_v2/runtime.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "e24ff55f76e2529cdc5dacbf5cc1f26b2cc461f35f78101da91e779e4a9cd64e",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.passages",
+        "rel_path": "pipeline_v2/passages/__init__.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "e4a54b15ab1d4be5be17c14fdfae06725fc52613ae82cfc0ce9d6033b2f7dd6c",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.passages.core",
+        "rel_path": "pipeline_v2/passages/core.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "73b9fdbadca0a06f0e8b44fdab5ff9a7d223122c8499e8323a308c649ebe9d6e",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.passages.store",
+        "rel_path": "pipeline_v2/passages/store.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "42b57d292bb1598968c54ee8b8b338d8d264ab9420ffccf69381030ad10eed13",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.passages.tokenizer",
+        "rel_path": "pipeline_v2/passages/tokenizer.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "91bbf1a4a7592bea3cfe232be6a56848bfe293b55ab3fe4b5c9f491e6211d8e3",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.query_navigation",
+        "rel_path": "pipeline_v2/query_navigation.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "e9878e70cc69cc9a91a2a59521c89f785e2c654826b6354c1c6aebc362c3ba63",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.retrieval",
+        "rel_path": "pipeline_v2/retrieval/__init__.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "500a0e5966957f75abaaa2fec71954162c067d54ee9a50fdc0e3e7a289455225",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.retrieval.bm25",
+        "rel_path": "pipeline_v2/retrieval/bm25.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "92ec81469a8574c4724e890daada3983cdd40a22915f31cc48b3e37e85f6cfa5",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.retrieval.cache",
+        "rel_path": "pipeline_v2/retrieval/cache.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "f79f6b510708737472621c62fdd215556eb923846f0fb91452ede2cbb3579759",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.retrieval.common",
+        "rel_path": "pipeline_v2/retrieval/common.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "ea18ae1f7201a7578d7a318085a1d5c5be464a4e946ba64afbb9839bfb60de00",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.retrieval.corpus",
+        "rel_path": "pipeline_v2/retrieval/corpus.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "b02a3680602f186aee56c7f301612a3a35d75f56d921a52fdfcb7baed1155e72",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.retrieval.pilot",
+        "rel_path": "pipeline_v2/retrieval/pilot.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "d2c3cebf651b0e81f8240fbaf05d90c33ddc41649a1f1e8a8d5eb64cc9a87bea",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.retrieval.qdrant",
+        "rel_path": "pipeline_v2/retrieval/qdrant.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "daf48cc546053ada9938051e8262f3a18d97889987a7725db4da39d37cbf6e51",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.retrieval.runtime",
+        "rel_path": "pipeline_v2/retrieval/runtime.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "4a2eebd1d88b1f9e3c0ebdaca52cc1064989bdf52664867cadb7e01174d569e1",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.retrieval_diagnostics",
+        "rel_path": "pipeline_v2/retrieval_diagnostics.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "2661026f0bcd42100d45f6a6f0fa82528a701eccdd9487552f612f9138315795",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": true
+      },
+      {
+        "module": "pipeline_v2.runtime_timing",
+        "rel_path": "pipeline_v2/runtime_timing.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "9cfb651cc8283f0849daf975309328084a50dcfc64d41a2476d74e005f7809e6",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.source",
+        "rel_path": "pipeline_v2/source/__init__.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "7d9b3ad24b610b2ce9b8b31b142a34a2d973b9679218eb260dc5aae3d01a268b",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.source.core",
+        "rel_path": "pipeline_v2/source/core.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "fa05f1c0c771113242c0566414af164c19669dc432c063525a0bd687675a2c75",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.source.store",
+        "rel_path": "pipeline_v2/source/store.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "3c7ad9e58500c29f73f1b592dba6b5d6ff7f2b4b882dfce3b19122b873af4a4f",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.sparse_bm25",
+        "rel_path": "pipeline_v2/sparse_bm25/__init__.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "a30002c62f6ae8a6a7959fc8f20a355571e4b9fec33a9eec4b45a007de0a79f7",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      },
+      {
+        "module": "pipeline_v2.sparse_bm25.index",
+        "rel_path": "pipeline_v2/sparse_bm25/index.py",
+        "source_archive": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+        "sha256": "0b6ad4035ade3f0604cb7f1187d6cd839aec858e0122d0dbb5a2954ced9f18c8",
+        "matches_bundle_manifest": true,
+        "matches_code_binding": null
+      }
+    ],
+    "all_29_turns_manifest_sha256_parity": [
+      {
+        "turn": "T01",
+        "pre_seq": 1,
+        "payload_sha256": "c105a768a80356b43761326e51689cbcfce9821e6d0a06cd7a21e061f6c0db7e",
+        "schema_sha256": "f1cf3a343fb1975dbf9635e9b616e3a05a7e6ce3ca32e98a392bdb01d0eb5ab5",
+        "rendered_prompt_sha256": "b15b21b690c389e1bb8ad87ff452cb21ca82ef843931d73ae0e397ca5230cc38",
+        "all_exact_match": true,
+        "loaded_module_count": 91
+      },
+      {
+        "turn": "T02",
+        "pre_seq": 5,
+        "payload_sha256": "37e82b00ac92ea9f34d6544b7dadc6606e3e1bd3e1b2496327c11d4041308133",
+        "schema_sha256": "cd36660e806731aa42f157905b79d258e8627995ee991d55559889b33f6f59ab",
+        "rendered_prompt_sha256": "aa8857ff1755bd33b863c95b2382151f2f577522f1266a6bdb9f5bc8d3f0167e",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T03",
+        "pre_seq": 9,
+        "payload_sha256": "af82c4531f5d07e56d3abe636982a90f5b3e420f9540e3f5e174c3400582df7a",
+        "schema_sha256": "4c468a5f8a4b79f5cf2416261154fc99af1370c21d6c9b9e2bda4ceaa953ec57",
+        "rendered_prompt_sha256": "98b2a579ff0331b7c4a614ec1f94b9c64206bcb456a109cd1db142b91fb3f713",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T04",
+        "pre_seq": 13,
+        "payload_sha256": "3056853fa5020b9616afed06cf1b37e3cc4a0ad4fc27cd8decdc55421345259c",
+        "schema_sha256": "cb6a1939bdd8fb389e7b3d37a56fb89e34d602d2c4508cb3e448ad077754f673",
+        "rendered_prompt_sha256": "cbffedf366527bbea66601e65eafc401a4cfd304e73b18b8272b59a02785f38e",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T05",
+        "pre_seq": 17,
+        "payload_sha256": "526515cf8241d454620c60c4de67a9cd38c3b5e192206ec928199d8a0f203112",
+        "schema_sha256": "17bd48ab050f02746864877818a1db1b2496a7b62370f67cb5d529f6074a744a",
+        "rendered_prompt_sha256": "cc17bfeff8823ff0909dbb3ffcbee6bb40c40c7897ea7f4464f1a348a0ba2a32",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T06",
+        "pre_seq": 21,
+        "payload_sha256": "8b586abad0907a71a3f1caf7e39d8861852fa2ae2ad2465d3989f327e8b4ad16",
+        "schema_sha256": "b7c335784a3475ef4b069ac3ca899c6330109302ad8afa7acc96bd057f6a2550",
+        "rendered_prompt_sha256": "2430ca37102bc45a66fe0694eb9874bff3d590b8bc2dcc5b0a9a8ff7a79128f4",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T07",
+        "pre_seq": 25,
+        "payload_sha256": "dca54ea0ea20698f20e1c76fbebfae99d19aed98c2a2d25fd37681d153b5003b",
+        "schema_sha256": "6d7120f918160a0817685b15aa3cd004dba7aabab2681de25739fe246c89c8d7",
+        "rendered_prompt_sha256": "bb79421758f19d8e2d03980d09d83070222fbb5fce7838828bbf07b369ff7778",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T08",
+        "pre_seq": 29,
+        "payload_sha256": "50c1ecad06d27e2f8f492d616851b3040687d594af662df280de5526dd1a4292",
+        "schema_sha256": "02514ba3e440dfa70731493309a2868d701c976ea93dd82d78dfb01e8b98ad11",
+        "rendered_prompt_sha256": "ae6345de998f7561c06e328c0cc46dea59a47a73564c47e03ac3d8470ca4548f",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T09",
+        "pre_seq": 33,
+        "payload_sha256": "059ab0fec965adb7a2bb090b378a2177a6c7094e3947224d261b49ff309b88e4",
+        "schema_sha256": "10fedaeda1a31121fd279c8c540b1cdded122b8aba695b2eb0de0fa55f606f22",
+        "rendered_prompt_sha256": "89b230746ffdace155579cbdaa690ccf95801653ab2a0ccc9b23bddb7cb9e8e6",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T10",
+        "pre_seq": 37,
+        "payload_sha256": "b24a54765216488de268e27605e409b40f0f8e8f9a9d5ff65fee29921203b086",
+        "schema_sha256": "9227fa50f99b17a2678522a1dc3a445cc6812eec277832ab7c4ebedbc608be22",
+        "rendered_prompt_sha256": "8f0f0eeca216fe91b63addd743892fe0fc002eda514508b418869866b652fc75",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T11",
+        "pre_seq": 41,
+        "payload_sha256": "a2da5d53ed75662c8efed62f97b179a259676abad19c705bb5ace1aef88e55b8",
+        "schema_sha256": "455b02003edcbf20d1c9711c06f14c4eedab74c4af104a37d1e7e80905c96845",
+        "rendered_prompt_sha256": "c47ee05fa70dffed460688d6036d08a319b23fde19f811552868ce4653a62e1b",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T12",
+        "pre_seq": 45,
+        "payload_sha256": "48ed42795574db38a624dfc62ce3b4ecdb21b608e0e02d74df8ebc865f186bc8",
+        "schema_sha256": "a1dc541229475db1afabecfc6021fb394a494dff474232d3429eea9628effbbb",
+        "rendered_prompt_sha256": "6e86d3a96655a21979f84286b24856f98a3ad0833442c653ba3afa3c8adf31c3",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T13",
+        "pre_seq": 49,
+        "payload_sha256": "4a81a967f5734bc9619fd2fb853c30f5b1d5c903863b0a6745106fc9b6913833",
+        "schema_sha256": "5f29183a0ccb39e7c5e662b1924b9d1558e8d59edfa73b8b6a683d1166647283",
+        "rendered_prompt_sha256": "b220c6546d133389abc4be5598b9ed5c4014db685721926bc677640ac1d402db",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T14",
+        "pre_seq": 53,
+        "payload_sha256": "026a79c448f13f08b34210c5027f20b393c4bfb63348942868dfad8df48a9aa5",
+        "schema_sha256": "97407d94ffcd3f313021628d1afdd1ecff42def103d63fefe365ddccf7853d6b",
+        "rendered_prompt_sha256": "e326ea7f43b22e5b8307a0f661345aca127173728483a875bc704249180a6d0e",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T15",
+        "pre_seq": 57,
+        "payload_sha256": "bead270c0de1976e64ddeec8a6c0c2ab101fef240efffe5e54349e272597d646",
+        "schema_sha256": "6e7759fbab6465d2ec4a2ad5dbe7177176bb5eb3b6e080bf7f780aa60a99efa1",
+        "rendered_prompt_sha256": "ba7cbbb564c3f644c030abe5e504f19ce69293716468ac750ebd67a94929bc2f",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T16",
+        "pre_seq": 61,
+        "payload_sha256": "defd10115489f0f68f98ed2b015ead9f448a25d162a215d89083d9425344c6b6",
+        "schema_sha256": "ec1c5a140a90e7b66411c89bc539ce8f97aa44a0d60fd7c4e3781a85991aa775",
+        "rendered_prompt_sha256": "56253aa7a221d43099b00c2ded8285d66d6d1259a45773a41960d6e0bc92ba86",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T17",
+        "pre_seq": 65,
+        "payload_sha256": "ab0086e68bfbdc8cb42fa17db09fe666a79df5dcb9d661f0e2be7325c18b424a",
+        "schema_sha256": "141d333a604253a4d33a0e59f53d64789e3421f6e1437904dae7f9c3dc55f035",
+        "rendered_prompt_sha256": "2acc616e3fdd832d8f0619ef4feaf739befa1e32023a40954f8d2eeba1108146",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T18",
+        "pre_seq": 69,
+        "payload_sha256": "73d017ba798564854adec26aeaa9fa402f0346e996c2b472d96800103ce4d6d6",
+        "schema_sha256": "de6afa40f3fa29d049d3f9243945a9386c074b385a03f7d96131dd80897828ae",
+        "rendered_prompt_sha256": "0ffec2ca778911a0000894f227d6c102acb0cdaa1f40ed15ab753025802bdd1d",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T19",
+        "pre_seq": 73,
+        "payload_sha256": "658a59cfbff1c444541dba985c454f6e525bf4fb1758fc273be333dffa2778aa",
+        "schema_sha256": "110ed447ea747b6b1aa47c22388167e43f85a3e66a6a247d0a8ad978c3baf677",
+        "rendered_prompt_sha256": "389c1d1120d4835177a5e2eac29a8c87ac3f1ff410e8e0ee88baf7c931a693d9",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T20",
+        "pre_seq": 77,
+        "payload_sha256": "7318c5c7e687e857c4889eb56ac134ac96ceef6be0d81f9af6ea048b323b56f2",
+        "schema_sha256": "1ac003be64fe8ab0a77ff03228f76839c7f31dde80fda1fdc11f75282ca93c40",
+        "rendered_prompt_sha256": "47e7438347d6c568e9043c210d64eb837043c077c3d09b7929f07bb774becceb",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T21",
+        "pre_seq": 81,
+        "payload_sha256": "a9b30d6410d733f3e16d8526277062c07e00b2a4fd102efbad9b053db4d49a4a",
+        "schema_sha256": "81b092cb5ee8331576c21efbec7d1b1d5df760602dd9b0d32c26e8e4754a4027",
+        "rendered_prompt_sha256": "0bd91dc2aa6433bbfe318b2aae92a06b327d1c933adfd390c6e7665c4f45d6e4",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T22",
+        "pre_seq": 85,
+        "payload_sha256": "47a42f2dd07ee0ae6602174a9fb5bf52bf40e224f91d7c8be12183be59744fb6",
+        "schema_sha256": "73596525feb3de276720ebc4e0225eb61e769f85a3c96d66e0a6702ab8c749ea",
+        "rendered_prompt_sha256": "22ff9d20dee78265e0e56b95052dd5af364ccff2bce255cc1a2d366e063b4353",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T23",
+        "pre_seq": 89,
+        "payload_sha256": "1bf9ea1b2680617f5aceca61538858fcf6b424117570934ef843dd7e8eb26c30",
+        "schema_sha256": "f1c0afcf7edf1b76be9a5b1e4f3e4ee43e4d4484d7156ed8a5a3b656b467e428",
+        "rendered_prompt_sha256": "6b8a47a88a858c482799cd99dd52e3a1ee98110c8ce928afff3d4c688fb58291",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T24",
+        "pre_seq": 93,
+        "payload_sha256": "4cd3e2ac112e989438d2f2238533ffb1e3bcd85718dc938ba272451be94044a5",
+        "schema_sha256": "80b93c623b7232db3d4db8a21d8e6f72f43d5559ccae0b50168b042b3f484a5e",
+        "rendered_prompt_sha256": "37b164b392f285bf009e8382a69c53c660119e073a6126a593dc0d973eca349c",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T25",
+        "pre_seq": 97,
+        "payload_sha256": "cc952905d52151d4293f9ba50e097d8611fe57cb226bfe6706b3814d89836bdb",
+        "schema_sha256": "822b17dba861dbdb9488221d462e447406e02a821e9802987d23ebeec0a0f82e",
+        "rendered_prompt_sha256": "2d284849b03453c246d0522786dd376edb91fd3f9eb53bf2bcf40db742af4def",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T26",
+        "pre_seq": 101,
+        "payload_sha256": "f8afef0e940a5c3a8639fd8f2658d2a4a2958595178eef40ed43d000b3d90317",
+        "schema_sha256": "654ff3d6e541bd5105669cde06237d56cbd2a2d6ed023eca4e96d53b8410745c",
+        "rendered_prompt_sha256": "74316ddba0c4dcfa3d466f946986bbb72aa5acb3d0b3c65a6ee2afe4ca3becb2",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T27",
+        "pre_seq": 105,
+        "payload_sha256": "673348da1ff61f939cd66c73ccc071582311cf04736552167ff6bcf764506d73",
+        "schema_sha256": "c7312c57b3cf2baa45564b36bc1c1f8dc8a4897b868e77ea622fd225ad132150",
+        "rendered_prompt_sha256": "664f234e2604e4e348b8c30e691618d97ab22d63858523a88100c32b17b13c56",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T28",
+        "pre_seq": 109,
+        "payload_sha256": "25c6200f10da437b9077cc038ade42135780dd5e6f522a33a4680f66260c0ffb",
+        "schema_sha256": "5a7006b3a1eff3e6f6c0d8d0fc26ce71e3054ff9caa58a2e1030b23fcbde9d26",
+        "rendered_prompt_sha256": "7cc4d3d1fd732ac92cb15aba366e42ab630b5a137155ec0b7adce632679d157d",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      },
+      {
+        "turn": "T29",
+        "pre_seq": 113,
+        "payload_sha256": "eade550fd60d74a90765fe56ef05436379ee2ca5f45d52696b27b6e626e827b1",
+        "schema_sha256": "a597b6a21cc77a3679b5f51c62c12acdbb1410ebf5d91b0a3b66b09636522fcc",
+        "rendered_prompt_sha256": "62639c7d4051cd2ad09ac4b271acf5eb35245b54de8d08ca2bcb2b783ce9de91",
+        "all_exact_match": true,
+        "loaded_module_count": 92
+      }
+    ]
+  },
+  "assertions_summary": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "assertions": [
+      {
+        "name": "raw_053591_sha256_and_events_count",
+        "scope": "artifacts",
+        "passed": true,
+        "details": {
+          "event_count": 117,
+          "source_hash": "3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989",
+          "bytes": 13312
+        }
+      },
+      {
+        "name": "staged_053591_matches_canonical",
+        "scope": "isolated_bundle",
+        "passed": true,
+        "details": {
+          "staged_sha256": "3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989"
+        }
+      },
+      {
+        "name": "all_29_turn_manifests_bit_exact_parity",
+        "scope": "isolated_bundle",
+        "passed": true,
+        "details": {
+          "verified_turns": 29,
+          "turns": [
+            "T01",
+            "T02",
+            "T03",
+            "T04",
+            "T05",
+            "T06",
+            "T07",
+            "T08",
+            "T09",
+            "T10",
+            "T11",
+            "T12",
+            "T13",
+            "T14",
+            "T15",
+            "T16",
+            "T17",
+            "T18",
+            "T19",
+            "T20",
+            "T21",
+            "T22",
+            "T23",
+            "T24",
+            "T25",
+            "T26",
+            "T27",
+            "T28",
+            "T29"
+          ]
+        }
+      },
+      {
+        "name": "isolated_code_binding_and_zero_workspace_imports",
+        "scope": "isolated_bundle",
+        "passed": true,
+        "details": {
+          "loaded_pipeline_v2_modules": 92,
+          "code_binding_count": 44,
+          "loaded_code_binding_subset": 43,
+          "loaded_source_gate": {
+            "module": "pipeline_v2.experiments.context_manager_v2.source_gate",
+            "rel_path": "pipeline_v2/experiments/context_manager_v2/source_gate.py",
+            "source_archive": "cache/cm4-prepared/aaaa19f21739d97f77e3511c-0e894fff2ea9/bundle/overlay.tar",
+            "sha256": "5206323cbceda66878d9e22e76ef9773189ecf541a24f37133a451a784464e2c",
+            "matches_bundle_manifest": true,
+            "matches_code_binding": true
+          },
+          "workspace_source_gate_sha256": "58db23c3341a34d1687efaeb27d51401e33c6e2589eb630adbc01e4fa89b0255"
+        }
+      },
+      {
+        "name": "supports_11_layer_a_direct_evaluate_bound",
+        "scope": "historical_host_layer_a",
+        "passed": true,
+        "details": {
+          "passed_count": 11,
+          "cases": [
+            "N02",
+            "N09",
+            "N12",
+            "N13",
+            "N14",
+            "N16",
+            "N17",
+            "N18",
+            "N19",
+            "N20",
+            "N21"
+          ]
+        }
+      },
+      {
+        "name": "supports_11_layer_a_negative_rejections",
+        "scope": "historical_host_layer_a",
+        "passed": true,
+        "details": {
+          "rejected_cases": [
+            {
+              "case": "unoffered_span_ref",
+              "rejected": true,
+              "error": "Unknown typed A support"
+            },
+            {
+              "case": "invalid_support_role",
+              "rejected": true,
+              "error": "Unknown typed A support"
+            },
+            {
+              "case": "negative_only_support_ref",
+              "rejected": true,
+              "error": "Unknown typed A support"
+            }
+          ]
+        }
+      },
+      {
+        "name": "supports_11_layer_b_engine_dispatch_persistence",
+        "scope": "historical_host_layer_b",
+        "passed": true,
+        "details": {
+          "passed_count": 11,
+          "cases": [
+            "N02",
+            "N09",
+            "N12",
+            "N13",
+            "N14",
+            "N16",
+            "N17",
+            "N18",
+            "N19",
+            "N20",
+            "N21"
+          ]
+        }
+      },
+      {
+        "name": "mechanism_1_lead_in_regex_fixtures",
+        "scope": "mechanisms",
+        "passed": true,
+        "details": {
+          "all_leads": [
+            [
+              10475,
+              10691
+            ]
+          ],
+          "checks": 7
+        }
+      },
+      {
+        "name": "mechanism_2_survey_context_spans_leak",
+        "scope": "mechanisms",
+        "passed": true,
+        "details": {
+          "leaked_turns": [
+            "T10",
+            "T11",
+            "T12",
+            "T13",
+            "T14",
+            "T15",
+            "T16",
+            "T17",
+            "T18",
+            "T19",
+            "T20",
+            "T21",
+            "T22",
+            "T23",
+            "T24",
+            "T25",
+            "T26",
+            "T27",
+            "T28"
+          ],
+          "state_stuck_through_T29": true
+        }
+      },
+      {
+        "name": "mechanism_3_read_more_paths_feasibility",
+        "scope": "mechanisms",
+        "passed": true,
+        "details": {
+          "pre_T02_r9": "r9",
+          "pre_T03_r10": "r10",
+          "pre_T05_r14": "r14",
+          "pre_T02_nmc_step1_paras": [
+            "p000021@7008:7619"
+          ],
+          "pre_T02_nmc_step2_paras": [
+            "p000021"
+          ],
+          "pre_T05_nmc_step1_paras": [
+            "p000024"
+          ]
+        }
+      },
+      {
+        "name": "mechanism_4_completeness_and_sufficient_for_search",
+        "scope": "mechanisms",
+        "passed": true,
+        "details": {
+          "variants": [
+            {
+              "variant": "historical_omitted_suff_ctx_true_on_partial",
+              "decision": "search_needed",
+              "status": "approved",
+              "paragraph_complete": false,
+              "context_complete": false,
+              "sufficient_for_search": true,
+              "validation_message": null
+            },
+            {
+              "variant": "explicit_suff_true_ctx_false_on_partial",
+              "decision": "search_needed",
+              "status": "approved",
+              "paragraph_complete": false,
+              "context_complete": false,
+              "sufficient_for_search": true,
+              "validation_message": null
+            },
+            {
+              "variant": "explicit_suff_false_ctx_true",
+              "decision": "need_more_context",
+              "status": "unresolved",
+              "paragraph_complete": false,
+              "context_complete": false,
+              "sufficient_for_search": false,
+              "validation_message": "Read more context while retaining this source span."
+            },
+            {
+              "variant": "omitted_suff_ctx_false",
+              "decision": "need_more_context",
+              "status": "unresolved",
+              "paragraph_complete": false,
+              "context_complete": false,
+              "sufficient_for_search": false,
+              "validation_message": "Read more context while retaining this source span."
+            }
+          ]
+        }
+      },
+      {
+        "name": "mechanism_5_citation_cues_vs_self_citation",
+        "scope": "mechanisms",
+        "passed": true,
+        "details": {
+          "053591_matches": {
+            "N03 [15]": [],
+            "N04 [17]": [
+              "324 F.T.R. 71"
+            ],
+            "N10 [20]": [],
+            "N12 [21]": [],
+            "N15 [25]": [],
+            "N21 [25]": []
+          },
+          "self_citation": {
+            "053591_header_result": null,
+            "neutral_header_key": [
+              "2008FC500",
+              0,
+              21
+            ],
+            "fcj_reporter_header_self_citation": null,
+            "explicit_key_324_ftr_71": "324FTR71",
+            "explicit_key_2008_fcj_601": null
+          }
+        }
+      },
+      {
+        "name": "findings_json_structural_grounding_and_aggregation",
+        "scope": "deliverables",
+        "passed": true,
+        "details": {
+          "findings_count": 21,
+          "approved_refs_match_events": true,
+          "byte_mismatches": [],
+          "missing_judgment_basis": [],
+          "tallied_summary_matches_entries": true
+        }
+      }
+    ]
+  },
+  "supports_11_tests": {
+    "layer_a_note": "Kiểm trực tiếp source_gate.evaluate_bound từ overlay.tar.",
+    "layer_b_note": "Kiểm end-to-end Engine.prepare(admit=True) -> Engine.reply -> Engine.execute_pending -> reopen SQLite DB từ bản sao cô lập.",
+    "positive_11": [
+      {
+        "need_id": "N02",
+        "turn": "T14",
+        "proposition_ref": "p000018@5559:5859.s2",
+        "injected_supports": [
+          {
+            "role": "attribution",
+            "span_ref": "p000018@5559:5859.s1"
+          }
+        ],
+        "expected_spans": [
+          [
+            5559,
+            5750
+          ]
+        ],
+        "source_need_ref": "gate-e6f067df6faa95a03383a05b",
+        "layer_a_status": "approved",
+        "layer_a_spans": [
+          [
+            5559,
+            5750
+          ]
+        ],
+        "layer_b_status": "approved",
+        "layer_b_spans": [
+          [
+            5559,
+            5750
+          ]
+        ],
+        "layer_b_embedding_query_budget": {
+          "accepted": true,
+          "input_tokens": 87,
+          "max_tokens": 448
+        },
+        "layer_b_action_status": null
+      },
+      {
+        "need_id": "N09",
+        "turn": "T01",
+        "proposition_ref": "p000021.s5",
+        "injected_supports": [
+          {
+            "role": "attribution",
+            "span_ref": "p000021.s1"
+          }
+        ],
+        "expected_spans": [
+          [
+            6705,
+            7008
+          ]
+        ],
+        "source_need_ref": "gate-0016d716728f9f6e8c2bbe4d",
+        "layer_a_status": "approved",
+        "layer_a_spans": [
+          [
+            6705,
+            7008
+          ]
+        ],
+        "layer_b_status": "approved",
+        "layer_b_spans": [
+          [
+            6705,
+            7008
+          ]
+        ],
+        "layer_b_embedding_query_budget": {
+          "accepted": true,
+          "input_tokens": 169,
+          "max_tokens": 448
+        },
+        "layer_b_action_status": null
+      },
+      {
+        "need_id": "N12",
+        "turn": "T04",
+        "proposition_ref": "p000024@8591:9212.s2",
+        "injected_supports": [
+          {
+            "role": "attribution",
+            "span_ref": "p000024@8591:9212.s1"
+          }
+        ],
+        "expected_spans": [
+          [
+            8591,
+            8868
+          ]
+        ],
+        "source_need_ref": "gate-3b7c9c364d2954267ba90663",
+        "layer_a_status": "approved",
+        "layer_a_spans": [
+          [
+            8591,
+            8868
+          ]
+        ],
+        "layer_b_status": "approved",
+        "layer_b_spans": [
+          [
+            8591,
+            8868
+          ]
+        ],
+        "layer_b_embedding_query_budget": {
+          "accepted": true,
+          "input_tokens": 195,
+          "max_tokens": 448
+        },
+        "layer_b_action_status": null
+      },
+      {
+        "need_id": "N13",
+        "turn": "T05",
+        "proposition_ref": "p000024@9212:9918.s1",
+        "injected_supports": [
+          {
+            "role": "attribution",
+            "span_ref": "p000024@9212:9918.s3"
+          }
+        ],
+        "expected_spans": [
+          [
+            9855,
+            9918
+          ]
+        ],
+        "source_need_ref": "gate-6ce6f1cce90e2732e7d1c18e",
+        "layer_a_status": "approved",
+        "layer_a_spans": [
+          [
+            9855,
+            9918
+          ]
+        ],
+        "layer_b_status": "approved",
+        "layer_b_spans": [
+          [
+            9855,
+            9918
+          ]
+        ],
+        "layer_b_embedding_query_budget": {
+          "accepted": true,
+          "input_tokens": 177,
+          "max_tokens": 448
+        },
+        "layer_b_action_status": null
+      },
+      {
+        "need_id": "N14",
+        "turn": "T05",
+        "proposition_ref": "p000024@9212:9918.s2",
+        "injected_supports": [
+          {
+            "role": "attribution",
+            "span_ref": "p000024@9212:9918.s3"
+          }
+        ],
+        "expected_spans": [
+          [
+            9855,
+            9918
+          ]
+        ],
+        "source_need_ref": "gate-75d1ce27efa3f851831a9d99",
+        "layer_a_status": "approved",
+        "layer_a_spans": [
+          [
+            9855,
+            9918
+          ]
+        ],
+        "layer_b_status": "approved",
+        "layer_b_spans": [
+          [
+            9855,
+            9918
+          ]
+        ],
+        "layer_b_embedding_query_budget": {
+          "accepted": true,
+          "input_tokens": 74,
+          "max_tokens": 448
+        },
+        "layer_b_action_status": null
+      },
+      {
+        "need_id": "N16",
+        "turn": "T07",
+        "proposition_ref": "p000028@10475:11334.s2",
+        "injected_supports": [
+          {
+            "role": "attribution",
+            "span_ref": "p000028@10475:11334.s1"
+          }
+        ],
+        "expected_spans": [
+          [
+            10475,
+            10892
+          ]
+        ],
+        "source_need_ref": "gate-d15f48491b33fac5421df835",
+        "layer_a_status": "approved",
+        "layer_a_spans": [
+          [
+            10475,
+            10892
+          ]
+        ],
+        "layer_b_status": "approved",
+        "layer_b_spans": [
+          [
+            10475,
+            10892
+          ]
+        ],
+        "layer_b_embedding_query_budget": {
+          "accepted": true,
+          "input_tokens": 174,
+          "max_tokens": 448
+        },
+        "layer_b_action_status": null
+      },
+      {
+        "need_id": "N17",
+        "turn": "T07",
+        "proposition_ref": "p000028@10475:11334.s3",
+        "injected_supports": [
+          {
+            "role": "attribution",
+            "span_ref": "p000028@10475:11334.s1"
+          }
+        ],
+        "expected_spans": [
+          [
+            10475,
+            10892
+          ]
+        ],
+        "source_need_ref": "gate-cdebb18e4eff4ebaed9fe6b0",
+        "layer_a_status": "approved",
+        "layer_a_spans": [
+          [
+            10475,
+            10892
+          ]
+        ],
+        "layer_b_status": "approved",
+        "layer_b_spans": [
+          [
+            10475,
+            10892
+          ]
+        ],
+        "layer_b_embedding_query_budget": {
+          "accepted": true,
+          "input_tokens": 181,
+          "max_tokens": 448
+        },
+        "layer_b_action_status": null
+      },
+      {
+        "need_id": "N18",
+        "turn": "T07",
+        "proposition_ref": "p000028@10475:11334.s4",
+        "injected_supports": [
+          {
+            "role": "attribution",
+            "span_ref": "p000028@10475:11334.s1"
+          }
+        ],
+        "expected_spans": [
+          [
+            10475,
+            10892
+          ]
+        ],
+        "source_need_ref": "gate-6c35990037854db56f029f94",
+        "layer_a_status": "approved",
+        "layer_a_spans": [
+          [
+            10475,
+            10892
+          ]
+        ],
+        "layer_b_status": "approved",
+        "layer_b_spans": [
+          [
+            10475,
+            10892
+          ]
+        ],
+        "layer_b_embedding_query_budget": {
+          "accepted": true,
+          "input_tokens": 166,
+          "max_tokens": 448
+        },
+        "layer_b_action_status": null
+      },
+      {
+        "need_id": "N19",
+        "turn": "T09",
+        "proposition_ref": "p000028@11334:12177.s1",
+        "injected_supports": [
+          {
+            "role": "attribution",
+            "span_ref": "p000028@10475:10691.s1"
+          }
+        ],
+        "expected_spans": [
+          [
+            10475,
+            10691
+          ]
+        ],
+        "source_need_ref": "gate-67a07b4d1427e5a6256560ac",
+        "layer_a_status": "approved",
+        "layer_a_spans": [
+          [
+            10475,
+            10691
+          ]
+        ],
+        "layer_b_status": "approved",
+        "layer_b_spans": [
+          [
+            10475,
+            10691
+          ]
+        ],
+        "layer_b_embedding_query_budget": {
+          "accepted": true,
+          "input_tokens": 171,
+          "max_tokens": 448
+        },
+        "layer_b_action_status": null
+      },
+      {
+        "need_id": "N20",
+        "turn": "T09",
+        "proposition_ref": "p000028@11334:12177.s2",
+        "injected_supports": [
+          {
+            "role": "attribution",
+            "span_ref": "p000028@10475:10691.s1"
+          },
+          {
+            "role": "citation",
+            "span_ref": "p000028@11334:12177.s3"
+          }
+        ],
+        "expected_spans": [
+          [
+            10475,
+            10691
+          ],
+          [
+            11909,
+            12160
+          ]
+        ],
+        "source_need_ref": "gate-7b979879fbd591969fa386f7",
+        "layer_a_status": "approved",
+        "layer_a_spans": [
+          [
+            10475,
+            10691
+          ],
+          [
+            11909,
+            12160
+          ]
+        ],
+        "layer_b_status": "approved",
+        "layer_b_spans": [
+          [
+            10475,
+            10691
+          ],
+          [
+            11909,
+            12160
+          ]
+        ],
+        "layer_b_embedding_query_budget": {
+          "accepted": true,
+          "input_tokens": 225,
+          "max_tokens": 448
+        },
+        "layer_b_action_status": null
+      },
+      {
+        "need_id": "N21",
+        "turn": "T09",
+        "proposition_ref": "p000028@11334:12177.s3",
+        "injected_supports": [
+          {
+            "role": "attribution",
+            "span_ref": "p000028@10475:10691.s1"
+          }
+        ],
+        "expected_spans": [
+          [
+            10475,
+            10691
+          ]
+        ],
+        "source_need_ref": "gate-c2c8955b94fcf911008478c9",
+        "layer_a_status": "approved",
+        "layer_a_spans": [
+          [
+            10475,
+            10691
+          ]
+        ],
+        "layer_b_status": "approved",
+        "layer_b_spans": [
+          [
+            10475,
+            10691
+          ]
+        ],
+        "layer_b_embedding_query_budget": {
+          "accepted": true,
+          "input_tokens": 170,
+          "max_tokens": 448
+        },
+        "layer_b_action_status": null
+      }
+    ],
+    "negative_3": [
+      {
+        "case": "unoffered_span_ref",
+        "rejected": true,
+        "error": "Unknown typed A support"
+      },
+      {
+        "case": "invalid_support_role",
+        "rejected": true,
+        "error": "Unknown typed A support"
+      },
+      {
+        "case": "negative_only_support_ref",
+        "rejected": true,
+        "error": "Unknown typed A support"
+      }
+    ]
+  },
+  "mechanism_fixtures": {
+    "mech1_lead_in_regex": {
+      "module_path": "C:\\Users\\ducva\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{2b9b7cf9-30a0-46b9-9278-587896cfe255}\\Temp\\cm4_frozen_audit_i9hvaelp\\pipeline_v2\\experiments\\context_manager_v2\\source_boundaries.py",
+      "all_leads_in_053591": [
+        [
+          10475,
+          10691
+        ]
+      ],
+      "only_lead_text": "[25]\r\nIt is worth reiterating the main principles relating to the consideration of the best interest of the child in H&C cases.  <FRAGMENT_SUPPRESSED>  D.L\r\n.\r\nR (4th ) 139 at paras 11 and 12, Justice Décary stated:",
+      "checks": [
+        {
+          "label": "N01/N02 [14] T14",
+          "start": 5559,
+          "scope_start": 5232,
+          "expected": null,
+          "observed": null,
+          "preceding_text": "[14]\r\nFurthermore, with regards to the PA's daughter Vania, and the arguments made about her psychological state and anxiety disorder, the officer concluded that it is possible in Mexico to obtain help from a mental health professional and that there are various support programs for persons who do not have private insurance. "
+        },
+        {
+          "label": "N02 [14] within T14 window",
+          "start": 5750,
+          "scope_start": 5559,
+          "expected": null,
+          "observed": null,
+          "preceding_text": "The officer further noted that \"the children's best interest is one of the many important factors that must be taken into consideration when assessing humanitarian and compassionate grounds. "
+        },
+        {
+          "label": "N06/N07 [18] T03",
+          "start": 7008,
+          "scope_start": 6705,
+          "expected": null,
+          "observed": null,
+          "preceding_text": "[18]\r\nIn\r\nLevel,\r\nwhere the extrinsic evidence in question was a medical report, the Court stated at para. 21 that:\r\nThe relevant point as I see it is whether the applicant had knowledge of the information so that he or she had the opportunity to correct prejudicial misunderstandings or misstatements. "
+        },
+        {
+          "label": "N08 [18] T02 (s3 starts at 7213)",
+          "start": 7213,
+          "scope_start": 6705,
+          "expected": null,
+          "observed": null,
+          "preceding_text": "[18]\r\nIn\r\nLevel,\r\nwhere the extrinsic evidence in question was a medical report, the Court stated at para. 21 that:\r\nThe relevant point as I see it is whether the applicant had knowledge of the information so that he or she had the opportunity to correct prejudicial misunderstandings or misstatements. The source of the information is not of itself a differentiating matter as long as it is not known to the applicant. The question is whether the applicant had the opportunity of dealing with the evidence. "
+        },
+        {
+          "label": "N12 [21] T04",
+          "start": 8868,
+          "scope_start": 8591,
+          "expected": null,
+          "observed": null,
+          "preceding_text": "[21]\r\nJustice Lagacé provides a good analysis of the state of the law with regards to this question in\r\n <FRAGMENT_SUPPRESSED>  [2008] F.C.J. No 564 (QL), at paras. 23-24:\r\nThe applicants submit that the officer applied the incorrect legal test in the evaluation of hardship. "
+        },
+        {
+          "label": "N13/N14 [21] T05",
+          "start": 9212,
+          "scope_start": 8591,
+          "expected": null,
+          "observed": null,
+          "preceding_text": "[21]\r\nJustice Lagacé provides a good analysis of the state of the law with regards to this question in\r\n <FRAGMENT_SUPPRESSED>  [2008] F.C.J. No 564 (QL), at paras. 23-24:\r\nThe applicants submit that the officer applied the incorrect legal test in the evaluation of hardship. Instructively, this Court asserts in\r\n <FRAGMENT_SUPPRESSED>  [2007] F.C.J. No. 882 (QL), at para. 1:\r\nAlthough the distinction in fact may not always be apparent, there is a clear distinction in law between a pre-removal risk assessment and an application for permanent residence from within Canada on humanitarian and compassionate grounds.\r\n"
+        },
+        {
+          "label": "N19/N20/N21 [25] T09",
+          "start": 11334,
+          "scope_start": 10475,
+          "expected": [
+            10475,
+            10691
+          ],
+          "observed": [
+            10475,
+            10691
+          ],
+          "preceding_text": "[25]\r\nIt is worth reiterating the main principles relating to the consideration of the best interest of the child in H&C cases.  <FRAGMENT_SUPPRESSED>  D.L\r\n.\r\nR (4th ) 139 at paras 11 and 12, Justice Décary stated:\r\nIn\r\nSuresh\r\n, the Supreme Court clearly indicates that\r\nBaker\r\ndid not depart from the traditional view that the weighing of relevant factors is the responsibility of the Minister or his delegate\r\n. It is certain, with\r\nBaker\r\n, that the interests of the children are one factor that an immigration officer must examine with a great deal of attention. It is equally certain, with\r\nSuresh\r\n, that it is up to the immigration officer to determine the appropriate weight to be accorded to this factor in the circumstances of the case. It is not the role of the courts to re-examine the weight given to the different factors by the officers\r\n.\r\n"
+        }
+      ]
+    },
+    "mech2_survey_context_spans_leak": {
+      "leaked_turns_count": 19,
+      "leaked_turns": [
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28"
+      ],
+      "state_stuck_through_T29": true,
+      "sample_turns": [
+        {
+          "turn": "T08",
+          "action": "assess_source_needs",
+          "after_survey_context_spans": null,
+          "rendered_has_10475_10691_para": false,
+          "rendered_has_10475_10691_segment": false,
+          "admitted_excerpts_has_10475_10691": false,
+          "rendered_a_paragraphs": {
+            "p000028@10475:10892": [
+              10475,
+              10892
+            ]
+          },
+          "excerpts_count": 1
+        },
+        {
+          "turn": "T09",
+          "action": "assess_source_needs",
+          "after_survey_context_spans": [
+            [
+              10475,
+              10691
+            ]
+          ],
+          "rendered_has_10475_10691_para": true,
+          "rendered_has_10475_10691_segment": true,
+          "admitted_excerpts_has_10475_10691": true,
+          "rendered_a_paragraphs": {
+            "p000028@10475:10691": [
+              10475,
+              10691
+            ],
+            "p000028@11334:12177": [
+              11334,
+              12177
+            ]
+          },
+          "excerpts_count": 2
+        },
+        {
+          "turn": "T10",
+          "action": "assess_source_needs",
+          "after_survey_context_spans": [
+            [
+              10475,
+              10691
+            ]
+          ],
+          "rendered_has_10475_10691_para": true,
+          "rendered_has_10475_10691_segment": true,
+          "admitted_excerpts_has_10475_10691": true,
+          "rendered_a_paragraphs": {
+            "p000028@10475:10691": [
+              10475,
+              10691
+            ],
+            "p000028@12160:12177": [
+              12160,
+              12177
+            ]
+          },
+          "excerpts_count": 2
+        },
+        {
+          "turn": "T11",
+          "action": "assess_source_needs",
+          "after_survey_context_spans": [
+            [
+              10475,
+              10691
+            ]
+          ],
+          "rendered_has_10475_10691_para": true,
+          "rendered_has_10475_10691_segment": true,
+          "admitted_excerpts_has_10475_10691": true,
+          "rendered_a_paragraphs": {
+            "p000019": [
+              5861,
+              6217
+            ],
+            "p000020": [
+              6219,
+              6703
+            ],
+            "p000028@10475:10691": [
+              10475,
+              10691
+            ]
+          },
+          "excerpts_count": 3
+        },
+        {
+          "turn": "T14",
+          "action": "assess_source_needs",
+          "after_survey_context_spans": [
+            [
+              10475,
+              10691
+            ]
+          ],
+          "rendered_has_10475_10691_para": true,
+          "rendered_has_10475_10691_segment": true,
+          "admitted_excerpts_has_10475_10691": true,
+          "rendered_a_paragraphs": {
+            "p000018@5559:5859": [
+              5559,
+              5859
+            ],
+            "p000028@10475:10691": [
+              10475,
+              10691
+            ]
+          },
+          "excerpts_count": 2
+        },
+        {
+          "turn": "T28",
+          "action": "assess_source_needs",
+          "after_survey_context_spans": [
+            [
+              10475,
+              10691
+            ]
+          ],
+          "rendered_has_10475_10691_para": true,
+          "rendered_has_10475_10691_segment": true,
+          "admitted_excerpts_has_10475_10691": true,
+          "rendered_a_paragraphs": {
+            "p000028@10475:10691": [
+              10475,
+              10691
+            ],
+            "p000033": [
+              13188,
+              13312
+            ]
+          },
+          "excerpts_count": 2
+        },
+        {
+          "turn": "T29",
+          "action": "complete_source_survey",
+          "after_survey_context_spans": [
+            [
+              10475,
+              10691
+            ]
+          ],
+          "rendered_has_10475_10691_para": false,
+          "rendered_has_10475_10691_segment": false,
+          "admitted_excerpts_has_10475_10691": false,
+          "rendered_a_paragraphs": {},
+          "excerpts_count": 0
+        }
+      ]
+    },
+    "mech3_read_more_paths": {
+      "pre_T02_read_survey_region": {
+        "region_ref": [
+          "r9",
+          "survey-region-3d57a0d44f36c621f116",
+          [
+            6705,
+            7008
+          ]
+        ],
+        "next_turn_paragraphs": {
+          "p000021@6705:7008": {
+            "handle": "p000021",
+            "span_bytes": [
+              6705,
+              7008
+            ],
+            "paragraph_coverage": "partial"
+          }
+        },
+        "contains_7213_7310": []
+      },
+      "pre_T03_read_survey_region": {
+        "region_ref": [
+          "r10",
+          "survey-region-3d57a0d44f36c621f116",
+          [
+            6705,
+            7008
+          ]
+        ],
+        "next_turn_paragraphs": {
+          "p000021@6705:7008": {
+            "handle": "p000021",
+            "span_bytes": [
+              6705,
+              7008
+            ],
+            "paragraph_coverage": "partial"
+          }
+        },
+        "contains_7008_7213": []
+      },
+      "pre_T05_read_survey_region": {
+        "region_ref": [
+          "r14",
+          "survey-region-a3d002f03a645009ff7e",
+          [
+            8591,
+            9212
+          ]
+        ],
+        "next_turn_paragraphs": {
+          "p000024@8591:9212": {
+            "handle": "p000024",
+            "span_bytes": [
+              8591,
+              9212
+            ],
+            "paragraph_coverage": "partial"
+          }
+        },
+        "contains_9212_9774": []
+      },
+      "pre_T02_reopen_source_region": {
+        "region_ref": [
+          "r9",
+          "survey-region-3d57a0d44f36c621f116",
+          [
+            6705,
+            7008
+          ]
+        ],
+        "next_paragraphs": {
+          "p000021@7008:7310": {
+            "handle": "p000021",
+            "span_bytes": [
+              7008,
+              7310
+            ],
+            "paragraph_coverage": "partial"
+          }
+        },
+        "survey_reopened": [
+          [
+            6705,
+            7008
+          ]
+        ],
+        "contains_6705_7008_as_support": []
+      },
+      "pre_T05_reopen_source_region": {
+        "region_ref": [
+          "r14",
+          "survey-region-a3d002f03a645009ff7e",
+          [
+            8591,
+            9212
+          ]
+        ],
+        "next_paragraphs": {
+          "p000024@9212:9918": {
+            "handle": "p000024",
+            "span_bytes": [
+              9212,
+              9918
+            ],
+            "paragraph_coverage": "partial"
+          }
+        },
+        "survey_reopened": [
+          [
+            8591,
+            9212
+          ]
+        ],
+        "contains_8591_8868_as_support": []
+      },
+      "pre_T02_need_more_context_2steps": {
+        "step1_paragraphs": {
+          "p000021@7008:7619": {
+            "handle": "p000021",
+            "span_bytes": [
+              7008,
+              7619
+            ],
+            "paragraph_coverage": "partial"
+          }
+        },
+        "step1_support_6705_7008_in_schema": false,
+        "step2_paragraphs": {
+          "p000021": {
+            "handle": "p000021",
+            "span_bytes": [
+              6705,
+              7619
+            ],
+            "paragraph_coverage": "full"
+          }
+        },
+        "step2_support_6705_7008_in_schema": true,
+        "step2_schema_a_supports_enum": [
+          "p000021.s1",
+          "p000021.s2",
+          "p000021.s3",
+          "p000021.s4",
+          "p000021.s5"
+        ],
+        "step3_joint_approved_count": 1,
+        "step3_joint_record": {
+          "proposition_span": [
+            7213,
+            7310
+          ],
+          "a_supports_spans": [
+            [
+              6705,
+              7008
+            ]
+          ],
+          "status": "approved"
+        },
+        "trace": [
+          {
+            "step": 1,
+            "action_sent": {
+              "action": "assess_source_need",
+              "args": {
+                "paragraph_ref": "p000021@7008:7310",
+                "proposition_ref": "p000021@7008:7310.s3",
+                "decision": "need_more_context",
+                "attribution": "unknown",
+                "reason_code": "attribution_unclear",
+                "reason": "Need preceding authority or speaker lead-in in this paragraph.",
+                "context_complete": false,
+                "sufficient_for_search": false,
+                "missing_context": "Preceding lead-in sentence missing from current window."
+              }
+            },
+            "exec_status": null,
+            "exec_reason": null,
+            "db_source_gate_count": 3,
+            "db_approved_needs": {
+              "gate-0016d716728f9f6e8c2bbe4d": {
+                "proposition_span": [
+                  7310,
+                  7619
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-4bded563a9d24d6471aae0ed": {
+                "proposition_span": [
+                  6705,
+                  7008
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              }
+            },
+            "next_turn_paragraphs": {
+              "p000021@7008:7619": {
+                "handle": "p000021",
+                "span_bytes": [
+                  7008,
+                  7619
+                ],
+                "paragraph_coverage": "partial"
+              }
+            },
+            "next_turn_selectable_segments": {
+              "p000021@7008:7619.s1": {
+                "span_bytes": [
+                  7008,
+                  7125
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021@7008:7619.s2": {
+                "span_bytes": [
+                  7125,
+                  7213
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021@7008:7619.s3": {
+                "span_bytes": [
+                  7213,
+                  7310
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021@7008:7619.s4": {
+                "span_bytes": [
+                  7310,
+                  7619
+                ],
+                "proposition_selectable": false,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021@7008:7619.remaining_visible": {
+                "span_bytes": [
+                  7008,
+                  7619
+                ],
+                "proposition_selectable": false,
+                "negative_only": true,
+                "citation_cue": false
+              }
+            },
+            "next_turn_schema_a_supports_enum": [
+              "p000021@7008:7619.s1",
+              "p000021@7008:7619.s2",
+              "p000021@7008:7619.s3",
+              "p000021@7008:7619.s4"
+            ],
+            "next_turn_survey_read": {
+              "source_hash": "3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989",
+              "logical_scope": [
+                6705,
+                7619
+              ],
+              "origin": "context_request",
+              "budget_policy": "model_survey_rendered_fit_v1",
+              "requested_span": [
+                7008,
+                7619
+              ],
+              "offered_span": [
+                7008,
+                7619
+              ],
+              "pending_spans": [],
+              "missing_prefix": false,
+              "missing_suffix": false,
+              "boundary_kind": "sentence"
+            },
+            "next_turn_survey_reopened": [],
+            "next_turn_window_boundaries": [
+              {
+                "span_bytes": [
+                  7008,
+                  7619
+                ],
+                "missing_prefix": false,
+                "missing_suffix": false
+              }
+            ],
+            "next_turn_input_tokens": 6699
+          },
+          {
+            "step": 2,
+            "action_sent": {
+              "action": "assess_source_need",
+              "args": {
+                "paragraph_ref": "p000021@7008:7619",
+                "proposition_ref": "p000021@7008:7619.s3",
+                "decision": "need_more_context",
+                "attribution": "unknown",
+                "reason_code": "attribution_unclear",
+                "reason": "Need preceding authority or speaker lead-in in this paragraph.",
+                "context_complete": false,
+                "sufficient_for_search": false,
+                "missing_context": "Preceding lead-in sentence missing from current window."
+              }
+            },
+            "exec_status": null,
+            "exec_reason": null,
+            "db_source_gate_count": 3,
+            "db_approved_needs": {
+              "gate-0016d716728f9f6e8c2bbe4d": {
+                "proposition_span": [
+                  7310,
+                  7619
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-4bded563a9d24d6471aae0ed": {
+                "proposition_span": [
+                  6705,
+                  7008
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              }
+            },
+            "next_turn_paragraphs": {
+              "p000021": {
+                "handle": "p000021",
+                "span_bytes": [
+                  6705,
+                  7619
+                ],
+                "paragraph_coverage": "full"
+              }
+            },
+            "next_turn_selectable_segments": {
+              "p000021.s1": {
+                "span_bytes": [
+                  6705,
+                  7008
+                ],
+                "proposition_selectable": false,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021.s2": {
+                "span_bytes": [
+                  7008,
+                  7125
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021.s3": {
+                "span_bytes": [
+                  7125,
+                  7213
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021.s4": {
+                "span_bytes": [
+                  7213,
+                  7310
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021.s5": {
+                "span_bytes": [
+                  7310,
+                  7619
+                ],
+                "proposition_selectable": false,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021.remaining_visible": {
+                "span_bytes": [
+                  6705,
+                  7619
+                ],
+                "proposition_selectable": false,
+                "negative_only": true,
+                "citation_cue": false
+              }
+            },
+            "next_turn_schema_a_supports_enum": [
+              "p000021.s1",
+              "p000021.s2",
+              "p000021.s3",
+              "p000021.s4",
+              "p000021.s5"
+            ],
+            "next_turn_survey_read": {
+              "source_hash": "3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989",
+              "logical_scope": [
+                6705,
+                7619
+              ],
+              "origin": "context_request",
+              "budget_policy": "model_survey_rendered_fit_v1",
+              "requested_span": [
+                6705,
+                7619
+              ],
+              "offered_span": [
+                6705,
+                7619
+              ],
+              "pending_spans": [],
+              "missing_prefix": false,
+              "missing_suffix": false,
+              "boundary_kind": "sentence"
+            },
+            "next_turn_survey_reopened": [],
+            "next_turn_window_boundaries": [
+              {
+                "span_bytes": [
+                  6705,
+                  7619
+                ],
+                "missing_prefix": false,
+                "missing_suffix": false
+              }
+            ],
+            "next_turn_input_tokens": 6372
+          },
+          {
+            "step": 3,
+            "action_sent": {
+              "action": "assess_source_need",
+              "args": {
+                "paragraph_ref": "p000021",
+                "proposition_ref": "p000021.s4",
+                "decision": "search_needed",
+                "attribution": "quoted_source",
+                "reason_code": "quoted_authority",
+                "retrieval_query": "legal authority proposition extracted with expanded context",
+                "context_complete": true,
+                "sufficient_for_search": true,
+                "a_supports": [
+                  {
+                    "role": "attribution",
+                    "span_ref": "p000021.s1"
+                  }
+                ]
+              }
+            },
+            "exec_status": null,
+            "exec_reason": null,
+            "db_source_gate_count": 3,
+            "db_approved_needs": {
+              "gate-0016d716728f9f6e8c2bbe4d": {
+                "proposition_span": [
+                  7310,
+                  7619
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-4bded563a9d24d6471aae0ed": {
+                "proposition_span": [
+                  6705,
+                  7008
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-8535ae4414d00238cb373ae0": {
+                "proposition_span": [
+                  7213,
+                  7310
+                ],
+                "a_supports_spans": [
+                  [
+                    6705,
+                    7008
+                  ]
+                ],
+                "status": "approved"
+              }
+            },
+            "next_turn_paragraphs": {
+              "p000021@7008:7213": {
+                "handle": "p000021",
+                "span_bytes": [
+                  7008,
+                  7213
+                ],
+                "paragraph_coverage": "partial"
+              }
+            },
+            "next_turn_selectable_segments": {
+              "p000021@7008:7213.s1": {
+                "span_bytes": [
+                  7008,
+                  7125
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021@7008:7213.s2": {
+                "span_bytes": [
+                  7125,
+                  7213
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021@7008:7213.remaining_visible": {
+                "span_bytes": [
+                  7008,
+                  7213
+                ],
+                "proposition_selectable": false,
+                "negative_only": true,
+                "citation_cue": false
+              }
+            },
+            "next_turn_schema_a_supports_enum": [
+              "p000021@7008:7213.s1",
+              "p000021@7008:7213.s2"
+            ],
+            "next_turn_survey_read": {
+              "source_hash": "3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989",
+              "logical_scope": [
+                6705,
+                7619
+              ],
+              "origin": "context_request",
+              "budget_policy": "model_survey_rendered_fit_v1",
+              "requested_span": [
+                7008,
+                7213
+              ],
+              "offered_span": [
+                7008,
+                7213
+              ],
+              "pending_spans": [],
+              "missing_prefix": false,
+              "missing_suffix": false,
+              "boundary_kind": "sentence"
+            },
+            "next_turn_survey_reopened": [],
+            "next_turn_window_boundaries": [
+              {
+                "span_bytes": [
+                  7008,
+                  7213
+                ],
+                "missing_prefix": false,
+                "missing_suffix": false
+              }
+            ],
+            "next_turn_input_tokens": 5953
+          }
+        ]
+      },
+      "pre_T03_need_more_context_2steps": {
+        "step1_paragraphs": {
+          "p000021@7008:7619": {
+            "handle": "p000021",
+            "span_bytes": [
+              7008,
+              7619
+            ],
+            "paragraph_coverage": "partial"
+          }
+        },
+        "step1_support_6705_7008_in_schema": false,
+        "step2_paragraphs": {
+          "p000021": {
+            "handle": "p000021",
+            "span_bytes": [
+              6705,
+              7619
+            ],
+            "paragraph_coverage": "full"
+          }
+        },
+        "step2_support_6705_7008_in_schema": true,
+        "step2_schema_a_supports_enum": [
+          "p000021.s1",
+          "p000021.s2",
+          "p000021.s3",
+          "p000021.s4",
+          "p000021.s5"
+        ],
+        "step3_joint_approved_count": 1,
+        "step3_joint_record": {
+          "proposition_span": [
+            7008,
+            7125
+          ],
+          "a_supports_spans": [
+            [
+              6705,
+              7008
+            ]
+          ],
+          "status": "approved"
+        },
+        "trace": [
+          {
+            "step": 1,
+            "action_sent": {
+              "action": "assess_source_need",
+              "args": {
+                "paragraph_ref": "p000021@7008:7213",
+                "proposition_ref": "p000021@7008:7213.s1",
+                "decision": "need_more_context",
+                "attribution": "unknown",
+                "reason_code": "attribution_unclear",
+                "reason": "Need preceding authority or speaker lead-in in this paragraph.",
+                "context_complete": false,
+                "sufficient_for_search": false,
+                "missing_context": "Preceding lead-in sentence missing from current window."
+              }
+            },
+            "exec_status": null,
+            "exec_reason": null,
+            "db_source_gate_count": 4,
+            "db_approved_needs": {
+              "gate-0016d716728f9f6e8c2bbe4d": {
+                "proposition_span": [
+                  7310,
+                  7619
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-4bded563a9d24d6471aae0ed": {
+                "proposition_span": [
+                  6705,
+                  7008
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-8535ae4414d00238cb373ae0": {
+                "proposition_span": [
+                  7213,
+                  7310
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              }
+            },
+            "next_turn_paragraphs": {
+              "p000021@7008:7619": {
+                "handle": "p000021",
+                "span_bytes": [
+                  7008,
+                  7619
+                ],
+                "paragraph_coverage": "partial"
+              }
+            },
+            "next_turn_selectable_segments": {
+              "p000021@7008:7619.s1": {
+                "span_bytes": [
+                  7008,
+                  7125
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021@7008:7619.s2": {
+                "span_bytes": [
+                  7125,
+                  7213
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021@7008:7619.s3": {
+                "span_bytes": [
+                  7213,
+                  7310
+                ],
+                "proposition_selectable": false,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021@7008:7619.s4": {
+                "span_bytes": [
+                  7310,
+                  7619
+                ],
+                "proposition_selectable": false,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021@7008:7619.remaining_visible": {
+                "span_bytes": [
+                  7008,
+                  7619
+                ],
+                "proposition_selectable": false,
+                "negative_only": true,
+                "citation_cue": false
+              }
+            },
+            "next_turn_schema_a_supports_enum": [
+              "p000021@7008:7619.s1",
+              "p000021@7008:7619.s2",
+              "p000021@7008:7619.s3",
+              "p000021@7008:7619.s4"
+            ],
+            "next_turn_survey_read": {
+              "source_hash": "3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989",
+              "logical_scope": [
+                6705,
+                7619
+              ],
+              "origin": "context_request",
+              "budget_policy": "model_survey_rendered_fit_v1",
+              "requested_span": [
+                7008,
+                7619
+              ],
+              "offered_span": [
+                7008,
+                7619
+              ],
+              "pending_spans": [],
+              "missing_prefix": false,
+              "missing_suffix": false,
+              "boundary_kind": "sentence"
+            },
+            "next_turn_survey_reopened": [],
+            "next_turn_window_boundaries": [
+              {
+                "span_bytes": [
+                  7008,
+                  7619
+                ],
+                "missing_prefix": false,
+                "missing_suffix": false
+              }
+            ],
+            "next_turn_input_tokens": 6641
+          },
+          {
+            "step": 2,
+            "action_sent": {
+              "action": "assess_source_need",
+              "args": {
+                "paragraph_ref": "p000021@7008:7619",
+                "proposition_ref": "p000021@7008:7619.s1",
+                "decision": "need_more_context",
+                "attribution": "unknown",
+                "reason_code": "attribution_unclear",
+                "reason": "Need preceding authority or speaker lead-in in this paragraph.",
+                "context_complete": false,
+                "sufficient_for_search": false,
+                "missing_context": "Preceding lead-in sentence missing from current window."
+              }
+            },
+            "exec_status": null,
+            "exec_reason": null,
+            "db_source_gate_count": 4,
+            "db_approved_needs": {
+              "gate-0016d716728f9f6e8c2bbe4d": {
+                "proposition_span": [
+                  7310,
+                  7619
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-4bded563a9d24d6471aae0ed": {
+                "proposition_span": [
+                  6705,
+                  7008
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-8535ae4414d00238cb373ae0": {
+                "proposition_span": [
+                  7213,
+                  7310
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              }
+            },
+            "next_turn_paragraphs": {
+              "p000021": {
+                "handle": "p000021",
+                "span_bytes": [
+                  6705,
+                  7619
+                ],
+                "paragraph_coverage": "full"
+              }
+            },
+            "next_turn_selectable_segments": {
+              "p000021.s1": {
+                "span_bytes": [
+                  6705,
+                  7008
+                ],
+                "proposition_selectable": false,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021.s2": {
+                "span_bytes": [
+                  7008,
+                  7125
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021.s3": {
+                "span_bytes": [
+                  7125,
+                  7213
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021.s4": {
+                "span_bytes": [
+                  7213,
+                  7310
+                ],
+                "proposition_selectable": false,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021.s5": {
+                "span_bytes": [
+                  7310,
+                  7619
+                ],
+                "proposition_selectable": false,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021.remaining_visible": {
+                "span_bytes": [
+                  6705,
+                  7619
+                ],
+                "proposition_selectable": false,
+                "negative_only": true,
+                "citation_cue": false
+              }
+            },
+            "next_turn_schema_a_supports_enum": [
+              "p000021.s1",
+              "p000021.s2",
+              "p000021.s3",
+              "p000021.s4",
+              "p000021.s5"
+            ],
+            "next_turn_survey_read": {
+              "source_hash": "3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989",
+              "logical_scope": [
+                6705,
+                7619
+              ],
+              "origin": "context_request",
+              "budget_policy": "model_survey_rendered_fit_v1",
+              "requested_span": [
+                6705,
+                7619
+              ],
+              "offered_span": [
+                6705,
+                7619
+              ],
+              "pending_spans": [],
+              "missing_prefix": false,
+              "missing_suffix": false,
+              "boundary_kind": "sentence"
+            },
+            "next_turn_survey_reopened": [],
+            "next_turn_window_boundaries": [
+              {
+                "span_bytes": [
+                  6705,
+                  7619
+                ],
+                "missing_prefix": false,
+                "missing_suffix": false
+              }
+            ],
+            "next_turn_input_tokens": 6374
+          },
+          {
+            "step": 3,
+            "action_sent": {
+              "action": "assess_source_need",
+              "args": {
+                "paragraph_ref": "p000021",
+                "proposition_ref": "p000021.s2",
+                "decision": "search_needed",
+                "attribution": "quoted_source",
+                "reason_code": "quoted_authority",
+                "retrieval_query": "legal authority proposition extracted with expanded context",
+                "context_complete": true,
+                "sufficient_for_search": true,
+                "a_supports": [
+                  {
+                    "role": "attribution",
+                    "span_ref": "p000021.s1"
+                  }
+                ]
+              }
+            },
+            "exec_status": null,
+            "exec_reason": null,
+            "db_source_gate_count": 4,
+            "db_approved_needs": {
+              "gate-0016d716728f9f6e8c2bbe4d": {
+                "proposition_span": [
+                  7310,
+                  7619
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-2b53a870b6f210bf464149eb": {
+                "proposition_span": [
+                  7008,
+                  7125
+                ],
+                "a_supports_spans": [
+                  [
+                    6705,
+                    7008
+                  ]
+                ],
+                "status": "approved"
+              },
+              "gate-4bded563a9d24d6471aae0ed": {
+                "proposition_span": [
+                  6705,
+                  7008
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-8535ae4414d00238cb373ae0": {
+                "proposition_span": [
+                  7213,
+                  7310
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              }
+            },
+            "next_turn_paragraphs": {
+              "p000021@7125:7213": {
+                "handle": "p000021",
+                "span_bytes": [
+                  7125,
+                  7213
+                ],
+                "paragraph_coverage": "partial"
+              }
+            },
+            "next_turn_selectable_segments": {
+              "p000021@7125:7213.s1": {
+                "span_bytes": [
+                  7125,
+                  7213
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000021@7125:7213.remaining_visible": {
+                "span_bytes": [
+                  7125,
+                  7213
+                ],
+                "proposition_selectable": false,
+                "negative_only": true,
+                "citation_cue": false
+              }
+            },
+            "next_turn_schema_a_supports_enum": [
+              "p000021@7125:7213.s1"
+            ],
+            "next_turn_survey_read": {
+              "source_hash": "3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989",
+              "logical_scope": [
+                6705,
+                7619
+              ],
+              "origin": "context_request",
+              "budget_policy": "model_survey_rendered_fit_v1",
+              "requested_span": [
+                7125,
+                7213
+              ],
+              "offered_span": [
+                7125,
+                7213
+              ],
+              "pending_spans": [],
+              "missing_prefix": false,
+              "missing_suffix": false,
+              "boundary_kind": "sentence"
+            },
+            "next_turn_survey_reopened": [],
+            "next_turn_window_boundaries": [
+              {
+                "span_bytes": [
+                  7125,
+                  7213
+                ],
+                "missing_prefix": false,
+                "missing_suffix": false
+              }
+            ],
+            "next_turn_input_tokens": 6113
+          }
+        ]
+      },
+      "pre_T05_need_more_context_1step": {
+        "step1_paragraphs": {
+          "p000024": {
+            "handle": "p000024",
+            "span_bytes": [
+              8591,
+              9918
+            ],
+            "paragraph_coverage": "full"
+          }
+        },
+        "step1_schema_a_supports_enum": [
+          "p000024.s1",
+          "p000024.s2",
+          "p000024.s3",
+          "p000024.s4",
+          "p000024.s5"
+        ],
+        "step1_contains_8591_8868_as_support": [
+          "p000024.s1"
+        ],
+        "step1_contains_8868_9212_as_support": [
+          "p000024.s2"
+        ],
+        "step2_joint_approved_count": 1,
+        "step2_joint_record": {
+          "proposition_span": [
+            9212,
+            9774
+          ],
+          "a_supports_spans": [
+            [
+              8591,
+              8868
+            ],
+            [
+              8868,
+              9212
+            ]
+          ],
+          "status": "approved"
+        },
+        "trace": [
+          {
+            "step": 1,
+            "action_sent": {
+              "action": "assess_source_need",
+              "args": {
+                "paragraph_ref": "p000024@9212:9918",
+                "proposition_ref": "p000024@9212:9918.s1",
+                "decision": "need_more_context",
+                "attribution": "unknown",
+                "reason_code": "attribution_unclear",
+                "reason": "Need preceding authority or speaker lead-in in this paragraph.",
+                "context_complete": false,
+                "sufficient_for_search": false,
+                "missing_context": "Preceding lead-in sentence missing from current window."
+              }
+            },
+            "exec_status": null,
+            "exec_reason": null,
+            "db_source_gate_count": 8,
+            "db_approved_needs": {
+              "gate-0016d716728f9f6e8c2bbe4d": {
+                "proposition_span": [
+                  7310,
+                  7619
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-17983cab1d4246cd5d73bee1": {
+                "proposition_span": [
+                  7125,
+                  7213
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-2b53a870b6f210bf464149eb": {
+                "proposition_span": [
+                  7008,
+                  7125
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-3b7c9c364d2954267ba90663": {
+                "proposition_span": [
+                  8868,
+                  9212
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-4bded563a9d24d6471aae0ed": {
+                "proposition_span": [
+                  6705,
+                  7008
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-6603c1c5e0735fb8004aca59": {
+                "proposition_span": [
+                  8591,
+                  8868
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-8535ae4414d00238cb373ae0": {
+                "proposition_span": [
+                  7213,
+                  7310
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              }
+            },
+            "next_turn_paragraphs": {
+              "p000024": {
+                "handle": "p000024",
+                "span_bytes": [
+                  8591,
+                  9918
+                ],
+                "paragraph_coverage": "full"
+              }
+            },
+            "next_turn_selectable_segments": {
+              "p000024.s1": {
+                "span_bytes": [
+                  8591,
+                  8868
+                ],
+                "proposition_selectable": false,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000024.s2": {
+                "span_bytes": [
+                  8868,
+                  9212
+                ],
+                "proposition_selectable": false,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000024.s3": {
+                "span_bytes": [
+                  9212,
+                  9774
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000024.s4": {
+                "span_bytes": [
+                  9774,
+                  9855
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000024.s5": {
+                "span_bytes": [
+                  9855,
+                  9918
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000024.remaining_visible": {
+                "span_bytes": [
+                  8591,
+                  9918
+                ],
+                "proposition_selectable": false,
+                "negative_only": true,
+                "citation_cue": false
+              }
+            },
+            "next_turn_schema_a_supports_enum": [
+              "p000024.s1",
+              "p000024.s2",
+              "p000024.s3",
+              "p000024.s4",
+              "p000024.s5"
+            ],
+            "next_turn_survey_read": {
+              "source_hash": "3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989",
+              "logical_scope": [
+                8591,
+                9918
+              ],
+              "origin": "context_request",
+              "budget_policy": "model_survey_rendered_fit_v1",
+              "requested_span": [
+                8591,
+                9918
+              ],
+              "offered_span": [
+                8591,
+                9918
+              ],
+              "pending_spans": [],
+              "missing_prefix": false,
+              "missing_suffix": false,
+              "boundary_kind": "sentence"
+            },
+            "next_turn_survey_reopened": [],
+            "next_turn_window_boundaries": [
+              {
+                "span_bytes": [
+                  8591,
+                  9918
+                ],
+                "missing_prefix": false,
+                "missing_suffix": false
+              }
+            ],
+            "next_turn_input_tokens": 6686
+          },
+          {
+            "step": 2,
+            "action_sent": {
+              "action": "assess_source_need",
+              "args": {
+                "paragraph_ref": "p000024",
+                "proposition_ref": "p000024.s3",
+                "decision": "search_needed",
+                "attribution": "quoted_source",
+                "reason_code": "quoted_authority",
+                "retrieval_query": "legal authority proposition extracted with expanded context",
+                "context_complete": true,
+                "sufficient_for_search": true,
+                "a_supports": [
+                  {
+                    "role": "attribution",
+                    "span_ref": "p000024.s1"
+                  },
+                  {
+                    "role": "attribution",
+                    "span_ref": "p000024.s2"
+                  }
+                ]
+              }
+            },
+            "exec_status": null,
+            "exec_reason": null,
+            "db_source_gate_count": 8,
+            "db_approved_needs": {
+              "gate-0016d716728f9f6e8c2bbe4d": {
+                "proposition_span": [
+                  7310,
+                  7619
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-17983cab1d4246cd5d73bee1": {
+                "proposition_span": [
+                  7125,
+                  7213
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-2b53a870b6f210bf464149eb": {
+                "proposition_span": [
+                  7008,
+                  7125
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-3b7c9c364d2954267ba90663": {
+                "proposition_span": [
+                  8868,
+                  9212
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-4bded563a9d24d6471aae0ed": {
+                "proposition_span": [
+                  6705,
+                  7008
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-6603c1c5e0735fb8004aca59": {
+                "proposition_span": [
+                  8591,
+                  8868
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              },
+              "gate-6ce6f1cce90e2732e7d1c18e": {
+                "proposition_span": [
+                  9212,
+                  9774
+                ],
+                "a_supports_spans": [
+                  [
+                    8591,
+                    8868
+                  ],
+                  [
+                    8868,
+                    9212
+                  ]
+                ],
+                "status": "approved"
+              },
+              "gate-8535ae4414d00238cb373ae0": {
+                "proposition_span": [
+                  7213,
+                  7310
+                ],
+                "a_supports_spans": [],
+                "status": "approved"
+              }
+            },
+            "next_turn_paragraphs": {
+              "p000024@9774:9918": {
+                "handle": "p000024",
+                "span_bytes": [
+                  9774,
+                  9918
+                ],
+                "paragraph_coverage": "partial"
+              }
+            },
+            "next_turn_selectable_segments": {
+              "p000024@9774:9918.s1": {
+                "span_bytes": [
+                  9774,
+                  9855
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000024@9774:9918.s2": {
+                "span_bytes": [
+                  9855,
+                  9918
+                ],
+                "proposition_selectable": true,
+                "negative_only": false,
+                "citation_cue": false
+              },
+              "p000024@9774:9918.remaining_visible": {
+                "span_bytes": [
+                  9774,
+                  9918
+                ],
+                "proposition_selectable": false,
+                "negative_only": true,
+                "citation_cue": false
+              }
+            },
+            "next_turn_schema_a_supports_enum": [
+              "p000024@9774:9918.s1",
+              "p000024@9774:9918.s2"
+            ],
+            "next_turn_survey_read": {
+              "source_hash": "3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989",
+              "logical_scope": [
+                8591,
+                9918
+              ],
+              "origin": "context_request",
+              "budget_policy": "model_survey_rendered_fit_v1",
+              "requested_span": [
+                9774,
+                9918
+              ],
+              "offered_span": [
+                9774,
+                9918
+              ],
+              "pending_spans": [],
+              "missing_prefix": false,
+              "missing_suffix": false,
+              "boundary_kind": "sentence"
+            },
+            "next_turn_survey_reopened": [],
+            "next_turn_window_boundaries": [
+              {
+                "span_bytes": [
+                  9774,
+                  9918
+                ],
+                "missing_prefix": false,
+                "missing_suffix": false
+              }
+            ],
+            "next_turn_input_tokens": 6213
+          }
+        ]
+      }
+    },
+    "mech4_sufficient_for_search_and_completeness": [
+      {
+        "variant": "historical_omitted_suff_ctx_true_on_partial",
+        "decision": "search_needed",
+        "status": "approved",
+        "paragraph_complete": false,
+        "context_complete": false,
+        "sufficient_for_search": true,
+        "validation_message": null
+      },
+      {
+        "variant": "explicit_suff_true_ctx_false_on_partial",
+        "decision": "search_needed",
+        "status": "approved",
+        "paragraph_complete": false,
+        "context_complete": false,
+        "sufficient_for_search": true,
+        "validation_message": null
+      },
+      {
+        "variant": "explicit_suff_false_ctx_true",
+        "decision": "need_more_context",
+        "status": "unresolved",
+        "paragraph_complete": false,
+        "context_complete": false,
+        "sufficient_for_search": false,
+        "validation_message": "Read more context while retaining this source span."
+      },
+      {
+        "variant": "omitted_suff_ctx_false",
+        "decision": "need_more_context",
+        "status": "unresolved",
+        "paragraph_complete": false,
+        "context_complete": false,
+        "sufficient_for_search": false,
+        "validation_message": "Read more context while retaining this source span."
+      }
+    ],
+    "mech5_citation_cues_vs_self_citation": {
+      "module_path": "C:\\Users\\ducva\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{2b9b7cf9-30a0-46b9-9278-587896cfe255}\\Temp\\cm4_frozen_audit_i9hvaelp\\pipeline_v2\\experiments\\context_manager_v2\\citation_lookup.py",
+      "regex_pattern": "(?<![\\w.])(?:\\d{4}\\s+(?:FCA|CAF|FC|CF|SCC|CSC)\\s+\\d+|\\d+\\s+(?:N\\.?[ \\t]*R\\.?|F\\.?[ \\t]*T\\.?[ \\t]*R\\.?)\\s*\\d+)(?!\\w|\\.\\d)",
+      "a_citation_pattern": "^\\s*(?:<FRAGMENT_SUPPRESSED>\\s*;?\\s*)?(?P<identifier>(?<![\\w.])(?:\\d{4}\\s+(?:FCA|CAF|FC|CF|SCC|CSC)\\s+\\d+|\\d+\\s+(?:N\\.?[ \\t]*R\\.?|F\\.?[ \\t]*T\\.?[ \\t]*R\\.?)\\s*\\d+)(?!\\w|\\.\\d))\\s*(?:\\((?:F\\.?C\\.?A\\.?|F\\.?C\\.?|T\\.?D\\.?)\\))?(?:\\s*,?\\s+at\\s+(?:para\\.?|paragraph|p\\.?|pp\\.?)\\s*\\d+(?:[–-]\\d+)?)?\\s*[.;]?\\s*$",
+      "source_053591_checks": [
+        {
+          "label": "N03 [15]",
+          "span_bytes": [
+            5861,
+            6217
+          ],
+          "contains_citations": "[2008] F.C.J. No. 601",
+          "literal_citations_matched": []
+        },
+        {
+          "label": "N04 [17]",
+          "span_bytes": [
+            6219,
+            6703
+          ],
+          "contains_citations": "Imm. L.R. (3d) 52, 324 F.T.R. 71, [2004] F.C.J. No. 1739 (QL)",
+          "literal_citations_matched": [
+            "324 F.T.R. 71"
+          ]
+        },
+        {
+          "label": "N10 [20]",
+          "span_bytes": [
+            8168,
+            8589
+          ],
+          "contains_citations": "[2008] F.C.J. No. 1014 & [2005] F.C.J. No. 366 (QL)",
+          "literal_citations_matched": []
+        },
+        {
+          "label": "N12 [21]",
+          "span_bytes": [
+            8591,
+            8868
+          ],
+          "contains_citations": "[2007] F.C.J. No. 882 (QL) & [2008] F.C.J. No 564 (QL)",
+          "literal_citations_matched": []
+        },
+        {
+          "label": "N15 [25]",
+          "span_bytes": [
+            10475,
+            10892
+          ],
+          "contains_citations": "(1994), 120 D.L.R (4th) 139",
+          "literal_citations_matched": []
+        },
+        {
+          "label": "N21 [25]",
+          "span_bytes": [
+            11909,
+            12160
+          ],
+          "contains_citations": "[1995] 3 S.C.R. vii",
+          "literal_citations_matched": []
+        }
+      ],
+      "self_citation_coupling": {
+        "053591_header_result": null,
+        "neutral_header_key": [
+          "2008FC500",
+          0,
+          21
+        ],
+        "fcj_reporter_header_self_citation": null,
+        "explicit_key_324_ftr_71": "324FTR71",
+        "explicit_key_2008_fcj_601": null
+      }
+    }
+  },
+  "undetermined_points": [
+    {
+      "scope": "N05",
+      "field": "speaker_attribution_verdict",
+      "value": "chưa xác định",
+      "reason": "Câu trích trực tiếp đoạn 21 từ án lệ Level; gán 'court' có thể hợp lý nếu hiểu Tòa đang trích chuẩn mực án lệ, nhưng xét theo khung người phát biểu gốc trong ngoặc trích thì đó là 'quoted_source' (Level)."
+    },
+    {
+      "scope": "N06",
+      "field": "speaker_attribution_verdict",
+      "value": "chưa xác định",
+      "reason": "Thuộc lời trích từ Level (đã mất khung dẫn trong T03), model gán 'court' dựa trên cửa sổ cụt."
+    },
+    {
+      "scope": "N07",
+      "field": "speaker_attribution_verdict",
+      "value": "chưa xác định",
+      "reason": "Cùng đoạn trích Level bị cụt đầu ở T03."
+    },
+    {
+      "scope": "N08",
+      "field": "speaker_attribution_verdict",
+      "value": "chưa xác định",
+      "reason": "Thuộc phần kết đoạn trích của Level (trước khi Level trích Lord Loreburn); vắng khung dẫn trong T02."
+    },
+    {
+      "scope": "N09",
+      "field": "speaker_attribution_verdict",
+      "value": "chưa xác định",
+      "reason": "Tồn tại 2 lớp trích dẫn (Beaudry J. -> Level -> Lord Loreburn L.C., H.L.); model gán 'court' và bỏ qua s1 nên mất phân tầng."
+    },
+    {
+      "scope": "N12",
+      "field": "speaker_attribution_verdict",
+      "value": "chưa xác định",
+      "reason": "Cụm 'this Court asserts...' nằm BÊN TRONG đoạn trích của Justice Lagacé (s1), không phải phát ngôn trực tiếp của Beaudry J.; model gán 'court' và bỏ qua s1."
+    },
+    {
+      "scope": "N13",
+      "field": "speaker_attribution_verdict",
+      "value": "chưa xác định",
+      "reason": "Cùng trích dẫn 2 tầng như N12; gán 'court' do mất khung trên."
+    },
+    {
+      "scope": "N14",
+      "field": "speaker_attribution_verdict",
+      "value": "chưa xác định",
+      "reason": "Mảnh kết trích dẫn nhiều tầng; bị gán 'court'."
+    },
+    {
+      "scope": "N15",
+      "field": "speaker_attribution_verdict",
+      "value": "chưa xác định",
+      "reason": "Dù có khung 'Justice Décary stated:', model vẫn gán 'court' và phần chữ trong T08 gồm cả lời Tòa hiện tại ('It is worth reiterating...') lẫn câu đầu trích Décary."
+    },
+    {
+      "scope": "N16",
+      "field": "speaker_attribution_verdict",
+      "value": "chưa xác định",
+      "reason": "Phát biểu nằm trong trích dẫn của Justice Décary về Baker; bị gán 'court' và không giữ s1."
+    },
+    {
+      "scope": "N17",
+      "field": "speaker_attribution_verdict",
+      "value": "chưa xác định",
+      "reason": "Phát biểu của Justice Décary về Suresh; bị gán 'court'."
+    },
+    {
+      "scope": "N18",
+      "field": "speaker_attribution_verdict",
+      "value": "chưa xác định",
+      "reason": "Lời của Justice Décary trong ngoặc trích; bị gán 'court'."
+    },
+    {
+      "scope": "N19",
+      "field": "speaker_attribution_verdict",
+      "value": "chưa xác định",
+      "reason": "Là tóm lược của Justice Décary về chuẩn mực 'alert, alive and sensitive' trong Baker; bị gán 'court'."
+    },
+    {
+      "scope": "N20",
+      "field": "speaker_attribution_verdict",
+      "value": "chưa xác định",
+      "reason": "Hai tầng authority lồng nhau (Décary dẫn Justice Nadon) nhưng gán chung 'court'."
+    },
+    {
+      "scope": "N21",
+      "field": "speaker_attribution_verdict",
+      "value": "chưa xác định",
+      "reason": "Tiếp nối đoạn trích Décary + Nadon; bị gán 'court'."
+    },
+    {
+      "scope": "N15",
+      "field": "target_clarity_verdict",
+      "value": "chưa xác định",
+      "reason": "Giữ đủ cả authority ngoài (Décary / D.L.R) lẫn hai án nội tại (Suresh, Baker) KHÔNG đồng nghĩa đã xác định đúng target: retrieval_query bị rút gọn thành 'S' và cần chọn rõ target ngoài, trong, hay tách riêng."
+    },
+    {
+      "scope": "E_category_and_causal_review_impact",
+      "field": "causal_attribution",
+      "value": "chưa xác định",
+      "reason": "Trong 21 needs, a_supports đều rỗng và retrieval_query bị XGrammar rút 1 ký tự nên chưa xác nhận trường hợp E; đồng thời không có đối chứng thực nghiệm A/B để quy kết trực tiếp lỗi review từ thiếu authority."
+    }
+  ]
+}

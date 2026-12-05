@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import sqlite3
 from functools import wraps
+from pipeline_v2.checkpoint_tracking import mutation,file_written
 
 from jsonschema import Draft202012Validator
 from pipeline_v2.agent_harness.contracts import HarnessError, encode, fingerprint
@@ -21,6 +22,7 @@ def require(condition, message):
         raise HarnessError(message)
 
 
+@mutation
 def write_once(path, value):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -28,6 +30,7 @@ def write_once(path, value):
         stream.write(encode(value))
         stream.flush()
         __import__('os').fsync(stream.fileno())
+    file_written(path)
 
 
 def digest_file(path):
@@ -276,7 +279,7 @@ class Session:
             require(source_record(excerpt(row), overlay=row.get('provenance_overlay', False))['ref'] == row['ref'], 'Raw evidence canonical record mismatch')
             expected = self.snapshot.bindings.get('source_hashes', {}).get(row['case_id'])
             require(expected is not None and row['source_hash'] == expected, 'Evidence source outside bound snapshot')
-            require(row['case_id'] in (self.snapshot.query_id, focus['candidate_id']), 'Raw outside current A/B focus')
+            require(row['case_id'] in (self.snapshot.query_id, focus['candidate_id']), 'Raw outside current query case/candidate case focus')
         case_map = {r['case_id']: r for r in self.snapshot.candidates}
         request_id = 'view-' + fingerprint([self.scope, len(state['requests']) + 1])[:24]
         best = None

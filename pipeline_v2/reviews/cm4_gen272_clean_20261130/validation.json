@@ -1,0 +1,95 @@
+{
+  "status": "CLOUD_GATE_PASSED_CLEAN_SOLVER_SUCCESSOR_PREPARED_LOCALLY",
+  "bundle_id": "5e2156f4de392ff75f5bec36",
+  "manifest_sha256": "5e2156f4de392ff75f5bec36558ff349d806663dde8ed426b7f38bd8ec7b9eb1",
+  "code_pins": 206,
+  "upload_files": 11,
+  "upload_bytes": 39336689,
+  "overlay_bytes": 686080,
+  "source_generation_sha256": "9038e29d47d93866b277ad6ba9ae31b1b9c460b7612d9cb2ab606791e05f7b11",
+  "source_db_sha256": "55944c44aae1a8a90275267051eed23a64d9c76e146b62e53d73e8df3f5cbcd1",
+  "imported_events": 2053,
+  "source_requests": 515,
+  "source_actions": 509,
+  "existing_abort_count": 1,
+  "new_abort_added": false,
+  "last_action_redispatched": false,
+  "remaining_controller_requests": 814,
+  "remaining_controller_actions": 815,
+  "remaining_embedding_requests": 7,
+  "remaining_reranker_requests": 8,
+  "materialized_cache_remaining": 5,
+  "conservative_unknown_input_output_reserve": [
+    2325,
+    1024
+  ],
+  "main_quick_tests": {
+    "count": 43,
+    "seconds": 3.963,
+    "result": "PASS"
+  },
+  "actual_worker_test": {
+    "count": 1,
+    "seconds": 325.681,
+    "result": "PASS",
+    "source_events": 2053,
+    "post_new_admit_requests": 516,
+    "actions": 509,
+    "provider_calls": 0,
+    "network_forbidden": true,
+    "registry_delta_restore_exact": true,
+    "cache_ready_items": 5,
+    "new_known_cost_floor": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "campaign_known_floor": {
+      "input_tokens": 3217108,
+      "output_tokens": 65845
+    },
+    "source_db_hash_unchanged": true
+  },
+  "native_spec_router_actual_source_checks": "PASS valid config; budget/model tamper rejected",
+  "earlier_actual_test_failure": "Service code edited while test ran; hash guard rejected; final frozen code test rerun passed",
+  "independent_final_review": "NOT_COMPLETED: implementer/tester_advanced usage-limited; Main completed code/tests without silent model fallback",
+  "gate_cloud_result_sha256": "eb46b95efc285c0382586b1132f5e055423aa3fb38c69a5cdb68d0b1c6669895",
+  "gate_cloud_tail_full_SQLite_backup_bytes": [
+    0,
+    0,
+    0
+  ],
+  "gate_cloud_tail_elapsed_seconds": [
+    1.601350918,
+    0.861142388,
+    1.076195533
+  ],
+  "old_global_owner_handover": "Per-source atomic grant then read/check/write new globalowner; no cross-key CAS claim; priorvalues recorded and oldgrants retained",
+  "fresh_codex_remote_calls": 0,
+  "fresh_codex_deploys": 0,
+  "fresh_codex_inference_calls": 0,
+  "fresh_uploads": 0,
+  "admissions": 0,
+  "actual_solver_cloud_run_started": false,
+  "semantic_gold_evaluation": false,
+  "complete_billing_known": false,
+  "hashes": {
+    "pipeline_v2\\reviews\\cm4_gen272_clean_20261130\\run.py": "8c5ecdb73e738029bb1dbf459083888e86bbd5412e1b1e53ab7dac9b85c711b7",
+    "pipeline_v2\\reviews\\cm4_gen272_clean_20261130\\test_run.py": "6edaf440f8c262b413ce0a8c01d819a605edfa03a0c1ac3626c112b0830fb68b",
+    "pipeline_v2\\reviews\\cm4_gen272_clean_20261130\\AG_RUN.md": "341c917d00e5eb1cb16e2fd506d56fb620faff7e73b8afe213e395502d7cec0e",
+    "pipeline_v2\\reviews\\cm4_gen272_clean_20261130\\REPORT.md": "710e0f0dd9ed0f8720f8b956b70876fb31bdd63e979715b4861f3b8af9f101c5",
+    "pipeline_v2\\experiments\\cm4_modal_runtime\\clean_boundary.py": "9abafc6a65f96f41e1ee26ed341ce2180271799d3b90cf238eae30a8c78f36e9",
+    "pipeline_v2\\deployments\\modal_cm4_runtime\\clean_boundary_service.py": "d292167737e7327ab11be566646f446be02df0ad1248342c63c6a6056ccde654",
+    "pipeline_v2\\experiments\\cm4_modal_runtime\\worker.py": "286eff64abb338dffa55a275e57f5c92b4200e323c2aa9795584c492e8f61953",
+    "pipeline_v2\\experiments\\cm4_modal_runtime\\runtime.py": "53fce0eb0b5a61baf607dad4698d4d377a90ceab5a4a782381c56254086274d2",
+    "pipeline_v2\\experiments\\cm4_modal_runtime\\native.py": "917d200ade1dc15a2a10bf3650468484eb80bd3b97a047607a2702cf119b12ee",
+    "pipeline_v2\\experiments\\cm4_modal_runtime\\cache_bridge.py": "34046385bb8e0af67ba5148a85fa7a4f3c1525fdb5b761d55828b9ba4aabf88e",
+    "pipeline_v2\\deployments\\modal_cm4_runtime\\app.py": "e95db935d4576dbf49beb5b06545efc627ccbbf8e84c8a1aa908a79b9a6c4025",
+    "pipeline_v2\\experiments\\cm4_modal_runtime\\tests\\test_clean_boundary.py": "85c0d4e3a964c36930a25265d9b6bb15864b460b75c46811d44a881eeb49768a",
+    "pipeline_v2\\experiments\\cm4_modal_runtime\\tests\\test_clean_boundary_worker.py": "c80aff38ade7dcf3cdd550f866a223ba860ce3a52dd142de24c6782391ce10d9",
+    "cache\\g272c\\plan.json": "9cd9c9a20ed4076e4fcbad7ab51a79e0e9826e3a1cdd1b01f52fcb5ef5e0c5cf",
+    "cache\\g272c\\launch.json": "ea1dbfef8f46b66de7ddcc13f0aa653b973f416ebe27f91bee51a1a0a016c54f",
+    "cache\\cm4-g272-gate\\result.json": "eb46b95efc285c0382586b1132f5e055423aa3fb38c69a5cdb68d0b1c6669895",
+    "cache\\cm4-g272-gate\\gate-validation.json": "bf8bcd27354f6153584f30197f0ac977ca1c1113a2d1aa146e485cf55a5e7967",
+    "cache\\g272e\\contract.json": "99a2dc3bac72a166e469e3f2bc7f4cced8f27069a38ef83d370e78f9a64bae89"
+  }
+}

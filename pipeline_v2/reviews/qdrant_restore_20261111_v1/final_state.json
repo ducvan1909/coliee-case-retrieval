@@ -1,0 +1,85 @@
+{
+  "utc": "2026-11-11T03:59:34.534804+00:00",
+  "collection_info": {
+    "status": "green",
+    "optimizer_status": "ok",
+    "indexed_vectors_count": 415693,
+    "points_count": 415693,
+    "segments_count": 4,
+    "config": {
+      "params": {
+        "vectors": {
+          "size": 2560,
+          "distance": "Cosine",
+          "on_disk": true
+        },
+        "shard_number": 1,
+        "replication_factor": 1,
+        "write_consistency_factor": 1,
+        "on_disk_payload": true
+      },
+      "hnsw_config": {
+        "m": 16,
+        "ef_construct": 100,
+        "full_scan_threshold": 10000,
+        "max_indexing_threads": 0,
+        "on_disk": false
+      },
+      "optimizer_config": {
+        "deleted_threshold": 0.2,
+        "vacuum_min_vector_number": 1000,
+        "default_segment_number": 0,
+        "max_segment_size": null,
+        "memmap_threshold": null,
+        "indexing_threshold": 10000,
+        "flush_interval_sec": 5,
+        "max_optimization_threads": null,
+        "prevent_unoptimized": null
+      },
+      "wal_config": {
+        "wal_capacity_mb": 32,
+        "wal_segments_ahead": 0,
+        "wal_retain_closed": 1
+      },
+      "quantization_config": null
+    },
+    "payload_schema": {
+      "embedding_fingerprint": {
+        "data_type": "keyword",
+        "points": 415693
+      },
+      "case_id": {
+        "data_type": "keyword",
+        "points": 415693
+      },
+      "passage_id": {
+        "data_type": "keyword",
+        "points": 415693
+      }
+    },
+    "update_queue": {
+      "length": 0
+    },
+    "created_at": "2026-11-11T02:43:36.178Z"
+  },
+  "collections": [
+    {
+      "name": "coliee_m3_full_ef2f4d6950a5b9fd"
+    }
+  ],
+  "config_matches_original": true,
+  "protected_files_match_pre_restore_audit": true,
+  "protected_file_sha256": {
+    "pipeline_v2\\artifacts\\m3_full_train_20261108_v1\\ledger.sqlite3": "3812f4d1c99a520d2bea5d7ca3c62e1618acc6e9bdf756b5357a456745e47200",
+    "pipeline_v2\\artifacts\\m3_full_train_20261108_v1\\execution_state.json": "d6aa8be7a2595b270e99a2f534a7e2a9de0395486dd577f4925717b27b9f3811",
+    "pipeline_v2\\artifacts\\m3_full_train_20261108_v1\\manifest.json": "7bdf2bb5dda4b324147f5332f4c4a0ed95b15a953b2d3c40fe9f184ca74d45b0",
+    "pipeline_v2\\artifacts\\m3_full_train_20261108_v1\\seal.json": "b6fe2a3b0d2677362c7da29f406ca2deb009b18c23a2782fed4cae7bd38de8ec"
+  },
+  "model_requests_this_task": 0,
+  "monitoring_status_get_timeouts": {
+    "count": 1,
+    "configured_timeout_seconds": 15,
+    "effect": "monitoring_only_full_verify_continued"
+  },
+  "status": "PASS"
+}

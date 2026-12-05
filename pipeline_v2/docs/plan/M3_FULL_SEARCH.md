@@ -4,7 +4,7 @@ Ngày09/11/2026. Trạng thái: **draft để người dùng và AG review thi�
 
 ## 1. Mục tiêu và giới hạn
 
-Agent gửi một câu tìm kiếm, nhận các unique candidate cases từ toàn corpus cùng các đầu mối có thể mở và kiểm chứng. Retrieval hỗ trợ truy tìm nguồn A sử dụng; similarity/rank không tự chứng minh noticed relation.
+Agent gửi một câu tìm kiếm, nhận các unique candidate cases từ toàn corpus cùng các đầu mối có thể mở và kiểm chứng. Retrieval hỗ trợ truy tìm nguồn query case sử dụng; similarity/rank không tự chứng minh noticed relation.
 
 Đầu ra đợt này: full search session, ba kênh tìm kiếm, fusion theo case, literal/identity tools, evidence open và diagnostic CLI; tests và lệnh AG kiểm thực tế. Không triển khai controller M4, legal assessor, selector noticed, tuning gold/F1 hoặc snapshot/restore DB full. Không embed lại corpus.
 

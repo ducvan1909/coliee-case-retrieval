@@ -1,0 +1,48 @@
+{
+  "fresh_spec_version": "cm4-independent-fresh-case-v6",
+  "launch_version": "cm4-fresh-case-launch-v6",
+  "run_id": "cpu-fresh-053591-oneway-decoder-20261204-01",
+  "experiment": "one-way-survey-decoder-v1",
+  "profile": {
+    "version": "cm4-consolidated-runtime-v6",
+    "retrieval_policy": "retrieval_query_plus_attributed_source_v3",
+    "helper_allowance": {
+      "version": "cm4-fresh-dual-helper-allowance-v1",
+      "embedding": {
+        "max_requests": 46,
+        "max_input_tokens": 522720
+      },
+      "reranker": {
+        "max_requests": 24,
+        "max_reserved_tokens": 149684224
+      }
+    },
+    "survey_options": {
+      "survey_read_order": "mechanical_need_observe_v1",
+      "survey_pack_mode": "multi_span_v1",
+      "survey_boundary_policy": "sentence_v1",
+      "survey_priority_group_size": 3,
+      "survey_max_primary_windows": 2,
+      "survey_completion_policy": "model_controlled_v1"
+    },
+    "shortlist": {
+      "kind": "passage_top_then_case_dedup",
+      "review_hit_limit": 10,
+      "rerank_pool_limit": 50,
+      "rerank_query": "locked_source"
+    },
+    "decision_contract": "citation_v1",
+    "citation_prompt_version": "citation_v2",
+    "max_input_tokens": 8500,
+    "max_output_tokens": 1024,
+    "source_query_contract": "cm4-source-bound-v5",
+    "model_input": {
+      "catalog_profile": "compact_catalog_v2",
+      "instruction_profile": "phase_instructions_v1",
+      "projection_version": "cm4-input-compaction-v2"
+    }
+  },
+  "provider_pins_unchanged": true,
+  "source_execution": "new independent fresh namespace; paid artifacts not rebound",
+  "provider_calls": 0
+}

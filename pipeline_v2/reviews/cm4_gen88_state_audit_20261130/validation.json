@@ -1,0 +1,73 @@
+{
+  "status": "PASS_ACTUAL_GEN88_OFFLINE_AUDIT_AND_PROBE_PREPARATION_REMOTE_PROBE_PENDING",
+  "full_audit": {
+    "status": "PASS_GEN88_INTEGRITY_LEDGER_BINDINGS_AND_REPLAY_NOT_RESUME_AUTHORIZATION",
+    "elapsed_seconds": 100.110774700006,
+    "inventory_files": 5140,
+    "inventory_bytes": 1149283953,
+    "conventional_seals": 1621,
+    "events": 1696,
+    "database_sha256": "3715a3745a4314bc8aaf3d9277fe3861f6ccd5fd6b46f3eb2e9f35b3ef677676",
+    "incremental_full_usage_final_prediction_prefix_parity": true,
+    "actual27_capture_schema_alias_usage_verified": true,
+    "actual28_attempted_payload_schema_tokenizer_verified": true
+  },
+  "main_tests": {
+    "count": 31,
+    "seconds": 0.239,
+    "passed": true,
+    "scope": {
+      "audit": 4,
+      "probe": 21,
+      "controller_budget": 6
+    }
+  },
+  "independent_review": {
+    "final_probe_tests": 21,
+    "seconds": 0.565,
+    "passed": true,
+    "blocking_findings": 0,
+    "actual_state_cache_exposure_verified": true
+  },
+  "checks": {
+    "new_python_AST": "PASS",
+    "review_whitespace": "PASS",
+    "CLI_help": "PASS",
+    "remote_hash_command_AST": "PASS",
+    "frozen_code_files": 197,
+    "windows_command_chars": 10841
+  },
+  "limits": [
+    "Real managed-loop/grpclib integration did not pass; Windows sandbox self-pipe startup hung before RPC, test processes stopped.",
+    "TaskInfo.id actual server presence is untested; missing data fails closed.",
+    "Cloud probe has not run; source attestation is not receipt reconciliation or resend authority.",
+    "Current deployed mount hashes cannot read memory of finished original container; unchanged version/history linkage is required."
+  ],
+  "production_files_modified_this_objective": [],
+  "codex_new_remote_calls": 0,
+  "codex_new_model_calls": 0,
+  "cloud_probe_run": false,
+  "checkpoint_patch_deployed": false,
+  "old_receipts_or_budgets_mutated": false,
+  "resend_authorized": false,
+  "semantic_gold_evaluation": false,
+  "prepared_AG_action": {
+    "temporary_cpu_autoscaler_min": 1,
+    "restore_min": 0,
+    "read_only_overall": false,
+    "cpu_container_can_start_and_bill": true,
+    "function_inputs_submitted": 0,
+    "model_calls_submitted": 0,
+    "owner_grant_volume_writes": 0,
+    "requires_idle_exclusive_default_scaler": true
+  },
+  "review_file_sha256": {
+    "AG_RUN.md": "356040f5c6e5ff80d374dbedba1802c8f72d3a0d9bbd4940e012af0d451de512",
+    "audit.json": "8bb5880ada08516201f0ee0ef02d55f9bb5e6242a03438de52bf97478ef795ee",
+    "audit.py": "5b64644ad75f89d2df4fa8d4f69efc365173347e6f63d75491417f5215ba60d9",
+    "cpu_source_probe.py": "9496d358c7c1b514c1301269a73133b68d4fd2f158b6a5c338e8ecc236345b7c",
+    "REPORT.md": "cc9b621a7538dd2b8c1007212a8091a921f5ad35f45768d9a0a85f1002a4d50e",
+    "test_audit.py": "07e6ccb8655ee53f8ebb6b27f6de5c642f078e062698f9ea54b9a62c95b831bc",
+    "test_cpu_source_probe.py": "172eaf05201bec11591e73c04b987a932e728ee89078353fa6dcbb39c3684ae5"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "status": "PASS_DRY_RUN",
+  "exit_code": 0,
+  "result": {
+    "mode": "DRY_RUN",
+    "run_id": "cpu-qwen38-053591-gatefix-20261205-01",
+    "query_case": "053591.txt",
+    "provider_calls": 0,
+    "deploy_calls": 0,
+    "deploy": {
+      "mode": "DRY_RUN",
+      "argv": [
+        "G:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "modal",
+        "deploy",
+        "-m",
+        "pipeline_v2.deployments.modal_cm4_runtime.app"
+      ],
+      "roles": [
+        "cpu"
+      ],
+      "model_calls": 0
+    },
+    "upload_bytes": 36119839,
+    "archive_upload_reused": true,
+    "owner_cleared": false,
+    "budgets": {
+      "controller": {
+        "max_actions": 1109,
+        "max_input_tokens": 9426500,
+        "max_output_tokens": 1024,
+        "max_payload_tokens": 8500,
+        "max_requests": 1109,
+        "max_retries": 0,
+        "max_total_tokens": null
+      },
+      "embedding": {
+        "max_input_tokens": 522720,
+        "max_requests": 46
+      },
+      "reranker": {
+        "max_requests": 24,
+        "max_reserved_tokens": 149684224
+      }
+    },
+    "prior_provider_calls": 0,
+    "prior_CPU_billing": null
+  },
+  "model_calls": 0,
+  "deploy_calls": 0,
+  "remote_writes": 0
+}

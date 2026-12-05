@@ -1,0 +1,77 @@
+{
+  "elapsed_seconds": 201.73928309999974,
+  "errors": 0,
+  "failures": 0,
+  "frozen_contract_edited": false,
+  "helper_usage": {
+    "embedding": {
+      "completed": 18,
+      "invalid_calls": 0,
+      "known_input_tokens": 1759,
+      "known_output_tokens": 0,
+      "logical_items": 18,
+      "physical_requests": 18,
+      "provider_seconds": 1.6507808310000058,
+      "reserved_input_tokens": 1759,
+      "reserved_pair_tokens": 0,
+      "unknown_calls": 0,
+      "unknown_input_calls": 0,
+      "unknown_output_calls": 0,
+      "unknown_provider_time_calls": 0
+    },
+    "reranker": {
+      "completed": 18,
+      "invalid_calls": 0,
+      "known_input_tokens": 361526,
+      "known_output_tokens": 0,
+      "logical_items": 18,
+      "physical_requests": 18,
+      "provider_seconds": 22.923641022999988,
+      "reserved_input_tokens": 0,
+      "reserved_pair_tokens": 9306112,
+      "unknown_calls": 0,
+      "unknown_input_calls": 0,
+      "unknown_output_calls": 0,
+      "unknown_provider_time_calls": 0
+    }
+  },
+  "new_provider_calls": 0,
+  "pinned_helper_journal_sha256": "81d20e124d76c6dfd9fac5e1d94c1c62226a5570300e99fb7e1e9512212ac10d",
+  "pinned_helper_journal_unchanged": true,
+  "real_full_contract_reverse_enumeration": "PASS_EXACT",
+  "remote_mutations": 0,
+  "skips": [
+    {
+      "reason": "Symlink creation unavailable in this Windows environment",
+      "test": "test_inventory_excludes_writer_lock_but_rejects_symlink (pipeline_v2.experiments.cm4_modal_runtime.tests.test_live_checkpoint_core.LiveCheckpointPureTests.test_inventory_excludes_writer_lock_but_rejects_symlink)"
+    }
+  ],
+  "source_hashes": {
+    "pipeline_v2/experiments/cm4_modal_runtime/live_checkpoint.py": "fd8b4e48f3dfa41605b0451b29cd5cfe520840cd8caf0471deb62806ae7f300a",
+    "pipeline_v2/experiments/cm4_modal_runtime/tests/test_live_checkpoint_order.py": "92b716dcc8ada65e4a7c1b40dd95d409074cc5aa66de4cd29da68c98e617f142"
+  },
+  "source_ledger_events": 379,
+  "source_usage": {
+    "actions": 94,
+    "admitted_input_tokens": 465531,
+    "charged_input_tokens": 465531,
+    "charged_output_tokens": 10872,
+    "observed_tool_elapsed_ms": 185.07172599993282,
+    "observed_transport_elapsed_ms": 2756839.5328329983,
+    "repeated_source_refs": 61,
+    "reported_input_tokens": 463627,
+    "reported_output_tokens": 9848,
+    "reported_provider_latency_ms": 1090946.38236,
+    "requests": 95,
+    "retries": 0,
+    "tool_calls": 3,
+    "unknown_input_token_requests": 1,
+    "unknown_output_token_requests": 1,
+    "unknown_provider_latency_requests": 1,
+    "unknown_receipts": 0,
+    "unknown_tool_elapsed_calls": 0,
+    "unknown_transport_elapsed_requests": 1
+  },
+  "status": "PASS",
+  "tests_run": 14
+}

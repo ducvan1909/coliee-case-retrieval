@@ -1,0 +1,33 @@
+{
+  "Codex_deploy_calls": 0,
+  "Codex_model_calls": 0,
+  "E1_E2_ready": false,
+  "GPU_READY": false,
+  "decoder": {
+    "device": "CPU",
+    "evidence": "DECODER_AUDIT.json",
+    "mismatches": 0,
+    "new_accept_reject_cases": 99,
+    "old_invalid_host_reject_decoder_accept_reproduced": true,
+    "version": "0.1.33"
+  },
+  "independent_review": {
+    "frozen_successor_cases": 99,
+    "frozen_successor_mismatches": 0,
+    "nested_release_requests_key_order_limitation": true,
+    "production_code_changed": false,
+    "production_constructor_host_decoder_cases": 69,
+    "production_constructor_mismatches": 0
+  },
+  "local_tests": {
+    "count": 47,
+    "evidence": "FINAL_TESTS.txt",
+    "provider_calls": 0,
+    "status": "PASS"
+  },
+  "wrapper_integration_tests": [
+    "predecessor recheck after grant before provider methods",
+    "acceptance retains invalid cost and is idempotent",
+    "changed prefix after grant prevents spawn"
+  ]
+}

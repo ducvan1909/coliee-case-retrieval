@@ -1,0 +1,10 @@
+{
+  "status": "FAILED_INITIAL_TEST_FIXTURE",
+  "scope": "First local integration invocation before slack correction",
+  "case": "total",
+  "assertion": "Expected one scripted request, observed zero requests and zero actions",
+  "cause": "Used an older dry-preview exact input count; actual native run frame differed slightly and total reservation correctly blocked before admission",
+  "correction": "Integration caps use 128-token slack; exact arithmetic is checked independently in unit tests",
+  "real_provider_calls": 0,
+  "retained": "This record preserves the initial failed fixture; final separate receipts are not a rewrite of that result"
+}

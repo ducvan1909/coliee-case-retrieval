@@ -1,0 +1,1045 @@
+--- G:\Git\coliee-case-retrieval\pipeline_v2\reviews\cm4_citation_contract_20261126\baseline_source\cm4_review_replay\evaluate.py
++++ G:\Git\coliee-case-retrieval\pipeline_v2\experiments\cm4_review_replay\evaluate.py
+@@ -8,7 +8,7 @@
+ from pipeline_v2.agent_harness.ledger import Ledger, RunState
+ from pipeline_v2.agent_harness.selection import select_supported_cases
+ from pipeline_v2.experiments.context_manager_v1.core import require, write_once
+-from pipeline_v2.experiments.context_manager_v2 import query_review
++from pipeline_v2.experiments.context_manager_v2 import query_review, citation_contract
+ from pipeline_v2.experiments.cm4_no_review.evaluate import LABELS, metric
+ from .core import read, verify_external
+ 
+@@ -32,7 +32,13 @@
+     require(state.config['identity']['query_id'] == imported['query_case'], 'Review query identity differs')
+     context = next((event['cm_context'] for event in reversed(events) if event.get('cm_context')), {})
+     queries = query_review.queries(events, context)
+-    selected = select_supported_cases(state.snapshot())['prediction']
++    citation_mode = state.config.get('cm23', {}).get('decision_contract') == citation_contract.VERSION
++    if citation_mode:
++        from pipeline_v2.experiments.context_manager_v2.evidence import EvidenceStore
++        store = EvidenceStore(lambda case: (Path(plan['root']) / 'data/task1_train_files_2026/cases' / case).read_bytes())
++        citation_contract.verify_sources(context, state.catalog, store.verify)
++    selected = (citation_contract.reduce(context)['prediction'] if citation_mode else
++                select_supported_cases(state.snapshot())['prediction'])
+     # Native selector accepts candidate states, not imported retrieval scores.
+     conclusions = context.get('candidate_conclusions', {})
+     model_selected = sorted({case for rows in conclusions.values() for case, row in rows.items()
+--- G:\Git\coliee-case-retrieval\pipeline_v2\reviews\cm4_citation_contract_20261126\baseline_source\cm4_review_replay\live.py
++++ G:\Git\coliee-case-retrieval\pipeline_v2\experiments\cm4_review_replay\live.py
+@@ -11,7 +11,7 @@
+     APP_NAME, MODEL, MODEL_REVISION, VLLM_VERSION)
+ from pipeline_v2.agent_harness.selection import select_supported_cases, selector_fingerprint
+ from pipeline_v2.experiments.context_manager_v1.core import require, write_once
+-from pipeline_v2.experiments.context_manager_v2 import live as native_live, query_review, passage_review
++from pipeline_v2.experiments.context_manager_v2 import live as native_live, query_review, passage_review, citation_contract
+ from pipeline_v2.experiments.context_manager_v2.query_options import MapFirstQueryTools
+ from pipeline_v2.experiments.context_manager_v2.prompt_profiles import InputPolicy, registry, survey_instructions
+ from pipeline_v2.experiments.uncapped_probe.runner import Trace
+@@ -41,10 +41,13 @@
+     root, run_dir = Path(root), Path(run_dir)
+     cfg = snapshot['settings']
+     policy = 'model_controlled_v1'
+-    instructions = survey_instructions(native_live.SURVEY_FIRST_INSTRUCTIONS, policy)
++    decision_contract = plan.get('decision_contract', citation_contract.LEGACY)
++    instructions = (citation_contract.INSTRUCTIONS if decision_contract == citation_contract.VERSION else
++                    survey_instructions(native_live.SURVEY_FIRST_INSTRUCTIONS, policy))
+     transport = ModalQwenTransport(root / cfg['tokenizer_dir'], instructions=instructions, wait_seconds=None)
+     input_policy = InputPolicy(transport, catalog_profile='compact_catalog_v1', instruction_profile='phase_instructions_v1',
+-                               frozen_registry=registry(policy), survey_completion_policy=policy)
++                               frozen_registry=registry(policy, decision_contract), survey_completion_policy=policy,
++                               decision_contract=decision_contract)
+     with closing(SparseSession(root)) as lexical, closing(SourceToolsSession(root, snapshot=lexical)) as sources:
+         require(_index_binding(lexical) == snapshot['expected_snapshot'], 'Imported index/source snapshot changed')
+         tools = MapFirstQueryTools(sources, lexical, snapshot['query_case'], byte_budget=cfg['byte_budget'],
+@@ -68,18 +71,19 @@
+             counter_binding=fingerprint([transport.tokenizer_fingerprint, transport.prompt_fingerprint]),
+             execution_mode=execution_mode, run_binding={'code': binding(), 'plan': plan}, gate_enabled=True,
+             embedding_profile=lexical.manifest['profile'], input_policy=input_policy,
+-            survey_completion_policy=policy, loop_guard_mode='warn', selector=select_supported_cases,
++            survey_completion_policy=policy, decision_contract=decision_contract, loop_guard_mode='warn', selector=select_supported_cases,
+             selector_fingerprint=selector_fingerprint(), dual_search=ForbiddenBackend())
+         engine.timing_profile = TimingProfile(True, Trace(run_dir))
+         yield engine, transport
+ 
+ 
+-def prepare(root, input_run, input_freeze, run_dir):
++def prepare(root, input_run, input_freeze, run_dir, *, decision_contract=citation_contract.VERSION):
+     root, run_dir = Path(root).resolve(), Path(run_dir).resolve()
+     require(not run_dir.exists(), 'Prepare requires a fresh namespace')
++    require(decision_contract in citation_contract.CONTRACTS, 'Unknown decision contract')
+     snapshot = build_import(root, input_run, input_freeze)
+     plan = {'version': VERSION, 'branch_policy': BRANCH_POLICY, 'root': str(root), 'mode': 'dual',
+-        'snapshot_sha256': fingerprint(snapshot), 'code_binding': binding(),
++        'snapshot_sha256': fingerprint(snapshot), 'code_binding': binding(), 'decision_contract': decision_contract,
+         'controller': {'function_id': MODAL_FUNCTION_ID, 'app': APP_NAME, 'model': MODEL,
+                        'revision': MODEL_REVISION, 'vllm_version': VLLM_VERSION},
+         'controller_pin_check': 'User/AG must verify deployed method ID equals the current pinned ID before run.',
+@@ -169,13 +173,15 @@
+     parser.add_argument('--input-run', type=Path)
+     parser.add_argument('--input-freeze', type=Path)
+     parser.add_argument('--max-turns', type=int)
++    parser.add_argument('--decision-contract', choices=citation_contract.CONTRACTS)
+     args = parser.parse_args()
+     if args.command == 'prepare':
+         require(args.input_run is not None and args.input_freeze is not None and args.max_turns is None,
+                 'Prepare requires input-run/input-freeze; max-turns belongs to run')
+-        result = prepare(args.root, args.input_run, args.input_freeze, args.run_dir)
++        result = prepare(args.root, args.input_run, args.input_freeze, args.run_dir,
++                         decision_contract=args.decision_contract or citation_contract.VERSION)
+     else:
+-        require(args.input_run is None and args.input_freeze is None, 'Run uses the frozen import plan')
++        require(args.input_run is None and args.input_freeze is None and args.decision_contract is None, 'Run uses the frozen import plan')
+         result = run(args.run_dir, max_turns=args.max_turns)
+     print(json.dumps(result, ensure_ascii=False, indent=2))
+ 
+--- G:\Git\coliee-case-retrieval\pipeline_v2\reviews\cm4_citation_contract_20261126\baseline_source\context_manager_v2\engine.py
++++ G:\Git\coliee-case-retrieval\pipeline_v2\experiments\context_manager_v2\engine.py
+@@ -24,7 +24,7 @@
+ from .model_view import project, restore_action
+ from .read_options import execute_candidate_header, execute_retrieved_passage, opened_lead_keys, retrieved_passages
+ from .tool_repair import bind_repair, repair_feedback, visible_repair, apply_repair_fallback, guard_repair_fallback
+-from . import source_gate, query_review, passage_review, candidate_navigation, survey_policy, survey_budget
++from . import source_gate, query_review, passage_review, candidate_navigation, survey_policy, survey_budget, citation_contract
+ from .runtime_snapshot import RuntimeSnapshot, StateView, runtime_operation
+ from .payload_planning import CompileFrame, memoized_leaf, memoized_feedback, memoized_record
+ from .prompt_profiles import MODEL_SURVEY_EVIDENCE_POLICY, PromptBudgetExceeded
+@@ -66,7 +66,7 @@
+     directory = Path(__file__).parent
+     files = [directory / name for name in ('engine.py', 'evidence.py', 'tool_repair.py', 'assessment_options.py',
+                                            'read_options.py', 'query_options.py', 'model_view.py', 'anchor_quote.py',
+-                                           'source_gate.py', 'query_review.py', 'passage_review.py', 'evidence_packet.py', 'runtime_snapshot.py', 'payload_planning.py',
++                                           'citation_contract.py', 'source_gate.py', 'query_review.py', 'passage_review.py', 'evidence_packet.py', 'runtime_snapshot.py', 'payload_planning.py',
+                                            'catalog_descriptor.py', 'prompt_profiles.py', 'candidate_navigation.py', 'survey_policy.py', 'survey_budget.py')]
+     files += [directory.parent / 'context_manager_v1' / 'core.py']
+     root = directory.parents[2]
+@@ -130,6 +130,11 @@
+             # Preserve the validated selection, rather than invoking the base
+             # harness's fallback path for a non-complete stop reason.
+             final['stop_reason'] = 'partial'
++        if citation_contract.enabled(self.engine):
++            citation = citation_contract.reduce(context)
++            final.update(citation, prediction_assessment_ids=[], fallback=False)
++            if reason == 'complete' and citation['unresolved_citation_decisions']:
++                final.update(stop_reason='partial', review_status='partial_with_unresolved_citations')
+         return final
+ 
+     def _validate_stop(self, state, args):
+@@ -137,6 +142,12 @@
+         if survey_policy.enabled(context) and args.get('reason') == 'complete':
+             require(survey_policy.can_finish(context, query_review.queries(self.engine._events(), context).values()),
+                     'Finish requires a survey closure and no approved unprocessed needs or active queries')
++        if citation_contract.enabled(self.engine):
++            reason = args.get('reason')
++            require(reason in ('complete', 'budget', 'no_progress', 'failure') and set(args) == {'reason'},
++                    'Citation completion derives prediction only from accepted citation decisions')
++            citation_contract.verify_sources(context, state.catalog, self.engine.store.verify)
++            return self._final(reason, 'controller_stop')
+         final = super()._validate_stop(state, args)
+         if final['stop_reason'] not in ('complete', 'partial') or final['prediction'] is None:
+             return final
+@@ -153,7 +164,7 @@
+     def _repair_final(self, state):
+         """Validate existing selection without claiming case completion."""
+         final = self._final('no_progress','repeated_tool_input_rejection')
+-        if self.selector is None:
++        if citation_contract.enabled(self.engine) or self.selector is None:
+             return final
+         try:
+             decision = self.selector(state.snapshot())
+@@ -247,7 +258,7 @@
+                 finally:
+                     self._executing_action_id = previous
+             def execute_search(bound):
+-                lookup = getattr(self.engine, 'citation_lookup', None)
++                lookup = None if citation_contract.enabled(self.engine) else getattr(self.engine, 'citation_lookup', None)
+                 if lookup is not None:
+                     with measure('citation_lookup'):
+                         match = lookup.match(bound['_m6_need'])
+@@ -518,10 +529,14 @@
+                  hybrid_search=None, counter_binding=None, page_size=5, execution_mode='offline', run_binding=None,
+                  gate_enabled=False, selector=None, selector_fingerprint=None, loop_guard_mode=None,
+                  dual_search=None, embedding_profile=None, input_policy=None, deterministic_candidate_paging=False,
+-                 survey_completion_policy='full_coverage'):
++                 survey_completion_policy='full_coverage', decision_contract=citation_contract.LEGACY):
+         from pipeline_v2.m6 import AdaptiveConfig
+         require(execution_mode in ('offline', 'live'), 'Invalid execution mode')
+         self.execution_mode = execution_mode
++        require(decision_contract in citation_contract.CONTRACTS, 'Unknown decision contract')
++        require(decision_contract == citation_contract.LEGACY or gate_enabled and dual_search is not None,
++                'Citation contract requires source-bound passage review')
++        self._decision_contract = decision_contract
+         self.gate_enabled = gate_enabled
+         require(survey_completion_policy in ('full_coverage', survey_policy.POLICY), 'Unknown survey completion policy')
+         require(survey_completion_policy == 'full_coverage' or (gate_enabled and dual_search is not None),
+@@ -557,6 +572,7 @@
+                                      'source_gate': source_gate.VERSION if gate_enabled else None,
+                                      'provider_execution': 'forbidden_offline' if execution_mode == 'offline' else 'live_user_or_AG',
+                                      'run_binding': run_binding,
++                                     **({'decision_contract': decision_contract} if decision_contract != citation_contract.LEGACY else {}),
+                                      **({'survey_completion_policy': survey_completion_policy,
+                                          'survey_read_budget_policy': (input_policy.evidence_policy if input_policy is not None
+                                                                        else 'full_planner_fit_v1')}
+@@ -576,6 +592,10 @@
+         with self.harness.ledger.writer() as db:
+             state = self._state(db)
+             self.harness._start(db, state)
++
++    @property
++    def decision_contract(self):
++        return self._decision_contract
+ 
+     def _events(self, db=None):
+         return self._runtime.sync(db).events
+@@ -696,7 +716,7 @@
+             return
+         observation = (fields.get('result') or {}).get('observation', {})
+         if name == 'search_corpus' and (match := observation.get('host_citation_match')):
+-            require(getattr(self, 'citation_lookup', None) is not None, 'Host citation selection is disabled')
++            require(not citation_contract.enabled(self) and getattr(self, 'citation_lookup', None) is not None, 'Host citation selection is disabled')
+             query_id, case = fields['action_id'], match['b']['case_id']
+             need_id = args['_m6_need']['source_need_id']
+             context.setdefault('host_citation_matches', {})[query_id] = deepcopy(match)
+@@ -1205,7 +1225,9 @@
+         tools, schema, citations, pairs = policy.catalog(payload)
+         finish_tool = next(tool for tool in tools if tool['name'] == 'finish_case_review')
+         if self.gate_enabled:
+-            finish_tool['description'] = 'End evidence collection. The prediction uses the cases you assessed as supported.'
++            finish_tool['description'] = ('End review with accepted citation edges; pending and unresolved remain explicit.'
++                                          if citation_contract.enabled(self) else
++                                          'End evidence collection. The prediction uses the cases you assessed as supported.')
+         finish_branch = next(branch for branch in schema['anyOf']
+                              if branch['properties']['action']['const'] == 'finish_case_review')
+         for params in (finish_tool['parameters'], finish_branch['properties']['args']):
+@@ -1271,6 +1293,10 @@
+                 for hit in operation['hits'] if hit['case_id'] in state.candidates)
+             pending_pair_keys = state.pending_assessments.keys()
+             accepted_pairs = (retrieved_pairs.keys() & state.active_assessments.keys()) - pending_pair_keys
++            if citation_contract.enabled(self):
++                accepted_pairs = {(row['need_id'], row['candidate_id'])
++                                  for row in citation_contract.decisions(context)}
++                pending_pair_keys = set()
+             unreviewed_pairs = [pair for pair in retrieved_pairs
+                                 if pair not in accepted_pairs and pair not in pending_pair_keys
+                                 and pair not in deferred_keys]
+@@ -1284,7 +1310,8 @@
+             unfinished = set(unread) | {case for _, case in [*pending_pairs, *deferred_keys]}
+             payload['last_action_feedback']['review_progress'] = {
+                 'retrieved_candidates': len(state.candidates),
+-                'accepted_candidates': len({case for _, case in state.active_assessments} - unfinished),
++                'accepted_candidates': len(({case for _, case in accepted_pairs}
++                    if citation_contract.enabled(self) else {case for _, case in state.active_assessments}) - unfinished),
+                 'retrieval_only_candidates': len(unread), 'retrieval_only_examples': unread[:3],
+                 'retrieved_pairs': len(retrieved_pairs), 'accepted_pairs': len(accepted_pairs),
+                 'unreviewed_pairs': len(unreviewed_pairs),
+@@ -2206,7 +2233,9 @@
+         for tool in tools:
+             if tool['name'] == 'finish_case_review':
+                 tool['parameters']['properties']['reason']['enum'] = ['complete_policy']
+-                tool['when'] = 'Use when the review is complete. The prediction uses the active supported assessments.'
++                tool['when'] = ('Finish with the union of accepted citation edges, preserving unresolved sources.'
++                                if citation_contract.enabled(self) else
++                                'Use when the review is complete. The prediction uses the active supported assessments.')
+         for branch in branches:
+             if branch['properties']['action']['const'] == 'finish_case_review':
+                 branch['properties']['args']['properties']['reason']['enum'] = ['complete_policy']
+@@ -3811,10 +3840,15 @@
+                 'unique_raw_exposed': len({case for q in qs for case in q['raw_exposed']})}
+         if survey_policy.enabled(result['context']):
+             result['source_survey'] = survey_policy.status(self, result['context'])
+-        matches = result['context'].get('host_citation_matches', {})
++        if citation_contract.enabled(self):
++            citation = citation_contract.reduce(result['context'])
++            result['citation_review'] = citation
++            if snapshot['stop_reason'] not in (None, 'complete'):
++                result['partial_supported_cases'] = citation['prediction']
++        matches = {} if citation_contract.enabled(self) else result['context'].get('host_citation_matches', {})
+         if matches:
+             result['host_citation_match_count'] = len(matches)
+-        if self.gate_enabled and snapshot['stop_reason'] not in (None, 'complete'):
++        if self.gate_enabled and not citation_contract.enabled(self) and snapshot['stop_reason'] not in (None, 'complete'):
+             result['partial_supported_cases'] = sorted({
+                 case for case, row in snapshot['candidate_states'].items()
+                 if row['case_relation'] == 'supported' and row.get('selection_assessment_id')}
+--- G:\Git\coliee-case-retrieval\pipeline_v2\reviews\cm4_citation_contract_20261126\baseline_source\context_manager_v2\live.py
++++ G:\Git\coliee-case-retrieval\pipeline_v2\experiments\context_manager_v2\live.py
+@@ -29,7 +29,7 @@
+ from .dual_search import DualSearch
+ from .reranker_modal import ModalReranker
+ from .source_gate import _settled_spans
+-from . import query_review
++from . import query_review, citation_contract
+ from .prompt_profiles import (InputPolicy, registry as prompt_registry, PROFILES as INSTRUCTION_PROFILES,
+                               SURVEY_COMPLETION_POLICIES, survey_instructions)
+ from .catalog_descriptor import PROFILES as CATALOG_PROFILES
+@@ -513,6 +513,9 @@
+     require(options['wait_seconds'] is None, 'CM4 requires polling without a local deadline; prepare a fresh namespace')
+     reranker_id = options.get('reranker_function_id')
+     survey_first = options.get('survey_first', False)
++    decision_contract = options.get('decision_contract', citation_contract.LEGACY)
++    require(decision_contract in citation_contract.CONTRACTS, 'Unknown decision contract')
++    require(decision_contract == citation_contract.LEGACY or survey_first, 'Citation profile requires survey-first')
+     catalog_profile = options.get('catalog_profile', 'full')
+     instruction_profile = options.get('instruction_profile', 'full')
+     candidate_navigation = options.get('candidate_navigation', 'manual')
+@@ -524,17 +527,23 @@
+     experimental = catalog_profile != 'full' or instruction_profile != 'full' or candidate_navigation != 'manual' or controlled_survey
+     require(not experimental or survey_first and reranker_id, 'Experimental input/navigation profiles require survey-first')
+     if instruction_profile != 'full' or controlled_survey:
+-        require(options.get('prompt_registry') == prompt_registry(survey_completion_policy),
++        require(options.get('prompt_registry') == prompt_registry(survey_completion_policy, decision_contract),
+                 'Frozen prompt registry drift; prepare a fresh namespace')
+     profile = TimingProfile(options.get('profile_timing', False), trace)
+     instructions = SURVEY_FIRST_INSTRUCTIONS if survey_first else (SOURCE_BOUND_INSTRUCTIONS if reranker_id else INSTRUCTIONS)
+     instructions = survey_instructions(instructions, survey_completion_policy)
++    if decision_contract == citation_contract.VERSION:
++        instructions = citation_contract.INSTRUCTIONS + (
++            ' Use the existing survey, retrieval and candidate-review phases. Survey source leads broadly; '
++            'select only offered source refs/quotes, preserve attribution and unresolved/unread work. '
++            'Read and retain evidence before the citation decision. Follow each offered tool schema. '
++            'Only accepted citation edges determine prediction, never a relevance assessment or retrieval score.')
+     with profile.record('startup_tokenizer'):
+         transport = ModalQwenTransport(root / cfg['tokenizer_dir'],
+             instructions=instructions, wait_seconds=None)
+     input_policy = (InputPolicy(transport, catalog_profile=catalog_profile,
+         instruction_profile=instruction_profile, frozen_registry=options.get('prompt_registry'),
+-        survey_completion_policy=survey_completion_policy)
++        survey_completion_policy=survey_completion_policy, decision_contract=decision_contract)
+         if catalog_profile != 'full' or instruction_profile != 'full' or controlled_survey else None)
+     lexical = sources = hybrid = None
+     try:
+@@ -576,13 +585,13 @@
+             execution_mode='live', run_binding={'code': binding(), 'settings': cfg, 'options': options},
+             gate_enabled=True, embedding_profile=lexical.manifest['profile'],
+             input_policy=input_policy, deterministic_candidate_paging=candidate_navigation != 'manual',
+-            survey_completion_policy=survey_completion_policy,
++            survey_completion_policy=survey_completion_policy, decision_contract=decision_contract,
+             loop_guard_mode=options['loop_guard_mode'], selector=select_supported_cases,
+             selector_fingerprint=selector_fingerprint(), **({'dual_search': dual_search} if dual_search else {}))
+         engine.identity_check_enabled = bool(reranker_id)
+         engine.survey_first = survey_first
+         engine.timing_profile = profile
+-        if survey_first:
++        if survey_first and decision_contract != citation_contract.VERSION:
+             engine.citation_lookup = CitationLookup(sources.sources, raw_reader)
+         yield engine, transport
+     finally:
+@@ -613,6 +622,8 @@
+                         help='Experimental frozen instructions by phase; bound during prepare')
+     parser.add_argument('--candidate-navigation', choices=('manual', 'deterministic_candidate_paging_v1'),
+                         help='Optional deterministic candidate paging; bound during prepare')
++    parser.add_argument('--decision-contract', choices=citation_contract.CONTRACTS,
++                        help='Versioned final citation/legacy contract; pinned during prepare')
+     parser.add_argument('--survey-completion-policy', choices=SURVEY_COMPLETION_POLICIES,
+                         help='Optional model-controlled survey closure; default full_coverage, bound during prepare')
+     args = parser.parse_args()
+@@ -632,12 +643,14 @@
+                    'no_progress_limit': args.no_progress_limit, 'cycle_limit': args.cycle_limit,
+                    'loop_guard_mode': args.loop_guard_mode, 'reranker_function_id': args.reranker_function_id,
+                    'survey_first': args.survey_first, 'profile_timing': args.profile_timing,
++                   'decision_contract': args.decision_contract or (
++                       citation_contract.VERSION if args.survey_first else citation_contract.LEGACY),
+                    'catalog_profile': args.catalog_profile or 'full',
+                    'instruction_profile': args.instruction_profile or 'full',
+                    'candidate_navigation': args.candidate_navigation or 'manual',
+                    'survey_completion_policy': args.survey_completion_policy or 'full_coverage'}
+         if options['instruction_profile'] != 'full' or options['survey_completion_policy'] != 'full_coverage':
+-            options['prompt_registry'] = prompt_registry(options['survey_completion_policy'])
++            options['prompt_registry'] = prompt_registry(options['survey_completion_policy'], options['decision_contract'])
+         LoopGuard(args.no_progress_limit, args.cycle_limit)
+         require(args.max_turns is None or args.max_turns > 0, 'Optional turn cap must be positive')
+         plan = {'version': VERSION, 'root': str(root), 'settings': cfg, 'options': options, 'code_binding': binding()}
+@@ -656,7 +669,7 @@
+     else:
+         require(args.reranker_function_id is None and not args.survey_first and not args.profile_timing
+                 and args.catalog_profile is None and args.instruction_profile is None and args.candidate_navigation is None
+-                and args.survey_completion_policy is None,
++                and args.survey_completion_policy is None and args.decision_contract is None,
+                 'Reranker, survey, timing and input/navigation settings are bound during prepare')
+         plan = json.loads((directory / 'plan.json').read_bytes())
+         require(plan['version'] == VERSION and plan['root'] == str(root) and plan['code_binding'] == binding(), 'Plan/source/code drift; use new namespace')
+--- G:\Git\coliee-case-retrieval\pipeline_v2\reviews\cm4_citation_contract_20261126\baseline_source\context_manager_v2\passage_review.py
++++ G:\Git\coliee-case-retrieval\pipeline_v2\experiments\context_manager_v2\passage_review.py
+@@ -7,7 +7,7 @@
+ from pipeline_v2.agent_harness.contracts import HarnessError, fingerprint, encode
+ from pipeline_v2.agent_harness.evidence import SourceDrift, normalize_result, source_record
+ from pipeline_v2.agent_harness.assessment import validate_assessment_state
+-from . import evidence_packet
++from . import evidence_packet, citation_contract
+ from .prompt_profiles import PromptBudgetExceeded
+ 
+ VERSION = 'cm4-passage-review-v5'
+@@ -158,8 +158,8 @@
+         value = text[summary.end():header_end]
+         stop = re.search(
+             r'(?im)^[ \t]*(?:Counsel|Solicitors of Record|Cases Cited)[ \t]*:'
+-            r'|^[ \t]*[^\r\n.!?]{1,100} [–-] Topic \d+(?:\.\d+)?[ \t]*\r?$'
+-            r'|[ \t]+[–-] Topic \d+(?:\.\d+)?[ \t]*\r?$', value)
++            r'|^[ \t]*[^\r\n.!?]{1,100} [ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“-] Topic \d+(?:\.\d+)?[ \t]*\r?$'
++            r'|[ \t]+[ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“-] Topic \d+(?:\.\d+)?[ \t]*\r?$', value)
+         value = (value[:stop.start()] if stop else value).rstrip()
+         if (value.strip().replace('<FRAGMENT_SUPPRESSED>', '').strip()
+                 and not re.search(r'(?i)contains? no summary|no summary (?:is )?(?:available|provided)', value)):
+@@ -187,24 +187,24 @@
+     text = raw[:limit].decode('utf-8')
+     boundary = re.search(
+         r'(?im)^[ \t]*(?:\[(?!\d{4}\])\d+\]|'
+-        r'(?:summary|sommaire|résumé|counsel|avocats?|solicitors of record|'
+-        r'cases cited|authorities cited|jurisprudence citée|statutes cited)'
++        r'(?:summary|sommaire|rÃƒÆ’Ã‚Â©sumÃƒÆ’Ã‚Â©|counsel|avocats?|solicitors of record|'
++        r'cases cited|authorities cited|jurisprudence citÃƒÆ’Ã‚Â©e|statutes cited)'
+         r'(?:[ \t]*:|[ \t]*\r?$))', text)
+     header = text[:boundary.start()] if boundary else text
+     court = re.compile(
+         r'(?:Federal Court(?: of Appeal)?|Supreme Court of Canada|'
+-        r'Cour fédérale|Cour d[’\x27]appel fédérale|Cour suprême du Canada)', re.I)
++        r'Cour fÃƒÆ’Ã‚Â©dÃƒÆ’Ã‚Â©rale|Cour d[ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢\x27]appel fÃƒÆ’Ã‚Â©dÃƒÆ’Ã‚Â©rale|Cour suprÃƒÆ’Ã‚Âªme du Canada)', re.I)
+     citation = re.compile(
+         r'(?:(?:\[)?(?:19|20)\d{2}(?:\])?\s+(?:FC|FCA|CF|CAF|SCC|CSC)\s+\d+|'
+         r'\[(?:19|20)\d{2}\]\s*F\.?\s*C\.?\s*J\.?\s*No\.?\s*\d+|'
+         r'\d+\s+(?:N\.?\s*R\.?|F\.?\s*T\.?\s*R\.?)\s+\d+)[.]?', re.I)
+     labelled = re.compile(
+-        r'(?:Indexed As|Intitulé|Docket(?: No\.?)?|Dossier|Court File(?: No\.?)?|'
+-        r'Citation|Référence|Date(?: of (?:Judgment|Decision))?|Date du jugement)\s*:\s*\S.+', re.I)
++        r'(?:Indexed As|IntitulÃƒÆ’Ã‚Â©|Docket(?: No\.?)?|Dossier|Court File(?: No\.?)?|'
++        r'Citation|RÃƒÆ’Ã‚Â©fÃƒÆ’Ã‚Â©rence|Date(?: of (?:Judgment|Decision))?|Date du jugement)\s*:\s*\S.+', re.I)
+     date = re.compile(
+         r'(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)'
+         r'\s+\d{1,2},\s+(?:19|20)\d{2}|'
+-        r'\d{1,2}\s+(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)'
++        r'\d{1,2}\s+(?:janvier|fÃƒÆ’Ã‚Â©vrier|mars|avril|mai|juin|juillet|aoÃƒÆ’Ã‚Â»t|septembre|octobre|novembre|dÃƒÆ’Ã‚Â©cembre)'
+         r'\s+(?:19|20)\d{2})[.]?', re.I)
+     result = []
+     char_offset = 0
+@@ -261,10 +261,15 @@
+     }
+ 
+ 
+-def _review_role_refs(rows, query, qcase, case, identities, value):
++def _review_role_refs(rows, query, qcase, case, identities, value, citation=False):
+     """Qualification on originals, including purpose-bound supplementary reads."""
+     rows = list(rows)
+     allowed = _identity_role_refs(rows, query, qcase, case, identities)
++    if citation:
++        # Roles are model assertions, not semantic header/quotation classification.
++        allowed['a_refs'] = [r['ref'] for r in rows if r['case_id'] == qcase]
++        allowed['b_identity_refs'] = [r['ref'] for r in rows if r['case_id'] == case]
++        allowed['b_rule_refs'] = list(allowed['b_identity_refs'])
+     for role in evidence_packet.ROLES:
+         allowed[role] = list(dict.fromkeys([*allowed[role], *value['roles'][role]]))
+     for request in value['read_requests']:
+@@ -301,7 +306,12 @@
+               'bridge': {'type': 'string', 'maxLength': 240},
+               'a_refs': refs(packet['a_refs']), 'b_refs': refs(packet['b_rule_refs']),
+               'identity_refs': refs(packet['b_identity_refs'])}
+-    if getattr(engine, 'survey_first', False):
++    if citation_contract.enabled(engine):
++        fields = citation_contract.final_fields(packet['a_refs'], packet['b_identity_refs'], packet['b_rule_refs'])
++        if (packet['source_hypothesis']['target_status'] != 'bound'
++                or not packet['b_identity_refs']):
++            fields['citation_relation']['enum'] = ['unresolved']
++    elif getattr(engine, 'survey_first', False):
+         fields.pop('decision')
+         fields.pop('disposition')
+         fields['identity_relation'] = {'type': 'string', 'enum': list(IDENTITY_RELATIONS)}
+@@ -318,6 +328,8 @@
+             'for evidence of another decision, or insufficient_evidence when the bridge is missing. '
+             'Use refs on both sides and explain the match, contradiction or missing fact briefly. '
+             'A shared rule or B quoting another case does not establish identity. The host maps your label to a conclusion.')
++    if citation_contract.enabled(engine):
++        tools[0]['description'] = citation_contract.INSTRUCTIONS
+     feedback = {'guidance': tools[0]['description'], 'next_options': ['conclude_candidate']}
+     payload = engine._payload_base(state, rows, [], feedback)
+     payload['available_tools'] = tools
+@@ -325,6 +337,9 @@
+                      'query_review': {'query_id': query['query_id']},
+                      'identity_check': {'packet_id': packet['packet_id'], 'roles': {
+                          key: packet[key] for key in ('a_refs', 'b_identity_refs', 'b_rule_refs')}}}
++    if citation_contract.enabled(engine):
++        payload['m6']['identity_check']['source_hypothesis'] = deepcopy(packet['source_hypothesis'])
++        payload['m6']['identity_check']['contract_version'] = citation_contract.VERSION
+     if packet.get('missing_reason'):
+         payload['m6']['identity_check']['missing_reason'] = packet['missing_reason']
+     return payload, {'type': 'object', 'anyOf': [engine._branch('conclude_candidate', fields)]}, {}, rows
+@@ -476,7 +491,7 @@
+         review_draft = evidence_packet.draft(engine, local, query, case) if identity_enabled else None
+         if review_draft:
+             evidence_packet.refresh(review_draft, lambda c, h: delivered(engine, c, h))
+-        role_refs = (_review_role_refs(rows, query, qcase, case, identity_spans, review_draft)
++        role_refs = (_review_role_refs(rows, query, qcase, case, identity_spans, review_draft, citation_contract.enabled(engine))
+                      if review_draft else _identity_role_refs(rows, query, qcase, case, identity_spans))
+         for hit in sorted(query['hits'], key=lambda row: (row['case_id'], row['span_bytes'], hit_id(row))):
+             if hit['case_id'] == case:
+@@ -497,16 +512,36 @@
+                                             and negative_fields['identity_refs']['maxItems'])
+                 negative_fields['disposition'] = choice(('different_decision', 'insufficient_identity')
+                                                        if can_compare_identity else ('insufficient_identity',))
+-            add('conclude_candidate', negative_fields,
+-                'Finalize not_select once for this search after your identity review. If evidence is still missing and you want to keep checking, read more or leave temporarily.'
+-                if identity_enabled else 'Finalize this candidate once for this search with current evidence.',
+-                evidence_packet.controls_schema() if identity_enabled else None)
+-            if identity_enabled and all(role_refs.values()):
+-                add('request_identity_check', {role: {**references(refs), 'minItems': 1,
+-                                                    'maxItems': min(len(refs), evidence_packet.MAX_ROLE_REFS)}
+-                                               for role, refs in role_refs.items()},
+-                    'After reading, request one identity-only decision using A authority context, B self-identity and B rule context. '
+-                    'Choose received evidence for all three roles. No proposed select reason is supplied.',
++            if not citation_contract.enabled(engine):
++                add('conclude_candidate', negative_fields,
++                    'Finalize not_select once for this search after your identity review. If evidence is still missing and you want to keep checking, read more or leave temporarily.'
++                    if identity_enabled else 'Finalize this candidate once for this search with current evidence.',
++                    evidence_packet.controls_schema() if identity_enabled else None)
++                if identity_enabled and all(role_refs.values()):
++                    add('request_identity_check', {role: {**references(refs), 'minItems': 1,
++                                                        'maxItems': min(len(refs), evidence_packet.MAX_ROLE_REFS)}
++                                                   for role, refs in role_refs.items()},
++                        'After reading, request one identity-only decision using A authority context, B self-identity and B rule context. '
++                        'Choose received evidence for all three roles. No proposed select reason is supplied.',
++                        evidence_packet.controls_schema())
++            elif role_refs['a_refs']:
++                direct_fields = citation_contract.final_fields(role_refs['a_refs'],
++                    role_refs['b_identity_refs'], role_refs['b_rule_refs'])
++                direct_fields['citation_relation']['enum'] = ['cites_other', 'unresolved']
++                add('conclude_candidate', direct_fields,
++                    'Finalize this source target as cites_other only with evidence it is not B; '
++                    'that label asserts a single clear source target in your chosen A refs. '
++                    'Otherwise use unresolved. This is not a whole-case negative. '
++                    'Select requires the existing final check first.', evidence_packet.controls_schema())
++                fields = {role: {**references(refs), 'minItems': 1 if role == 'a_refs' else 0,
++                                  'maxItems': min(len(refs), evidence_packet.MAX_ROLE_REFS)}
++                          for role, refs in role_refs.items()}
++                fields['target_status'] = choice(('bound', 'unbound'))
++                add('request_identity_check', fields,
++                    'Prepare the citation decision. Choose received A evidence for one logical source target; '
++                    'bound means that source scope is clear, not that its identity is known. '
++                    'Use unbound if multiple sources are still ambiguous. B identity/rule roles may be empty '
++                    'when evidence is missing; missing evidence permits only unresolved. No extra judge is called.',
+                     evidence_packet.controls_schema())
+         reading = {}
+         if extra and end < right:
+@@ -547,6 +582,7 @@
+             'read_passage_attribution': (case, _span(raw, primary_left-1200,primary_right+1200)),
+             'read_query_citation_context': (qcase, _span(_raw(engine,qcase,qdigest),anchor['span_bytes'][0]-1200,anchor['span_bytes'][1]+1200)),
+         }
++        citation_regions = []
+         for kind,(target_case,span) in purpose.items():
+             target = _target(engine,query,target_case,
+                              'Literal context before/after passage (within approximately 1200 bytes); speaker and quote source unverified'
+@@ -556,14 +592,43 @@
+             gaps = _gaps(span,prior)
+             if not gaps and (kind == 'read_passage_attribution' or identity_enabled):
+                 gaps = _gaps(span, current)
+-            if not gaps:
++            query_options = []
++            if kind == 'read_query_citation_context' and citation_contract.enabled(engine):
++                # Reuse the existing A-context read action, with a bounded
++                # page of mechanical source regions. Discovery can start from
++                # a generic rule and later locate A's actual reference elsewhere.
++                paragraphs = list(engine.harness.query_paragraphs)
++                offset = min(local.get('a_regions_offset', 0), max(0, len(paragraphs)-1))
++                a_raw = _raw(engine, qcase, qdigest)
++                for paragraph in paragraphs[offset:offset+12]:
++                    pspan = list(paragraph['span_bytes'])
++                    region = _target(engine, query, qcase, 'read_query_citation_context', pspan)
++                    region['requested_span'] = list(pspan)
++                    region['read_mode'] = 'new_content' if _gaps(pspan, delivered(engine,qcase,qdigest)) else 'revisit'
++                    key = 'target-' + fingerprint(region)[:16]
++                    handles[key] = region
++                    query_options.append(key)
++                    citation_regions.append({'target_ref': key, 'span_bytes': pspan,
++                        'preview': a_raw[slice(*pspan)].decode('utf-8')[:80]})
++                for next_offset in (offset-12, offset+12):
++                    if 0 <= next_offset < len(paragraphs):
++                        page = {'kind': 'citation_query_regions_page', 'query_id': query['query_id'],
++                                'offset': next_offset, 'case_id': qcase, 'source_hash': qdigest}
++                        key = 'target-' + fingerprint(page)[:16]
++                        handles[key] = page
++                        query_options.append(key)
++                        citation_regions.append({'target_ref': key, 'page_offset': next_offset,
++                                                  'meaning': 'Show A region previews; this does not read or assess raw.'})
++            if not gaps and not query_options:
+                 continue
+-            target['requested_span'] = list(span)
+-            target['read_mode'] = 'new_content' if _gaps(gaps[0],delivered(engine,target_case,target['source_hash'])) else 'revisit'
+-            target['span_bytes'] = gaps[0]
+-            ref = 'target-' + fingerprint(target)[:16]
+-            handles[ref] = target
+-            add(kind, {'target_ref':choice([ref])},
++            if gaps:
++                target['requested_span'] = list(span)
++                target['read_mode'] = 'new_content' if _gaps(gaps[0],delivered(engine,target_case,target['source_hash'])) else 'revisit'
++                target['span_bytes'] = gaps[0]
++                ref = 'target-' + fingerprint(target)[:16]
++                handles[ref] = target
++                query_options.insert(0, ref)
++            add(kind, {'target_ref':choice(query_options)},
+                 'Read before/after passage context so you can check speaker and quotation source; the host expands approximately 1200 bytes and does not identify attribution semantically.'
+                 if kind == 'read_passage_attribution' else 'Read literal context around the query citation; meaning remains to be checked.')
+         identity_options = []
+@@ -601,6 +666,8 @@
+                      'query_review':{'query_id':query['query_id']},
+                      'cm_page':{'candidates':cards}, 'passages':hit_view,
+                      'reading_options':{ref:value for ref,value in handles.items() if value.get('kind')!='candidate'}}
++    if active_case and citation_contract.enabled(engine):
++        payload['m6']['query_source_regions'] = citation_regions
+     payload['m6']['candidate_navigation'] = {'total': len(cases), 'offset': offset,
+                                             'cards_received': len(seen), 'cards_unseen': len(set(cases)-seen)}
+     if not active_case:
+@@ -659,7 +726,7 @@
+             candidates = [*current.values(), *(catalog[ref] for ref in evidence_packet.selected_refs(value)
+                                                 if ref in catalog and ref not in current)]
+             allowed = _review_role_refs(candidates, query, engine.harness.identity.query_id,
+-                active_case, _self_identity_spans(_raw(engine, active_case, value['binding']['candidate_source_hash'])), value)
++                active_case, _self_identity_spans(_raw(engine, active_case, value['binding']['candidate_source_hash'])), value, citation_contract.enabled(engine))
+             value = evidence_packet.replace(value, args['retain_evidence'], current, catalog, received, allowed)
+             for ref in evidence_packet.selected_refs(value):
+                 engine.store.verify(catalog.get(ref) or current[ref])
+@@ -707,6 +774,19 @@
+             local.pop('extra_cursor',None)
+             local.update(region_index=target['region_index'],cursor=target['cursor'])
+     elif name in ('read_candidate_identity','read_passage_attribution','read_query_citation_context'):
++        chosen_target = manifest['handles'][args['target_ref']]
++        if chosen_target.get('kind') == 'citation_query_regions_page':
++            if (not citation_contract.enabled(engine) or chosen_target['query_id'] != query['query_id']
++                    or chosen_target['case_id'] != engine.harness.identity.query_id):
++                raise HarnessError('A source region page belongs to another citation context')
++            local['a_regions_offset'] = chosen_target['offset']
++            context['revision'] += 1
++            result = normalize_result(ToolResult({'citation_regions_page': True,
++                'raw_delivered': False, 'new_source_coverage': False}), state)
++            engine.harness._write(db, state, 'action_result', action_id=action_id, status='success',
++                result=result, reason=None, reload_refs=[], invalidated_assessments=[], assessments=[],
++                pending_assessments=[], final=None, local_elapsed_ms=0, cm_context=context)
++            return
+         if local.get('extra_target'):
+             previous = local['extra_target']
+             local.setdefault('purpose_positions',{})[fingerprint(previous)] = local.get('extra_cursor',previous['span_bytes'][0])
+@@ -785,14 +865,22 @@
+                                            if ref in catalog and ref not in current)]
+         digest = value['binding']['candidate_source_hash']
+         allowed = _review_role_refs(candidates, query, engine.harness.identity.query_id,
+-                                   case, _self_identity_spans(_raw(engine, case, digest)), value)
++                                   case, _self_identity_spans(_raw(engine, case, digest)), value, citation_contract.enabled(engine))
+         roles = {role: args[role] for role in evidence_packet.ROLES}
+-        if not all(roles.values()):
++        if not all(roles.values()) and not citation_contract.enabled(engine):
+             raise HarnessError('Identity check needs nonempty references for all three roles')
+         value = evidence_packet.replace(value, roles, current, catalog, state.delivered, allowed)
+         evidence_packet.require_ready(value, ready=args.get('ready', True),
+                                       missing_reason=args.get('missing_reason', ''))
+         packet, _ = evidence_packet.packet(engine, query, case, value, catalog)
++        if citation_contract.enabled(engine):
++            if case not in query['raw_exposed'] or not roles['a_refs']:
++                raise HarnessError('Citation check requires received A scope and an opened B')
++            packet['source_hypothesis'] = citation_contract.hypothesis(query,
++                engine.harness.identity.query_source_hash,
++                [catalog[ref] for ref in roles['a_refs']], args.get('target_status', 'unbound'))
++            packet['contract_version'] = citation_contract.VERSION
++            packet['packet_id'] = fingerprint({key: item for key, item in packet.items() if key != 'packet_id'})
+         try:
+             engine._fit_review_packet(state, context, query, packet)
+         except PromptBudgetExceeded as exc:
+@@ -810,7 +898,46 @@
+         if case_done(context, query, case):
+             raise HarnessError('Candidate conclusion is already final and locked')
+         packet = local.get('identity_packet')
+-        if identity_enabled and packet is None and args['decision'] == 'not_select':
++        if citation_contract.enabled(engine):
++            if packet is None:
++                if args.get('citation_relation') not in ('cites_other', 'unresolved'):
++                    raise HarnessError('Positive citation decisions require the frozen citation packet')
++                value = local['review_evidence']
++                evidence_packet.require_ready(value, ready=args.get('ready', True),
++                                              missing_reason=args.get('missing_reason', ''))
++                current = state.current_records
++                permitted = _review_role_refs(current.values(), query, engine.harness.identity.query_id,
++                    case, _self_identity_spans(_raw(engine, case, value['binding']['candidate_source_hash'])),
++                    value, True)
++                roles = {'a_refs': args['a_refs'], 'b_identity_refs': args['identity_refs'],
++                         'b_rule_refs': args['b_refs']}
++                if any(not set(refs) <= set(permitted[role]) for role, refs in roles.items()):
++                    raise HarnessError('Direct citation conclusion refs are outside current roles')
++                if case not in query['raw_exposed']:
++                    raise HarnessError('Unopened B remains pending')
++                packet = {'query_id': query['query_id'], 'case_id': case,
++                          'contract_version': citation_contract.VERSION,
++                          'binding': deepcopy(value['binding']), **deepcopy(roles),
++                          'source_hypothesis': citation_contract.hypothesis(query,
++                              engine.harness.identity.query_source_hash,
++                              [current[ref] for ref in args['a_refs']],
++                              'bound' if args['citation_relation'] == 'cites_other' else 'unbound'),
++                          'direct_received_evidence': True,
++                          'missing_reason': value.get('model_readiness', {}).get('missing_reason', '')}
++                packet['packet_id'] = fingerprint(packet)
++            args = {key: args[key] for key in citation_contract.final_fields([], [], [])}
++            record = citation_contract.validate(args, packet, query, case, state.current_records,
++                                               state.delivered, engine.harness.identity.query_id)
++            for ref in set(args['a_refs'] + args['identity_refs'] + args['b_refs']):
++                engine.store.verify(state.current_records[ref])
++            record.update(action_id=action_id,
++                request_id=state.active_action.get('request_id'),
++                source_binding=deepcopy(packet['binding']))
++            context.setdefault('source_hypotheses', {})[record['hypothesis_id']] = deepcopy(packet['source_hypothesis'])
++            context.setdefault('citation_edges', {})[action_id] = deepcopy(record)
++            context.setdefault('candidate_conclusions', {}).setdefault(query['query_id'], {})[case] = record
++            local.pop('identity_packet', None)
++        elif identity_enabled and packet is None and args['decision'] == 'not_select':
+             value = local['review_evidence']
+             evidence_packet.require_ready(value, ready=args.get('ready', True),
+                                           missing_reason=args.get('missing_reason', ''))
+@@ -821,74 +948,75 @@
+                 raise HarnessError('Different decision requires received A and candidate identity evidence')
+             current = state.current_records
+             permitted = _review_role_refs(current.values(), query, engine.harness.identity.query_id, case,
+-                _self_identity_spans(_raw(engine, case, value['binding']['candidate_source_hash'])), value)
++                _self_identity_spans(_raw(engine, case, value['binding']['candidate_source_hash'])), value, citation_contract.enabled(engine))
+             if (not set(args['identity_refs']) <= set(permitted['b_identity_refs'])
+                     or not set(args['a_refs']) <= set(permitted['a_refs'])):
+                 raise HarnessError('Direct conclusion requires A context and B self-identity role evidence')
+-        if getattr(engine, 'survey_first', False) and packet:
+-            relation = args.get('identity_relation')
+-            if relation not in IDENTITY_RELATIONS or 'decision' in args or 'disposition' in args:
+-                raise HarnessError('Identity conclusion requires a valid relation label')
+-            if not args.get('a_refs') or not args.get('identity_refs') or not args.get('bridge', '').strip():
+-                raise HarnessError('Identity relation requires both evidence sides and a comparison')
+-            decision, disposition = IDENTITY_RELATIONS[relation]
+-            args = {**args, 'decision': decision, 'disposition': disposition}
+-        if args['decision'] not in ('select', 'not_select') or not args['reason'].strip():
+-            raise HarnessError('Candidate conclusion needs a valid decision and reason')
+-        packet = local.get('identity_packet')
+-        if getattr(engine, 'identity_check_enabled', False):
+-            if args['decision'] == 'select' and packet is None:
+-                raise HarnessError('Select requires the identity-only check first')
++        if not citation_contract.enabled(engine):
++            if getattr(engine, 'survey_first', False) and packet:
++                relation = args.get('identity_relation')
++                if relation not in IDENTITY_RELATIONS or 'decision' in args or 'disposition' in args:
++                    raise HarnessError('Identity conclusion requires a valid relation label')
++                if not args.get('a_refs') or not args.get('identity_refs') or not args.get('bridge', '').strip():
++                    raise HarnessError('Identity relation requires both evidence sides and a comparison')
++                decision, disposition = IDENTITY_RELATIONS[relation]
++                args = {**args, 'decision': decision, 'disposition': disposition}
++            if args['decision'] not in ('select', 'not_select') or not args['reason'].strip():
++                raise HarnessError('Candidate conclusion needs a valid decision and reason')
++            packet = local.get('identity_packet')
++            if getattr(engine, 'identity_check_enabled', False):
++                if args['decision'] == 'select' and packet is None:
++                    raise HarnessError('Select requires the identity-only check first')
++                if packet:
++                    if packet['query_id'] != query['query_id'] or packet['case_id'] != case:
++                        raise HarnessError('Identity packet belongs to a different query or candidate')
++                    for key, role in (('a_refs', 'a_refs'), ('b_refs', 'b_rule_refs'), ('identity_refs', 'b_identity_refs')):
++                        if not set(args[key]) <= set(packet[role]):
++                            raise HarnessError('Conclusion evidence is outside the frozen identity role')
++                    if args.get('disposition') not in ('confirmed_identity', 'different_decision', 'insufficient_identity'):
++                        raise HarnessError('Identity check requires a disposition')
++                    if args['decision'] == 'select' and (args['disposition'] != 'confirmed_identity' or not args.get('bridge', '').strip()):
++                        raise HarnessError('Select requires an explicit identity bridge')
++                    if args['decision'] == 'not_select' and args['disposition'] == 'confirmed_identity':
++                        raise HarnessError('Negative identity conclusion requires its negative disposition')
++            for side, refs in ((engine.harness.identity.query_id, args['a_refs']), (case, args['b_refs'])):
++                if len(refs) != len(set(refs)):
++                    raise HarnessError('Duplicate evidence refs')
++                for ref in refs:
++                    record = state.current_records.get(ref)
++                    if record is None or record['case_id'] != side:
++                        raise HarnessError('Conclusion ref outside the current pair')
++                    engine.store.verify(record)
++            if len(args['identity_refs']) != len(set(args['identity_refs'])):
++                raise HarnessError('Duplicate identity refs')
++            for ref in args['identity_refs']:
++                record = state.current_records.get(ref)
++                if record is None or record['case_id'] not in (engine.harness.identity.query_id, case):
++                    raise HarnessError('Identity evidence outside the current pair')
++                engine.store.verify(record)
++            if args['decision'] == 'select':
++                if not args['a_refs'] or not args['b_refs']:
++                    raise HarnessError('Select requires current A and B evidence')
++                if not any(state.current_records[ref]['case_id'] == case for ref in args['identity_refs']):
++                    raise HarnessError('Select requires explicit candidate identity evidence refs')
++            prior_selected = any(
++                final.get(case, {}).get('decision') == 'select'
++                and final[case].get('need_id') == query['need_id']
++                for final in context.get('candidate_conclusions', {}).values())
++            if args['a_refs'] and args['b_refs'] and not (args['decision'] == 'not_select' and prior_selected):
++                accepted, pending, invalidated = validate_assessment_state({'assessments': [
++                    _case_assessment(query, case, args)]}, state, action_id)
++                invalidated = [key for key in invalidated
++                               if (state.assessments[key]['source_need_id'], state.assessments[key]['candidate_id'])
++                               == (query['need_id'], case)]
++                if pending:
++                    raise HarnessError('Candidate conclusion did not satisfy evidence validation')
++            context.setdefault('candidate_conclusions', {}).setdefault(query['query_id'], {})[case] = {
++                **deepcopy(args), 'status': 'final', 'action_id': action_id,
++                'need_id': query['need_id'], 'query_id': query['query_id']}
+             if packet:
+-                if packet['query_id'] != query['query_id'] or packet['case_id'] != case:
+-                    raise HarnessError('Identity packet belongs to a different query or candidate')
+-                for key, role in (('a_refs', 'a_refs'), ('b_refs', 'b_rule_refs'), ('identity_refs', 'b_identity_refs')):
+-                    if not set(args[key]) <= set(packet[role]):
+-                        raise HarnessError('Conclusion evidence is outside the frozen identity role')
+-                if args.get('disposition') not in ('confirmed_identity', 'different_decision', 'insufficient_identity'):
+-                    raise HarnessError('Identity check requires a disposition')
+-                if args['decision'] == 'select' and (args['disposition'] != 'confirmed_identity' or not args.get('bridge', '').strip()):
+-                    raise HarnessError('Select requires an explicit identity bridge')
+-                if args['decision'] == 'not_select' and args['disposition'] == 'confirmed_identity':
+-                    raise HarnessError('Negative identity conclusion requires its negative disposition')
+-        for side, refs in ((engine.harness.identity.query_id, args['a_refs']), (case, args['b_refs'])):
+-            if len(refs) != len(set(refs)):
+-                raise HarnessError('Duplicate evidence refs')
+-            for ref in refs:
+-                record = state.current_records.get(ref)
+-                if record is None or record['case_id'] != side:
+-                    raise HarnessError('Conclusion ref outside the current pair')
+-                engine.store.verify(record)
+-        if len(args['identity_refs']) != len(set(args['identity_refs'])):
+-            raise HarnessError('Duplicate identity refs')
+-        for ref in args['identity_refs']:
+-            record = state.current_records.get(ref)
+-            if record is None or record['case_id'] not in (engine.harness.identity.query_id, case):
+-                raise HarnessError('Identity evidence outside the current pair')
+-            engine.store.verify(record)
+-        if args['decision'] == 'select':
+-            if not args['a_refs'] or not args['b_refs']:
+-                raise HarnessError('Select requires current A and B evidence')
+-            if not any(state.current_records[ref]['case_id'] == case for ref in args['identity_refs']):
+-                raise HarnessError('Select requires explicit candidate identity evidence refs')
+-        prior_selected = any(
+-            final.get(case, {}).get('decision') == 'select'
+-            and final[case].get('need_id') == query['need_id']
+-            for final in context.get('candidate_conclusions', {}).values())
+-        if args['a_refs'] and args['b_refs'] and not (args['decision'] == 'not_select' and prior_selected):
+-            accepted, pending, invalidated = validate_assessment_state({'assessments': [
+-                _case_assessment(query, case, args)]}, state, action_id)
+-            invalidated = [key for key in invalidated
+-                           if (state.assessments[key]['source_need_id'], state.assessments[key]['candidate_id'])
+-                           == (query['need_id'], case)]
+-            if pending:
+-                raise HarnessError('Candidate conclusion did not satisfy evidence validation')
+-        context.setdefault('candidate_conclusions', {}).setdefault(query['query_id'], {})[case] = {
+-            **deepcopy(args), 'status': 'final', 'action_id': action_id,
+-            'need_id': query['need_id'], 'query_id': query['query_id']}
+-        if packet:
+-            context['candidate_conclusions'][query['query_id']][case]['identity_packet_id'] = packet['packet_id']
+-            local.pop('identity_packet')
++                context['candidate_conclusions'][query['query_id']][case]['identity_packet_id'] = packet['packet_id']
++                local.pop('identity_packet')
+         if getattr(engine, 'survey_first', False):
+             offset = local.get('survey_offset', 0)
+             local.clear()
+@@ -904,7 +1032,8 @@
+             raise HarnessError('Query conclusion needs a nonblank reason')
+         if set(query['candidate_ids']) - set(query['survey_exposed']):
+             raise HarnessError('Show the remaining shortlist pages before concluding this search')
+-        unfinished=[case for case in query['candidate_ids'] if not case_done(context,query,case)]
++        unfinished=[case for case in query['candidate_ids'] if not case_done(context,query,case)
++                    or conclusions(context, query).get(case, {}).get('citation_relation') == 'unresolved']
+         selected=any(r['decision']=='select' for r in conclusions(context,query).values())
+         context.setdefault('query_conclusions',{})[query['query_id']]={
+             'outcome':'partially_resolved' if unfinished else 'resolved' if selected else 'no_supported_source_found',
+--- G:\Git\coliee-case-retrieval\pipeline_v2\reviews\cm4_citation_contract_20261126\baseline_source\context_manager_v2\prompt_profiles.py
++++ G:\Git\coliee-case-retrieval\pipeline_v2\experiments\context_manager_v2\prompt_profiles.py
+@@ -4,6 +4,7 @@
+ 
+ from pipeline_v2.agent_harness.contracts import HarnessError, encode, fingerprint
+ from .catalog_descriptor import compact, VERSION as CATALOG_VERSION
++from . import citation_contract
+ 
+ VERSION = 'cm4-prompt-profiles-v1'
+ PROFILES = ('full', 'phase_instructions_v1')
+@@ -106,7 +107,7 @@
+ )
+ 
+ 
+-def registry(survey_completion_policy='full_coverage'):
++def _legacy_registry(survey_completion_policy='full_coverage'):
+     if survey_completion_policy not in SURVEY_COMPLETION_POLICIES:
+         raise HarnessError('Unknown CM4 survey completion policy')
+     if survey_completion_policy == 'model_controlled_v1':
+@@ -131,6 +132,28 @@
+                 'templates': templates, 'recovery_supplement': RECOVERY}
+     return {'version': VERSION, 'templates': {name: CORE + value for name, value in PHASES.items()},
+             'recovery_supplement': RECOVERY}
++
++
++def registry(survey_completion_policy='full_coverage', decision_contract=citation_contract.LEGACY):
++    if decision_contract not in citation_contract.CONTRACTS:
++        raise HarnessError('Unknown decision contract')
++    result = _legacy_registry(survey_completion_policy)
++    if decision_contract == citation_contract.VERSION:
++        result['version'] += '-citation-v1'
++        result['decision_contract'] = decision_contract
++        for name in result['templates']:
++            result['templates'][name] = citation_contract.INSTRUCTIONS + ' ' + result['templates'][name]
++        result['templates']['identity_only'] = citation_contract.INSTRUCTIONS
++        result['templates']['candidate_review'] = citation_contract.INSTRUCTIONS + (
++            ' Read the offered source context, retain useful received role refs, and finish requested evidence '
++            'or release it with a reason before finalizing. You can leave B pending and continue elsewhere. '
++            'For a positive, use the existing request_identity_check before the locked final decision. '
++            'Direct cites_other/unresolved use the same scoped citation contract and readiness checks.')
++        result['templates']['source_survey'] += (
++            ' Broad discovery from a rule, quotation or reasoning fragment is allowed even before a citation '
++            'target is identified. Do not require a named case or reporter before retrieval. '
++            'A search need is a lead, not a confirmed citation; bind source scope during candidate review.')
++    return result
+ 
+ 
+ def phase_for(payload):
+@@ -164,17 +187,18 @@
+     """Freeze rendering; the opt-in survey may also use it as its fit oracle."""
+ 
+     def __init__(self, transport, *, catalog_profile='full', instruction_profile='full', frozen_registry=None,
+-                 survey_completion_policy='full_coverage'):
++                 survey_completion_policy='full_coverage', decision_contract=citation_contract.LEGACY):
+         from .catalog_descriptor import PROFILES as catalog_profiles
+         if catalog_profile not in catalog_profiles or instruction_profile not in PROFILES:
+             raise HarnessError('Unknown CM4 input profile')
+-        expected = registry(survey_completion_policy)
++        expected = registry(survey_completion_policy, decision_contract)
+         if frozen_registry is not None and frozen_registry != expected:
+             raise HarnessError('CM4 frozen instruction registry changed')
+         self.transport = transport
+         self.catalog_profile = catalog_profile
+         self.instruction_profile = instruction_profile
+         self.survey_completion_policy = survey_completion_policy
++        self.decision_contract = decision_contract
+         self.evidence_policy = (MODEL_SURVEY_EVIDENCE_POLICY if survey_completion_policy == 'model_controlled_v1'
+                                 else EVIDENCE_POLICY)
+         self._registry_bytes = encode(expected)
+--- G:\Git\coliee-case-retrieval\pipeline_v2\reviews\cm4_citation_contract_20261126\baseline_source\context_manager_v2\query_review.py
++++ G:\Git\coliee-case-retrieval\pipeline_v2\experiments\context_manager_v2\query_review.py
+@@ -143,7 +143,8 @@
+ def unresolved_candidates(query, state):
+     if query.get('passage_review'):
+         completed = set(query['completed_candidates'])
+-        return [case for case in query['candidate_ids'] if case not in completed]
++        return [case for case in query['candidate_ids'] if case not in completed
++                or query.get('candidate_conclusions', {}).get(case, {}).get('citation_relation') == 'unresolved']
+     return _unresolved(query, *_assessment_state(state))
+ 
+ 
+@@ -163,7 +164,7 @@
+         relation = assessments.get(assessment_id, {}).get('case_relation', 'unknown')
+         relations[relation] = relations.get(relation, 0) + 1
+     read_next = pending_read_next(query)
+-    unresolved = ([case for case in ids if case not in set(query['completed_candidates'])]
++    unresolved = (unresolved_candidates(query, state)
+                   if query.get('passage_review') else _unresolved(query, assessments, active, pending))
+     result = {'query_id': query['query_id'], 'phase': query['phase'], 'issue': query['issue'],
+         'retrieved': len(ids), 'survey_exposed': len(query['survey_exposed']),
+@@ -184,6 +185,10 @@
+             if assessment is not None:
+                 relation = assessment['case_relation']
+                 final_relations[relation] = final_relations.get(relation, 0) + 1
++        citation_rows = [row for row in final.values() if row.get('contract_version') == 'citation_v1']
++        if citation_rows:
++            result['citation_relations'] = {label: sum(row['citation_relation'] == label for row in citation_rows)
++                                            for label in ('cites_B', 'cites_other', 'unresolved')}
+         result.update(completed_candidates=len(final), passage_hits=len(query['hits']),
+                       assessed=len(final),
+                       assessed_by_relation=final_relations,
+--- /dev/null
++++ G:\Git\coliee-case-retrieval\pipeline_v2\experiments\context_manager_v2\citation_contract.py
+@@ -0,0 +1,103 @@
++"""Scoped Task-1 citation claims; no similarity/assessment selector fallback."""
++from copy import deepcopy
++
++from pipeline_v2.agent_harness.contracts import HarnessError, fingerprint
++
++LEGACY = 'legacy_identity_v1'
++VERSION = 'citation_v1'
++CONTRACTS = (LEGACY, VERSION)
++RELATIONS = ('cites_B', 'cites_other', 'unresolved')
++INSTRUCTIONS = (
++    'Determine whether the source targeted by the supplied A reference context is this decision B. '
++    'Search leads and similar rules are not citation findings. Before the final check, choose A refs for '
++    'one logical source target, possibly spanning several excerpts or supra references, and declare '
++    'target_status=bound only when that scope is clear; otherwise use unbound. No case name or reporter '
++    'is required to bind a target. Return cites_B only when that target refers to B itself; cites_other '
++    'only with evidence it is another decision; otherwise unresolved. Compare the source referenced by '
++    'A with B, never A case ID with B case ID. B quoting C does not exclude B if A references B. '
++    'Missing identifiers are not contradictions. Shared parties, judge, topic, rule or paragraph number '
++    'alone do not identify the source. B need not entail A or contain an exact quotation. Use offered '
++    'refs and one short reason. b_refs may be empty when no B content passage is needed. '
++    'A negative is local to this source target, not a claim that all of A never references B. '
++    'Unreceived/unopened B remains pending, not an invented unresolved decision.')
++
++
++def enabled(engine):
++    return getattr(engine, 'decision_contract', LEGACY) == VERSION
++
++
++def final_fields(a_refs, b_identity_refs, b_rule_refs):
++    def refs(values, minimum=0):
++        values = list(dict.fromkeys(values))
++        return {'type': 'array', 'items': {'type': 'string', **({'enum': values} if values else {})},
++                'minItems': minimum, 'maxItems': len(values)}
++    return {'citation_relation': {'type': 'string', 'enum': list(RELATIONS)},
++            'a_refs': refs(a_refs, 1), 'identity_refs': refs(b_identity_refs),
++            'b_refs': refs(b_rule_refs),
++            'reason': {'type': 'string', 'minLength': 4, 'maxLength': 240}}
++
++
++def hypothesis(query, source_hash, records, target_status):
++    if target_status not in ('bound', 'unbound') or not records:
++        raise HarnessError('Citation target needs A evidence and a bound/unbound scope assertion')
++    spans = sorted({tuple(row['span_bytes']) for row in records})
++    scope = {'source_hash': source_hash, 'spans': [list(span) for span in spans]}
++    # A proposal exists even when its target identity/scope is unresolved. New
++    # selected source scope produces a new hypothesis; old decisions stay locked.
++    key = 'citation-target-' + fingerprint([query['query_id'], scope])[:24]
++    return {'hypothesis_id': key, 'revision': fingerprint(scope),
++            'target_status': target_status, 'scope': scope,
++            'origin_need_id': query['need_id'], 'query_id': query['query_id']}
++
++
++def validate(args, packet, query, case, records, delivered, query_case):
++    if set(args) != {'citation_relation', 'a_refs', 'identity_refs', 'b_refs', 'reason'}:
++        raise HarnessError('Citation decision uses only relation, role refs and one reason')
++    relation = args['citation_relation']
++    if relation not in RELATIONS or not isinstance(args['reason'], str) or not 4 <= len(args['reason'].strip()) <= 240:
++        raise HarnessError('Invalid citation relation or reason')
++    if packet.get('contract_version') != VERSION or packet['query_id'] != query['query_id'] or packet['case_id'] != case:
++        raise HarnessError('Citation packet belongs to another contract or pair')
++    target = packet.get('source_hypothesis', {})
++    if not target.get('hypothesis_id') or not args['a_refs']:
++        raise HarnessError('Citation decision needs a scoped A source proposal')
++    if relation != 'unresolved' and (target.get('target_status') != 'bound' or not args['identity_refs']):
++        raise HarnessError('Positive/other citation claims require a bound target and B identity evidence')
++    for key, role, side in (('a_refs', 'a_refs', query_case),
++                            ('identity_refs', 'b_identity_refs', case), ('b_refs', 'b_rule_refs', case)):
++        refs = args[key]
++        if not isinstance(refs, list) or len(set(refs)) != len(refs) or not set(refs) <= set(packet[role]):
++            raise HarnessError('Citation refs must be distinct and belong to the frozen role')
++        for ref in refs:
++            if ref not in records or records[ref]['case_id'] != side or ref not in delivered:
++                raise HarnessError('Citation evidence must be received in the current A/B pair')
++    if case not in query.get('raw_exposed', []):
++        raise HarnessError('Unopened B remains pending')
++    return {**deepcopy(args), **deepcopy(target), 'contract_version': VERSION,
++            'candidate_id': case, 'query_id': query['query_id'], 'need_id': query['need_id'],
++            'identity_packet_id': packet['packet_id'],
++            'decision': 'select' if relation == 'cites_B' else 'not_select',
++            'disposition': relation, 'status': 'final'}
++
++
++def decisions(context):
++    return [row for row in context.get('citation_edges', {}).values()
++            if row.get('contract_version') == VERSION and row.get('status') == 'final']
++
++
++def verify_sources(context, catalog, verify):
++    """Recheck accepted positive provenance without asking the old selector."""
++    refs = {ref for row in decisions(context) if row['citation_relation'] == 'cites_B'
++            for field in ('a_refs', 'identity_refs', 'b_refs') for ref in row[field]}
++    for ref in refs:
++        if ref not in catalog:
++            raise HarnessError('Citation edge has lost its source evidence')
++        verify(catalog[ref])
++
++
++def reduce(context):
++    rows = decisions(context)
++    return {'prediction': sorted({row['candidate_id'] for row in rows
++                                  if row['citation_relation'] == 'cites_B'}),
++            'unresolved_citation_decisions': sum(row['citation_relation'] == 'unresolved' for row in rows),
++            'citation_decisions': len(rows), 'citation_contract': VERSION}

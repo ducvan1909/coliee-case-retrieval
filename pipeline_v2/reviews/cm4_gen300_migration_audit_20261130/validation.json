@@ -1,0 +1,75 @@
+{
+  "actual_account_migration_executed": false,
+  "actual_checkpoint": {
+    "bytes": 533013483,
+    "conventional_seals_verified": 907,
+    "extra": [],
+    "files": 2870,
+    "generation": 300,
+    "mismatches": [],
+    "missing": [],
+    "sha256": "b7db2c39817b0a20aed6b31fe720ac5af50b445061e600a2957cd0901dd52014"
+  },
+  "audit_sha256": "883c74bc8f7fa3e8dd12dd55b6ad4390a506b7fd1867378e37aef45f055cd899",
+  "campaign_floor": {
+    "input_tokens": 2726808,
+    "output_tokens": 56375
+  },
+  "codex_remote_calls": 0,
+  "dispatch_performed": false,
+  "helper_remaining": {
+    "embedding_input_tokens": 259863,
+    "embedding_requests": 7,
+    "reranker_requests": 8,
+    "reranker_reserved_tokens": 66469888
+  },
+  "independent_review": "actualDB/rawschema/refs/cachecounts independentlychecked; finaltranslation code reviewed read-only; no independentfullinventory rerun",
+  "latest_ag_report_sha256": "ad5535f01cdfe58b00c958aa29342831097bf311d5a2d2bdc1eecbff745850ca",
+  "new_provider_calls": 0,
+  "next_instructions": "pipeline_v2\\reviews\\cm4_modal_account_migration_20261130\\AG_NEXT.md",
+  "no_receipt_reconciliation_required": true,
+  "prep_tool_hashes": {
+    "fence_source.py": "b055edb40b444121bc91db060f14f8629fcb23b78b610aca774256f4aa10bf12",
+    "target_runtime.py": "75349cb17ecbeaf72b4f393bac8a8222370ca79a34b1bd24145747132f0c05a4",
+    "test_cutover_prep.py": "0768391b93829ad6f9a7b3e46528675dd33b0ec690dbbbbebf59774f9a7c7517"
+  },
+  "production_modified": false,
+  "remaining_controller": {
+    "actions_before_pending_dispatch": 932,
+    "input_tokens": 9023597,
+    "requests": 931,
+    "total_tokens": 10230142
+  },
+  "script_sha256": "228818aeae796d3a2aa2fd75393ab6ef1cf4b3b16b341871360089a659f66ca1",
+  "snapshot_main_verified": {
+    "all_content_hashed_by_main": true,
+    "bytes": 5054873088,
+    "seconds": 13.4743873,
+    "sha256": "d224fa8c2e9f8e9211a5efb2cf9ae9eb22a6c475563e34f0340543937f9e2ad7",
+    "source_manifest_sha256": "5ac3a7ee7e9d0cf687f34730998389e3a1de08e2488b44329577978578b81987",
+    "verified_receipt_sha256": "fb4fa030b391d6e56ea6586df33112511d080677880c2c85eaf05502618ee3d0"
+  },
+  "source_db_sha256": "b28036033d5f410a416c17b8b07284bcbb2d16464131e5646c502dc19ccb9f08",
+  "source_fence_executed": false,
+  "source_last_action_pending": true,
+  "source_last_request": "3326113e3662912520e94e043ad5218c51a53a07da3b3ae2b100f8176cd3707e",
+  "source_last_request_classification": "accepted_pending_local_action",
+  "status": "PASS_LOCAL_GEN300_AUDIT_AND_ACCOUNT_PREPARATION_NOT_MIGRATED",
+  "target_data_upload_executed": false,
+  "target_login_confirmed": false,
+  "target_runtime_ids": null,
+  "tests": {
+    "audit_branch_and_actual_translation": {
+      "passed": 4,
+      "seconds": 7.271
+    },
+    "cutover_prep": {
+      "passed": 6,
+      "seconds": 0.04
+    },
+    "independent_cutover_prep": {
+      "passed": 6,
+      "seconds": 0.042
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "actual_worker_proof": {
+    "input_tokens": 5462,
+    "path": "pipeline_v2/reviews/cm4_qwen38_case_053591_20261205/actual-worker-proof-de64eae3bb02.json",
+    "provider_calls": 0,
+    "sha256": "33aab2e13ed0b340d4545b78410f8e3ac2b4d26a1d8f97dcada8326c547ca533"
+  },
+  "base_archive": {
+    "bytes": 12428840960,
+    "path": "cache/cm4-modal-bundle-20261129-131326/bundle.tar",
+    "remote_path": "bundles/de64eae3bb02e06dac9b6b58/bundle.tar",
+    "sha256": "902294f4371a0f3c82b12e010992056fe1702ba1743c1af0fa3780dba93fe1a6"
+  },
+  "budgets": {
+    "controller": {
+      "max_actions": 1109,
+      "max_input_tokens": 9426500,
+      "max_output_tokens": 1024,
+      "max_payload_tokens": 8500,
+      "max_requests": 1109,
+      "max_retries": 0,
+      "max_total_tokens": null
+    },
+    "embedding": {
+      "max_input_tokens": 522720,
+      "max_requests": 46
+    },
+    "reranker": {
+      "max_requests": 24,
+      "max_reserved_tokens": 149684224
+    }
+  },
+  "controller_model": "Qwen/Qwen3.8-27B-FP8",
+  "deploy_calls": 0,
+  "file_count": 46511,
+  "gold_in_bundle": false,
+  "initial_upload_bytes": 12464950117,
+  "manifest_sha256": "de64eae3bb02e06dac9b6b58609162d25b268715d5f0ba063f6e18884750ab44",
+  "overlay_bytes": 16762880,
+  "provider_calls": 0,
+  "query_case": "053591.txt",
+  "retrieval_policy": "retrieval_query_plus_attributed_source_v3",
+  "run": "cpu-qwen38-053591-current-20261205-01",
+  "shortlist": {
+    "kind": "passage_top_then_case_dedup",
+    "rerank_pool_limit": 50,
+    "rerank_query": "locked_source",
+    "review_hit_limit": 10
+  },
+  "source_context_policy": "writer_source_v1",
+  "source_pins": 229,
+  "status": "PASS_LOCAL_PACKAGE_SCOPE",
+  "survey_options": {
+    "survey_boundary_policy": "sentence_v1",
+    "survey_completion_policy": "model_controlled_v1",
+    "survey_max_primary_windows": 2,
+    "survey_pack_mode": "multi_span_v1",
+    "survey_priority_group_size": 3,
+    "survey_read_order": "mechanical_need_observe_v1"
+  }
+}

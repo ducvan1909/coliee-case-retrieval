@@ -22,7 +22,7 @@ resume hay sửa run lịch sử đã dừng `payload_token_cap`.
 
 Tái dựng request kế tiếp từ ledger, không gọi model/embedding/retrieval và không
 ghi vào run nguồn; tùy chọn cuối đọc một passage lead hiện có bằng source reader
-local, rồi dựng tiếp payload A/B bằng hành động model giả lập:
+local, rồi dựng tiếp payload query case / candidate case bằng hành động model giả lập:
 
 ```powershell
 $replay = 'cache/m6-payload-replay-' + (Get-Date -Format 'yyyyMMdd-HHmmssfff')
@@ -120,7 +120,7 @@ Get-Content "$probe/trace.jsonl" -Tail 30 -Wait
 & .venv/Scripts/python.exe -m pipeline_v2.experiments.uncapped_probe.runner status --run-dir $probe
 ```
 
-Log gồm: mở index/nguồn; chuẩn bị lượt model; raw A refs/spans và map đang offer;
+Log gồm: mở index/nguồn; chuẩn bị lượt model; raw query case refs/spans và map đang offer;
 request/response controller với action thực sự; action pipeline và kết quả;
 query thực gửi; stage embedding; dense exact; candidate IDs, raw coverage,
 assessment counts; usage và latency. Heartbeat mỗi 10 giây chỉ cho biết client

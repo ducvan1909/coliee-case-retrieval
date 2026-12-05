@@ -1,0 +1,39 @@
+{
+  "status": "READY_FOR_AG_GUARDED_RELOCATION_RETRY",
+  "campaign": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-completion\\85841b920603b513edb7f58d.json",
+  "campaign_sha256": "b37ea9f4e6b9abfde89548f5e13f67feef9dee7330c81ddb55432c2e48b11396",
+  "argv": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "-m",
+    "pipeline_v2.experiments.cm4_modal_runtime.handoff",
+    "completion",
+    "run",
+    "--plan",
+    "cache\\cm4-completion\\85841b920603b513edb7f58d.json"
+  ],
+  "bundle_id": "acaddd3b2bd5a1c548d6b97a",
+  "manifest_sha256": "acaddd3b2bd5a1c548d6b97a95f171d8bf55c933854e6a3ce37ca3a61149f375",
+  "order": [
+    "retrieval-compare-retry",
+    "fresh-case"
+  ],
+  "code_pins": 251,
+  "active_sources": 164,
+  "exact_package_relocated_T1_T3_tests": {
+    "run": 4,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 55.91546129999915
+  },
+  "retry_gate_tests": 6,
+  "old_package_and_admission_unchanged": true,
+  "failed_owner_and_grant_action": "retain unchanged; recheck terminal/no-provider-state before successor",
+  "old_call": "fc-01M8XJKDFC5MWYQFFX14Q09SMQ",
+  "retry_call_submitted": false,
+  "deployed_by_codex": false,
+  "new_provider_calls_by_codex": 0,
+  "remote_operations_by_codex": 0,
+  "linux_runtime_validation": "pending AG execution; local copied-root regression passed",
+  "independent_review": "initial relocation probes passed; final independent reviewer usage-limited, Main ran package/retry gates"
+}

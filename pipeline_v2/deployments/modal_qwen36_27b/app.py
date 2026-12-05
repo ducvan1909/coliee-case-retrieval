@@ -1,6 +1,8 @@
 """Private, text-only Qwen generation for a bounded Modal canary."""
 
 import json
+from hashlib import sha256
+from importlib.metadata import version
 from pathlib import Path
 from time import perf_counter
 
@@ -17,6 +19,7 @@ VLLM_IMAGE = (
 # 8,500 input tokens plus up to 1,024 output tokens, with headroom.
 MAX_CONTEXT_TOKENS = 12288
 MAX_OUTPUT_TOKENS = 1024
+STRUCTURED_OUTPUTS_CONFIG = {"backend": "xgrammar", "disable_any_whitespace": True}
 HF_HOME = "/models/huggingface"
 
 app = modal.App(APP_NAME)
@@ -64,6 +67,9 @@ class Qwen:
         if __version__ != VLLM_VERSION:
             raise RuntimeError("Unexpected vLLM version")
         self.vllm_version = __version__
+        self.xgrammar_version = version("xgrammar")
+        self.deployment_source_sha256 = sha256(Path(__file__).read_bytes()).hexdigest()
+        self.structured_outputs_config = dict(STRUCTURED_OUTPUTS_CONFIG)
         self.gpu = torch.cuda.get_device_name(0)
         if torch.cuda.device_count() != 1 or "L40S" not in self.gpu.upper():
             raise RuntimeError("Expected one NVIDIA L40S")
@@ -88,8 +94,15 @@ class Qwen:
             max_num_seqs=1,
             gpu_memory_utilization=0.90,
             enforce_eager=True,
-            structured_outputs_config={"backend": "xgrammar"},
+            structured_outputs_config=self.structured_outputs_config,
         )
+        effective = self.engine.llm_engine.vllm_config.structured_outputs_config
+        if effective.backend != "xgrammar" or effective.disable_any_whitespace is not True:
+            raise RuntimeError("Effective structured-output policy differs from compact JSON policy")
+        self.structured_outputs_config = {
+            "backend": effective.backend,
+            "disable_any_whitespace": effective.disable_any_whitespace,
+        }
         self.startup_seconds = perf_counter() - started
         print(f"Engine ready on {self.gpu} in {self.startup_seconds:.2f} seconds", flush=True)
 
@@ -131,4 +144,9 @@ class Qwen:
             "gpu": self.gpu,
             "latency_seconds": perf_counter() - started,
             "startup_seconds": self.startup_seconds,
+            "structured_outputs_policy": {
+                "config": dict(self.structured_outputs_config),
+                "xgrammar_version": self.xgrammar_version,
+                "deployment_source_sha256": self.deployment_source_sha256,
+            },
         }

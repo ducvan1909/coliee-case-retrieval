@@ -1,5 +1,6 @@
 """Offline one-query retrieval evaluation. Freeze before reading evaluator gold."""
 import argparse
+from copy import deepcopy
 from contextlib import closing
 from hashlib import sha256
 import json
@@ -47,6 +48,15 @@ def _journal(run_dir):
         return [json.loads(row[0]) for row in db.execute('SELECT body FROM events ORDER BY id')]
 
 
+def _survey_metadata(state):
+    """Report committed survey scope, never infer full coverage from terminality."""
+    summary = (state.final or {}).get('source_survey')
+    if not isinstance(summary, dict) or summary.get('policy') != 'model_controlled_v1':
+        return {}
+    return {'source_survey': deepcopy(summary),
+            'source_survey_scope_is_model_recall_guarantee': False}
+
+
 def freeze(run_dir):
     """Hash terminal evidence without opening labels; failures remain eligible."""
     run_dir, controller = _layout(run_dir)
@@ -71,6 +81,7 @@ def freeze(run_dir):
             'controller_dir': str(controller),
             'query_id': state.config['identity']['query_id'], 'hashes': hashes,
             'stop_reason': state.snapshot()['stop_reason'], 'diagnostics': diagnostics,
+            **_survey_metadata(state),
             'unexecuted_returned_action': state.pending_action,
             'gold_read': False, 'model_calls_this_tool': 0}
 
@@ -293,6 +304,7 @@ def score(root, run_dir, frozen):
             'query_id': frozen['query_id'], 'query_denominator': 1, 'gold_denominator': len(gold),
             'gold': sorted(gold), 'labels_sha256': sha256(labels_bytes).hexdigest(),
             'freeze_sha256': sha256(encode(frozen)).hexdigest(), 'stop_reason': snap['stop_reason'],
+            **_survey_metadata(state),
             'controller_usage': snap['usage'], 'embedding_usage': usage,
             'reranker_usage': reranker_usage,
             'channels': {key: _metric(cases, gold, complete=complete) for key, cases in channel_union.items()},

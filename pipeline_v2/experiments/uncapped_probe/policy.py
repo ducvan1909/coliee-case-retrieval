@@ -16,7 +16,7 @@ from pipeline_v2.m6_live import INSTRUCTIONS as BASE_INSTRUCTIONS
 VERSION = 'experimental-rt4-proposition-compact-prompt-v4'
 PROPOSITION_MAX_CHARS = 240
 QUERY_GUIDANCE = (
-    'Ground each issue query in one specific proposition in the visible raw A. '
+    'Ground each issue query in one specific proposition in the visible raw query case text. '
     'Retain distinctive legal terms or wording that help identify the source. '
     'Avoid broad topic-only queries and combining independent source needs. '
     'Omit facts that do not help identify the source, but retain distinctive useful facts. '
@@ -98,7 +98,7 @@ def catalog(body, *, compact_prompt=True):
             items = field.get('items', {})
             if 'enum' in items and set(items['enum']) <= current:
                 items.pop('enum')
-                items['choices_from'] = 'current_payload_source_refs; chosen A/B pair only'
+                items['choices_from'] = 'current_payload_source_refs; selected query case / candidate case pair only'
     return prompt_tools, schema, citations, pairs
 
 

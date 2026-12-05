@@ -1,0 +1,107 @@
+{
+  "status": "READ_ONLY_CONTINUATION_ACTUAL_AUDIT_PASS",
+  "new_codex_provider_calls": 0,
+  "request_id": "8b1fd27f74dbd6d3def69144640492d799e8841fc0578998fca73fc85176cba5",
+  "call_id": "fc-01M8H1YQ4CBT63GHE4GS40SWH0",
+  "fresh_cost": {
+    "input_tokens": 6717,
+    "latency_ms": 89102.01503999997,
+    "output_tokens": 1024
+  },
+  "fresh_components": {
+    "controller": {
+      "actions": 0,
+      "admitted_input_tokens": 6717,
+      "charged_input_tokens": 6717,
+      "charged_output_tokens": 1024,
+      "observed_tool_elapsed_ms": 0.0,
+      "observed_transport_elapsed_ms": 242327.53339999914,
+      "repeated_source_refs": 0,
+      "reported_input_tokens": 6717,
+      "reported_output_tokens": 1024,
+      "reported_provider_latency_ms": 89102.01503999997,
+      "requests": 1,
+      "retries": 0,
+      "tool_calls": 0,
+      "unknown_input_token_requests": 0,
+      "unknown_output_token_requests": 0,
+      "unknown_provider_latency_requests": 0,
+      "unknown_receipts": 0,
+      "unknown_tool_elapsed_calls": 0,
+      "unknown_transport_elapsed_requests": 0
+    },
+    "embedding": {
+      "embedding_reservations": 0,
+      "input_tokens": 0,
+      "known_input_tokens": 0,
+      "known_model_requests": 0,
+      "ledger_links": [],
+      "model_requests": 0,
+      "observed_search_seconds": 0.0,
+      "provider_attempts": [],
+      "recorded_provider_attempts": 0,
+      "reported_client_rpc_seconds": 0.0,
+      "reserved_input_tokens": 0,
+      "search_budget_stops": 0,
+      "search_failures": 0,
+      "search_operations": 0,
+      "search_receipts": [],
+      "unknown_receipt_attempts": 0,
+      "unknown_search_operations": 0,
+      "unknown_token_attempts": 0
+    },
+    "reranker": {
+      "admitted": 0,
+      "budget": {
+        "max_requests": 8,
+        "max_reserved_tokens": 19660800
+      },
+      "budget_reserved_requests": 0,
+      "budget_reserved_tokens": 0,
+      "completed": 0,
+      "failed": 0,
+      "known_input_tokens": 0,
+      "known_output_tokens": 0,
+      "known_padded_input_tokens": 0,
+      "observed_elapsed_seconds": 0.0,
+      "unaccounted_admissions": 0,
+      "unknown_reservations": 0
+    }
+  },
+  "aggregate": {
+    "controller_requests": 138,
+    "embedding_requests": 2,
+    "reranker_requests": 1,
+    "input_tokens": 772711,
+    "output_tokens": 28609,
+    "component_latency_ms": 3895728.0255299974,
+    "remaining_controller_requests": 62,
+    "remaining_embedding_requests": 14,
+    "remaining_reranker_requests": 7
+  },
+  "raw_text_sha256": "f1e9e2cf0fbcb514b6469f676753cca63c8fb43e1dee5a84c5a19f27036d6fc8",
+  "text_characters": 3022,
+  "prefix_characters": 463,
+  "whitespace_tail_characters": 2559,
+  "whitespace_tail_counts": {
+    "\n": 1706,
+    " ": 853
+  },
+  "parse_error": {
+    "message": "Expecting ',' delimiter",
+    "pos": 3022,
+    "line": 1707,
+    "column": 1
+  },
+  "counterfactual_one_closing_brace_schema_valid": true,
+  "counterfactual_is_not_a_recovered_action": true,
+  "truncated_action_executed": false,
+  "native_actions_preserved": 64,
+  "decisions_preserved": 5,
+  "survey_bytes_preserved": 21403,
+  "remaining_search_needs": 28,
+  "remaining_candidates": 4,
+  "historical_p3c3_and_probe_unchanged": true,
+  "namespace_unchanged": true,
+  "limits": "Observed whitespace suffix while root JSON remains unclosed; decoder/XGrammar implementation root cause not independently reproduced. No semantic adjudication."
+}

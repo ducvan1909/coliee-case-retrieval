@@ -154,7 +154,7 @@ def validate_assessments(args, state, action_id):
             if not set(refs) <= current:
                 raise HarnessError("Assessment references must be present as raw text in the current payload")
             if i < 2 and any(state.catalog[ref]["case_id"] != (query_id, candidate)[i] for ref in refs):
-                raise HarnessError("Assessment A/B references belong to another case")
+                raise HarnessError("Assessment query case/candidate case references belong to another case")
             row[name] = sorted(refs)
         for name in ("speaker_status", "container_id", "quoted_marker"):
             if name in raw and raw[name] is not None and not isinstance(raw[name], str):
@@ -164,7 +164,7 @@ def validate_assessments(args, state, action_id):
                 string_list(raw[name], name)
         refs = row["a_context_refs"]
         if revised_needs.setdefault(need, refs) != refs:
-            raise HarnessError("Conflicting A context for one source need")
+            raise HarnessError("Conflicting query case context for one source need")
         pairs.add(pair)
         row["assessment_id"] = fingerprint([action_id, need, candidate])
         old_id = state.active_assessments.get(pair)

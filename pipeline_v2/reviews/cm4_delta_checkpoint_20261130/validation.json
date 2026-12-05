@@ -1,0 +1,186 @@
+{
+  "status": "PASS_LOCAL_DELTA_IMPLEMENTATION_STORAGE_REPLAY_AND_BENCHMARK_CPU_CLOUD_GATE_PENDING",
+  "main_tests": {
+    "short_suite": {
+      "passed": true,
+      "count": 62,
+      "seconds": 2.328,
+      "breakdown": {
+        "delta_registry_effect": 19,
+        "IPC": 1,
+        "CPU_rehearsal": 3,
+        "launch_service": 7,
+        "runtime": 14,
+        "checkpoint_diagnostics": 12,
+        "controller_budget": 6
+      }
+    },
+    "actual_gen88_worker_delta_restore": {
+      "passed": true,
+      "count": 1,
+      "seconds": 185.866,
+      "provider_calls": 0,
+      "socket_connect_forbidden": true,
+      "scope": "Import1696+abort1697; dryprepare/newadmit427;10caches;oldunknown/reserve;exactrestoredusage/rawstate;firstnewstorebackup_once/later0/fullscan1"
+    },
+    "failed_attempts_not_counted_as_pass": [
+      "Sparse dependency hash mismatch from direct writer edits; restored exact pinned sources and added opt-in wrappers.",
+      "Earlier worker run failed when app.py was edited while code-binding test was active; frozen rerun passed.",
+      "Initial NPZ test in sandbox Temp had OS rename denial; rerun in authorized workspace cache passed."
+    ]
+  },
+  "independent_final_review": {
+    "completed": false,
+    "status": "UNAVAILABLE",
+    "reviewer": "usage limit after writer-map audit",
+    "implementer": "network permission revoked before code delivery",
+    "model_fallback": false,
+    "prior_review_incorporated": [
+      "M3 Cache SQLite UPDATE fallback +NPZ/JSON registration",
+      "Embedding append store",
+      "Sequential cloudwave;heartbeattelemetryseparate"
+    ]
+  },
+  "benchmark": {
+    "status": "PASS_REAL_EVENT_PREFIX_STORAGE_PARITY_AND_LOCAL_CHECKPOINT_BENCHMARK",
+    "sha256": "5e66dbf79c928e68a322ad685dcfd5a3b65ca0753f294efbccd26685dda74e7f",
+    "source_events": 1696,
+    "positions": [
+      {
+        "position": "beginning",
+        "base_DB_bytes": 2957312,
+        "full_median_seconds": 0.05736089999845717,
+        "delta_median_seconds": 0.015038300000014715,
+        "delta_new_blob_bytes": [
+          182752,
+          110,
+          109
+        ],
+        "delta_sqlite_backup_bytes": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "position": "middle",
+        "base_DB_bytes": 121638912,
+        "full_median_seconds": 1.2903706000070088,
+        "delta_median_seconds": 0.03938070000731386,
+        "delta_new_blob_bytes": [
+          1167012,
+          110,
+          109
+        ],
+        "delta_sqlite_backup_bytes": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "position": "end",
+        "base_DB_bytes": 346763264,
+        "full_median_seconds": 4.130178999999771,
+        "delta_median_seconds": 0.044771100001526065,
+        "delta_new_blob_bytes": [
+          1716604,
+          110,
+          109
+        ],
+        "delta_sqlite_backup_bytes": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "limits": "3barriers/position, small fixture markers, local disk/no-op commit; no cloud/p95/billing/GPUutilization claim."
+  },
+  "correctness": {
+    "V1_source_unchanged": true,
+    "source_DB_sha256": "3715a3745a4314bc8aaf3d9277fe3861f6ccd5fd6b46f3eb2e9f35b3ef677676",
+    "raw_event_bytes_restored": true,
+    "full_incremental_1696_usage_final_prefix_prediction_parity": true,
+    "unknown_budget_exposure_old_grants_preserved": true,
+    "all3_effect_barriers_retained": true,
+    "consistent_cut_registry_lock_and_ACK_required": true,
+    "commit_failure_poisoned_no_auto_retry": true,
+    "parent_reference_not_per_barrier_backup": true,
+    "M3_fallback_snapshot_only_when_dirty": true,
+    "logs_separate_terminal_export_best_effort": true,
+    "automatic_compaction_retention": false,
+    "automatic_solver_resume_after_all_preemption": false,
+    "writer_scope": "Single owner, registered correctness writers; external bypass writers unsupported.",
+    "new_append_store_initial_full_backup_once": true,
+    "V2_restore_validates_full_chain_and_blobs_no_rewind": true
+  },
+  "checks": {
+    "AST": "PASS",
+    "whitespace": "PASS",
+    "final_prepared_plan_artifact_code_binding": "PASS",
+    "sparse_implementation_binding": "PASS",
+    "paid_helper_legacy_binding": "PASS"
+  },
+  "prepared": {
+    "bundle_id": "4e15f7e2d0ef8ef173244632",
+    "manifest_sha256": "4e15f7e2d0ef8ef1732446322178d9e4381f14e1ff02cb752fcbc924e804a5bb",
+    "code_files": 203,
+    "plan": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-delta-run-20261130-final",
+    "upload_files": 29,
+    "upload_bytes": 44605713,
+    "overlay_bytes": 645120,
+    "base_archive_upload_bytes": 0,
+    "snapshot_upload_bytes": 0,
+    "CPU_gate_run": "cpu-delta-rehearsal-20261130-01",
+    "solver_successor_run": "cpu-delta-20261130-01",
+    "inference_currently_authorized_for_AG": false,
+    "controller_remaining": 903,
+    "embedding_remaining": 7,
+    "reranker_remaining": 8,
+    "cache_ready": 10,
+    "cache_blocked": 1,
+    "admission_or_upload_started": false,
+    "old_plans_c80_bfb922": "preserved obsolete; no overwrite"
+  },
+  "codex_remote_calls": 0,
+  "codex_deploys": 0,
+  "codex_new_model_calls": 0,
+  "source_mutated": false,
+  "cloud_CPU_persist_restore_tested": false,
+  "cross_container_kill_recovery_tested": false,
+  "semantic_gold_evaluation": false,
+  "production_sha256": {
+    "pipeline_v2/checkpoint_tracking.py": "185adb7640843bfbdea15277becde3514e3261bddea4d8bb23528f50086ef144",
+    "pipeline_v2/deployments/modal_cm4_runtime/delta_checkpoints.py": "1780607601752472051ef2b54b00cfbd80572f9ac620d8b40f69c4e1f8de92b6",
+    "pipeline_v2/deployments/modal_cm4_runtime/delta_rehearsal_service.py": "7f8ec86a9f9090a4cc6ae07aa83d88804772ff0fef51048e7ac9a872f1460708",
+    "pipeline_v2/deployments/modal_cm4_runtime/pre_effect_service.py": "7468f6cb5a669b3592ba43dc1a88fed2b051db89e820a0f76eb5b8c995f25004",
+    "pipeline_v2/deployments/modal_cm4_runtime/app.py": "10f71315f7a7d02293f737948d5c159178418c56f3334b10b676871ea1aeef51",
+    "pipeline_v2/experiments/cm4_modal_runtime/worker.py": "6c30be9023d055bb589c29eba88e3c265c31a4dac72eaac97b664681fcb47456",
+    "pipeline_v2/experiments/cm4_modal_runtime/runtime.py": "57468f70abb79ece3059dec0604c01216cd592fd7b1016ea56dbbf0d8e341c8d",
+    "pipeline_v2/experiments/cm4_modal_runtime/pre_effect.py": "378523689759ab1a098852276ccf854d572b8f0efcf900de99acd2e5dd3d9722",
+    "pipeline_v2/experiments/cm4_modal_runtime/bundle.py": "11a8d378041546c6167e41acc51edad6780e0e73e227ab30e78b7818aa421768",
+    "pipeline_v2/agent_harness/ledger.py": "a684cba68ee6fc69deae359db96d1ad76afd706f1d9e5190783b51535d93bbe3",
+    "pipeline_v2/experiments/context_manager_v1/core.py": "02d237b4a2e865bdcfa551535b7b1147d167b6cab159b94d674440de786f1aff",
+    "pipeline_v2/experiments/cm4_citation_p3/raw_capture.py": "b2c75a9741fdbcad1c80e03992d88d6f3d516b91485fdf9b5cf9a664b980a5bf"
+  },
+  "test_sha256": {
+    "pipeline_v2/experiments/cm4_modal_runtime/tests/test_delta_checkpoints.py": "6e54629fc53a92b6d8a495d6beff20931e50d967c5551afb4cf5f661a3dc880b",
+    "pipeline_v2/experiments/cm4_modal_runtime/tests/test_delta_ipc.py": "12eb7e2fb8dfd440d6e2c9d0e9dd8793571d5a3fa05a17fec1eb2a66f43b6bea",
+    "pipeline_v2/experiments/cm4_modal_runtime/tests/test_delta_rehearsal.py": "0f063416ee34524155774e9fbedce9c59ae3b225b84b7e61e069bfe9126824de",
+    "pipeline_v2/experiments/cm4_modal_runtime/tests/test_delta_worker.py": "b05aa4f73bd223013761c80c5d0cf82d4190232816bc0d233713cb441954fd8b",
+    "pipeline_v2/experiments/cm4_modal_runtime/tests/test_pre_effect.py": "41608e32cde377384ee97c2f235e9ed981761ec7e4e71cc7a54962654fb580db",
+    "pipeline_v2/experiments/cm4_modal_runtime/tests/test_pre_effect_launch.py": "10b3fb689de504f8eda4f04094e1e907f708fe498eacfa2650619203154438ad"
+  },
+  "review_sha256": {
+    "AG_RUN.md": "8d4ed0e2712d334f364269a5c6d88388f667116f7638095dd08c3908e8cd1824",
+    "benchmark.json": "5e66dbf79c928e68a322ad685dcfd5a3b65ca0753f294efbccd26685dda74e7f",
+    "benchmark.py": "cdbdb7d60b6a9333e527741e36852f1c512ca9a498f355a8c0a30a88f1e79089",
+    "REPORT.md": "0e21188d7ea86cf8f4d4580e12d92a7ca8d6e730f28201a652ff3f3e60a20330",
+    "run.py": "100d1059f64cb5a00f9640fcc60ced2df8e1df8c453a9fc2f1beb454018bfef2"
+  },
+  "plan_artifact_sha256": {
+    "launch.json": "51c95f1ff66b2925026216b4e86bbd3e8e8b291fe04d7df9d84853c26a72a6b5",
+    "plan.json": "44bac3f428b0479a323f3bb8eee0d10c55a21b3cae28f0e79450262e8d7779d7"
+  }
+}

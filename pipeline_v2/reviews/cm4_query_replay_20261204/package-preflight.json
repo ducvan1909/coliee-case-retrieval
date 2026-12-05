@@ -1,0 +1,319 @@
+{
+  "status": "PASS_QUERY_REPLAY_ACTUAL_PREFIX",
+  "provider_calls": 0,
+  "usage": {
+    "requests": 29,
+    "retries": 0,
+    "actions": 29,
+    "tool_calls": 0,
+    "observed_transport_elapsed_ms": 801241.0544259998,
+    "reported_provider_latency_ms": 552048.2336270001,
+    "observed_tool_elapsed_ms": 0,
+    "unknown_transport_elapsed_requests": 0,
+    "unknown_provider_latency_requests": 0,
+    "unknown_tool_elapsed_calls": 0,
+    "admitted_input_tokens": 191302,
+    "reported_input_tokens": 191302,
+    "reported_output_tokens": 4962,
+    "unknown_input_token_requests": 0,
+    "unknown_output_token_requests": 0,
+    "charged_input_tokens": 191302,
+    "charged_output_tokens": 4962,
+    "unknown_receipts": 0,
+    "repeated_source_refs": 20
+  },
+  "seed": {
+    "imported_event_count": 117,
+    "replay_import_event_seq": 118,
+    "source_run_id": "cpu-fresh-053591-query-token448-20261204-01",
+    "controller_baseline": {
+      "requests": 29,
+      "retries": 0,
+      "actions": 29,
+      "tool_calls": 0,
+      "observed_transport_elapsed_ms": 801241.0544259998,
+      "reported_provider_latency_ms": 552048.2336270001,
+      "observed_tool_elapsed_ms": 0,
+      "unknown_transport_elapsed_requests": 0,
+      "unknown_provider_latency_requests": 0,
+      "unknown_tool_elapsed_calls": 0,
+      "admitted_input_tokens": 191302,
+      "reported_input_tokens": 191302,
+      "reported_output_tokens": 4962,
+      "unknown_input_token_requests": 0,
+      "unknown_output_token_requests": 0,
+      "charged_input_tokens": 191302,
+      "charged_output_tokens": 4962,
+      "unknown_receipts": 0,
+      "repeated_source_refs": 20
+    },
+    "generated_queries": 21,
+    "source_choice_sha256": "2d5b250304a56fcd900f63c37ec438914bd593848e36f1dcec8b2651805f208c",
+    "old_cache_imported": false,
+    "old_review_imported": false
+  },
+  "cache": {
+    "components": {
+      "embedding": {
+        "physical_requests": 0,
+        "logical_items": 0,
+        "reserved_input_tokens": 0,
+        "reserved_pair_tokens": 0,
+        "known_input_tokens": 0,
+        "known_output_tokens": 0,
+        "unknown_calls": 0,
+        "invalid_calls": 0,
+        "unknown_input_calls": 0,
+        "unknown_output_calls": 0,
+        "unknown_provider_time_calls": 0,
+        "completed": 0,
+        "provider_seconds": 0.0
+      },
+      "reranker": {
+        "physical_requests": 0,
+        "logical_items": 0,
+        "reserved_input_tokens": 0,
+        "reserved_pair_tokens": 0,
+        "known_input_tokens": 0,
+        "known_output_tokens": 0,
+        "unknown_calls": 0,
+        "invalid_calls": 0,
+        "unknown_input_calls": 0,
+        "unknown_output_calls": 0,
+        "unknown_provider_time_calls": 0,
+        "completed": 0,
+        "provider_seconds": 0.0
+      }
+    },
+    "ready_items": 0,
+    "current_missing_items": 21,
+    "blocked_items": 0,
+    "blocked_refs": [],
+    "known_input_tokens": 0,
+    "known_output_tokens": 0,
+    "remote_provider_seconds": 0.0,
+    "unknown": {
+      "input": false,
+      "output": false,
+      "provider_time": false
+    },
+    "cache_reads": 0,
+    "reconciliation": [],
+    "ownership": "New helper admissions charged once globally; legacy helpers already in campaign; cache reads charge zero.",
+    "retrieval_policy": "retrieval_query_plus_attributed_source_v3"
+  },
+  "input_tokens": 2453,
+  "query_generation": {
+    "physical_requests": 21,
+    "known_input_tokens": 18356,
+    "known_output_tokens": 441,
+    "known_provider_seconds": 2.1,
+    "unknown_input_calls": 0,
+    "unknown_output_calls": 0,
+    "unknown_latency_calls": 0,
+    "unknown_calls": 0,
+    "invalid_calls": 0,
+    "rows": [
+      {
+        "request_id": "06769a836bcc127de97833f44b965c8dd576a7d7e7d12ce31ebcd03871fcbdf8",
+        "status": "success",
+        "input_tokens": 806,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "275425e6d2d987ee7ca9c55184bc11d4e6403c0ce0ff939eb31d6a11199cba9a",
+        "status": "success",
+        "input_tokens": 1010,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "28d40723b331c6b0aa4f18d48e87b13bdfabdff8bcd4f303968c45a59b13597f",
+        "status": "success",
+        "input_tokens": 1021,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "3290f99d63f6a1d7a3b5f95744378d6033febb46ff9a358a1d4bc9e5bf3cf9c2",
+        "status": "success",
+        "input_tokens": 796,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "33c78a95ed0fd288b3a72a2b6cda2df4549aef29285d5105ec1f7e867ca51a23",
+        "status": "success",
+        "input_tokens": 992,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "3497769d8737a98dd26ea1022c496f63a979b15bb8ff27faea69cb2d8191c519",
+        "status": "success",
+        "input_tokens": 748,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "42daa2ff285610ac766f057a40d86ba18bea18eaab84736b1fbd97ad0f0cd7b2",
+        "status": "success",
+        "input_tokens": 759,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "46cc8cb349d8381218cc1946c73a0b9690d6456b40aec3412d1c17f24391a16a",
+        "status": "success",
+        "input_tokens": 994,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "510178de9964a42fc92c382b4d2980d0656812b17b19a7e15211c54342a0cb13",
+        "status": "success",
+        "input_tokens": 951,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "67560e87774d3bd0df69dc285da38ff02551cb8e31e4e84cc29d3a08b79dc7ca",
+        "status": "success",
+        "input_tokens": 993,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "68d6bb005681fb136dd4b7d77c0c136a22273a68aad681eca0b680f522c292ca",
+        "status": "success",
+        "input_tokens": 953,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "6acf90079dbdab0465a3333c8c5b77c163d1a28180a759aa809a8e19f2e7261e",
+        "status": "success",
+        "input_tokens": 758,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "6ca5c68f6792ebc5ea930ea3c77688fcb3c94739155ac60daf09833d553ad8ba",
+        "status": "success",
+        "input_tokens": 745,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "6e07fe5d511d215ef65e8be619c39d16b39aaf68fb7b960fad3509df5d9e383b",
+        "status": "success",
+        "input_tokens": 1030,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "746147862f740e8bed2738d7c8728055e9115e65a1e68886b2ae8e9a5143298f",
+        "status": "success",
+        "input_tokens": 1070,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "89d1713f693827f37c45bec9d7472dfb230de856745f14b6124c8553accfca14",
+        "status": "success",
+        "input_tokens": 722,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "a3e15bbe105f85a509c44375f2ae770f70182d7d97f5d910fb8ce898ae4f7ba3",
+        "status": "success",
+        "input_tokens": 670,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "b94901b490c57addcd4695762243aae23f2e173283cae1298ebfa2eb05a3764f",
+        "status": "success",
+        "input_tokens": 884,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "be219a5db4eeb2f4d1a0c5fd70ec24a7ed219007437a1eb628b09738e968b53d",
+        "status": "success",
+        "input_tokens": 803,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "ccc6753e1ff9d16b4b73e01acc5acd2f5b7464fbd15736593a565754f7e31123",
+        "status": "success",
+        "input_tokens": 666,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      },
+      {
+        "request_id": "ed0e5b6c65c4085388cf99cd7eb727c5a4b76c7ac2409a6d643c3f5346da553a",
+        "status": "success",
+        "input_tokens": 985,
+        "output_tokens": 21,
+        "latency_seconds": 0.1,
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  "fresh_case_restart": false,
+  "inherited_parent_state": true,
+  "old_cache_live_consumer_enabled": false,
+  "exact_manifest_sha256": "a51256cc2af1a8e469cc3663e1df2e435418bf3ca4b898d9c0110ef4d9ff6da1",
+  "bundle_id": "a51256cc2af1a8e469cc3663",
+  "synthetic_generation_calls": 21,
+  "paid_provider_calls": 0,
+  "network_calls": 0,
+  "generation_packet_input_tokens": [
+    806,
+    1070,
+    745,
+    758,
+    953,
+    796,
+    951,
+    1030,
+    985,
+    992,
+    884,
+    1010,
+    748,
+    803,
+    670,
+    1021,
+    722,
+    759,
+    993,
+    994,
+    666
+  ],
+  "fixture": "Actual source117/choices54, synthetic21rawqueryreceipts; realworker/Engine/tokenizer; no qualityclaim"
+}

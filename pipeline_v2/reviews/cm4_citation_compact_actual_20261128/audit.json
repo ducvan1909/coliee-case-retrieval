@@ -1,0 +1,76 @@
+{
+  "status": "PASS_ACTUAL_COMPACT_CANARY_ONE_CALL",
+  "new_codex_provider_calls": 0,
+  "request_id": "46c3b8176627178fb56e541fa0768a4507b9e03f46fd61dab81f22759b7d93d7",
+  "call_id": "fc-01M8H683YDAANVV7GZ81K1BEWY",
+  "actual_policy": {
+    "config": {
+      "backend": "xgrammar",
+      "disable_any_whitespace": true
+    },
+    "xgrammar_version": "0.1.33",
+    "deployment_source_sha256": "f75ce64a5c39a58660b0bcb8c64fc59f405a6a40207120a78efe09d9c22b887e"
+  },
+  "input_tokens": 6717,
+  "output_tokens": 166,
+  "output_cap": 1024,
+  "finish_reason": "stop",
+  "schema_valid": true,
+  "raw_utf8_bytes": 450,
+  "raw_text_sha256": "192ad31e9eec4d28684b88ce3cebd0744ff1d48691b77ba15e7f311c264c6897",
+  "raw_provider_result_sha256": "900e9350cb1136b068b370dc1928624895ae38ff6e3aeaed126ec08881d175f3",
+  "newlines_in_text": 0,
+  "trailing_whitespace": 0,
+  "default_compact_json_matches": true,
+  "reason_characters": 240,
+  "diagnostic_action": {
+    "action": "conclude_candidate",
+    "args": {
+      "a_refs": [
+        "r117ded6e3c"
+      ],
+      "b_refs": [
+        "rfd6c4e19ca",
+        "r9517293968"
+      ],
+      "citation_relation": "cites_other",
+      "identity_refs": [
+        "rfd6c4e19ca",
+        "r9517293968"
+      ],
+      "reason": "A cites Justice Michel Shore at paragraph 22. B is authored by Justice Shore (rfd6c4e19ca) and contains the matching text at paragraph 22 (r9517293968). However, B's paragraph 22 explicitly attributes the quoted principle to a Federal Court"
+    }
+  },
+  "action_dispatched": false,
+  "provider_latency_ms": 25663.589167999988,
+  "observed_transport_elapsed_ms": 295301.6224000021,
+  "startup_seconds": 143.96058188400002,
+  "aggregate": {
+    "known_controller_requests_with_usage": 139,
+    "unknown_controller_submissions": 1,
+    "charged_controller_slots": 140,
+    "known_embedding_requests": 2,
+    "known_reranker_requests": 1,
+    "known_cost_floor": {
+      "input_tokens": 779428,
+      "output_tokens": 28775,
+      "component_latency_ms": 3921391.6146979975
+    },
+    "unknown_cost": {
+      "input_tokens": true,
+      "output_tokens": true,
+      "latency_ms": true
+    },
+    "unknown_call_reserved_input": 6717,
+    "unknown_call_reserved_output": 1024,
+    "remaining_controller_requests": 60,
+    "remaining_embedding_requests": 14,
+    "remaining_reranker_requests": 7
+  },
+  "cjson1_cancel_api_acknowledged": true,
+  "cjson1_terminal_cancellation_confirmed": false,
+  "cjson1_model_cost_unknown": true,
+  "namespace_unchanged_during_audit": true,
+  "histories_unchanged": true,
+  "limits": "One actual compact policy canary only. No promise of all future completions, no semantic/gold/e2e acceptance; old cancelled-call usage remains unknown."
+}

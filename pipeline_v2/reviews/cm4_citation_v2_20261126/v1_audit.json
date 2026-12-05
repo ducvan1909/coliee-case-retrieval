@@ -1,0 +1,70 @@
+{
+  "status": "PROTOCOL_PASS_NATIVE_HELD_FOR_SEMANTIC_REVIEW",
+  "completed_calls": 74,
+  "unique_call_ids": 74,
+  "new_provider_calls_by_this_audit": 0,
+  "canonical_edges_written": 0,
+  "arms": {
+    "legacy_frozen": {
+      "calls": 37,
+      "labels": {
+        "insufficient_evidence": 16,
+        "same_decision": 10,
+        "different_decision": 11
+      },
+      "input_tokens": 74710,
+      "output_tokens": 8481,
+      "provider_latency_ms": 843965.4852430002
+    },
+    "citation_v1": {
+      "calls": 37,
+      "labels": {
+        "cites_B": 24,
+        "unresolved": 2,
+        "cites_other": 11
+      },
+      "input_tokens": 83516,
+      "output_tokens": 6160,
+      "provider_latency_ms": 620346.7467180004
+    }
+  },
+  "transitions": [
+    {
+      "legacy": "insufficient_evidence",
+      "citation_v1": "cites_B",
+      "count": 9
+    },
+    {
+      "legacy": "same_decision",
+      "citation_v1": "cites_B",
+      "count": 10
+    },
+    {
+      "legacy": "insufficient_evidence",
+      "citation_v1": "unresolved",
+      "count": 2
+    },
+    {
+      "legacy": "different_decision",
+      "citation_v1": "cites_B",
+      "count": 5
+    },
+    {
+      "legacy": "different_decision",
+      "citation_v1": "cites_other",
+      "count": 6
+    },
+    {
+      "legacy": "insufficient_evidence",
+      "citation_v1": "cites_other",
+      "count": 5
+    }
+  ],
+  "adjudicated_binary_controls": {
+    "unique_cases": 5,
+    "citation_v1_negative_controls_pass": 5,
+    "adjudicated_positive_controls": 0,
+    "remaining_cases": 32
+  },
+  "limits": "Selection-rate shift is not an FP metric. Reasons contain observed factual/attribution errors; binary labels remain null where annotation is disputed. Prompt causality is unproven."
+}

@@ -86,15 +86,15 @@ def catalog(body):
     if paragraphs and (hybrid_remaining is None or all(hybrid_remaining.values())):
         add('search_cases_by_issue', {'issue': dict(ISSUE_SCHEMA),
                                       'a_paragraph_ref': choice(paragraphs)},
-            'Find candidate cases for a legal issue grounded in the current raw A excerpts.',
-            'Use a full or partial paragraph currently shown as raw A. Partial coverage is enough to search; read more context when needed. Use find_citation_matches for an observed citation.',
+            'Find candidate cases for a legal issue grounded in the current raw query case excerpts.',
+            'Use a full or partial paragraph currently shown as raw query case. Partial coverage is enough to search; read more context when needed. Use find_citation_matches for an observed citation.',
             'Ranked leads and previews, not evidence. Host fixes channels and limits.',
             ['Choose an a_paragraph_ref from m6.a_paragraphs and ground the issue in its visible raw span. A partial ref does not mean the whole paragraph was read.',
              'Wrong: t, a single word, or an invented case ID.'])
     citation_rows = citations(body)
     if citation_rows:
         add('find_citation_matches', {'citation_ref': choice(citation_rows)},
-            'Find textual matches for one exact citation observed in current A.',
+            'Find textual matches for one exact citation observed in current query case.',
             'Choose a host-issued citation ref; never supply citation text or source offsets.',
             'Observed matches with spans and coverage; identity remains unverified.',
             ['Good: choose the ref for 2012 SCC 12.', 'Wrong: use a whole paragraph ref as a citation ref.'])
@@ -116,27 +116,27 @@ def catalog(body):
             'Raw source and surrounding context with provenance.', ['Use read_case_passages for a new focus.'])
     if readable:
         add('read_case_passages', {'candidate_ref': choice(readable), 'focus': text(minimum=4)},
-            'Read raw B passages about the chosen legal issue.',
+            'Read raw candidate case passages about the chosen legal issue.',
             ('Choose a candidate and a new legal phrase of at least two words for within-case search.'
              if state.get('explicit_leads') else
-             'Choose a known candidate and a short legal phrase of at least two words. Host opens a passage lead directly when available; otherwise searches within B.'),
+             'Choose a known candidate and a short legal phrase of at least two words. Host opens a passage lead directly when available; otherwise searches within candidate case.'),
             'Full parent and source-order neighbors under the M3 page cap, with provenance and pending coverage.',
             ['Good: choose a candidate ref and focus on whether the court adopted the quoted test.',
              'Wrong: supply a case ID, retrieval channel, top_k or arbitrary open handle.'])
     if state.get('query_maps'):
         add('expand_query_map', {'map_ref': choice(state['query_maps'])},
-            'Expand a structural map of A, or return to its parent/root.',
+            'Expand a structural map of query case, or return to its parent/root.',
             'Choose a current map option to inspect smaller regions or navigate back. Map snippets are previews only.',
             'A bounded structural map; no raw evidence is delivered by this action.',
             ['Read raw at any level with read_query_passages; reaching a leaf is not required.'])
     if state['query_targets']:
         hierarchical = 'query_navigation' in state
         add('read_query_passages', {'query_ref': choice(state['query_targets'])},
-            'Read raw query A at the current region or a child, at any tree level.' if hierarchical else
-            'Read another observed region of query A or another map page.',
-            'Use when A context is missing; query previews are navigation only.',
-            'Raw A text with bounded continuation; use expand_query_map for maps.' if hierarchical else
-            'Raw A text or the next bounded navigation page.', ['Choose a ref listed in query_targets.'])
+            'Read raw query case at the current region or a child, at any tree level.' if hierarchical else
+            'Read another observed region of query case or another map page.',
+            'Use when query case context is missing; query previews are navigation only.',
+            'Raw query case text with bounded continuation; use expand_query_map for maps.' if hierarchical else
+            'Raw query case text or the next bounded navigation page.', ['Choose a ref listed in query_targets.'])
     if state['expansions']:
         add('read_more_context', {'context_ref': choice(state['expansions'])},
             'Continue a pending page or open an observed neighboring/attribution region.',
@@ -145,9 +145,9 @@ def catalog(body):
     reloads = state['reloads']
     if reloads:
         add('reload_evidence', {'evidence_ref': choice(reloads)},
-            'Bring previously delivered raw A/B excerpts back into the next payload.',
+            'Bring previously delivered raw query case/candidate case excerpts back into the next payload.',
             'Use before assessing when relevant raw text is absent now. Reloading still costs tokens.',
-            'Queued raw excerpts, not an assessment.', ['Choose one evidence_ref for a known A/B pair.'])
+            'Queued raw excerpts, not an assessment.', ['Choose one evidence_ref for a known query case/candidate case pair.'])
     pairs = {}
     for candidate_ref, candidate in candidates.items():
         b_refs = [ref for ref, row in current.items() if row['case_id'] == candidate['case_id']]
@@ -167,10 +167,10 @@ def catalog(body):
         fields = {'pair_ref': choice(pairs), 'case_relation': choice(CASE_RELATIONS),
                   'passage_location': choice(PASSAGE_LOCATIONS), 'reason': text(240)}
         add('assess_case_link', fields,
-            'Assess whether A cites or relies on B using the current raw excerpts.',
-            'Both sides must be in this payload. Similarity alone does not establish A-to-B use.',
+            'Assess whether query case cites or relies on candidate case using the current raw excerpts.',
+            'Both sides must be in this payload. Similarity alone does not establish use of the candidate case by the query case.',
             'M4-validated assessment. Optional speaker uses the discriminated role/type schema; known attribution needs current speaker/quote/container refs. Counterevidence cites current refs; missing_evidence lists concrete context to read next. Unknown remains valid.',
-            ['Judge relation separately from pinpoint location.', 'Do not infer A-to-B merely because both quote C.'])
+            ['Judge relation separately from pinpoint location.', 'Do not infer reliance merely because both cases quote a third case.'])
         review_pairs = {key: row for key, row in pairs.items() if row['candidate_id'] in state['review_candidates']}
         if review_pairs and state['review_count'] < state['max_reviews']:
             add('review_conflicting_link', {**fields, 'pair_ref': choice(review_pairs), 'finding': text(240)},

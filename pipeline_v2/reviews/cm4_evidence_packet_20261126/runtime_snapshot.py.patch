@@ -1,0 +1,66 @@
+--- before/runtime_snapshot.py
++++ after/runtime_snapshot.py
+@@ -85,6 +85,10 @@
+         self.receipts = {}
+         self.queries = {}
+         self.delivered = {}
++        # Exact byte union, including whitespace. Unlike guard coverage, this
++        # projection supports logical read obligations and never grows merely
++        # because an already received span was shown again.
++        self.received_coverage = {}
+         self.needs = {}
+         self.result_needs = {}
+         self.successful_search_actions = []
+@@ -236,6 +240,9 @@
+         if kind == 'run_created':
+             self.observations.append(event['initial_result']['observation'])
+         elif kind == 'request_admitted':
++            if event.get('cm_review_packet_reset'):
++                from .evidence_packet import thaw
++                thaw(self.context, event['cm_review_packet_reset'])
+             self.requests[event['request_id']] = event
+             if 'cm_query_navigation' in event:
+                 page = event['cm_query_navigation']
+@@ -264,7 +271,9 @@
+                     nav['previews'].update(row['region_ref'] for row in (page['current'], *page['children']))
+                 for row in admission['excerpts']:
+                     if row['ref'] in admission['current_payload_source_refs']:
+-                        self.delivered.setdefault((row['case_id'], row['source_hash']), []).append(row['span_bytes'])
++                        key = row['case_id'], row['source_hash']
++                        self.delivered.setdefault(key, []).append(row['span_bytes'])
++                        self._add_received_span(key, row['span_bytes'])
+                 query = self.queries.get(admission.get('cm_search_query_id'))
+                 if query is not None:
+                     previous_exposure = (query['survey_exposed'], query['raw_exposed'])
+@@ -383,6 +392,31 @@
+                 merged.append([left, right])
+         groups[key] = merged
+ 
++    def _add_received_span(self, key, span):
++        left, right = span
++        prior = self.received_coverage.get(key, [])
++        # Repeated visible anchors/headers are the common case. Avoid sorting
++        # or allocating a replacement list when there is no new coverage.
++        for a, b in prior:
++            if a <= left and right <= b:
++                return
++            if a > right:
++                break
++        merged, inserted = [], False
++        for a, b in prior:
++            if b < left:
++                merged.append([a, b])
++            elif right < a:
++                if not inserted:
++                    merged.append([left, right])
++                    inserted = True
++                merged.append([a, b])
++            else:
++                left, right = min(left, a), max(right, b)
++        if not inserted:
++            merged.append([left, right])
++        self.received_coverage[key] = merged
++
+     def _index_guard(self, event):
+         """Accumulate immutable source coverage; receipts alone establish delivery."""
+         kind = event['kind']

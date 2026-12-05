@@ -1,0 +1,25 @@
+{
+  "role": "tester_advanced",
+  "scope": "provider pins, external allowance binding, sealed predecessor proof, host and restart",
+  "affected_checkpoint_target": {
+    "tests": 1,
+    "passed": 1,
+    "elapsed_seconds": 27.541
+  },
+  "host_actual_predecessor": {
+    "tests": 7,
+    "passed": 7,
+    "elapsed_seconds": 0.339
+  },
+  "external_budget_tamper_negatives": 5,
+  "predecessor_state_mutation_negatives": 8,
+  "terminal_reentry": "same call/input after owner release accepted; foreign call rejected; later owner and old grants unchanged",
+  "open_confirmed_P1_P2": 0,
+  "provider_calls": 0,
+  "network_calls": 0,
+  "remote_mutations": 0,
+  "limitations": [
+    "Offline validation does not establish semantic quality or actual Linux provider execution.",
+    "Previous combined 16-test invocation had 15 passes and one stale fixture error; affected test subsequently passed."
+  ]
+}

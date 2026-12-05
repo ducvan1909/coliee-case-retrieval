@@ -40,9 +40,9 @@ def _header_identifiers(records):
 
 
 def witnessed_identity(row):
-    """Accept a citation in A matched to an identifier observed in B's header.
+    """Accept a citation in query case matched to an identifier observed in candidate case's header.
 
-    A shared citation in the bodies of A and B cannot pass. Parallel identifiers
+    A shared citation in the bodies of query case and candidate case cannot pass. Parallel identifiers
     qualify when both are observable in the same candidate header, without
     guessing aliases from reporter numbers.
     """
@@ -61,7 +61,7 @@ def witnessed_identity(row):
         text = record["text"]
         body = _BODY.search(text) if start == 0 else None
         # For a prefix excerpt, require a witnessed boundary before treating any
-        # identifier as body evidence. A citation in the query header is self-ID.
+        # identifier as body evidence. query case citation in the query header is self-ID.
         if start == 0 and body is None:
             continue
         for match in _CITATION.finditer(text, body.start() if body else 0):

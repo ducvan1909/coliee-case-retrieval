@@ -1,0 +1,97 @@
+{
+  "status": "PASS_LOCAL_SDK_PIPE_CAPTURE_AND_REAL_MANAGED_LOOP_FAKE_RPC_REMOTE_PENDING",
+  "main_tests": {
+    "count": 41,
+    "seconds": 0.386,
+    "passed": true,
+    "realSDK_process_reader_fakeRPC": 14,
+    "probe": 21,
+    "historicalClick": 2,
+    "audit": 4
+  },
+  "real_managed_loop_smoke": {
+    "status": "PASS_OUTSIDE_SANDBOX",
+    "exit_code": 0,
+    "client_router": "fake_no_remote_or_credentials",
+    "raw_stdout": "PASS_REAL_MODAL_MANAGED_LOOP_AND_PIPE_FAKE_ROUTER_ZERO_REMOTE_CALLS",
+    "sandbox_attempt": "startup timeout8s; child terminated; not counted PASS"
+  },
+  "independent_final_review": {
+    "status": "UNAVAILABLE_USAGE_LIMIT",
+    "completed": false,
+    "replacement_model_used": false,
+    "prior_advice": "SDKprinting race, swallowed exit and swallowed PIPE timeout reviewed independently before implementation"
+  },
+  "checks": {
+    "AST": "PASS",
+    "whitespace": "PASS",
+    "bounded_capture_bytes": {
+      "stdout": 200000,
+      "stderr": 64000
+    }
+  },
+  "old_attempts": {
+    "cm4-gen88-cpu-source-probe-20261130": {
+      "wall_seconds_AG_reported": 48.567,
+      "billing_known": false,
+      "min0_restored": true,
+      "quiescence": true,
+      "function_inputs_submitted": 0,
+      "model_calls_submitted": 0,
+      "source_attested": false,
+      "receipt_sha256": {
+        "admission.json": "eb39fd501bc5c8e1b64d934a2bdcd41241ae58020674f9adf88123f5df9b66f6",
+        "cleanup.json": "b35712682d3534cd41e4a6af0c96c0c2deb6aea4f6e45a89a16b77cbb1f5c477",
+        "cpu-task-info.json": "9576ba4b10a3d4b761593391d832efeb8bfaa065d2a052e0e49fe50257efb90b",
+        "failure.json": "85c8ce39d65fb574f1bdc0ac42e3d43cff7820b8f940bb987dc032d874e77ce3",
+        "metadata-after.json": "38eb4f21ee9ee4a6906c64d95b43b7dadc0818d2254771ba7b1867c4c5784ef0",
+        "metadata-before.json": "27c7dc1783ef9b977c6fe114cbdacc64785f015e02825080c51f4f48502b1148"
+      }
+    },
+    "cm4-gen88-cpu-source-probe-20261130-cli2": {
+      "wall_seconds_AG_reported": 46.609,
+      "billing_known": false,
+      "min0_restored": true,
+      "quiescence": true,
+      "function_inputs_submitted": 0,
+      "model_calls_submitted": 0,
+      "source_attested": false,
+      "receipt_sha256": {
+        "admission.json": "eb39fd501bc5c8e1b64d934a2bdcd41241ae58020674f9adf88123f5df9b66f6",
+        "cleanup.json": "b35712682d3534cd41e4a6af0c96c0c2deb6aea4f6e45a89a16b77cbb1f5c477",
+        "cpu-task-info.json": "9d5ed193fb5697a69fdbed0872dbe061aae4959c81c1a607d932968647279e67",
+        "failure.json": "1eddbcdf453057ef60a7e364909b0729b28a25882015afe6957a24ecc9c9dfce",
+        "metadata-after.json": "38eb4f21ee9ee4a6906c64d95b43b7dadc0818d2254771ba7b1867c4c5784ef0",
+        "metadata-before.json": "27c7dc1783ef9b977c6fe114cbdacc64785f015e02825080c51f4f48502b1148"
+      }
+    }
+  },
+  "old_attempt_wall_sum_seconds": 95.176,
+  "actual_cli2_empty_stdout_root_cause_known": false,
+  "new_output": "cache/cm4-gen88-cpu-source-probe-20261130-sdk3",
+  "new_output_exists": false,
+  "production_files_modified": [],
+  "model_prompt_budget_guard_oldreceipts_changed": false,
+  "codex_remote_calls": 0,
+  "codex_new_model_calls": 0,
+  "cloud_probe_tested": false,
+  "resend_reconciliation_recovery_authorized": false,
+  "semantic_gold_evaluated": false,
+  "code_sha256": {
+    "pipeline_v2/reviews/cm4_gen88_state_audit_20261130/cpu_source_probe.py": "6beba16b4042111c7850e0fe12a6a76ecf589b095d864e1bde9174597627cd32",
+    "pipeline_v2/reviews/cm4_gen88_state_audit_20261130/test_sdk_exec_streams.py": "14f3d25a16c30e124211df47e8a8595dc820f5085797604b66a936bcd7f6d848",
+    "pipeline_v2/reviews/cm4_gen88_state_audit_20261130/test_cpu_source_probe.py": "7528a6d6027479ab1c2d0b84bc23745aa0fa57b7f7b76e30ee8de557be67b1d3",
+    "pipeline_v2/reviews/cm4_gen88_state_audit_20261130/test_container_exec_parser.py": "b4ca0e4c9e9dca95cc09aef650befaee4d3ea87eb2aedccbf6a83f03680ba356",
+    "pipeline_v2/reviews/cm4_gen88_probe_sdk_capture_20261130/managed_loop_smoke.py": "c440989304d67525db6e705f42737780481ac42735bca16ae65ac70c4ef0993f"
+  },
+  "SDK_source_sha256": {
+    ".venv\\Lib\\site-packages\\modal\\cli\\container.py": "5077a824548c6255eebc4d240316deed2af2adbfeffd3af42a94c5f55a72db76",
+    ".venv\\Lib\\site-packages\\modal\\container_process.py": "832ec3c21e2462d2a3fbd278447328c0315fe467786df2b53d5f18db7969065f",
+    ".venv\\Lib\\site-packages\\modal\\io_streams.py": "ddf8616fb48327af69554bbd2773e230b05e3c3f5ba622313cdd39482cdff051",
+    ".venv\\Lib\\site-packages\\modal\\_utils\\task_command_router_client.py": "7a11fb3795d95ccf506b3706213585a04b70e4e966760666a8470202ca3820d9"
+  },
+  "review_sha256": {
+    "AG_RUN.md": "0fb10d8611498203a821128952e7da3a73381f276502a21339b2f470a9684fe9",
+    "REPORT.md": "640d8bf15228181340f8800a8362d20d5688d31f7778247efff5c1c6b8922447"
+  }
+}

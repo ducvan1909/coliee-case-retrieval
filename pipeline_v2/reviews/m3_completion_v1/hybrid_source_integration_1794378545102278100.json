@@ -1,0 +1,12 @@
+{
+  "status": "FAIL",
+  "model_requests": 0,
+  "opened_cases": [],
+  "hybrid_session_open_seconds": 32.029949699997815,
+  "borrowed_source_tools_open_seconds": 0.2575462000022526,
+  "error_type": "HTTPError",
+  "error": "500 Server Error: Internal Server Error for url: http://127.0.0.1:6333/collections/coliee_m3_full_ef2f4d6950a5b9fd/points/query?timeout=120",
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\n  File \"G:\\Git\\coliee-case-retrieval\\pipeline_v2\\full_search\\hybrid.py\", line 389, in search_cached\n    return self._search(query, query_case, limit, passage_id)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"G:\\Git\\coliee-case-retrieval\\pipeline_v2\\sparse_bm25\\index.py\", line 475, in _search\n    result = super()._search(query, query_case, limit, passage_id)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"G:\\Git\\coliee-case-retrieval\\pipeline_v2\\full_search\\hybrid.py\", line 361, in _search\n    channels['dense_passage'], coverage['dense_passage'], dense_timings = self._dense(vector, query_case)\n                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"G:\\Git\\coliee-case-retrieval\\pipeline_v2\\full_search\\hybrid.py\", line 252, in _dense\n    response = self.db._request('POST', self.db.path + f'/points/query?timeout={SERVER_TIMEOUT_SECONDS}', {\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"G:\\Git\\coliee-case-retrieval\\pipeline_v2\\retrieval\\qdrant.py\", line 32, in _request\n    response.raise_for_status()\n  File \"G:\\Git\\coliee-case-retrieval\\.venv\\Lib\\site-packages\\requests\\models.py\", line 1028, in raise_for_status\n    raise HTTPError(http_error_msg, response=self)\nrequests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: http://127.0.0.1:6333/collections/coliee_m3_full_ef2f4d6950a5b9fd/points/query?timeout=120\n",
+  "elapsed_seconds": 156.47944829999687,
+  "finished_utc": "2026-11-11T06:29:05.102278+00:00"
+}

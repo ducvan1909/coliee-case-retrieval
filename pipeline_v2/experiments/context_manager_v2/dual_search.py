@@ -32,6 +32,13 @@ class DualSearch:
         self.pool_limit = pool_limit
 
     def __call__(self, action, execute_branch, raw_reader):
+        prepared = self.prepare(action, execute_branch, raw_reader)
+        with measure('reranker_client'):
+            scores = list(self.rerank(prepared['query'], prepared['documents'])) if prepared['passages'] else []
+        return self.finish(prepared, scores)
+
+    def prepare(self, action, execute_branch, raw_reader):
+        """Prepare canonical ordered reranker inputs without invoking the reranker."""
         args = action['args']
         need = args['_m6_need']
         anchor = need['a_anchor']
@@ -53,21 +60,43 @@ class DualSearch:
             if (not isinstance(expected,str) or args['text'] != expected
                     or sha256(expected.encode('utf-8')).hexdigest() != need.get('source_query_sha256')):
                 raise HarnessError('Source-bound retrieval text differs from its locked query')
-            citations=[]
+            from .source_gate import query_text,QUERY_CONTRACT
+            supports=[]
             for support in need.get('a_supports',[]):
                 if support['source_hash'] != source['source_hash'] or support['case_id'] != query_case:
                     raise HarnessError('Source-bound support belongs to another source')
                 text = _source_text(query_raw,support['span_bytes'])
                 if text != support['text']:
                     raise HarnessError('Source-bound support text differs from canonical source')
-                if support['role'] in ('citation', 'group_member') and text not in query:
-                    citations.append(text)
-            if expected != '\n'.join([query,*dict.fromkeys(citations)]):
+                supports.append(support)
+            canonical={'proposition':{'text':query},'a_supports':supports}
+            if need.get('source_query_contract') is not None:
+                canonical['source_query_contract']=need['source_query_contract']
+            if expected != query_text(canonical):
                 raise HarnessError('Source-bound query is not the canonical proposition and scoped citation')
-            branches=(('source',expected),)
+            from pipeline_v2.experiments.cm4_modal_runtime.retrieval_policy import need_branches
+            branches=need_branches(need,expected)
             rerank_query = expected
         else:
             branches=(('issue',args['text']),('verbatim',query))
+        return self._prepare_branches(action,execute_branch,raw_reader,branches=branches,rerank_query=rerank_query)
+
+    def _prepare_branches(self,action,execute_branch,raw_reader,*,branches,rerank_query):
+        """Mechanical shared fusion/passages kernel; caller validates branch provenance.
+
+        Production entry remains prepare(), which validates canonical source and
+        accepted policy before reaching this method. Offline matched experiments
+        can validate their own sealed generation receipts without inventing a
+        production policy or duplicating the ranking implementation.
+        """
+        args=action['args'];need=args['_m6_need'];anchor=need['a_anchor']
+        query_case=need['a_sources'][0]['case_id']
+        query=_source_text(raw_reader(query_case),anchor['span_bytes'])
+        branches=tuple(branches)
+        if (not branches or len({name for name,_ in branches})!=len(branches)
+                or any(not isinstance(text,str) or not text.strip() for _,text in branches)):
+            raise HarnessError('Mechanical branch inputs must be distinct named nonempty queries')
+        rankings={};branch_records={}
         for name, text in branches:
             if name == 'verbatim' and text == args['text']:
                 branch_records[name] = {'reused_branch': 'issue'}
@@ -121,8 +150,23 @@ class DualSearch:
                 passages.append(row)
                 documents.append(text)
 
-        with measure('reranker_client'):
-            scores = list(self.rerank(rerank_query, documents)) if passages else []
+        prepared = {'version':'cm4-dual-prepared-v1', 'query':rerank_query, 'documents':documents,
+            'passages':passages, 'need':deepcopy(need), 'query_case':query_case,
+            'branch_records':branch_records, 'case_order':case_order, 'case_scores':case_scores,
+            'missing':missing, 'review_limit':self.review_limit, 'pool_limit':self.pool_limit}
+        prepared['binding'] = fingerprint(prepared)
+        return prepared
+
+    def finish(self, prepared, scores):
+        """Apply scores to an immutable preparation, preserving the original ranking policy."""
+        prepared = deepcopy(prepared)
+        binding = prepared.pop('binding', None)
+        if (binding != fingerprint(prepared) or prepared.get('version') != 'cm4-dual-prepared-v1'
+                or prepared['review_limit'] != self.review_limit or prepared['pool_limit'] != self.pool_limit):
+            raise HarnessError('CM4 reranker preparation binding changed')
+        passages=prepared['passages'];need=prepared['need'];query_case=prepared['query_case']
+        branch_records=prepared['branch_records'];case_order=prepared['case_order']
+        case_scores=prepared['case_scores'];missing=prepared['missing'];scores=list(scores)
         if (len(scores) != len(passages) or any(type(score) not in (float, int)
                                                 or not isfinite(score) for score in scores)):
             raise HarnessError('CM4 reranker returned invalid scores')

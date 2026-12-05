@@ -1,0 +1,77 @@
+{
+  "status": "PASS_LOCAL_ACCEPTANCE",
+  "unique_tests": 70,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "test_groups": [
+    {
+      "modules": [
+        "test_worker_restart",
+        "test_query_replay_service",
+        "test_delta_checkpoints"
+      ],
+      "tests": 44,
+      "status": "PASS",
+      "seconds": 40.17,
+      "runner": "Main"
+    },
+    {
+      "modules": [
+        "test_handoff_operator",
+        "test_worker_restart_edges"
+      ],
+      "tests": 12,
+      "status": "PASS",
+      "seconds": 0.338,
+      "runner": "Main"
+    },
+    {
+      "modules": [
+        "test_query_replay_checkpoints"
+      ],
+      "tests": 5,
+      "status": "PASS",
+      "seconds": 29.125,
+      "runner": "implementer; independent tester_advanced also verified all5"
+    },
+    {
+      "modules": [
+        "test_query_replay_retry"
+      ],
+      "tests": 9,
+      "status": "PASS",
+      "seconds": 2.576,
+      "runner": "tester"
+    }
+  ],
+  "test_command_prefix": ".venv/Scripts/python.exe -B -m unittest pipeline_v2.experiments.cm4_modal_runtime.tests.",
+  "exact_package_preflight": {
+    "path": "package-preflight.json",
+    "sha256": "1c7724280a57bcc2a3f5f75163ad2c91c483fe226ef772e9c8af74ad7e1dbd2a"
+  },
+  "decoder_validation": {
+    "path": "decoder-validation.json",
+    "sha256": "126b8471f6b81f8470cb004e62699264d110282fb8367e73d704fc16991e44aa"
+  },
+  "remote_preflight": {
+    "status": "PASS_REMOTE_PREFLIGHT",
+    "run_id": "cpu-query-replay-cpfix-053591-20261204-01",
+    "workspace": "vanmmm400",
+    "environment": "main",
+    "remote_mutations": 0,
+    "model_calls": 0,
+    "checked_at_utc": "2026-12-04 08:46:41 UTC"
+  },
+  "preserved_historical_files": 146,
+  "paid_provider_calls": 0,
+  "deploys": 0,
+  "remote_writes": 0,
+  "test_setup_failures": [
+    "Tester initial missing offline predecessor_inspector was corrected; terminated before inference."
+  ],
+  "limits": [
+    "Synthetic provider receipts test mechanics only; actual query and retrieval quality require AG inference.",
+    "Old failed replay CPU usage is unknown; AG elapsed wall time was153.07s."
+  ]
+}

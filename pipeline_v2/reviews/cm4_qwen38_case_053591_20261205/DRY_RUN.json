@@ -1,0 +1,65 @@
+{
+  "status": "PASS_DRY_RUN",
+  "exit_code": 0,
+  "argv": [
+    "G:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pipeline_v2.reviews.cm4_qwen38_case_053591_20261205.run_ag",
+    "--dry-run"
+  ],
+  "result": {
+    "mode": "DRY_RUN",
+    "run_id": "cpu-qwen38-053591-current-20261205-01",
+    "query_id": "053591.txt",
+    "configured_version": "cm4-configured-fresh-v2",
+    "provider_calls": 0,
+    "deploy": {
+      "mode": "DRY_RUN",
+      "argv": [
+        "G:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "modal",
+        "deploy",
+        "-m",
+        "pipeline_v2.deployments.modal_cm4_runtime.app"
+      ],
+      "roles": [
+        "cpu"
+      ],
+      "model_calls": 0
+    },
+    "upload_bytes": 12464950117,
+    "budgets": {
+      "controller": {
+        "max_actions": 1109,
+        "max_input_tokens": 9426500,
+        "max_output_tokens": 1024,
+        "max_payload_tokens": 8500,
+        "max_requests": 1109,
+        "max_retries": 0,
+        "max_total_tokens": null
+      },
+      "embedding": {
+        "max_input_tokens": 522720,
+        "max_requests": 46
+      },
+      "reranker": {
+        "max_requests": 24,
+        "max_reserved_tokens": 149684224
+      }
+    },
+    "fresh_from_before_survey": true,
+    "steps": [
+      "verify idle owner",
+      "deploy CPU only",
+      "bind actual targets",
+      "verify/upload exact bytes",
+      "submit once",
+      "collect same call"
+    ]
+  },
+  "provider_calls": 0,
+  "deploy_calls": 0
+}

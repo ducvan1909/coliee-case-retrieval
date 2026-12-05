@@ -1,6 +1,72 @@
+> Trạng thái cuối03/12/2026: [kế hoạch hợp nhất hiện hành](CM4_CONSOLIDATION_20261203.md), [code/localgates và lệnhAG](../../reviews/cm4_completion_20261203/REPORT.md). P1/P5/P6 đã hoàn thiện; T1/T3 thực thi bằng sealedcampaign. Các mục bên dưới ghi lịch sử tại thời điểm viết.
+
 # Kế hoạch: KB cấu trúc, truy hồi hybrid và agent truy nguồn citation
 
-Cập nhật kế hoạch 24/11/2026: [CM4 — model quyết định hoàn thành khảo sát A, map thu hẹp và lưu trung thực độ phủ](CM4_SOURCE_BOUND_SEARCH_IDENTITY.md#56-model-quyết-định-hoàn-thành-khảo-sát-và-map-thu-hẹp). Giữ gom nhu cầu trước retrieval; bỏ yêu cầu khảo sát hết A/giải quyết mọi unresolved trước tìm. Đây là thiết kế chờ triển khai, không phải thay đổi runtime đã nghiệm thu.
+## Kế hoạch tập trung cấu hình — 04/12/2026
+
+**Đã triển khai code/local**, theo yêu cầu chưa bàn giao AG: [REPORT](../../reviews/config_env_implementation_20261204/REPORT.md), [hướng dẫn](../../configuration/README.md). Trạng thái PLAN_ONLY của mục kế hoạch phía dưới là mốc trước triển khai; model3.8 migration không tự coi là hoàn tất.
+
+[Account, model và runtime configuration](CONFIGURATION_CENTRALIZATION_20261204.md): một loader/profile cho run mới, `.env` chọn auth/config, target/model/policy được resolve rồi seal; xử lý account/function pins, override512→1024 và app/storage/Qdrant phân tán. Phối hợp full-controller migration3.8, giữ legacy receipts/grants và encoding/index hiện hành. **PLAN_ONLY**, chưa sửa runtime/.env hoặc chạy deploy/inference.
+
+## Kế hoạch chuyển toàn bộ controller — 04/12/2026
+
+[Chuyển toàn bộ controller Qwen3.6 → Qwen3.8-27B-FP8](CM4_QWEN38_IDENTITY_ROLE_MIGRATION_20261204.md): user chốt full migration, thay split-role trước; mọi phase và helper controller mới dùng3.8. Giữ embedding/reranker;3.6 baseline/rollback riêng. Codex code/local/package, AG deploy/smoke/E1mọinhóm/E2fullagent; có token/receipt/recovery/quota/cost/acceptance. **PLAN_ONLY**, chưa triển khai/deploy/inference; không thay execution cũ.
+
+## Hiện hành — decoder và P10 đã triển khai local, 04/12/2026
+
+[REPORT mới](../../reviews/cm4_decoder_p10_20261204/REPORT.md): freshv6/source-bound-v5/policyv3, query schema tương thích XGrammar0.1.33 và pipeline một chiều. Đã kiểm actual Engine/worker/tokenizer/decoderCPU; finalvalidation/READY ở báo cáo. Chưa deploy/inference bản mới. Các trạng thái “P10 chỉ kế hoạch/P8 chưa triển khai” bên dưới là lịch sử trước mốc này; ưu tiên [CM4_CURRENT](../CM4_CURRENT.md).
+
+## Quyết định một chiều — 04/12/2026
+
+[P10 trong kế hoạch hợp nhất](CM4_CONSOLIDATION_20261203.md#p10--pipeline-một-chiều-bỏ-resume_source_survey-chốt-04122026-chưa-triển-khai): bỏ `resume_source_survey`; hoàn thiện nguồn trước closure, sau đó chỉ retrieval/review → kết thúc. Giữ đọc evidence và recovery worker. **Đã triển khai local cùng decoderfix trong freshv6; chưa deploy/inference.**
+
+## Kế hoạch mới — 04/12/2026
+
+[CM4 — attribution trong source query và retrieval_query thay reason](CM4_SOURCE_ATTRIBUTION_RETRIEVAL_QUERY_20261204.md): đổi schema/prompt trong cùng lượt survey, không thêm bước model; canonical source/provenance/cache/versioning, kiểm local và đối chứng riêng/kết hợp. **Chưa triển khai hoặc chạy inference.** Kế hoạch này mở rộng P8 và thay yêu cầu giữ reason branch của kế hoạch hợp nhất cho luồng mới.
+
+## Đang thực hiện — 03/12/2026
+
+[CM4 — hợp nhất quyết định vào pipeline](CM4_CONSOLIDATION_20261203.md) là kế hoạch tích hợp hiện hành. Đọc [CM4_CURRENT](../CM4_CURRENT.md) trước khi chọn operator. Các plan/report cũ bên dưới là lịch sử hoặc phạm vi experiment riêng; không tự áp tất cả vào paid checkpoint hoặc chạy lại AG_RUN cũ. Gói hợp nhất đã prepare local; xem kết quả triển khai ở đầu trang.
+
+01/12/2026 — Bresume đãtriểnkhaitheoyêucầu user: [AG_RUN cólệnhthật](../../reviews/cm4_survey_b_resume_20261201/AG_RUN.md),bundle982e108606aa4f65c34ffdb7/216pins,cache/sbr2/5uploads20.582.393byte/new1096requests.177testsPASS2skips+actualBprefixrealEnginegatev2/13manifestsDeltaRestore0provider. Dùngcontractv2portableSQLite,sbr1bkhôngchạy;Codexchỉread-onlysourceRPC,chưaCPUdeploy/upload/submit/model.
+
+01/12/2026 — [Plan AG khôi phục Arm B từ reply request13](CM4_SURVEY_B_RESUME_20261201.md): kiểm lại38focusedtestsPASS/sourcehashkhớp158tests và reviewerđộc lập; dedicatedresume child, repairpending cóprovenance, giữparentowner/remaining1096requests, khôngresend13 hoặc resetcost. [Giao việc AG](../../reviews/cm4_survey_b_resume_plan_20261201/AG_RUN.md). Đây là plan triển khai, chưa có adapter/CLI/bundle continuation và chưa replay checkpoint B thật; actual-source gate phải đạt trước model.
+
+29/11/2026 — gw2setupscalerfailedtrước0RPC;đãsửaSDK1.5.3scalergọiClsinstance,17scheduler+35regressionPASS. Freshcache/gw3same4sample/411input/4embed4rank0controller;[AG_RUN hiện hành](../../reviews/cm4_gpu_wave_scalerfix_20261129/AG_RUN.md),[report](../../reviews/cm4_gpu_wave_scalerfix_20261129/REPORT.md). Khôngdùnggw2 hoặcresume c3full;chưaspeedbenchmark/actualscalerPASS.
+
+29/11/2026 — đãtriểnkhai GPUwavescheduler/hiddenmaterialization/journal/cachenativehooklocal,14scheduler+35regressionPASS,giữproofindexcũ. [Report](../../reviews/cm4_gpu_wave_20261129/REPORT.md),[AG_RUN hiện hành](../../reviews/cm4_gpu_wave_20261129/AG_RUN.md):freshcache/gw2ready0admission,chỉ4embed4rank/0controller/411embedtokens,khôngpreparelại/c3fullresume/full20. Unknownparentblocked,chưaactualspeed/billing/wholecasePASS.
+
+29/11/2026 — sau run c3full bị ngắt vì chậm, Main+hai subagent đã chốt [đề xuất gom tính toán GPU theo đợt cho một án](CM4_GPU_PHASE_SCHEDULING_20261129.md): tính trước các approved query hợp lệ vào cache riêng, publish khi model chọn; embedding→CPUfullsearch→rerank→controllerreview, giảm vòng lifecycle thay vì giữ3GPU nóng.21permits hợp lệ/1977tokens,20eligible và1unknownblocked. Chỉ lập phương án/kiểm local, chưa implementation/deploy/provider; không đổi semanticP2 hoặc mở multi-case.
+
+P2 đóng vòng sửa 27/11/2026: [last-trial actual audit](../../reviews/cm4_citation_last_results_20261127/REPORT.md) xác nhận stop_rule xảy ra.18requests/6finals,protocol+hostsummary đạt cho paths thực chạy,source reasoning chưa đủ. Không prompt/judge/context iteration tiếp hoặc tự mởP3/full290. P3 infrastructure/snapshots giữ,20jobsplanned; hướng tiếp theo chốt riêng.
+
+Bản thử P2 cuối 27/11/2026: [fixed automatic packet](CM4_CITATION_LAST_TRIAL_20261127.md) đã triển khai/prepare, 97 local checks PASS, 0 provider calls. Giữ phases/model/final5fields; source context có trong final, canonical host summary không đổi labels. [Report](../../reviews/cm4_citation_last_20261127/REPORT.md), [AG run mới](../../reviews/cm4_citation_last_20261127/AG_RUN.md). Sáu cặp, budget60; nếu lỗi nguồn/fact còn lặp thì dừng vòng P2. Chưa semantic/P3/full290; independent final tester chưa hoàn tất do quota.
+
+P3 chuẩn bị 27/11/2026: [hạ tầng riêng](CM4_CITATION_P3_INFRASTRUCTURE_20261127.md), 31 local tests PASS, draft 10 queries/20 planned jobs/0 calls. Baseline snapshot reuse/cohort/source pins/lifecycle/offline evaluator có sẵn; adapter/gates/budget còn pending vì P2 semantic chưa nghiệm thu. [Report](../../reviews/cm4_citation_p3_20261127/REPORT.md), [inspect/reuse](../../reviews/cm4_citation_p3_20261127/PREPARE.md). Không P3 inference/G5/F1 claim.
+
+P2 follow-up 27/11/2026: AG đã chạy đủ 22 requests/7 pairs. [Audit actual](../../reviews/cm4_citation_p2_followup_results_20261127/REPORT.md) chốt protocol/endpoint compatibility, chưa semantic/summary fidelity. No excerpts đã hết nhưng Q52 summary mất uncertainty, Q39 reason trái index, Q49/Q56 còn thiếu căn cứ. Giữ phases/final5fields/no judge; P3 paid run/full290 chưa mở. [Lệnh AG cũ](../../reviews/cm4_citation_p2_followup_20261127/AG_RUN.md) đã hoàn tất, không yêu cầu chạy lại.
+
+P1 đãcomplete37calls (36strict+1formatrecovered), [audit kết quả37case](../../reviews/cm4_citation_p1_results_20261126/REPORT.md): evidencegiúpmột sốca nhưngsuy luậnidentityvẫncònlỗivà4outputskhôngđạtB-refprecondition. Chưa native290/P3/F1; chưa lệnhinference mới. Đề xuấtalignschema giữ5fields vàsource-scope/controls, chưa triển khai trongaudit.
+
+P1 bị chặn ở10/37 do reftrùng đã có [recovery/continuation policy rõ phiên bản](../../reviews/cm4_citation_p1_recovery_20261126/REPORT.md): giữ9strict+1invalid, khửtrùng offline một output, chuẩn bịchỉ27ca chưa gửi/0newcalls;38localtestsPASS. [Lệnh AG hiện hành](../../reviews/cm4_citation_p1_recovery_20261126/AG_RUN.md). Không retry10, không đổi model input hay mở native.
+
+P1 local 26/11/2026: [bổ sung evidence, giữ prompt v2](CM4_CITATION_P1_EVIDENCE_20261126.md) đã triển khai package riêng, **29/29 PASS**, chuẩn bị37packet/0provider calls; không sửa native/evidence manager/host guard. Exact input3.342–6.680, tổng179.480. [Report](../../reviews/cm4_citation_p1_20261126/REPORT.md), [lệnh AG](../../reviews/cm4_citation_p1_20261126/AG_RUN.md). Chưa semantic/F1 hoặc native290pairs.
+
+Cập nhật P0 thực nghiệm 26/11/2026: [v1 đã complete 74 calls, factual/attribution errors; chuẩn bị prompt-only citation_v2](../../reviews/cm4_citation_v2_20261126/REPORT.md). **15/15 local PASS**, namespace 37 calls mới/0 provider; giữ nguyên comparator/schema/evidence và runtime native. [Lệnh AG hiện hành](../../reviews/cm4_citation_v2_20261126/AG_RUN.md). Native 290 pairs chưa chạy; 5 negative controls PASS không đủ positive acceptance/F1.
+
+Triển khai local 26/11/2026 từ [CM4 — khôi phục quan hệ viện dẫn cho COLIEE Task 1](CM4_CITATION_RECONSTRUCTION_TASK1_20261126.md): tìm rộng → bind nguồn query case → final citation gọn → prediction từ cạnh `cites_B`. Giữ phases, không thêm judge/call bắt buộc. **145/145 local PASS**, P0 37 quyết định × hai arm và native shortlist preflight đều 0 provider calls. [Report](../../reviews/cm4_citation_contract_20261126/REPORT.md), [lệnh AG](../../reviews/cm4_citation_contract_20261126/AG_RUN.md). Chưa thử model thật/semantic/F1; các gate còn lại không được coi đạt từ protocol PASS.
+
+Đã triển khai local 26/11/2026: [CM4 — giữ evidence theo vai trò, kiểm trước khóa và fit packet cuối](CM4_EVIDENCE_PACKET_RETENTION_READINESS_FIT_20261126.md). **82/82 PASS**, có interval dedup/provenance, receipt-based readiness, exact rendered-input fit và benchmark token/host. [Report](../../reviews/cm4_evidence_packet_20261126/REPORT.md). Chưa inference/deploy/semantic/F1; không đổi retrieval/model/cửa sổ đọc.
+
+Đánh giá dual sau rerank 25/11/2026: [replay vào pha CM4 có sẵn](CM4_DUAL_REVIEW_REPLAY_20261125.md). Model chốt select/not_select, final hợp các candidate case được select; dùng lại đủ58 permit/top5cases472passages, không survey/search/rerank lại. [Lệnh AG](../../reviews/cm4_dual_review_replay_20261125/AG_RUN.md).
+
+Thử nghiệm riêng 25/11/2026: [CM4 bỏ review candidate case, so single/dual trên cùng survey](CM4_NO_REVIEW_AB_20261125.md). V3 dùng reason đã lưu cho single, dual thêm nguyên văn query case; không controller generation. Dùng lại 58 permit của `021095.txt`; điểm cuối là max passage reranker, tối đa 5 án mỗi permit. [Lệnh cho AG](../../reviews/cm4_no_review_20261125/AG_RUN.md); không đổi luồng CM4 hiện hành.
+
+Cập nhật 25/11/2026 sau pilot 129 lượt: [CM4 runtime mục 20 — giới hạn metadata và giữ vùng đọc](CM4_INCREMENTAL_RUNTIME_SNAPSHOT.md#20-giới-hạn-metadata-survey-và-giữ-ngân-sách-cho-nguyên-văn--25112026) đã triển khai/kiểm local **412/412 PASS**. Seed trạng thái trước T130 cấp 307 byte/6.188 token, preflight thật 4.635 token/0 provider calls. [Report mới](../../reviews/cm4_survey_budget_20261125/REPORT.md) phân biệt phép đo packet với full replay/live quality; chưa inference/deploy/push sau thay đổi này.
+
+Bổ sung sau audit host 24/11/2026, chốt local 25/11: [CM4 mục 5.7 — sửa năm lỗi state/repair/context/no-op](CM4_SOURCE_BOUND_SEARCH_IDENTITY.md#57-kế-hoạch-sửa-năm-lỗi-host-phát-hiện-qua-audit--24112026). Đã triển khai H1–H5, **396/396 test PASS**, preflight nguồn/binding/frozen-count verified, 0 provider calls. Có nguồn gốc so với pipeline cũ, encoding, invariants và ca nghiệm thu; xem checkpoint cuối mục 5.7.8 và [report](../../reviews/cm4_host_stall_fixes_20261124/REPORT.md). Chưa pilot sau sửa hoặc nghiệm thu semantic/F1.
+
+Cập nhật kế hoạch 24/11/2026: [CM4 — model quyết định hoàn thành khảo sát query case, map thu hẹp và lưu trung thực độ phủ](CM4_SOURCE_BOUND_SEARCH_IDENTITY.md#56-model-quyết-định-hoàn-thành-khảo-sát-và-map-thu-hẹp). Giữ gom nhu cầu trước retrieval; bỏ yêu cầu khảo sát hết query case/giải quyết mọi unresolved trước tìm. Đây là thiết kế chờ triển khai, không phải thay đổi runtime đã nghiệm thu.
 
 Cập nhật 19/11/2026: [CM4 Q1–Q4 — xử lý từng query, khảo sát kết quả và mở quyền điều hướng](CM4_QUERY_REVIEW_PLAN_20261119.md) đã triển khai và đạt kiểm local; xem báo cáo và lệnh giao AG trong kế hoạch trước khi chạy live.
 
@@ -27,7 +93,7 @@ Cập nhật M2: phần độc lập tokenizer ở Section 3.5 đã triển khai
 
 **Cập nhật cuối M2:** phần token passages đã hoàn tất local, không còn chờ tokenizer embedding. Dùng `artifacts/m2_passages_20261106_v1/`:415.693passages từ382.343parents/7.708nguồn;65tests, validator tái dựng và audit raw/token độc lập PASS. Xem [M2 passages](../M2_PASSAGES.md), [kiểm thử](../M2_PASSAGES_TEST_REPORT.md), [prompt AG review](../AG_REVIEW_M2_PASSAGES_PROMPT.md). Các đoạn "chưa chọn/token not_ready" phía trên mô tả checkpoint lịch sử. Tokenizer agent/budget M4 và runtime endpoint vẫn chưa ready. Chưa tự mở M3/inference/deploy.
 
-Đầu vào là query A và candidate universe được khóa; đầu ra là tập case IDs dự đoán noticed theo labels chuẩn COLIEE. Agent tìm án A thực sự sử dụng, không chỉ các án tương đồng chủ đề. Đo chất lượng cuối bằng micro-P/R/F1 ở cấp unique `(query, candidate)`.
+Đầu vào là query case và candidate universe được khóa; đầu ra là tập case IDs dự đoán noticed theo labels chuẩn COLIEE. Agent tìm query case thực sự sử dụng, không chỉ các án tương đồng chủ đề. Đo chất lượng cuối bằng micro-P/R/F1 ở cấp unique `(query, candidate)`.
 
 Trước query xây **kho nguồn + cấu trúc + metadata quan sát được + BM25/dense indices + công cụ đọc**. Khi query đến agent mới phân tích nhu cầu nguồn, truy tìm, đọc và đối chiếu các nguồn cạnh tranh. Không bắt xây AU/doctrine/citation graph toàn corpus trước.
 
@@ -121,3 +187,5 @@ Nội dung thiết kế gốc đã qua hai lượt review chuyên trách độc 
 Đã bổ sung sau review: decoder/BOM policy trong char↔byte mapping và yêu cầu raw evidence có mặt trong payload hiện tại khi assess/chốt; read history không thay nguồn. Kiểm tra đường dẫn nội bộ của cả ba tài liệu: không có link thiếu. Không chạy production tests hoặc inference vì lượt này chỉ tạo kế hoạch.
 
 Namespace được cập nhật theo chỉ thị người dùng ngày 05/11/2026. Việc tạo thư mục/tài liệu không đồng nghĩa đã triển khai M0–M7.
+
+- [CM4 toàn bộ runtime trên Modal — 29/11/2026](CM4_ALL_MODAL_RUNTIME_20261129.md): CPU coordinator/Qdrant/retrieval/native infrastructure; AG rehearsal 0 GPU calls trước khi xét native run.

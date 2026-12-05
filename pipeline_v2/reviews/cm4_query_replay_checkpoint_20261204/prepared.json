@@ -1,0 +1,172 @@
+{
+  "package": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\0d9d2632e0d5f468ac7b5e23-51e845e0fbdb",
+  "plan": {
+    "allowance_reset": false,
+    "archive_upload_bytes": 0,
+    "bundle_id": "84d9a2ad857dfcbbeaf9c3cc",
+    "commands": {
+      "collect": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pipeline_v2.experiments.cm4_modal_runtime.handoff",
+        "collect",
+        "--package",
+        "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\0d9d2632e0d5f468ac7b5e23-51e845e0fbdb"
+      ],
+      "deploy_cpu": [
+        ".venv/Scripts/modal.exe",
+        "deploy",
+        "-m",
+        "pipeline_v2.deployments.modal_cm4_runtime.app"
+      ],
+      "inspect": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pipeline_v2.experiments.cm4_modal_runtime.handoff",
+        "inspect",
+        "--package",
+        "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\0d9d2632e0d5f468ac7b5e23-51e845e0fbdb"
+      ],
+      "preflight": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pipeline_v2.experiments.cm4_modal_runtime.handoff",
+        "preflight",
+        "--package",
+        "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\0d9d2632e0d5f468ac7b5e23-51e845e0fbdb"
+      ],
+      "submit": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pipeline_v2.experiments.cm4_modal_runtime.handoff",
+        "submit",
+        "--package",
+        "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\0d9d2632e0d5f468ac7b5e23-51e845e0fbdb"
+      ],
+      "upload": [
+        ".venv/Scripts/python.exe",
+        "-m",
+        "pipeline_v2.experiments.cm4_modal_runtime.handoff",
+        "upload",
+        "--package",
+        "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\0d9d2632e0d5f468ac7b5e23-51e845e0fbdb"
+      ]
+    },
+    "config_relative": "cm4-handoff-84d9a2ad857d-51e845e0fbdb.json",
+    "config_sha256": "dcf67d7e6cb82b57e53db046068ce63a3a583fc84769cc0fcaa6b610e34e7e36",
+    "data_verification": "Inherited base hashes; cloud extraction verifies full contents",
+    "effective_helper_allowance": {
+      "embedding": {
+        "max_input_tokens": 522720,
+        "max_requests": 46
+      },
+      "reranker": {
+        "max_requests": 24,
+        "max_reserved_tokens": 149684224
+      },
+      "version": "cm4-fresh-dual-helper-allowance-v1"
+    },
+    "environment": "main",
+    "execution_target": {
+      "environment": "main",
+      "function_ids": {
+        "controller": "fu-1QPlhn7RNgezFIPcsmp2Mh",
+        "cpu": "fu-jFvyrwfnzo3v2gMypEmJzj",
+        "embedding": "fu-5YJMAIEtHPiXsplVULkwWM",
+        "reranker": "fu-BX3QmPnUofV0hu90kKKeNh"
+      },
+      "profile": "vanmmm400",
+      "workspace": "vanmmm400"
+    },
+    "manifest_sha256": "84d9a2ad857dfcbbeaf9c3cc351bff85a90496174e3f841f44eff6af036ed122",
+    "max_new_controller_calls": 1059,
+    "model_calls_authorized": 1150,
+    "package": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\0d9d2632e0d5f468ac7b5e23-51e845e0fbdb",
+    "profile": "vanmmm400",
+    "provider_request_caps": {
+      "controller": 1080,
+      "embedding": 46,
+      "reranker": 24
+    },
+    "request_sha256": "51e845e0fbdbdaf9c277722300f0ee4f94f6b0c238d576a4e9a780e7d40955d9",
+    "runtime_profile": {
+      "citation_prompt_version": "citation_v2",
+      "decision_contract": "citation_v1",
+      "helper_allowance": {
+        "embedding": {
+          "max_input_tokens": 522720,
+          "max_requests": 46
+        },
+        "reranker": {
+          "max_requests": 24,
+          "max_reserved_tokens": 149684224
+        },
+        "version": "cm4-fresh-dual-helper-allowance-v1"
+      },
+      "max_input_tokens": 8500,
+      "max_output_tokens": 1024,
+      "model_input": {
+        "catalog_profile": "compact_catalog_v2",
+        "instruction_profile": "phase_instructions_v1",
+        "projection_version": "cm4-input-compaction-v2"
+      },
+      "retrieval_policy": "retrieval_query_plus_attributed_source_v3",
+      "shortlist": {
+        "kind": "passage_top_then_case_dedup",
+        "rerank_pool_limit": 50,
+        "rerank_query": "locked_source",
+        "review_hit_limit": 10
+      },
+      "source_query_contract": "cm4-source-bound-v5",
+      "survey_options": {
+        "survey_boundary_policy": "sentence_v1",
+        "survey_completion_policy": "model_controlled_v1",
+        "survey_max_primary_windows": 2,
+        "survey_pack_mode": "multi_span_v1",
+        "survey_priority_group_size": 3,
+        "survey_read_order": "mechanical_need_observe_v1"
+      },
+      "version": "cm4-consolidated-runtime-v6"
+    },
+    "source_fingerprint": "0d9d2632e0d5f468ac7b5e236f40c2b7d9f0ec03ba28be14a7af40be10dc2300",
+    "stage": "query-replay-retry",
+    "target_run_id": "cpu-query-replay-cpfix-053591-20261204-01",
+    "upload_bytes": 23880051,
+    "upload_items": [
+      {
+        "bytes": 9688612,
+        "local_path": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\0d9d2632e0d5f468ac7b5e23-51e845e0fbdb\\bundle\\manifest.json",
+        "remote_path": "bundles/84d9a2ad857dfcbbeaf9c3cc/manifest.json",
+        "sha256": "84d9a2ad857dfcbbeaf9c3cc351bff85a90496174e3f841f44eff6af036ed122"
+      },
+      {
+        "bytes": 9652148,
+        "local_path": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\0d9d2632e0d5f468ac7b5e23-51e845e0fbdb\\bundle\\base-manifest.json",
+        "remote_path": "bundles/84d9a2ad857dfcbbeaf9c3cc/base-manifest.json",
+        "sha256": "7d14796aeb10e19f80c695306320a98da3693059d8fdd4aebdf77797a5590bea"
+      },
+      {
+        "bytes": 3676160,
+        "local_path": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\0d9d2632e0d5f468ac7b5e23-51e845e0fbdb\\bundle\\overlay.tar",
+        "remote_path": "bundles/84d9a2ad857dfcbbeaf9c3cc/overlay.tar",
+        "sha256": "15767f0d8d0ac57d4185faee4974d902d7a34da2fe84f302bf0a03bb7e1c9b5c"
+      },
+      {
+        "bytes": 231,
+        "local_path": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\0d9d2632e0d5f468ac7b5e23-51e845e0fbdb\\bundle\\archive-reference.json",
+        "remote_path": "bundles/84d9a2ad857dfcbbeaf9c3cc/archive-reference.json",
+        "sha256": "fdfa9e847721a0e479f373f71e74a37f836630d824c7a511072bbbb197f2500c"
+      },
+      {
+        "bytes": 862900,
+        "local_path": "G:\\Git\\coliee-case-retrieval\\cache\\cm4-prepared\\0d9d2632e0d5f468ac7b5e23-51e845e0fbdb\\launch.json",
+        "remote_path": "specs/cm4-handoff-84d9a2ad857d-51e845e0fbdb.json",
+        "sha256": "dcf67d7e6cb82b57e53db046068ce63a3a583fc84769cc0fcaa6b610e34e7e36"
+      }
+    ],
+    "version": "cm4-handoff-plan-v1",
+    "workspace": "vanmmm400"
+  },
+  "reused": false,
+  "provider_calls": 0
+}

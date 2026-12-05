@@ -1,0 +1,64 @@
+{
+  "Codex_deploy_calls": 0,
+  "Codex_provider_calls": 0,
+  "Codex_remote_writes": 0,
+  "actual_isolated_native_preflight": {
+    "evidence": "ACTUAL_NATIVE_PREFLIGHT.json",
+    "input_tokens": 5462,
+    "legacy_gate_files_absent": true,
+    "manifest_sha256": "42006aca4b3e366032bcb405bfd25623dbaac027f2e93805457f48eab0852294",
+    "provider_calls": 0,
+    "status": "PASS_ACTUAL_RUN_NATIVE_ISOLATED_WORKER_PREFLIGHT"
+  },
+  "base_archive_upload_reused": true,
+  "execution_status": "NOT_SUBMITTED_SUCCESSOR",
+  "independent_review": {
+    "cloud_gate_invocations": 15,
+    "cloud_gate_new_tests": 6,
+    "configuration_fixture_tests": 9,
+    "generic_operator_tests": 15,
+    "recovery_new_tests": 15,
+    "review_roles": [
+      "tester",
+      "implementer reviewing Main recovery code"
+    ]
+  },
+  "limits": [
+    "Qdrant save/restore cloud execution remains for AG",
+    "actual local worker mode prepare; no semantic trajectory",
+    "two symlink tests skipped",
+    "historical test_delta_worker fixture stale and excluded, not counted as pass"
+  ],
+  "owner_cleared": false,
+  "prior_CPU_billed_seconds": null,
+  "prior_CPU_bootstrap_elapsed_seconds_approx": 2496,
+  "prior_provider_calls": 0,
+  "quality_claim": false,
+  "remote_readonly_preflight": {
+    "deploy_calls": 0,
+    "model_calls": 0,
+    "new_successor_fences_absent": true,
+    "new_successor_state_absent": true,
+    "remote_writes": 0,
+    "result": {
+      "allowance_reset": false,
+      "owner_retained": true,
+      "prior_controller_calls": 0,
+      "prior_embedding_calls": 0,
+      "prior_reranker_calls": 0,
+      "status": "VERIFIED_CONFIGURED_GATE_FAILURE_BEFORE_PROVIDER"
+    },
+    "status": "PASS_REMOTE_PREDECESSOR_RECHECK"
+  },
+  "skip_reasons": [
+    "Windows WinError1314: two real mount-symlink tests require privilege"
+  ],
+  "source_pins": 231,
+  "status": "PASS_LOCAL_GUARDED_SUCCESSOR",
+  "test_errors": 0,
+  "test_invocations": 109,
+  "test_passed": 107,
+  "test_skipped": 2,
+  "tests_evidence": "FINAL_TESTS.txt",
+  "upload_bytes_before_launch": 36119839
+}

@@ -1,0 +1,472 @@
+--- before/pipeline_v2/experiments/context_manager_v2/live.py
++++ after/pipeline_v2/experiments/context_manager_v2/live.py
+@@ -191,18 +191,24 @@
+ 
+ 
+ def substantive(state):
+-    rows = [state.catalog[r] for r in state.delivered if r in state.catalog]
++    with measure('guard_collections_copy'):
++        catalog = state.catalog
++        delivered = state.delivered
++        accepted = state.assessments
++        pending = state.pending_assessments
++        candidates = state.candidates
++    rows = [catalog[r] for r in delivered if r in catalog]
+     assessments = []
+-    for row in [*state.assessments.values(), *state.pending_assessments.values()]:
+-        refs = [state.catalog[r] for key in ('a_context_refs', 'b_passage_refs')
+-                for r in row.get(key, []) if r in state.catalog]
++    for row in [*accepted.values(), *pending.values()]:
++        refs = [catalog[r] for key in ('a_context_refs', 'b_passage_refs')
++                for r in row.get(key, []) if r in catalog]
+         assessments.append({'candidate_id': row.get('candidate_id'), 'raw': _intervals(refs),
+                             'status': row.get('status')})
+     # Rewording a need or changing an annotation on the same bytes is not new work.
+     unique = {fingerprint(row): row for row in assessments}
+     # The guard runs at the action boundary, before the next payload can deliver
+     # newly fetched raw. Count its unique byte coverage separately from delivery.
+-    return {'candidates': sorted(state.candidates), 'fetched': _intervals(state.catalog.values()),
++    return {'candidates': sorted(candidates), 'fetched': _intervals(catalog.values()),
+             'delivered': _intervals(rows),
+             'assessments': [unique[k] for k in sorted(unique)]}
+ 
+@@ -218,9 +224,12 @@
+         self.observed_assessments = set()
+         self.screened_spans = {}
+         self.deferred_pairs = set()
+-
+-    def observe(self, state, context):
+-        observation = substantive(state)
++        self._query_trace_cache = {}
++        self._trace_observations = 0
++        self._trace_prefix_seq = None
++
++    def observe(self, state, context, *, observation=None):
++        observation = substantive(state) if observation is None else observation
+         self.observed_assessments.update(fingerprint(row) for row in observation['assessments'])
+         observation['assessments'] = sorted(self.observed_assessments)
+         settled = _settled_spans({'source_gate': {
+@@ -260,26 +269,83 @@
+     state = RunState([])
+     context = {'mode': 'query', 'stage': 'ready', 'candidate_id': None, 'offset': 0}
+     outcome = guard.observe(state, context)
++    model_started = False
+     for event in engine._events():
+         # Replay once at bootstrap without letting RunState's mutable aliases
+         # modify the canonical event objects used by incremental prefix hashing.
+         state.apply(deepcopy(event))
++        model_started = model_started or event['kind'] == 'request_admitted'
+         if event.get('cm_context'):
+             context = event['cm_context']
+-        if event['kind'] == 'action_result' or (event['kind'] == 'request_result' and event.get('cm_tool_repair')):
++        for key in ('cm_auto_query_view', 'cm_auto_candidate_view'):
++            if event.get(key):
++                context = {**context, **event[key]}
++        if (not model_started and event['kind'] == 'action_result'
++                and event.get('external_import') and state.final is None):
++            # These imports were already durable when run_loop first started;
++            # retain the original startup guard's baseline observations.
++            outcome = guard.observe(state, context)
++        if (not event.get('external_import') and state.final is None
++                and (event['kind'] == 'action_result'
++                     or (event['kind'] == 'request_result' and event.get('cm_tool_repair')))):
++            # Review-import activation happens in the *next prepare*, after
++            # this native action's online guard. Later host-only imports must
++            # not add observations or shift this boundary's context/coverage.
+             outcome = guard.observe(state, context)
+     return outcome
+ 
+ 
+-def _observe_progress(engine, guard, trace, loop_guard_mode):
++def _trace_progress(engine, guard, trace, loop_guard_mode, state, context, outcome,
++                    *, checkpoint=False, checkpoint_reason=None):
++    runtime = getattr(engine, '_runtime', None)
++    with measure('guard_query_projection'):
++        # A failed emit must not consume a delta in the in-process trace cache.
++        trace_cache = {**guard._query_trace_cache,
++                       'queries': dict(guard._query_trace_cache.get('queries', {})),
++                       'signatures': dict(guard._query_trace_cache.get('signatures', {}))}
++        projection = query_review.trace_queries(engine._events(), context,
++            trace_cache, checkpoint=checkpoint)
++        usage = state.usage()
++        last = runtime.events[-1] if runtime is not None and runtime.events else {}
++        action_id = last.get('action_id')
++        started = runtime.actions.get(action_id, {}) if runtime is not None else {}
++        latest_receipt = (next(reversed(runtime.receipts.values()))
++                          if runtime is not None and runtime.receipts else {})
++        link = {'ledger_seq': last.get('seq'),
++                'previous_ledger_seq': guard._trace_prefix_seq,
++                'ledger_prefix_sha256': runtime.prefix_sha256 if runtime is not None else None,
++                'request_id': (last.get('request_id') or started.get('request_id')
++                               or latest_receipt.get('request_id')),
++                'action_id': action_id,
++                'source_refs': list(state.current),
++                'query_review_kind': projection['kind'],
++                'query_review_trace_version': 1,
++                'removed_query_ids': projection['removed_query_ids'],
++                'query_review_counters': projection['counters']}
++    with measure('guard_trace_emit'):
++        trace.emit('progress_guard_checkpoint' if checkpoint_reason else 'progress_guard',
++                   loop_guard_mode=loop_guard_mode, checkpoint_reason=checkpoint_reason,
++                   query_review=projection['queries'], usage=usage,
++                   context={key: context.get(key) for key in ('need_id', 'candidate_id', 'stage', 'mode', 'offset')},
++                   **link, **outcome)
++    # Publish the cursor only after the trace write succeeds. A subsequent run
++    # always starts with a new snapshot, so no trace state is required to resume.
++    guard._trace_prefix_seq = link['ledger_seq']
++    guard._query_trace_cache = trace_cache
++
++
++def _observe_progress(engine, guard, trace, loop_guard_mode, *, checkpoint=False, checkpoint_reason=None):
+     runtime = getattr(engine, '_runtime', None)
+     with runtime.operation() if runtime is not None else nullcontext():
+-        state, context = engine.state(), engine.context()
+-        outcome = guard.observe(state, context)
+-        trace.emit('progress_guard', loop_guard_mode=loop_guard_mode,
+-                   query_review=query_review.queries(engine._events(), context), usage=state.usage(),
+-                   context={key: context.get(key) for key in ('need_id', 'candidate_id', 'stage', 'mode', 'offset')},
+-                   **outcome)
++        with measure('guard_state_copy'):
++            state, context = engine.state(), engine.context()
++        with measure('guard_progress_compute'):
++            observation = runtime.guard_observation() if runtime is not None else None
++            outcome = guard.observe(state, context, observation=observation)
++        guard._trace_observations += 1
++        checkpoint = checkpoint or not guard._query_trace_cache or guard._trace_observations % 64 == 0
++        _trace_progress(engine, guard, trace, loop_guard_mode, state, context, outcome,
++                        checkpoint=checkpoint, checkpoint_reason=checkpoint_reason)
+         return outcome
+ 
+ 
+@@ -294,6 +360,11 @@
+     guard = LoopGuard(no_progress_limit, cycle_limit)
+     with profile.record('restore_progress_guard'):
+         outcome = _prime_guard(engine, guard)
++    with profile.record('progress_guard_checkpoint'):
++        runtime = getattr(engine, '_runtime', None)
++        with runtime.operation() if runtime is not None else nullcontext():
++            _trace_progress(engine, guard, trace, loop_guard_mode, engine.state(), engine.context(), outcome,
++                            checkpoint=True, checkpoint_reason='startup_or_resume')
+     if outcome['warning'] or outcome['stop']:
+         trace.emit('progress_guard_resume', loop_guard_mode=loop_guard_mode, **outcome)
+         if outcome['stop'] and loop_guard_mode == 'stop' and engine.state().final is None:
+@@ -413,6 +484,11 @@
+             engine.stop(outcome['reason'])
+     with profile.record('final_inspection'):
+         result = engine.inspect()
++    with profile.record('progress_guard_checkpoint'):
++        runtime = getattr(engine, '_runtime', None)
++        with runtime.operation() if runtime is not None else nullcontext():
++            _trace_progress(engine, guard, trace, loop_guard_mode, engine.state(), engine.context(), outcome,
++                            checkpoint=True, checkpoint_reason='run_finished')
+     rerank = getattr(getattr(engine, 'dual_search', None), 'rerank', None)
+     if isinstance(rerank, ModalReranker):
+         result['reranker_usage'] = rerank.usage()
+--- before/pipeline_v2/experiments/context_manager_v2/runtime_snapshot.py
++++ after/pipeline_v2/experiments/context_manager_v2/runtime_snapshot.py
+@@ -72,6 +72,7 @@
+         self._reset()
+ 
+     def _reset(self):
++        self.projection_epoch = getattr(self, 'projection_epoch', 0) + 1
+         self.events = EventLog(self)
+         self.state = RunState()
+         self.context = default_context()
+@@ -110,6 +111,12 @@
+         self.navigation_maps = {}
+         self.navigation_received = {}
+         self.navigation_searches = {}
++        self.query_versions = {}
++        self._guard_catalog_refs = set()
++        self._guard_fetched = {}
++        self._guard_delivered = {}
++        self._guard_assessments = []
++        self._guard_assessments_dirty = True
+ 
+     def invalidate(self):
+         self.valid = False
+@@ -179,6 +186,7 @@
+             self.state.apply(deepcopy(event))
+         owned = deepcopy(event)
+         self._index(owned)
++        self._index_guard(owned)
+         if owned.get('cm_context'):
+             self.context = deepcopy(owned['cm_context'])
+         for key in ('cm_auto_query_view', 'cm_auto_candidate_view'):
+@@ -259,12 +267,16 @@
+                         self.delivered.setdefault((row['case_id'], row['source_hash']), []).append(row['span_bytes'])
+                 query = self.queries.get(admission.get('cm_search_query_id'))
+                 if query is not None:
++                    previous_exposure = (query['survey_exposed'], query['raw_exposed'])
+                     query['survey_exposed'] = list(dict.fromkeys([*query['survey_exposed'],
+                         *(case for case in admission.get('cm_survey_candidates', []) if case in query['candidate_ids'])]))
+                     query['raw_exposed'] = list(dict.fromkeys([*query['raw_exposed'],
+                         *(row['case_id'] for row in admission['excerpts']
+                           if row['ref'] in admission['current_payload_source_refs']
+                           and row['case_id'] in query['candidate_ids'] and row['text'].strip())]))
++                    if previous_exposure != (query['survey_exposed'], query['raw_exposed']):
++                        key = query['query_id']
++                        self.query_versions[key] = self.query_versions.get(key, 0) + 1
+         elif kind == 'action_started':
+             self.actions[event['action_id']] = event
+             action = event['action']
+@@ -315,6 +327,7 @@
+                         'query_sha256': observation.get('query_sha256'), 'search_reuse': observation.get('search_reuse'),
+                         'hits': observation['hits'], 'survey_exposed': [], 'raw_exposed': [],
+                         'passage_review': bool(observation.get('cm4_passage_review'))}
++                    self.query_versions[key] = self.query_versions.get(key, 0) + 1
+             if event['status'] == 'success' and action['action'] == 'open_source' and 'm6_candidate' in action['args']:
+                 args, result = action['args'], event.get('result') or {}
+                 candidate = args['m6_candidate']
+@@ -356,6 +369,74 @@
+             if hit.get('open_ref'):
+                 row['open_ref'] = hit['open_ref']
+ 
++    @staticmethod
++    def _guard_add(groups, row):
++        if not row['text'].strip():
++            return
++        key = row['case_id'], row['source_hash']
++        spans = sorted([*groups.get(key, []), list(row['span_bytes'])])
++        merged = []
++        for left, right in spans:
++            if merged and left <= merged[-1][1]:
++                merged[-1][1] = max(merged[-1][1], right)
++            else:
++                merged.append([left, right])
++        groups[key] = merged
++
++    def _index_guard(self, event):
++        """Accumulate immutable source coverage; receipts alone establish delivery."""
++        kind = event['kind']
++        result = event.get('result') or event.get('initial_result') or {}
++        records = list(result.get('excerpts', []))
++        admission = None
++        if kind == 'request_result' and event.get('received_response'):
++            admission = self.requests[event['request_id']]
++            records.extend(admission.get('remaining_excerpts', []))
++            records.extend(admission.get('excerpts', []))
++        for record in records:
++            ref = record['ref']
++            if ref not in self._guard_catalog_refs:
++                # RunState uses setdefault: the first durable record owns a ref.
++                self._guard_add(self._guard_fetched, self.state.catalog[ref])
++                self._guard_catalog_refs.add(ref)
++                self._guard_assessments_dirty = True
++        if admission is not None:
++            for ref in admission['current_payload_source_refs']:
++                if ref in self.state.catalog:
++                    self._guard_add(self._guard_delivered, self.state.catalog[ref])
++        if (kind == 'source_drift' or event.get('assessments') or event.get('pending_assessments')
++                or event.get('invalidated_assessments')):
++            self._guard_assessments_dirty = True
++
++    def guard_observation(self):
++        """Detached substantive progress, without copying source text/catalogs.
++
++        Catalog additions can resolve an older assessment's refs, so they also
++        invalidate the assessment projection. Pending replacement/removal and
++        source drift are rebuilt from current RunState, never inferred as work.
++        """
++        if not self.valid:
++            raise HarnessError('Cannot inspect progress of an invalid runtime')
++        if self._guard_assessments_dirty:
++            unique = {}
++            catalog = self.state.catalog
++            for row in [*self.state.assessments.values(), *self.state.pending_assessments.values()]:
++                groups = {}
++                for key in ('a_context_refs', 'b_passage_refs'):
++                    for ref in row.get(key, []):
++                        if ref in catalog:
++                            self._guard_add(groups, catalog[ref])
++                summary = {'candidate_id': row.get('candidate_id'),
++                           'raw': [[*key, spans] for key, spans in sorted(groups.items())],
++                           'status': row.get('status')}
++                unique[fingerprint(summary)] = summary
++            self._guard_assessments = [unique[key] for key in sorted(unique)]
++            self._guard_assessments_dirty = False
++        return deepcopy({'candidates': sorted(self.state.candidates),
++                         'fetched': [[*key, spans] for key, spans in sorted(self._guard_fetched.items())],
++                         'delivered': [[*key, spans] for key, spans in sorted(self._guard_delivered.items())],
++                         'assessments': self._guard_assessments})
++
+     def snapshot(self):
+         """Trusted history-derived Snapshot fields without replay or full-prefix hashing."""
+         if self._snapshot is None:
+--- before/pipeline_v2/experiments/context_manager_v2/query_review.py
++++ after/pipeline_v2/experiments/context_manager_v2/query_review.py
+@@ -4,6 +4,19 @@
+ from . import passage_review
+ 
+ VERSION = 'cm4-query-review-v1'
++
++
++def _with_context(key, query, context):
++    query['priorities'] = deepcopy(context.get('query_priorities', {}).get(key, {}))
++    query['conclusion'] = deepcopy(context.get('query_conclusions', {}).get(key))
++    query['phase'] = ('concluded' if query['conclusion'] else
++                      'reviewing' if set(query['candidate_ids']) <= set(query['survey_exposed']) else 'surveying')
++    if query['passage_review']:
++        query['phase'] = 'concluded' if query['conclusion'] else 'reviewing'
++        query['completed_candidates'] = [case for case in query['candidate_ids']
++                                         if passage_review.case_done(context, query, case)]
++        query['candidate_conclusions'] = deepcopy(passage_review.conclusions(context, query))
++    return query
+ 
+ 
+ def queries(events, context):
+@@ -47,33 +60,75 @@
+                           if row['ref'] in admission.get('current_payload_source_refs', [])
+                           and row['case_id'] in query['candidate_ids'] and row['text'].strip())]))
+     for key, query in result.items():
+-        query['priorities'] = deepcopy(context.get('query_priorities', {}).get(key, {}))
+-        query['conclusion'] = deepcopy(context.get('query_conclusions', {}).get(key))
+-        query['phase'] = ('concluded' if query['conclusion'] else
+-                          'reviewing' if set(query['candidate_ids']) <= set(query['survey_exposed']) else 'surveying')
+-        if query['passage_review']:
+-            # Grouped passage reading has no mandatory survey phase. Cards and
+-            # raw exposure still come only from received model requests.
+-            query['phase'] = 'concluded' if query['conclusion'] else 'reviewing'
+-            query['completed_candidates'] = [case for case in query['candidate_ids']
+-                                             if passage_review.case_done(context, query, case)]
+-            query['candidate_conclusions'] = deepcopy(passage_review.conclusions(context, query))
++        _with_context(key, query, context)
+     return result
+ 
+ 
+-def active(events, context):
+-    return next((row for row in queries(events, context).values() if not row['conclusion']), None)
+-
+-
+-def unresolved_candidates(query, state):
+-    if query.get('passage_review'):
+-        completed = set(query['completed_candidates'])
+-        return [case for case in query['candidate_ids'] if case not in completed]
++def trace_queries(events, context, cache, *, checkpoint=False):
++    """Exact query snapshots at checkpoints and changed queries between them.
++
++    The caller owns this disposable cache. It never changes query semantics or
++    durable data; a new process starts with a full checkpoint. Context portions
++    are compared by value so edited reasons/refs are not lost behind a revision.
++    """
++    runtime = getattr(events, 'runtime', None)
++    epoch = (id(runtime), getattr(runtime, 'projection_epoch', None))
++    if cache.get('runtime_epoch') != epoch:
++        cache.clear()
++        cache['runtime_epoch'] = epoch
++        checkpoint = True
++    if runtime is None:
++        current = queries(events, context)
++        signatures = {key: row for key, row in current.items()}
++    else:
++        current = runtime.queries
++        signatures = {key: (getattr(runtime, 'query_versions', {}).get(key, 0),
++                            context.get('query_priorities', {}).get(key, {}),
++                            context.get('query_conclusions', {}).get(key),
++                            context.get('candidate_conclusions', {}).get(key, {}))
++                      for key in current}
++    prior = cache.setdefault('queries', {})
++    previous_signatures = cache.setdefault('signatures', {})
++    removed = sorted(set(prior) - set(current))
++    for key in removed:
++        prior.pop(key, None)
++        previous_signatures.pop(key, None)
++    changed = {}
++    for key, query in current.items():
++        if key not in prior or signatures[key] != previous_signatures.get(key):
++            prior[key] = (_with_context(key, deepcopy(query), context)
++                          if runtime is not None else deepcopy(query))
++            previous_signatures[key] = deepcopy(signatures[key])
++            changed[key] = prior[key]
++    totals = {'queries': len(prior), 'concluded_queries': 0,
++              'retrieved_pairs': 0, 'raw_exposed_pairs': 0,
++              'passage_review_finalized_pairs': 0, 'passage_review_selected_pairs': 0,
++              'passage_review_pending_pairs': 0}
++    for query in prior.values():
++        totals['concluded_queries'] += bool(query['conclusion'])
++        totals['retrieved_pairs'] += len(query['candidate_ids'])
++        totals['raw_exposed_pairs'] += len(query['raw_exposed'])
++        if query.get('passage_review'):
++            final = query.get('candidate_conclusions', {})
++            totals['passage_review_finalized_pairs'] += len(final)
++            totals['passage_review_selected_pairs'] += sum(row['decision'] == 'select' for row in final.values())
++            totals['passage_review_pending_pairs'] += len(set(query['candidate_ids']) - set(final))
++    return {'kind': 'snapshot' if checkpoint else 'delta',
++            'queries': deepcopy(prior if checkpoint else changed),
++            'removed_query_ids': removed, 'counters': totals}
++
++
++def _assessment_state(state):
++    # StateView getters return detached collections. Bind each exactly once.
++    return state.assessments, state.active_assessments, state.pending_assessments
++
++
++def _unresolved(query, assessments, active, pending):
+     result = []
+     for case in query['candidate_ids']:
+         pair = query['need_id'], case
+-        assessment = state.assessments.get(state.active_assessments.get(pair), {})
+-        if (not assessment or pair in state.pending_assessments
++        assessment = assessments.get(active.get(pair), {})
++        if (not assessment or pair in pending
+                 or assessment.get('case_relation') == 'unknown'
+                 or assessment.get('passage_location') == 'unresolved'
+                 or assessment.get('status') == 'pending_evidence'):
+@@ -81,6 +136,17 @@
+     return result
+ 
+ 
++def active(events, context):
++    return next((row for row in queries(events, context).values() if not row['conclusion']), None)
++
++
++def unresolved_candidates(query, state):
++    if query.get('passage_review'):
++        completed = set(query['completed_candidates'])
++        return [case for case in query['candidate_ids'] if case not in completed]
++    return _unresolved(query, *_assessment_state(state))
++
++
+ def pending_read_next(query):
+     completed = set(query['completed_candidates'] if query.get('passage_review') else query['raw_exposed'])
+     return [case for case in query['candidate_ids']
+@@ -89,20 +155,24 @@
+ 
+ def progress(query, state):
+     ids, need = query['candidate_ids'], query['need_id']
+-    assessed = {case: state.active_assessments[(need, case)] for case in ids
+-                if (need, case) in state.active_assessments and (need, case) not in state.pending_assessments}
++    assessments, active, pending = _assessment_state(state)
++    assessed = {case: active[(need, case)] for case in ids
++                if (need, case) in active and (need, case) not in pending}
+     relations = {}
+     for assessment_id in assessed.values():
+-        relation = state.assessments.get(assessment_id, {}).get('case_relation', 'unknown')
++        relation = assessments.get(assessment_id, {}).get('case_relation', 'unknown')
+         relations[relation] = relations.get(relation, 0) + 1
++    read_next = pending_read_next(query)
++    unresolved = ([case for case in ids if case not in set(query['completed_candidates'])]
++                  if query.get('passage_review') else _unresolved(query, assessments, active, pending))
+     result = {'query_id': query['query_id'], 'phase': query['phase'], 'issue': query['issue'],
+         'retrieved': len(ids), 'survey_exposed': len(query['survey_exposed']),
+         'not_exposed': len(set(ids) - set(query['survey_exposed'])),
+         'selected_for_read': sum(row['priority'] == 'read_next' for row in query['priorities'].values()),
+-        'pending_read_next': len(pending_read_next(query)),
+-        'pending_read_next_examples': pending_read_next(query)[:5],
++        'pending_read_next': len(read_next),
++        'pending_read_next_examples': read_next[:5],
+         'raw_exposed': len(query['raw_exposed']), 'assessed': len(assessed), 'assessed_by_relation': relations,
+-        'not_read': len(set(ids) - set(query['raw_exposed'])), 'unresolved': len(unresolved_candidates(query, state)),
++        'not_read': len(set(ids) - set(query['raw_exposed'])), 'unresolved': len(unresolved),
+         'conclusion': query['conclusion']}
+     if query.get('passage_review'):
+         final = query['candidate_conclusions']
+@@ -110,7 +180,7 @@
+         negative = {case for case, row in final.items() if row['decision'] == 'not_select'}
+         final_relations = {}
+         for case, row in final.items():
+-            assessment = state.assessments.get(fingerprint([row['action_id'], need, case]))
++            assessment = assessments.get(fingerprint([row['action_id'], need, case]))
+             if assessment is not None:
+                 relation = assessment['case_relation']
+                 final_relations[relation] = final_relations.get(relation, 0) + 1

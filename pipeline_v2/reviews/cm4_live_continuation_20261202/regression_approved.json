@@ -1,0 +1,51 @@
+{
+  "elapsed_seconds": 116.47156360000008,
+  "errors": 0,
+  "failures": 0,
+  "modules": [
+    "test_controller_effect_binding",
+    "test_worker_restart",
+    "test_worker_restart_edges",
+    "test_runtime",
+    "test_cache_bridge",
+    "test_survey_b_resume_worker",
+    "test_fresh_case_worker",
+    "test_handoff_prepare",
+    "test_handoff_operator",
+    "test_handoff_live_template",
+    "test_live_checkpoint_integration",
+    "test_pre_effect_abort_event"
+  ],
+  "network_attempts": 0,
+  "new_provider_calls": 0,
+  "production_changed_during_tests": false,
+  "remote_mutations": 0,
+  "skipped": [
+    {
+      "reason": "Historical cache fixture requires its sealed compute code: Legacy compute code differs: G:\\Git\\coliee-case-retrieval\\pipeline_v2\\experiments\\context_manager_v2\\source_gate.py",
+      "test": "setUpClass (pipeline_v2.experiments.cm4_modal_runtime.tests.test_cache_bridge.CloudCacheBridgeTests)"
+    },
+    {
+      "reason": "symlinks unavailable on this Windows volume",
+      "test": "test_rejects_escaping_and_symlinked_inputs (pipeline_v2.experiments.cm4_modal_runtime.tests.test_handoff_prepare.HandoffPrepareTests.test_rejects_escaping_and_symlinked_inputs)"
+    }
+  ],
+  "source_hashes": {
+    "pipeline_v2/agent_harness/ledger.py": "7b4e2b43a6b3e974b9074b07b17daeac10611bb323d290b3df64f7aac8c63737",
+    "pipeline_v2/deployments/modal_cm4_runtime/app.py": "783a24123588176225311ac11e5881d819fd9f2cbc4fcae6087e8e1b6291080f",
+    "pipeline_v2/deployments/modal_cm4_runtime/live_checkpoint_service.py": "f18117537aa42d9afc61dea565846c46c2cb7d8cc224288c60327a454d31d25c",
+    "pipeline_v2/deployments/modal_cm4_runtime/restart_service.py": "9079b31fbeba94d4b94f0a2f66424d8868361cc76968153a00a4e0197ff0e895",
+    "pipeline_v2/experiments/cm4_modal_runtime/abandoned_generation.py": "841e7dd473c9b8142ca98419e12000f37ef35efafa42bc2543334638d96d604b",
+    "pipeline_v2/experiments/cm4_modal_runtime/cache_bridge.py": "cf4ba1b84a86984874ba0961ff43c2a4317c0448f757c2589a1e62c072a993ac",
+    "pipeline_v2/experiments/cm4_modal_runtime/effects.py": "6d0aa4738fda40279e68f32db89e7555b175cd3884bc7669b0134e939b612aab",
+    "pipeline_v2/experiments/cm4_modal_runtime/handoff_operator.py": "5b0b5e1696acd86baff40efcfc00c39ed58033c53ffefe829e136c5907a07321",
+    "pipeline_v2/experiments/cm4_modal_runtime/handoff_prepare.py": "10489ee886a09e2dd47a443cc20b222002271df207fc1339bcd0b31c91592b57",
+    "pipeline_v2/experiments/cm4_modal_runtime/live_checkpoint.py": "5f9212393e54f0a476719e0947446fcd7ed07659ed213b829257e7839aad4ad4",
+    "pipeline_v2/experiments/cm4_modal_runtime/native.py": "1329d77c971d2324c99c1cdc9e834c8ddec55718c284ce5da019badc136878dd",
+    "pipeline_v2/experiments/cm4_modal_runtime/runtime.py": "a9b78c4a2aca4ee27d0ff379ff6162ffb071986a1ce457927db23fff46422fd9",
+    "pipeline_v2/experiments/cm4_modal_runtime/worker.py": "7141a507b254c2c47de4dbd1ade8929452606d7a3fa44c2ed9d121aca79f5f09",
+    "pipeline_v2/experiments/cm4_modal_runtime/worker_restart.py": "d608e683cb6c3333cc89f4d071f1911ec56b329d1cb4dd97e7ce76bdaa0064d6"
+  },
+  "status": "PASS",
+  "tests_run": 76
+}

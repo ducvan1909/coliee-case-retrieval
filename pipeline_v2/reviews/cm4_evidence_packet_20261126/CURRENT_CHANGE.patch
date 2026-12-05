@@ -1,0 +1,859 @@
+--- before/pipeline_v2/experiments/context_manager_v2/engine.py
++++ after/pipeline_v2/experiments/context_manager_v2/engine.py
+@@ -29,7 +29,7 @@
+ from .payload_planning import CompileFrame, memoized_leaf, memoized_feedback, memoized_record
+ from .prompt_profiles import MODEL_SURVEY_EVIDENCE_POLICY, PromptBudgetExceeded
+ 
+-VERSION = 'cm4-query-review-v31'
++VERSION = 'cm4-query-review-v32'
+ 
+ 
+ class SurveyReadUnfit(HarnessError):
+@@ -66,7 +66,7 @@
+     directory = Path(__file__).parent
+     files = [directory / name for name in ('engine.py', 'evidence.py', 'tool_repair.py', 'assessment_options.py',
+                                            'read_options.py', 'query_options.py', 'model_view.py', 'anchor_quote.py',
+-                                           'source_gate.py', 'query_review.py', 'passage_review.py', 'runtime_snapshot.py', 'payload_planning.py',
++                                           'source_gate.py', 'query_review.py', 'passage_review.py', 'evidence_packet.py', 'runtime_snapshot.py', 'payload_planning.py',
+                                            'catalog_descriptor.py', 'prompt_profiles.py', 'candidate_navigation.py', 'survey_policy.py', 'survey_budget.py')]
+     files += [directory.parent / 'context_manager_v1' / 'core.py']
+     root = directory.parents[2]
+@@ -2397,6 +2397,57 @@
+             body = encode(wire)
+         return wire, self.harness._count(body), wire_schema, aliases
+ 
++    def _fit_review_payload(self, payload, schema):
++        """One exact model representation for both review preflight and admission.
++
++        The operation memo key binds all literal inputs, policy and budget. It
++        never hashes the ledger/catalog and is not reused across operations.
++        """
++        policy = getattr(self, 'input_policy', None)
++        budget = self.harness.budget
++        memo = getattr(self, '_compile_memo', None)
++        transport = getattr(policy, 'transport', None)
++        context_cap = getattr(transport, 'max_context_tokens', None)
++        if context_cap is None and transport is not None and type(transport).__module__ == 'pipeline_v2.agent_harness.modal_qwen':
++            from pipeline_v2.agent_harness.modal_qwen import MAX_CONTEXT_TOKENS
++            context_cap = MAX_CONTEXT_TOKENS
++        key = ('review-exact-fit', fingerprint(payload), fingerprint(schema),
++               getattr(policy, 'fingerprint', None), self.counter_binding,
++               getattr(policy, 'catalog_profile', None), getattr(policy, 'instruction_profile', None),
++               sha256(getattr(policy, '_registry_bytes', b'')).hexdigest(),
++               getattr(transport, '_instructions', None),
++               getattr(transport, 'tokenizer_fingerprint', None),
++               getattr(transport, 'prompt_fingerprint', None),
++               budget.max_payload_tokens, budget.max_output_tokens, context_cap)
++        def build():
++            with measure('review_project'):
++                wire, wire_schema, aliases = project(payload, schema)
++            spec = None
++            if policy is not None:
++                try:
++                    with measure('review_exact_count'):
++                        wire, tokens, spec = policy.prepare(wire, wire_schema,
++                            max_payload_tokens=budget.max_payload_tokens)
++                except PromptBudgetExceeded as exc:
++                    return {'unfit': str(exc)}
++                if context_cap is not None and tokens + budget.max_output_tokens > context_cap:
++                    return {'unfit': 'Review input plus output exceeds model context cap'}
++            else:
++                with measure('review_exact_count'):
++                    tokens = self.harness._count(encode(wire))
++            if tokens > budget.max_payload_tokens:
++                return {'unfit': 'Review packet exceeds input budget'}
++            return wire, wire_schema, aliases, tokens, spec
++        result = memo.get_or_build(key, build) if memo is not None else build()
++        if isinstance(result, dict) and 'unfit' in result:
++            raise PromptBudgetExceeded(result['unfit'])
++        return result
++
++    def _fit_review_packet(self, state, context, query, packet):
++        """Preflight the actual identity phase, not canonical/raw packet JSON."""
++        payload, schema, _, _ = passage_review._identity_view(self, state, context, query, packet)
++        return self._fit_review_payload(payload, schema)
++
+     @memoized_record
+     def _combined_query_record(self, state, target):
+         span = target['span_bytes']
+@@ -2782,6 +2833,8 @@
+                 return {'status': 'blocked_unknown', 'model_requests': 0}
+             require(state.pending_action is None, 'Execute pending action before new request')
+             context = self.context()
++            review_prompt_spec = None
++            review_packet_reset = None
+             if recovery:
+                 context['batch_item_limit'] = recovery['max_items']
+             self._compile_memo = CompileFrame(self, state)
+@@ -2822,10 +2875,12 @@
+                     auto_query_view, best = automatic
+                     context.update(auto_query_view)
+                 if passage_review.enabled(review):
+-                    for byte_limit in (5000, 3000, 1800, 900, 450, 180):
++                    frozen = context.get('passage_session', {}).get('identity_packet')
++                    limits = (5000,) if frozen else (5000, 3000, 1800, 900, 450, 180)
++                    for byte_limit in limits:
+                         payload, schema, handles, rows = passage_review.compile_view(
+                             self, state, context, review, byte_limit)
+-                        if survey_policy.enabled(context):
++                        if survey_policy.enabled(context) and not frozen:
+                             payload['m6']['source_survey'] = survey_policy.status(self, context, payload=True)
+                         if getattr(self, 'deterministic_candidate_paging', False) and auto_candidate_view is None:
+                             proposal = candidate_navigation.propose(context, review, payload, schema, handles,
+@@ -2836,14 +2891,40 @@
+                                 context.update(deepcopy(proposal))
+                                 payload, schema, handles, rows = passage_review.compile_view(
+                                     self, state, context, review, byte_limit)
+-                                if survey_policy.enabled(context):
++                                if survey_policy.enabled(context) and not frozen:
+                                     payload['m6']['source_survey'] = survey_policy.status(self, context, payload=True)
+                         if progress_warning is not None:
+                             payload['last_action_feedback']['progress_warning'] = deepcopy(progress_warning)
+                         dispatch = payload['m6']
+-                        payload, tokens, schema, aliases = self._pack_payload(payload, schema)
++                        try:
++                            payload, schema, aliases, tokens, fitted_spec = self._fit_review_payload(payload, schema)
++                        except PromptBudgetExceeded:
++                            continue
+                         if tokens <= self.harness.budget.max_payload_tokens:
+                             best = payload, schema, handles, rows, [], tokens, dispatch, aliases
++                            review_prompt_spec = fitted_spec
++                            break
++                    if best is None and frozen:
++                        # The actual feedback/profile may differ from preflight.
++                        # Preserve selections and return to preparation, never
++                        # pay for an oversized or silently truncated final call.
++                        from .evidence_packet import thaw
++                        review_packet_reset = {'packet_id': frozen['packet_id'],
++                            'reason': 'packet_unfit: packet retained; replace or drop selected refs explicitly'}
++                        thaw(context, review_packet_reset)
++                        for byte_limit in (5000, 3000, 1800, 900, 450, 180):
++                            payload, schema, handles, rows = passage_review.compile_view(self, state, context, review, byte_limit)
++                            if survey_policy.enabled(context):
++                                payload['m6']['source_survey'] = survey_policy.status(self, context, payload=True)
++                            if progress_warning is not None:
++                                payload['last_action_feedback']['progress_warning'] = deepcopy(progress_warning)
++                            dispatch = payload['m6']
++                            try:
++                                payload, schema, aliases, tokens, fitted_spec = self._fit_review_payload(payload, schema)
++                            except PromptBudgetExceeded:
++                                continue
++                            best = payload, schema, handles, rows, [], tokens, dispatch, aliases
++                            review_prompt_spec = fitted_spec
+                             break
+                 leaf_read = context['mode'] in ('query_leaf', 'query_span')
+                 if best is None and leaf_read and not passage_review.enabled(review):
+@@ -2911,8 +2992,8 @@
+                     'common_frame_builds': frame.common_builds, 'source_opens': frame.source_opens,
+                     'record_verifications': frame.record_verifications}
+                 self._compile_memo = None
+-            prompt_spec = None
+-            if getattr(self, 'input_policy', None) is not None:
++            prompt_spec = review_prompt_spec
++            if getattr(self, 'input_policy', None) is not None and review_prompt_spec is None:
+                 payload, tokens, prompt_spec = self.input_policy.prepare(
+                     payload, schema, max_payload_tokens=self.harness.budget.max_payload_tokens)
+             request_id = fingerprint([self.harness.identity.run_id, 'request', state.usage()['requests'] + 1])
+@@ -2941,6 +3022,7 @@
+                 cm_scripted_offline=self.execution_mode == 'offline',
+                 **({'cm_auto_query_view': auto_query_view} if auto_query_view else {}),
+                 **({'cm_auto_candidate_view': auto_candidate_view} if auto_candidate_view else {}),
++                **({'cm_review_packet_reset': review_packet_reset} if review_packet_reset else {}),
+                 **({'cm_prompt_spec': prompt_spec} if prompt_spec is not None else {}))
+             return {'status': 'ready', 'request_id': request_id, 'input_tokens': tokens, 'soft_target_exceeded': tokens > 7900,
+                     'payload': payload, 'manifest': deepcopy(manifest), 'model_requests': 0}
+--- before/pipeline_v2/experiments/context_manager_v2/passage_review.py
++++ after/pipeline_v2/experiments/context_manager_v2/passage_review.py
+@@ -7,8 +7,10 @@
+ from pipeline_v2.agent_harness.contracts import HarnessError, fingerprint, encode
+ from pipeline_v2.agent_harness.evidence import SourceDrift, normalize_result, source_record
+ from pipeline_v2.agent_harness.assessment import validate_assessment_state
+-
+-VERSION = 'cm4-passage-review-v4'
++from . import evidence_packet
++from .prompt_profiles import PromptBudgetExceeded
++
++VERSION = 'cm4-passage-review-v5'
+ IDENTITY_RELATIONS = {
+     'same_decision': ('select', 'confirmed_identity'),
+     'different_decision': ('not_select', 'different_decision'),
+@@ -125,7 +127,8 @@
+     events = engine._events()
+     runtime = getattr(events, 'runtime', None)
+     if runtime is not None:
+-        return deepcopy(runtime.delivered.get((case, digest), []))
++        coverage = getattr(runtime, 'received_coverage', runtime.delivered)
++        return deepcopy(coverage.get((case, digest), []))
+     requests = {row['request_id']: row for row in events if row['kind'] == 'request_admitted'}
+     for event in events:
+         if event['kind'] != 'request_result' or not event.get('received_response'):
+@@ -258,6 +261,25 @@
+     }
+ 
+ 
++def _review_role_refs(rows, query, qcase, case, identities, value):
++    """Qualification on originals, including purpose-bound supplementary reads."""
++    rows = list(rows)
++    allowed = _identity_role_refs(rows, query, qcase, case, identities)
++    for role in evidence_packet.ROLES:
++        allowed[role] = list(dict.fromkeys([*allowed[role], *value['roles'][role]]))
++    for request in value['read_requests']:
++        role = request['role']
++        left, right = request['requested_span']
++        for row in rows:
++            a, b = row['span_bytes']
++            if (row['case_id'] == request['case_id'] and row['source_hash'] == request['source_hash']
++                    and (left <= a < b <= right if role == 'b_identity_refs'
++                         else max(left, a) < min(right, b))):
++                if row['ref'] not in allowed[role]:
++                    allowed[role].append(row['ref'])
++    return allowed
++
++
+ def _target(engine, query, case, kind, span):
+     digest = (engine.harness.identity.query_source_hash if case == engine.harness.identity.query_id
+               else next(hit['source_hash'] for hit in query['hits'] if hit['case_id'] == case))
+@@ -268,7 +290,7 @@
+ def _identity_view(engine, state, context, query, packet):
+     if packet['query_id'] != query['query_id'] or packet['case_id'] != context['passage_session']['candidate_id']:
+         raise HarnessError('Identity packet belongs to a different query or candidate')
+-    rows = deepcopy(packet['rows'])
++    rows = evidence_packet.rows_for_packet(engine, state, query, context['passage_session'], packet)
+     for row in rows:
+         engine.store.verify(row)
+     def refs(values):
+@@ -303,6 +325,8 @@
+                      'query_review': {'query_id': query['query_id']},
+                      'identity_check': {'packet_id': packet['packet_id'], 'roles': {
+                          key: packet[key] for key in ('a_refs', 'b_identity_refs', 'b_rule_refs')}}}
++    if packet.get('missing_reason'):
++        payload['m6']['identity_check']['missing_reason'] = packet['missing_reason']
+     return payload, {'type': 'object', 'anyOf': [engine._branch('conclude_candidate', fields)]}, {}, rows
+ 
+ 
+@@ -314,16 +338,22 @@
+         return _identity_view(engine, state, context, query, local['identity_packet'])
+     active_case = local.get('candidate_id')
+     rows, handles, tools, branches = [], {}, [], []
+-    def add(name, fields, description):
++    def add(name, fields, description, optional=None):
++        optional = optional or {}
+         tools.append({'name': name, 'description': description,
+-                      'parameters': {'type': 'object', 'properties': fields,
++                      'parameters': {'type': 'object', 'properties': {**fields, **optional},
+                                      'required': list(fields), 'additionalProperties': False}})
+-        branches.append(engine._branch(name, fields))
++        branch = engine._branch(name, {**fields, **optional})
++        branch['properties']['args']['required'] = list(fields)
++        branches.append(branch)
+     def choice(values):
+         return {'type': 'string', 'enum': list(values)}
+     def references(values):
+         values = list(dict.fromkeys(values))
+-        return {'type': 'array', 'items': choice(values), 'maxItems': len(values)}
++        # maxItems=0 already permits only []; an empty enum adds an avoidable
++        # structured-decoder compatibility risk for unavailable identity refs.
++        return {'type': 'array', 'items': choice(values) if values else {'type': 'string'},
++                'maxItems': len(values)}
+     cases = sorted(query['candidate_ids'])
+     seen = set(query['survey_exposed'])
+     offset = local.get('survey_offset', 0)
+@@ -416,7 +446,7 @@
+             rows.append(_record(engine,case,primary['source_hash'],
+                                 [at,min(primary['span_bytes'][1],at+byte_limit)],
+                                 'Retrieved passage for comparison with additional evidence'))
+-        for ref in local.get('support_refs',[]):
++        for ref in (() if identity_enabled else local.get('support_refs', [])):
+             if ref in state.catalog:
+                 rows.append(deepcopy(state.catalog[ref]))
+         if not extra:
+@@ -443,26 +473,41 @@
+         ranges += [r['span_bytes'] for r in rows if r['case_id'] == case]
+         b_refs = [r['ref'] for r in rows if r['case_id'] == case]
+         conclusion = conclusions(context, query).get(case)
++        review_draft = evidence_packet.draft(engine, local, query, case) if identity_enabled else None
++        if review_draft:
++            evidence_packet.refresh(review_draft, lambda c, h: delivered(engine, c, h))
++        role_refs = (_review_role_refs(rows, query, qcase, case, identity_spans, review_draft)
++                     if review_draft else _identity_role_refs(rows, query, qcase, case, identity_spans))
+         for hit in sorted(query['hits'], key=lambda row: (row['case_id'], row['span_bytes'], hit_id(row))):
+             if hit['case_id'] == case:
+                 hit_view.append({'hit_ref': hit_id(hit), 'source_span': hit['span_bytes'],
+                                  'read_complete': _contains(hit['span_bytes'], ranges)})
+         if conclusion is None:
+             # xgrammar rejects uniqueItems; execute() validates duplicate refs.
+-            add('conclude_candidate', {
++            negative_fields = {
+                 'decision': choice(('not_select',) if identity_enabled else ('select', 'not_select')),
+                 'reason': {'type': 'string', 'minLength': 4, 'maxLength': 240},
+                 'a_refs': references(r['ref'] for r in rows if r['case_id'] == qcase),
+                 'b_refs': references(b_refs),
+-                'identity_refs': references(r['ref'] for r in rows)},
++                'identity_refs': references((ref for ref in role_refs['b_identity_refs']
++                                             if ref in {r['ref'] for r in rows})
++                                            if identity_enabled else (r['ref'] for r in rows))}
++            if identity_enabled:
++                can_compare_identity = bool(negative_fields['a_refs']['maxItems']
++                                            and negative_fields['identity_refs']['maxItems'])
++                negative_fields['disposition'] = choice(('different_decision', 'insufficient_identity')
++                                                       if can_compare_identity else ('insufficient_identity',))
++            add('conclude_candidate', negative_fields,
+                 'Finalize not_select once for this search after your identity review. If evidence is still missing and you want to keep checking, read more or leave temporarily.'
+-                if identity_enabled else 'Finalize this candidate once for this search with current evidence.')
+-            role_refs = _identity_role_refs(rows, query, qcase, case, identity_spans)
++                if identity_enabled else 'Finalize this candidate once for this search with current evidence.',
++                evidence_packet.controls_schema() if identity_enabled else None)
+             if identity_enabled and all(role_refs.values()):
+-                add('request_identity_check', {role: {**references(refs), 'minItems': 1}
++                add('request_identity_check', {role: {**references(refs), 'minItems': 1,
++                                                    'maxItems': min(len(refs), evidence_packet.MAX_ROLE_REFS)}
+                                                for role, refs in role_refs.items()},
+                     'After reading, request one identity-only decision using A authority context, B self-identity and B rule context. '
+-                    'Choose received evidence for all three roles. No proposed select reason is supplied.')
++                    'Choose received evidence for all three roles. No proposed select reason is supplied.',
++                    evidence_packet.controls_schema())
+         reading = {}
+         if extra and end < right:
+             ref = 'continue-' + fingerprint([query['query_id'],extra,end])[:16]
+@@ -570,6 +615,23 @@
+             'conclusion_status': 'final' if conclusion else 'pending',
+             'decision': conclusion['decision'] if conclusion else 'not_select',
+             'conclusion': deepcopy(conclusion)}
++        if identity_enabled:
++            selected = evidence_packet.selected_refs(review_draft)
++            if selected:
++                payload['m6']['retained_evidence'] = review_draft['roles']
++            pending = [r for r in review_draft['read_requests'] if r['status'] == 'pending']
++            if pending:
++                payload['m6']['requested_evidence'] = [
++                    {'request_key': r['request_key'], 'role': r['role'],
++                     'span_bytes': r['requested_span']} for r in pending]
++            # Full optional decoder contract is retained. The prompt projection
++            # factors its repeated descriptors into one shared short instruction.
++            for tool, branch in zip(tools, branches):
++                if tool['name'] in evidence_packet.READ_ACTIONS:
++                    optionals = {'retain_evidence': evidence_packet.retain_schema(),
++                                 **evidence_packet.controls_schema()}
++                    tool['parameters']['properties'].update(deepcopy(optionals))
++                    branch['properties']['args']['properties'].update(deepcopy(optionals))
+     if local.get('search_feedback'):
+         payload['m6']['within_case_search'] = deepcopy(local['search_feedback'])
+     payload['available_tools'] = tools
+@@ -585,6 +647,23 @@
+     local = context.setdefault('passage_session', {})
+     local.pop('last_read_feedback', None)
+     accepted, invalidated = [], []
++    identity_enabled = getattr(engine, 'identity_check_enabled', False)
++    active_case = local.get('candidate_id')
++    if identity_enabled and active_case:
++        value = evidence_packet.draft(engine, local, query, active_case)
++        evidence_packet.refresh(value, lambda c, h: delivered(engine, c, h))
++        if args.get('release_requests'):
++            evidence_packet.release(value, args['release_requests'])
++        if 'retain_evidence' in args:
++            current, catalog, received = state.current_records, state.catalog, state.delivered
++            candidates = [*current.values(), *(catalog[ref] for ref in evidence_packet.selected_refs(value)
++                                                if ref in catalog and ref not in current)]
++            allowed = _review_role_refs(candidates, query, engine.harness.identity.query_id,
++                active_case, _self_identity_spans(_raw(engine, active_case, value['binding']['candidate_source_hash'])), value)
++            value = evidence_packet.replace(value, args['retain_evidence'], current, catalog, received, allowed)
++            for ref in evidence_packet.selected_refs(value):
++                engine.store.verify(catalog.get(ref) or current[ref])
++        local['review_evidence'] = value
+     if name == 'show_context_page':
+         local['survey_offset'] = manifest['handles'][args['page_ref']]['offset']
+     elif name == 'open_candidate_passages':
+@@ -598,6 +677,9 @@
+         local.update(candidate_id=case, survey_offset=offset)
+         local.setdefault('region_index', 0)
+         local.pop('leave_reason', None)
++        context.get('passage_positions', {}).get(query['query_id'], {}).pop(case, None)
++        if identity_enabled:
++            local['review_evidence'] = evidence_packet.draft(engine, local, query, case)
+         context.update(candidate_id=case,mode='assessment',stage='reading')
+     elif name == 'return_to_candidates':
+         if not args['reason'].strip():
+@@ -615,7 +697,7 @@
+         if target['kind']=='extra_continuation':
+             local['extra_cursor']=target['cursor']
+         else:
+-            if local.get('extra_target'):
++            if local.get('extra_target') and not identity_enabled:
+                 extra=local['extra_target']
+                 supporting=[row['ref'] for row in manifest['excerpts']
+                             if row['case_id']==extra['case_id']
+@@ -628,7 +710,14 @@
+         if local.get('extra_target'):
+             previous = local['extra_target']
+             local.setdefault('purpose_positions',{})[fingerprint(previous)] = local.get('extra_cursor',previous['span_bytes'][0])
++            if identity_enabled:
++                while len(local['purpose_positions']) > evidence_packet.MAX_READ_REQUESTS:
++                    local['purpose_positions'].pop(next(iter(local['purpose_positions'])))
+         target = deepcopy(manifest['handles'][args['target_ref']])
++        if identity_enabled:
++            role = {'read_candidate_identity': 'b_identity_refs', 'read_passage_attribution': 'b_rule_refs',
++                    'read_query_citation_context': 'a_refs'}[name]
++            evidence_packet.add_request(local['review_evidence'], target, role)
+         local['extra_target'] = target
+         saved = local.get('purpose_positions',{}).get(fingerprint(target),target['span_bytes'][0])
+         local['extra_cursor'] = saved if saved < target['span_bytes'][1] else target['span_bytes'][0]
+@@ -643,6 +732,8 @@
+         if not _contains(target['span_bytes'], delivered(engine, case, digest)):
+             raise HarnessError('Revisit target has not been received')
+         local['extra_target'] = deepcopy(target)
++        if identity_enabled:
++            evidence_packet.add_request(local['review_evidence'], target, 'b_rule_refs')
+         local.pop('extra_cursor', None)
+     elif name == 'read_case_passages':
+         case = local['candidate_id']
+@@ -673,6 +764,8 @@
+             target, gaps = fresh[0]
+             local['extra_target'] = target
+             local['extra_cursor'] = gaps[0][0]
++            if identity_enabled:
++                evidence_packet.add_request(local['review_evidence'], target, 'b_rule_refs')
+             local['search_feedback'] = {'status': 'new_content', 'span_bytes': target['span_bytes'],
+                                         'new_spans': gaps, 'new_bytes': sum(r-l for l,r in gaps),
+                                         'note': 'Located source bytes not yet received at search time. Delivery is counted only after the next payload receipt; legal relevance remains unverified.'}
+@@ -686,29 +779,30 @@
+             raise HarnessError('Identity check unavailable for this candidate')
+         if local.get('identity_packet'):
+             raise HarnessError('Identity packet is already frozen')
+-        roles = {'a_refs': engine.harness.identity.query_id, 'b_identity_refs': case, 'b_rule_refs': case}
+-        for key, side in roles.items():
+-            if not args[key] or len(args[key]) != len(set(args[key])):
+-                raise HarnessError('Identity check needs nonempty distinct references for all three roles; read missing evidence first')
+-            for ref in args[key]:
+-                row = state.current_records.get(ref)
+-                if row is None or row['case_id'] != side or ref not in state.delivered:
+-                    raise HarnessError('Identity check evidence must be received in the current pair')
+-                engine.store.verify(row)
+-        digest = next(h['source_hash'] for h in query['hits'] if h['case_id'] == case)
+-        role_refs = _identity_role_refs(state.current_records.values(), query, engine.harness.identity.query_id,
+-                                        case, _self_identity_spans(_raw(engine, case, digest)))
+-        for role, allowed in role_refs.items():
+-            if not set(args[role]) <= set(allowed):
+-                raise HarnessError(f'Invalid identity packet role {role}; read the corresponding source context first')
+-        packet = {**deepcopy(args), 'query_id': query['query_id'], 'case_id': case,
+-                  'rows': [deepcopy(state.current_records[ref]) for ref in dict.fromkeys(
+-                      args['a_refs'] + args['b_identity_refs'] + args['b_rule_refs'])]}
+-        packet['packet_id'] = fingerprint(packet)
+-        payload, _, _, _ = _identity_view(engine, state, context, query, packet)
+-        if engine.harness._count(encode(payload)) > engine.harness.budget.max_payload_tokens:
+-            raise HarnessError('Identity packet exceeds payload budget; choose shorter source evidence before entering the check')
+-        local['identity_packet'] = packet
++        current, catalog = state.current_records, state.catalog
++        value = local['review_evidence']
++        candidates = [*current.values(), *(catalog[ref] for ref in evidence_packet.selected_refs(value)
++                                           if ref in catalog and ref not in current)]
++        digest = value['binding']['candidate_source_hash']
++        allowed = _review_role_refs(candidates, query, engine.harness.identity.query_id,
++                                   case, _self_identity_spans(_raw(engine, case, digest)), value)
++        roles = {role: args[role] for role in evidence_packet.ROLES}
++        if not all(roles.values()):
++            raise HarnessError('Identity check needs nonempty references for all three roles')
++        value = evidence_packet.replace(value, roles, current, catalog, state.delivered, allowed)
++        evidence_packet.require_ready(value, ready=args.get('ready', True),
++                                      missing_reason=args.get('missing_reason', ''))
++        packet, _ = evidence_packet.packet(engine, query, case, value, catalog)
++        try:
++            engine._fit_review_packet(state, context, query, packet)
++        except PromptBudgetExceeded as exc:
++            # The selection itself was valid. Persist it as a draft so an unfit
++            # freeze cannot lose refs selected for the first time in this action.
++            local['review_evidence'] = value
++            local['last_read_feedback'] = ('packet_unfit: selected evidence retained; choose shorter received refs or drop explicitly. ' + str(exc))[:240]
++        else:
++            local['review_evidence'] = value
++            local['identity_packet'] = packet
+     elif name == 'conclude_candidate':
+         case = local.get('candidate_id')
+         if case not in query['candidate_ids']:
+@@ -716,6 +810,21 @@
+         if case_done(context, query, case):
+             raise HarnessError('Candidate conclusion is already final and locked')
+         packet = local.get('identity_packet')
++        if identity_enabled and packet is None and args['decision'] == 'not_select':
++            value = local['review_evidence']
++            evidence_packet.require_ready(value, ready=args.get('ready', True),
++                                          missing_reason=args.get('missing_reason', ''))
++            disposition = args.get('disposition')
++            if disposition not in ('different_decision', 'insufficient_identity'):
++                raise HarnessError('Direct not_select requires an explicit identity disposition')
++            if disposition == 'different_decision' and (not args['a_refs'] or not args['identity_refs']):
++                raise HarnessError('Different decision requires received A and candidate identity evidence')
++            current = state.current_records
++            permitted = _review_role_refs(current.values(), query, engine.harness.identity.query_id, case,
++                _self_identity_spans(_raw(engine, case, value['binding']['candidate_source_hash'])), value)
++            if (not set(args['identity_refs']) <= set(permitted['b_identity_refs'])
++                    or not set(args['a_refs']) <= set(permitted['a_refs'])):
++                raise HarnessError('Direct conclusion requires A context and B self-identity role evidence')
+         if getattr(engine, 'survey_first', False) and packet:
+             relation = args.get('identity_relation')
+             if relation not in IDENTITY_RELATIONS or 'decision' in args or 'disposition' in args:
+@@ -785,6 +894,9 @@
+             local.clear()
+             local['survey_offset'] = offset
+             context.update(candidate_id=None, mode='results', stage='ready')
++        else:
++            local.pop('review_evidence', None)
++        context.get('passage_positions', {}).get(query['query_id'], {}).pop(case, None)
+     elif name == 'assess_passages':
+         raise HarnessError('Per-passage assessment is unavailable; candidates have one final conclusion')
+     elif name == 'conclude_search_query':
+--- before/pipeline_v2/experiments/context_manager_v2/model_view.py
++++ after/pipeline_v2/experiments/context_manager_v2/model_view.py
+@@ -133,6 +133,24 @@
+         m6['assessment_ref_sides'] = {'query case': sides['A'], 'candidate case': sides['B_by_candidate']}
+     if 'available_tools' in wire:
+         wire['available_tools'] = _tool_guidance(wire['available_tools'])
++        retained = False
++        controls = False
++        for tool in wire['available_tools']:
++            fields = tool.get('parameters', {}).get('properties', {})
++            if 'retain_evidence' in fields:
++                retained = True
++                fields.pop('retain_evidence')
++            for name in ('ready', 'missing_reason', 'release_requests'):
++                if name in fields:
++                    controls = True
++                    fields.pop(name)
++        if retained or controls:
++            # Decoder retains exact optional schemas; describe common controls
++            # once instead of copying the object into every reading tool.
++            wire['m6']['evidence_controls'] = (
++                'Optional read retain_evidence={a_refs:[],b_identity_refs:[],b_rule_refs:[]} replaces selection; '
++                'omit keeps. Use current/retained refs. Optional ready, missing_reason, '
++                'release_requests:[{request_key,reason}] releases unread scopes.')
+     for key in _M6_HOST_FIELDS:
+         m6.pop(key, None)
+     for row in m6.get('source_needs', {}).values():
+@@ -231,6 +249,14 @@
+     for field, value in args.items():
+         if field.endswith(('_ref', '_refs')) or field == 'counterevidence':
+             args[field] = resolve(value)
++        elif field == 'retain_evidence' and isinstance(value, dict):
++            for role in ('a_refs', 'b_identity_refs', 'b_rule_refs'):
++                if role in value:
++                    value[role] = resolve(value[role])
++        elif field == 'release_requests' and isinstance(value, list):
++            for request in value:
++                if isinstance(request, dict) and 'request_key' in request:
++                    request['request_key'] = resolve(request['request_key'])
+         elif field in _SIDE_FIELDS and isinstance(value, str):
+             args[field] = _INTERNAL_SIDES.get(value, value)
+         elif field == 'speaker' and isinstance(value, dict) and isinstance(side := value.get('side'), str):
+--- before/pipeline_v2/experiments/context_manager_v2/runtime_snapshot.py
++++ after/pipeline_v2/experiments/context_manager_v2/runtime_snapshot.py
+@@ -85,6 +85,10 @@
+         self.receipts = {}
+         self.queries = {}
+         self.delivered = {}
++        # Exact byte union, including whitespace. Unlike guard coverage, this
++        # projection supports logical read obligations and never grows merely
++        # because an already received span was shown again.
++        self.received_coverage = {}
+         self.needs = {}
+         self.result_needs = {}
+         self.successful_search_actions = []
+@@ -236,6 +240,9 @@
+         if kind == 'run_created':
+             self.observations.append(event['initial_result']['observation'])
+         elif kind == 'request_admitted':
++            if event.get('cm_review_packet_reset'):
++                from .evidence_packet import thaw
++                thaw(self.context, event['cm_review_packet_reset'])
+             self.requests[event['request_id']] = event
+             if 'cm_query_navigation' in event:
+                 page = event['cm_query_navigation']
+@@ -264,7 +271,9 @@
+                     nav['previews'].update(row['region_ref'] for row in (page['current'], *page['children']))
+                 for row in admission['excerpts']:
+                     if row['ref'] in admission['current_payload_source_refs']:
+-                        self.delivered.setdefault((row['case_id'], row['source_hash']), []).append(row['span_bytes'])
++                        key = row['case_id'], row['source_hash']
++                        self.delivered.setdefault(key, []).append(row['span_bytes'])
++                        self._add_received_span(key, row['span_bytes'])
+                 query = self.queries.get(admission.get('cm_search_query_id'))
+                 if query is not None:
+                     previous_exposure = (query['survey_exposed'], query['raw_exposed'])
+@@ -383,6 +392,31 @@
+                 merged.append([left, right])
+         groups[key] = merged
+ 
++    def _add_received_span(self, key, span):
++        left, right = span
++        prior = self.received_coverage.get(key, [])
++        # Repeated visible anchors/headers are the common case. Avoid sorting
++        # or allocating a replacement list when there is no new coverage.
++        for a, b in prior:
++            if a <= left and right <= b:
++                return
++            if a > right:
++                break
++        merged, inserted = [], False
++        for a, b in prior:
++            if b < left:
++                merged.append([a, b])
++            elif right < a:
++                if not inserted:
++                    merged.append([left, right])
++                    inserted = True
++                merged.append([a, b])
++            else:
++                left, right = min(left, a), max(right, b)
++        if not inserted:
++            merged.append([left, right])
++        self.received_coverage[key] = merged
++
+     def _index_guard(self, event):
+         """Accumulate immutable source coverage; receipts alone establish delivery."""
+         kind = event['kind']
+--- /dev/null
++++ after/pipeline_v2/experiments/context_manager_v2/evidence_packet.py
+@@ -0,0 +1,245 @@
++"""Bounded review selections and literal display unions; no semantic decisions."""
++from copy import deepcopy
++from hashlib import sha256
++
++from pipeline_v2.agent_harness import SourceExcerpt
++from pipeline_v2.agent_harness.contracts import HarnessError, fingerprint
++from pipeline_v2.agent_harness.evidence import source_record, SourceDrift
++from pipeline_v2.runtime_timing import timed
++
++VERSION = 'cm4-evidence-packet-v1'
++ROLES = ('a_refs', 'b_identity_refs', 'b_rule_refs')
++MAX_ROLE_REFS = 8
++MAX_UNIQUE_REFS = 16
++MAX_READ_REQUESTS = 8
++READ_ACTIONS = {'continue_raw_evidence', 'read_candidate_identity', 'read_passage_attribution',
++                'read_query_citation_context', 'revisit_case_passage', 'read_case_passages',
++                'return_to_candidates'}
++
++
++def binding(engine, query, case):
++    return {'query_id': query['query_id'], 'need_id': query['need_id'],
++            'query_case_id': engine.harness.identity.query_id,
++            'query_source_hash': engine.harness.identity.query_source_hash,
++            'candidate_id': case,
++            'candidate_source_hash': next(h['source_hash'] for h in query['hits'] if h['case_id'] == case)}
++
++
++def draft(engine, local, query, case):
++    expected = binding(engine, query, case)
++    value = local.get('review_evidence')
++    if value is None:
++        return {'version': VERSION, 'binding': expected, 'revision': 0,
++                'roles': {role: [] for role in ROLES}, 'read_requests': []}
++    if value.get('version') != VERSION or value.get('binding') != expected:
++        raise HarnessError('Review evidence belongs to a different pair or source')
++    return deepcopy(value)
++
++
++def retain_schema():
++    return {'type': 'object', 'properties': {
++        role: {'type': 'array', 'items': {'type': 'string'}, 'maxItems': MAX_ROLE_REFS}
++        for role in ROLES}, 'required': list(ROLES), 'additionalProperties': False}
++
++
++def controls_schema():
++    return {
++        'ready': {'type': 'boolean'},
++        'missing_reason': {'type': 'string', 'maxLength': 160},
++        'release_requests': {'type': 'array', 'maxItems': MAX_READ_REQUESTS,
++            'items': {'type': 'object', 'properties': {
++                'request_key': {'type': 'string'},
++                'reason': {'type': 'string', 'minLength': 4, 'maxLength': 160}},
++                'required': ['request_key', 'reason'], 'additionalProperties': False}}}
++
++
++def gaps(span, coverage):
++    at, end = span
++    out = []
++    for left, right in sorted(coverage):
++        if right <= at or left >= end:
++            continue
++        if left > at:
++            out.append([at, min(left, end)])
++        at = max(at, right)
++    if at < end:
++        out.append([at, end])
++    return out
++
++
++def selected_refs(value):
++    return list(dict.fromkeys(ref for role in ROLES for ref in value['roles'][role]))
++
++
++def replace(value, roles, current, catalog, received, allowed):
++    if set(roles) != set(ROLES):
++        raise HarnessError('retain_evidence requires the three role arrays')
++    normalized = {}
++    prior = set(selected_refs(value))
++    bind = value['binding']
++    for role in ROLES:
++        values = roles[role]
++        if not isinstance(values, list) or any(not isinstance(ref, str) for ref in values):
++            raise HarnessError('Evidence refs must be arrays of strings')
++        values = list(dict.fromkeys(values))
++        if len(values) > MAX_ROLE_REFS:
++            raise HarnessError('Evidence role cap exceeded; replace or drop refs explicitly')
++        side = bind['query_case_id'] if role == 'a_refs' else bind['candidate_id']
++        digest = bind['query_source_hash'] if role == 'a_refs' else bind['candidate_source_hash']
++        for ref in values:
++            row = current.get(ref) or (catalog.get(ref) if ref in prior else None)
++            if (row is None or ref not in received or row['case_id'] != side
++                    or row['source_hash'] != digest or ref not in allowed.get(role, [])):
++                raise HarnessError('Evidence selection needs received refs in the current pair and role')
++        normalized[role] = values
++    if len(set(ref for refs in normalized.values() for ref in refs)) > MAX_UNIQUE_REFS:
++        raise HarnessError('Evidence unique-ref cap exceeded; replace or drop refs explicitly')
++    result = deepcopy(value)
++    if normalized != result['roles']:
++        result['roles'] = normalized
++        result['revision'] += 1
++        result.pop('model_readiness', None)
++    return result
++
++
++def add_request(value, target, role):
++    scope = target.get('requested_span', target['span_bytes'])
++    entry = {'case_id': target['case_id'], 'source_hash': target['source_hash'],
++             'requested_span': list(scope), 'role': role}
++    key = fingerprint(entry)[:20]
++    if any(row['request_key'] == key for row in value['read_requests']):
++        return
++    active = [row for row in value['read_requests'] if row['status'] == 'pending']
++    if len(active) >= MAX_READ_REQUESTS:
++        raise HarnessError('Read-request cap exceeded; resolve or release a requested scope')
++    # Resolved work remains in its durable action event, not an unbounded draft list.
++    value['read_requests'] = [*active, {**entry, 'request_key': key, 'status': 'pending'}]
++    value['revision'] += 1
++    value.pop('model_readiness', None)
++
++
++def refresh(value, delivered):
++    coverage = {}
++    for row in value['read_requests']:
++        if row['status'] != 'pending':
++            continue
++        key = row['case_id'], row['source_hash']
++        if key not in coverage:
++            coverage[key] = delivered(*key)
++        if not gaps(row['requested_span'], coverage[key]):
++            row['status'] = 'received'
++
++
++def release(value, releases):
++    rows = {row['request_key']: row for row in value['read_requests']}
++    seen = set()
++    for item in releases:
++        key, reason = item.get('request_key'), item.get('reason', '')
++        if key not in rows or key in seen or not isinstance(reason, str) or not 4 <= len(reason.strip()) <= 160:
++            raise HarnessError('Release needs a known request key and an explicit reason')
++        seen.add(key)
++        rows[key].update(status='released', resolution_reason=reason)
++    if releases:
++        value['revision'] += 1
++        value.pop('model_readiness', None)
++
++
++def require_ready(value, *, ready=True, missing_reason=''):
++    pending = [row['request_key'] for row in value['read_requests'] if row['status'] == 'pending']
++    if pending:
++        raise HarnessError('Unread requested evidence; continue or explicitly release scope ' + ','.join(pending))
++    if ready is not True:
++        raise HarnessError('Evidence is not ready; read more or leave this candidate pending')
++    if not isinstance(missing_reason, str) or len(missing_reason) > 160:
++        raise HarnessError('Missing-evidence reason is too long')
++    value['model_readiness'] = {'status': 'ready', 'missing_reason': missing_reason}
++
++
++@timed('review_packet_assemble')
++def assemble(engine, roles, records):
++    """Return deduplicated rows, role mapping and host-only original lineage.
++
++    Every union is covered by selected originals; no gap bytes are invented.
++    Original records/provenance remain untouched in the catalog.
++    """
++    unique = list(dict.fromkeys(ref for role in ROLES for ref in roles[role]))
++    groups = {}
++    for ref in unique:
++        row = records.get(ref)
++        if row is None:
++            raise HarnessError('Selected evidence is missing from its canonical catalog')
++        engine.store.verify(row)
++        groups.setdefault((row['case_id'], row['source_hash']), []).append(row)
++    rows, lineage, mapping = [], [], {}
++    for (case, digest), originals in sorted(groups.items()):
++        blocks = []
++        for row in sorted(originals, key=lambda r: (*r['span_bytes'], r['ref'])):
++            left, right = row['span_bytes']
++            if blocks and left <= blocks[-1][1]:
++                blocks[-1][1] = max(blocks[-1][1], right)
++                blocks[-1][2].append(row)
++            else:
++                blocks.append([left, right, [row]])
++        for left, right, members in blocks:
++            if len(members) == 1:
++                view = deepcopy(members[0])
++            else:
++                raw = engine.store.raw_reader(case)
++                if sha256(raw).hexdigest() != digest:
++                    raise SourceDrift(case)
++                components = {}
++                for row in members:
++                    for component in row.get('provenance', {}).get('components', []):
++                        components.setdefault(fingerprint(component), deepcopy(component))
++                provenance = {'extraction_method': VERSION,
++                              'source_label': 'Selected literal evidence; source relationship unverified',
++                              'semantic_status': 'unverified'}
++                if components:
++                    provenance['components'] = list(components.values())
++                text = raw[left:right]
++                view = source_record(SourceExcerpt(case, digest, (left, right), text.decode('utf-8'),
++                                     sha256(text).hexdigest(), provenance=provenance), overlay=True)
++            rows.append(view)
++            refs = [r['ref'] for r in members]
++            lineage.append({'ref': view['ref'], 'case_id': case, 'source_hash': digest,
++                            'span_bytes': [left, right], 'original_refs': refs,
++                            'original_fingerprints': [fingerprint(r) for r in members]})
++            mapping.update({ref: view['ref'] for ref in refs})
++    role_views = {role: list(dict.fromkeys(mapping[ref] for ref in roles[role])) for role in ROLES}
++    return rows, role_views, lineage
++
++
++def packet(engine, query, case, value, records):
++    rows, roles, lineage = assemble(engine, value['roles'], records)
++    result = {'version': VERSION, 'query_id': query['query_id'], 'case_id': case,
++              'binding': deepcopy(value['binding']), 'selected': deepcopy(value['roles']),
++              **roles, 'display': lineage,
++              'missing_reason': value.get('model_readiness', {}).get('missing_reason', '')}
++    result['packet_id'] = fingerprint(result)
++    return result, rows
++
++
++def rows_for_packet(engine, state, query, local, packet):
++    if packet.get('version') != VERSION:
++        raise HarnessError('Unsupported frozen evidence-packet version')
++    if packet.get('binding') != binding(engine, query, local['candidate_id']):
++        raise HarnessError('Frozen packet belongs to a different source or pair')
++    catalog = state.catalog
++    rows, roles, lineage = assemble(engine, packet['selected'], catalog)
++    expected = {key: value for key, value in packet.items() if key != 'packet_id'}
++    if fingerprint(expected) != packet['packet_id'] or lineage != packet['display'] or any(
++            roles[role] != packet[role] for role in ROLES):
++        raise HarnessError('Frozen evidence packet or original provenance changed')
++    return rows
++
++
++def thaw(context, reset):
++    """Apply the small durable admission transition; dry previews mutate only a clone."""
++    local = context['passage_session']
++    if local.get('identity_packet', {}).get('packet_id') != reset['packet_id']:
++        raise HarnessError('Cannot reset a different frozen evidence packet')
++    local.pop('identity_packet')
++    if local.get('review_evidence'):
++        local['review_evidence'].pop('model_readiness', None)
++    local['last_read_feedback'] = reset['reason']
++    context['revision'] += 1

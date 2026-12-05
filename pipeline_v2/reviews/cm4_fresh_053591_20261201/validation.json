@@ -1,0 +1,125 @@
+{
+  "status": "COMPLETION_QUEUE_FIXED_FRESH_CASE_PREPARED_LOCAL_TESTS_PASS_CLOUD_NOT_RUN",
+  "query_contract": {
+    "completion_policy": "final_citation_is_workflow_decision_v1",
+    "gold_in_payload": false,
+    "imported_cache_count": 0,
+    "imported_event_count": 0,
+    "independent_case": true,
+    "inherited_unknowns": false,
+    "query_bytes": 13312,
+    "query_id": "053591.txt",
+    "query_source_sha256": "3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989"
+  },
+  "bundle_id": "48db6ff83182ea36c05b844b",
+  "manifest_sha256": "48db6ff83182ea36c05b844b112ed612c09998ca6ba32812b3c9654a48f8bce9",
+  "code_pins": 208,
+  "upload_files": 5,
+  "upload_bytes": 20329377,
+  "overlay_bytes": 1013760,
+  "source_only_selection": true,
+  "selected_query_gold_values_used": false,
+  "actual_prior_pending_fixture": {
+    "pending_pairs": 41,
+    "active_queries": 12,
+    "final_unresolved_preserved": 188,
+    "old_context_not_mutated": true
+  },
+  "main_tests": {
+    "completion_replay_navigation": {
+      "count": 69,
+      "seconds": 24.56,
+      "result": "PASS"
+    },
+    "fresh_guard_cloudjournal_runner": {
+      "count": 21,
+      "seconds": 3.847,
+      "result": "PASS"
+    },
+    "actual_fresh_worker_registry_delta": {
+      "count": 1,
+      "seconds": 13.991,
+      "result": "PASS",
+      "network_forbidden": true,
+      "initial_requests_actions": [
+        0,
+        0
+      ],
+      "imported_cache_count": 0,
+      "helper_admissions": 0,
+      "old_blocked_refs": [],
+      "next_new_admission_retry_of": null,
+      "restored_requests_actions": [
+        1,
+        0
+      ],
+      "historical_unknown_receipts": 0,
+      "historical_aborts": 0
+    },
+    "helper_cost_unknown_fixture": {
+      "count": 1,
+      "seconds": 12.07,
+      "result": "PASS",
+      "known_input_floor": 600,
+      "unknown_input_cost_null": true,
+      "actual_provider_calls": 0
+    }
+  },
+  "independent_review": {
+    "implementer_core_tests": 69,
+    "implementer_seconds": 23.185,
+    "source_only_selection_criteria": "reviewed",
+    "actual_pending_projection": "PASS_read_only",
+    "fresh_compute_projection_and_no_legacy_cache": "PASS_read_only",
+    "frozen_GPU_config_source_hashes": "5_PASS_against_sealed_5e_manifest",
+    "full_fresh_branch_final_acceptance": "NOT_COMPLETED_subagent_usage_limit;Main_finished_tests_no_silent_model_fallback"
+  },
+  "compatibility": "Legacy paid compute cache rejects changed workflow hash by design; freshcaseusescurrentcomputeidentityandimportsnoresults. Oldsealedrunsunchanged.",
+  "prior_test_failures_fixed": [
+    "worker.execute missing write_once import",
+    "fresh result missing inherited_parent_state flag",
+    "accountingfixture withstatement patch typo"
+  ],
+  "model_prompt_labels_changed": false,
+  "completion_gating_changed": true,
+  "new_phase_or_model_judge": false,
+  "new_own_case_budget": {
+    "controller_requests": 1109,
+    "embedding_requests": 23,
+    "reranker_requests": 24
+  },
+  "old_campaign_budget_reset": false,
+  "old_unknown_reconciled_or_resent": false,
+  "new_codex_model_calls": 0,
+  "new_codex_RPC_calls": 0,
+  "new_codex_deploys": 0,
+  "new_uploads": 0,
+  "admissions": 0,
+  "fresh_gold_evaluation_done": false,
+  "cloud_or_semantic_PASS_claim": false,
+  "hashes": {
+    "pipeline_v2\\reviews\\cm4_fresh_053591_20261201\\AG_RUN.md": "8dc623291999b43612ec816c0092f22fc1baa9fe11dc4e22e843477a5b2bdd18",
+    "pipeline_v2\\reviews\\cm4_fresh_053591_20261201\\REPORT.md": "e8f2d90d82718b787b37dfab982a84b54b421a380f559b7673d3e25f2ec11f98",
+    "pipeline_v2\\reviews\\cm4_fresh_053591_20261201\\run.py": "72836ea7336752c899501f322fff39cec6f870156bdba658aae32f5580971b73",
+    "pipeline_v2\\reviews\\cm4_fresh_053591_20261201\\selection.json": "552870c46e591daa9dc46ed6a600372e34d1bc99d184195f355be2c6eb59e94f",
+    "pipeline_v2\\reviews\\cm4_fresh_053591_20261201\\test_run.py": "c9bb35692d4bd2bb05deab27948e66e261c5e828caf8af089ea93456f2fcf717",
+    "pipeline_v2\\experiments\\cm4_modal_runtime\\fresh_case.py": "34deb0502dabe11368c3af31825acbebfce9670ffe5b6e6a85be42f2237516a0",
+    "pipeline_v2\\deployments\\modal_cm4_runtime\\fresh_case_service.py": "183363686f0fa7728df8bc46468c5111dd8f3a330f2965d632d16af7f3244284",
+    "pipeline_v2\\experiments\\cm4_modal_runtime\\cache_bridge.py": "16a4117217544586a7d3e4ce32367968b59db03c73d3055b1a03542930e18feb",
+    "pipeline_v2\\experiments\\cm4_modal_runtime\\worker.py": "1378512accd64cf250518bc89500fc4bed3be455cafdd360572ef2fff485700f",
+    "pipeline_v2\\experiments\\cm4_modal_runtime\\native.py": "7f0517556f63077f1abae988155fb3d8c7cbf2f17afaf1660bef3412e6a5fba0",
+    "pipeline_v2\\experiments\\cm4_modal_runtime\\runtime.py": "93a3cfef739e7d0fe79b86fc439179b297a2dfd4cd74cb0e088f6abfa0454f74",
+    "pipeline_v2\\experiments\\cm4_modal_runtime\\continuation.py": "4dd255025b65702b7b74ab7117e260a3e8c4afa42d17a3b9245b5a3e8df03d79",
+    "pipeline_v2\\deployments\\modal_cm4_runtime\\app.py": "1ba6aa4e1e50f2b5e89324f2181642f6a3798419222a219059c2281f6dd3bafd",
+    "pipeline_v2\\experiments\\context_manager_v2\\query_review.py": "9557373de4b3fdea7376214ad7e9998a814e865fdba28796f712ac7e6c9b2f12",
+    "pipeline_v2\\experiments\\context_manager_v2\\passage_review.py": "d81d2d91147ca5bc0acde9425d29345eff6303f9be4e5e14e0168a115c96c2ee",
+    "pipeline_v2\\experiments\\context_manager_v2\\engine.py": "4469129302949fc747859fc75c8956574a937c4005219a492b7f9418b7c41f93",
+    "pipeline_v2\\experiments\\context_manager_v2\\survey_policy.py": "f42360713e29aa1b630f6a71691d9f47c6f986e9e86db5bff2440c3ec3f7fe5a",
+    "pipeline_v2\\experiments\\cm4_citation_p3\\controller_budget.py": "c40bb32e16d8235b618d2454c1cc55adc3d094fc2c9a431ad45d91406e194143",
+    "pipeline_v2\\experiments\\cm4_modal_runtime\\tests\\test_fresh_case.py": "05bf5b31e4a7b447f8174b1d59fd0765c04e99b3ec93db66106d2546587c0453",
+    "pipeline_v2\\experiments\\cm4_modal_runtime\\tests\\test_fresh_case_worker.py": "0851de3fb30fb28ef9a289663465f706387010c5915374c9d94b665ad595b4fc",
+    "cache\\f053591\\plan.json": "dfb483e3ba4f64009b80a34209225d778594e80e22c98df7e1af8bfbcd0a6d01",
+    "cache\\f053591\\launch.json": "cf87d4194788d37f8c945ca43e5d15cbcc792ac05d4a6390682cd1173b11b3af",
+    "cache\\f053591b\\manifest.json": "48db6ff83182ea36c05b844b112ed612c09998ca6ba32812b3c9654a48f8bce9"
+  }
+}

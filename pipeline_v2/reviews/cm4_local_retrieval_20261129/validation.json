@@ -1,0 +1,42 @@
+{
+  "status": "PASS_LOCAL_EXACT_REPLAY",
+  "provider_calls": 0,
+  "new_provider_tokens": 0,
+  "historical_gw3_files_unchanged": 112,
+  "critical_original_sources_unchanged": 5,
+  "adapter_sha256": "5c1354519d66b1998cb64ee54fd534308b0a022e7ea970aacb61d6bc43c6e085",
+  "final_init_seconds": 49.9700230999988,
+  "final_baseline_phase_seconds": 22.65248050000082,
+  "final_optimized_phase_seconds": 9.100544900000386,
+  "prior_warm_baseline_seconds": 10.891979800000627,
+  "prior_warm_optimized_seconds": 9.55616960000043,
+  "prior_warm_observed_reduction_percent": 12.26416339846792,
+  "limits": [
+    "Four repeated real queries; not full-case throughput or quality assessment.",
+    "OS and Qdrant caches not flushed; final first-baseline vs second-optimized is cache-confounded.",
+    "Prior warm comparison is one small paired observation, not a statistical speedup guarantee.",
+    "Managed buffer counter is not independently measured process RSS.",
+    "Original hybrid hit/order/scores exact; tiny cross-process case-local BM25 origin-score jitter recorded.",
+    "Opt-in adapter; frozen scheduler/native runs not switched or resealed."
+  ],
+  "local_query_attempts": 25,
+  "attempt_accounting": {
+    "initial_independent_profile": {
+      "queries": 4,
+      "hybrid_parity": "PASS",
+      "preparation": "FAIL first item: missing fallback in initial harness"
+    },
+    "benchmark_v1": {
+      "queries": 1,
+      "status": "FAIL historical origin score exact-comparison; narrow tolerance added"
+    },
+    "benchmark_v1b": {
+      "queries": 12,
+      "status": "PASS"
+    },
+    "benchmark_final": {
+      "queries": 8,
+      "status": "PASS"
+    }
+  }
+}
