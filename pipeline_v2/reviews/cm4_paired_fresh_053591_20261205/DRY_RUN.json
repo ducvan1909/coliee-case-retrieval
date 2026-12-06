@@ -1,0 +1,53 @@
+{
+  "archive_upload_reused": true,
+  "budgets": {
+    "controller": {
+      "max_actions": 1109,
+      "max_input_tokens": 9426500,
+      "max_output_tokens": 1024,
+      "max_payload_tokens": 8500,
+      "max_requests": 1109,
+      "max_retries": 0,
+      "max_total_tokens": null
+    },
+    "embedding": {
+      "max_input_tokens": 522720,
+      "max_requests": 46
+    },
+    "reranker": {
+      "max_requests": 24,
+      "max_reserved_tokens": 149684224
+    }
+  },
+  "configured_version": "cm4-configured-fresh-v3",
+  "deploy_calls": 0,
+  "deploy_roles": [
+    "cpu"
+  ],
+  "fresh_from_before_survey": true,
+  "mode": "DRY_RUN",
+  "monitor_policy": {
+    "automatic_candidate_transition": false,
+    "confirm_controller_turns_after_threshold": 2,
+    "cycle_limit": 3,
+    "mode": "AG_supervision",
+    "no_progress_limit": 6,
+    "runtime_guard_mode": "warn",
+    "version": "cm4-ag-loop-monitor-v1"
+  },
+  "network_requests": 0,
+  "owner_release_authorized": false,
+  "provider_calls": 0,
+  "query_case": "053591.txt",
+  "run_id": "cpu-qwen38-053591-paired-20261205-01",
+  "steps": [
+    "verify owner idle and empty fresh namespace",
+    "verify same-account source archive",
+    "deploy CPU only",
+    "bind actual targets",
+    "upload small overlay/spec",
+    "submit once",
+    "return saved call for AG monitoring; collect separately"
+  ],
+  "upload_bytes": 36130487
+}

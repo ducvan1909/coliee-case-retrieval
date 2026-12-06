@@ -1,5 +1,9 @@
 # CM4 — một lệnh bàn giao AG
 
+## Yêu cầu bắt buộc cho mọi bàn giao AG mới — 05/12/2026
+
+Luôn kèm [quy trình theo dõi toàn bộ log và dừng vòng lặp vô ích](CM4_AG_MONITORING.md) vào prompt bàn giao mới. Ghi thresholds/mode thực của gói và saved call/đường stop; AG theo dõi CPU/controller/helpers/checkpoints từ đầu đến cuối, xác minh tiến triển theo canonical need–candidate và dừng đúng workload khi vòng lặp được xác nhận. Giữ mọi receipts/grants/unknown usage; không tự retry/reset. Đây là lớp giám sát AG, không phải runtime tự gác hoặc tự kết luận candidate case. Những lệnh và báo cáo lịch sử bên dưới không được sửa seal hoặc chạy lại để áp code mới.
+
 ## Lệnh G1 sau bootstrap deploy — 05/12/2026
 
 AG đã deploy controller3.8/reranker/CPU trên ducvan122006/main; Codex đối chiếu4IDs bằng read-only RPC, binding snapshot mới vẫn không cấp quyền case inference. Owners missing do lazy Dict, G1 explicit-create-if-missing rồi once/per-effect fences, không reset. [REPORT](../reviews/cm4_qwen38_g1_20261205/REPORT.md) / [lệnh AG](../reviews/cm4_qwen38_g1_20261205/AG_RUN.md): G1 cap1runtimeinspect+12generate,35761input/12288output,0retry/0case/0E1E2;34localtests và12CPUdecodercompilePASS, dry-run0RPC. Chưa gọi GPU/model trong lượt Codex; chưaGPU_READY/qualityPASS. Không redeploy hoặc dùng lệnh bootstrap/replay cũ để áp gói G1.

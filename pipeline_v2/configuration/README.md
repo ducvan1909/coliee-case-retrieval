@@ -1,6 +1,6 @@
 # Cấu hình pipeline
 
-Luồng fresh có cấu hình tập trung dùng `pipeline_v2.configuration` và spec `cm4-configured-fresh-v1`. Các gói lịch sử vẫn dùng exact source/config/receipts của chúng; không đổi chúng theo `.env` hiện tại.
+Luồng fresh có cấu hình tập trung dùng `pipeline_v2.configuration`; new spec `cm4-configured-fresh-v3` giữ context hai phía và cảnh báo tiến triển riêng. Specv2 giữ shared writer context nhưng chưa bật thay đổi này; specv1 giữ policy cũ. Các gói lịch sử vẫn dùng exact source/config/receipts của chúng; không đổi chúng theo `.env` hiện tại.
 
 ## Chỗ cần sửa
 

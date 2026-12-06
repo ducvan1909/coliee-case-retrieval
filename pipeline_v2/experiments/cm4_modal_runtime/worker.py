@@ -24,7 +24,7 @@ def main():
     if sha256(path.read_bytes()).hexdigest() != args.spec_sha256:
         raise RuntimeError('Cloud native spec changed')
     spec = json.loads(path.read_bytes())
-    if spec.get('version')in ('cm4-survey-b-resume-v1','cm4-independent-fresh-case-v1','cm4-independent-fresh-case-v2','cm4-independent-fresh-case-v3','cm4-independent-fresh-case-v4','cm4-independent-fresh-case-v6','cm4-live-checkpoint-continuation-v1','cm4-v5-catalog-recovery-v1','cm4-frozen-query-replay-v1','cm4-configured-fresh-v1','cm4-configured-fresh-v2'):
+    if spec.get('version')in ('cm4-survey-b-resume-v1','cm4-independent-fresh-case-v1','cm4-independent-fresh-case-v2','cm4-independent-fresh-case-v3','cm4-independent-fresh-case-v4','cm4-independent-fresh-case-v6','cm4-live-checkpoint-continuation-v1','cm4-v5-catalog-recovery-v1','cm4-frozen-query-replay-v1','cm4-configured-fresh-v1','cm4-configured-fresh-v2','cm4-configured-fresh-v3'):
         import signal
         signal.signal(signal.SIGINT,signal.SIG_IGN)
     root = Path(spec['data_root']).resolve()
@@ -108,12 +108,12 @@ def execute(spec, root, workdir, checkpoint, *, mode='run', manifest=None,
             'cm4-independent-fresh-case-v2','cm4-independent-fresh-case-v3',
             'cm4-independent-fresh-case-v4','cm4-independent-fresh-case-v5'):
         raise ValueError('Legacy fresh execution retired; use its original sealed runtime for historical replay')
-    configured = spec.get('version') in ('cm4-configured-fresh-v1','cm4-configured-fresh-v2')
+    configured = spec.get('version') in ('cm4-configured-fresh-v1','cm4-configured-fresh-v2','cm4-configured-fresh-v3')
     snapshot = spec.get('configuration') if configured else None
     if configured:
         from pipeline_v2.experiments.cm4_modal_runtime.configured import validate_spec, lookup
         validate_spec(spec, manifest, root, workdir, allow_execution=mode=='run')
-    if spec.get('fresh_case') and spec.get('version') not in ('cm4-independent-fresh-case-v6','cm4-configured-fresh-v1','cm4-configured-fresh-v2'):
+    if spec.get('fresh_case') and spec.get('version') not in ('cm4-independent-fresh-case-v6','cm4-configured-fresh-v1','cm4-configured-fresh-v2','cm4-configured-fresh-v3'):
         raise ValueError('Fresh worker requires the consolidated versioned profile')
     job = Path(spec['job_dir'])
     continuation = spec.get('continuation')
@@ -290,7 +290,9 @@ def execute(spec, root, workdir, checkpoint, *, mode='run', manifest=None,
         instruction_profile=options.get('instruction_profile', 'phase_instructions_v1'),
         survey_completion_policy=options.get('survey_completion_policy', 'model_controlled_v1'),
         decision_contract=contract, citation_prompt_version='citation_v2',
-        source_query_contract=options.get('source_query_contract','cm4-source-bound-v2'))
+        source_query_contract=options.get('source_query_contract','cm4-source-bound-v2'),
+        evidence_continuity_policy=options.get('evidence_continuity_policy','legacy_v1'),
+        source_need_decision_policy=options.get('source_need_decision_policy','legacy_v1'))
     trace = Trace(job)
     with worker_lock(job), ExitStack() as stack:
         lexical = live.SparseSession(root)
@@ -369,6 +371,8 @@ def execute(spec, root, workdir, checkpoint, *, mode='run', manifest=None,
                 source_query_contract=options.get('source_query_contract','cm4-source-bound-v2'),
                 **({'query_source_context_policy': options['query_source_context_policy']}
                    if 'query_source_context_policy' in options else {}),
+                **({'evidence_continuity_policy': options['evidence_continuity_policy']}
+                   if 'evidence_continuity_policy' in options else {}),
                 selector=select_supported_cases, selector_fingerprint=selector_fingerprint(), dual_search=dual,
                 **survey_options)
         finally:

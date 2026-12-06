@@ -8,8 +8,9 @@ from pipeline_v2.configuration.core import canonical
 from .bundle import contained, digest, read_json, write_once, verified_source_digest
 
 LEGACY_VERSION = 'cm4-configured-fresh-v1'
-VERSION = 'cm4-configured-fresh-v2'
-SUPPORTED_VERSIONS = (LEGACY_VERSION, VERSION)
+SHARED_CONTEXT_VERSION = 'cm4-configured-fresh-v2'
+VERSION = 'cm4-configured-fresh-v3'
+SUPPORTED_VERSIONS = (LEGACY_VERSION, SHARED_CONTEXT_VERSION, VERSION)
 TARGET_VERSION = 'cm4-configured-target-v1'
 DEPLOYMENT_SOURCES = {
     'controller': 'pipeline_v2/deployments/configured_controller/app.py',
@@ -87,10 +88,11 @@ def budgets(snapshot):
 
 
 def descriptor(snapshot, *, version=VERSION):
-    from .runtime_profile import fresh_descriptor, shared_context_descriptor
+    from .runtime_profile import fresh_descriptor, shared_context_descriptor, evidence_continuity_descriptor
     if version not in SUPPORTED_VERSIONS:
         raise ValueError('Unknown configured spec version')
-    result = shared_context_descriptor() if version == VERSION else fresh_descriptor()
+    result = (evidence_continuity_descriptor() if version == VERSION else
+              shared_context_descriptor() if version == SHARED_CONTEXT_VERSION else fresh_descriptor())
     p = snapshot['policy']
     result.update(version=version, max_input_tokens=p['max_input_tokens'],
                   max_output_tokens=p['max_output_tokens'], survey_options=deepcopy(p['survey_options']))
@@ -125,7 +127,7 @@ def expected_deployment_sources(manifest):
 def build_spec(root, manifest, manifest_sha, workdir, configuration, query_id, *,
                authorized=False, deployment_receipts=None, version=VERSION):
     """Prepare from verified corpus inputs; no legacy single-account factory."""
-    from .runtime_profile import apply_fresh, apply_shared_context
+    from .runtime_profile import apply_fresh, apply_shared_context, apply_evidence_continuity
     if version not in SUPPORTED_VERSIONS:
         raise ValueError('Unknown configured spec version')
     root, workdir = Path(root).resolve(), Path(workdir).resolve()
@@ -154,7 +156,9 @@ def build_spec(root, manifest, manifest_sha, workdir, configuration, query_id, *
     cfg.update(query_id=query_id, tokenizer_dir=snapshot['models']['controller']['tokenizer_dir'],
                budget=caps['controller'], embedding_budget=caps['embedding'])
     cfg['adaptive_config']['search_limit'] = snapshot['policy']['pool_limit']
-    options = (apply_shared_context if version == VERSION else apply_fresh)(deepcopy(parent['options']))
+    apply_options = (apply_evidence_continuity if version == VERSION else
+                     apply_shared_context if version == SHARED_CONTEXT_VERSION else apply_fresh)
+    options = apply_options(deepcopy(parent['options']))
     options.update(snapshot['policy']['survey_options'])
     options.update(controller_function_id=snapshot['target']['function_ids']['controller'],
                    reranker_function_id=snapshot['target']['function_ids']['reranker'])

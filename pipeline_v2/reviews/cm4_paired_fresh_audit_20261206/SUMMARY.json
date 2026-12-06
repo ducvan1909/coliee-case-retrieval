@@ -1,0 +1,112 @@
+{
+  "run_id": "cpu-qwen38-053591-paired-20261205-01",
+  "sealed_generations": 2985,
+  "head_sha256": "572f05b6875bdcb9d7d9a8bae7bb44784837e5ced772b05a435ca9d1eb7e7030",
+  "events": 3589,
+  "new_provider_calls": 0,
+  "gold": [
+    "009880.txt",
+    "030760.txt",
+    "036378.txt",
+    "038147.txt"
+  ],
+  "prediction": [
+    "001136.txt",
+    "009546.txt",
+    "030760.txt",
+    "034675.txt",
+    "038147.txt",
+    "038483.txt",
+    "050745.txt",
+    "060350.txt",
+    "065916.txt",
+    "086229.txt",
+    "094029.txt"
+  ],
+  "true_positives": [
+    "030760.txt",
+    "038147.txt"
+  ],
+  "false_positives_by_file_id": [
+    "001136.txt",
+    "009546.txt",
+    "034675.txt",
+    "038483.txt",
+    "050745.txt",
+    "060350.txt",
+    "065916.txt",
+    "086229.txt",
+    "094029.txt"
+  ],
+  "false_negatives": [
+    "009880.txt",
+    "036378.txt"
+  ],
+  "precision": 0.18181818181818182,
+  "recall": 0.5,
+  "f1": 0.26666666666666666,
+  "gold_stages": {
+    "branches": [
+      "009880.txt",
+      "030760.txt",
+      "036378.txt",
+      "038147.txt"
+    ],
+    "union_rank": [
+      "009880.txt",
+      "030760.txt",
+      "036378.txt",
+      "038147.txt"
+    ],
+    "pool_rank": [
+      "009880.txt",
+      "030760.txt",
+      "036378.txt",
+      "038147.txt"
+    ],
+    "scored_passages": [
+      "009880.txt",
+      "030760.txt",
+      "036378.txt",
+      "038147.txt"
+    ],
+    "shortlist_passages": [
+      "030760.txt",
+      "038147.txt"
+    ],
+    "selected": [
+      "030760.txt",
+      "038147.txt"
+    ]
+  },
+  "gate_decisions": {
+    "search_needed": 22,
+    "no_search_needed": 42
+  },
+  "support_counts": {
+    "0": 22
+  },
+  "relations": {
+    "cites_B": 16,
+    "unresolved": 120,
+    "cites_other": 75
+  },
+  "receipt_statuses": {
+    "success": 897
+  },
+  "action_errors": 38,
+  "error_actions": {
+    "read_case_passages": 16,
+    "conclude_candidate": 17,
+    "request_identity_check": 5
+  },
+  "controller_input_tokens_from_receipts": 4068194,
+  "controller_output_tokens_from_receipts": 55802,
+  "source_context_outside_anchor": 22,
+  "unique_shortlist_cases": 145,
+  "source_artifact_hashes": {
+    "pipeline_v2/reviews/cm4_paired_fresh_053591_20261205/execution/result.json": "b7f62cbd3e3e9aaec478ccd217e54c9065f45e77e2f52e231030fbefff69d963",
+    "pipeline_v2/reviews/cm4_paired_fresh_053591_20261205/execution/terminal-review.json": "5051736fe1e1ac01e9dcaad77af101160741d0cdc556caeb9f056a2d78482cff",
+    "pipeline_v2/reviews/cm4_paired_fresh_053591_20261205/execution/monitor/20261205T172153-45cccdfd/checkpoint-trace.json": "16f0661dcb21f866bbf63915c5bcbad7400b57d94d166c3995867a619550f793"
+  }
+}

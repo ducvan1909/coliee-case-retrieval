@@ -1,5 +1,21 @@
 # Tiến độ pipeline_v2 ngày 12/11/2026
 
+## Gói reranker8B đối chứng cùngretrieval — 06/12/2026
+
+[REPORT](../reviews/cm4_reranker_compare_8b_20261206/REPORT.md)/[AG_RUN](../reviews/cm4_reranker_compare_8b_20261206/AG_RUN.md)/[AG_PROMPT](../reviews/cm4_reranker_compare_8b_20261206/AG_PROMPT.md): exact22requests/1643passages053591,top10giữ,reuse0.6B/4Bsavedreceipts/344labels;sourcepinsriêngkhôngsửaseal4B. New8Bmodule/app/campaign,revision77d193c...,BF16batch1L4,1inspect+22score,0retry. AGdeploymodulemode/chạy,OOMhoặcmismatchdừng;CodexchưagọiGPU/deploy,chưaquality8B. Threewayevaluatorvàpendingblindreview/reasons,khôngauto-promoteproductionhoặcsuyCOLIEEF1. XemREADY/VALIDATIONcuối.
+
+## Gói replay reranker 4B — 06/12/2026
+
+[REPORT](../reviews/cm4_reranker_compare_20261206/REPORT.md), [AG_RUN](../reviews/cm4_reranker_compare_20261206/AG_RUN.md) và [AG_PROMPT](../reviews/cm4_reranker_compare_20261206/AG_PROMPT.md): isolated comparison trên exact22request/1643passages của paired fresh053591. Giữ pool50/top10,provenance và baseline0.6Bsavedscores; hai parity trước22scoring4B,1tokenizerinspect riêng,tổng25calls/0retry. Codex chuẩn bị local,khôi phụcpreparedblobs read-only/0model; AG deploy app riêng và chạy. Canonicalcampaignfence local,collectonlysamecall,khôngclear/retry/migrateproduction. READY/VALIDATION ghi kiểmcuối; chưaremoteGPU hoặcquality4B. Evaluator tách goldcoverage và nhãnrelevanceblind,unknown giữmẫusố; khôngclaimCOLIEEF1 từshortlistpilot.
+
+## Gói AG fresh từ survey, context policy mới — 05/12/2026
+
+[REPORT](../reviews/cm4_paired_fresh_053591_20261205/REPORT.md) / [AG_RUN](../reviews/cm4_paired_fresh_053591_20261205/AG_RUN.md): một query case053591, run mới `cpu-qwen38-053591-paired-20261205-01`, configuredv3/paired_source_v1+writer_source_v1. Local44tests PASS, independent14tests+checkpoint/stop probes và frozen wrapper hashes PASS; actual runtime→isolated worker prepare5.462input/0provider; READY258pins, manifest7f705375360e7e5683b6ff7cba1748832bb260c4f0df9826281cef2349dcc8ae. CPU-only deploy bởi AG, upload~36MB +launch và reuse verified12.43GBarchive; fresh state, caps1109/46/24, pool50/top10passages giữ. Submit tách collect, quick trace và full call/app logs; stop exact authenticated call/children có proof, giữ owner/grants/unknowncost. Runtimewarn, không auto candidate transition/phần5. Codex chưa deploy/inference; remote owner/namespace được recheck trước execute, không suy historical release receipt là live owner idle.
+
+## Giữ context nguồn và xử lý cảnh báo — 05/12/2026
+
+Triển khai local phần **1, 2, 3, 4, 6**; phần **5 không triển khai**. Fresh configured spec v3 bật `paired_source_v1`, giữ context đã nhận của query case và candidate case cùng opening, cho đọc lại evidence lịch sử đang vắng mặt, thêm context survey cùng paragraph ở chế độ chỉ đọc, và dùng hướng dẫn riêng cho progress warning. Không thêm lượt model hay field bắt model giải thích; không đổi retrieval/caps và không tự chuyển hoặc kết luận candidate case. [REPORT/VALIDATION](../reviews/cm4_evidence_continuity_20261205/REPORT.md) ghi kiểm Engine/checkpoint, legacy compatibility, real-tokenizer replay và chi phí input tăng. [Quy trình AG](CM4_AG_MONITORING.md) bắt buộc theo dõi full log và dừng run lặp đã xác minh. Chưa deploy hoặc inference; run/gói đã seal giữ nguyên.
+
 ## Configured runtime gate lỗi cloud, sửa và chuẩn bị successor — 05/12/2026
 
 Run053591current-01FAILEDtrướcsurvey/provider do runtime thiếuconfiguredbranch đòilegacypreflight. Lỗi host, khôngphảimodel. [REPORT/lệnh successor](../reviews/cm4_qwen38_case_recovery_20261205/REPORT.md): validatedconfiguredsourcegate trướcQdrant/trướcworker; snapshotverifiedcommit/discovery vàphaseprogress. Proofread-only xácnhận0provider/oldterminal/5statefiles; giữowner/grants/fences, newfixedoncegrantmangretainedowner; cap1109/46/24khôngreset. Sameaccountarchive-ref tránh12GBuploadlại, chỉ~36MBoverlay/spec. Actualproductionruntime→isolatedrealworkerprepare5462input/0providerPASS, helperlookupchặn; xemVALIDATION/READYcuối. Chưadeploy/inference successor; khôngrerunoldcommand, khôngclearowner. Oldbootstrap~41m36sgiữcostunknown; chưaQdrantsnapshotcũnênsuccessorcóthểrestorelạimộtlần.

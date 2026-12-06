@@ -62,6 +62,18 @@ def apply_shared_context(options):
     return result
 
 
+def evidence_continuity_descriptor():
+    result = shared_context_descriptor()
+    result.update(version='cm4-consolidated-runtime-v8', evidence_continuity_policy='paired_source_v1')
+    return result
+
+
+def apply_evidence_continuity(options):
+    result = apply_shared_context(options)
+    result['evidence_continuity_policy'] = 'paired_source_v1'
+    return result
+
+
 def validate_fresh(profile,options):
     if not isinstance(profile,dict) or profile!=fresh_descriptor():
         raise ValueError('Fresh run requires the exact token-budget retrieval-query v6 one-way runtime profile')

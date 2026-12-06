@@ -141,6 +141,109 @@ def delivered(engine, case, digest):
     return ranges
 
 
+def _paired_context(engine):
+    return getattr(engine, 'evidence_continuity_policy', 'legacy_v1') == 'paired_source_v1'
+
+
+def _continuity_binding(engine, query, case):
+    return {'query_id': query['query_id'], 'need_id': query['need_id'],
+            'query_case_id': engine.harness.identity.query_id,
+            'query_source_hash': engine.harness.identity.query_source_hash,
+            'candidate_id': case,
+            'candidate_source_hash': next(h['source_hash'] for h in query['hits'] if h['case_id'] == case)}
+
+
+def _continuity_value(engine, query, local, case):
+    value = local.get('comparison_context')
+    binding = _continuity_binding(engine, query, case)
+    if value is None:
+        return {'version': 'cm4-comparison-context-v1', 'binding': binding, 'windows': {}}
+    if (not isinstance(value, dict) or set(value) != {'version', 'binding', 'windows'}
+            or value['version'] != 'cm4-comparison-context-v1' or value['binding'] != binding
+            or not isinstance(value['windows'], dict)
+            or set(value['windows']) - {'query_case', 'candidate_case'}):
+        raise HarnessError('Retained comparison context belongs to a different query case or candidate case')
+    return deepcopy(value)
+
+
+def _capture_comparison_context(engine, query, local, case, manifest):
+    """Retain the last received active window per side, never a preview target.
+
+    The source text is reconstructed and verified on each view. Only spans from
+    the successful request currently being executed may enter this small state.
+    """
+    target = local.get('extra_target')
+    if not target:
+        return
+    value = _continuity_value(engine, query, local, case)
+    binding = value['binding']
+    side = 'query_case' if target.get('case_id') == binding['query_case_id'] else 'candidate_case'
+    source_case = binding['query_case_id'] if side == 'query_case' else case
+    source_hash = binding['query_source_hash'] if side == 'query_case' else binding['candidate_source_hash']
+    if (target.get('query_id') != query['query_id'] or target.get('case_id') != source_case
+            or target.get('source_hash') != source_hash):
+        raise HarnessError('Comparison read target belongs to another source or search query')
+    left, right = target['span_bytes']
+    cursor = local.get('extra_cursor', left)
+    # A compile window is at most 5000 bytes. Retain the exact received part
+    # containing its cursor, rather than the entire potentially unread target.
+    spans = []
+    for row in manifest.get('excerpts', []):
+        if row['case_id'] != source_case or row['source_hash'] != source_hash:
+            continue
+        start, end = max(cursor, left, row['span_bytes'][0]), min(right, row['span_bytes'][1], cursor + 5000)
+        if start < end and start == cursor:
+            engine.store.verify(row)
+            if not _contains([start, end], delivered(engine, source_case, source_hash)):
+                raise HarnessError('Comparison context must be receipt-confirmed source evidence')
+            spans.append([start, end])
+    if not spans:
+        return
+    span = _span(_raw(engine, source_case, source_hash), *max(spans, key=lambda item: item[1]))
+    if span[1] - span[0] > 5000:
+        raise HarnessError('Received comparison window exceeds the bounded review read window')
+    value['windows'][side] = {'case_id': source_case, 'source_hash': source_hash,
+                              'span_bytes': span, 'target': deepcopy(target)}
+    local['comparison_context'] = value
+
+
+def _comparison_rows(engine, query, local, case, *, include_active=False):
+    value = _continuity_value(engine, query, local, case)
+    binding = value['binding']
+    result = []
+    active = local.get('extra_target')
+    for side, window in value['windows'].items():
+        expected_case = binding['query_case_id'] if side == 'query_case' else case
+        expected_hash = binding['query_source_hash'] if side == 'query_case' else binding['candidate_source_hash']
+        span = window.get('span_bytes', [])
+        target = window.get('target', {})
+        target_span = target.get('span_bytes', [])
+        if (set(window) != {'case_id', 'source_hash', 'span_bytes', 'target'}
+                or window['case_id'] != expected_case or window['source_hash'] != expected_hash
+                or target.get('case_id') != expected_case or target.get('source_hash') != expected_hash
+                or target.get('query_id') != query['query_id']
+                or len(span) != 2 or any(type(at) is not int for at in span)
+                or not 0 <= span[0] < span[1]
+                or len(target_span) != 2 or any(type(at) is not int for at in target_span)
+                or span[1] - span[0] > 5000 or not _contains(span, [target_span])
+                or not _contains(span, delivered(engine, expected_case, expected_hash))):
+            raise HarnessError('Retained comparison window lost its received source binding')
+        if not include_active and active and active.get('case_id') == expected_case:
+            # The newly requested window supersedes the previous window on
+            # this side. Keep the opposite side while it is being compared.
+            continue
+        result.append(_record(engine, expected_case, expected_hash, span,
+            'Retained received ' + side.replace('_', ' ') + ' context for comparison; meaning unverified'))
+    return result
+
+
+def _read_visibility(span, current, received):
+    visible = _contains(span, current)
+    seen = _contains(span, received)
+    return {'read_mode': 'revisit' if seen else 'new_content',
+            'currently_visible': visible, 'previously_delivered': seen}
+
+
 def _intro(engine, case, digest, *, identity_first=False):
     raw = _raw(engine, case, digest)
     text = raw.decode('utf-8')
@@ -310,6 +413,15 @@ def _identity_view(engine, state, context, query, packet):
         raise HarnessError('Identity packet belongs to a different query or candidate')
     rows = evidence_packet.rows_for_packet(engine, state, query, context['passage_session'], packet)
     rows = shared_query_source_context.include(engine, query, rows)
+    if _paired_context(engine):
+        rows.extend(_comparison_rows(engine, query, context['passage_session'], packet['case_id'], include_active=True))
+        rows.extend(_intro(engine, packet['case_id'],
+            next(h['source_hash'] for h in query['hits'] if h['case_id'] == packet['case_id']),
+            identity_first=True))
+        # Selected packet refs remain intact: supplemental context is display
+        # evidence, not an automatic expansion of the selected citation target.
+        by_ref = {row['ref']: row for row in rows}
+        rows = list(by_ref.values())
     automatic = getattr(engine, 'automatic_citation_evidence', None)
     automatic_packet = automatic(query, packet['case_id']) if callable(automatic) else None
     if automatic_packet is not None:
@@ -517,9 +629,11 @@ def compile_view(engine, state, context, query, byte_limit):
         for ref in (() if identity_enabled else local.get('support_refs', [])):
             if ref in state.catalog:
                 rows.append(deepcopy(state.catalog[ref]))
-        if not extra:
+        if not extra or _paired_context(engine):
             digest = next(h['source_hash'] for h in query['hits'] if h['case_id']==case)
             rows.extend(_intro(engine, case, digest, identity_first=identity_enabled))
+        if _paired_context(engine):
+            rows.extend(_comparison_rows(engine, query, local, case))
         # A compact single window is the minimum payload. Larger budgets include all merged regions.
         if not extra and cursor == left and sum(r['span_bytes'][1]-r['span_bytes'][0] for r in all_regions) <= byte_limit:
             rows[primary_row:primary_row + 1] = all_regions
@@ -663,7 +777,7 @@ def compile_view(engine, state, context, query, byte_limit):
             current = [r['span_bytes'] for r in rows if r['case_id']==target_case]
             prior = delivered(engine,target_case,target['source_hash']) + current
             gaps = _gaps(span,prior)
-            if not gaps and (kind == 'read_passage_attribution' or identity_enabled):
+            if not gaps and (kind == 'read_passage_attribution' or identity_enabled or _paired_context(engine)):
                 gaps = _gaps(span, current)
             query_options = []
             if kind == 'read_query_citation_context' and citation_contract.enabled(engine):
@@ -674,9 +788,13 @@ def compile_view(engine, state, context, query, byte_limit):
                     near_spans = [anchor['span_bytes'], *[
                         support['span_bytes'] for support in query['source_need'].get('a_supports', [])]]
                     for pspan in citation_navigation.nearby_context(a_raw, near_spans):
+                        if _paired_context(engine) and _contains(pspan, current):
+                            continue
                         region = _target(engine, query, qcase, 'read_query_citation_context', pspan)
                         region['requested_span'] = list(pspan)
                         region['read_mode'] = 'new_content' if _gaps(pspan, delivered(engine,qcase,qdigest)) else 'revisit'
+                        if _paired_context(engine):
+                            region.update(_read_visibility(pspan, current, delivered(engine, qcase, qdigest)))
                         key = 'target-' + fingerprint(region)[:16]
                         handles[key] = region
                         query_options.append(key)
@@ -691,9 +809,13 @@ def compile_view(engine, state, context, query, byte_limit):
                 a_raw = _raw(engine, qcase, qdigest)
                 for paragraph in paragraphs[offset:offset+12]:
                     pspan = list(paragraph['span_bytes'])
+                    if _paired_context(engine) and _contains(pspan, current):
+                        continue
                     region = _target(engine, query, qcase, 'read_query_citation_context', pspan)
                     region['requested_span'] = list(pspan)
                     region['read_mode'] = 'new_content' if _gaps(pspan, delivered(engine,qcase,qdigest)) else 'revisit'
+                    if _paired_context(engine):
+                        region.update(_read_visibility(pspan, current, delivered(engine, qcase, qdigest)))
                     key = 'target-' + fingerprint(region)[:16]
                     handles[key] = region
                     query_options.append(key)
@@ -714,6 +836,9 @@ def compile_view(engine, state, context, query, byte_limit):
                 target['requested_span'] = list(span)
                 target['read_mode'] = 'new_content' if _gaps(gaps[0],delivered(engine,target_case,target['source_hash'])) else 'revisit'
                 target['span_bytes'] = gaps[0]
+                if _paired_context(engine):
+                    target.update(_read_visibility(target['span_bytes'], current,
+                        delivered(engine, target_case, target['source_hash'])))
                 ref = 'target-' + fingerprint(target)[:16]
                 handles[ref] = target
                 query_options.insert(0, ref)
@@ -722,19 +847,25 @@ def compile_view(engine, state, context, query, byte_limit):
                 if kind == 'read_passage_attribution' else 'Read literal context around the query citation; meaning remains to be checked.')
         identity_options = []
         prior_identity = [row['span_bytes'] for row in rows if row['case_id'] == case]
-        if not identity_enabled:
+        if not identity_enabled and not _paired_context(engine):
             prior_identity += delivered(engine, case, digest)
         for span in identity_spans if identity_enabled else identity_regions(raw):
             if _contains(span, prior_identity):
                 continue
             target = _target(engine, query, case,
                              'Literal candidate opening or preamble line; self-identity match unverified', span)
+            if _paired_context(engine):
+                target.update(_read_visibility(span, prior_identity, delivered(engine, case, digest)))
             ref = 'identity-' + fingerprint(target)[:16]
             handles[ref] = target
             identity_options.append(ref)
         if identity_options:
             add('read_candidate_identity', {'target_ref': choice(identity_options)},
                 'Read or reopen the candidate opening or a preamble line to check which candidate case itself is.')
+            if _paired_context(engine):
+                tools[-1]['description'] = (
+                    'Read candidate case identity not currently visible. reading_options distinguish new_content '
+                    'from revisit of already received bytes; revisit does not add source coverage.')
     feedback = {'guidance': ('Choose a candidate to open directly, view another candidate page, or conclude this search.' if not active_case else
                              'Read this candidate group and decide when to finalize once, or return temporarily at any time. Reading depth is your decision. A final conclusion is locked even if you read more.'),
                 'last_action':engine._feedback(context)['last_action'],
@@ -744,6 +875,12 @@ def compile_view(engine, state, context, query, byte_limit):
             'Check identity first: compare the authority cited by the query case with the opening and other evidence identifying candidate case itself. '
             'Opening and preamble excerpts are clues. If the bridge is unclear, read more or leave this candidate pending. '
             'When ready to select, request the final identity check.')
+    if active_case and _paired_context(engine):
+        feedback['comparison_context'] = {
+            'query_case_context_retained': 'query_case' in _continuity_value(engine, query, local, active_case)['windows'],
+            'candidate_case_context_retained': 'candidate_case' in _continuity_value(engine, query, local, active_case)['windows'],
+            'meaning': 'Retained raw evidence stays visible for comparison; read_mode=revisit adds no new source coverage. '
+                       'Context does not identify the cited authority or finalize a candidate case.'}
     if not active_case and next_unseen_page:
         feedback['guidance'] = (
             f'{len(unseen_after_page)} candidate cards remain on unseen pages. '
@@ -836,6 +973,8 @@ def execute(engine, db, state, context, query, action, manifest, action_id):
     accepted, invalidated = [], []
     identity_enabled = getattr(engine, 'identity_check_enabled', False)
     active_case = local.get('candidate_id')
+    if active_case and _paired_context(engine):
+        _capture_comparison_context(engine, query, local, active_case, manifest)
     if identity_enabled and active_case:
         value = evidence_packet.draft(engine, local, query, active_case)
         evidence_packet.refresh(value, lambda c, h: delivered(engine, c, h))

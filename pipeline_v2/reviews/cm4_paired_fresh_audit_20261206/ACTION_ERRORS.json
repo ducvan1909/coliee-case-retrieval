@@ -1,0 +1,827 @@
+[
+  {
+    "action_id": "5e0db1c9c5e6bf881348003b2ee527b765b7eecf62fd16924f38fe64402b1862",
+    "action": {
+      "action": "read_case_passages",
+      "args": {
+        "focus": "Justice Decary, Suresh, Baker, weighing factors, Minister, H&C, 2002 F.C.J. No. 457",
+        "ready": true,
+        "release_requests": [
+          {
+            "reason": "Not needed; focus search covers the relevant passage.",
+            "request_key": "target-a4d06e77f42c14eb"
+          }
+        ]
+      }
+    },
+    "reason": "Release needs a known request key and an explicit reason",
+    "status": "error"
+  },
+  {
+    "action_id": "1099acbab4cf69e3dcf568ab22909c2d9c7029f51404d0da6c998fa32538aeb3",
+    "action": {
+      "action": "read_case_passages",
+      "args": {
+        "focus": "case name, judge, parties, and citation of Level or procedural fairness authority",
+        "ready": true,
+        "release_requests": [
+          {
+            "reason": "Not needed; focus search covers identity and citation context",
+            "request_key": "target-096e5a7c10ecbc7e"
+          }
+        ]
+      }
+    },
+    "reason": "Release needs a known request key and an explicit reason",
+    "status": "error"
+  },
+  {
+    "action_id": "9354ddbaa72d2f73d82ca161cc5bf61bf3e7984ad3f47e2769f8a166e6dbe185",
+    "action": {
+      "action": "read_case_passages",
+      "args": {
+        "focus": "Level case citation and procedural fairness extrinsic evidence rule",
+        "ready": true,
+        "release_requests": [
+          {
+            "reason": "Passage read complete; no further evidence needed from this specific span for identity check.",
+            "request_key": "21d0b5747e5d06b5d79550470ae8d674923e1aee9922da5026ab935fa04c65f0"
+          }
+        ]
+      }
+    },
+    "reason": "Release needs a known request key and an explicit reason",
+    "status": "error"
+  },
+  {
+    "action_id": "6516ef6e5feee127e84029824789834b779acc7a1ca352551702986c8fef5a01",
+    "action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "7dff0871eb034a6d80ae2e7e3092cda484fe2d17cda0a5d235c661721067e019"
+        ],
+        "b_refs": [
+          "7fcdae7f7588e7ace1feb38c87f0c3864e4f74ab740695b9d4b6e0f927092ff5",
+          "a7adf0b8cf787745fb7f7f308447c4c6c478fc289cbe1ef3ea4d503093274e25"
+        ],
+        "citation_relation": "cites_other",
+        "identity_refs": [
+          "7fcdae7f7588e7ace1feb38c87f0c3864e4f74ab740695b9d4b6e0f927092ff5",
+          "a7adf0b8cf787745fb7f7f308447c4c6c478fc289cbe1ef3ea4d503093274e25"
+        ],
+        "ready": true,
+        "reason": "Query case r3 explicitly cites 'Level' as the source for the quoted procedural fairness rule. Candidate case r4/r7 identifies itself as 'Gharib' (034519.txt). The query case cites a different decision (Level), not the candidate case (Gharib"
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope d2b4e977aac90c217477",
+    "status": "error"
+  },
+  {
+    "action_id": "06bbde390e3012407a1cd6573f690463ca8ecc3a2269ed3433380726e60dd2c4",
+    "action": {
+      "action": "request_identity_check",
+      "args": {
+        "a_refs": [
+          "c865f04df976495fb10ae66720b8996a37c73564c4b098b3029459cd19366b7b",
+          "7dff0871eb034a6d80ae2e7e3092cda484fe2d17cda0a5d235c661721067e019"
+        ],
+        "b_identity_refs": [
+          "92a2ed2b9a0100f4bd27345dfc70622d0a6bb1ef277e5d3175771827e4158fa7",
+          "0a5821cd306b334c94f45cfe2fadb945b128f73ddd64d8a226300688fd638de9",
+          "4d34cd7e78c86bca88e22711474e8960fb1494d14cf5188ee333555c4e83050c"
+        ],
+        "b_rule_refs": [
+          "d3d8746164830ca0d298f6bc08a1bb48860f9bb4cbb82aa6f3a4d961eb24d419"
+        ],
+        "target_status": "bound"
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope 9ccf2782440ee9b7838f",
+    "status": "error"
+  },
+  {
+    "action_id": "3ca295d7e1baf698c766f946430e7a5d0cc2d093806624310dd417df137e67e2",
+    "action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "7dff0871eb034a6d80ae2e7e3092cda484fe2d17cda0a5d235c661721067e019"
+        ],
+        "b_refs": [
+          "d3d8746164830ca0d298f6bc08a1bb48860f9bb4cbb82aa6f3a4d961eb24d419"
+        ],
+        "citation_relation": "cites_other",
+        "identity_refs": [
+          "92a2ed2b9a0100f4bd27345dfc70622d0a6bb1ef277e5d3175771827e4158fa7",
+          "0a5821cd306b334c94f45cfe2fadb945b128f73ddd64d8a226300688fd638de9",
+          "4d34cd7e78c86bca88e22711474e8960fb1494d14cf5188ee333555c4e83050c"
+        ],
+        "reason": "Query case r3 explicitly cites 'Level' at para. 21 for the quoted procedural fairness principle. Candidate case r7 quotes the same principle but attributes it to Justice Rothstein in a different case, not 'Level'. The query case's reference"
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope 9ccf2782440ee9b7838f",
+    "status": "error"
+  },
+  {
+    "action_id": "b535d6bbf0e56445e692e62ae2e2b5900dc1cceb0b2d04008dd6fc42edd01472",
+    "action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "c865f04df976495fb10ae66720b8996a37c73564c4b098b3029459cd19366b7b",
+          "7dff0871eb034a6d80ae2e7e3092cda484fe2d17cda0a5d235c661721067e019"
+        ],
+        "b_refs": [
+          "92a2ed2b9a0100f4bd27345dfc70622d0a6bb1ef277e5d3175771827e4158fa7",
+          "d3d8746164830ca0d298f6bc08a1bb48860f9bb4cbb82aa6f3a4d961eb24d419"
+        ],
+        "citation_relation": "unresolved",
+        "identity_refs": [],
+        "reason": "Query cites 'Level' (r3) for the procedural fairness rule. Candidate (r4) is a 2009 Federal Court decision by de Montigny J. Candidate (r7) quotes the same rule but attributes it to Justice Rothstein in a suppressed case, not 'Level'. No 'c"
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope 9ccf2782440ee9b7838f",
+    "status": "error"
+  },
+  {
+    "action_id": "ee0ad2c9016116c56ef61c4824f5b0dc9c82c4ff4bf1b24e82189059e7538cce",
+    "action": {
+      "action": "read_case_passages",
+      "args": {
+        "focus": "Level case citation, procedural fairness, extrinsic evidence, medical report, applicant knowledge, opportunity to correct, para 21",
+        "ready": true,
+        "release_requests": [
+          {
+            "reason": "Not needed; focus search covers relevant passages",
+            "request_key": "target-d0ab15b6bc1f94ae"
+          }
+        ]
+      }
+    },
+    "reason": "Release needs a known request key and an explicit reason",
+    "status": "error"
+  },
+  {
+    "action_id": "a9019b1b8115feee1da9024d7e70620b8f70ca0bb4f01320a10a112340317979",
+    "action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "da3f1f1f6d21a2a1550144c72e5e8ea423e2890b1aad7f8b9fa4f2d53dfc467b",
+          "7de417231962d59ab708299ecac3da4a53ca639dfd1bbe9030446e3e1d55202a"
+        ],
+        "b_refs": [
+          "4a07bbcdc23c8f3135aa93fe93c4b1349889fbb49b7933336cdb932fc9e5a507",
+          "abfc0980cf6f36c52f5bd6e0907ba39c658edf1d5061e8c77093900ab0cb3c7e",
+          "06e8727a10a1181737b3555c9c105d6303cf12817b04ba9387d3f5c06dd7b773",
+          "06e771ed90141faa4dbc700bfcd42d883582d9bec56f2efa7e6e64e4b30593fc",
+          "44e9eea8ecab561a857065580b8f259856d1441f4a8cf45ad7087c8f5d81e890",
+          "fbd8ebefc07c53fb95483ff05ef0ddaedbb5bc34ca0dbcc0016411c0bc02484b"
+        ],
+        "citation_relation": "cites_other",
+        "identity_refs": [
+          "4a07bbcdc23c8f3135aa93fe93c4b1349889fbb49b7933336cdb932fc9e5a507",
+          "06e771ed90141faa4dbc700bfcd42d883582d9bec56f2efa7e6e64e4b30593fc",
+          "44e9eea8ecab561a857065580b8f259856d1441f4a8cf45ad7087c8f5d81e890",
+          "fbd8ebefc07c53fb95483ff05ef0ddaedbb5bc34ca0dbcc0016411c0bc02484b"
+        ],
+        "ready": true,
+        "reason": "Query case cites 'Level' for the quoted rule. Candidate case (017470.txt) is a 2007 Federal Court decision by Beaudry J. that cites a different case (identified by Justice Marshall Rothstein) for the same rule. The query case's reference to"
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope c5b5bde67ce7f9969d53",
+    "status": "error"
+  },
+  {
+    "action_id": "b22946a1021e6cdbd6c576f92938724cd6f0675a33b82f3245bf5282ec56887f",
+    "action": {
+      "action": "read_case_passages",
+      "args": {
+        "focus": "Level case citation procedural fairness extrinsic evidence medical report",
+        "ready": true,
+        "release_requests": [
+          {
+            "reason": "Not needed; focus search targets the specific citation context.",
+            "request_key": "target-cdaffc020afd998f"
+          }
+        ]
+      }
+    },
+    "reason": "Release needs a known request key and an explicit reason",
+    "status": "error"
+  },
+  {
+    "action_id": "5abec05080457503c85724cab91359f7e56c336fd6938098a8138af798d8d3bb",
+    "action": {
+      "action": "read_case_passages",
+      "args": {
+        "focus": "Level case citation procedural fairness extrinsic evidence medical report",
+        "ready": true,
+        "release_requests": [
+          {
+            "reason": "Passage r23 is not the cited Level case; releasing to focus on the specific citation context.",
+            "request_key": "77bdd50d096e681aec89f7dca7c812f95a2e5c683f6ae8fca6271d45d8b4fff5"
+          }
+        ]
+      }
+    },
+    "reason": "Release needs a known request key and an explicit reason",
+    "status": "error"
+  },
+  {
+    "action_id": "5e5ead813adf436be6c09ee6606127fa5d799dec33ba27a11d6b967657eb9b80",
+    "action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "4a39c720fda9374e2f093e964cbee6cf6bd06eaba225fd2edfaaa447854324fb",
+          "5954c68fc638e14df42ac165dbe286241384d28b1fff57256a0e911c35aa8f85"
+        ],
+        "b_refs": [
+          "8ad105ce07ea726f026087330fcdb01e13b969f4bf58349621e65b6c6adf776e"
+        ],
+        "citation_relation": "cites_other",
+        "identity_refs": [
+          "84d6a3ed1739788bfdf27811a78bc9a1b5ac4de7dddf5443ca9c55dd1d231c2f",
+          "fe5606878f067f668cc470fa7d1f300b3ade9e692223bd138bb8ef38d4a44115"
+        ],
+        "ready": true,
+        "reason": "Query case r3/r5 explicitly cites Justice D'Arcy in a D.L.R. (4th) 139 decision. Candidate case r8 quotes this same text but attributes it to a third case (D.L.R. (4th) 139), not itself. Candidate r6/r9 identifies itself as Zolotareva (2003"
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope 68af17fac1b22e84b855",
+    "status": "error"
+  },
+  {
+    "action_id": "747dae0161a281d20a1fd06887299e27802a2c2e89a2181dbb910ec9293ab467",
+    "action": {
+      "action": "request_identity_check",
+      "args": {
+        "a_refs": [
+          "78d6b90c6138a226f36a43373aea4232b427b45bf61a8859f1c921956c868187",
+          "4a39c720fda9374e2f093e964cbee6cf6bd06eaba225fd2edfaaa447854324fb",
+          "5954c68fc638e14df42ac165dbe286241384d28b1fff57256a0e911c35aa8f85"
+        ],
+        "b_identity_refs": [
+          "14fd43687f88e221783a110c9787967a50fb1c002a145ed9c7790bd51e2b6b98"
+        ],
+        "b_rule_refs": [
+          "96515d3749c97728c688d8baddb8c2dc252c6632f18f1aab2cc512460a0d161a",
+          "a633b346db4596343bbd82ac9fee0b04897202f032932434655c68f986905e4b"
+        ],
+        "target_status": "bound"
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope 1ca700e9b12756067f19",
+    "status": "error"
+  },
+  {
+    "action_id": "7939ab4fcb9866d3e45786c6aed045d6ef4827ddf3120b1c79ed980f6a327fdf",
+    "action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "78d6b90c6138a226f36a43373aea4232b427b45bf61a8859f1c921956c868187",
+          "4a39c720fda9374e2f093e964cbee6cf6bd06eaba225fd2edfaaa447854324fb",
+          "5954c68fc638e14df42ac165dbe286241384d28b1fff57256a0e911c35aa8f85"
+        ],
+        "b_refs": [
+          "a633b346db4596343bbd82ac9fee0b04897202f032932434655c68f986905e4b"
+        ],
+        "citation_relation": "unresolved",
+        "identity_refs": [
+          "14fd43687f88e221783a110c9787967a50fb1c002a145ed9c7790bd51e2b6b98"
+        ],
+        "ready": true,
+        "reason": "Query case cites a Court of Appeal decision (Justice Décary) for the quoted principle. Candidate case (Harrington, J.) quotes the same principle but attributes it to that same Court of Appeal decision. The excerpts do not establish that the"
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope 1ca700e9b12756067f19",
+    "status": "error"
+  },
+  {
+    "action_id": "d48eccc7830227f6bc656ed35583cd08a38831b058abd4a88b789a03055b84e6",
+    "action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "4a39c720fda9374e2f093e964cbee6cf6bd06eaba225fd2edfaaa447854324fb",
+          "5954c68fc638e14df42ac165dbe286241384d28b1fff57256a0e911c35aa8f85"
+        ],
+        "b_refs": [
+          "d2198b37af138b862ab71a8ab297a7416e94756afe18b5e772667fa45b313f7d"
+        ],
+        "citation_relation": "cites_other",
+        "identity_refs": [
+          "3ccb71446c60407baef4719df31a4d4eca26e20899308999990571d88530ef47",
+          "1d15db03315dc307ce5534293c8841d8e3c2280e89087f25b99b2fa17d0526ba"
+        ],
+        "reason": "Query case cites a 1995 FCA decision (Justice D'Arcy) for the quoted text. Candidate case is a 2007 Federal Court decision that quotes the same 1995 FCA decision. The query case cites the 1995 FCA decision, not the 2007 candidate case."
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope 67baa0853ecf40379649",
+    "status": "error"
+  },
+  {
+    "action_id": "8e100a437d2ea481eeb08b6a7f5a0c8ace1733a08309b3f598f83cb8388cc5bf",
+    "action": {
+      "action": "read_case_passages",
+      "args": {
+        "focus": "PRRA risk assessment under section 97 IRPA: whether applicant would be personally subjected to a danger of torture or to a risk to life or to cruel and unusual",
+        "ready": true,
+        "release_requests": [
+          {
+            "reason": "Not needed; r7 already shows the candidate case discussing the PRRA/H&C distinction at para 40-41, matching the query case's cited legal test.",
+            "request_key": "target-ee1b3f1dc9a6dd41"
+          }
+        ]
+      }
+    },
+    "reason": "Release needs a known request key and an explicit reason",
+    "status": "error"
+  },
+  {
+    "action_id": "682fc7d7bf7708beca2b3261014ab724b5b8a028f92694172f5f08a40645eab9",
+    "action": {
+      "action": "read_case_passages",
+      "args": {
+        "focus": "Justice Lagacé 2008 F.C.J. No 564 hardship risk component",
+        "ready": true,
+        "release_requests": [
+          {
+            "reason": "Not needed; focus on Lagacé citation",
+            "request_key": "target-5954fc01822fae70"
+          }
+        ]
+      }
+    },
+    "reason": "Release needs a known request key and an explicit reason",
+    "status": "error"
+  },
+  {
+    "action_id": "25ef5539e3770e003c177acd556f47f68d6306bb3df8eeac017afa43e2124b1f",
+    "action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "019973d1248eed1bb26d21afe92984f59c81604e4d0e9655d4c044ebff4793b6",
+          "21706fcdf14c0dc3587bd5afcb5a98af970d6cb0199b7cbad86ca48ce5c70084",
+          "b0b09f918a129f6f41f7209bccd5f4e313ebdb96df5662d4c091f9d641fb175d",
+          "cb6d97c59fca6154987b025d90132be6fc88076ec88b7c229fd6679b473ba661"
+        ],
+        "b_refs": [
+          "31c29703f6626e82f20e4428d91d1a450ad1d2a45c6005165bfccae8db2d8896",
+          "be940e09e8b4dd46a6e67936d296caf4161576508fa40b3a5746f19fc59deb88",
+          "16e65fe4cd7632fdb753829fa5141726e054da5b910f16a3e480e0a0056cb8e7",
+          "de7855ec625e1eba39a6ce1922c67e067c01dbdbbdaf33bea10f9f63266342a7",
+          "643bc48ebe477a650db5371e58e8203a3f1b3d96cfb01c3744dc9a8efe39e6a9",
+          "c06a7fbd83d74ccc4388199dd86f1af7e84d5bb80641103c57dee33817a3813c"
+        ],
+        "citation_relation": "cites_other",
+        "identity_refs": [
+          "31c29703f6626e82f20e4428d91d1a450ad1d2a45c6005165bfccae8db2d8896",
+          "de7855ec625e1eba39a6ce1922c67e067c01dbdbbdaf33bea10f9f63266342a7",
+          "643bc48ebe477a650db5371e58e8203a3f1b3d96cfb01c3744dc9a8efe39e6a9",
+          "c06a7fbd83d74ccc4388199dd86f1af7e84d5bb80641103c57dee33817a3813c"
+        ],
+        "reason": "Query case cites [2008] F.C.J. No 564 (Justice Lagacé) for the hardship/risk analysis. Candidate case is Teitelbaum D.J. (Aug 14, 2007), which quotes a different 2007 FC 651 decision (Justice Harrington) for the same legal principle. The 20"
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope 6f16bc40f60858410b71",
+    "status": "error"
+  },
+  {
+    "action_id": "b71ad7ffac78b430412b1855ccca681df4329267b8e22fc3d2dd7884e05e0b16",
+    "action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "1009fad6e00962b7d4c03fc94036a92ccd7021c22ccca5fe4391edb84cfa5f56"
+        ],
+        "b_refs": [
+          "9a9ea9f647ee41877e734d2876d95cc3f9bc4c461a0ec6716049cc4bf2a7d944"
+        ],
+        "citation_relation": "cites_other",
+        "identity_refs": [
+          "fe52a335f09eb0339de9415406909773165f029b72f2df804801782d6ca0d3a3"
+        ],
+        "reason": "Query case r2 cites a 1995 F.C.A. decision (likely Baker) for the Nadon quote. Candidate case r8 is a 2011 decision (Prashad) that quotes the same 1995 authority. The query case does not cite the candidate case itself."
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope 77c84140c15ed6523195",
+    "status": "error"
+  },
+  {
+    "action_id": "94bc779bf280ebb8d45ce5f31827f73f116ae6f4d726fe94b5d51f3882d30fc7",
+    "action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "b23c76f877f60f1894e90fad44d715a85d6a74df17c59c253cf1312c0f91e8df",
+          "1009fad6e00962b7d4c03fc94036a92ccd7021c22ccca5fe4391edb84cfa5f56",
+          "4a39c720fda9374e2f093e964cbee6cf6bd06eaba225fd2edfaaa447854324fb",
+          "1c95a5d8cd46af99988d907adb6102ec591734ff792d8611736f63159d124b31",
+          "5954c68fc638e14df42ac165dbe286241384d28b1fff57256a0e911c35aa8f85"
+        ],
+        "b_refs": [
+          "f38e11e246300af75dbfd940f4b08da0dcf73277355c263474d2c9fc8b1c3140",
+          "10f097ceb04ef28f5b30651595acac4c04b396ab15de662cb29e96e588249446",
+          "2f71f75f7cd40b5bd0145372957e352e5291bafa8471eb6348637aab2ae63f58",
+          "7a0e77dd6dde785b8a7b3ed7b6f2035476a8ac1ed781bbb0649167b5be4dfa4f"
+        ],
+        "citation_relation": "cites_other",
+        "identity_refs": [
+          "f38e11e246300af75dbfd940f4b08da0dcf73277355c263474d2c9fc8b1c3140",
+          "7a0e77dd6dde785b8a7b3ed7b6f2035476a8ac1ed781bbb0649167b5be4dfa4f"
+        ],
+        "reason": "Query case cites a 1995 F.C.A. decision by Justice Nadon (r2). Candidate case (074300.txt) is a 2012/2013 decision by Boswell J. (r6, r9) that quotes the same 1995 F.C.A. text (r8). The query case cites the 1995 decision, not the candidate."
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope 514d27c37671f3835c01",
+    "status": "error"
+  },
+  {
+    "action_id": "fb63704f906385cf8d275d6c29dd5fb6f420817e52157911c3d4643309047276",
+    "action": {
+      "action": "request_identity_check",
+      "args": {
+        "a_refs": [
+          "78d6b90c6138a226f36a43373aea4232b427b45bf61a8859f1c921956c868187",
+          "1009fad6e00962b7d4c03fc94036a92ccd7021c22ccca5fe4391edb84cfa5f56",
+          "4a39c720fda9374e2f093e964cbee6cf6bd06eaba225fd2edfaaa447854324fb",
+          "1c95a5d8cd46af99988d907adb6102ec591734ff792d8611736f63159d124b31",
+          "5954c68fc638e14df42ac165dbe286241384d28b1fff57256a0e911c35aa8f85"
+        ],
+        "b_identity_refs": [
+          "52dbec685608eb2b7724d7ee0d1f5726abbed190ee6a0ad212803a8972f82fd9",
+          "d6e3a48f53de3106b9d7cdc07476e780fcea016c362500b7b43a2b359d0ca5a2"
+        ],
+        "b_rule_refs": [
+          "e4f1473ce3af9d862965ec7f3ef8027f608e4eb8f74b19083ba852f56392066f",
+          "bc6fd8adb269f0a26df6db100d352d84d4f978bdac1c4b25a9861a067f188801"
+        ],
+        "target_status": "bound"
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope 5076e9f004853b91a906",
+    "status": "error"
+  },
+  {
+    "action_id": "00d4b114b43d0b9e79d477969f151d949bbee15e2512568d839e3c76ccaebc8b",
+    "action": {
+      "action": "read_case_passages",
+      "args": {
+        "focus": "case name, citation, judge, date, parties, WHO article, mental health resources Mexico, natural justice procedural fairness",
+        "ready": true,
+        "release_requests": [
+          {
+            "reason": "Not needed; focus search covers identity and rule context.",
+            "request_key": "target-0dd46c472243e4e4"
+          }
+        ]
+      }
+    },
+    "reason": "Release needs a known request key and an explicit reason",
+    "status": "error"
+  },
+  {
+    "action_id": "ac7e33c7c7979047db41143e1d47115decc07d66af1ce229794cf36413009ee3",
+    "action": {
+      "action": "read_case_passages",
+      "args": {
+        "focus": "Justice Décary best interest of child H&C factors",
+        "ready": true,
+        "release_requests": [
+          {
+            "reason": "Not needed; focus search targets specific citation context",
+            "request_key": "target-9a1c9afb9273603a"
+          }
+        ]
+      }
+    },
+    "reason": "Release needs a known request key and an explicit reason",
+    "status": "error"
+  },
+  {
+    "action_id": "9fb63b8a23a48cfab80d5bbb4066a458b169dd14c1fd7b7487dd3210564f4741",
+    "action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "4a39c720fda9374e2f093e964cbee6cf6bd06eaba225fd2edfaaa447854324fb",
+          "5954c68fc638e14df42ac165dbe286241384d28b1fff57256a0e911c35aa8f85"
+        ],
+        "b_refs": [
+          "b73e2d6a42a8a643ae2635b2ad77a0d6591954322050d27d393a6fa0ef334ef6"
+        ],
+        "citation_relation": "unresolved",
+        "identity_refs": [
+          "835a9a3189598dd991d427d43fdb48a0668589751d5ca243098a94c51a0d4612"
+        ],
+        "reason": "Query case cites a D.L.R. (4th) decision by Justice D'Arcy. Candidate case is Khalifa v. Canada (FC, Scott J.). No evidence links the query citation to the candidate case."
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope e061ee21af30534e5e7b",
+    "status": "error"
+  },
+  {
+    "action_id": "029e66f2fec1037844d133f5640453416f5cf8b951a264a259c380b386bffea9",
+    "action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "78d6b90c6138a226f36a43373aea4232b427b45bf61a8859f1c921956c868187",
+          "4a39c720fda9374e2f093e964cbee6cf6bd06eaba225fd2edfaaa447854324fb",
+          "5954c68fc638e14df42ac165dbe286241384d28b1fff57256a0e911c35aa8f85"
+        ],
+        "b_refs": [
+          "fc102c24482983acef16dd57a680fee41a435f6c7afd773b6c5b3227cce433a9",
+          "b73e2d6a42a8a643ae2635b2ad77a0d6591954322050d27d393a6fa0ef334ef6",
+          "835a9a3189598dd991d427d43fdb48a0668589751d5ca243098a94c51a0d4612"
+        ],
+        "citation_relation": "unresolved",
+        "identity_refs": [
+          "fc102c24482983acef16dd57a680fee41a435f6c7afd773b6c5b3227cce433a9",
+          "835a9a3189598dd991d427d43fdb48a0668589751d5ca243098a94c51a0d4612"
+        ],
+        "reason": "Query case cites a D.L.R. (4th) decision by Justice D'Arcy (paras 11-12) for the 'refoulement' principle. Candidate case is Khalifa (FC, Scott J.) which quotes the same principle but attributes it to a suppressed citation, not itself. No in"
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope e061ee21af30534e5e7b",
+    "status": "error"
+  },
+  {
+    "action_id": "081c67ea9272bbec142821abe9ce7bda36f432d0643ed840d2c0b63d6bea12ac",
+    "action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "4a39c720fda9374e2f093e964cbee6cf6bd06eaba225fd2edfaaa447854324fb",
+          "5954c68fc638e14df42ac165dbe286241384d28b1fff57256a0e911c35aa8f85"
+        ],
+        "b_refs": [
+          "a360b0a3427fe82e0442f089fbe9059c8c100989c3c4c0aa7ffea1c17cf4a2fe",
+          "d1d0c00c4e30ba0254f5b9a5765a0217042ca98a0f3e18177808151839ec6d11"
+        ],
+        "citation_relation": "cites_other",
+        "identity_refs": [
+          "016ae6519fa258ebecca9af99659eec0aa5610a9a6286dec2d730f2220c37764",
+          "1e5ca2dba71ca3dd2580e7b2af11750f985b6a0ebbe74ed8cb9d5a9e9fc91fe3",
+          "e2c31633e0865c098b338c3d1d0e23f6cdb67b6cefa8f36e40819362b8ca7036"
+        ],
+        "ready": true,
+        "reason": "Query case r3/r5 explicitly cites a 4th Circuit decision (D.L.R. (4th) 139) by Justice D'Carry. Candidate case r6/r10/r11 is a Federal Court decision by Shore J. (2009). The matching text in r8/r9 is a quote of the 4th Circuit decision, not"
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope e35614cffe67d40c3f7d",
+    "status": "error"
+  },
+  {
+    "action_id": "3283de43f6eeab332b98ecdf79829c64f8af55b7754123a392e8f1348f9516b9",
+    "action": {
+      "action": "read_case_passages",
+      "args": {
+        "focus": "standard of review correctness PRRA H&C 2008 F.C.J. No. 601",
+        "ready": true,
+        "release_requests": [
+          {
+            "reason": "Not needed; focus search covers relevant passages",
+            "request_key": "target-e2279d02a0ee7c74"
+          }
+        ]
+      }
+    },
+    "reason": "Release needs a known request key and an explicit reason",
+    "status": "error"
+  },
+  {
+    "action_id": "3cd03dd881afada612bd58407315ef84263a065de4b3d94785cf14f13dfe82b5",
+    "action": {
+      "action": "read_case_passages",
+      "args": {
+        "focus": "standard of review correctness PRRA officer H&C section 25 IRPA",
+        "ready": true,
+        "release_requests": [
+          {
+            "reason": "Not needed; focus search covers relevant passages",
+            "request_key": "target-e2279d02a0ee7c74"
+          }
+        ]
+      }
+    },
+    "reason": "Release needs a known request key and an explicit reason",
+    "status": "error"
+  },
+  {
+    "action_id": "08b82d3483d55ffa56ed903e474e15307eb447986d93ad8f2d63d550f1dc4269",
+    "action": {
+      "action": "read_case_passages",
+      "args": {
+        "focus": "case name, judge, date, citation, parties, and decision identity in the opening and summary",
+        "ready": true,
+        "release_requests": [
+          {
+            "reason": "Not needed; focus on identity fields in opening/summary",
+            "request_key": "target-3e649ac015b44308"
+          }
+        ]
+      }
+    },
+    "reason": "Release needs a known request key and an explicit reason",
+    "status": "error"
+  },
+  {
+    "action_id": "c8b93f15dd16d1ee726e85e721da06d47133b98ba46340bce5c1873c560f2864",
+    "action": {
+      "action": "read_case_passages",
+      "args": {
+        "focus": "case name, citation, judge, date, parties, header, Buio, 2008 F.C.J. No. 1014, 2005 F.C.J. No. 366",
+        "ready": true,
+        "release_requests": [
+          {
+            "reason": "not needed yet",
+            "request_key": "target-b4fb50879251d35c"
+          }
+        ]
+      }
+    },
+    "reason": "Release needs a known request key and an explicit reason",
+    "status": "error"
+  },
+  {
+    "action_id": "607e565166562c09a64c922e9e3fb1cfd1b6b2c090e3a5583614c2232cd288d6",
+    "action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "c526c8a47fcde5bc9124875ee9b32c8190f8efb7faf9d7383cd5385f70cb9896",
+          "5954c68fc638e14df42ac165dbe286241384d28b1fff57256a0e911c35aa8f85"
+        ],
+        "b_refs": [
+          "8b5c3b190d3f7e39932a46e0b260ebdb704b4e715df567a0c456b51fc18f6b11",
+          "7709d4d41076cd10f8e03c289451d40d1e6ef89ca15274bae7732c15cb0afd9a",
+          "3ecd0e6c1e0ba43298fe6e47ca23f9a7016d990b3655b69dcc3971afec931398",
+          "2e22a7ee216eaca66e0c8bbe864b88aac9f66e204b4ea7ffa150a76d7670f73d"
+        ],
+        "citation_relation": "unresolved",
+        "identity_refs": [
+          "8b5c3b190d3f7e39932a46e0b260ebdb704b4e715df567a0c456b51fc18f6b11",
+          "3ecd0e6c1e0ba43298fe6e47ca23f9a7016d990b3655b69dcc3971afec931398",
+          "2e22a7ee216eaca66e0c8bbe864b88aac9f66e204b4ea7ffa150a76d7670f73d"
+        ],
+        "reason": "Query cites a 1995 F.C.A. decision (Justice Décary). Candidate is a 2008 Federal Court decision (Shore, J.). The candidate quotes the same text but attributes it to a third case, not itself. Identity mismatch."
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope 204561c181d39450d2b7",
+    "status": "error"
+  },
+  {
+    "action_id": "28d8ffdb4ae69d8a00a6ee0cd5522cdbe5bc9162b0ef9e8645de14f088f681a6",
+    "action": {
+      "action": "request_identity_check",
+      "args": {
+        "a_refs": [
+          "3319fcb20bac22d0d6504104e4f18ae6aa45cd328a4fa3c4861653d1dd0ef7fd",
+          "c526c8a47fcde5bc9124875ee9b32c8190f8efb7faf9d7383cd5385f70cb9896",
+          "5954c68fc638e14df42ac165dbe286241384d28b1fff57256a0e911c35aa8f85"
+        ],
+        "b_identity_refs": [
+          "f9f724a2801df3719685fd0dbe37dd4638395db08c25a004b66d5c747f1b3f47",
+          "7cd3d8b5cd534046fe737f1896d2a13fa3e51f085274faa44644691c7a329cf1"
+        ],
+        "b_rule_refs": [
+          "7ec8e65da0f547e80588b599d7b6c71c39e1db00e9b6c58fb9f0a08a9730193c",
+          "51711a0be6cd4dc4299928a7c9bde439b4a97f3eed538d70929bc3cd1997639e"
+        ],
+        "target_status": "bound"
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope 742f95f6a1b1288d533f",
+    "status": "error"
+  },
+  {
+    "action_id": "c61dc8c962c6ca8262d2bf4a6571fa18429357e308f62310d989dba78de20fcc",
+    "action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "c526c8a47fcde5bc9124875ee9b32c8190f8efb7faf9d7383cd5385f70cb9896",
+          "5954c68fc638e14df42ac165dbe286241384d28b1fff57256a0e911c35aa8f85"
+        ],
+        "b_refs": [
+          "51711a0be6cd4dc4299928a7c9bde439b4a97f3eed538d70929bc3cd1997639e"
+        ],
+        "citation_relation": "cites_other",
+        "identity_refs": [
+          "f9f724a2801df3719685fd0dbe37dd4638395db08c25a004b66d5c747f1b3f47",
+          "7cd3d8b5cd534046fe737f1896d2a13fa3e51f085274faa44644691c7a329cf1"
+        ],
+        "reason": "Query case r3/r4 explicitly cites a Federal Court decision (D.L.R. 4th 139) by Justice D'Arcy. Candidate case r5/r8 is a Federal Court decision by Justice Martineau. The matching text in r7 is a quote from the third case, not the candidate."
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope 742f95f6a1b1288d533f",
+    "status": "error"
+  },
+  {
+    "action_id": "7c06fddc365872a61d29b9b904e0ed59fcb2b144d8165eb5f555ba3d41c6124a",
+    "action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "c526c8a47fcde5bc9124875ee9b32c8190f8efb7faf9d7383cd5385f70cb9896",
+          "5954c68fc638e14df42ac165dbe286241384d28b1fff57256a0e911c35aa8f85"
+        ],
+        "b_refs": [
+          "51711a0be6cd4dc4299928a7c9bde439b4a97f3eed538d70929bc3cd1997639e"
+        ],
+        "citation_relation": "cites_other",
+        "identity_refs": [
+          "7cd3d8b5cd534046fe737f1896d2a13fa3e51f085274faa44644691c7a329cf1"
+        ],
+        "reason": "Query case r3/r4 explicitly cites a Federal Court of Appeal decision (D.L.R. 4th 139) where Justice D'Carry stated the principles. Candidate case r7 is a Federal Court decision (Martineau, J.) that quotes that same FCA decision. The query's"
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope 742f95f6a1b1288d533f",
+    "status": "error"
+  },
+  {
+    "action_id": "64365eda871157fcb232fe30cc86807f09dda52cf8172aeaa5964491d2d4e126",
+    "action": {
+      "action": "conclude_candidate",
+      "args": {
+        "a_refs": [
+          "c526c8a47fcde5bc9124875ee9b32c8190f8efb7faf9d7383cd5385f70cb9896",
+          "5954c68fc638e14df42ac165dbe286241384d28b1fff57256a0e911c35aa8f85"
+        ],
+        "b_refs": [
+          "a4bf3d16eeb794954c8780894915969ed83b968248ac381642a72b5ac5724942"
+        ],
+        "citation_relation": "cites_other",
+        "identity_refs": [
+          "25e8735544f8fa30c4ce9b8ba42b40d91694bf66fa74c6741bb3fe46209a2996"
+        ],
+        "reason": "Query case r3/r4 explicitly cites Justice D'Arcy in a Federal Court of Appeal decision (D.L.R. (4th) 139) for the quoted principles. Candidate case r8 identifies itself as a Federal Court decision by Russell, J. The query case is citing a F"
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope a8e76e96c21d11b44992",
+    "status": "error"
+  },
+  {
+    "action_id": "03027fdec2589002e3c0b16896eab48edf77fa1efdfd23175e078d28fe4865c7",
+    "action": {
+      "action": "request_identity_check",
+      "args": {
+        "a_refs": [
+          "c526c8a47fcde5bc9124875ee9b32c8190f8efb7faf9d7383cd5385f70cb9896",
+          "5954c68fc638e14df42ac165dbe286241384d28b1fff57256a0e911c35aa8f85"
+        ],
+        "b_identity_refs": [
+          "85e3fce52c9576461411430f300374aa678f9bda2811fdaf21b47f0009914bc1"
+        ],
+        "b_rule_refs": [
+          "dc229e28f1323e3cce674e2727dd53fd255d453ef5eeefb392af310dc7a55df2"
+        ],
+        "target_status": "bound"
+      }
+    },
+    "reason": "Unread requested evidence; continue or explicitly release scope 6c391dcd46b84baf216a",
+    "status": "error"
+  },
+  {
+    "action_id": "49c561c5fe622de063fff2a23c43b815588b8b2e6e40c7e2eb6db7305340605e",
+    "action": {
+      "action": "read_case_passages",
+      "args": {
+        "focus": "Suresh, Baker, weighing of relevant factors, Minister or delegate, traditional view",
+        "ready": true,
+        "release_requests": [
+          {
+            "reason": "Not needed; r6 already shows candidate quotes Suresh, not query case.",
+            "request_key": "target-c05a005b669dd4ce"
+          }
+        ]
+      }
+    },
+    "reason": "Release needs a known request key and an explicit reason",
+    "status": "error"
+  },
+  {
+    "action_id": "51d8bb447daf2229ce10c4f73d0b6c4124b66b7cdbf407bd138bfd0c1ff342af",
+    "action": {
+      "action": "read_case_passages",
+      "args": {
+        "focus": "Justice Décary best interest of child H&C case citation",
+        "ready": true,
+        "release_requests": [
+          {
+            "reason": "Not needed; r6 already shows Baker and Frenette citations, not Décary.",
+            "request_key": "target-92df10c8815f5132"
+          }
+        ]
+      }
+    },
+    "reason": "Release needs a known request key and an explicit reason",
+    "status": "error"
+  }
+]

@@ -556,16 +556,18 @@ def runtime(root, run_dir, cfg, options, trace):
     source_query_contract=validate_query_contract(options.get('source_query_contract',BOUND_VERSION))
     catalog_profile = options.get('catalog_profile', 'full')
     instruction_profile = options.get('instruction_profile', 'full')
+    source_need_decision_policy = options.get('source_need_decision_policy', 'legacy_v1')
     candidate_navigation = options.get('candidate_navigation', 'manual')
     survey_completion_policy = options.get('survey_completion_policy', 'full_coverage')
     require(catalog_profile in CATALOG_PROFILES and instruction_profile in INSTRUCTION_PROFILES
             and candidate_navigation in ('manual', 'deterministic_candidate_paging_v1')
             and survey_completion_policy in SURVEY_COMPLETION_POLICIES, 'Unknown CM4 runtime profile')
     controlled_survey = survey_completion_policy == 'model_controlled_v1'
-    experimental = catalog_profile != 'full' or instruction_profile != 'full' or candidate_navigation != 'manual' or controlled_survey or source_query_contract != BOUND_VERSION
+    experimental = catalog_profile != 'full' or instruction_profile != 'full' or candidate_navigation != 'manual' or controlled_survey or source_query_contract != BOUND_VERSION or source_need_decision_policy != 'legacy_v1'
     require(not experimental or survey_first and reranker_id, 'Experimental input/navigation profiles require survey-first')
-    if instruction_profile != 'full' or controlled_survey or source_query_contract != BOUND_VERSION:
-        require(options.get('prompt_registry') == prompt_registry(survey_completion_policy, decision_contract,source_query_contract=source_query_contract),
+    if instruction_profile != 'full' or controlled_survey or source_query_contract != BOUND_VERSION or source_need_decision_policy != 'legacy_v1':
+        require(options.get('prompt_registry') == prompt_registry(survey_completion_policy, decision_contract,source_query_contract=source_query_contract,
+                source_need_decision_policy=source_need_decision_policy),
                 'Frozen prompt registry drift; prepare a fresh namespace')
     profile = TimingProfile(options.get('profile_timing', False), trace)
     instructions = SURVEY_FIRST_INSTRUCTIONS if survey_first else (SOURCE_BOUND_INSTRUCTIONS if reranker_id else INSTRUCTIONS)
@@ -581,8 +583,10 @@ def runtime(root, run_dir, cfg, options, trace):
             instructions=instructions, wait_seconds=None)
     input_policy = (InputPolicy(transport, catalog_profile=catalog_profile,
         instruction_profile=instruction_profile, frozen_registry=options.get('prompt_registry'),
-        survey_completion_policy=survey_completion_policy, decision_contract=decision_contract,source_query_contract=source_query_contract)
-        if catalog_profile != 'full' or instruction_profile != 'full' or controlled_survey or source_query_contract != BOUND_VERSION else None)
+        survey_completion_policy=survey_completion_policy, decision_contract=decision_contract,source_query_contract=source_query_contract,
+        evidence_continuity_policy=options.get('evidence_continuity_policy','legacy_v1'),
+        source_need_decision_policy=source_need_decision_policy)
+        if catalog_profile != 'full' or instruction_profile != 'full' or controlled_survey or source_query_contract != BOUND_VERSION or source_need_decision_policy != 'legacy_v1' else None)
     lexical = sources = hybrid = None
     try:
         with trace.stage('open_local_source_and_index'), profile.record('startup_source'):
@@ -627,6 +631,7 @@ def runtime(root, run_dir, cfg, options, trace):
             loop_guard_mode=options['loop_guard_mode'], selector=select_supported_cases,
             selector_fingerprint=selector_fingerprint(), **survey_options,
             **({'query_source_context_policy': options['query_source_context_policy']} if 'query_source_context_policy' in options else {}),
+            **({'evidence_continuity_policy': options['evidence_continuity_policy']} if 'evidence_continuity_policy' in options else {}),
             **({'dual_search': dual_search} if dual_search else {}))
         engine.identity_check_enabled = bool(reranker_id)
         engine.survey_first = survey_first

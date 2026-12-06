@@ -13,7 +13,8 @@ class SharedContextConfiguredTests(unittest.TestCase):
     build = fixtures.ConfiguredExecutionTests.build
 
     def test_new_spec_pins_shared_context_and_native_validates_it(self):
-        spec = self.build()
+        spec = configured.build_spec(self.root, self.manifest, 'c'*64,
+            self.root/'cache/job', self.configuration, 'TEST.txt', version=configured.SHARED_CONTEXT_VERSION)
         self.assertEqual(spec['version'], 'cm4-configured-fresh-v2')
         self.assertEqual(spec['options']['query_source_context_policy'], 'writer_source_v1')
         self.assertEqual(spec['runtime_profile']['query_source_context_policy'], 'writer_source_v1')

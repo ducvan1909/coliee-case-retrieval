@@ -1,0 +1,188 @@
+{
+  "allow_provider_execution": true,
+  "configuration": {
+    "models": {
+      "controller": {
+        "app": "coliee-qwen38-27b-fp8-l40s",
+        "assets": {
+          "chat_template.jinja": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375",
+          "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3"
+        },
+        "context_tokens": 12288,
+        "gpu": "L40S",
+        "image": "vllm/vllm-openai@sha256:89c1d0629d377daa3f7f369cbea6167a7b48ea89aaacd12555e2b0b2f7f740d3",
+        "model": "Qwen/Qwen3.8-27B-FP8",
+        "output_tokens": 1024,
+        "revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+        "serving": {
+          "gpu_memory_utilization": 0.9,
+          "max_containers": 1,
+          "min_containers": 0,
+          "scaledown_window": 60,
+          "startup_timeout": 900,
+          "timeout": 120
+        },
+        "structured_outputs": {
+          "backend": "xgrammar",
+          "disable_any_whitespace": true
+        },
+        "tokenizer_dir": "cache/tokenizers/qwen38_27b_fp8",
+        "vllm_version": "0.19.1"
+      },
+      "embedding": {
+        "add_special_tokens": true,
+        "dimensions": 2560,
+        "document_template": "{body}",
+        "gpu": "L4",
+        "max_batch_size": 128,
+        "max_tokens": 448,
+        "modal_app": "coliee-pipeline-v2-embed-m3-opt-v2",
+        "modal_class": "Embedder",
+        "modal_volume": "coliee-pipeline-v2-qwen3-4b-cache-v1",
+        "model": "Qwen/Qwen3-Embedding-4B",
+        "normalization": "l2",
+        "output_dtype": "float32",
+        "pooling": "last_nonpadding_token",
+        "query_instruction": "Given a passage from a court decision, retrieve passages from other court decisions that could be sources cited or relied on in that passage.",
+        "revision": "5cf2132abc99cad020ac570b19d031efec650f2b",
+        "scaledown_window_seconds": 120,
+        "tokenizers": "0.22.2",
+        "torch": "2.8.0",
+        "transformers": "4.57.1",
+        "truncation": false,
+        "weights_dtype": "bfloat16"
+      },
+      "reranker": {
+        "app": "coliee-cm4-qwen3-reranker-l4",
+        "batch_size": 8,
+        "gpu": "L4",
+        "instruction": "Given a passage from a Canadian court decision, retrieve passages relevant to identifying the legal proposition and the judicial authority being discussed.",
+        "max_tokens": 8192,
+        "model": "Qwen/Qwen3-Reranker-0.6B",
+        "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+        "serving": {
+          "max_containers": 1,
+          "min_containers": 0,
+          "scaledown_window": 60,
+          "startup_timeout": 900,
+          "timeout": 300
+        }
+      }
+    },
+    "policy": {
+      "controller_requests": 1109,
+      "embedding_input_tokens": 522720,
+      "embedding_requests": 46,
+      "max_input_tokens": 8500,
+      "max_output_tokens": 1024,
+      "pool_limit": 50,
+      "reranker_requests": 24,
+      "reranker_reserved_tokens": 149684224,
+      "review_limit": 10,
+      "survey_options": {
+        "survey_boundary_policy": "sentence_v1",
+        "survey_completion_policy": "model_controlled_v1",
+        "survey_max_primary_windows": 2,
+        "survey_pack_mode": "multi_span_v1",
+        "survey_priority_group_size": 3,
+        "survey_read_order": "mechanical_need_observe_v1"
+      }
+    },
+    "resources": {
+      "qdrant_binary": "/qdrant/qdrant",
+      "qdrant_grpc_port": 6334,
+      "qdrant_url": "http://127.0.0.1:6333",
+      "result_poll_seconds": 30,
+      "result_reconnect_seconds": 5,
+      "sidecar_grpc_port": 6334,
+      "sidecar_host": "127.0.0.1",
+      "sidecar_http_port": 6333,
+      "vector_cache_mib": 128,
+      "vector_workers": 2
+    },
+    "schema_version": "coliee-effective-configuration-v1",
+    "target": {
+      "apps": {
+        "controller": {
+          "app": "coliee-qwen38-27b-fp8-l40s",
+          "class": "Qwen",
+          "method": "generate"
+        },
+        "cpu": {
+          "app": "coliee-cm4-configured-qwen38-v1",
+          "class": "",
+          "method": "execute"
+        },
+        "embedding": {
+          "app": "coliee-pipeline-v2-embed-m3-opt-v2",
+          "class": "Embedder",
+          "method": "encode"
+        },
+        "reranker": {
+          "app": "coliee-cm4-qwen3-reranker-l4",
+          "class": "Reranker",
+          "method": "score"
+        }
+      },
+      "environment": "main",
+      "function_ids": {
+        "controller": null,
+        "cpu": null,
+        "embedding": null,
+        "reranker": null
+      },
+      "storage": {
+        "controller_cache": "coliee-qwen38-27b-fp8-hf-v1",
+        "embedding_cache": "coliee-pipeline-v2-qwen3-4b-cache-v1",
+        "inputs": "coliee-cm4-runtime-input-v1",
+        "owners": "coliee-cm4-runtime-owners-v1",
+        "reranker_cache": "coliee-cm4-reranker-hf-v1",
+        "state": "coliee-cm4-runtime-state-v1"
+      },
+      "workspace": "ducvan122006"
+    }
+  },
+  "deployment_receipts": {
+    "controller": {
+      "app": "coliee-qwen38-27b-fp8-l40s",
+      "class": "Qwen",
+      "environment": "main",
+      "function_id": "fu-VPDpsilRqZnkym54ljyOXH",
+      "method": "generate",
+      "source_sha256": "62df89d649e12fbb935a9cc479b1b304f6c143d61272c7ec9d3fc05823c25590",
+      "workspace": "ducvan122006"
+    },
+    "cpu": {
+      "app": "coliee-cm4-configured-qwen38-v1",
+      "class": "",
+      "environment": "main",
+      "function_id": "fu-fBoOB5rhOR3GRzKdL0snxu",
+      "method": "execute",
+      "source_sha256": "e9a361e43711ca0c20538e74c7de4f63d7e924d5c8a75427c5f3b7cc31d4b5cb",
+      "workspace": "ducvan122006"
+    },
+    "embedding": {
+      "app": "coliee-pipeline-v2-embed-m3-opt-v2",
+      "class": "Embedder",
+      "environment": "main",
+      "function_id": "fu-dkUOzKaSt7R5DcfeEgV9Uz",
+      "method": "encode",
+      "source_sha256": "4a08b2e0d8c14cfd6671bb04045c4cbd4be2d4a184fc01c1f0a73edec3acc101",
+      "workspace": "ducvan122006"
+    },
+    "reranker": {
+      "app": "coliee-cm4-qwen3-reranker-l4",
+      "class": "Reranker",
+      "environment": "main",
+      "function_id": "fu-26OCERK87Az709kFkkOidW",
+      "method": "score",
+      "source_sha256": "2006ff6ff2dfb4a9a1cb63550a0059c48e648fdb58047a4fd631af72a84bce20",
+      "workspace": "ducvan122006"
+    }
+  },
+  "manifest_sha256": "7f705375360e7e5683b6ff7cba1748832bb260c4f0df9826281cef2349dcc8ae",
+  "max_new_controller_calls": 1109,
+  "query_id": "053591.txt",
+  "target_run_id": "cpu-qwen38-053591-paired-20261205-01",
+  "version": "cm4-configured-launch-v1"
+}

@@ -178,7 +178,7 @@ class ConfiguredOperatorTests(unittest.TestCase):
         plan = operator.inspect_preparation(self.out, ROOT)
         snapshot = plan['configuration']
         self.assertEqual((plan['query_id'], plan['stage'], plan['configured_version']),
-                         ('053591.txt', 'configured-fresh', 'cm4-configured-fresh-v2'))
+                         ('053591.txt', 'configured-fresh', configured.VERSION))
         self.assertEqual(snapshot['models']['controller']['model'], 'Qwen/Qwen3.8-27B-FP8')
         self.assertEqual([snapshot['policy'][k] for k in ('controller_requests','embedding_requests','reranker_requests')],
                          [1109, 46, 24])
@@ -196,7 +196,7 @@ class ConfiguredOperatorTests(unittest.TestCase):
         manifest = json.loads(parent.read_text(encoding='utf-8'))
         with tempfile.TemporaryDirectory(dir=ROOT / 'cache') as temp:
             spec = configured.build_spec(ROOT, manifest, digest(parent), Path(temp), self.cfg, '053591.txt')
-        self.assertEqual(spec['version'], 'cm4-configured-fresh-v2')
+        self.assertEqual(spec['version'], configured.VERSION)
         self.assertEqual(spec['options']['query_source_context_policy'], 'writer_source_v1')
         self.assertEqual(spec['query_id'], '053591.txt')
         self.assertFalse(spec['allow_provider_execution'])

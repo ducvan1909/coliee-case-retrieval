@@ -150,6 +150,14 @@ RECOVERY = (
     'Preserve unresolved work and coverage. Respect the current batch maximum, including recovery to one item. '
     'Do not repeat an unknown submitted request or claim unexecuted work was completed.'
 )
+PROGRESS_WARNING = (
+    'The host detected repeated actions without substantive progress. This is not a rejected tool input. '
+    'Compare the query case source context and candidate case identity already visible together. '
+    'A revisit may restore previously delivered evidence but does not add new source coverage. '
+    'Use an offered action to read genuinely missing evidence, request the final identity check, '
+    'make your own supported conclusion, or return with the candidate still pending. '
+    'Do not infer a citation label from this warning or claim pending work was completed.'
+)
 
 
 def _legacy_registry(survey_completion_policy='full_coverage'):
@@ -180,7 +188,8 @@ def _legacy_registry(survey_completion_policy='full_coverage'):
 
 
 def registry(survey_completion_policy='full_coverage', decision_contract=citation_contract.LEGACY,
-             citation_prompt_version='citation_v1', source_query_contract=BOUND_VERSION):
+             citation_prompt_version='citation_v1', source_query_contract=BOUND_VERSION,
+             source_need_decision_policy='legacy_v1'):
     validate_query_contract(source_query_contract)
     if decision_contract not in citation_contract.CONTRACTS:
         raise HarnessError('Unknown decision contract')
@@ -260,6 +269,9 @@ def registry(survey_completion_policy='full_coverage', decision_contract=citatio
             'its evidence is insufficient; pending and unresolved work remains explicit. '
             'query case/candidate case evidence reads do not reopen discovery. Finish only through the offered action '
             'and report partial scope accurately. ') + ONE_WAY_GUIDANCE
+    if source_need_decision_policy != 'legacy_v1':
+        from pipeline_v2.experiments.cm4_source_need_decision.policy import apply_registry
+        result = apply_registry(result, source_need_decision_policy)
     return result
 
 
@@ -295,14 +307,29 @@ class InputPolicy:
 
     def __init__(self, transport, *, catalog_profile='full', instruction_profile='full', frozen_registry=None,
                  survey_completion_policy='full_coverage', decision_contract=citation_contract.LEGACY,
-                 citation_prompt_version='citation_v1', source_query_contract=BOUND_VERSION):
+                 citation_prompt_version='citation_v1', source_query_contract=BOUND_VERSION,
+                 evidence_continuity_policy='legacy_v1', source_need_decision_policy='legacy_v1'):
         from .catalog_descriptor import PROFILES as catalog_profiles
         if catalog_profile not in catalog_profiles or instruction_profile not in PROFILES:
             raise HarnessError('Unknown CM4 input profile')
         self.source_query_contract=validate_query_contract(source_query_contract)
+        from .evidence_continuity import POLICIES, POLICY
+        if evidence_continuity_policy not in POLICIES:
+            raise HarnessError('Unknown evidence continuity input policy')
+        self.evidence_continuity_policy = evidence_continuity_policy
         if source_query_contract == QUERY_CONTRACT and survey_completion_policy != 'model_controlled_v1':
             raise HarnessError('One-way input policy requires model_controlled_v1')
-        expected = registry(survey_completion_policy, decision_contract, citation_prompt_version,source_query_contract)
+        from pipeline_v2.experiments.cm4_source_need_decision.policy import POLICIES
+        if source_need_decision_policy not in POLICIES:
+            raise HarnessError('Unknown source-need decision policy')
+        self.source_need_decision_policy = source_need_decision_policy
+        expected = registry(survey_completion_policy, decision_contract, citation_prompt_version,source_query_contract,
+                            source_need_decision_policy)
+        if evidence_continuity_policy == POLICY:
+            expected = deepcopy(expected)
+            expected['version'] += '-paired-source-v1'
+            expected['evidence_continuity_policy'] = POLICY
+            expected['progress_supplement'] = PROGRESS_WARNING
         if frozen_registry is not None and frozen_registry != expected:
             raise HarnessError('CM4 frozen instruction registry changed')
         self.transport = transport
@@ -338,6 +365,12 @@ class InputPolicy:
         return json.loads(self._registry_bytes)
 
     def prepare(self, payload, schema, max_payload_tokens=8500):
+        if self.source_need_decision_policy != 'legacy_v1':
+            from pipeline_v2.experiments.cm4_source_need_decision.policy import TOOL_GUIDANCE
+            payload = deepcopy(payload)
+            for tool in payload.get('available_tools', []):
+                if tool.get('name') in ('assess_source_need', 'assess_source_needs'):
+                    tool['description'] = tool.get('description', '') + TOOL_GUIDANCE
         rendered = compact(payload, self.catalog_profile)
         phase = phase_for(payload) if self.instruction_profile != 'full' else 'full'
         instructions = self.transport._instructions if phase == 'full' else self.registry['templates'][phase]
@@ -345,6 +378,10 @@ class InputPolicy:
             instructions += '\n' + RETRIEVAL_QUERY_GUIDANCE
             if self.source_query_contract == QUERY_CONTRACT:
                 instructions += '\n' + ONE_WAY_GUIDANCE
+        if phase == 'full' and self.source_need_decision_policy != 'legacy_v1':
+            from pipeline_v2.experiments.cm4_source_need_decision.policy import GUIDANCE
+            if phase_for(payload) in ('source_survey', 'source_resolution'):
+                instructions += '\n' + GUIDANCE
         feedback = payload.get('last_action_feedback', {})
         tools_payload=payload
         if self.compact_v2:
@@ -353,9 +390,12 @@ class InputPolicy:
         recovered_batch = any(tool['name'] == 'assess_source_needs'
             and tool['parameters']['properties']['items'].get('maxItems', 3) < 3
             for tool in tools_payload.get('available_tools', []))
-        if phase != 'full' and (feedback.get('tool_repair') or feedback.get('progress_warning')
+        paired = self.evidence_continuity_policy == 'paired_source_v1'
+        if phase != 'full' and (feedback.get('tool_repair') or (feedback.get('progress_warning') and not paired)
                                 or feedback.get('batch_length_recovery') or recovered_batch):
             instructions += '\n' + self.registry['recovery_supplement']
+        if paired and feedback.get('progress_warning'):
+            instructions += '\n' + self.registry['progress_supplement']
         spec = self.transport.freeze_request(encode(rendered), schema, instructions=instructions,
                                               profile_id=phase, policy_fingerprint=self.fingerprint)
         if spec['input_tokens'] > max_payload_tokens:

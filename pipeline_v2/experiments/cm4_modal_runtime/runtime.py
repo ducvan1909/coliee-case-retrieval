@@ -197,7 +197,7 @@ def run_native(root, manifest_path, spec_path, workdir, checkpoint=None, *, mode
     spec = read_json(spec_path)
     if mode not in ('prepare', 'run'):
         raise ValueError('Unknown native mode')
-    if spec.get('version') in ('cm4-configured-fresh-v1', 'cm4-configured-fresh-v2'):
+    if spec.get('version') in ('cm4-configured-fresh-v1', 'cm4-configured-fresh-v2', 'cm4-configured-fresh-v3'):
         validate_configured_native_launch(root, manifest_path, spec_path, workdir, mode=mode,
                                          max_new_controller_calls=max_new_controller_calls)
     elif spec.get('version')=='cm4-frozen-query-replay-v1':
@@ -268,7 +268,7 @@ def run_native(root, manifest_path, spec_path, workdir, checkpoint=None, *, mode
         _gate(workdir, 'recorded', manifest_path)
     validate_native_spec(spec, read_json(manifest_path), root, workdir, allow_execution=mode == 'run')
     if restart_worker:
-        if mode!='run' or spec.get('version')not in ('cm4-survey-b-resume-v1','cm4-independent-fresh-case-v1','cm4-independent-fresh-case-v2','cm4-independent-fresh-case-v3','cm4-independent-fresh-case-v4','cm4-independent-fresh-case-v5','cm4-independent-fresh-case-v6','cm4-live-checkpoint-continuation-v1','cm4-v5-catalog-recovery-v1','cm4-frozen-query-replay-v1','cm4-configured-fresh-v1','cm4-configured-fresh-v2'):
+        if mode!='run' or spec.get('version')not in ('cm4-survey-b-resume-v1','cm4-independent-fresh-case-v1','cm4-independent-fresh-case-v2','cm4-independent-fresh-case-v3','cm4-independent-fresh-case-v4','cm4-independent-fresh-case-v5','cm4-independent-fresh-case-v6','cm4-live-checkpoint-continuation-v1','cm4-v5-catalog-recovery-v1','cm4-frozen-query-replay-v1','cm4-configured-fresh-v1','cm4-configured-fresh-v2','cm4-configured-fresh-v3'):
             raise ValueError('Unsupported worker restart mode')
         for name in ('native-result.json','worker-terminal-result.json'):
             saved=workdir/name

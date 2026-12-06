@@ -1,0 +1,49 @@
+{
+  "status": "PASS_LOCAL",
+  "date": "2026-12-06",
+  "new_model_calls": 0,
+  "deploy_calls": 0,
+  "remote_writes": 0,
+  "read_only_source_blob_recovery": {
+    "prepared_blobs": 22,
+    "verified_size_sha256": true
+  },
+  "tests": {
+    "command": ".venv/Scripts/python.exe -B -m unittest pipeline_v2.tests.test_reranker_compare pipeline_v2.experiments.cm4_reranker_compare.tests -q",
+    "passed": 22
+  },
+  "actual_input": {
+    "requests": 22,
+    "pairs": 1643,
+    "binding": "96efbe26e200cadcea6ba06e75fb0d2d359ec6523d1079b100e1016d76fd3e46",
+    "sha256": "e11a5969e81e6974bfc2fcf73a4cd387d52d268d67d223a48f0a60a9a5f07907",
+    "baseline_gold_shortlist": [
+      "030760.txt",
+      "038147.txt"
+    ]
+  },
+  "independent_review": {
+    "status": "PASS_LOCAL_NO_KNOWN_BLOCKER",
+    "candidate_source_files": 535,
+    "actual_payload_mock_full_calls": 25,
+    "parity_failure_4b_calls": 0,
+    "timeout_collect_same_call_no_spawn": true,
+    "canonical_campaign_no_resend": true,
+    "partial_no_quality_claim": true
+  },
+  "remote_gpu_verified": false,
+  "semantic_4b_quality": "NOT_RUN",
+  "limitations": [
+    "Local campaign lock is not multi-machine remote fence",
+    "Batch1 only; no tuning or repeated timing",
+    "No CUDA-event or NVML utilization telemetry",
+    "Single query case pilot, not final COLIEE F1"
+  ],
+  "module_deploy_fix": {
+    "status": "PASS_LOCAL",
+    "sdk_metadata_package_mode": true,
+    "isolated_narrow_image_import": true,
+    "old_ready_archive": "pre-module-fix/68d5c45c953b94e1/READY.json",
+    "remote_deploy": false
+  }
+}

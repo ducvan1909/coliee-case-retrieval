@@ -1,0 +1,39 @@
+{
+  "status": "PASS_LOCAL",
+  "new_provider_calls": 0,
+  "deploy_calls": 0,
+  "new_remote_rpc": 0,
+  "tests": {
+    "passed": 17,
+    "command": ".venv/Scripts/python.exe -B -m unittest pipeline_v2.experiments.cm4_reranker_compare_8b.tests -q"
+  },
+  "actual_input": {
+    "requests": 22,
+    "pairs": 1643,
+    "binding": "96efbe26e200cadcea6ba06e75fb0d2d359ec6523d1079b100e1016d76fd3e46"
+  },
+  "historical_baseline": {
+    "source_pins": 120,
+    "binding": "e89d49f2d867588c61c1faf800b37c6d847dbe0b30ea8e3d0b1327f5d17f0706",
+    "labels": 344,
+    "old_4b_pins_unchanged": true
+  },
+  "threeway_evaluator_self_control": {
+    "8b_scores_equal_4b": true,
+    "metrics_equal": true,
+    "review_items": 346,
+    "pending": 2
+  },
+  "deploy_module_sdk_metadata": "PASS_2_FULL_PACKAGE_TARGETS",
+  "narrow_image_layout_import": "PASS",
+  "ag_run_cli_arguments": "PASS_4_COMMANDS",
+  "independent_review": "PASS_NO_KNOWN_LOCAL_BLOCKER",
+  "remote_gpu_fit": "NOT_TESTED",
+  "8b_quality": "NOT_RUN",
+  "limitations": [
+    "Single query case; no end-to-end COLIEE F1",
+    "Historical AG labels not independent gold",
+    "Local campaign fence not multi-machine lock",
+    "BF16 batch1 L4 fit requires AG smoke test"
+  ]
+}

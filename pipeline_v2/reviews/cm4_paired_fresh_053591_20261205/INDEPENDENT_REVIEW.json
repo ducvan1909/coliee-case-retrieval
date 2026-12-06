@@ -1,0 +1,37 @@
+{
+  "status": "PASS_WRAPPER_REVIEW_BEFORE_FREEZE",
+  "reviewer": "/root/test_fresh_v3 (tester_advanced)",
+  "recorded_by": "Main, transcribed from reviewer messages; reviewer did not edit files",
+  "tests": "14/14 handoff tests; separate independent owner/admission, graph/stop and actual DeltaCheckpoints probes",
+  "provider_calls": 0,
+  "network_requests": 0,
+  "approved_source_pins": {
+    "package.py": "53526a404e2ebbbb8ef085c2711a74796225ee777ba17c4b009565c9c1e08c5c",
+    "run_ag.py": "843c1594d95ec211fb786f15d369a706f72cd2d32cd2d4b34b8427a3ee32fca4",
+    "monitoring.py": "3768089d20a25a77328384e4c690a8fccc1f6812cee3a7375a311cf7416772cf",
+    "prepare.py": "2785b7666938a540d5566f02a6c71686512835e98322836345ca92f220347ad8"
+  },
+  "verified": [
+    "Owner/fence/unknown admission blocked before deploy or execution journal",
+    "Saved submission routes to saved-call operations without resubmit",
+    "Exact authenticated CPU is cancelled despite missing/erroring best-effort graph",
+    "Child cancellation excludes ancestors, siblings and unrelated graph roots",
+    "Actual DeltaCheckpoints base and SQL tails preserve canonical pair, warning and usage",
+    "Seal without generation JSON is rejected",
+    "SQLite handles closed; Windows temporary directory cleanup succeeded",
+    "Context revision is separate from source-hypothesis revision",
+    "Trace-only performs no call graph/log lookup, cancellation or candidate transition"
+  ],
+  "fixed_findings": [
+    "Graph absence previously prevented stopping saved CPU",
+    "Seal-only generation was ignored",
+    "SQLite context manager did not close connection",
+    "Context revision had misleading source-revision label"
+  ],
+  "not_claimed": [
+    "Live log coverage or monitoring latency on Modal",
+    "Remote owner is idle",
+    "Final READY/PREPARATION pins before Main acceptance",
+    "Legal retrieval quality or absence of future model loops"
+  ]
+}

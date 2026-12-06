@@ -67,7 +67,7 @@ def code_binding():
     files = [directory / name for name in ('engine.py', 'evidence.py', 'tool_repair.py', 'assessment_options.py',
                                            'read_options.py', 'query_options.py', 'model_view.py', 'anchor_quote.py',
                                            'citation_contract.py', 'citation_navigation.py', 'source_gate.py', 'query_review.py', 'passage_review.py', 'evidence_packet.py', 'shared_query_source_context.py', 'runtime_snapshot.py', 'payload_planning.py',
-                                           'catalog_descriptor.py', 'prompt_profiles.py', 'candidate_navigation.py', 'survey_policy.py', 'survey_budget.py', 'source_boundaries.py', 'survey_priority.py', 'survey_need_priority.py', 'survey_packet.py')]
+                                           'catalog_descriptor.py', 'prompt_profiles.py', 'candidate_navigation.py', 'survey_policy.py', 'survey_budget.py', 'source_boundaries.py', 'survey_priority.py', 'survey_need_priority.py', 'survey_packet.py', 'evidence_continuity.py')]
     files += [directory.parent / 'context_manager_v1' / 'core.py']
     root = directory.parents[2]
     result = base_binding(root)
@@ -543,12 +543,18 @@ class Engine:
                  source_query_contract=source_gate.BOUND_VERSION,
                  survey_read_order='source_order', survey_pack_mode='single_v1',
                  survey_boundary_policy='legacy_v1', survey_priority_group_size=3, survey_max_primary_windows=2,
-                 controller_budget=None, query_source_context_policy="legacy"):
+                 controller_budget=None, query_source_context_policy="legacy",
+                 evidence_continuity_policy='legacy_v1'):
         from pipeline_v2.m6 import AdaptiveConfig
         require(execution_mode in ('offline', 'live'), 'Invalid execution mode')
         from . import shared_query_source_context
         require(query_source_context_policy in ("legacy", shared_query_source_context.POLICY), "Unknown query source context policy")
         self.query_source_context_policy = query_source_context_policy
+        from .evidence_continuity import POLICIES
+        require(evidence_continuity_policy in POLICIES, 'Unknown evidence continuity policy')
+        self.evidence_continuity_policy = evidence_continuity_policy
+        require(input_policy is None or getattr(input_policy, 'evidence_continuity_policy', 'legacy_v1')
+                == evidence_continuity_policy, 'Engine and input evidence continuity policies differ')
         self.execution_mode = execution_mode
         self.source_query_contract = source_gate.validate_query_contract(source_query_contract)
         require(source_query_contract != source_gate.QUERY_CONTRACT
@@ -624,6 +630,7 @@ class Engine:
                                      'provider_execution': 'forbidden_offline' if execution_mode == 'offline' else 'live_user_or_AG',
                                      'run_binding': run_binding,
                                      **({'query_source_context_policy': query_source_context_policy} if query_source_context_policy != 'legacy' else {}),
+                                     **({'evidence_continuity_policy': evidence_continuity_policy} if evidence_continuity_policy != 'legacy_v1' else {}),
                                      **({'decision_contract': decision_contract} if decision_contract != citation_contract.LEGACY else {}),
                                      **({'citation_schema_policy':citation_contract.NATIVE_SCHEMA_POLICY,
                                          'citation_prompt_version':self.citation_prompt_version}
@@ -2633,6 +2640,13 @@ class Engine:
         windows = context.get('survey_packet_windows') or []
         rows = ([survey_policy.record(self, item['offered_span']) for item in windows]
                 if windows else [record])
+        primary_spans = [row['span_bytes'] for row in rows]
+        from .evidence_continuity import survey_prefix_spans
+        read_only_context = []
+        for support in survey_prefix_spans(self, primary_spans):
+            extra = survey_policy.record(self, support)
+            rows.append(extra)
+            read_only_context.append(extra['ref'])
         for support in context.get('survey_context_spans',[]):
             extra=survey_policy.record(self,support)
             if extra['ref'] not in {r['ref'] for r in rows}:rows.append(extra)
@@ -2652,6 +2666,16 @@ class Engine:
                     'review_candidates': {}, 'review_count': 0, 'query_targets': {}, 'citation_search_pages': {},
                     'cm_context': {key: context[key] for key in ('need_id', 'candidate_id', 'stage', 'mode')},
                     'cm_page': {'total': 0, 'offset': 0, 'count': 0, 'candidates': []}}
+        if read_only_context:
+            # Context stays in the actual wire/excerpts, while only the pending
+            # primary text can be assessed or selected as a new proposition.
+            dispatch['a_paragraphs'] = {ref: row for ref, row in dispatch['a_paragraphs'].items()
+                                       if row['source_ref'] not in read_only_context}
+            dispatch['survey_read_only_context_refs'] = read_only_context
+            feedback['survey_context_guidance'] = (
+                'Read the same-paragraph context to identify the speaker and sentence relation. '
+                'Only the offered primary paragraph/segment choices are survey work; '
+                'context-only excerpts do not reopen or assess already screened text.')
         payload['m6'] = dispatch
         if survey_policy.enabled(context) and context.get('survey_read'):
             dispatch['survey_read'] = deepcopy(context['survey_read'])
@@ -2685,7 +2709,8 @@ class Engine:
         if progress_warning is not None:
             feedback['progress_warning'] = deepcopy(progress_warning)
         packed, tokens, wire_schema, aliases = self._pack_payload(payload, schema)
-        if tokens > self.harness.budget.max_payload_tokens and progress_warning is not None:
+        if (tokens > self.harness.budget.max_payload_tokens and progress_warning is not None
+                and self.evidence_continuity_policy == 'legacy_v1'):
             feedback.pop('progress_warning')
             packed, tokens, wire_schema, aliases = self._pack_payload(payload, schema)
         if tokens > self.harness.budget.max_payload_tokens and (
