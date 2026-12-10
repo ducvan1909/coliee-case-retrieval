@@ -1,5 +1,10 @@
 # Bàn giao Pipeline V2 cho Codex trên máy khác
 
+## AG chạy mới tập 10 query case đã chọn
+
+Người dùng cho phép chạy mới cả 10 query case sau khi được báo quy mô lịch sử nhỏ, controller known cost $0.005740430 cùng 8 embedding calls có billing chưa xác định. Authorization mới cho phép chạy lại 024310, giữ các campaign cũ và chi phí riêng. Hướng dẫn hiện hành cho run mới `selected10-fresh-20261211` tại [prompt AG chạy mới](pipeline_v2/docs/CM4_AG_SELECTED10_FRESH.md). Dry-run 10/10 PASS, chưa inference.
+
+
 ## CLI query case train tùy chọn — 10/12/2026
 
 Đã tích hợp CLI `python -m pipeline_v2.run train` nhận `--query`, `--queries`, `--query-file` hoặc `--all`, tên run tự động hoặc `--name`. Tập train có 2.001 query case từ cohort M0 đã seal. Dùng `status/resume/pause/evaluate --run <name>` để vận hành run mới ở `cache/cm4-runs/`. Xem [hướng dẫn chạy tùy chọn](pipeline_v2/docs/CM4_TRAIN_RUN.md). AG hoặc người dùng chạy inference theo phân công.
