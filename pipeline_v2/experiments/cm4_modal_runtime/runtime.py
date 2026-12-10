@@ -174,11 +174,18 @@ def validate_configured_native_launch(root, manifest_path, spec_path, workdir, *
     from .configured import SUPPORTED_VERSIONS
     root, workdir = Path(root).resolve(), Path(workdir).resolve()
     spec = read_json(spec_path)
-    if spec.get('version') not in SUPPORTED_VERSIONS or mode not in ('prepare', 'run'):
+    successor_calls = {
+        'cm4-configured-budget-successor-v1': 381,
+        'cm4-configured-transition-successor-v1': 323,
+    }
+    if spec.get('version') not in (*SUPPORTED_VERSIONS, *successor_calls) or mode not in ('prepare', 'run'):
         raise ValueError('Expected a configured native launch and valid mode')
     if spec.get('manifest_sha256') != digest(manifest_path):
         raise ValueError('Configured native launch manifest identity differs')
     validate_native_spec(spec, read_json(manifest_path), root, workdir, allow_execution=mode == 'run')
+    expected_calls = successor_calls.get(spec.get('version'))
+    if expected_calls is not None and max_new_controller_calls != expected_calls:
+        raise ValueError(f'Successor requires exactly {expected_calls} remaining controller calls')
     if max_new_controller_calls is not None and (
             type(max_new_controller_calls) is not int or max_new_controller_calls <= 0
             or max_new_controller_calls > spec['controller_budget']['max_requests']):
@@ -197,7 +204,7 @@ def run_native(root, manifest_path, spec_path, workdir, checkpoint=None, *, mode
     spec = read_json(spec_path)
     if mode not in ('prepare', 'run'):
         raise ValueError('Unknown native mode')
-    if spec.get('version') in ('cm4-configured-fresh-v1', 'cm4-configured-fresh-v2', 'cm4-configured-fresh-v3'):
+    if spec.get('version') in ('cm4-configured-fresh-v1', 'cm4-configured-fresh-v2', 'cm4-configured-fresh-v3', 'cm4-configured-fresh-v4', 'cm4-configured-budget-successor-v1', 'cm4-configured-transition-successor-v1'):
         validate_configured_native_launch(root, manifest_path, spec_path, workdir, mode=mode,
                                          max_new_controller_calls=max_new_controller_calls)
     elif spec.get('version')=='cm4-frozen-query-replay-v1':
@@ -268,7 +275,7 @@ def run_native(root, manifest_path, spec_path, workdir, checkpoint=None, *, mode
         _gate(workdir, 'recorded', manifest_path)
     validate_native_spec(spec, read_json(manifest_path), root, workdir, allow_execution=mode == 'run')
     if restart_worker:
-        if mode!='run' or spec.get('version')not in ('cm4-survey-b-resume-v1','cm4-independent-fresh-case-v1','cm4-independent-fresh-case-v2','cm4-independent-fresh-case-v3','cm4-independent-fresh-case-v4','cm4-independent-fresh-case-v5','cm4-independent-fresh-case-v6','cm4-live-checkpoint-continuation-v1','cm4-v5-catalog-recovery-v1','cm4-frozen-query-replay-v1','cm4-configured-fresh-v1','cm4-configured-fresh-v2','cm4-configured-fresh-v3'):
+        if mode!='run' or spec.get('version')not in ('cm4-survey-b-resume-v1','cm4-independent-fresh-case-v1','cm4-independent-fresh-case-v2','cm4-independent-fresh-case-v3','cm4-independent-fresh-case-v4','cm4-independent-fresh-case-v5','cm4-independent-fresh-case-v6','cm4-live-checkpoint-continuation-v1','cm4-v5-catalog-recovery-v1','cm4-frozen-query-replay-v1','cm4-configured-fresh-v1','cm4-configured-fresh-v2','cm4-configured-fresh-v3','cm4-configured-fresh-v4','cm4-configured-budget-successor-v1','cm4-configured-transition-successor-v1'):
             raise ValueError('Unsupported worker restart mode')
         for name in ('native-result.json','worker-terminal-result.json'):
             saved=workdir/name

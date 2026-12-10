@@ -9,8 +9,9 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
 VERSION = 'coliee-effective-configuration-v1'
+API_VERSION = 'coliee-effective-configuration-v2'
 ROLES = {'controller', 'embedding', 'reranker', 'cpu'}
-KEYS = {'COLIEE_AUTH_MODE', 'COLIEE_CONFIG', 'MODAL_PROFILE', 'MODAL_ENVIRONMENT',
+KEYS = {'OPENROUTER_API_KEY', 'COLIEE_AUTH_MODE', 'COLIEE_CONFIG', 'MODAL_PROFILE', 'MODAL_ENVIRONMENT',
         'MODAL_TOKEN_ID', 'MODAL_TOKEN_SECRET', 'COLIEE_QDRANT_URL',
         'COLIEE_VECTOR_CACHE_MIB', 'COLIEE_VECTOR_WORKERS', 'COLIEE_QDRANT_HTTP_PORT', 'COLIEE_QDRANT_GRPC_PORT'}
 
@@ -83,7 +84,7 @@ def validate_snapshot(value):
     """Validate supplied frozen content without looking up an alias or SDK state."""
     _safe(value)
     _fields(value, {'schema_version', 'target', 'models', 'policy', 'resources'}, 'snapshot')
-    if value['schema_version'] != VERSION:
+    if value['schema_version'] not in (VERSION, API_VERSION):
         raise ConfigurationError('Unknown configuration version')
     target = value['target']
     _fields(target, {'workspace', 'environment', 'apps', 'storage', 'function_ids'}, 'target')
@@ -108,8 +109,14 @@ def validate_snapshot(value):
         _text(item, 'storage name')
     _fields(value['models'], ROLES-{'cpu'}, 'models')
     controller = value['models']['controller']
+    api = controller.get('transport')
+    if api is not None:
+        from .controller_api import validate_api
+        validate_api(api)
+        if value['schema_version'] != API_VERSION:
+            raise ConfigurationError('API controller requires configuration v2')
     _fields(controller, {'model','revision','app','tokenizer_dir','assets','vllm_version','image','gpu',
-                         'context_tokens','output_tokens','structured_outputs','serving'}, 'controller')
+                         'context_tokens','output_tokens','structured_outputs','serving'} | ({'transport'} if api is not None else set()), 'controller')
     embedding_keys = {'model','revision','dimensions','max_tokens','max_batch_size','weights_dtype','output_dtype',
                       'pooling','normalization','document_template','add_special_tokens','truncation','query_instruction',
                       'torch','transformers','tokenizers','modal_app','modal_class','modal_volume','gpu','scaledown_window_seconds'}
@@ -127,7 +134,7 @@ def validate_snapshot(value):
             raise ConfigurationError('Invalid container limits')
         if role=='controller' and (type(serving['gpu_memory_utilization']) not in (float,int) or not 0<serving['gpu_memory_utilization']<=1):
             raise ConfigurationError('Invalid GPU memory utilization')
-    string_exceptions={'controller':{'assets','context_tokens','output_tokens','structured_outputs','serving'},
+    string_exceptions={'controller':{'assets','context_tokens','output_tokens','structured_outputs','serving','transport'},
                        'embedding':{'dimensions','max_tokens','max_batch_size','add_special_tokens','truncation','scaledown_window_seconds'},
                        'reranker':{'max_tokens','batch_size','serving'}}
     for role, model in value['models'].items():
@@ -297,13 +304,15 @@ def load_configuration(root=None, *, config=None, env_file=None, environ=None):
             raise ConfigurationError('Both token credentials must come from one source')
         for key in token_keys:_text(source[key],'credential')
         auth={key:source[key] for key in token_keys}
+    if merged.get('OPENROUTER_API_KEY'):
+        auth['OPENROUTER_API_KEY']=merged['OPENROUTER_API_KEY']
     entry_name=config or merged.get('COLIEE_CONFIG') or 'pipeline_v2/configs/runtime/current.json'
     entry=_read(_relative(root,entry_name))
     _fields(entry,{'schema_version','models','policy','target','resources'},'entry')
-    if entry['schema_version']!='coliee-runtime-entry-v1':raise ConfigurationError('Unknown entry version')
+    if entry['schema_version'] not in ('coliee-runtime-entry-v1','coliee-runtime-entry-v2'):raise ConfigurationError('Unknown entry version')
     _fields(entry['models'],ROLES-{'cpu'},'model references')
     deps=[entry_name,*entry['models'].values(),entry['policy']]
-    snapshot={'schema_version':VERSION,'target':entry['target'],'resources':entry['resources'],
+    snapshot={'schema_version':API_VERSION if entry['schema_version']=='coliee-runtime-entry-v2' else VERSION,'target':entry['target'],'resources':entry['resources'],
               'models':{key:_read(_relative(root,path)) for key,path in entry['models'].items()},
               'policy':_read(_relative(root,entry['policy']))}
     if merged.get('MODAL_ENVIRONMENT') and merged['MODAL_ENVIRONMENT']!=snapshot['target']['environment']:
@@ -343,6 +352,11 @@ def validate_binding(snapshot, receipts, *, expected_sources=None):
     """Validate explicit preflight receipts, without doing authentication RPCs."""
     value=validate_snapshot(snapshot);_fields(receipts,ROLES,'deployment receipts')
     for role in sorted(ROLES):
+        if role == 'controller' and value['models']['controller'].get('transport'):
+            expected = {'backend':'openrouter','transport_sha256':sha256(canonical(value['models']['controller']['transport'])).hexdigest(),'function_id':None}
+            if receipts[role] != expected:
+                raise ConfigurationError('OpenRouter endpoint binding differs')
+            continue
         receipt=receipts[role];expected=value['target']['apps'][role]
         _fields(receipt,{'workspace','environment','app','class','method','function_id','source_sha256'},'deployment receipt')
         if any(receipt[k]!=value['target'][k] for k in ('workspace','environment')) or any(receipt[k]!=expected[k] for k in ('app','class','method')):
@@ -373,7 +387,7 @@ def profile_closure(root=None, config='pipeline_v2/configs/runtime/current.json'
     root=Path(root or ROOT).resolve()
     entry=_read(_relative(root,config))
     _fields(entry, {'schema_version','models','policy','target','resources'}, 'entry')
-    if entry['schema_version'] != 'coliee-runtime-entry-v1':
+    if entry['schema_version'] not in ('coliee-runtime-entry-v1','coliee-runtime-entry-v2'):
         raise ConfigurationError('Unknown entry version')
     _fields(entry['models'],ROLES-{'cpu'},'model references')
     paths=[config,*entry['models'].values(),entry['policy']]

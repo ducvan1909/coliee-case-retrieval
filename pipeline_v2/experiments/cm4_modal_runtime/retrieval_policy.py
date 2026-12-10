@@ -7,7 +7,8 @@ HISTORICAL_SOURCE_POLICY = 'locked_source_v1'
 REASON_SOURCE_POLICY = 'reason_plus_locked_source_v1'
 LEGACY_QUERY_SOURCE_POLICY = 'retrieval_query_plus_attributed_source_v2'
 QUERY_SOURCE_POLICY = 'retrieval_query_plus_attributed_source_v3'
-QUERY_POLICIES = (LEGACY_QUERY_SOURCE_POLICY, QUERY_SOURCE_POLICY)
+GROUNDED_QUERY_POLICY = 'retrieval_query_grounded_source_v1'
+QUERY_POLICIES = (LEGACY_QUERY_SOURCE_POLICY, QUERY_SOURCE_POLICY, GROUNDED_QUERY_POLICY)
 DUAL_POLICIES = (REASON_SOURCE_POLICY,*QUERY_POLICIES)
 POLICIES = (HISTORICAL_SOURCE_POLICY, *DUAL_POLICIES)
 
@@ -18,7 +19,7 @@ def is_query_policy(policy):
 
 def query_contract_for_policy(policy):
     from pipeline_v2.experiments.context_manager_v2.source_gate import LEGACY_QUERY_CONTRACT,QUERY_CONTRACT
-    return QUERY_CONTRACT if policy == QUERY_SOURCE_POLICY else LEGACY_QUERY_CONTRACT
+    return QUERY_CONTRACT if policy in (QUERY_SOURCE_POLICY, GROUNDED_QUERY_POLICY) else LEGACY_QUERY_CONTRACT
 
 
 def proof_field(policy):
@@ -196,7 +197,8 @@ def branches(decision, source, policy):
         if decision.get('source_query_contract') != query_contract_for_policy(policy):
             raise HarnessError('Query contract and retrieval purpose differ')
         proof=query_provenance(decision);query=decision['retrieval_query']
-        return ({'source':source} if query==source else {'retrieval_query':query,'source':source}),proof
+        gate = grounding(decision, policy)
+        return ({'source':source} if query==source or gate and gate.get('fallback_to_source_only') else {'retrieval_query':query,'source':source}),proof
     proof = reason_provenance(decision)
     reason = decision['reason']
     # Exact equal text has exactly one physical branch and one RRF vote.
@@ -226,10 +228,21 @@ def need_branches(need, source):
         validate_query_budget(query)
         if proof.get('origin')=='frozen_source_query_regeneration':
             fields=('generation_receipt_sha256','generation_raw_sha256','source_choice_sha256','original_decision_sha256')
-            if (policy!=QUERY_SOURCE_POLICY or any(not isinstance(proof.get(k),str) or len(proof[k])!=64
+            if (policy not in (QUERY_SOURCE_POLICY,GROUNDED_QUERY_POLICY) or any(not isinstance(proof.get(k),str) or len(proof[k])!=64
                     or any(c not in '0123456789abcdef'for c in proof[k])for k in fields)):
                 raise HarnessError('Frozen query replay provenance requires the current purpose and exact receipt pins')
-        expected={'source':source} if query==source else {'retrieval_query':query,'source':source}
+        gate = None
+        if policy == GROUNDED_QUERY_POLICY:
+            from pipeline_v2.experiments.context_manager_v2.query_grounding import evaluate, validate
+            gate = validate(need.get('query_grounding') or {})
+            decision = {'query_case': need['a_sources'][0]['case_id'], 'source_hash': need['a_sources'][0]['source_hash'], 'proposition': need['a_anchor'],
+                        'a_supports': need.get('a_supports',[]), 'retrieval_query': query,
+                        'query_source_context': need.get('query_source_context')}
+            if evaluate(decision) != gate:
+                raise HarnessError('Grounding differs from the current witnessed source/query')
+        elif 'query_grounding' in need:
+            raise HarnessError('Historical retrieval must not carry a grounding gate')
+        expected={'source':source} if query==source or gate and gate.get('fallback_to_source_only') else {'retrieval_query':query,'source':source}
         if need.get('retrieval_branches')!=expected:
             raise HarnessError('Retrieval-query branches changed')
         return tuple(expected.items())
@@ -245,3 +258,24 @@ def need_branches(need, source):
     if texts != expected:
         raise HarnessError('Dual need query branches changed')
     return tuple(expected.items())
+
+
+def grounding(decision, policy, raw=None):
+    if policy != GROUNDED_QUERY_POLICY:
+        return None
+    from pipeline_v2.experiments.context_manager_v2.query_grounding import evaluate
+    return evaluate(decision, raw)
+
+
+def bind_grounding(need, decision, source, policy, raw=None):
+    if policy == GROUNDED_QUERY_POLICY and (decision.get('query_source_context') or {}).get('query_case') != need['a_sources'][0]['case_id']:
+        raise HarnessError('Grounding writer context belongs to another query case')
+    gate = grounding(decision, policy, raw)
+    if gate is not None:
+        need['query_grounding'] = gate
+        # These are actual branches, not a second requested-query declaration.
+        gate_branches = {'source': source} if gate.get('fallback_to_source_only') or decision['retrieval_query'] == source else {
+            'retrieval_query': decision['retrieval_query'], 'source': source}
+        if need.get('retrieval_branches') != gate_branches:
+            raise HarnessError('Grounding and effective branch plan differ')
+    return need

@@ -13,6 +13,13 @@ from pipeline_v2.experiments.cm4_modal_runtime import configured, worker_restart
 from pipeline_v2.experiments.cm4_modal_runtime.bundle import contained, digest, read_json, write_once
 
 VERSION = 'cm4-configured-launch-v1'
+PARAGRAPH_CONTEXT_VERSION = 'cm4-configured-launch-v2'
+
+
+def launch_spec_version(config):
+    if config.get('version') == PARAGRAPH_CONTEXT_VERSION:
+        return configured.PARAGRAPH_CONTEXT_VERSION
+    return configured.VERSION
 
 
 def validate_launch(config, manifest_sha, run_id, deployed_snapshot):
@@ -21,8 +28,13 @@ def validate_launch(config, manifest_sha, run_id, deployed_snapshot):
         return validate_recovery_launch(config, manifest_sha, run_id, deployed_snapshot)
     fields = {'version','manifest_sha256','target_run_id','configuration','deployment_receipts',
               'query_id','allow_provider_execution','max_new_controller_calls'}
-    if not isinstance(config, dict) or set(config) != fields or config['version'] != VERSION:
+    version = config.get('version') if isinstance(config, dict) else None
+    if version == PARAGRAPH_CONTEXT_VERSION:
+        fields = fields | {'configured_version'}
+    if not isinstance(config, dict) or set(config) != fields or version not in (VERSION, PARAGRAPH_CONTEXT_VERSION):
         raise ValueError('Invalid configured launch contract')
+    if version == PARAGRAPH_CONTEXT_VERSION and config['configured_version'] != configured.PARAGRAPH_CONTEXT_VERSION:
+        raise ValueError('Launch v2 requires explicit configured v4')
     snapshot = configured.snapshot_of(config['configuration'])
     deployed = configured.snapshot_of(deployed_snapshot)
     for item in (snapshot, deployed):
@@ -124,7 +136,8 @@ def execute_configured(bundle_id, run_id, spec_relative, *, manifest_path, manif
             cp.recover_interrupted_publication(worker_restart.takeover_proof(owners, grant['key'], identity, cp.binding))
             cp.restore()
         spec = configured.build_spec(root, manifest, mh, work, bound, config['query_id'],
-            authorized=True, deployment_receipts=config['deployment_receipts'])
+            authorized=True, deployment_receipts=config['deployment_receipts'],
+            version=launch_spec_version(config))
         configured.validate_spec(spec, manifest, root, work, allow_execution=True)
         path = work/'configured-spec.json'
         if path.exists():

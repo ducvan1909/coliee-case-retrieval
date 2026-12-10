@@ -67,8 +67,8 @@ def code_binding():
     files = [directory / name for name in ('engine.py', 'evidence.py', 'tool_repair.py', 'assessment_options.py',
                                            'read_options.py', 'query_options.py', 'model_view.py', 'anchor_quote.py',
                                            'citation_contract.py', 'citation_navigation.py', 'source_gate.py', 'query_review.py', 'passage_review.py', 'evidence_packet.py', 'shared_query_source_context.py', 'runtime_snapshot.py', 'payload_planning.py',
-                                           'catalog_descriptor.py', 'prompt_profiles.py', 'candidate_navigation.py', 'survey_policy.py', 'survey_budget.py', 'source_boundaries.py', 'survey_priority.py', 'survey_need_priority.py', 'survey_packet.py', 'evidence_continuity.py')]
-    files += [directory.parent / 'context_manager_v1' / 'core.py']
+                                           'catalog_descriptor.py', 'prompt_profiles.py', 'candidate_navigation.py', 'survey_policy.py', 'survey_budget.py', 'source_boundaries.py', 'survey_priority.py', 'survey_need_priority.py', 'survey_packet.py', 'evidence_continuity.py', 'query_grounding.py', 'survey_completion.py', 'survey_progress.py', 'generation_recovery.py', 'action_contract.py', 'grammar_compat.py')]
+    files += [directory.parent / 'context_manager_v1' / 'core.py', directory.parent / 'cm4_modal_runtime' / 'retrieval_policy.py']
     root = directory.parents[2]
     result = base_binding(root)
     result.update({str(p.relative_to(root)).replace('\\', '/'): sha256(p.read_bytes()).hexdigest() for p in files})
@@ -132,7 +132,11 @@ class IntegratedHarness(policy.AdaptiveHarness):
                          unresolved_source_need_ids=remaining,
                          approved_source_need_ids=[key for key,row in context.get('source_gate', {}).items() if row['status']=='approved'])
             if reason == 'complete' and (report['survey_scope'] != 'full' or remaining or context.get('anchor_drafts')):
-                final['review_status'] = 'partial_source_survey'
+                from . import survey_completion
+                if survey_completion.deferred_outcome_proof(self.engine, context, self.engine._state(), final):
+                    final['review_status'] = 'partial_deferred_searches'
+                else:
+                    final['review_status'] = 'partial_source_survey'
         if reason == 'complete' and final.get('review_status', '').startswith('partial_'):
             # Preserve the validated selection, rather than invoking the base
             # harness's fallback path for a non-complete stop reason.
@@ -195,6 +199,15 @@ class IntegratedHarness(policy.AdaptiveHarness):
         return validated
 
     def _stop(self, db, state, reason, detail):
+        from pipeline_v2.agent_harness.contracts import WorkflowPaused
+        from . import action_contract, grammar_compat
+        if (getattr(self.engine, 'action_contract_enabled', False)
+                and reason == 'failure' and detail in ('response_rejected', 'scripted_response_rejected')
+                and action_contract.rejected_model_schema(state.last_receipt)):
+            raise WorkflowPaused('PAUSED', 'action_contract:schema_rejected')
+        if (getattr(self.engine, 'grammar_compat_enabled', False)
+                and reason == 'failure' and grammar_compat.invalid_request_receipt(state.last_receipt)):
+            raise WorkflowPaused('PAUSED', 'grammar_compat:upstream_invalid_request')
         if reason == 'no_progress' and detail == 'repeated_tool_input_rejection':
             self._write(db,state,'run_stopped',final=self._repair_final(state))
             return
@@ -544,15 +557,28 @@ class Engine:
                  survey_read_order='source_order', survey_pack_mode='single_v1',
                  survey_boundary_policy='legacy_v1', survey_priority_group_size=3, survey_max_primary_windows=2,
                  controller_budget=None, query_source_context_policy="legacy",
-                 evidence_continuity_policy='legacy_v1'):
+                 evidence_continuity_policy='legacy_v1', survey_batch_locality='legacy_v1',
+                 retrieval_policy=None, survey_integrity_policy=None,
+                 generation_recovery_policy=None, action_contract_enabled=False,
+                 grammar_compat_enabled=False):
         from pipeline_v2.m6 import AdaptiveConfig
         require(execution_mode in ('offline', 'live'), 'Invalid execution mode')
-        from . import shared_query_source_context
+        from . import shared_query_source_context, survey_completion, generation_recovery
         require(query_source_context_policy in ("legacy", shared_query_source_context.POLICY), "Unknown query source context policy")
         self.query_source_context_policy = query_source_context_policy
         from .evidence_continuity import POLICIES
         require(evidence_continuity_policy in POLICIES, 'Unknown evidence continuity policy')
         self.evidence_continuity_policy = evidence_continuity_policy
+        require(survey_batch_locality in ('legacy_v1', 'paragraph_v1'), 'Unknown survey batch locality')
+        self.survey_batch_locality = survey_batch_locality
+        from pipeline_v2.experiments.cm4_modal_runtime.retrieval_policy import QUERY_SOURCE_POLICY, GROUNDED_QUERY_POLICY
+        require(retrieval_policy in (None, QUERY_SOURCE_POLICY, GROUNDED_QUERY_POLICY), 'Unsupported engine retrieval policy')
+        self.retrieval_policy = retrieval_policy or QUERY_SOURCE_POLICY
+        self.survey_integrity_policy = survey_completion.validate_policy(survey_integrity_policy)
+        self.generation_recovery_policy = generation_recovery.validate_policy(generation_recovery_policy)
+        self.action_contract_enabled = bool(action_contract_enabled)
+        self.grammar_compat_enabled = bool(grammar_compat_enabled)
+        self._generation_pending = None
         require(input_policy is None or getattr(input_policy, 'evidence_continuity_policy', 'legacy_v1')
                 == evidence_continuity_policy, 'Engine and input evidence continuity policies differ')
         self.execution_mode = execution_mode
@@ -631,6 +657,10 @@ class Engine:
                                      'run_binding': run_binding,
                                      **({'query_source_context_policy': query_source_context_policy} if query_source_context_policy != 'legacy' else {}),
                                      **({'evidence_continuity_policy': evidence_continuity_policy} if evidence_continuity_policy != 'legacy_v1' else {}),
+                                     **({'survey_batch_locality': survey_batch_locality} if survey_batch_locality != 'legacy_v1' else {}),
+                                     **({'retrieval_policy': retrieval_policy} if retrieval_policy is not None else {}),
+                                     **({'survey_integrity_policy': deepcopy(self.survey_integrity_policy)} if self.survey_integrity_policy is not None else {}),
+                                     **({'generation_recovery_policy': deepcopy(self.generation_recovery_policy)} if self.generation_recovery_policy is not None else {}),
                                      **({'decision_contract': decision_contract} if decision_contract != citation_contract.LEGACY else {}),
                                      **({'citation_schema_policy':citation_contract.NATIVE_SCHEMA_POLICY,
                                          'citation_prompt_version':self.citation_prompt_version}
@@ -707,6 +737,12 @@ class Engine:
             context.setdefault('survey', survey_policy.initial())
             if survey_policy.one_way(self):
                 context['survey'].setdefault('source_query_contract', self.source_query_contract)
+            if self.survey_integrity_policy:
+                context['survey'].update(
+                    integrity_policy=deepcopy(self.survey_integrity_policy),
+                    integrity_source_hash=self.harness.identity.query_source_hash,
+                    integrity_domain=[{'span_bytes': list(row['span_bytes'])} for row in self.harness.query_paragraphs],
+                )
         self._sync_missing(context)
         return context
 
@@ -798,6 +834,8 @@ class Engine:
             reasons = reported or codes
             if reasons:
                 progress['missing_reason'] = '; '.join(reasons)[:240]
+            if name != 'read_source_context':
+                self._prune_sticky_source_context(context)
             self._sync_missing(context)
             return
         if status != 'success':
@@ -1975,10 +2013,13 @@ class Engine:
             if (not query['candidate_ids'] or query['raw_exposed']) and not any(state.assessments.get(state.active_assessments.get((query['need_id'], case)), {}).get('case_relation') == 'supported'
                        and (query['need_id'], case) not in state.pending_assessments for case in query['candidate_ids']):
                 outcomes.append('no_supported_source_found')
+            unresolved_field = {'type': 'string', 'maxLength': 240}
+            if getattr(self, 'action_contract_enabled', False) and query_review.unresolved_candidates(query, state):
+                unresolved_field.update(minLength=1, pattern=r'\S')
             add('conclude_search_query', {
                 'outcome': {'type': 'string', 'enum': outcomes},
                 'reason': {'type': 'string', 'minLength': 4, 'maxLength': 240},
-                'unresolved_reason': {'type': 'string', 'maxLength': 240},
+                'unresolved_reason': unresolved_field,
                 'remaining_source_need': {'type': 'string', 'maxLength': 240}},
                 'Conclude this search explicitly. State why unread or unresolved results will not be read further; '
                 'the host keeps their IDs and raw/assessment counters. Partial conclusions permit a new search, '
@@ -2248,6 +2289,8 @@ class Engine:
                 else:
                     add('choose_source_span',{'choice_ref':{'type':'string','enum':list(choices)}},description)
             raw=self.store.raw_reader(self.harness.identity.query_id)
+            visible_query_spans = [r['span_bytes'] for r in payload['excerpts']
+                                   if r['case_id'] == self.harness.identity.query_id]
             context_options={}
             for key,draft in list(context.get('source_gate',{}).items())[-3:]:
                 if draft['status'] not in ('unresolved','revision_requested'):
@@ -2259,6 +2302,8 @@ class Engine:
                     start-=1
                 while end<len(raw) and raw[end] & 0xc0 == 0x80:
                     end-=1
+                if not unread_spans([start, end], visible_query_spans):
+                    continue
                 target={'source_hash':self.harness.identity.query_source_hash,'span_bytes':[start,end],
                         'paragraph_handle':draft['paragraph_handle'],'draft_ref':key}
                 ref='source-context-'+fingerprint(target)[:16]
@@ -2548,9 +2593,18 @@ class Engine:
         return payload
 
     def _project_model_view(self, payload, schema):
+        if getattr(self, 'generation_recovery_policy', None):
+            from . import generation_recovery
+            schema = generation_recovery.query_schema_guard(deepcopy(schema), self.generation_recovery_policy)
         if getattr(getattr(self, 'input_policy', None), 'compact_v2', False):
-            return project(payload, schema, compact_v2=True)
-        return project(payload, schema)
+            wire, wire_schema, aliases = project(payload, schema, compact_v2=True)
+        else:
+            wire, wire_schema, aliases = project(payload, schema)
+        if getattr(self, 'grammar_compat_enabled', False):
+            from . import grammar_compat
+            wire = grammar_compat.compatible_schema(wire)
+            wire_schema = grammar_compat.compatible_schema(wire_schema)
+        return wire, wire_schema, aliases
 
     def _pack_payload(self, payload, schema):
         with measure('project_wire_payload'):
@@ -2628,10 +2682,36 @@ class Engine:
         return source_record(SourceExcerpt(self.harness.identity.query_id, target['source_hash'], tuple(span),
             text, sha256(text.encode('utf-8')).hexdigest(), provenance={'components': list(components.values())}))
 
+    @staticmethod
+    def _clear_query_span_view(context):
+        """Discard transient fitted-span navigation, retaining accepted evidence."""
+        context.update(query_span_record=None, survey_read={}, survey_read_request=None,
+                       survey_packet_windows=[], survey_packet_pending=[], survey_context_spans=[],
+                       sticky_source_context_spans=[],
+                       paragraph_context_window=False, survey_minimal_catalog=False)
+
+    @staticmethod
+    def _prune_sticky_source_context(context):
+        sticky = context.get('sticky_source_context_spans') or []
+        if not sticky:
+            return
+        active = [row['visible_span_bytes'] for row in context.get('source_gate', {}).values()
+                  if row.get('status') in ('unresolved', 'revision_requested') and row.get('visible_span_bytes')]
+        if not active:
+            context['sticky_source_context_spans'] = []
+            return
+        context['sticky_source_context_spans'] = [
+            span for span in sticky
+            if any(span[0] < right and left < span[1] for left, right in active)
+        ]
+
     @memoized_leaf
     @timed('leaf_payload_projection')
     def _query_leaf_payload(self, state, context, progress_warning=None):
         """Offer and publish a region using the same full-source, map-free projection."""
+        if context['mode'] != 'query_span':
+            context = dict(context)
+            self._clear_query_span_view(context)
         with measure('open_query_leaf'):
             record = (deepcopy(context['query_span_record']) if context['mode'] == 'query_span'
                       else source_record(self.harness.m3.read_leaf(context['query_leaf_region']).excerpts[0]))
@@ -2643,16 +2723,32 @@ class Engine:
         primary_spans = [row['span_bytes'] for row in rows]
         from .evidence_continuity import survey_prefix_spans
         read_only_context = []
-        for support in survey_prefix_spans(self, primary_spans):
+        for support in ([] if context.get('paragraph_context_window') else survey_prefix_spans(self, primary_spans)):
             extra = survey_policy.record(self, support)
             rows.append(extra)
             read_only_context.append(extra['ref'])
-        for support in context.get('survey_context_spans',[]):
-            extra=survey_policy.record(self,support)
-            if extra['ref'] not in {r['ref'] for r in rows}:rows.append(extra)
+        for support in ([] if self.evidence_continuity_policy == 'paragraph_context_v1' else context.get('survey_context_spans', [])):
+            extra = survey_policy.record(self, support)
+            if extra['ref'] not in {r['ref'] for r in rows}:
+                rows.append(extra)
+        # Deliver explicit neighbor spans requested via read_source_context as read-only context
+        # while the primary target remains unresolved.
+        sticky_spans = context.get('sticky_source_context_spans') or []
+        if sticky_spans and context['mode'] == 'query_span':
+            neighbor_only = survey_policy.subtract(survey_policy.union(sticky_spans), survey_policy.union([r['span_bytes'] for r in rows]))
+            for support in neighbor_only:
+                extra = survey_policy.record(self, support)
+                if extra['ref'] not in {r['ref'] for r in rows}:
+                    rows.append(extra)
+                    read_only_context.append(extra['ref'])
+        if self.evidence_continuity_policy == 'paragraph_context_v1':
+            rows.sort(key=lambda row: tuple(row['span_bytes']))
         coverage = [{'requested': item['span_bytes'], 'offered': item['span_bytes'], 'pending': None,
                      'canonical_ref': item['ref']} for item in rows]
         feedback = self._feedback(context)
+        if getattr(self, '_generation_pending', None):
+            from .generation_recovery import feedback as repair_feedback
+            feedback = {**feedback, 'generation_repair': repair_feedback(self._generation_pending)}
         repair = feedback.get('tool_repair')
         if repair:
             feedback['tool_repair'] = repair
@@ -2679,14 +2775,20 @@ class Engine:
         payload['m6'] = dispatch
         if survey_policy.enabled(context) and context.get('survey_read'):
             dispatch['survey_read'] = deepcopy(context['survey_read'])
-            coverage[0]['requested'] = list(context['survey_read']['requested_span'])
-            coverage[0]['pending'] = (context['survey_read']['pending_spans'][0]
-                                      if context['survey_read']['pending_spans'] else None)
+            primary_coverage = next(
+                (v for v in coverage if tuple(v['offered']) == tuple(context['survey_read']['offered_span'])),
+                coverage[0],
+            )
+            primary_coverage['requested'] = list(context['survey_read']['requested_span'])
+            primary_coverage['pending'] = (context['survey_read']['pending_spans'][0]
+                                           if context['survey_read']['pending_spans'] else None)
         if windows:
-            dispatch['survey_read_batch'] = {'version':survey_packet.VERSION,'windows':deepcopy(windows)}
-            for row,item in zip(coverage,windows):
-                row['requested']=list(item['requested_span'])
-                row['pending']=(item['pending_spans'][0] if item.get('pending_spans') else None)
+            dispatch['survey_read_batch'] = {'version': survey_packet.VERSION, 'windows': deepcopy(windows)}
+            for item in windows:
+                row = next((v for v in coverage if tuple(v['offered']) == tuple(item['offered_span'])), None)
+                if row is not None:
+                    row['requested'] = list(item['requested_span'])
+                    row['pending'] = (item['pending_spans'][0] if item.get('pending_spans') else None)
         if getattr(self,'survey_boundary_policy','legacy_v1') == 'sentence_v1':
             boundary = self._boundary_index()
             dispatch['source_boundary_policy'] = source_boundaries.VERSION
@@ -2804,6 +2906,8 @@ class Engine:
             for follower in survey_packet.eligible_followers(ordered,first,mode=getattr(self,'survey_read_order','source_order'),
                     max_windows=self.survey_max_primary_windows):
                 a,b=follower['span_bytes']
+                if self.survey_batch_locality == 'paragraph_v1' and not paragraph['span_bytes'][0] <= a < paragraph['span_bytes'][1]:
+                    continue
                 unit=next(p for p in self.harness.query_paragraphs if p['span_bytes'][0]<=a<p['span_bytes'][1])
                 b=min(b,unit['span_bytes'][1]); stop=self._boundary_index().window_end(a,b)
                 if stop!=b:break
@@ -3307,10 +3411,17 @@ class Engine:
         with self.harness.ledger.writer() as db:
             state = self._state(db)
             require(state.final is None, 'Run already terminal')
+            from pipeline_v2.agent_harness.contracts import WorkflowPaused
+            from . import action_contract, grammar_compat, generation_recovery
+            if getattr(self, 'action_contract_enabled', False) and action_contract.rejected_model_schema(state.last_receipt):
+                raise WorkflowPaused('PAUSED', 'action_contract:schema_rejected')
+            if getattr(self, 'grammar_compat_enabled', False) and grammar_compat.invalid_request_receipt(state.last_receipt):
+                raise WorkflowPaused('PAUSED', 'grammar_compat:upstream_invalid_request')
             recovery = (state.last_receipt or {}).get('cm_batch_length_recovery')
+            generation_receipt = (state.last_receipt or {}).get('cm_generation_recovery')
             continuation_authorization = getattr(self, '_continuation_authorization', None)
             require(not state.last_receipt or state.last_receipt['status'] == 'success'
-                    or state.last_receipt.get('cm_tool_repair', {}).get('retry_allowed') or recovery
+                    or state.last_receipt.get('cm_tool_repair', {}).get('retry_allowed') or recovery or generation_receipt
                     or (callable(continuation_authorization) and continuation_authorization(state)),
                     'Prior error/unknown receipt blocks a new request; no resend')
             if state.in_flight or state.active_action:
@@ -3320,17 +3431,37 @@ class Engine:
                 return {'status': 'blocked_unknown', 'model_requests': 0}
             require(state.pending_action is None, 'Execute pending action before new request')
             context = self.context()
+            context.pop('batch_item_limit', None)
+            self._generation_pending = generation_recovery.pending(self, context)
+            if self._generation_pending and self._generation_pending['exhausted']:
+                return {'status': 'generation_paused', 'model_requests': 0, 'admitted': False,
+                        'diagnostic': generation_recovery.diagnostic(self._generation_pending)}
             review_prompt_spec = None
             review_packet_reset = None
             if recovery:
                 context['batch_item_limit'] = recovery['max_items']
+            if self._generation_pending:
+                context['batch_item_limit'] = self._generation_pending['max_items']
             self._compile_memo = CompileFrame(self, state)
             self.store.raw_reader = self._compile_memo.raw
             self.store.verify = self._compile_memo.verify
             best, auto_query_view, auto_candidate_view = None, None, None
             try:
                 review = query_review.active(self._events(), context)
-                if review is None and survey_policy.enabled(context):
+                if (review is None and self.survey_integrity_policy and context.get('survey', {}).get('phase') == 'survey'
+                        and (progress_warning or {}).get('survey_recovery_span')):
+                    from .survey_completion import snapshot as survey_snapshot
+                    requested = list(progress_warning['survey_recovery_span'])
+                    remaining = survey_snapshot(self, context)['unassessed_spans']
+                    require(survey_policy.intersection(remaining, requested) == [requested],
+                            'Survey recovery must target current unassessed source')
+                    query_view, best = self._fit_model_survey_read(
+                        state, context, requested, progress_warning,
+                        logical_scope=requested, origin='guard_recovery',
+                    )
+                    auto_query_view = {**(auto_query_view or {}), **query_view}
+                    context.update(query_view)
+                if review is None and survey_policy.enabled(context) and best is None:
                     if proposal := self._context_request_read(state,context,progress_warning):
                         query_view,best = proposal
                         auto_query_view={**(auto_query_view or {}),**query_view}
@@ -3484,7 +3615,8 @@ class Engine:
                             'model_requests': 0, 'admitted': False}
                 if str(exc) != 'Query map with nonempty literal previews cannot fit its explicit token cap':
                     raise
-                self.harness._stop(db, state, 'failure', 'query_navigation_map_unfit')
+                if not self.survey_integrity_policy:
+                    self.harness._stop(db, state, 'failure', 'query_navigation_map_unfit')
                 return {'status': 'unfit', 'reason': 'query_navigation_map_unfit', 'model_requests': 0}
             finally:
                 self._expansion_previews.clear()
@@ -3497,8 +3629,14 @@ class Engine:
                 self._compile_memo = None
             prompt_spec = review_prompt_spec
             if getattr(self, 'input_policy', None) is not None and review_prompt_spec is None:
-                payload, tokens, prompt_spec = self.input_policy.prepare(
-                    payload, schema, max_payload_tokens=self.harness.budget.max_payload_tokens)
+                try:
+                    payload, tokens, prompt_spec = self.input_policy.prepare(
+                        payload, schema, max_payload_tokens=self.harness.budget.max_payload_tokens)
+                except PromptBudgetExceeded:
+                    if not self.survey_integrity_policy:
+                        raise
+                    return {'status': 'unfit', 'reason': 'strict_survey_rendered_payload_unfit',
+                            'model_requests': 0, 'admitted': False}
             if getattr(self,'survey_boundary_policy','legacy_v1')=='sentence_v1':
                 require(tokens<=self._source_input_cap(),'Frozen survey request exceeds input/context reservation')
             request_id = fingerprint([self.harness.identity.run_id, 'request', state.usage()['requests'] + 1])
@@ -3516,7 +3654,7 @@ class Engine:
                         'payload': payload, 'manifest': deepcopy(manifest), 'admitted': False}
             with measure('write_request_manifest'):
                 write_once(self.directory / relative, manifest)
-            retry_of = state.last_receipt['request_id'] if recovery else None
+            retry_of = state.last_receipt['request_id'] if (recovery or generation_receipt) else None
             self.harness._write(db, state, 'request_admitted', request_id=request_id, retry_of=retry_of,
                 payload=body.decode('utf-8'), admitted_input_tokens=tokens, output_token_cap=self.harness.budget.max_output_tokens,
                 consumed_refs=[], remaining_excerpts=[], excerpts=rows, current_payload_source_refs=[r['ref'] for r in rows],
@@ -3525,6 +3663,7 @@ class Engine:
                 cm_survey_candidates=[card['case_id'] for card in dispatch_m6.get('cm_page', {}).get('candidates', [])],
                 cm_manifest_path=relative, cm_manifest_sha256=fingerprint(manifest),
                 cm_scripted_offline=self.execution_mode == 'offline',
+                cm_context=deepcopy(context),
                 **({'cm_auto_query_view': auto_query_view} if auto_query_view else {}),
                 **({'cm_auto_candidate_view': auto_candidate_view} if auto_candidate_view else {}),
                 **({'cm_review_packet_reset': review_packet_reset} if review_packet_reset else {}),
@@ -3607,7 +3746,13 @@ class Engine:
                 metadata = transport_metadata or {}
                 max_items = manifest['context'].get('batch_item_limit', 3)
                 admission = state.in_flight
-                if (getattr(self, 'survey_first', False) and status == 'error'
+                from . import generation_recovery
+                if (self.generation_recovery_policy and status == 'error'
+                        and generation_recovery.confirmed_length(error, metadata, telemetry, admission)):
+                    repair = generation_recovery.record(self, manifest, request_id)
+                    if repair is not None:
+                        self._reply_metadata['cm_generation_recovery'] = repair
+                if (not self.generation_recovery_policy and getattr(self, 'survey_first', False) and status == 'error'
                         and error == 'modal_incomplete_generation' and metadata.get('finish_reason') == 'length'
                         and metadata.get('submission_attempted') is True and metadata.get('call_id')
                         and getattr(telemetry, 'input_tokens', None) == admission['admitted_input_tokens']
@@ -3619,7 +3764,7 @@ class Engine:
                     self._reply_metadata['cm_batch_length_recovery'] = {'max_items': max_items - 1}
                 self.harness._receipt(db, state, state.in_flight, status, telemetry=telemetry, started=started,
                                       error=error or ('scripted_' if self.execution_mode == 'offline' else 'transport_') + status)
-                if state.last_receipt.get('cm_batch_length_recovery'):
+                if state.last_receipt.get('cm_batch_length_recovery') or state.last_receipt.get('cm_generation_recovery'):
                     return
                 if (status == 'error' and error == 'operator_stop_before_submission'
                         and (transport_metadata or {}).get('submission_attempted') is False):
@@ -3647,7 +3792,29 @@ class Engine:
                             probe['args']['proposition_ref'] = wire_ref
                             if Draft202012Validator(manifest['schema']).is_valid(probe):
                                 raise policy.ToolSemanticError('source_span_required')
+                if self.generation_recovery_policy:
+                    from . import generation_recovery
+                    if generation_recovery.overlong_query_only(action, manifest['schema'], self.generation_recovery_policy):
+                        repair = generation_recovery.record(self, manifest, request_id, reason='query_char_limit')
+                        if repair is not None:
+                            self._reply_metadata['cm_generation_recovery'] = repair
+                            self.harness._receipt(db, state, state.in_flight, 'malformed', received=True,
+                                telemetry=telemetry, started=started, error='query_char_limit', schema_validation='rejected')
+                            if state.last_receipt.get('telemetry_error'):
+                                self.harness._stop(db, state, 'failure', state.last_receipt['telemetry_error'])
+                            return
+                if self.survey_integrity_policy and action.get('action') in ('complete_source_survey', 'finish_case_review', 'stop'):
+                    from . import survey_completion
+                    if not survey_completion.snapshot(self, self.context())['ready']:
+                        raise policy.ToolSemanticError('survey_not_ready')
                 Draft202012Validator(manifest['schema']).validate(action)
+                if getattr(self, 'grammar_compat_enabled', False):
+                    from . import grammar_compat
+                    active_q = query_review.active(self._events(db), manifest['context'])
+                    grammar_compat.check_reason(
+                        action,
+                        unresolved=bool(active_q is not None and query_review.unresolved_candidates(active_q, state)),
+                    )
                 if getattr(getattr(self,'input_policy',None),'compact_v2',False):
                     action = restore_action(action, manifest.get('wire_aliases', {}), compact_v2=True)
                 else:
@@ -3669,6 +3836,18 @@ class Engine:
                         try:
                             assessments = source_gate.evaluate_batch(payload, action['args']['items'],
                                                                      self.harness.query_paragraphs)
+                        except source_gate.RepeatedContextRequest as exc:
+                            if self.generation_recovery_policy:
+                                from . import generation_recovery
+                                repair = generation_recovery.record(self, manifest, request_id, reason='repeated_source_context')
+                                if repair is not None:
+                                    self._reply_metadata['cm_generation_recovery'] = repair
+                                    self.harness._receipt(db, state, state.in_flight, 'malformed', received=True,
+                                        telemetry=telemetry, started=started, error='repeated_source_context', schema_validation='passed')
+                                    if state.last_receipt.get('telemetry_error'):
+                                        self.harness._stop(db, state, 'failure', state.last_receipt['telemetry_error'])
+                                    return
+                            raise policy.ToolSemanticError('repeated_source_context') from exc
                         except HarnessError as exc:
                             raise policy.ToolSemanticError('invalid_survey_batch') from exc
                         internal = {'action': name, 'args': {'assessments': assessments}}
@@ -3687,6 +3866,18 @@ class Engine:
                             assessment = evaluate(payload,args,self.harness.query_paragraphs)
                         except source_gate.RepeatedSelectorFailure as exc:
                             raise policy.ToolSemanticError(exc.code) from exc
+                        except source_gate.RepeatedContextRequest as exc:
+                            if self.generation_recovery_policy:
+                                from . import generation_recovery
+                                repair = generation_recovery.record(self, manifest, request_id, reason='repeated_source_context')
+                                if repair is not None:
+                                    self._reply_metadata['cm_generation_recovery'] = repair
+                                    self.harness._receipt(db, state, state.in_flight, 'malformed', received=True,
+                                        telemetry=telemetry, started=started, error='repeated_source_context', schema_validation='passed')
+                                    if state.last_receipt.get('telemetry_error'):
+                                        self.harness._stop(db, state, 'failure', state.last_receipt['telemetry_error'])
+                                    return
+                            raise policy.ToolSemanticError('repeated_source_context') from exc
                         internal = {'action': name, 'args': {'assessment': assessment}}
                     elif name == 'choose_source_span':
                         target = manifest['handles'][action['args']['choice_ref']]
@@ -3737,13 +3928,17 @@ class Engine:
                                         source_query_text=query_text,source_query_sha256=sha256(query_text.encode('utf-8')).hexdigest())
                             if source_gate.is_query_contract(self.source_query_contract):
                                 from pipeline_v2.experiments.cm4_modal_runtime.retrieval_policy import (
-                                    QUERY_SOURCE_POLICY, branches, verify_accepted_queries)
+                                    QUERY_SOURCE_POLICY, GROUNDED_QUERY_POLICY, branches, verify_accepted_queries, bind_grounding)
                                 verified=verify_accepted_queries(manifest['context'],self._events(db))
                                 approved=verified['source_gate'][args['source_need_ref']]
-                                texts,proof=branches(approved,query_text,QUERY_SOURCE_POLICY)
-                                need.update(source_query_contract=self.source_query_contract,retrieval_policy=QUERY_SOURCE_POLICY,
+                                texts,proof=branches(approved,query_text,self.retrieval_policy)
+                                need.update(source_query_contract=self.source_query_contract,retrieval_policy=self.retrieval_policy,
                                     retrieval_query=approved['retrieval_query'],retrieval_query_provenance=proof,
                                     retrieval_branches=texts)
+                                if self.retrieval_policy == GROUNDED_QUERY_POLICY:
+                                    require((approved.get('query_source_context') or {}).get('origin_need_id') == args['source_need_ref'],
+                                            'Grounding context belongs to another source need')
+                                bind_grounding(need, approved, query_text, self.retrieval_policy, self.store.raw_reader(self.harness.identity.query_id))
                             if decision.get('group_members'):
                                 need.update(group_members=deepcopy(decision['group_members']),
                                             group_kind=decision['group_kind'])
@@ -4021,7 +4216,10 @@ class Engine:
                 text=raw[left:right].decode('utf-8')
                 record=source_record(SourceExcerpt(self.harness.identity.query_id,target['source_hash'],(left,right),text,
                     sha256(text.encode('utf-8')).hexdigest(),provenance={'extraction_method':source_gate.BOUND_VERSION}))
-                context.update(mode='query_span',offset=0,back=[],query_span_record=record)
+                sticky = list(context.get('sticky_source_context_spans') or [])
+                sticky.append([left, right])
+                context.update(mode='query_span',offset=0,back=[],query_span_record=record,
+                               sticky_source_context_spans=survey_policy.union(sticky))
             elif name == 'revise_source_need' and survey_policy.enabled(context):
                 survey_policy.revise(context, args['source_need_ref'])
             elif name == 'revise_source_need':
@@ -4064,6 +4262,7 @@ class Engine:
                 require(query is not None, 'No active query')
                 context.setdefault('query_conclusions', {})[query['query_id']] = query_review.conclude(query, state, args)
                 context.update(candidate_id=None, stage='ready', mode='query', offset=0, back=[])
+                self._clear_query_span_view(context)
             elif name == 'report_review_blocker':
                 require(self.gate_enabled, 'Review blocker is unavailable')
                 reports = context.setdefault('review_blockers', {}).setdefault(self._blocker_scope(context), {})
@@ -4305,6 +4504,8 @@ class Engine:
                     context['survey']['revision'] += 1
                 if getattr(self,'survey_boundary_policy','legacy_v1')=='sentence_v1':
                     self._observe_long_source_progress(context,state,manifest,action_id)
+            if name != 'read_source_context':
+                self._prune_sticky_source_context(context)
             self._sync_missing(context)
             context['revision'] += 1
             self.harness._write(db, state, 'action_result', action_id=action_id, status=action_status, result=None,

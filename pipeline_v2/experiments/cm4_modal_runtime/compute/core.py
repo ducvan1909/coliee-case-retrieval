@@ -38,6 +38,10 @@ def canonical_action(context,key,query_case,raw, *, retrieval_policy="locked_sou
     elif is_query_policy(retrieval_policy):
         need.update(retrieval_policy=retrieval_policy,retrieval_branches=texts,
             source_query_contract=d['source_query_contract'],retrieval_query=d['retrieval_query'],retrieval_query_provenance=proof)
+    from pipeline_v2.experiments.cm4_modal_runtime.retrieval_policy import bind_grounding
+    if retrieval_policy == 'retrieval_query_grounded_source_v1' and (d.get('query_source_context') or {}).get('origin_need_id') != key:
+        raise HarnessError('Grounding writer context belongs to another source need')
+    bind_grounding(need, d, query, retrieval_policy, raw)
     if d.get('group_members'):need.update(group_members=deepcopy(d['group_members']),group_kind=d['group_kind'])
     need['source_need_id']=source_gate.search_need_id(d,h,anchor,supports)
     if 'query_source_context' in d:
@@ -53,6 +57,9 @@ def action_binding(action):
     if source_gate.is_query_contract(n.get('source_query_contract')):
         result['need'].update({key:deepcopy(n.get(key)) for key in ('source_query_contract','retrieval_policy',
             'retrieval_query','retrieval_query_provenance','retrieval_branches')})
+    if 'query_grounding' in n:
+        result['need']['query_grounding'] = deepcopy(n['query_grounding'])
+        result['need']['query_source_context'] = deepcopy(n.get('query_source_context'))
     return result
 
 

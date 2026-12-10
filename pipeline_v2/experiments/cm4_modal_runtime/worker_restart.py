@@ -149,7 +149,14 @@ def baseline_path(workdir):return Path(workdir)/'worker-invocation-baseline.json
 
 
 def _baseline_spec(spec):
-    if spec.get('version') in ('cm4-configured-fresh-v1','cm4-configured-fresh-v2','cm4-configured-fresh-v3'):
+    if spec.get('version') in (
+        'cm4-configured-fresh-v1',
+        'cm4-configured-fresh-v2',
+        'cm4-configured-fresh-v3',
+        'cm4-configured-fresh-v4',
+        'cm4-configured-budget-successor-v1',
+        'cm4-configured-transition-successor-v1',
+    ):
         from .configured import portable_spec
         return portable_spec(spec)
     return spec

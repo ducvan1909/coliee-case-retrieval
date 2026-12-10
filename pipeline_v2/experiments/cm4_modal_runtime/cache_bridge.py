@@ -117,6 +117,51 @@ def fresh_compute_bindings(root,manifest,plan):
 
 
 
+def standalone_fresh_bindings(root, manifest, execution_target):
+    """Build verified fresh compute bindings directly from local M3 manifests without legacy cache/gw3."""
+    from .source_closure import source_closure
+    from pipeline_v2.experiments.context_manager_v2 import reranker_protocol as protocol
+    root = Path(root).resolve()
+    active = source_closure(root)
+    code = {}
+    for name in sorted(active):
+        pin = manifest['code'].get(name)
+        record = manifest['files'].get(name, {})
+        path = contained(root, name)
+        if pin is None or record.get('sha256') != pin or storage.digest(path) != pin:
+            raise HarnessError('Fresh compute source is not declared/pinned: ' + name)
+        code[name] = pin
+    full_path = contained(root, manifest['retrieval']['full_run'] + '/manifest.json')
+    expected_snap = manifest['retrieval']['expected_snapshot']
+    if storage.digest(full_path) != expected_snap['full_manifest_sha256']:
+        raise HarnessError('Full-search manifest differs from expected snapshot')
+    full = json.loads(full_path.read_bytes())
+    emb_impl = {}
+    for name, expected in full['profile']['embedding'].get('implementation', {}).items():
+        path = contained(root, name)
+        if name not in manifest['files'] or path.is_symlink() or storage.digest(path) != expected:
+            raise HarnessError('Embedding implementation differs: ' + name)
+        emb_impl[name] = expected
+    fids = (execution_target or {}).get('function_ids', {})
+    return {
+        'code_key_kind': FRESH_CODE_KEY_KIND,
+        'code': code,
+        'snapshot': deepcopy(expected_snap),
+        'embedding': {
+            'function_id': fids.get('embedding'),
+            'profile': deepcopy(full['profile']),
+            'implementation': emb_impl,
+        },
+        'reranker': {
+            'function_id': fids.get('reranker'),
+            'model': protocol.MODEL,
+            'revision': protocol.REVISION,
+            'batch_size': protocol.BATCH_SIZE,
+            'max_tokens': protocol.MAX_TOKENS,
+        },
+    }
+
+
 class CacheRegistry:
     def __init__(self, bindings, validate_context=None):
         self.validate_context=validate_context
@@ -187,7 +232,8 @@ class CloudCacheManager:
     def __init__(self, engine, root, manifest, workdir, checkpoint,
                  *, allow_materialization=False, helper_limits=None, historical_manifest_path=None,
                  execution_target=None, historical_manifest_paths=(), fresh_query=None, resources=None,
-                 checkpoint_source=None, catalog_recovery=None, retrieval_policy="locked_source_v1"):
+                 checkpoint_source=None, catalog_recovery=None, retrieval_policy="locked_source_v1",
+                 allow_unlimited=False):
         self.engine, self.root = engine, Path(root)
         self.manifest, self.workdir, self.checkpoint = manifest, Path(workdir), checkpoint
         from .retrieval_policy import validate_policy, HISTORICAL_SOURCE_POLICY
@@ -204,7 +250,8 @@ class CloudCacheManager:
         self.resources = deepcopy(resources)
         limits = helper_limits if helper_limits is not None else {
             k: deepcopy(manifest['remaining_budgets'][k]) for k in ('embedding', 'reranker')}
-        self.journal = CheckpointJournal(self.workdir/'helper-rpc', deepcopy(limits), checkpoint)
+        self.journal = CheckpointJournal(self.workdir/'helper-rpc', deepcopy(limits), checkpoint,
+                                         allow_unlimited=allow_unlimited)
         # Refuse a new allowance over an existing journal, even if no new RPC is needed.
         allowance = self.workdir/'helper-allowance.json'
         if allowance.exists():
@@ -212,22 +259,27 @@ class CloudCacheManager:
                 raise HarnessError('Global helper allowance changed')
         else:
             storage.write(allowance, limits)
-        plan_path = self.root/'cache/gw3/plan.json'
-        row = manifest['files']['cache/gw3/plan.json']
-        if storage.digest(plan_path) != row['sha256']:
-            raise HarnessError('Legacy wave plan differs from bundle')
-        legacy_plan = storage.read(plan_path)
-        bindings = (fresh_compute_bindings(self.root,manifest,legacy_plan) if fresh_query is not None
-                    else verify_legacy_bindings(self.root, manifest, legacy_plan))
-        # Reuse attested compute configuration only. A new case imports no old
-        # results, blocked needs, consumed permits or provider reservations.
-        self.legacy_plan = ({'query_case':fresh_query,'blocked_items':[]} if fresh_query is not None else legacy_plan)
+        if 'cache/gw3/plan.json' in manifest.get('files', {}):
+            plan_path = self.root/'cache/gw3/plan.json'
+            row = manifest['files']['cache/gw3/plan.json']
+            if storage.digest(plan_path) != row['sha256']:
+                raise HarnessError('Legacy wave plan differs from bundle')
+            legacy_plan = storage.read(plan_path)
+            bindings = (fresh_compute_bindings(self.root,manifest,legacy_plan) if fresh_query is not None
+                        else verify_legacy_bindings(self.root, manifest, legacy_plan))
+            self.legacy_plan = ({'query_case':fresh_query,'blocked_items':[]} if fresh_query is not None else legacy_plan)
+        else:
+            if fresh_query is None:
+                raise HarnessError('Standalone compute bindings require a fresh_query namespace')
+            plan_path = None
+            bindings = standalone_fresh_bindings(self.root, manifest, execution_target)
+            self.legacy_plan = {'query_case': fresh_query, 'blocked_items': []}
         def validate_context(context):
             if self.retrieval_policy!='locked_source_v1':
                 from .retrieval_policy import verify_accepted
                 return verify_accepted(context,self.engine._events(),self.retrieval_policy)
         self.registry = CacheRegistry(bindings,validate_context=validate_context)
-        if fresh_query is None:self.registry.add(HiddenCache(plan_path.parent, self.legacy_plan))
+        if fresh_query is None and plan_path is not None:self.registry.add(HiddenCache(plan_path.parent, self.legacy_plan))
         if execution_target is not None:
             if execution_target.get('version') == 'cm4-configured-target-v1':
                 from .configured import validate_target

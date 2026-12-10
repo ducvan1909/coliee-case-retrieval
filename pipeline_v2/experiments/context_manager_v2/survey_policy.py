@@ -217,6 +217,10 @@ def close(engine, context, reason, action_id):
             raise HarnessError('One-way survey may close only once')
     if survey['phase'] != 'survey' or not reason.strip():
         raise HarnessError('Complete survey requires an open survey and a reason')
+    if getattr(engine, 'survey_integrity_policy', None):
+        from . import survey_completion
+        if not survey_completion.snapshot(engine, context)['ready']:
+            raise HarnessError('Strict survey integrity blocks partial survey closure')
     if one_way(engine):
         survey['source_query_contract'] = engine.source_query_contract
     normalize(engine, context)
@@ -579,13 +583,17 @@ def catalog(engine, state, context, payload, schema, handles):
                 add('continue_long_source',fields,'Retain a bounded provisional note and read the next source fragment. Notes are not raw evidence; preserve uncertainty and pending conditions. No assessment follows from reading.')
             add('park_long_source',{'reason':reason},'Park this long-source scope as unresolved and continue other survey work. This does not assess, skip as irrelevant, or certify this source.')
     if phase == 'survey':
+        from . import survey_completion
+        strict_survey = survey_completion.enabled(context)
+        strict_ready = survey_completion.snapshot(engine, context)['ready'] if strict_survey else True
         map_refs = [row['region_ref'] for row in groups['map']['items']]
-        if map_refs:
+        if map_refs and not strict_survey:
             add('skip_source_region', {**choices(map_refs), 'reason': reason}, 'Skip only unassessed bytes of this displayed interval. It remains unassessed and can be reopened.')
             add('skip_before_survey_region', {**choices(map_refs), 'reason': reason}, 'Go to this source interval and explicitly SKIP all earlier unassessed source intervals. Earlier bytes remain unassessed and reopenable; they are not implicitly read.')
         if visible:
             add('reopen_source_region', choices(visible), 'Show this interval again. Preserve skip history, assessments and consumed decisions; reading is not a revision.')
-        add('complete_source_survey', {'reason': reason}, 'Complete the survey and move to retrieval when you judge no additional query case reading is needed to establish source needs. Unread and unresolved work remains explicit; this does not certify full query case coverage.')
+        if not strict_survey or strict_ready:
+            add('complete_source_survey', {'reason': reason}, 'Complete the survey and move to retrieval when you judge no additional query case reading is needed to establish source needs. Unread and unresolved work remains explicit; this does not certify full query case coverage.')
         approved = [key for key, row in need_page if row['status'] == 'approved' and key not in survey['consumed']]
         selectable = [key for key in approved if key != survey.get('group_root')]
         if selectable:

@@ -25,6 +25,8 @@ TRANSLATION_FIELDS = {
     'duplicate_missing_evidence': ('missing_evidence', 'Describe each missing item once.'),
     'reserved_review_marker': ('reason', 'State the reason without the reserved targeted review prefix.'),
     'counterevidence_not_in_assessment_dependencies': ('counterevidence', 'Choose evidence already bound to this assessment.'),
+    'survey_not_ready': ('reason', 'Assess all remaining unassessed source spans and resolve pending context/drafts before completing the survey.'),
+    'repeated_source_context': ('reason', 'The requested source context is already present; assess the offered primary span instead of repeating the same context request.'),
 }
 PROVENANCE_FIELDS = {
     'speaker_ref_lacks_matching_provenance': ('speaker_evidence_refs', 'Choose a ref that supports this speaker role.'),

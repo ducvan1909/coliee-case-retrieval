@@ -1,16 +1,19 @@
 """Versioned literal context preservation; no authority inference or model calls."""
 LEGACY = 'legacy_v1'
 POLICY = 'paired_source_v1'
-POLICIES = (LEGACY, POLICY)
+PARAGRAPH = 'paragraph_context_v1'
+POLICIES = (LEGACY, POLICY, PARAGRAPH)
 
 
 def survey_prefix_spans(engine, primary_spans):
-    """Keep the first and preceding sentence of the same paragraph as context.
-
-    These rows are read-only context, never extra primary survey work. All cuts
-    come from the existing source boundary index; no pronoun/authority guessing.
-    """
-    if getattr(engine, 'evidence_continuity_policy', LEGACY) != POLICY:
+    """Keep read-only same-paragraph context without extra primary survey work."""
+    policy = getattr(engine, 'evidence_continuity_policy', LEGACY)
+    if policy == PARAGRAPH:
+        from .survey_policy import union, subtract
+        paragraphs = [p['span_bytes'] for p in engine.harness.query_paragraphs
+                      if any(p['span_bytes'][0] <= a < p['span_bytes'][1] for a, _ in primary_spans)]
+        return subtract(union(paragraphs), primary_spans)
+    if policy != POLICY:
         return []
     from .survey_policy import union, subtract
     boundary = engine._boundary_index()

@@ -129,6 +129,15 @@ def fuse_m6_channels(channels, limit):
     return sorted(rows, key=lambda row: (-row['score'], row['case_id']))[:limit]
 
 
+@dataclass(frozen=True)
+class UnlimitedEmbeddingBudget(EmbeddingBudget):
+    """Explicit local-run opt-in; each embedding request still validates its fit."""
+    def __post_init__(self):
+        if any(value is not None and (type(value) is not int or value < 0)
+               for value in asdict(self).values()):
+            raise HarnessError('Invalid optional local embedding budget')
+
+
 class EmbeddingJournal:
     """Append-only reservations and M3 ledger links; never infer known usage from missing receipts."""
     def __init__(self, run_dir, root, budget):
@@ -183,9 +192,10 @@ class EmbeddingJournal:
             reservations = [row for row in events if row['kind'] == 'embedding_admitted']
             if self.context is None or any(row['operation'] == self.context for row in reservations):
                 raise HarnessError('Expected one embedding reservation per admitted search')
-            if len(reservations) >= self.budget.max_requests:
+            if self.budget.max_requests is not None and len(reservations) >= self.budget.max_requests:
                 raise EmbeddingBudgetExceeded('embedding_budget:request_cap')
-            if sum(row['reserved_input_tokens'] for row in reservations) + input_tokens > self.budget.max_input_tokens:
+            if (self.budget.max_input_tokens is not None and
+                    sum(row['reserved_input_tokens'] for row in reservations) + input_tokens > self.budget.max_input_tokens):
                 raise EmbeddingBudgetExceeded('embedding_budget:input_token_cap')
             row = {'kind': 'embedding_admitted', 'operation': self.context, 'm3_request_id': request_id,
                    'm3_ledger': ledger, 'reserved_input_tokens': input_tokens}
@@ -193,8 +203,8 @@ class EmbeddingJournal:
 
     def remaining(self):
         reservations = [row for row in self.events() if row['kind'] == 'embedding_admitted']
-        return {'requests': self.budget.max_requests - len(reservations),
-                'input_tokens': self.budget.max_input_tokens - sum(row['reserved_input_tokens'] for row in reservations)}
+        return {'requests': None if self.budget.max_requests is None else self.budget.max_requests - len(reservations),
+                'input_tokens': None if self.budget.max_input_tokens is None else self.budget.max_input_tokens - sum(row['reserved_input_tokens'] for row in reservations)}
 
     def usage(self):
         events = self.events()

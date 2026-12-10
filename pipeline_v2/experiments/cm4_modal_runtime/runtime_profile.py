@@ -74,6 +74,22 @@ def apply_evidence_continuity(options):
     return result
 
 
+def paragraph_context_descriptor():
+    """Explicit whole-paragraph/locality trial; configured v3 remains default."""
+    result = shared_context_descriptor()
+    result.update(version='cm4-consolidated-runtime-v9',
+                  evidence_continuity_policy='paragraph_context_v1',
+                  survey_batch_locality='paragraph_v1')
+    return result
+
+
+def apply_paragraph_context(options):
+    result = apply_shared_context(options)
+    result.update(evidence_continuity_policy='paragraph_context_v1',
+                  survey_batch_locality='paragraph_v1')
+    return result
+
+
 def validate_fresh(profile,options):
     if not isinstance(profile,dict) or profile!=fresh_descriptor():
         raise ValueError('Fresh run requires the exact token-budget retrieval-query v6 one-way runtime profile')

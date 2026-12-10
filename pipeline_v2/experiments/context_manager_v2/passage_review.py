@@ -18,7 +18,7 @@ IDENTITY_RELATIONS = {
     'insufficient_evidence': ('not_select', 'insufficient_identity'),
 }
 ACTIONS = {'open_candidate_passages', 'conclude_candidate', 'request_identity_check', 'revisit_case_passage', 'read_candidate_identity',
-           'read_passage_attribution', 'read_query_citation_context', 'return_to_candidates'}
+           'read_passage_attribution', 'read_query_citation_context', 'return_to_candidates', 'release_requested_evidence'}
 
 
 def enabled(query):
@@ -142,7 +142,7 @@ def delivered(engine, case, digest):
 
 
 def _paired_context(engine):
-    return getattr(engine, 'evidence_continuity_policy', 'legacy_v1') == 'paired_source_v1'
+    return getattr(engine, 'evidence_continuity_policy', 'legacy_v1') in ('paired_source_v1', 'paragraph_context_v1')
 
 
 def _continuity_binding(engine, query, case):
@@ -959,7 +959,11 @@ def compile_view(engine, state, context, query, byte_limit):
     if citation_contract.enabled(engine):
         payload['m6']['citation_schema_policy'] = citation_contract.NATIVE_SCHEMA_POLICY
         payload['m6']['citation_prompt_version'] = getattr(engine,'citation_prompt_version','citation_v1')
-    return payload, {'type':'object','anyOf':branches}, handles, rows
+    compiled = (payload, {'type':'object','anyOf':branches}, handles, rows)
+    if getattr(engine, 'action_contract_enabled', False) and active_case and identity_enabled:
+        from . import action_contract
+        return action_contract.project(engine, context, query, compiled)
+    return compiled
 
 
 def execute(engine, db, state, context, query, action, manifest, action_id):
@@ -968,6 +972,10 @@ def execute(engine, db, state, context, query, action, manifest, action_id):
     if getattr(engine, '_runtime', None) is not None:
         state = engine._state(db)
     name, args = action['action'], action['args']
+    if name == 'release_requested_evidence':
+        from . import action_contract, grammar_compat
+        grammar_compat.check_reason(action)
+        return action_contract.release(engine, db, state, context, query, action, action_id, manifest)
     local = context.setdefault('passage_session', {})
     local.pop('last_read_feedback', None)
     accepted, invalidated = [], []
@@ -1342,6 +1350,7 @@ def execute(engine, db, state, context, query, action, manifest, action_id):
             conclusion['unresolved_reason'] = reason if unfinished else ''
         context.pop('passage_session',None)
         context.update(candidate_id=None,mode='query',stage='ready',offset=0,back=[])
+        engine._clear_query_span_view(context)
     else:
         raise HarnessError('Unsupported passage-review action')
     context['revision']+=1

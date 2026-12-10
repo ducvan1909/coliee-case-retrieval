@@ -308,15 +308,18 @@ class InputPolicy:
     def __init__(self, transport, *, catalog_profile='full', instruction_profile='full', frozen_registry=None,
                  survey_completion_policy='full_coverage', decision_contract=citation_contract.LEGACY,
                  citation_prompt_version='citation_v1', source_query_contract=BOUND_VERSION,
-                 evidence_continuity_policy='legacy_v1', source_need_decision_policy='legacy_v1'):
+                 evidence_continuity_policy='legacy_v1', source_need_decision_policy='legacy_v1',
+                 survey_integrity_policy=None):
         from .catalog_descriptor import PROFILES as catalog_profiles
         if catalog_profile not in catalog_profiles or instruction_profile not in PROFILES:
             raise HarnessError('Unknown CM4 input profile')
         self.source_query_contract=validate_query_contract(source_query_contract)
-        from .evidence_continuity import POLICIES, POLICY
+        from .evidence_continuity import POLICIES, POLICY, PARAGRAPH
         if evidence_continuity_policy not in POLICIES:
             raise HarnessError('Unknown evidence continuity input policy')
         self.evidence_continuity_policy = evidence_continuity_policy
+        from . import survey_completion
+        self.survey_integrity_policy = survey_completion.validate_policy(survey_integrity_policy)
         if source_query_contract == QUERY_CONTRACT and survey_completion_policy != 'model_controlled_v1':
             raise HarnessError('One-way input policy requires model_controlled_v1')
         from pipeline_v2.experiments.cm4_source_need_decision.policy import POLICIES
@@ -325,11 +328,20 @@ class InputPolicy:
         self.source_need_decision_policy = source_need_decision_policy
         expected = registry(survey_completion_policy, decision_contract, citation_prompt_version,source_query_contract,
                             source_need_decision_policy)
-        if evidence_continuity_policy == POLICY:
+        if evidence_continuity_policy in (POLICY, PARAGRAPH):
             expected = deepcopy(expected)
-            expected['version'] += '-paired-source-v1'
-            expected['evidence_continuity_policy'] = POLICY
+            expected['version'] += '-paired-source-v1' if evidence_continuity_policy == POLICY else '-paragraph-context-v1'
+            expected['evidence_continuity_policy'] = evidence_continuity_policy
             expected['progress_supplement'] = PROGRESS_WARNING
+        if self.survey_integrity_policy is not None:
+            expected = deepcopy(expected)
+            expected['version'] += '-survey-integrity-v1'
+            expected['survey_integrity_policy'] = deepcopy(self.survey_integrity_policy)
+            expected['strict_survey_guidance'] = (
+                'STRICT SURVEY INTEGRITY: You must assess all query case source spans before completing the survey. '
+                'Partial survey closure is unavailable. Read-only context spans are never auto-assessed; '
+                'assess 1-3 offered primary spans per batch using literal refs or quotes.'
+            )
         if frozen_registry is not None and frozen_registry != expected:
             raise HarnessError('CM4 frozen instruction registry changed')
         self.transport = transport
@@ -390,9 +402,11 @@ class InputPolicy:
         recovered_batch = any(tool['name'] == 'assess_source_needs'
             and tool['parameters']['properties']['items'].get('maxItems', 3) < 3
             for tool in tools_payload.get('available_tools', []))
-        paired = self.evidence_continuity_policy == 'paired_source_v1'
+        paired = self.evidence_continuity_policy in ('paired_source_v1', 'paragraph_context_v1')
+        if self.survey_integrity_policy is not None and phase in ('source_survey', 'source_resolution'):
+            instructions += '\n' + self.registry['strict_survey_guidance']
         if phase != 'full' and (feedback.get('tool_repair') or (feedback.get('progress_warning') and not paired)
-                                or feedback.get('batch_length_recovery') or recovered_batch):
+                                or feedback.get('batch_length_recovery') or feedback.get('generation_repair') or recovered_batch):
             instructions += '\n' + self.registry['recovery_supplement']
         if paired and feedback.get('progress_warning'):
             instructions += '\n' + self.registry['progress_supplement']

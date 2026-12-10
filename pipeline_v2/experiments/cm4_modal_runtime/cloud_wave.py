@@ -25,8 +25,8 @@ class HelperCapacityError(HarnessError):
 
 
 class CheckpointJournal(RPCJournal):
-    def __init__(self, directory, limits, checkpoint):
-        super().__init__(directory, limits)
+    def __init__(self, directory, limits, checkpoint, *, allow_unlimited=False):
+        super().__init__(directory, limits, allow_unlimited=allow_unlimited)
         self.checkpoint = checkpoint
         self.failed = False
 
@@ -50,11 +50,11 @@ class CheckpointJournal(RPCJournal):
                     raise HarnessError('Conflicting duplicate burst reservation')
                 prospective[key] = value
         all_rows = [*rows.values(), *prospective.values()]
-        if len(all_rows) > caps['max_requests']:
+        if caps['max_requests'] is not None and len(all_rows) > caps['max_requests']:
             raise HelperCapacityError(component+' request capacity before burst')
         for field, name in (('input_tokens', 'max_input_tokens'), ('reserved_tokens', 'max_reserved_tokens'),
                             ('logical_items', 'max_logical_items')):
-            if name in caps and sum(row['reservation'].get(field, 0) for row in all_rows) > caps[name]:
+            if name in caps and caps[name] is not None and sum(row['reservation'].get(field, 0) for row in all_rows) > caps[name]:
                 raise HelperCapacityError(component+' capacity before burst: '+name)
 
     def sync(self, reason):
@@ -91,7 +91,7 @@ class CheckpointJournal(RPCJournal):
 
 class CloudWaveRunner(WaveRunner):
     def __init__(self, *args, journal, checkpoint, **kwargs):
-        super().__init__(*args, **kwargs)
+        super().__init__(*args, journal=journal, **kwargs)
         self.journal, self.checkpoint = journal, checkpoint
 
     def run(self, *, count=None, batch_size=1):

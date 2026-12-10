@@ -42,6 +42,28 @@ class AdaptiveConfig:
                 raise HarnessError(f'M6 hybrid search_limit exceeds output cap {MAX_OUTPUT_CAP}')
 
 
+@dataclass(frozen=True)
+class UnlimitedAdaptiveConfig(AdaptiveConfig):
+    """Explicit local-run opt-in allowing no_progress_actions=None."""
+    no_progress_actions: int | None = None
+
+    def __post_init__(self):
+        if self.channel not in ('case_bm25', 'passage_bm25', 'lexical_both', 'hybrid'):
+            raise HarnessError('Unknown M6 retrieval channel')
+        for name in ('search_limit', 'read_limit'):
+            if type(getattr(self, name)) is not int or getattr(self, name) < 1:
+                raise HarnessError('M6 positive integer setting required: ' + name)
+        if self.no_progress_actions is not None and (type(self.no_progress_actions) is not int or self.no_progress_actions < 1):
+            raise HarnessError('M6 positive integer setting required: no_progress_actions')
+        for name in ('max_reviews', 'audit_untriggered'):
+            if type(getattr(self, name)) is not int or getattr(self, name) < 0:
+                raise HarnessError('M6 nonnegative integer setting required: ' + name)
+        if self.channel == 'hybrid':
+            from .m6_hybrid import MAX_OUTPUT_CAP
+            if self.search_limit > MAX_OUTPUT_CAP:
+                raise HarnessError(f'M6 hybrid search_limit exceeds output cap {MAX_OUTPUT_CAP}')
+
+
 def implementation_fingerprint():
     from .agent_harness import adaptive_policy
     return fingerprint([VERSION, sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -615,7 +637,7 @@ class AdaptiveHarness(AgentHarness):
                         new_assessment = True
                 after = (len(replay.candidates), len(replay.catalog))
                 stalled = 0 if after != before or new_navigation or new_assessment else stalled + 1
-        if stalled >= self.adaptive_config.no_progress_actions:
+        if self.adaptive_config.no_progress_actions is not None and stalled >= self.adaptive_config.no_progress_actions:
             self._stop(db, state, 'no_progress', 'no_new_candidate_source_or_assessment')
             return
         super()._turn(db, state)

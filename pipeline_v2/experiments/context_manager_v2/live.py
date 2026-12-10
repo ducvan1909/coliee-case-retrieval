@@ -254,6 +254,9 @@ class LoopGuard:
         self.observed_assessments = set()
         self.screened_spans = {}
         self.deferred_pairs = set()
+        self.survey_capabilities = {}
+        self._workflow_deferred = set()
+        self._action_contract_resolved = set()
         self._query_trace_cache = {}
         self._trace_observations = 0
         self._trace_prefix_seq = None
@@ -273,6 +276,27 @@ class LoopGuard:
         observation['deferred_pairs'] = sorted(self.deferred_pairs)
         observation['finalized_candidates'] = sorted((query_id, case, row['decision'])
             for query_id, values in context.get('candidate_conclusions', {}).items() for case, row in values.items())
+        for row in context.get('passage_session', {}).get('review_evidence', {}).get('read_requests', []):
+            if row.get('status') in ('released', 'received'):
+                self._action_contract_resolved.add((
+                    row['request_key'], row['case_id'], row['source_hash'],
+                    tuple(row['requested_span']), row['status'],
+                ))
+        if self._action_contract_resolved:
+            observation['resolved_evidence_requests'] = sorted(self._action_contract_resolved)
+        if context.get('survey', {}).get('phase') == 'retrieval':
+            deferred = {key for key, row in context.get('source_gate', {}).items()
+                        if row.get('status') == 'search_deferred'}
+            self._workflow_deferred |= deferred
+            observation['workflow_work'] = {
+                'closure': context['survey'].get('completion'),
+                'consumed': sorted(context['survey'].get('consumed_permits') or context['survey'].get('consumed') or {}),
+                'deferred_once': sorted(self._workflow_deferred),
+            }
+        from . import survey_completion, survey_progress
+        strict_survey = survey_completion.enabled(context) and context.get('survey', {}).get('phase') == 'survey'
+        if strict_survey:
+            observation['survey_work'] = survey_progress.projection(state, context, self.survey_capabilities)
         progress = fingerprint(observation)
         if progress != self.previous:
             self.no_progress, self.seen = 0, {}
@@ -289,10 +313,19 @@ class LoopGuard:
         self.seen[key] = self.seen.get(key, 0) + 1
         cycles = self.seen[key]
         reason = 'semantic_context_cycle' if cycles >= self.cycle_limit else 'no_substantive_progress' if self.no_progress >= self.no_progress_limit else None
-        return {'stop': bool(reason), 'reason': reason, 'no_progress': self.no_progress,
-                'cycles': cycles, 'screened_query_bytes': sum(
-                    right - left for spans in self.screened_spans.values() for left, right in spans),
-                'warning': cycles >= self.cycle_limit - 1 or self.no_progress >= self.no_progress_limit - 1}
+        diagnostic = None
+        if strict_survey:
+            diagnostic = survey_progress.diagnostic(state, context, observation.get('fetched'))
+            reason = reason if self.no_progress >= 2 and not diagnostic['new_source_read_spans'] else None
+        return {
+            **({'survey_diagnostic': diagnostic} if diagnostic is not None else {}),
+            **({'survey_integrity': True, 'diagnostic_version': 'survey-stall-v1'} if strict_survey else {}),
+            'stop': bool(reason), 'reason': reason, 'no_progress': self.no_progress,
+            'cycles': cycles, 'screened_query_bytes': sum(
+                right - left for spans in self.screened_spans.values() for left, right in spans),
+            'warning': (cycles >= self.cycle_limit and self.no_progress >= 2 if strict_survey
+                        else cycles >= self.cycle_limit - 1 or self.no_progress >= self.no_progress_limit - 1),
+        }
 
 
 def _prime_guard(engine, guard):
@@ -380,12 +413,24 @@ def _observe_progress(engine, guard, trace, loop_guard_mode, *, checkpoint=False
 
 
 def run_loop(engine, transport, trace, *, max_turns=None, no_progress_limit=6, cycle_limit=3, loop_guard_mode='warn',
-             boundary_complete=None):
+             boundary_complete=None, workflow_pause=None):
     require(engine.execution_mode == 'live', 'Real inference requires explicit live engine')
     require(max_turns is None or type(max_turns) is int and max_turns > 0, 'Invalid optional turn cap')
     require(loop_guard_mode in ('warn', 'stop'), 'Invalid loop guard mode')
     require(boundary_complete is None or callable(boundary_complete), 'Invalid optional experiment boundary')
+    require(workflow_pause is None or callable(workflow_pause), 'Invalid workflow pause hook')
     engine.loop_guard_mode = loop_guard_mode
+    def pause_stall(outcome):
+        if outcome['stop'] and workflow_pause is not None:
+            if outcome.get('survey_integrity'):
+                diagnostic = {**outcome, **outcome.get('survey_diagnostic', {}),
+                              'version': 'survey-stall-v1', 'code': 'confirmed_survey_stall'}
+                workflow_pause(engine, diagnostic)
+                return True
+            if loop_guard_mode == 'stop' and outcome.get('reason') in ('semantic_context_cycle', 'no_substantive_progress'):
+                from pipeline_v2.agent_harness.contracts import WorkflowPaused
+                raise WorkflowPaused('PAUSED', 'workflow_stall:' + outcome['reason'])
+        return False
     profile = getattr(engine, 'timing_profile', None)
     if not isinstance(profile, TimingProfile):
         profile = TimingProfile(False, trace)
@@ -399,8 +444,9 @@ def run_loop(engine, transport, trace, *, max_turns=None, no_progress_limit=6, c
                             checkpoint=True, checkpoint_reason='startup_or_resume')
     if outcome['warning'] or outcome['stop']:
         trace.emit('progress_guard_resume', loop_guard_mode=loop_guard_mode, **outcome)
-        if outcome['stop'] and loop_guard_mode == 'stop' and engine.state().final is None:
-            engine.stop(outcome['reason'])
+        if outcome['stop'] and engine.state().final is None:
+            if not pause_stall(outcome) and loop_guard_mode == 'stop':
+                engine.stop(outcome['reason'])
     stop_file = engine.directory.parent / 'STOP'
     def stop_requested():
         return stop_file.is_file()
@@ -427,14 +473,19 @@ def run_loop(engine, transport, trace, *, max_turns=None, no_progress_limit=6, c
                 break
             with profile.record('progress_guard', request_id=pending['request_id']):
                 outcome = _observe_progress(engine, guard, trace, loop_guard_mode)
-            if outcome['stop'] and loop_guard_mode == 'stop' and engine.state().final is None:
-                engine.stop(outcome['reason'])
+            if outcome['stop'] and engine.state().final is None:
+                if not pause_stall(outcome) and loop_guard_mode == 'stop':
+                    engine.stop(outcome['reason'])
             continue
         if max_turns is not None and state.usage()['requests'] >= max_turns:
             engine.stop('explicit_turn_cap', status='budget')
             break
         with trace.stage('compile_context'):
             warning = {key: outcome[key] for key in ('cycles', 'no_progress')} if outcome['warning'] else None
+            if warning is not None and outcome.get('survey_integrity') and outcome['no_progress'] >= 2:
+                unread = outcome.get('survey_diagnostic', {}).get('new_source_read_spans', [])
+                if unread:
+                    warning['survey_recovery_span'] = unread[0]
             with profile.record('compile_context') as timing:
                 prepared = engine.prepare(progress_warning=warning)
                 timing['request_id'] = prepared.get('request_id')
@@ -442,6 +493,20 @@ def run_loop(engine, transport, trace, *, max_turns=None, no_progress_limit=6, c
             trace.emit('compile_cache', request_id=prepared.get('request_id'),
                        counters=dict(getattr(engine, 'last_compile_cache', {})))
         if prepared['status'] != 'ready':
+            if prepared['status'] == 'generation_paused':
+                diagnostic = prepared['diagnostic']
+                trace.emit('generation_recovery_paused', diagnostic=diagnostic)
+                if workflow_pause is not None:
+                    workflow_pause(engine, diagnostic)
+            from . import survey_completion, survey_progress
+            current = engine.context()
+            if (survey_completion.enabled(current) and current.get('survey', {}).get('phase') == 'survey'
+                    and prepared['status'] == 'unfit' and engine.state().final is None):
+                diagnostic = {**survey_progress.diagnostic(engine.state(), current),
+                              'code': 'survey_source_context_unfit', 'detail': prepared.get('reason', 'context_unfit')}
+                trace.emit('survey_workflow_blocked', diagnostic=diagnostic)
+                if workflow_pause is not None:
+                    workflow_pause(engine, diagnostic)
             if engine.state().final is None:
                 engine.stop('context_' + prepared['status'], status='failure')
             break
@@ -484,6 +549,10 @@ def run_loop(engine, transport, trace, *, max_turns=None, no_progress_limit=6, c
                 trace.emit('survey_batch_recovery', request_id=prepared['request_id'],
                            **last.last_receipt['cm_batch_length_recovery'])
                 continue
+            if last.final is None and (last.last_receipt or {}).get('cm_generation_recovery'):
+                trace.emit('generation_repair', request_id=prepared['request_id'],
+                           recovery=last.last_receipt['cm_generation_recovery'])
+                continue
             break
         receipt = deepcopy_receipt(transport)
         with profile.record('reply_validation_and_receipt', request_id=prepared['request_id']):
@@ -498,6 +567,10 @@ def run_loop(engine, transport, trace, *, max_turns=None, no_progress_limit=6, c
         repair = after_reply.last_receipt.get('cm_tool_repair')
         if repair:
             trace.emit('tool_input_rejected', **repair)
+        elif after_reply.final is None and after_reply.last_receipt.get('cm_generation_recovery'):
+            trace.emit('generation_repair', request_id=prepared['request_id'],
+                       recovery=after_reply.last_receipt['cm_generation_recovery'])
+            continue
         elif after_reply.last_receipt['status'] != 'success' and after_reply.final is None:
             engine.stop('provider_receipt_rejected', status='failure')
         if engine.state().final is not None or stopped('after_reply_before_action'):
@@ -516,8 +589,9 @@ def run_loop(engine, transport, trace, *, max_turns=None, no_progress_limit=6, c
             outcome = _observe_progress(engine, guard, trace, loop_guard_mode)
         if outcome['warning']:
             trace.emit('progress_warning', **outcome)
-        if outcome['stop'] and loop_guard_mode == 'stop' and engine.state().final is None:
-            engine.stop(outcome['reason'])
+        if outcome['stop'] and engine.state().final is None:
+            if not pause_stall(outcome) and loop_guard_mode == 'stop':
+                engine.stop(outcome['reason'])
     with profile.record('final_inspection'):
         result = engine.inspect()
     with profile.record('progress_guard_checkpoint'):
@@ -546,6 +620,8 @@ def deepcopy_receipt(transport):
 
 @contextmanager
 def runtime(root, run_dir, cfg, options, trace):
+    if options.get('controller_backend') == 'openrouter' or cfg.get('controller_backend') == 'openrouter':
+        raise ValueError('OpenRouter requires the configured/local runner path; historical local runner remains Modal')
     survey_options = survey_runtime_options(options)
     require(options['wait_seconds'] is None, 'CM4 requires polling without a local deadline; prepare a fresh namespace')
     reranker_id = options.get('reranker_function_id')
@@ -632,6 +708,8 @@ def runtime(root, run_dir, cfg, options, trace):
             selector_fingerprint=selector_fingerprint(), **survey_options,
             **({'query_source_context_policy': options['query_source_context_policy']} if 'query_source_context_policy' in options else {}),
             **({'evidence_continuity_policy': options['evidence_continuity_policy']} if 'evidence_continuity_policy' in options else {}),
+            **({'survey_batch_locality': options['survey_batch_locality']} if 'survey_batch_locality' in options else {}),
+            **({'retrieval_policy': options['retrieval_policy']} if options.get('retrieval_policy') == 'retrieval_query_grounded_source_v1' else {}),
             **({'dual_search': dual_search} if dual_search else {}))
         engine.identity_check_enabled = bool(reranker_id)
         engine.survey_first = survey_first

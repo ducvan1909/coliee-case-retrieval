@@ -42,6 +42,11 @@ class RepeatedSelectorFailure(HarnessError):
         super().__init__(self.code)
 
 
+class RepeatedContextRequest(HarnessError):
+    """Repeated need_more_context on evidence whose context was already requested."""
+
+
+
 def selector_input_binding(payload, paragraph_handle, quote):
     return fingerprint([context_evidence_binding(payload,paragraph_handle),_normalized_text(quote.strip())[0]])
 
@@ -284,7 +289,7 @@ def evaluate_bound(payload, args, query_paragraphs):
                           source_need_ref='gate-'+fingerprint([BOUND_VERSION,payload['query_source_hash'],paragraph['paragraph_handle'],anchor['span_bytes']])[:24])
         evidence_binding = context_evidence_binding(payload,paragraph['paragraph_handle'],result['visible_span_bytes'])
         if evidence_binding in payload['m6'].get('requested_context_bindings', []):
-            raise HarnessError('This evidence already requested more context; read a different offered source interval or resolve/defer the need.')
+            raise RepeatedContextRequest('This evidence already requested more context; read a different offered source interval or resolve/defer the need.')
         result.update(bound_mode=True, requested_args=deepcopy(args), a_supports=[], resolution_choices=[],
                       context_request=True, context_request_binding=evidence_binding, settled_spans=[],
                       selector_resolution={'version': 1, 'input_kind': 'ref' if args.get('proposition_ref') else 'quote' if args.get('proposition_quote') else 'none',
@@ -753,7 +758,7 @@ def commit_decision(context, assessment):
     if context.get('survey', {}).get('policy') == 'model_controlled_v1' and assessment.get('context_request'):
         if any(row['evidence_binding'] == assessment['context_request_binding']
                for row in context['survey'].get('context_requests', [])):
-            raise HarnessError('This unchanged evidence already requested context')
+            raise RepeatedContextRequest('This unchanged evidence already requested context')
     start, end = assessment['visible_span_bytes']
     identity = assessment['source_hash'], assessment['paragraph_handle']
     if assessment.get('proposition') and assessment['decision'] == 'search_needed':
@@ -776,17 +781,34 @@ def commit_decision(context, assessment):
             and assessment['status'] in ('approved','screened')):
         primary = assessment.get('settled_spans') or ([assessment['proposition']['span_bytes']]
                    if assessment.get('proposition') else [])
-        assessment['replacement_context_parents'] = [
-            {'source_need_ref':parent_key, 'stable_source_id':parent.get('stable_source_id',parent_key),
-             'decision_revision':parent.get('decision_revision',1),
-             'context_request_binding':parent.get('context_request_binding')}
-            for parent_key,parent in decisions.items()
-            if parent.get('context_request') and parent.get('status') == 'unresolved'
-            and parent_key not in context['survey'].get('consumed',{})
-            and parent['source_hash'] == assessment['source_hash']
-            and parent['paragraph_handle'] == assessment['paragraph_handle']
-            and any(left < parent['visible_span_bytes'][1] and parent['visible_span_bytes'][0] < right
-                    for left,right in primary)]
+        parents = []
+        seen_parents = set()
+        def add_parent(parent_key, parent):
+            if (parent.get('context_request')
+                    and parent.get('source_hash') == assessment['source_hash']
+                    and parent.get('paragraph_handle') == assessment['paragraph_handle']
+                    and any(left < parent['visible_span_bytes'][1] and parent['visible_span_bytes'][0] < right
+                            for left, right in primary)):
+                entry = {
+                    'source_need_ref': parent_key,
+                    'stable_source_id': parent.get('stable_source_id', parent_key),
+                    'decision_revision': parent.get('decision_revision', 1),
+                    'context_request_binding': parent.get('context_request_binding'),
+                }
+                sig = fingerprint(entry)
+                if sig not in seen_parents:
+                    seen_parents.add(sig)
+                    parents.append(entry)
+        for parent_key, parent in decisions.items():
+            if parent.get('status') == 'unresolved' and parent_key not in context['survey'].get('consumed', {}):
+                add_parent(parent_key, parent)
+        # Preserve temporal ancestor generations from source_gate_history
+        for hist in context.get('source_gate_history', []):
+            if isinstance(hist, dict) and hist.get('context_request'):
+                hkey = hist.get('source_need_ref') or hist.get('stable_source_id')
+                if hkey and hkey not in context['survey'].get('consumed', {}):
+                    add_parent(hkey, hist)
+        assessment['replacement_context_parents'] = parents
     if assessment['decision'] != 'need_more_context':
         for other_key, other in decisions.items():
             if (other_key != key and other['paragraph_handle'] == assessment['paragraph_handle']
@@ -815,6 +837,8 @@ def commit_decision(context, assessment):
 
 def accepted_replacements(context, target, *, exclude=None):
     """Only primary accepted decisions can replace a context placeholder."""
+    from . import survey_completion
+    context = survey_completion.assessment_context(context)
     candidates = []
     for key, row in context.get('source_gate', {}).items():
         if (key == exclude or row.get('source_hash') != target['source_hash']

@@ -327,12 +327,14 @@ class AgentHarness:
                 return
             retry_of = previous["request_id"]
         usage = state.usage()
-        if usage["requests"] >= self.budget.max_requests or usage["actions"] >= self.budget.max_actions:
-            self._stop(db, state, "budget", "request_cap" if usage["requests"] >= self.budget.max_requests
-                       else "action_cap")
+        request_hit = self.budget.max_requests is not None and usage["requests"] >= self.budget.max_requests
+        action_hit = self.budget.max_actions is not None and usage["actions"] >= self.budget.max_actions
+        if request_hit or action_hit:
+            self._stop(db, state, "budget", "request_cap" if request_hit else "action_cap")
             return
-        cap = min(self.budget.max_payload_tokens,
-                  self.budget.max_input_tokens - usage["charged_input_tokens"])
+        cap = self.budget.max_payload_tokens
+        if self.budget.max_input_tokens is not None:
+            cap = min(cap, self.budget.max_input_tokens - usage["charged_input_tokens"])
         if self.budget.max_total_tokens is not None:
             cap = min(cap, self.budget.max_total_tokens - usage["charged_input_tokens"]
                       - usage["charged_output_tokens"] - self.budget.max_output_tokens)

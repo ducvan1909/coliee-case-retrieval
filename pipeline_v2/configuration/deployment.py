@@ -59,6 +59,7 @@ def include_deployment_snapshot(image, source, snapshot, *, root):
     frozen = read_deployment_snapshot(source, expected_sha256=sha256(canonical(snapshot)).hexdigest(), environ={})
     image = image.env({SNAPSHOT_ENV: REMOTE_SNAPSHOT, HASH_ENV: sha256(canonical(frozen)).hexdigest()})
     for relative in ('pipeline_v2/__init__.py', 'pipeline_v2/configuration/__init__.py',
-                     'pipeline_v2/configuration/core.py', 'pipeline_v2/configuration/deployment.py'):
+                     'pipeline_v2/configuration/core.py', 'pipeline_v2/configuration/controller_api.py',
+                     'pipeline_v2/configuration/deployment.py'):
         image = image.add_local_file(Path(root)/relative, '/root/'+relative)
     return image.add_local_file(source, REMOTE_SNAPSHOT)

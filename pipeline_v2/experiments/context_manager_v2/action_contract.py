@@ -1,0 +1,194 @@
+"""Action contract bound to refreshed, source-specific pending evidence work.
+
+Integrated directly into passage_review / Engine / LoopGuard:
+- Filters pending read menus to missing same-source bytes and deduplicates
+  aliases pointing to identical byte spans.
+- Provides explicit `release_requested_evidence` action with a required reason,
+  keeping the active candidate open.
+- Hides `request_identity_check` and `conclude_candidate` while pending
+  evidence requests remain unresolved.
+- Detects confirmed model schema rejections so the runtime pauses nonterminally
+  across restarts instead of closing terminal.
+"""
+from copy import deepcopy
+
+from pipeline_v2.agent_harness import ToolResult
+from pipeline_v2.agent_harness.contracts import HarnessError, WorkflowPaused
+from pipeline_v2.agent_harness.evidence import normalize_result
+from . import evidence_packet, passage_review
+
+VERSION = 'cm4-action-contract-v1'
+RELEASE = 'release_requested_evidence'
+READS = {
+    'read_query_citation_context',
+    'read_passage_attribution',
+    'read_candidate_identity',
+    'revisit_case_passage',
+    'read_case_passages',
+    'continue_raw_evidence',
+}
+FINALIZE = {'conclude_candidate', 'request_identity_check'}
+
+
+def rejected_model_schema(receipt):
+    return bool(
+        receipt
+        and not receipt.get('telemetry_error')
+        and receipt.get('schema_validation') == 'rejected'
+        and receipt.get('error') in (
+            'response_rejected:ValidationError',
+            'scripted_rejected:ValidationError',
+            'response_rejected:JSONDecodeError',
+            'scripted_rejected:JSONDecodeError',
+        )
+    )
+
+
+def pending_requests(engine, context, query):
+    local = context.get('passage_session', {})
+    if not local.get('candidate_id') or not getattr(engine, 'identity_check_enabled', False):
+        return []
+    value = evidence_packet.draft(engine, local, query, local['candidate_id'])
+    evidence_packet.refresh(value, lambda case, digest: passage_review.delivered(engine, case, digest))
+    return [row for row in value['read_requests'] if row['status'] == 'pending']
+
+
+def intersects_pending(target, pending, engine):
+    span = target.get('span_bytes')
+    if span is None:
+        return False
+    for row in pending:
+        if (target.get('case_id'), target.get('source_hash')) != (row['case_id'], row['source_hash']):
+            continue
+        gaps = evidence_packet.gaps(
+            row['requested_span'],
+            passage_review.delivered(engine, row['case_id'], row['source_hash']),
+        )
+        if any(span[0] < right and left < span[1] for left, right in gaps):
+            return True
+    return False
+
+
+def project(engine, context, query, compiled):
+    payload, schema, handles, rows = deepcopy(compiled)
+    pending = pending_requests(engine, context, query)
+    keys = [row['request_key'] for row in pending]
+    tools, branches = [], []
+    for tool, branch in zip(payload['available_tools'], schema['anyOf']):
+        name = tool['name']
+        if pending and name in FINALIZE:
+            continue
+        parameters = tool['parameters']
+        props = parameters['properties']
+        # Release is a separate action with one stable pending key.
+        props.pop('release_requests', None)
+        parameters['required'] = [key for key in parameters.get('required', []) if key != 'release_requests']
+        if pending and name in READS:
+            field = next((key for key in ('target_ref', 'passage_ref') if key in props), None)
+            if field is None:
+                continue
+            choices = [
+                ref for ref in props[field].get('enum', [])
+                if intersects_pending(handles.get(ref, {}), pending, engine)
+            ]
+            # Different aliases of the same bytes must not offer fake progress.
+            unique, seen = [], set()
+            for ref in choices:
+                target = handles[ref]
+                identity = (target['case_id'], target['source_hash'], tuple(target['span_bytes']))
+                if identity not in seen:
+                    unique.append(ref)
+                    seen.add(identity)
+            if not unique:
+                continue
+            props[field]['enum'] = unique
+        branch['properties']['args'] = deepcopy(parameters)
+        tools.append(tool)
+        branches.append(branch)
+    if pending:
+        parameters = {
+            'type': 'object',
+            'properties': {
+                'request_key': {'type': 'string', 'enum': keys},
+                'reason': {
+                    'type': 'string',
+                    'minLength': 4,
+                    'maxLength': 160,
+                    'pattern': r'^\S[\s\S]{2,}\S$',
+                },
+            },
+            'required': ['request_key', 'reason'],
+            'additionalProperties': False,
+        }
+        tools.append({
+            'name': RELEASE,
+            'parameters': parameters,
+            'description': 'Explicitly release one pending evidence scope with your reason; keep this candidate case open.',
+        })
+        branch = engine._branch(RELEASE, parameters['properties'])
+        branch['properties']['args'] = deepcopy(parameters)
+        branches.append(branch)
+        payload.setdefault('m6', {})['requested_evidence'] = deepcopy(pending)
+        payload['last_action_feedback']['guidance'] = (
+            'Read the missing bytes of a pending evidence scope or explicitly release that scope with a reason. '
+            'Candidate case conclusion and identity check become available after all pending scopes are resolved.'
+        )
+    if not branches:
+        raise WorkflowPaused('PAUSED', 'action_contract:no_admissible_action')
+    payload['available_tools'] = tools
+    payload['last_action_feedback']['next_options'] = [tool['name'] for tool in tools]
+    schema['anyOf'] = branches
+    return payload, schema, handles, rows
+
+
+def release(engine, db, state, context, query, action, action_id, manifest=None):
+    local = context['passage_session']
+    value = evidence_packet.draft(engine, local, query, local['candidate_id'])
+    evidence_packet.refresh(value, lambda case, digest: passage_review.delivered(engine, case, digest))
+    args = action['args']
+    keys = {row['request_key'] for row in value['read_requests'] if row['status'] == 'pending'}
+    received_during_request = False
+    if args['request_key'] not in keys:
+        frozen = (manifest or {}).get('context', {}).get('passage_session', {}).get('review_evidence', {})
+        old = next(
+            (row for row in frozen.get('read_requests', [])
+             if row['request_key'] == args['request_key'] and row['status'] == 'pending'),
+            None,
+        )
+        current = next((row for row in value['read_requests'] if row['request_key'] == args['request_key']), None)
+        identity = ('request_key', 'case_id', 'source_hash', 'requested_span', 'role')
+        received_during_request = bool(
+            old and current and current['status'] == 'received'
+            and all(old[key] == current[key] for key in identity)
+        )
+        if not received_during_request:
+            raise HarnessError('Evidence release requires a current pending request key')
+    if not received_during_request:
+        evidence_packet.release(value, [args])
+    local['review_evidence'] = value
+    context['revision'] += 1
+    result = normalize_result(
+        ToolResult(
+            {},
+            source_requests=tuple(
+                {'case_id': hit['case_id'], 'source_hash': hit['source_hash']} for hit in query['hits']
+            ),
+        ),
+        state,
+    )
+    engine.harness._write(
+        db,
+        state,
+        'action_result',
+        action_id=action_id,
+        status='success',
+        result=result,
+        reason=None,
+        reload_refs=[],
+        invalidated_assessments=[],
+        assessments=[],
+        pending_assessments=[],
+        final=None,
+        local_elapsed_ms=0,
+        cm_context=context,
+    )

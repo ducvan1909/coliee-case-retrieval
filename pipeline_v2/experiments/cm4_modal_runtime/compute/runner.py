@@ -40,12 +40,12 @@ def sample_items(items,count):
 
 
 class WaveRunner:
-    def __init__(self,directory,plan,session,raw_reader,fallback,embedding,reranker,*,lease=None,wait=None):
+    def __init__(self,directory,plan,session,raw_reader,fallback,embedding,reranker,*,lease=None,wait=None,journal=None):
         """Provider adapters expose submit(payload), resolve(callID), validate(raw, payload)."""
         self.directory=Path(directory);self.plan=plan;self.session=session;self.raw_reader=raw_reader
         self.fallback=fallback;self.embedding=embedding;self.reranker=reranker;self.wait=wait
         self.lease=lease or PhaseLease();self.cache=HiddenCache(directory,plan)
-        self.journal=RPCJournal(self.directory/'rpc',plan['runtime']['limits'])
+        self.journal=journal if journal is not None else RPCJournal(self.directory/'rpc',plan['runtime']['limits'])
         self.dual=DualSearch(lambda *_:(_ for _ in ()).throw(HarnessError('No implicit reranker call')),
                              fallback=fallback,pool_limit=50)
 

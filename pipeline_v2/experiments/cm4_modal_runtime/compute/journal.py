@@ -8,10 +8,12 @@ from . import storage
 
 
 class RPCJournal:
-    def __init__(self,directory,limits):
+    def __init__(self,directory,limits,*,allow_unlimited=False):
         self.directory=Path(directory);self.limits=limits
         for name,caps in limits.items():
-            if name not in ('embedding','reranker')or any(type(x)is not int or x<0 for x in caps.values()):
+            if name not in ('embedding','reranker')or any(
+                    not (allow_unlimited and x is None) and (type(x)is not int or x<0)
+                    for x in caps.values()):
                 raise HarnessError('Finite helper budgets required')
             if 'max_requests'not in caps:raise HarnessError('Helper request cap required')
 
@@ -55,10 +57,10 @@ class RPCJournal:
                     return submission
                 raise HarnessError('Admitted helper has no durable call ID; preserve unknown, do not resend')
             rows=[x for x in self.admissions()if x['component']==component];caps=self.limits[component]
-            if len(rows)>=caps['max_requests']:raise HarnessError('Helper request cap before submission')
+            if caps['max_requests'] is not None and len(rows)>=caps['max_requests']:raise HarnessError('Helper request cap before submission')
             for field,cap in (('input_tokens','max_input_tokens'),('reserved_tokens','max_reserved_tokens'),
                               ('logical_items','max_logical_items')):
-                if cap in caps and sum(x['reservation'].get(field,0)for x in rows)+reservation.get(field,0)>caps[cap]:
+                if cap in caps and caps[cap] is not None and sum(x['reservation'].get(field,0)for x in rows)+reservation.get(field,0)>caps[cap]:
                     raise HarnessError('Helper budget before submission: '+cap)
             storage.write(path,{**expected,'admitted_at':time()})
             # If spawn succeeds but the process dies before this write, admission remains unknown.

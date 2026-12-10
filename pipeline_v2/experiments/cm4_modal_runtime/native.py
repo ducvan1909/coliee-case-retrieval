@@ -40,7 +40,7 @@ def prepare_native_spec(root, manifest_path, workdir, output, *, authorized=Fals
 
 
 def validate_native_spec(spec, manifest, root, workdir, *, allow_execution=False):
-    if spec.get('version') in ('cm4-configured-fresh-v1','cm4-configured-fresh-v2','cm4-configured-fresh-v3'):
+    if spec.get('version') in ('cm4-configured-fresh-v1','cm4-configured-fresh-v2','cm4-configured-fresh-v3','cm4-configured-fresh-v4'):
         from .configured import validate_spec
         return validate_spec(spec, manifest, root, workdir, allow_execution=allow_execution)
     if spec.get('version')=='cm4-frozen-query-replay-v1':

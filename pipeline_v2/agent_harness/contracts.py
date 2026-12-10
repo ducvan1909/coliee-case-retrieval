@@ -10,6 +10,16 @@ class HarnessError(RuntimeError):
     """The run configuration or a controller operation is invalid."""
 
 
+class WorkflowPaused(BaseException):
+    """Nonterminal recoverable pause raised before terminalization or new POST."""
+
+    def __init__(self, status, detail, diagnostic=None):
+        super().__init__(detail)
+        self.status = status
+        self.detail = detail
+        self.diagnostic = diagnostic
+
+
 def encode(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
                       allow_nan=False).encode("utf-8")
@@ -63,6 +73,21 @@ class Budget:
             raise HarnessError("Budget limits must be nonnegative integers with a positive output cap")
         if self.max_total_tokens is not None and not integer(self.max_total_tokens):
             raise HarnessError("Invalid total token cap")
+
+
+@dataclass(frozen=True)
+class UnlimitedBudget(Budget):
+    """Explicit local-run opt-in; technical request limits remain finite."""
+
+    def __post_init__(self):
+        for key in ('max_requests', 'max_actions', 'max_input_tokens', 'max_total_tokens'):
+            value = getattr(self, key)
+            if value is not None and not integer(value):
+                raise HarnessError('Invalid optional local budget')
+        if (not integer(self.max_payload_tokens, minimum=1)
+                or not integer(self.max_output_tokens, minimum=1)
+                or not integer(self.max_retries)):
+            raise HarnessError('Local request limits must remain finite')
 
 
 @dataclass(frozen=True)

@@ -10,7 +10,8 @@ from .bundle import contained, digest, read_json, write_once, verified_source_di
 LEGACY_VERSION = 'cm4-configured-fresh-v1'
 SHARED_CONTEXT_VERSION = 'cm4-configured-fresh-v2'
 VERSION = 'cm4-configured-fresh-v3'
-SUPPORTED_VERSIONS = (LEGACY_VERSION, SHARED_CONTEXT_VERSION, VERSION)
+PARAGRAPH_CONTEXT_VERSION = 'cm4-configured-fresh-v4'
+SUPPORTED_VERSIONS = (LEGACY_VERSION, SHARED_CONTEXT_VERSION, VERSION, PARAGRAPH_CONTEXT_VERSION)
 TARGET_VERSION = 'cm4-configured-target-v1'
 DEPLOYMENT_SOURCES = {
     'controller': 'pipeline_v2/deployments/configured_controller/app.py',
@@ -31,6 +32,10 @@ def portable_spec(spec):
     value = deepcopy(spec)
     for name in ('data_root', 'workdir', 'job_dir'):
         value.pop(name, None)
+    if value.get('version') == 'cm4-configured-transition-successor-v1':
+        part = value.get('transition_successor')
+        if isinstance(part, dict):
+            part.pop('source_work', None)
     return value
 
 
@@ -88,10 +93,11 @@ def budgets(snapshot):
 
 
 def descriptor(snapshot, *, version=VERSION):
-    from .runtime_profile import fresh_descriptor, shared_context_descriptor, evidence_continuity_descriptor
+    from .runtime_profile import fresh_descriptor, shared_context_descriptor, evidence_continuity_descriptor, paragraph_context_descriptor
     if version not in SUPPORTED_VERSIONS:
         raise ValueError('Unknown configured spec version')
-    result = (evidence_continuity_descriptor() if version == VERSION else
+    result = (paragraph_context_descriptor() if version == PARAGRAPH_CONTEXT_VERSION else
+              evidence_continuity_descriptor() if version == VERSION else
               shared_context_descriptor() if version == SHARED_CONTEXT_VERSION else fresh_descriptor())
     p = snapshot['policy']
     result.update(version=version, max_input_tokens=p['max_input_tokens'],
@@ -127,7 +133,7 @@ def expected_deployment_sources(manifest):
 def build_spec(root, manifest, manifest_sha, workdir, configuration, query_id, *,
                authorized=False, deployment_receipts=None, version=VERSION):
     """Prepare from verified corpus inputs; no legacy single-account factory."""
-    from .runtime_profile import apply_fresh, apply_shared_context, apply_evidence_continuity
+    from .runtime_profile import apply_fresh, apply_shared_context, apply_evidence_continuity, apply_paragraph_context
     if version not in SUPPORTED_VERSIONS:
         raise ValueError('Unknown configured spec version')
     root, workdir = Path(root).resolve(), Path(workdir).resolve()
@@ -156,10 +162,18 @@ def build_spec(root, manifest, manifest_sha, workdir, configuration, query_id, *
     cfg.update(query_id=query_id, tokenizer_dir=snapshot['models']['controller']['tokenizer_dir'],
                budget=caps['controller'], embedding_budget=caps['embedding'])
     cfg['adaptive_config']['search_limit'] = snapshot['policy']['pool_limit']
-    apply_options = (apply_evidence_continuity if version == VERSION else
+    apply_options = (apply_paragraph_context if version == PARAGRAPH_CONTEXT_VERSION else
+                     apply_evidence_continuity if version == VERSION else
                      apply_shared_context if version == SHARED_CONTEXT_VERSION else apply_fresh)
     options = apply_options(deepcopy(parent['options']))
     options.update(snapshot['policy']['survey_options'])
+    if version != PARAGRAPH_CONTEXT_VERSION and (
+            options.get('evidence_continuity_policy') == 'paragraph_context_v1'
+            or options.get('survey_batch_locality', 'legacy_v1') != 'legacy_v1'):
+        raise ValueError('Paragraph context/locality options require configured fresh v4')
+    if (version == PARAGRAPH_CONTEXT_VERSION
+            and options.get('source_need_decision_policy', 'legacy_v1') != 'legacy_v1'):
+        raise ValueError('Paragraph context trial cannot opt into a different source-need decision policy')
     options.update(controller_function_id=snapshot['target']['function_ids']['controller'],
                    reranker_function_id=snapshot['target']['function_ids']['reranker'])
     result = {k: deepcopy(parent[k]) for k in ('expected_snapshot', 'expected_sources', 'expected_structured_outputs_policy')}
@@ -174,10 +188,13 @@ def build_spec(root, manifest, manifest_sha, workdir, configuration, query_id, *
         fresh_case_restart=True, inherited_parent_state=False, old_cache_live_consumer_enabled=False,
         allow_provider_execution=authorized, campaign={'version':version,'known_input_tokens':0,
             'known_output_tokens':0,'allowance_reset':False,'complete_cost_known':False})
+    if snapshot['models']['controller'].get('transport'):
+        result['expected_structured_outputs_policy'] = {
+            'backend':'openrouter_json_schema_v1','strict':True,'host_validation_required':True}
     if deployment_receipts:
         # The controller source is witnessed by binding; never use an old source pin.
         policy = result['expected_structured_outputs_policy']
-        if 'deployment_source_sha256' in policy:
+        if 'deployment_source_sha256' in policy and not snapshot['models']['controller'].get('transport'):
             policy['deployment_source_sha256'] = deployment_receipts['controller']['source_sha256']
     return result
 
@@ -205,6 +222,8 @@ def main(argv=None):
     parser.add_argument('--config')
     parser.add_argument('--env-file')
     parser.add_argument('--query-id')
+    parser.add_argument('--spec-version', choices=SUPPORTED_VERSIONS, default=VERSION,
+                        help='Explicit opt-in version; defaults remain configured fresh v3')
     args = parser.parse_args(argv)
     if args.command == 'prepare':
         if not args.query_id:
@@ -216,7 +235,8 @@ def main(argv=None):
             cfg = snapshot_of(_read(args.configuration_snapshot))
         else:
             cfg = load_configuration(args.root, config=args.config, env_file=args.env_file)
-        spec = prepare_spec(args.root, args.manifest, args.workdir, args.spec, cfg, args.query_id)
+        spec = prepare_spec(args.root, args.manifest, args.workdir, args.spec, cfg, args.query_id,
+                            version=args.spec_version)
     else:
         spec = read_json(args.spec)
         validate_spec(spec, read_json(args.manifest), args.root, args.workdir)
@@ -228,6 +248,12 @@ def main(argv=None):
 
 
 def validate_spec(spec, manifest, root, workdir, *, allow_execution=False):
+    if spec.get('version') == 'cm4-configured-budget-successor-v1':
+        from .budget_successor import validate_spec as validate_successor
+        return validate_successor(spec, manifest, root, workdir, allow_execution=allow_execution)
+    if spec.get('version') == 'cm4-configured-transition-successor-v1':
+        from .query_transition_successor import validate_spec as validate_transition_successor
+        return validate_transition_successor(spec, manifest, root, workdir, allow_execution=allow_execution)
     if spec.get('version') not in SUPPORTED_VERSIONS:
         raise ValueError('Unknown configured spec version')
     if allow_execution and spec.get('allow_provider_execution') is not True:
