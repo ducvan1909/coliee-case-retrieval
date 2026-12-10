@@ -60,7 +60,15 @@ def evidence(decision, raw=None):
     if shared:
         if shared.get('source_hash') != source_hash:
             raise HarnessError('Shared context source_hash mismatch for grounding')
-        for item in shared.get('excerpts', []):
+        if 'version' in shared or 'rows' in shared:
+            from .shared_query_source_context import validate
+            validate(shared)
+            if shared['retrieval_query'] != decision['retrieval_query']:
+                raise HarnessError('Writer source context belongs to another search query')
+            rows = shared['rows']
+        else:
+            rows = shared.get('excerpts', [])
+        for item in rows:
             if item.get('source_hash') != source_hash:
                 raise HarnessError('Shared context excerpt source_hash mismatch for grounding')
             add('writer_context', item['span_bytes'], item['text'])

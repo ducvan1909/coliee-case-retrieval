@@ -71,6 +71,27 @@ def _make_survey_engine(directory, text, *, recovery=True, integrity=True,
 
 
 class QueryGroundingTests(unittest.TestCase):
+    def test_writer_visible_citation_outside_proposition_keeps_query_branch(self):
+        from pipeline_v2.experiments.context_manager_v2 import shared_query_source_context
+        source = 'The rule applies. See 2019 SCC 12.'
+        raw = source.encode()
+        digest = sha256(raw).hexdigest()
+        query = 'rule 2019 SCC 12'
+        row = {'case_id': '000001.txt', 'source_hash': digest, 'span_bytes': [0, len(raw)],
+               'text': source, 'text_sha256': digest}
+        shared = shared_query_source_context.freeze([row], query_case=row['case_id'],
+            source_hash=digest, request_id='request', payload_sha256='payload', retrieval_query=query)
+        decision = {'source_hash': digest, 'retrieval_query': query,
+                    'proposition': {'span_bytes': [0, 17], 'text': source[:17]},
+                    'query_source_context': shared}
+        for verified_source in (raw, None):
+            result = query_grounding.evaluate(decision, verified_source)
+            self.assertFalse(result['fallback_to_source_only'])
+            self.assertEqual(result['matched_source_spans']['2019 SCC 12'][0]['kind'], 'writer_context')
+        shared['rows'][0]['text'] = source.lower()
+        with self.assertRaises(HarnessError):
+            query_grounding.evaluate(decision)
+
     def test_extracts_neutral_bracket_and_fcj_and_falls_back_on_unsupported(self):
         source = 'The court applied Smith v. Jones, 2019 SCC 12 and [2004] 1 S.C.R. 200 and [2001] F.C.J. No. 45.'
         raw = source.encode('utf-8')

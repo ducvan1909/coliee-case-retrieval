@@ -89,12 +89,25 @@ def controller_tokenizer_asset(name):
             and path.name in ('tokenizer.json','chat_template.jinja'))
 
 
+def _configuration_profile(root, name):
+    """Resolve local runtime wrappers to their declared configuration entry."""
+    entry = read_json(contained(root, name))
+    if entry.get('schema_version') in (
+            'cm4-local-runtime-entry-v1', 'cm4-local-runtime-entry-v2',
+            'cm4-local-runtime-entry-v3', 'cm4-local-runtime-entry-v4'):
+        configuration = entry.get('configuration')
+        if not runtime_profile_file(configuration) or not configuration.startswith('pipeline_v2/configs/runtime/'):
+            raise ValueError('Invalid local runtime configuration profile')
+        return configuration
+    return name
+
+
 def configured_tokenizer_assets(root, profiles):
     """Resolve declared model assets, never recursively include a tokenizer cache."""
     assets={}
     for name in sorted(profiles):
         if not name.startswith('pipeline_v2/configs/runtime/') or not name.endswith('.json'):continue
-        entry=read_json(contained(root,name))
+        entry=read_json(contained(root,_configuration_profile(root,name)))
         model=read_json(contained(root,entry['models']['controller']))
         if set(model['assets'])!={'tokenizer.json','chat_template.jinja'}:
             raise ValueError('Unexpected controller tokenizer assets')
@@ -144,7 +157,7 @@ def selected_files(root):
         from pipeline_v2.configuration import profile_closure
         for name in sorted(selected.copy()):
             if name.startswith('pipeline_v2/configs/runtime/') and name.endswith('.json'):
-                selected.update(profile_closure(root, name))
+                selected.update(profile_closure(root, _configuration_profile(root, name)))
         selected.update(configured_tokenizer_assets(root,selected))
     from .source_closure import source_closure
     selected.update(source_closure(root))

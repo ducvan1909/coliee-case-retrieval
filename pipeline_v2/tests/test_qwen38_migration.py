@@ -342,14 +342,19 @@ class Qwen38MigrationTests(unittest.TestCase):
         for name in ("runtime", "models", "policies"):
             import shutil
             shutil.copytree(ROOT / "pipeline_v2/configs" / name, configs / name)
-        for entry in (ROOT / "pipeline_v2/configs/runtime").glob("*.json"):
-            value = json.loads(entry.read_text(encoding="utf-8"))
-            controller = json.loads((ROOT / value["models"]["controller"]).read_text(encoding="utf-8"))
-            source = ROOT / controller["tokenizer_dir"]
+        # Tiny pinned assets exercise inventory independently of historical
+        # tokenizer caches that may be absent on a restored checkout.
+        for model_path in (configs / "models").glob("*.json"):
+            controller = json.loads(model_path.read_text(encoding="utf-8"))
+            if "assets" not in controller:
+                continue
             destination = root / controller["tokenizer_dir"]
             destination.mkdir(parents=True, exist_ok=True)
             for filename in controller["assets"]:
-                (destination / filename).write_bytes((source / filename).read_bytes())
+                raw = (controller["model"] + "/" + filename).encode("utf-8")
+                (destination / filename).write_bytes(raw)
+                controller["assets"][filename] = sha256(raw).hexdigest()
+            model_path.write_text(json.dumps(controller), encoding="utf-8")
         (root / "cache/tokenizers/qwen38_27b_fp8/unlisted.bin").write_bytes(b"exclude me")
         index_dir = root / "pipeline_v2/artifacts/m3_opt_v2_index_20261108_v1"
         (index_dir / "manifest.json").write_text(json.dumps({
@@ -366,6 +371,17 @@ class Qwen38MigrationTests(unittest.TestCase):
             for filename in self.profile["assets"]:
                 self.assertIn(f"{self.profile['tokenizer_dir']}/{filename}", selected)
             self.assertNotIn(f"{self.profile['tokenizer_dir']}/unlisted.bin", selected)
+
+    def test_local_runtime_wrappers_resolve_configuration_tokenizer_assets(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self._bundle_fixture(root)
+            wrapped = {"pipeline_v2/configs/runtime/openrouter-local-full-case-recovery.json"}
+            actual = bundle.configured_tokenizer_assets(root, wrapped)
+            expected = bundle.configured_tokenizer_assets(root, {
+                "pipeline_v2/configs/runtime/openrouter.json"})
+            self.assertEqual(actual, expected)
+            self.assertEqual(len(actual), 2)
 
     def test_layered_overlay_v2_allows_pinned_assets_but_v1_does_not(self):
         for filename in self.profile["assets"]:
