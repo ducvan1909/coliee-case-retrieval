@@ -60,7 +60,8 @@ def main(argv=None):
     print(json.dumps({k: value[k] for k in ('status', 'detail', 'runtime_status_persisted', 'query_id',
                                             'prepared_input_tokens', 'provider_calls', 'helpers_bound',
                                             'cpu_backend', 'runtime_status') if k in value}, ensure_ascii=False))
-    return 0
+    incomplete = value.get('status') in ('PAUSED', 'WAITING_PROVIDER', 'WAITING_RECONCILIATION', 'BLOCKED')
+    return 2 if incomplete or value.get('runtime_status_persisted') is False else 0
 
 
 if __name__ == '__main__':

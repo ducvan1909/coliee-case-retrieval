@@ -227,14 +227,20 @@ def summarize_case(row, result):
     state = result.get('state', {})
     usage = state.get('usage', {})
     costs = result.get('controller_api_cost', {})
-    final = state.get('final') or {}
-    if state.get('workflow_complete') is True:
+    final = state.get('final')
+    if final is None:
+        final = state
+    elif not isinstance(final, dict):
+        raise ValueError('Invalid terminal state for query case: ' + row['query_id'])
+    elif any(key in state and state[key] != value for key, value in final.items()):
+        raise ValueError('Conflicting terminal state for query case: ' + row['query_id'])
+    if final.get('workflow_complete', state.get('workflow_complete')) is True:
         status = 'COMPLETE'
         accepted_outcome = 'workflow_complete'
     elif (final.get('review_status') == 'partial_deferred_searches'
           and final.get('stop_reason') == 'partial'
           and not final.get('fallback')
-          and state.get('survey_scope') == 'full'):
+          and final.get('survey_scope', state.get('survey_scope')) == 'full'):
         status = 'ACCEPTED_PARTIAL'
         accepted_outcome = 'explicit_deferred_searches'
     else:
@@ -243,9 +249,24 @@ def summarize_case(row, result):
     return {
         'query_id': row['query_id'], 'status': status,
         **({'accepted_outcome': accepted_outcome} if accepted_outcome else {}),
-        'stop_reason': state.get('stop_reason'), 'stop_detail': state.get('stop_detail'),
+        'stop_reason': final.get('stop_reason', state.get('stop_reason')),
+        'stop_detail': final.get('stop_detail', state.get('stop_detail')),
         'review_status': final.get('review_status'),
-        'survey_scope': state.get('survey_scope'), 'prediction': state.get('prediction'),
+        # Workflow completion preserves model uncertainty. Missing legacy
+        # counters stay unknown instead of becoming zero unresolved findings.
+        'semantic_review_status': final.get('semantic_review_status'),
+        'citation_decisions': final.get('citation_decisions'),
+        'unresolved_citation_decisions': final.get('unresolved_citation_decisions'),
+        'deferred_pair_count': final.get('deferred_pair_count'),
+        'semantic_unresolved_search_query_count': final.get('semantic_unresolved_search_query_count'),
+        'unfinished_search_query_count': final.get('unfinished_search_query_count'),
+        'pending_candidate_pair_count': final.get('pending_candidate_pair_count'),
+        'unresolved_source_need_count': (
+            len(final['unresolved_source_need_ids'])
+            if isinstance(final.get('unresolved_source_need_ids'), list) else None
+        ),
+        'survey_scope': final.get('survey_scope', state.get('survey_scope')),
+        'prediction': final.get('prediction', state.get('prediction')),
         'logical_requests': usage.get('requests'), 'input_tokens': usage.get('reported_input_tokens'),
         'output_tokens': usage.get('reported_output_tokens'),
         'physical_attempts': costs.get('requests'), 'known_cost_usd': costs.get('known_cost_usd'),

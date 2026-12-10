@@ -395,7 +395,8 @@ def runtime(root, directory, plan):
             resources=resources(plan), retrieval_policy=options['retrieval_policy'], allow_unlimited=True,
         )
         disable_qdrant_keepalive(cache)
-        cache.install(resuming=bool(engine.state().usage()['requests']))
+        state = engine.state()
+        cache.install(resuming=bool(state.usage()['requests'] or state.final))
         stack.callback(cache.close)
         yield engine, transport, cache, checkpoint
 
@@ -461,6 +462,20 @@ def workflow_pause(directory, engine, diagnostic):
     raise LocalRunControl('PAUSED', detail, diagnostic=diagnostic)
 
 
+def _save_result(directory, engine, transport, cache, checkpoint):
+    result = engine.inspect()
+    result.update(controller_api_cost=transport.cost_summary(), helpers=cache.usage(), cpu_backend='local',
+                  qdrant_backend='existing_local_read_only', operational_limits='unlimited')
+    storage.write(directory / 'RESULT.json', result)
+    try:
+        write_status(directory, 'TERMINAL' if engine.state().final else 'BOUNDARY_COMPLETE',
+                     workflow_complete=result.get('state', {}).get('workflow_complete', False))
+    except WorkflowPaused as exc:
+        result.update(runtime_status_persisted=False, detail=exc.detail)
+    checkpoint('local_result_saved')
+    return result
+
+
 def execute(root, directory, *, mode='preflight', check_qdrant=False):
     from pipeline_v2.experiments.context_manager_v2 import live
     from pipeline_v2.experiments.uncapped_probe.runner import Trace
@@ -515,7 +530,14 @@ def execute(root, directory, *, mode='preflight', check_qdrant=False):
                 storage.write(directory / 'PREFLIGHT.json', value)
                 return value
             if state.final:
-                raise RuntimeError('Run is terminal; inspect saved result/unknown outcome, never restart fresh here')
+                result_path = directory / 'RESULT.json'
+                if (mode != 'resume' or result_path.exists()
+                        or result_path.with_name('RESULT.json.sha256').exists()):
+                    raise RuntimeError('Run is terminal; inspect saved result/unknown outcome, never restart fresh here')
+                if state.in_flight or state.pending_action or state.active_action:
+                    raise RuntimeError('Terminal state has unsettled effects; inspect before result recovery')
+                checkpoint('local_recover_terminal_result')
+                return _save_result(directory, engine, transport, cache, checkpoint)
             if mode == 'run' and state.usage()['requests']:
                 raise RuntimeError('Existing requests require resume')
             try:
@@ -557,14 +579,4 @@ def execute(root, directory, *, mode='preflight', check_qdrant=False):
             except BaseException:
                 checkpoint('local_interrupted_preserve_state')
                 raise
-            result = engine.inspect()
-            result.update(controller_api_cost=transport.cost_summary(), helpers=cache.usage(), cpu_backend='local',
-                          qdrant_backend='existing_local_read_only', operational_limits='unlimited')
-            storage.write(directory / 'RESULT.json', result)
-            try:
-                write_status(directory, 'TERMINAL' if engine.state().final else 'BOUNDARY_COMPLETE',
-                             workflow_complete=result.get('state', {}).get('workflow_complete', False))
-            except WorkflowPaused as exc:
-                result.update(runtime_status_persisted=False, detail=exc.detail)
-            checkpoint('local_result_saved')
-            return result
+            return _save_result(directory, engine, transport, cache, checkpoint)
