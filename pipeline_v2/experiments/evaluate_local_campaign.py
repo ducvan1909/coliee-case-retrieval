@@ -65,6 +65,24 @@ def evaluate(directory, labels):
     manifest_hash = storage.digest(directory / 'CAMPAIGN.json')
     if ready['campaign_sha256'] != manifest_hash:
         raise ValueError('READY is bound to a different campaign')
+    return _evaluate_cases(directory, labels, manifest, ready, manifest_hash, expected)
+
+
+def evaluate_run(directory, labels):
+    from pipeline_v2.experiments.cm4_local_runtime import train_run
+    directory = Path(directory).resolve()
+    manifest = train_run.read_run(directory)
+    ready = {'case_plans': {}}
+    for row in manifest['cases']:
+        path = directory / row['run_relative'] / 'PLAN.json'
+        if path.exists():
+            storage.read(path)
+            ready['case_plans'][row['query_id']] = storage.digest(path)
+    expected = [(row['query_id'], row['run_relative']) for row in manifest['cases']]
+    return _evaluate_cases(directory, labels, manifest, ready, storage.digest(directory / 'RUN.json'), expected, allow_unprepared=True)
+
+
+def _evaluate_cases(directory, labels, manifest, ready, manifest_hash, expected, *, allow_unprepared=False):
     raw = Path(labels).read_bytes() if Path(labels).is_file() else None
     gold = json.loads(raw) if raw is not None else {}
     if not isinstance(gold, dict):
@@ -81,6 +99,10 @@ def evaluate(directory, labels):
     for row in manifest['cases']:
         qid = row['query_id']
         plan_path = directory / row['run_relative'] / 'PLAN.json'
+        if allow_unprepared and not plan_path.exists():
+            rows.append({'query_id': qid, 'status': 'NOT_STARTED',
+                         'gold_available': qid in gold_by_query, 'metrics': None})
+            continue
         plan = storage.read(plan_path)
         if (plan['query_id'] != qid or plan['source_sha256'] != row['source_sha256']
                 or ready['case_plans'][qid] != storage.digest(plan_path)):
