@@ -1,5 +1,9 @@
 # CM4 — một lệnh bàn giao AG
 
+## Hiện hành — continuation sau lỗi nested survey spans — 10/12/2026
+
+Campaign fresh đã dừng sau 3 requests/3 actions của `024310.txt`; không chạy lại lệnh fresh ở mục dưới. Dùng [CM4_AG_SPAN_RECOVERY.md](CM4_AG_SPAN_RECOVERY.md): campaign con `cache/cm4-spanfix-10cases-20261210`, import nguyên lịch sử và raw responses giữ usage/cost, case đầu inherited, chín case chưa có inference fresh. Chỉ execute khi chuẩn bị/import offline đã hoàn tất và proof/gates PASS; lệnh `campaign resume` trong tài liệu đó. Giữ parent artifacts/pins/once fence, giám sát và báo cáo như quy trình AG hiện hành.
+
 ## Hiện hành — Local OpenRouter campaign 10 query case (`cm4_local_runtime`) — 10/12/2026
 
 > **Runbook hiện hành tại `E:\Git\coliee-case-retrieval`.** Thay thế hoàn toàn các lệnh Modal CPU/controller cũ (03–05/12/2026) ở bên dưới. Xem bối cảnh đầy đủ ở [CODEX_HANDOFF.md](../../CODEX_HANDOFF.md) và [CM4_CURRENT.md](CM4_CURRENT.md).

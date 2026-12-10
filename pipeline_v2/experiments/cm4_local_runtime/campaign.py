@@ -45,6 +45,13 @@ def _source_path(root, name):
 
 
 def _proposal(root, directory, selection, config, bindings):
+    history_path = directory / 'HISTORY_SOURCE.json'
+    history = storage.read(history_path) if history_path.exists() else None
+    if history is not None and (
+            history.get('version') != 'cm4-local-survey-span-recovery-v1'
+            or history.get('query_id') != LOCKED_TEN[0]
+            or history.get('target_directory') != str(directory)):
+        raise ValueError('Invalid campaign history source')
     selection_path = _source_path(root, selection) if selection else None
     if selection_path is not None and selection_path.is_file():
         selected = json.loads(selection_path.read_bytes())
@@ -95,7 +102,8 @@ def _proposal(root, directory, selection, config, bindings):
         'entry': entry, 'helper_bindings': bindings, 'cases': cases,
         'scope': 'full_case_v1', 'schedule': 'sequential', 'max_parallel_cases': 1,
         'on_incomplete': 'stop_campaign_preserve_case', 'operational_limits': 'unlimited',
-        'historical_state_imported': False,
+        'historical_state_imported': history is not None,
+        **({'history_source_sha256': fingerprint(history)} if history is not None else {}),
         'source_pins': {n: digest(root / n) for n in sorted(code)},
     }
 
@@ -117,13 +125,17 @@ def inspect_campaign(root, directory):
 
 
 def _check_case(manifest, row, case_plan):
+    inherited = manifest.get('historical_state_imported') is True and row['query_id'] == LOCKED_TEN[0]
     if (case_plan.get('query_id') != row['query_id']
             or case_plan.get('source_sha256') != row['source_sha256']
             or case_plan.get('acceptance_scope') != 'full_case_v1'
             or case_plan.get('entry') != manifest['entry']
             or case_plan.get('helper_bindings') != manifest['helper_bindings']
             or case_plan.get('helpers_bound') is not True
-            or case_plan.get('fresh') is not True or case_plan.get('inherited_state') is not False):
+            or case_plan.get('fresh') is not (not inherited)
+            or case_plan.get('inherited_state') is not inherited
+            or (not inherited and case_plan.get('history_source') is not None)
+            or (inherited and fingerprint(case_plan.get('history_source')) != manifest.get('history_source_sha256'))):
         raise ValueError('Campaign case plan differs: ' + row['query_id'])
 
 
@@ -138,7 +150,7 @@ def prepare_campaign(root, directory, *, selection=SELECTION, config=None, bindi
             if manifest != expected:
                 raise ValueError('Resume preparation with the exact original inputs')
         else:
-            if any(p.name != 'local-writer.sqlite3' for p in directory.iterdir()):
+            if any(p.name not in ('local-writer.sqlite3', 'HISTORY_SOURCE.json', 'HISTORY_SOURCE.json.sha256') for p in directory.iterdir()):
                 raise ValueError('Fresh campaign requires an empty directory')
             manifest = _proposal(root, directory, selection, config, bindings)
             storage.write(manifest_path, manifest)
@@ -148,7 +160,10 @@ def prepare_campaign(root, directory, *, selection=SELECTION, config=None, bindi
             if (case_dir / 'PLAN.json').exists():
                 case_plan = plan.inspect(root, case_dir)
             else:
-                case_plan = plan.prepare(root, case_dir, row['query_id'], config=config, bindings=bindings)
+                history = (storage.read(directory / 'HISTORY_SOURCE.json')
+                           if manifest.get('historical_state_imported') and row['query_id'] == LOCKED_TEN[0] else None)
+                case_plan = plan.prepare(root, case_dir, row['query_id'], config=config, bindings=bindings,
+                                         history_source=history)
             _check_case(manifest, row, case_plan)
             if (case_dir / 'PREFLIGHT.json').exists():
                 preflight = storage.read(case_dir / 'PREFLIGHT.json')
@@ -172,6 +187,9 @@ def prepare_campaign(root, directory, *, selection=SELECTION, config=None, bindi
 
 
 def _ready(directory, manifest):
+    if manifest.get('historical_state_imported'):
+        from .span_recovery import validate_import
+        validate_import(Path(manifest['root']), directory, manifest)
     value = storage.read(directory / 'READY.json')
     expected = {
         'version': VERSION, 'campaign_sha256': fingerprint(manifest),
@@ -240,6 +258,8 @@ def summarize_case(row, result):
 def run_campaign(root, directory, *, resume=False):
     root, directory = campaign_path(root, directory)
     with runner.writer_lock(directory), windows_io.extended_path_io():
+        if (directory / 'CONTINUATION_TARGET.json').exists():
+            raise ValueError('Campaign has a continuation target; never restart the parent')
         manifest = inspect_campaign(root, directory)
         _ready(directory, manifest)
         summaries = []

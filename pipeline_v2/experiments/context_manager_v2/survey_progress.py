@@ -2,17 +2,32 @@
 from . import survey_completion, survey_policy
 
 
+def _valid_span(span):
+    return (isinstance(span, (list, tuple)) and len(span) == 2
+            and all(type(offset) is int for offset in span)
+            and 0 <= span[0] < span[1])
+
+
+def _query_case_id(state):
+    return ((getattr(state, 'config', None) or {}).get('identity') or {}).get('query_id')
+
+
 def _fetched_query_spans(state, context):
     digest = (context.get('survey') or {}).get('integrity_source_hash')
+    if digest is None:
+        return []
+    query_case = _query_case_id(state)
     spans = []
     for row in getattr(state, 'delivered_excerpts', {}).values():
         if not isinstance(row, dict):
             continue
-        if digest is not None and row.get('source_hash') != digest:
+        if row.get('source_hash') != digest:
+            continue
+        if query_case is not None and row.get('case_id') != query_case:
             continue
         span = row.get('span_bytes')
-        if isinstance(span, (list, tuple)) and len(span) == 2 and span[0] < span[1]:
-            spans.append([int(span[0]), int(span[1])])
+        if _valid_span(span):
+            spans.append(list(span))
     return survey_policy.union(spans)
 
 
@@ -54,13 +69,21 @@ def diagnostic(state, context, fetched=None):
     seen = _fetched_query_spans(state, context)
     if fetched is not None:
         digest = snap.get('source_hash')
+        query_case = _query_case_id(state)
         extra = []
         for item in fetched:
             if isinstance(item, (list, tuple)) and len(item) >= 3:
-                item_hash, span = item[1], item[2]
-                if digest is None or item_hash == digest:
-                    if isinstance(span, (list, tuple)) and len(span) == 2 and span[0] < span[1]:
-                        extra.append([int(span[0]), int(span[1])])
+                case_id, item_hash, spans = item[:3]
+                if digest is None or item_hash != digest:
+                    continue
+                if query_case is not None and case_id != query_case:
+                    continue
+                # live._intervals groups all fetched intervals by case and hash.
+                # Retain the older single-interval shape for saved observations.
+                if _valid_span(spans):
+                    spans = [spans]
+                if isinstance(spans, (list, tuple)):
+                    extra.extend(list(span) for span in spans if _valid_span(span))
         if extra:
             seen = survey_policy.union(seen + extra)
     new_reads = survey_policy.subtract(snap['unassessed_spans'], seen)

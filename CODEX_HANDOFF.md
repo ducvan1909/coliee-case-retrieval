@@ -1,5 +1,11 @@
 # Bàn giao Pipeline V2 cho Codex trên máy khác
 
+## Hiện hành — sửa lỗi survey span và continuation giữ lịch sử — 10/12/2026
+
+AG đã chạy `cache/cm4-fresh-10cases`, dừng tại `024310.txt` sau 3 requests/3 actions vì `survey_progress.diagnostic` coi nested fetched intervals là một khoảng đơn (`int(list)`). Chín query case còn lại chưa inference. Parent baseline: 16442 input / 829 output / 0 reasoning, known controller cost $0.001595278, 0 retries/unknown/in-flight/helpers. Giữ nguyên artifacts/report/ledger/pins cha; không chạy lại fresh hoặc sửa pins cũ.
+
+Bản sửa đọc đúng mọi số lượng fetched spans, lọc query case/source hash và offsets hợp lệ. Continuation dùng campaign con `cache/cm4-spanfix-10cases-20261210`, header/code pins mới và import nguyên source events sau header cùng manifests/raw responses để giữ decisions/usage/cost. PLAN case đầu đánh dấu inherited; 9 case chưa chạy được chuẩn bị fresh. Parent once fence chặn khởi chạy lại, import gate chặn child inference trước khi nhập/xác minh xong. Lệnh AG hiện hành ở [CM4_AG_SPAN_RECOVERY.md](pipeline_v2/docs/CM4_AG_SPAN_RECOVERY.md); các lệnh fresh trong mục dưới là lịch sử trước sự cố runtime này. Kiểm readiness/import proof cuối trước execute.
+
 ## Phân công vận hành đã xác nhận — 10/12/2026
 
 Người dùng giao Codex đọc định hướng, chuẩn bị/sửa code và lệnh; AG (Antigravity) chạy tập 10 query case, giám sát log/evidence/cost, dừng khi lỗi hoặc lặp vô nghĩa và báo cáo khi dừng. Codex không tự chạy inference/deploy. Commit/push thay đổi phù hợp sau kiểm local; không đưa credentials/cache/checkpoint vào Git. Bàn giao hiện hành: [prompt AG 10 query case](pipeline_v2/docs/CM4_AG_10CASES_PROMPT.md), [runbook](pipeline_v2/docs/CM4_AG_RUNBOOK.md). Giữ code/pins của campaign đã prepare; sửa runtime tiếp theo cần phương án riêng giữ provenance và chi phí cũ.

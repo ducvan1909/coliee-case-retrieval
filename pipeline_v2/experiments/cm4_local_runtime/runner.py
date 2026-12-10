@@ -466,9 +466,18 @@ def execute(root, directory, *, mode='preflight', check_qdrant=False):
     from pipeline_v2.experiments.uncapped_probe.runner import Trace
     directory = Path(directory).resolve()
     with writer_lock(directory), windows_io.extended_path_io():
+        if mode != 'preflight' and (directory.parent.parent / 'CONTINUATION_TARGET.json').exists():
+            raise ValueError('Parent campaign is fenced by a continuation target')
         plan = plans.inspect(root, directory)
         if mode not in ('preflight', 'run', 'resume'):
             raise ValueError('Invalid local execution mode')
+        if mode != 'preflight' and plan.get('history_source') is not None:
+            from .span_recovery import validate_import
+            campaign_directory = directory.parent.parent
+            validate_import(Path(root), campaign_directory,
+                            storage.read(campaign_directory / 'CAMPAIGN.json'))
+            if mode != 'resume':
+                raise ValueError('Inherited local history requires resume, never a fresh run')
         if mode != 'preflight' and not plan['helpers_bound']:
             raise RuntimeError('Prepare with explicit helper binding records first')
         if check_qdrant or mode != 'preflight':

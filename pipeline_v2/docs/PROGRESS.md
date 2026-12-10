@@ -1,5 +1,9 @@
 # Tiến độ pipeline_v2 ngày 12/11/2026
 
+## Dừng AG vì nested survey spans; sửa và chuẩn bị continuation — 10/12/2026
+
+`cache/cm4-fresh-10cases` dừng tại `024310.txt` sau 3 controller requests/3 actions đã hoàn tất (16442 input/829 output/0 reasoning, $0.001595278, 0 retries/unknown/helpers), chín case chưa inference. Lỗi diagnostic đọc sai list-of-spans đã được sửa; fetched coverage vẫn tách assessed coverage và lọc query case/source hash. Campaign con dùng header/code pins mới, import nguyên lịch sử/manifests/raw responses giữ provenance và chi phí, không sửa source snapshot/pins. Xem [bàn giao AG span recovery](CM4_AG_SPAN_RECOVERY.md); kiểm proof/readiness cuối trước chạy, không dùng lại lệnh fresh cha.
+
 ## Phục hồi sau sự cố ổ `G:`, gộp sạch vào core & campaign 10 query case `READY` — 10/12/2026
 
 - **Tái thiết repo tại `E:\Git\coliee-case-retrieval`**: khôi phục toàn bộ thay đổi sau `aa23436` (06–10/12/2026) và gộp trực tiếp 8 lớp hardening vào `context_manager_v2`, `cm4_modal_runtime`, và `cm4_local_runtime` (commit `3a686c4`, đã push `origin/main`, cùng bản vá standalone trong `plan.py`), bỏ hoàn toàn chuỗi wrapper `*_continuation.py` / `*_successor.py`.

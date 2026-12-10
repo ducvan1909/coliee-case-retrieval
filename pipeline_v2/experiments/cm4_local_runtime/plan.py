@@ -153,7 +153,7 @@ def _load_templates(root):
     return False, base, template
 
 
-def prepare(root, directory, query_id, *, config=RECOVERY_ENTRY, bindings=None):
+def prepare(root, directory, query_id, *, config=RECOVERY_ENTRY, bindings=None, history_source=None):
     root, directory = Path(root).resolve(), Path(directory).resolve()
     if directory.exists() and any(directory.iterdir()):
         raise ValueError('Fresh local plan requires an empty directory')
@@ -269,6 +269,8 @@ def prepare(root, directory, query_id, *, config=RECOVERY_ENTRY, bindings=None):
     if strict:
         value['acceptance_scope'] = entry['acceptance_scope']
         value['entry_path'] = config
+    if history_source is not None:
+        value.update(fresh=False, inherited_state=True, history_source=deepcopy(history_source))
     storage.write(directory / 'PLAN.json', value)
     return value
 
