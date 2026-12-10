@@ -1,6 +1,5 @@
 """Recover a missing terminal export without repeating controller or helper work."""
 from contextlib import nullcontext
-from copy import deepcopy
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory

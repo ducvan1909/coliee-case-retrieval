@@ -216,6 +216,10 @@ def prepare(root, directory, query_id, *, config=RECOVERY_ENTRY, bindings=None, 
     names.update('data/task1_train_files_2026/cases/' + p.name for p in (root / 'data/task1_train_files_2026/cases').glob('*.txt'))
     full = read_json(root / (base['retrieval']['full_run'] + '/manifest.json'))
     names.update(full['profile']['embedding'].get('implementation', {}))
+    # Query helpers use the optimized deployment attestation from the sealed
+    # top-level M3 implementation, rather than an optional model profile field.
+    names.update(('pipeline_v2/deployments/modal_opt_v2/engine.py',
+                  'pipeline_v2/deployments/modal_opt_v2/qwen3_embed.py'))
     if has_legacy:
         names.update(read_json(root / 'cache/gw3/plan.json')['bindings']['embedding']['implementation'])
     for path in (base['retrieval']['full_run'] + '/manifest.json',

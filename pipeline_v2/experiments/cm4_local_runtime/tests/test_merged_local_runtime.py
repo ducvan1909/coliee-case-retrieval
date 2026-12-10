@@ -84,7 +84,18 @@ class LocalPlanAndCacheBridgeTests(unittest.TestCase):
             tmp = Path(directory)
             full_dir = tmp / 'pipeline_v2/artifacts/m3_full_test'
             full_dir.mkdir(parents=True)
-            full_manifest = {'profile': {'embedding': {'model': 'Qwen/Qwen3-Embedding-4B', 'implementation': {}}}}
+            embedding_pins = {}
+            embedding_files = {}
+            for name in ('pipeline_v2/deployments/modal_opt_v2/engine.py',
+                         'pipeline_v2/deployments/modal_opt_v2/qwen3_embed.py'):
+                path = tmp / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b'PINNED_EMBEDDING = 1\n')
+                pin = sha256(path.read_bytes()).hexdigest()
+                embedding_pins[name] = pin
+                embedding_files[name] = {'sha256': pin, 'bytes': path.stat().st_size}
+            full_manifest = {'profile': {'embedding': {'model': 'Qwen/Qwen3-Embedding-4B'}},
+                             'implementation': embedding_pins}
             full_bytes = json.dumps(full_manifest).encode('utf-8')
             (full_dir / 'manifest.json').write_bytes(full_bytes)
             full_sha = sha256(full_bytes).hexdigest()
@@ -97,7 +108,7 @@ class LocalPlanAndCacheBridgeTests(unittest.TestCase):
 
             manifest = {
                 'code': {'pipeline_v2/dummy.py': dummy_sha},
-                'files': {'pipeline_v2/dummy.py': {'sha256': dummy_sha}},
+                'files': {'pipeline_v2/dummy.py': {'sha256': dummy_sha}, **embedding_files},
                 'retrieval': {
                     'full_run': 'pipeline_v2/artifacts/m3_full_test',
                     'expected_snapshot': {
@@ -113,6 +124,7 @@ class LocalPlanAndCacheBridgeTests(unittest.TestCase):
             self.assertEqual(bindings['code_key_kind'], cache_bridge.FRESH_CODE_KEY_KIND)
             self.assertEqual(bindings['snapshot']['collection'], 'coliee_m3_full_test')
             self.assertEqual(bindings['embedding']['function_id'], 'fu-emb123')
+            self.assertEqual(bindings['embedding']['implementation'], embedding_pins)
             self.assertEqual(bindings['reranker']['function_id'], 'fu-rer456')
 
 

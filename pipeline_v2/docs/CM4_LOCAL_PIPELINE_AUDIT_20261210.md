@@ -1,4 +1,4 @@
-﻿# Rà soát CM4 local ngày 10/12/2026
+# Rà soát CM4 local ngày 10/12/2026
 
 ## Phạm vi và artifact
 
@@ -10,8 +10,20 @@ Query case `024310.txt` dừng ở survey sau 3 request và 3 action, 16.442 inp
 
 - Writer context đóng băng các đoạn đã nhận trong `rows`. Grounding trước đây đọc `excerpts`, có thể đánh dấu sai citation hợp lệ và bỏ nhánh retrieval_query. Kiểm thử hồi quy dùng context thật được freeze, kiểm source bytes và trường hợp sửa nội dung sau freeze.
 - Snapshot terminal ghi trực tiếp prediction, survey_scope, review_status và counters vào `state`. Đọc qua `state.final` làm mất thông tin và có thể chặn campaign ở kết quả `partial_deferred_searches`. Kiểm bằng RunState.snapshot và giữ bất định ngữ nghĩa trong báo cáo.
-- Trong action thứ ba của `024310.txt`, quyết định no_search_needed ở byte `[1727,1854)` cho rằng chú thích 1 mang tính biên tập. Đoạn [3] của query case dẫn trực tiếp tới chú thích này sau khi nêu bốn nguyên tắc. Cần đối chiếu việc xử lý dẫn chiếu khi đánh giá kết quả cuối. Survey còn dở, nên chưa xác định candidate case nào bị bỏ sót.
+- Trong action thứ ba của `024310.txt`, quyết định no_search_needed ở byte `[1727,1854)` cho rằng chú thích 1 mang tính biên tập. Đoạn [3] của query case dẫn trực tiếp tới chú thích này sau khi nêu bốn nguyên tắc. Cần đối chiếu việc xử lý dẫn chiếu khi đánh giá kết quả cuối. Ở campaign con, hai nhu cầu tìm kiếm ở đoạn [3] đã bao phủ các nguyên tắc này. Ảnh hưởng tới recall cuối chưa xác định.
 - Run lịch sử của `053591.txt` ghi nhận 4/4 gold candidate case trong pool gộp, 2/4 trong shortlist, 1/4 trong dự đoán cuối. Kết quả thuộc run và cấu hình lịch sử. [Phân tích theo từng search query](../reviews/cm4_missing_gold_deep_20261203/REPORT.md)
+
+## Lần chạy tiếp theo của AG
+
+Campaign con `cm4-spanfix-10cases-20261210` đã hoàn tất survey trên 1.844/1.844 byte trong phạm vi. Ledger có 53 events, 4 nhu cầu tìm kiếm được duyệt và 14 quyết định sàng lọc. Khi thu kết quả embedding đầu tiên, code thiếu khóa `pipeline_v2/deployments/modal_opt_v2/engine.py`. Standalone cần lấy hai code pin từ `implementation` ở cấp ngoài của full manifest M3 và kiểm chúng trước khi gửi helper.
+
+Cộng cả phần kế thừa, controller có 13 requests và 13 actions, 74.020 input tokens, 2.579 output tokens, 0 retry, chi phí ghi nhận $0.005740430. Transport ghi 159,793 giây tổng latency quan sát. Latency phía provider chưa biết. Có 8 embedding calls đã gửi. Một raw response đã lưu, receipt lịch sử mang trạng thái invalid. Bảy call ID còn lại chưa thu kết quả. Billing của Modal chưa biết, reranker có 0 calls. ID, log và ledger nằm trong `cache/cm4-spanfix-10cases-20261210/AG_REPORT.md`. Campaign đang BLOCKED. Phục hồi cần thu đúng call ID đã gửi và giữ nguyên lịch sử.
+
+## Kiểm tra khả năng chạy
+
+Resume có thể xuất RESULT từ ledger đã terminal sau khi tiến trình dừng trước khi tạo RESULT và seal. Runner đọc lại attempt để tính chi phí, trả mã thoát 2 khi pause hoặc chờ đối soát. Phần đóng gói tokenizer đọc cấu hình model mà local entry trỏ đến và kiểm pin của từng asset.
+
+Hai lượt kiểm rộng đã chạy 538 và 459 test. Một số test cần fixture lịch sử và tokenizer Qwen3.6 đang thiếu. Ba lỗi import xuất phát từ cách gọi unittest discovery. Chạy lại theo tên package có 14/14 test đạt. Hai test inventory tokenizer đã được sửa và kiểm lại.
 
 ## Chấm kết quả đã lưu
 
