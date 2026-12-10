@@ -1,5 +1,12 @@
 # Bàn giao Pipeline V2 cho Codex trên máy khác
 
+## CLI query case train tùy chọn — 10/12/2026
+
+Đã tích hợp CLI `python -m pipeline_v2.run train` nhận `--query`, `--queries`, `--query-file` hoặc `--all`, tên run tự động hoặc `--name`. Tập train có 2.001 query case từ cohort M0 đã seal. Dùng `status/resume/pause/evaluate --run <name>` để vận hành run mới ở `cache/cm4-runs/`. Xem [hướng dẫn chạy tùy chọn](pipeline_v2/docs/CM4_TRAIN_RUN.md). AG hoặc người dùng chạy inference theo phân công.
+
+Kiểm trên checkout E sau merge: dry-run 024310 PASS, 41 test CLI/evaluator/helper PASS. 35 test runtime đã PASS trước merge. Chưa chạy inference bằng CLI mới. Resume chặn code/config/source drift. Generic migration đổi runtime chưa triển khai, các campaign lịch sử cần continuation đã kiểm provenance/usage; đọc trạng thái và báo cáo thật trước khi tiếp tục.
+
+
 ## Hiện hành — sửa lỗi survey span và continuation giữ lịch sử — 10/12/2026
 
 AG đã chạy `cache/cm4-fresh-10cases`, dừng tại `024310.txt` sau 3 requests/3 actions vì `survey_progress.diagnostic` coi nested fetched intervals là một khoảng đơn (`int(list)`). Chín query case còn lại chưa inference. Parent baseline: 16442 input / 829 output / 0 reasoning, known controller cost $0.001595278, 0 retries/unknown/in-flight/helpers. Giữ nguyên artifacts/report/ledger/pins cha; không chạy lại fresh hoặc sửa pins cũ.
