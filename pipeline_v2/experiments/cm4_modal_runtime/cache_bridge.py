@@ -117,6 +117,33 @@ def fresh_compute_bindings(root,manifest,plan):
 
 
 
+def standalone_embedding_implementation(root, manifest):
+    """Bind remote engine/wrapper pins to the sealed full-corpus implementation.
+
+    The embedding profile contains model semantics, not implementation hashes.
+    The full manifest's top-level implementation is the attestation authority.
+    """
+    from .compute.providers import EMBEDDING_ATTESTATION_PATHS, validate_embedding_code
+    root = Path(root).resolve()
+    full_path = contained(root, manifest['retrieval']['full_run'] + '/manifest.json')
+    if storage.digest(full_path) != manifest['retrieval']['expected_snapshot']['full_manifest_sha256']:
+        raise HarnessError('Full-search manifest differs from expected snapshot')
+    full = json.loads(full_path.read_bytes())
+    implementation = full.get('implementation')
+    if not isinstance(implementation, dict):
+        raise HarnessError('Full-search manifest is missing embedding implementation pins')
+    pins = {name: implementation.get(name) for name in EMBEDDING_ATTESTATION_PATHS}
+    validate_embedding_code(pins)
+    for name, expected in pins.items():
+        record = manifest['files'].get(name, {})
+        path = contained(root, name)
+        if (record.get('sha256') != expected or path.is_symlink()
+                or not path.is_file() or storage.digest(path) != expected
+                or record.get('bytes') != path.stat().st_size):
+            raise HarnessError('Embedding implementation is not declared/pinned: ' + name)
+    return pins
+
+
 def standalone_fresh_bindings(root, manifest, execution_target):
     """Build verified fresh compute bindings directly from local M3 manifests without legacy cache/gw3."""
     from .source_closure import source_closure
@@ -136,12 +163,7 @@ def standalone_fresh_bindings(root, manifest, execution_target):
     if storage.digest(full_path) != expected_snap['full_manifest_sha256']:
         raise HarnessError('Full-search manifest differs from expected snapshot')
     full = json.loads(full_path.read_bytes())
-    emb_impl = {}
-    for name, expected in full['profile']['embedding'].get('implementation', {}).items():
-        path = contained(root, name)
-        if name not in manifest['files'] or path.is_symlink() or storage.digest(path) != expected:
-            raise HarnessError('Embedding implementation differs: ' + name)
-        emb_impl[name] = expected
+    emb_impl = standalone_embedding_implementation(root, manifest)
     fids = (execution_target or {}).get('function_ids', {})
     return {
         'code_key_kind': FRESH_CODE_KEY_KIND,
