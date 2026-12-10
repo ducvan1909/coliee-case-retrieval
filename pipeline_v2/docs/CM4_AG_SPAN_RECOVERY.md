@@ -4,6 +4,8 @@
 
 Bằng chứng kiểm code/continuation: [CM4_SPAN_RECOVERY_VALIDATION.md](CM4_SPAN_RECOVERY_VALIDATION.md). Kết quả offline không chứng minh chất lượng semantic của những request AG sẽ chạy tiếp.
 
+**READY cho AG:** code `e898683`, target thật đủ 10 PLAN/PREFLIGHT + READY/HISTORY_IMPORTED; review gate PASS. `OFFLINE_REOPEN_VALIDATION.json` tại campaign con xác nhận preview request ordinal4/input6087, ledger13/usage3/3/context và baseline cost nguyên vẹn, 0newadmission/provider/helper. Có thể chạy lệnh resume dưới đây sau kiểm status/pins; không chạy parent.
+
 ## Sự cố và cách giữ lịch sử
 
 Campaign cha `cache/cm4-fresh-10cases` dừng ở query case `024310.txt`, sau 3 controller requests và 3 actions đã hoàn tất; 9 query case còn lại chưa chạy. Lỗi `survey_progress.diagnostic` đọc sai contract fetched intervals `[case_id, source_hash, list_of_spans]`, gây `int(list)` khi có hai spans, và bỏ sót coverage khi chỉ có một hoặc nhiều hơn hai spans. Bản sửa duyệt từng khoảng hợp lệ, lọc đúng query case/source hash, giữ unread gaps. Fetched không đồng nghĩa assessed hoặc evidence đúng ngữ nghĩa.
