@@ -38,8 +38,17 @@ Hãy đánh giá vấn đề độc lập. Không mặc định quan điểm ho�
 - Protocol/schema/offset PASS không chứng minh liên kết viện dẫn đúng ngữ nghĩa hoặc chất lượng COLIEE. Nhãn suy luận từ model phải phân biệt với gold chuẩn.
 - Báo token/request/latency cả run lỗi và retry. Không coi dừng sớm hoặc thiếu evidence là tiết kiệm.
 - Dùng `.venv/Scripts/python.exe` cho kiểm tra local. Chỉ chạy test phù hợp thay đổi.
-- Theo yêu cầu hiện hành, Codex chuẩn bị code và lệnh Modal, người dùng hoặc AG chạy. Không tự gọi inference/deploy Modal. Kiểm local và đọc Qdrant local được thực hiện trong phạm vi đã giao. Khi người dùng thay đổi cách phân công, ghi rõ authorization mới.
+- Theo yêu cầu hiện hành, Codex chuẩn bị/sửa code, kiểm local và hướng dẫn vận hành; người dùng hoặc AG chạy inference/deploy, kể cả controller local gọi OpenRouter/Chutes và Modal helpers. Codex không tự gọi inference/deploy. Kiểm local và đọc Qdrant local được thực hiện trong phạm vi đã giao. Khi người dùng thay đổi cách phân công, ghi rõ authorization mới.
 - Không in/lưu credential vào báo cáo hay commit; `.env` chỉ dùng local.
+
+## Bàn giao vận hành cho AG và lưu thay đổi
+
+- Trước khi đưa lệnh, Codex đọc hướng dẫn, định hướng hiện hành, code và artifact thật để xác định mục tiêu, tập query case đã chọn, campaign và trạng thái có thể chạy. Ưu tiên phần hiện hành trong handoff/runbook; không dùng lệnh lịch sử đã bị thay thế.
+- Mỗi bàn giao phải có lệnh chạy cụ thể, điều kiện kiểm trước chạy, đường log/trace/ledger/checkpoint, guard mode/ngưỡng thực, giới hạn request/token/cost và đường pause/stop đúng workload. Luôn kèm [quy trình giám sát AG](pipeline_v2/docs/CM4_AG_MONITORING.md). Bàn giao tập 10 query case hiện hành ở [prompt AG](pipeline_v2/docs/CM4_AG_10CASES_PROMPT.md) và [runbook](pipeline_v2/docs/CM4_AG_RUNBOOK.md).
+- AG (Antigravity) chạy và giám sát xuyên suốt, kiểm tiến triển evidence/trạng thái trên canonical need–candidate case thay vì chỉ nhìn action success hoặc alias. AG dừng khi lỗi, outcome unknown, nguy cơ gửi trùng hoặc lặp vô nghĩa đã xác nhận theo ngưỡng bàn giao; không để retry/cooldown kéo dài vô hạn. Không chờ terminal mới đọc log.
+- Khi dừng, AG giữ nguyên artifact và báo nguyên nhân, thời điểm, query case/candidate case, phase, request/call IDs, checkpoint cuối, evidence lặp/lỗi, trạng thái request/helper còn in-flight và usage/cost gồm lỗi/retry/unknown. AG không tự sửa code, đổi model/caps, reset state hoặc chạy lại sau lỗi/lặp; bàn giao Codex điều tra, sửa và đưa hướng dẫn tiếp.
+- Không sửa code đã pin rồi chạy/resume campaign cũ bằng pins đã chỉnh. Nếu cần đổi runtime, Codex lập phương án campaign mới/continuation giữ provenance, case đã chạy và toàn bộ usage/cost; không fresh lại các case đã có inference chỉ để áp bản sửa.
+- Sau mỗi đợt thay đổi phù hợp, Codex kiểm phần bị ảnh hưởng, review diff rồi commit và push lên remote đang dùng theo phân công của người dùng. Chỉ stage file thuộc phạm vi công việc; giữ credential, cache, checkpoint và dữ liệu lớn ngoài Git. Không force-push hoặc ghi đè thay đổi của người khác. Báo commit/push thực tế và blocker nếu chưa push được; không chỉ hứa push.
 
 ## Hiệu lực cấu hình
 
