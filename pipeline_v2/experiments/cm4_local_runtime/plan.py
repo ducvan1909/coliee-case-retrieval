@@ -38,7 +38,7 @@ LOCAL_UPSTREAM_RETRY = {'max_retries': 2, 'backoff_seconds': [5, 15], 'retryable
 DEFAULT_SETTINGS_TEMPLATE = {
     'byte_budget': 2400,
     'map_limit': 10,
-    'query_navigation': {'branch_factor': 4, 'leaf_bytes': 1600, 'preview_bytes': 160},
+    'query_navigation': {'mode': 'hierarchical', 'max_children': 6, 'leaf_bytes': 1024, 'map_max_tokens': 2400, 'snippet_chars': 96},
     'adaptive_config': {
         'channel': 'hybrid',
         'search_limit': 50,
@@ -135,6 +135,9 @@ def _load_templates(root):
         'retrieval': {
             'full_run': DEFAULT_FULL_RUN,
             'sparse_run': DEFAULT_SPARSE_RUN,
+            'collection': full_manifest['collection'],
+            'embedding_fingerprint': full_manifest['embedding_fingerprint'],
+            'points': full_manifest['passages'],
             'expected_snapshot': {
                 'full_manifest_sha256': digest(contained(root, full_manifest_rel)),
                 'sparse_manifest_sha256': digest(contained(root, sparse_manifest_rel)),

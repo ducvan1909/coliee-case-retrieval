@@ -1,5 +1,54 @@
 # Bàn giao Pipeline V2 cho Codex trên máy khác
 
+## Phân công vận hành đã xác nhận — 10/12/2026
+
+Người dùng giao Codex đọc định hướng, chuẩn bị/sửa code và lệnh; AG (Antigravity) chạy tập 10 query case, giám sát log/evidence/cost, dừng khi lỗi hoặc lặp vô nghĩa và báo cáo khi dừng. Codex không tự chạy inference/deploy. Commit/push thay đổi phù hợp sau kiểm local; không đưa credentials/cache/checkpoint vào Git. Bàn giao hiện hành: [prompt AG 10 query case](pipeline_v2/docs/CM4_AG_10CASES_PROMPT.md), [runbook](pipeline_v2/docs/CM4_AG_RUNBOOK.md). Giữ code/pins của campaign đã prepare; sửa runtime tiếp theo cần phương án riêng giữ provenance và chi phí cũ.
+
+Kiểm lại trong lượt bàn giao: 13/13 tests local runtime/unlimited PASS (TEMP/TMP trong repo cache do sandbox temp); AST `plan.py` PASS. Campaign status `CAMPAIGN_VALID`/`PREPARED`, 157 source pins + READY/10 PLAN hashes/PREFLIGHT bindings khớp; standalone template fields/navigation đúng. Review độc lập prompt/runbook không có blocker. Chưa rehash xong toàn bộ inventory corpus từng plan và chưa refresh Qdrant ở lượt này; run vẫn kiểm các gate trước inference. Không có provider/helper inference hoặc deploy trong lượt Codex này.
+
+## Hiện hành — Phục hồi sau sự cố ổ `G:`, gộp sạch vào core & sẵn sàng chạy campaign 10 query case — 10/12/2026
+
+> **ĐỌC MỤC NÀY TRƯỚC.** Các mục từ 06/12/2026 trở về trước ở bên dưới là lịch sử trước khi hỏng ổ `G:` và trước khi chuyển sang kiến trúc local OpenRouter gộp sạch. Không dùng lệnh Modal CPU/controller cũ hoặc cố tìm/resume bất kỳ thư mục `cache/` cũ nào từ ổ `G:`.
+
+### 1. Bối cảnh sự cố & quyết định kiến trúc
+- Ngày 10/12/2026, ổ `G:` (`PNY 250GB SATA SSD`) hỏng phần cứng (`Ntfs 140` / `disk 51`), mất toàn bộ `cache/` cục bộ và các thay đổi chưa commit sau `aa23436`.
+- Repo đã được clone mới tại `E:\Git\coliee-case-retrieval` và dựng lại toàn bộ tính năng + 8 lớp hardening (06–10/12/2026) theo **hướng gộp trực tiếp vào core + `pipeline_v2/experiments/cm4_local_runtime/`** (commit `3a686c4`, đã push `origin/main`, cộng thêm bản vá nhỏ trong `plan.py` cho chế độ standalone fresh).
+- **Đã loại bỏ hoàn toàn** chuỗi wrapper chồng lớp `*_continuation.py` / `*_successor.py` và không dùng `unittest.mock.patch` trong runtime sản xuất. Toàn bộ campaign 10 query case sẽ chạy lại từ đầu (`fresh`).
+
+### 2. Kiến trúc hiện hành (Local Runner + OpenRouter/Chutes + Qdrant `C:` + Modal Helpers)
+- **Controller**: OpenRouter → Chutes (`qwen/qwen3.8-27b`, FP8, `reasoning_tokens: 0`), entry mặc định [openrouter-local-full-case-recovery.json](pipeline_v2/configs/runtime/openrouter-local-full-case-recovery.json) (`cm4-local-runtime-entry-v4`, `full_case_v1`, `operational_limits: unlimited`, per-request caps hữu hạn `8500` input / `1024` output).
+- **8 lớp hardening đã gộp trực tiếp vào `context_manager_v2` / `cm4_modal_runtime` / `cm4_local_runtime`**:
+  1. `paragraph_context_v1` (`evidence_continuity.py`, `configured.py` v4, `native.py`, `configured_service.py` v2).
+  2. Structured query grounding (`query_grounding.py`, `retrieval_policy.py`: `retrieval_query_grounded_source_v1`, fallback về source-only khi `retrieval_query` chứa citation không có trong evidence đã cấp).
+  3. Strict survey integrity & closure-attested deferred searches (`survey_completion.py`, `survey_progress.py`, `survey_policy.py`, `source_gate.py` giữ tổ tiên `replacement_context_parents` từ `source_gate_history`; `partial_deferred_searches` được campaign chấp nhận là `ACCEPTED_PARTIAL` → `COMPLETE_WITH_PARTIAL`).
+  4. Unified generation + review + repeated-context recovery (`generation_recovery.py`, `engine.py`, `live.py`: 640-char `retrieval_query` guard, batch shrink `3 -> 2 -> 1`, dùng chung hạn mức 3 lần lỗi trên mỗi paragraph cho cả `RepeatedContextRequest`, và recovery cắt ngắn ở pha review).
+  5. Action contract (`action_contract.py`, `passage_review.py`, `engine.py`: lọc pending read theo byte còn thiếu cùng nguồn, khử alias trùng, ẩn `conclude_candidate`/`request_identity_check` khi còn pending, thêm `release_requested_evidence` giữ nguyên candidate case đang mở, pause nonterminal `WorkflowPaused` khi schema model bị reject).
+  6. Chutes/XGrammar grammar compatibility (`grammar_compat.py`, `openrouter_qwen.py`, `controller_budget.py`, `engine.py`: bỏ `pattern` xung đột `minLength`/`maxLength`, kiểm `check_reason` trên host, phân loại HTTP 200 + `{"error":{"code":400}}` thành `openrouter_upstream_invalid_request` trước identity check và pause nonterminal).
+  7. Atomic `cm_context` ghi thẳng trong `request_admitted` (tránh lỗi `Context changed since admission` khi restart) + sticky `read_source_context` neighbor spans ở chế độ read-only và tự dọn khi paragraph settle (`engine.py`).
+  8. Local runtime hardening (`cm4_local_runtime/windows_io.py` hỗ trợ đường dẫn Windows `>260` ký tự qua `\\?\` ở leaf I/O; `disable_qdrant_keepalive` gửi `Connection: close`; `cache_bridge.standalone_fresh_bindings` không phụ thuộc `cache/gw3/plan.json`; `provider_wait.py` xử lý cooldown và file `PAUSE`).
+
+### 3. Môi trường & dữ liệu đã khôi phục trên máy (`E:\Git\coliee-case-retrieval`)
+- **Python**: `.venv\Scripts\python.exe` (Python 3.12, đã cài đủ `pipeline_v2/requirements-m4-local.txt`).
+- **Docker Qdrant `v1.20.0` (chạy trên ổ `C:`)**: container `coliee-pipeline-v2-qdrant` (`--restart unless-stopped`), dữ liệu nằm trong Docker named volume `coliee-pipeline-v2-qdrant-storage` trên ổ `C:` (`http://127.0.0.1:6333`, gRPC `6334`). Collection `coliee_m3_full_ef2f4d6950a5b9fd` đã khôi phục từ Modal snapshot (0 embedding calls), xác minh qua `verify_snapshot_database` đủ **415,693 điểm**.
+- **Corpus & M3 artifacts (khôi phục không cần embed lại)**:
+  - `data/task1_train_files_2026/cases/`: đủ **7,708** file vụ án.
+  - `pipeline_v2/artifacts/m0_20261105_v2`, `m1_20261105_v2`, `m2_navigation_20261106_v3`, `m2_passages_20261106_v1`, `m3_opt_v2*`, `m3_pilot*`.
+  - `pipeline_v2/artifacts/m3_full_train_20261108_v1/`: `lexical.sqlite3` (4.06 GiB) đã build lại khớp từng bit SHA-256 (`6ad1f818...`) với `seal.json`.
+  - `pipeline_v2/artifacts/m3_sparse_20261110_v1/`: đã build xong (`31,961,166` postings), `SparseSession.search` PASS.
+- **Tokenizer Qwen 3.8**: `cache/tokenizers/qwen38_27b_fp8/` (`tokenizer.json` và `chat_template.jinja` đã khớp SHA-256 pin).
+- **Credentials & Modal helpers (`ducvan122006/main`)**:
+  - `pipeline_v2/.env` đã có đủ biến local (`COLIEE_AUTH_MODE=sdk_profile`, `MODAL_PROFILE`, `MODAL_ENVIRONMENT`, `OPENROUTER_API_KEY`); `configuration check` PASS.
+  - `cache/HELPER_BINDINGS.json` đã pin 2 Modal helper live (không chạy controller/CPU trên Modal): `embedding` = `coliee-pipeline-v2-embed-m3-opt-v2.Embedder.encode` (`fu-dkUOzKaSt7R5DcfeEgV9Uz`), `reranker` = `coliee-cm4-qwen3-reranker-l4.Reranker.score` (`fu-26OCERK87Az709kFkkOidW`).
+
+### 4. Trạng thái kiểm thử & việc đang làm ngay lúc này
+- **Offline tests**: 12/12 bộ test PASS (**105/105 test cases**, gồm `test_merged_hardening` 14/14, `test_merged_local_runtime` 8/8, `test_local_unlimited` 5/5, `test_paragraph_context_configured` 17/17, và toàn bộ hồi quy cốt lõi).
+- **Live smoke test OpenRouter/Chutes**: `smoke_chutes --live` (`cache/smoke-chutes-20261210/SUMMARY.json`) **PASS 3/3 HTTP 200**, gồm `release_grammar_compat`, `reasoning_tokens: 0`, độ trễ 3.2–3.6s, tổng chi phí \$0.00029 (`unknown_cost_requests: 0`).
+- **Campaign 10 query case đã `READY`**: `cache/cm4-fresh-10cases/` (`CAMPAIGN.json`, `READY.json`, 10/10 `PLAN.json` + `PREFLIGHT.json` PASS với `--check-qdrant`, `0` provider/Modal calls). Danh sách 10 query case khóa cứng (`LOCKED_TEN`): `024310.txt`, `053591.txt`, `016438.txt`, `038947.txt`, `028250.txt`, `006926.txt`, `069739.txt`, `004800.txt`, `014383.txt`, `028159.txt`.
+- **Bước tiếp theo**: chạy tuần tự 10 query case tại `cache/cm4-fresh-10cases` (xem lệnh trong [CM4_AG_RUNBOOK.md](pipeline_v2/docs/CM4_AG_RUNBOOK.md)), theo dõi log/chi phí/pause theo từng case và nghiệm thu sau khi hoàn tất.
+- **Lưu ý quan trọng cho Codex**:
+  - `cache/cm4-fresh-10cases/CAMPAIGN.json` đã pin `source_pins` của toàn bộ code trong `cm4_local_runtime` / `context_manager_v2`. **Không tự sửa code đã pin** khi campaign đang chạy hoặc chuẩn bị chạy nếu chưa quyết định rõ có tạo thư mục campaign mới hay không.
+  - Luôn dùng `.venv\Scripts\python.exe` tại `E:\Git\coliee-case-retrieval`.
+
 ## Git checkpoint — 06/12/2026
 
 Đợt push tiếp từ `998a2fe`: evidence continuity/configured v3, monitoring/runbook, source-need decision opt-in và semantic probes, replay reranker4B/8B, cùng reports/acceptance và kế hoạch mới ở các mục bên dưới. Không suy ra thay đổi production mặc định từ các bài thử opt-in hoặc gói8B chưa chạy.

@@ -1,5 +1,17 @@
 # Tiến độ pipeline_v2 ngày 12/11/2026
 
+## Phục hồi sau sự cố ổ `G:`, gộp sạch vào core & campaign 10 query case `READY` — 10/12/2026
+
+- **Tái thiết repo tại `E:\Git\coliee-case-retrieval`**: khôi phục toàn bộ thay đổi sau `aa23436` (06–10/12/2026) và gộp trực tiếp 8 lớp hardening vào `context_manager_v2`, `cm4_modal_runtime`, và `cm4_local_runtime` (commit `3a686c4`, đã push `origin/main`, cùng bản vá standalone trong `plan.py`), bỏ hoàn toàn chuỗi wrapper `*_continuation.py` / `*_successor.py`.
+- **Khôi phục dữ liệu & hạ tầng local (0 embedding calls)**:
+  - Docker Qdrant `v1.20.0` (`coliee-pipeline-v2-qdrant`, named volume `coliee-pipeline-v2-qdrant-storage` trên ổ `C:`, `http://127.0.0.1:6333`): khôi phục từ Modal snapshot, `verify_snapshot_database` PASS với `415,693` điểm.
+  - Khôi phục đủ 7,708 query/candidate cases (`data/task1_train_files_2026/cases/`), `m0`/`m1`/`m2`/`m3_opt_v2*`/`m3_pilot*`, `m3_full_train_20261108_v1/lexical.sqlite3` (khớp bit-for-bit SHA-256 `6ad1f818...` với `seal.json`), build lại `m3_sparse_20261110_v1` (`31,961,166` postings, `SparseSession` PASS), tải & xác minh tokenizer Qwen 3.8.
+  - Xác thực `.env` + 2 Modal helpers (`fu-dkUOzKaSt7R5DcfeEgV9Uz`, `fu-26OCERK87Az709kFkkOidW`) vào `cache/HELPER_BINDINGS.json`.
+- **Kiểm thử & readiness**:
+  - 12/12 bộ test offline PASS (105/105 tests, gồm `test_merged_hardening`, `test_merged_local_runtime`, `test_local_unlimited`, `test_paragraph_context_configured`).
+  - `smoke_chutes --live` (`cache/smoke-chutes-20261210/SUMMARY.json`) PASS 3/3 HTTP 200 (`reasoning_tokens: 0`, tổng \$0.00029).
+  - `campaign prepare --check-qdrant` PASS 10/10 query case tại `cache/cm4-fresh-10cases/` (`READY.json`, `full_case_v1`, `0` provider/Modal calls). Xem [CODEX_HANDOFF.md](../../CODEX_HANDOFF.md) và [CM4_AG_RUNBOOK.md](CM4_AG_RUNBOOK.md).
+
 ## Gói reranker8B đối chứng cùngretrieval — 06/12/2026
 
 [REPORT](../reviews/cm4_reranker_compare_8b_20261206/REPORT.md)/[AG_RUN](../reviews/cm4_reranker_compare_8b_20261206/AG_RUN.md)/[AG_PROMPT](../reviews/cm4_reranker_compare_8b_20261206/AG_PROMPT.md): exact22requests/1643passages053591,top10giữ,reuse0.6B/4Bsavedreceipts/344labels;sourcepinsriêngkhôngsửaseal4B. New8Bmodule/app/campaign,revision77d193c...,BF16batch1L4,1inspect+22score,0retry. AGdeploymodulemode/chạy,OOMhoặcmismatchdừng;CodexchưagọiGPU/deploy,chưaquality8B. Threewayevaluatorvàpendingblindreview/reasons,khôngauto-promoteproductionhoặcsuyCOLIEEF1. XemREADY/VALIDATIONcuối.

@@ -1,5 +1,39 @@
 # CM4 — một lệnh bàn giao AG
 
+## Hiện hành — Local OpenRouter campaign 10 query case (`cm4_local_runtime`) — 10/12/2026
+
+> **Runbook hiện hành tại `E:\Git\coliee-case-retrieval`.** Thay thế hoàn toàn các lệnh Modal CPU/controller cũ (03–05/12/2026) ở bên dưới. Xem bối cảnh đầy đủ ở [CODEX_HANDOFF.md](../../CODEX_HANDOFF.md) và [CM4_CURRENT.md](CM4_CURRENT.md).
+
+### Hạ tầng bắt buộc trước khi chạy
+- Docker Desktop đang chạy và container `coliee-pipeline-v2-qdrant` (`qdrant/qdrant:v1.20.0`, volume `coliee-pipeline-v2-qdrant-storage` trên ổ `C:`) đang listen tại `http://127.0.0.1:6333` (collection `coliee_m3_full_ef2f4d6950a5b9fd`, `415,693` điểm).
+- `pipeline_v2/.env` có đủ `COLIEE_AUTH_MODE=sdk_profile`, `MODAL_PROFILE`, `MODAL_ENVIRONMENT`, `OPENROUTER_API_KEY`.
+- `cache/HELPER_BINDINGS.json` pin đúng 2 Modal helper (`embedding`: `fu-dkUOzKaSt7R5DcfeEgV9Uz`, `reranker`: `fu-26OCERK87Az709kFkkOidW`).
+
+### Lệnh vận hành (chạy tại `E:\Git\coliee-case-retrieval`)
+**Bàn giao AG đầy đủ:** đọc và thực hiện [prompt chạy 10 query case](CM4_AG_10CASES_PROMPT.md), cùng [quy trình monitoring](CM4_AG_MONITORING.md). Codex sửa code/kiểm local/chuẩn bị lệnh; AG chạy và giám sát đến khi hoàn tất hoặc dừng, rồi báo cáo. Không chạy campaign mà bỏ phiên giám sát.
+
+1. **Kiểm tra trạng thái campaign hiện hành (`cache/cm4-fresh-10cases`, đã `READY` 10/10 case)**:
+   ```powershell
+   .\.venv\Scripts\python.exe -B -m pipeline_v2.experiments.cm4_local_runtime.campaign status --campaign-dir cache\cm4-fresh-10cases
+   ```
+2. **Chỉ khi cần chẩn đoán provider mới chạy smoke trả phí** (đã PASS 3/3 HTTP 200 ở `cache/smoke-chutes-20261210`, không cần chạy lại trước campaign):
+   ```powershell
+   .\.venv\Scripts\python.exe -B -m pipeline_v2.experiments.cm4_local_runtime.smoke_chutes --out-dir cache\smoke-chutes-check --live
+   ```
+3. **Chạy tuần tự 10 query case (`full_case_v1`, entry `openrouter-local-full-case-recovery.json`)**:
+   ```powershell
+   .\.venv\Scripts\python.exe -B -m pipeline_v2.experiments.cm4_local_runtime.campaign run --campaign-dir cache\cm4-fresh-10cases
+   ```
+4. **Tiếp tục sau khi `PAUSED`**, chỉ sau khi xác định nguyên nhân đã hết, không có outcome unknown cần đối soát và không cần đổi code; xóa đúng hai file `PAUSE` đã tạo theo prompt trước khi resume. Sau lỗi hoặc lặp vô nghĩa, báo Codex trước, không tự resume:
+   ```powershell
+   .\.venv\Scripts\python.exe -B -m pipeline_v2.experiments.cm4_local_runtime.campaign resume --campaign-dir cache\cm4-fresh-10cases
+   ```
+5. **Tạm dừng an toàn**: tạo **cả hai** file trống `cache\cm4-fresh-10cases\PAUSE` và `<active-case-dir>\PAUSE`; lấy `active-case-dir` từ `STATUS.json` của campaign. File ở campaign chỉ chặn case tiếp theo; file ở case mới chặn request/action tiếp theo của case hiện tại. Lệnh cụ thể và giới hạn khi request đang in-flight nằm trong prompt.
+
+### Quy tắc an toàn
+- Không chỉnh sửa các file nằm trong `source_pins` của `cache/cm4-fresh-10cases/CAMPAIGN.json` khi đang dùng campaign này. Nếu cần sửa code, Codex xác định phương án campaign mới/continuation giữ provenance, chi phí và case đã chạy theo [prompt AG](CM4_AG_10CASES_PROMPT.md); không tự fresh lại case đã có inference. Lệnh chuẩn bị cho campaign mới chỉ dùng sau khi chốt phạm vi đó: `campaign prepare --campaign-dir <dir> --helper-bindings cache\HELPER_BINDINGS.json --check-qdrant`.
+- Khi một case kết thúc ở `COMPLETE` hoặc `ACCEPTED_PARTIAL` (`partial_deferred_searches`), campaign tự động chuyển sang case tiếp theo và kết thúc ở `COMPLETE` hoặc `COMPLETE_WITH_PARTIAL`. `WorkflowPaused` giữ checkpoint nonterminal; schema/grammar/operator pause cần kiểm nguyên nhân trước resume. Cooldown provider thông thường là `WAITING_PROVIDER` và có thể tự retry; outcome unknown là `WAITING_RECONCILIATION`, không resend. Guard hiện hành là `stop`, cycle 3 / no-progress 6; local workflow hook chuyển stall đã xác nhận thành pause (`workflow_stall:*` hoặc survey diagnostic). Không tự resume để vượt guard; nếu đã có terminal incomplete thì campaign chặn trước case sau.
+
 ## Yêu cầu bắt buộc cho mọi bàn giao AG mới — 05/12/2026
 
 Luôn kèm [quy trình theo dõi toàn bộ log và dừng vòng lặp vô ích](CM4_AG_MONITORING.md) vào prompt bàn giao mới. Ghi thresholds/mode thực của gói và saved call/đường stop; AG theo dõi CPU/controller/helpers/checkpoints từ đầu đến cuối, xác minh tiến triển theo canonical need–candidate và dừng đúng workload khi vòng lặp được xác nhận. Giữ mọi receipts/grants/unknown usage; không tự retry/reset. Đây là lớp giám sát AG, không phải runtime tự gác hoặc tự kết luận candidate case. Những lệnh và báo cáo lịch sử bên dưới không được sửa seal hoặc chạy lại để áp code mới.
