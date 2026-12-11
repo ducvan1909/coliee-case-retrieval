@@ -1,5 +1,10 @@
 # Bàn giao Pipeline V2 cho Codex trên máy khác
 
+## Khôi phục vector shard và resume run selected10 — 11/12/2026
+
+Run mới dừng sau 8 embedding calls success do thiếu vector shard local. Đã khôi phục 9.022 file thiếu cùng một NPZ hỏng, rehash 12.992 files PASS, loader 6.496 batches / 415.693 passages PASS và 8 nhánh dense status ok / 0 model requests. Docker/Qdrant đã chạy lại. Run drift trống, giữ native 13 requests/actions và mọi helper receipts. Bằng chứng ở cache/cm4-runs/selected10-fresh-20261211/VECTOR_RESTORE_VALIDATION.json. AG dùng [hướng dẫn resume](pipeline_v2/docs/CM4_VECTOR_SHARD_RECOVERY.md), tiếp tục cùng run, giữ chi phí cũ. Runtime preflight vẫn cần hardening kiểm vector shards trước inference ở đợt code tiếp theo.
+
+
 ## AG chạy mới tập 10 query case đã chọn
 
 Người dùng cho phép chạy mới cả 10 query case sau khi được báo quy mô lịch sử nhỏ, controller known cost $0.005740430 cùng 8 embedding calls có billing chưa xác định. Authorization mới cho phép chạy lại 024310, giữ các campaign cũ và chi phí riêng. Hướng dẫn hiện hành cho run mới `selected10-fresh-20261211` tại [prompt AG chạy mới](pipeline_v2/docs/CM4_AG_SELECTED10_FRESH.md). Dry-run 10/10 PASS, chưa inference.
