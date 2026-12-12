@@ -26,6 +26,6 @@ Sau bổ sung, toàn bộ bộ local runtime chạy 53 tests PASS trong 213,523 
 
 Review độc lập chạy lại 13/13 test mới PASS. Entry point có journal đã chạy trên run con thật với socket connections bị chặn, exit 0, PREPARED_SCHEMA_CONTINUATION, giữ 43 requests và 42 actions, 0 controller/Modal calls. Sau kiểm, RUN hash vẫn là `561c1c80829310bd36e4a99c512e2129ea873224b7bbd60f4e59cea66fc79bf5`, ledger 171 events và drift rỗng. Phần hoàn tất được push ở commit `1f36165`.
 
-Gold train hiện thiếu. Các kiểm schema, offsets, provenance và workflow chưa đủ kết luận chất lượng ngữ nghĩa của kết quả tập 10. Giữ metrics null cho đến khi có gold đúng phiên bản hoặc review ngữ nghĩa được ghi nhận. Retrieval policy hiện hành là retrieval_query_plus_attributed_source_v3.
+Kiểm lại ngày 12/12/2026 xác nhận gold train đã có ở `data/task1_train_files_2026/clean_task1_train_labels_2026.json`, SHA-256 `4051ea64cc65153237fc7837329b994b12ba2e4ad8bf197eb8c4f166dbd914e3`. Evaluator báo gold_available=true và gold_cases=10/10. Metrics hiện null vì chưa có query case terminal được chấm, scored_cases=0. Khi có kết quả, evaluator dùng gold để tính precision/recall/F1. Retrieval policy hiện hành là retrieval_query_plus_attributed_source_v3.
 
 Các file runtime đã nằm trong pins của run con. Đợt sửa runtime tiếp theo cần continuation đã review, bảo toàn lịch sử và cost theo [kế hoạch](plan/CM4_RECOVERY_FIX_PLAN_20261211.md).

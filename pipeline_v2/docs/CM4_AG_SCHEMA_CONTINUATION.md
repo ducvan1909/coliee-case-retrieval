@@ -23,6 +23,8 @@ $run = 'selected10-schemafix-20261211'
 
 ## Chạy và giám sát
 
+Gold train đã có và evaluator đã xác nhận phủ đủ 10 query case. Dùng file mặc định `data/task1_train_files_2026/clean_task1_train_labels_2026.json`, SHA-256 `4051ea64cc65153237fc7837329b994b12ba2e4ad8bf197eb8c4f166dbd914e3`. Khi báo metrics null, kiểm số query case terminal được chấm và lý do cụ thể. Đánh giá ngoại tuyến qua lệnh evaluate bên dưới.
+
 ```powershell
 .\.venv\Scripts\python.exe -u -B -m pipeline_v2.run resume --run $run
 ```
