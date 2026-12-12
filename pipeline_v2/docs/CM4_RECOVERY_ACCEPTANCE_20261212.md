@@ -10,6 +10,8 @@ Docker Desktop đã được khởi động lại ngày nghiệm thu. Container 
 
 Tester độc lập chạy bộ local runtime 40/40 qua. Bộ kiểm train/evaluator và tích hợp context/passage/citation chạy 115 tests, 1 skipped, kết quả OK. Các suite có phần giao nhau. Kiểm Windows atomic replace dùng quyền ngoài sandbox để tránh lỗi quyền trên thư mục tạm.
 
+Quét retrieval thật PASS trong 548,5 giây, kiểm vector shards, sparse assets và lịch 415.693 passages. Bằng chứng local ở `cache/CM4_ASSET_PREFLIGHT_RESULT.json`, bind PLAN hash `d5833b38798ed0e4d417441d3d36fe9a0bac0829070fc142409820e0437fafb8`. Code được lưu tại commit `b428619`, đã push lên origin/main. Sau commit, source pins của run con vẫn khớp.
+
 ## Phạm vi còn cần nghiệm thu
 
 Khả năng prepare tự tiếp tục sau mọi gián đoạn ghi chưa đạt. Payload/seal được ghi riêng và copied artifact ghi trực tiếp vào đích. Gián đoạn đúng lúc có thể để lại file thiếu seal hoặc copy dở. Lần chạy sau sẽ chặn theo checksum và giữ evidence. Cần giao dịch staging hoặc journal có fault-injection để bảo đảm hội tụ sau lỗi ghi. Run con hiện tại đã vượt bước import và rehearsal.
