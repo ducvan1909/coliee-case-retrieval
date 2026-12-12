@@ -2,17 +2,23 @@
 
 Cập nhật ngày 12/12/2026 từ artifact local. Mục tiêu của trang này là tìm đúng run, điểm dừng và bằng chứng trước khi sửa hoặc vận hành. Đối chiếu lại trạng thái thực tế trước mỗi hành động.
 
-## Workload và điểm dừng đã kiểm
+## Workload hiện hành sau bản vá request 74
+
+Commit `638ebda` bổ sung bản vá reason và [bàn giao release continuation](CM4_AG_RELEASE_CONTINUATION.md). Run hiện hành là `cache/cm4-runs/selected10-releasefix-20261212/`, nguồn `selected10-schemafix-20261211`. Lần kiểm local trong đợt đo Pha 1 ngày 12/12 trả RUNNING, drift/artifact_errors rỗng, ledger kế thừa 74 requests/72 actions và chưa có request/action in-flight tại thời điểm đọc. Trạng thái có thể tiếp tục đổi trong khi AG vận hành. Dùng status và runbook mới để kiểm thực tế.
+
+`SCHEMA_REHEARSAL.json` của run mới seal PASS_OFFLINE_READY, request 75 là `5d29c838ff21d69e6414be4daf1bb977f691de2aff25f2555d13445e8f3c4d6b`, 0 provider/Modal calls trong rehearsal.
+
+## Điểm dừng nguồn đã kiểm trước bản vá
 
 - Luồng hiện hành dùng `cm4_local_runtime`, OpenRouter/Chutes, Qdrant local và Modal embedding/reranker helpers. Entry cấu hình là `pipeline_v2/configs/runtime/openrouter-local-full-case-recovery.json`.
 - Run cha là `cache/cm4-runs/selected10-fresh-20261211/`. Run con là `cache/cm4-runs/selected10-schemafix-20261211/`, manifest `RUN.json`. Query case ở điểm dừng là `024310.txt`, thư mục `cases/0001-024310/`. Tập 10 query case được ghi trong RUN đã seal.
 - Runtime ghi PAUSED lúc `2026-12-12T08:28:20Z` (15 giờ 28 phút 20 giây Việt Nam), lý do `action_contract:schema_rejected`. Request cuối là `5332b56970e1214d95f5de229b37f5ceaccb126eb4d770f87522b437a6c845dc`.
-- Status local trả 74 requests, 72 actions, 325.419 input tokens, 6.339 output tokens, 0 retries, 0 unknown receipts, request/action in-flight đều false. Drift và artifact_errors rỗng. Provider latency còn unknown cho 74 requests. Các trường này thuộc query case đang mở, cần đối soát lineage riêng khi báo tổng chi phí.
+- Status local trả 74 requests, 72 actions, 325.419 input tokens, 6.339 output tokens, 0 retries, 0 unknown receipts, request/action in-flight đều false. Drift và artifact_errors rỗng tại lần kiểm trước bản vá. Sau commit `638ebda`, source run có drift ở grammar_compat.py và schema_recovery.py. Provider latency còn unknown cho 74 requests. Các trường này thuộc query case đang mở, cần đối soát lineage riêng khi báo tổng chi phí.
 - `SCHEMA_REHEARSAL.json` ghi PASS_OFFLINE_READY với 0 provider/Modal calls trong lần rehearsal. Mốc 43 requests/42 actions trong bàn giao receipt 171 là trước lần resume đã dẫn tới điểm dừng mới.
 
 ## Hành động tiếp theo và tài liệu hiệu lực
 
-Codex điều tra lỗi schema tại request trên từ artifact, chuẩn bị bản sửa và phương án continuation có provenance trước khi bàn giao lượt chạy tiếp. Theo quy trình dừng lỗi, AG giữ artifact và chuyển bằng chứng cho Codex.
+AG vận hành và giám sát run releasefix theo [bàn giao sau request 74](CM4_AG_RELEASE_CONTINUATION.md), đối chiếu điều kiện và artifact trước hành động. Điểm dừng schemafix bên trên là nguồn kế thừa. Khi có lỗi mới, chuyển evidence cho Codex theo quy trình giám sát.
 
 - [Bàn giao schema continuation](CM4_AG_SCHEMA_CONTINUATION.md) mô tả giao dịch chuẩn bị, baseline lineage, lệnh status/pause/evaluate và các đường evidence. Gate 43/42 và ordinal 44 thuộc lần resume trước điểm dừng hiện tại.
 - [Runbook môi trường](CM4_AG_RUNBOOK.md) dùng để đối chiếu PLAN/PREFLIGHT, provider credentials và Qdrant.
@@ -25,7 +31,7 @@ Codex điều tra lỗi schema tại request trên từ artifact, chuẩn bị b
 Lệnh sau đọc status và chọn trường tại máy. Exit code khác 0 của status có thể đi cùng trạng thái PAUSED, cần đọc cả artifact_errors và drift.
 
 ```powershell
-$run = 'selected10-schemafix-20261211'
+$run = 'selected10-releasefix-20261212'
 $status = ./.venv/Scripts/python.exe -B -m pipeline_v2.run status --run $run | ConvertFrom-Json
 $status | Select-Object status, name, drift, artifact_errors, inherited_history | ConvertTo-Json -Depth 6
 $status.cases | Select-Object query_id, status, native_usage, request_in_flight, action_in_flight, runtime_status | ConvertTo-Json -Depth 6
@@ -48,3 +54,13 @@ Trong run con, đối chiếu `STATUS.json`, `SCHEMA_IMPORTED.json`, `SCHEMA_REH
 - Bao đóng import train run và RUN source_pins cùng 200 file, có dependency trong context_manager_v1. Tìm kiếm toàn tracked source vẫn truy được các file này.
 - Lệnh status đã chạy local và đối chiếu trace/request ID tại điểm PAUSED. Output JSON được lọc tại máy từ 56.714 xuống 1.538 bytes trong phép đo cùng một serializer. Phần rút gọn phục vụ tra trạng thái, cần mở receipt/helper ledger gốc khi đối soát chi phí hay kết luận helper in-flight.
 - Trang hiện hành giảm từ 13.288 bytes trước chỉnh lý xuống khoảng 6 KB. Chưa đo token thực hoặc số lượt đọc của một phiên Codex/AG mới. Kết quả này đủ để dùng hướng dẫn và CLI có sẵn cho đợt đầu. AST, skill và công cụ tra receipt sẽ xét khi có tác vụ cụ thể còn phải dò thủ công.
+
+
+## Công cụ điều hướng Pha 2
+
+[Đo hiệu quả và nghiệm thu](CM4_CONTEXT_MEASUREMENT.md) ghi baseline, giới hạn phép đo và kết quả local. Dùng AST trên checkout hiện tại để tìm symbol và đọc source gồm decorator.
+
+```powershell
+./.venv/Scripts/python.exe -B tools/cm4_symbols.py pipeline_v2/experiments/context_manager_v2/engine.py
+./.venv/Scripts/python.exe -B tools/cm4_symbols.py pipeline_v2/experiments/context_manager_v2/engine.py --symbol Engine.reply
+```
