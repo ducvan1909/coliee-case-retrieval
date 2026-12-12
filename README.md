@@ -1,12 +1,12 @@
 # COLIEE Task 1 — Pipeline V2
 
-Hệ thống agentic đang xây để tìm các bản án được query thực sự viện dẫn hoặc sử dụng theo nhãn COLIEE. Namespace hiện hành là `pipeline_v2/`.
+Hệ thống agentic truy hồi các candidate case được query case viện dẫn hoặc sử dụng, với đánh giá theo nhãn COLIEE. Namespace triển khai là `pipeline_v2/`.
 
-**Codex trên máy mới bắt đầu bằng [CODEX_HANDOFF.md](CODEX_HANDOFF.md).** Tài liệu này tổng hợp trạng thái đã nghiệm thu, tài sản cần chuyển riêng, lệnh kiểm tra và công việc kế tiếp.
+Bắt đầu tại [CM4 hiện hành](pipeline_v2/docs/CM4_CURRENT.md) để xác định run, điểm dừng đã kiểm và tài liệu vận hành có hiệu lực. Đọc [quy ước làm việc](AGENTS.md) trước khi sửa.
 
-- [Tiến độ M0–M7](pipeline_v2/docs/PROGRESS.md).
 - [Kế hoạch tổng thể](pipeline_v2/docs/plan/README.md).
-- [BM25 sparse và kết quả nghiệm thu](pipeline_v2/docs/M3_SPARSE.md).
-- [Báo cáo AG sparse/hybrid](pipeline_v2/reviews/m3_sparse_ag_review_v1/REPORT.md).
+- [Tiến độ theo mốc](pipeline_v2/docs/PROGRESS.md).
+- [Bàn giao chi tiết và chuyển máy](CODEX_HANDOFF.md).
+- [Quy trình giám sát AG](pipeline_v2/docs/CM4_AG_MONITORING.md).
 
-Hiện đang hoàn thiện M3. M1–M2 và full vector ingestion đã nghiệm thu. BM25 sparse và hybrid local dùng vector cache đã qua review độc lập. Phần phrase/identity/context delivery, kiểm query embedding thật và harness M4 còn ở phía trước.
+Luồng hiện hành dùng CM4 local runtime, OpenRouter/Chutes, Qdrant local và Modal helpers. Codex chuẩn bị code và kiểm local. Người dùng hoặc AG thực hiện inference/deploy theo bàn giao.

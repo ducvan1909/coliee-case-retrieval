@@ -32,8 +32,8 @@ Hãy đánh giá vấn đề độc lập. Không mặc định quan điểm ho�
 
 - Thuật ngữ bắt buộc: **query case** là án đầu vào cần tìm các án được viện dẫn hoặc sử dụng; **candidate case** là án ứng viên đang được truy hồi hoặc đối chiếu. Dùng hai tên này trong trao đổi, prompt, mô tả tool, thông báo, tài liệu và code mới; không dùng tên vai trò bằng chữ cái thay thế. Phân biệt `query case` (toàn bộ án đầu vào) với `search query` / `retrieval_query` (chuỗi tìm kiếm).
 - Các khóa protocol/checkpoint lịch sử như `a_refs`, `b_refs`, `cites_B` và giá trị side cũ chỉ được giữ tại phần tương thích kỹ thuật để đọc/ghi đúng contract; chúng không phải tên gọi vai trò trong lời giải thích. Không đổi nguyên văn án, ID nguồn, hash, offsets, snapshot đã seal hay nhãn nhánh thí nghiệm A/B. Xem [quy ước và phạm vi tương thích](pipeline_v2/docs/CASE_TERMINOLOGY.md).
-- Repo triển khai là checkout chứa file này. Kiểm tra `git rev-parse --show-toplevel` và đọc `CODEX_HANDOFF.md` trước khi sửa trên máy mới.
-- Pipeline hiện hành nằm trong `pipeline_v2/`, kế hoạch ở `pipeline_v2/docs/plan/`, trạng thái ở `pipeline_v2/docs/PROGRESS.md`. Giữ phạm vi mốc được giao, không tự mở sang mốc tiếp theo hoặc đổi model/chunk/reranker.
+- Repo triển khai là checkout chứa file này. Kiểm tra `git rev-parse --show-toplevel` và đọc [CM4 hiện hành](pipeline_v2/docs/CM4_CURRENT.md) trước khi sửa. Khi chuyển máy, đọc thêm mục phục hồi môi trường và tài sản trong [CODEX_HANDOFF.md](CODEX_HANDOFF.md).
+- Pipeline hiện hành nằm trong `pipeline_v2/`, kế hoạch ở `pipeline_v2/docs/plan/`, điểm vào trạng thái hiện hành ở `pipeline_v2/docs/CM4_CURRENT.md`, tiến độ theo mốc ở `pipeline_v2/docs/PROGRESS.md`. Giữ phạm vi mốc được giao, không tự mở sang mốc tiếp theo hoặc đổi model/chunk/reranker.
 - Giữ nguồn, hash, offsets và provenance. Không sửa snapshot đã seal hay báo cáo lịch sử để làm kết quả mới trông tốt hơn.
 - Protocol/schema/offset PASS không chứng minh liên kết viện dẫn đúng ngữ nghĩa hoặc chất lượng COLIEE. Nhãn suy luận từ model phải phân biệt với gold chuẩn.
 - Báo token/request/latency cả run lỗi và retry. Không coi dừng sớm hoặc thiếu evidence là tiết kiệm.
@@ -41,10 +41,16 @@ Hãy đánh giá vấn đề độc lập. Không mặc định quan điểm ho�
 - Theo yêu cầu hiện hành, Codex chuẩn bị/sửa code, kiểm local và hướng dẫn vận hành; người dùng hoặc AG chạy inference/deploy, kể cả controller local gọi OpenRouter/Chutes và Modal helpers. Codex không tự gọi inference/deploy. Kiểm local và đọc Qdrant local được thực hiện trong phạm vi đã giao. Khi người dùng thay đổi cách phân công, ghi rõ authorization mới.
 - Không in/lưu credential vào báo cáo hay commit; `.env` chỉ dùng local.
 
+## Điều hướng code và bằng chứng
+
+- Tìm bằng `rg -n <pattern> <package>` trong package liên quan trước, mở rộng sang toàn bộ tracked source khi lần dependency hoặc nơi gọi. Các thư mục tên cũ như `context_manager_v1`, `uncapped_probe` và `compatibility` vẫn có thể tham gia runtime hiện hành.
+- Đọc code theo symbol và khoảng dòng trên checkout đang mở. Lọc JSON/ledger tại máy trước khi đưa vào hội thoại, giữ nguyên request/call IDs và đường artifact để đối chiếu. Theo liên kết lịch sử tới đúng mục cần đọc.
+- Khi đổi run, bước tiếp theo hoặc có bằng chứng nghiệm thu mới, cập nhật `CM4_CURRENT.md` cùng đợt bàn giao. Ghi thời điểm kiểm và phân biệt trạng thái runtime với kết quả rehearsal.
+
 ## Bàn giao vận hành cho AG và lưu thay đổi
 
 - Trước khi đưa lệnh, Codex đọc hướng dẫn, định hướng hiện hành, code và artifact thật để xác định mục tiêu, tập query case đã chọn, campaign và trạng thái có thể chạy. Ưu tiên phần hiện hành trong handoff/runbook; không dùng lệnh lịch sử đã bị thay thế.
-- Mỗi bàn giao phải có lệnh chạy cụ thể, điều kiện kiểm trước chạy, đường log/trace/ledger/checkpoint, guard mode/ngưỡng thực, giới hạn request/token/cost và đường pause/stop đúng workload. Luôn kèm [quy trình giám sát AG](pipeline_v2/docs/CM4_AG_MONITORING.md). Bàn giao tập 10 query case hiện hành ở [prompt AG](pipeline_v2/docs/CM4_AG_10CASES_PROMPT.md) và [runbook](pipeline_v2/docs/CM4_AG_RUNBOOK.md).
+- Mỗi bàn giao phải có lệnh chạy cụ thể, điều kiện kiểm trước chạy, đường log/trace/ledger/checkpoint, guard mode/ngưỡng thực, giới hạn request/token/cost và đường pause/stop đúng workload. Luôn kèm [quy trình giám sát AG](pipeline_v2/docs/CM4_AG_MONITORING.md). Chọn bàn giao đang có hiệu lực qua [CM4 hiện hành](pipeline_v2/docs/CM4_CURRENT.md), rồi đối chiếu [runbook](pipeline_v2/docs/CM4_AG_RUNBOOK.md).
 - AG (Antigravity) chạy và giám sát xuyên suốt, kiểm tiến triển evidence/trạng thái trên canonical need–candidate case thay vì chỉ nhìn action success hoặc alias. AG dừng khi lỗi, outcome unknown, nguy cơ gửi trùng hoặc lặp vô nghĩa đã xác nhận theo ngưỡng bàn giao; không để retry/cooldown kéo dài vô hạn. Không chờ terminal mới đọc log.
 - Khi dừng, AG giữ nguyên artifact và báo nguyên nhân, thời điểm, query case/candidate case, phase, request/call IDs, checkpoint cuối, evidence lặp/lỗi, trạng thái request/helper còn in-flight và usage/cost gồm lỗi/retry/unknown. AG không tự sửa code, đổi model/caps, reset state hoặc chạy lại sau lỗi/lặp; bàn giao Codex điều tra, sửa và đưa hướng dẫn tiếp.
 - Không sửa code đã pin rồi chạy/resume campaign cũ bằng pins đã chỉnh. Nếu cần đổi runtime, Codex lập phương án campaign mới/continuation giữ provenance, case đã chạy và toàn bộ usage/cost; không fresh lại các case đã có inference chỉ để áp bản sửa.

@@ -1,68 +1,50 @@
-> **Hiện hành sau run AG — 10/12/2026:** campaign fresh dừng sau 3 requests/3 actions của `024310.txt` do lỗi nested fetched spans trong `survey_progress.diagnostic`. Giữ parent/pins/receipts; không fresh lại. Bản sửa và campaign con giữ lịch sử ở [bàn giao span recovery](CM4_AG_SPAN_RECOVERY.md). Kiểm readiness/import proof cuối trước execute; các lệnh fresh và trạng thái READY bên dưới là trước lần dừng này.
-
-> **Cập nhật nền tảng — 10/12/2026 (Local OpenRouter + gộp sạch vào core):**
-> Sau sự cố phần cứng ổ `G:`, repo đã được dựng lại tại `E:\Git\coliee-case-retrieval` (commit `3a686c4` + bản vá standalone `plan.py`) theo kiến trúc **local runner (`cm4_local_runtime`) + OpenRouter/Chutes (`qwen/qwen3.8-27b`) + Qdrant `v1.20.0` local trên ổ `C:` + Modal helpers (`embedding`/`reranker`)**. Toàn bộ 8 lớp hardening (`paragraph_context_v1`, `query_grounding`, `survey_completion`/`survey_progress`, `generation_recovery` gồm survey + review + `RepeatedContextRequest`, `action_contract`, `grammar_compat`, atomic `cm_context` + sticky `read_source_context`, và `windows_io` + Qdrant `Connection: close`) đã được gộp thẳng vào core, loại bỏ chuỗi wrapper chồng lớp `*_continuation.py` / `*_successor.py`.
-> - **Trạng thái kiểm chứng**: 12/12 bộ test offline PASS (105/105 tests); `smoke_chutes --live` PASS 3/3 HTTP 200 (`reasoning_tokens: 0`, \$0.00029); Qdrant `coliee_m3_full_ef2f4d6950a5b9fd` đủ `415,693` điểm; `m3_full` (`lexical.sqlite3` khớp SHA-256 `6ad1f818...`) + `m3_sparse` (`31,961,166` postings) + 7,708 vụ án + tokenizer Qwen 3.8 đã khôi phục đủ (0 embedding calls).
-> - **Campaign hiện hành**: `cache/cm4-fresh-10cases` (`full_case_v1`, entry `openrouter-local-full-case-recovery.json`, 10/10 query case `READY` với `0` provider/Modal calls). Xem chi tiết đầy đủ ở [CODEX_HANDOFF.md](../../CODEX_HANDOFF.md) và lệnh vận hành ở [CM4_AG_RUNBOOK.md](CM4_AG_RUNBOOK.md). Các mục từ 05/12/2026 trở về trước bên dưới là lịch sử cloud-only trước khi chuyển sang local runtime.
-
-> Điểm vào bàn giao Git 05/12/2026: [checkpoint mới](RETRIEVAL_HANDOFF_20261114.md#checkpoint-ban-giao-git-05122026). Successor recovery đã có saved call; kiểm/collect theo checkpoint trước, không submit lại theo ghi chú chuẩn bị bên dưới. Lượt push không kiểm live.
-
-> Cập nhật 03/12/2026: T1 retry đã qua relocation, dừng vì giữ pin provider tài khoản cũ. [REPORT hiện hành](../reviews/cm4_provider_pins_20261203/REPORT.md) chứa bản sửa, bằng chứng hai checkpoint thực và lệnh successor mới. Giữ nguyên owner/grants/admission cũ; T1 còn 45 embedding requests / 522.669 input tokens sau reservation 1 / 51. Không dùng lại campaign `71f970…` hoặc `85841b…` để áp code mới. Codex chưa deploy/inference; T3 chưa chạy.
-
-## Thuật ngữ vai trò — 05/12/2026
-
-Từ nay dùng **query case** và **candidate case** trong toàn pipeline và mọi trao đổi. [Quy ước](CASE_TERMINOLOGY.md) phân biệt tên vai trò, chuỗi tìm kiếm và các khóa protocol giữ cho tương thích lịch sử. Prompt/hướng dẫn tool và tài liệu thiết kế hiện hành dùng tên mới; nguồn án và artifact đã seal giữ nguyên.
-
-## G1 Qwen3.8 sau deploy — 05/12/2026
-
-AG đã deploy controller3.8/reranker/CPU trên ducvan122006/main; Codex đối chiếu4IDs bằng read-only RPC, binding snapshot mới vẫn không cấp quyền case inference. Owners missing do lazy Dict, G1 explicit-create-if-missing rồi once/per-effect fences, không reset. [REPORT](../reviews/cm4_qwen38_g1_20261205/REPORT.md) / [lệnh AG](../reviews/cm4_qwen38_g1_20261205/AG_RUN.md): G1 cap1runtimeinspect+12generate,35761input/12288output,0retry/0case/0E1E2;34localtests và12CPUdecodercompilePASS, dry-run0RPC. Chưa gọi GPU/model trong lượt Codex; chưaGPU_READY/qualityPASS. Không redeploy hoặc dùng lệnh bootstrap/replay cũ để áp gói G1.
-
-## Cấu hình mới ducvan122006 / Qwen3.8 — 04/12/2026
-
-Theo yêu cầu mới, `.env` local và `current.json` đã chuyển sang SDK profile/workspace `ducvan122006/main`, all-controller Qwen3.8-27B-FP8 cho configured run mới; exact commit/tokenizer/template pin riêng, model/helper receipt checks giữ nghiêm. Function IDs default để null, bắt buộc actual deployment receipts. Embedding/reranker semantics/corpus giữ; không retarget old grants/checkpoints trên vanmmm400. [REPORT](../reviews/cm4_qwen38_controller_20261204/REPORT.md), [bootstrap AG](../reviews/cm4_qwen38_controller_20261204/AG_DEPLOY.md). **81 test local PASS; hai actual worker prepares và SDK recipes0RPC PASS. Chưa deploy/inference/GPU smoke, chưa E1/E2/quality adoption.** Có immutable code/tokenizer overlay + snapshot và lệnh AG bootstrap deploy-only; chưa có inference execution/EXPERIMENT_READY. Các mục PLAN_ONLY/default3.6 bên dưới là lịch sử trước lượt này.
-
-## Cấu hình fresh tập trung — 04/12/2026, local only
-
-[REPORT triển khai](../reviews/config_env_implementation_20261204/REPORT.md), [configuration guide](../configuration/README.md). Luồng `cm4-configured-fresh-v1` có target/model/policy/resources seal riêng, worker/Engine kiểm local với baseline và target giả thứ hai,0provider. Đây chưa là gói vận hành mới; user yêu cầu chưa bàn giao AG. Historical paid/retry packages và model3.8 plan bên dưới giữ trạng thái riêng.
-
-
 # CM4 — điểm vào hiện hành
 
-**Kế hoạch model mới 04/12/2026 — user chốt full migration:** [chuyển toàn bộ controller sang Qwen3.8-27B-FP8](plan/CM4_QWEN38_IDENTITY_ROLE_MIGRATION_20261204.md). Bỏ split-role3.6/3.8; mọi nhiệm vụ controller mới dùng3.8, embedding/reranker giữ. Codex code/local/package, AG deploy/smoke/đối chứng fullagent. PLAN_ONLY; chưa đổi runtime/lệnh query-replay hiện hành.
+Cập nhật ngày 12/12/2026 từ artifact local. Mục tiêu của trang này là tìm đúng run, điểm dừng và bằng chứng trước khi sửa hoặc vận hành. Đối chiếu lại trạng thái thực tế trước mỗi hành động.
 
-**Replay hiện hành theo user04/12/2026:** giữ21sourcechoices từ originalsurveycheckpoint358, chỉregeneratequeryrồiretrieval/reviewP10. [REPORT/lệnh](../reviews/cm4_query_replay_20261204/REPORT.md), source receipts nguyênbản+explicitreplayimportevent, nooldcache/reviewdecisionimport. Scope29historical+21generation+1059review trongcontroller1109; helpersnew46/24. Thaylệnhfreshv6trướcbằngreplaynày; xem READY trước AGchạy. ChưaCodexdeploy/inference/qualitymới.
+## Workload và điểm dừng đã kiểm
 
-**04/12/2026 — decoder + P10 đã triển khai:** freshv6/source-bound-v5/policyv3, một chiều survey→closure→retrieval/review. Bỏ schema pattern khiến21query thành1ký tự; CPU XGrammar0.1.33 kiểm actualaction nhiều từ/quotes/Unicode/newline. Query nonblank/448tokens vẫn dohost kiểm. Không mở lại survey hoặc sửa source sauclosure; giữ evidence/recovery/partial. [REPORT và gói mới](../reviews/cm4_decoder_p10_20261204/REPORT.md) có finalgates/READY trước AGchạy. Runrecoveryv5 đãterminalpartial513requests/F1fileID0.20, không dùng lại để ápruntime mới. Các đoạn P10chỉkếhoạch phía dưới là lịch sử.
+- Luồng hiện hành dùng `cm4_local_runtime`, OpenRouter/Chutes, Qdrant local và Modal embedding/reranker helpers. Entry cấu hình là `pipeline_v2/configs/runtime/openrouter-local-full-case-recovery.json`.
+- Run cha là `cache/cm4-runs/selected10-fresh-20261211/`. Run con là `cache/cm4-runs/selected10-schemafix-20261211/`, manifest `RUN.json`. Query case ở điểm dừng là `024310.txt`, thư mục `cases/0001-024310/`. Tập 10 query case được ghi trong RUN đã seal.
+- Runtime ghi PAUSED lúc `2026-12-12T08:28:20Z` (15 giờ 28 phút 20 giây Việt Nam), lý do `action_contract:schema_rejected`. Request cuối là `5332b56970e1214d95f5de229b37f5ceaccb126eb4d770f87522b437a6c845dc`.
+- Status local trả 74 requests, 72 actions, 325.419 input tokens, 6.339 output tokens, 0 retries, 0 unknown receipts, request/action in-flight đều false. Drift và artifact_errors rỗng. Provider latency còn unknown cho 74 requests. Các trường này thuộc query case đang mở, cần đối soát lineage riêng khi báo tổng chi phí.
+- `SCHEMA_REHEARSAL.json` ghi PASS_OFFLINE_READY với 0 provider/Modal calls trong lần rehearsal. Mốc 43 requests/42 actions trong bàn giao receipt 171 là trước lần resume đã dẫn tới điểm dừng mới.
 
-**Incident04/12/2026:** token448campaign đã chạy: stage1 complete, freshstage2 host-failed `KeyError('reason')`, chưa đánh giá finalsemantic. Sharedschema ownership đã sửa; [paid recovery](../reviews/cm4_v5_catalog_recovery_20261204/REPORT.md) dùng exactcheckpoint358/117events/29controller/21approved/21cache, còn1080/15/3 và giữowner/grant. Không khởi chạy lại campaign cũ. P10 bên dưới vẫn chỉkếhoạch. READY/validation ghi gate cuối trước AGdeploy/inference.
+## Hành động tiếp theo và tài liệu hiệu lực
 
-**Quyết định mới 04/12/2026 — chỉ kế hoạch:** user chốt pipeline một chiều và bỏ `resume_source_survey`. [P10](plan/CM4_CONSOLIDATION_20261203.md#p10--pipeline-một-chiều-bỏ-resume_source_survey-chốt-04122026-chưa-triển-khai) giữ sửa/group nguồn trước closure, sau đó chỉ retrieval/review → kết thúc; giữ đọc evidence, recovery và compatibility run cũ. Chưa sửa runtime/package hoặc deploy/inference cho P10; fresh v5 vẫn còn tool cho tới khi triển khai. Quyết định này thay yêu cầu quay lại survey cho luồng mới, không sửa contract gói đã seal.
+Codex điều tra lỗi schema tại request trên từ artifact, chuẩn bị bản sửa và phương án continuation có provenance trước khi bàn giao lượt chạy tiếp. Theo quy trình dừng lỗi, AG giữ artifact và chuyển bằng chứng cho Codex.
 
-**Mốc mới sau audit prompt — 04/12/2026:** query cap bằng source448 rendered tokens, bỏ240ký tự; permit resume/partial và nested quotation đã sửa. Contract source-bound-v4, policyv2, freshv5. Context bổ sung giữ; diagnostic các biến thể không phải đối chứng tách tác động. [REPORT/gói AG mới](../reviews/cm4_query_token_budget_20261204/REPORT.md). Codex chưa deploy/inference. Các gói v4/đối chứng bên dưới là trạng thái trước chỉnh này.
+- [Bàn giao schema continuation](CM4_AG_SCHEMA_CONTINUATION.md) mô tả giao dịch chuẩn bị, baseline lineage, lệnh status/pause/evaluate và các đường evidence. Gate 43/42 và ordinal 44 thuộc lần resume trước điểm dừng hiện tại.
+- [Runbook môi trường](CM4_AG_RUNBOOK.md) dùng để đối chiếu PLAN/PREFLIGHT, provider credentials và Qdrant.
+- [Quy trình giám sát AG](CM4_AG_MONITORING.md) quy định đối chiếu canonical need–candidate case, ngưỡng lặp, unknown và xử lý in-flight.
+- Ngưỡng của bàn giao trước là guard stop, cycle 3, no-progress 6, tối đa hai lượt kiểm sau ngưỡng. Controller request tối đa 8.500 input/1.024 output tokens. Tổng requests/tokens/cost và helper allowances theo profile là unlimited. Khi có bàn giao mới, đối chiếu lại cấu hình đã seal và ngưỡng của chính workload.
+- Codex chuẩn bị code và kiểm local. Người dùng hoặc AG chạy inference/deploy theo bàn giao.
 
-**Hiện hành sau triển khai P8 — 04/12/2026:** attribution + retrieval_query và compact input đã nối thành fresh v4. [REPORT và lệnh AG](../reviews/cm4_attribution_query_20261204/REPORT.md), [gói/seals](../reviews/cm4_attribution_query_20261204/READY.json). Bộ cuối 177 tests: 176 PASS, 1 skip. Chưa deploy/inference bản mới hoặc xác nhận tăng chất lượng.
+## Kiểm local với output gọn
 
-Campaign mới chạy bốn-arm fixed-input comparison (4 query-generation calls có tính phí riêng) → đánh giá từng tầng → fresh survey/retrieval/review toàn luồng → final evaluation. Model/corpus/limits50/10 giữ. Dùng RUN/grant namespace mới, không gửi lại hay reset campaign f888… cũ. Các mục P9/chưa triển khai attribution bên dưới là trạng thái trước yêu cầu triển khai nốt.
+Lệnh sau đọc status và chọn trường tại máy. Exit code khác 0 của status có thể đi cùng trạng thái PAUSED, cần đọc cả artifact_errors và drift.
 
-**04/12/2026: compact input P9 đã triển khai và kiểm local; chưa deploy/inference.** [REPORT](../reviews/cm4_input_compaction_20261204/REPORT.md). Fresh factory dùng runtime v3/catalog v2: short refs, metadata theo phase, shared tool definitions, final preview retention và identity instruction dedup. Giữ raw evidence, pending/coverage/uncertainty và schema quyết định; không thêm lượt model/output field. Dual reason+source và top10 passages giữ.
+```powershell
+$run = 'selected10-schemafix-20261211'
+$status = ./.venv/Scripts/python.exe -B -m pipeline_v2.run status --run $run | ConvertFrom-Json
+$status | Select-Object status, name, drift, artifact_errors, inherited_history | ConvertTo-Json -Depth 6
+$status.cases | Select-Object query_id, status, native_usage, request_in_flight, action_in_flight, runtime_status | ConvertTo-Json -Depth 6
+```
 
-Bộ chính 80 tests: 78 PASS, 2 skip; thêm 4 relocation tests PASS. 12 captured prompts: 49.829 → 36.499 tokens (-26,8%) với pinned tokenizer; chưa quality/latency/cost benchmark một run mới. Chưa có package hay authorization mới. Không dùng campaign cũ để áp code mới/reset grants; hai old sealed packages vẫn inspect để collect được. Saved audit T3 của campaign f888… đã ghi 466 controller requests; thông tin READY/chưa T3 dưới đây là lịch sử trước run. Các kế hoạch query/attribution bên dưới chưa triển khai trong P9.
+Trong run con, đối chiếu `STATUS.json`, `SCHEMA_IMPORTED.json`, `SCHEMA_REHEARSAL.json` và sidecar SHA-256. Trong thư mục query case, đọc `work/checkpoints.jsonl`, `work/native/trace.jsonl`, `work/native/session/events.sqlite3`, `work/native/openrouter_requests/` và `work/helper-rpc/`. Trace cho thời điểm stage. Ledger và receipt xác định kết quả action và usage. Khi cần kiểm helper còn in-flight, đối soát helper receipts riêng.
 
-## Lịch sử và kế hoạch riêng trước P9
+## Lịch sử và tìm code
 
-Kế hoạch mới 04/12/2026: [attribution trong source query + retrieval_query thay reason](plan/CM4_SOURCE_ATTRIBUTION_RETRIEVAL_QUERY_20261204.md). Đổi cả field và prompt của survey search_needed trong cùng action/call; chưa triển khai. Profile/campaign bên dưới vẫn là contract reason+source đã chuẩn bị, không tự áp query mới vào sealed run.
+- [Bàn giao chuyển máy và phục hồi tài sản](../../CODEX_HANDOFF.md).
+- [Tiến độ theo mốc](PROGRESS.md), [kế hoạch](plan/README.md) và [thuật ngữ query case/candidate case](CASE_TERMINOLOGY.md).
+- Các mốc cloud-only cũ vẫn truy được qua Git history của trang này và các báo cáo được liên kết từ handoff. Khi cần nguyên trang trước chỉnh lý, dùng `git show 5813939:pipeline_v2/docs/CM4_CURRENT.md`.
+- Khi lần dependency, mở rộng tìm kiếm sang toàn bộ tracked source. Bao đóng import của train run có 200 file ở checkout đã kiểm, gồm cả `context_manager_v1`, `cm4_citation_probe`, `uncapped_probe` và `compatibility`.
+- Cập nhật trang này cùng đợt thay đổi run hoặc bước bàn giao, ghi thời điểm và bằng chứng mới. Runbook và monitoring giữ chi tiết quy trình vận hành.
 
-Gói pin-retry mới **READY_FOR_AG_PREFLIGHT**: [56 final local tests PASS và exact package proof](../reviews/cm4_provider_pins_20261203/REPORT.md). Lệnh hiện hành ở [runbook](CM4_AG_RUNBOOK.md); T1/T3 cùng bundle `8379ee69a56742d336c30b26`.
 
-Cập nhật03/12/2026. Fresh hợp nhất đã hoàn tất phần code/localgates; xem [kế hoạch/status](plan/CM4_CONSOLIDATION_20261203.md), [kết quả cuối và lệnh bàn giao](../reviews/cm4_completion_20261203/REPORT.md).
+## Kiểm chứng thay đổi tài liệu ngày 12/12/2026
 
-Một campaign chạy **T1matchedretrieval → đánh giá từng tầng → T3freshnative → đánh giá final**. [Runbook AG](CM4_AG_RUNBOOK.md) có một lệnh cho gói đãseal. Codex chưa chạy inference/deploy; quality metrics mới chỉ có sau AG.
-
-Fresh profile `cm4-consolidated-runtime-v2`: acceptedreason+lockedsource, rerank bằngsource, top10passages→gomcase. Survey mechanical_need_observe/multi_span/sentence, group3/windows2, model_controlled. Embedding46/522.720inputtokens; reranker24/149.684.224reservedtokens; controller1109/caps8500/1024 giữ.
-
-Oldfresh factories, nativevalidator và directworker chặn legacyv1. Canonicalruntime đã tách primitives;41oldsourcefiles archiveexact rồi xoá. Historical reports/paidbundles còn nguyên; old execution dùng exactsealedruntime, explicitrestore không tự cấp quyềnrun.
-
-T1 giữ survey gốc053591; T3 survey mới nên không dùng so sánh trực tiếp để quy chất lượng riêng cho dual. Five-pairduplicateaudit đã xong, không đổi gold/ID/runtime. Các bản status trước là lịch sử audit tại thời điểm đó.
-
-Paid continuation/SDKrepair trước đây: [AG_QUICK](../reviews/cm4_attempt_identity_20261202/AG_QUICK.md) chỉ cho sealedexecution/spec/baselinecũ; không dùng làm fresh command, không hotpatch profilemới. Remote owner/callstate chưa refresh trong lượt localcompletion; lệnh AG phải qua read-onlypreflight vàoncefences.
-
+- Từ README mở trang này và tìm đúng parent/child, query case, bàn giao receipt 171 và blocker mới. Các đường file liên kết đã kiểm tồn tại.
+- Bao đóng import train run và RUN source_pins cùng 200 file, có dependency trong context_manager_v1. Tìm kiếm toàn tracked source vẫn truy được các file này.
+- Lệnh status đã chạy local và đối chiếu trace/request ID tại điểm PAUSED. Output JSON được lọc tại máy từ 56.714 xuống 1.538 bytes trong phép đo cùng một serializer. Phần rút gọn phục vụ tra trạng thái, cần mở receipt/helper ledger gốc khi đối soát chi phí hay kết luận helper in-flight.
+- Trang hiện hành giảm từ 13.288 bytes trước chỉnh lý xuống khoảng 6 KB. Chưa đo token thực hoặc số lượt đọc của một phiên Codex/AG mới. Kết quả này đủ để dùng hướng dẫn và CLI có sẵn cho đợt đầu. AST, skill và công cụ tra receipt sẽ xét khi có tác vụ cụ thể còn phải dò thủ công.
