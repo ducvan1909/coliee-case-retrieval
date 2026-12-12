@@ -12,11 +12,17 @@ Tester độc lập chạy bộ local runtime 40/40 qua. Bộ kiểm train/evalu
 
 Quét retrieval thật PASS trong 548,5 giây, kiểm vector shards, sparse assets và lịch 415.693 passages. Bằng chứng local ở `cache/CM4_ASSET_PREFLIGHT_RESULT.json`, bind PLAN hash `d5833b38798ed0e4d417441d3d36fe9a0bac0829070fc142409820e0437fafb8`. Code được lưu tại commit `b428619`, đã push lên origin/main. Sau commit, source pins của run con vẫn khớp.
 
-## Phạm vi còn cần nghiệm thu
+## Hoàn tất kiểm phục hồi prepare và reopen cache
 
-Khả năng prepare tự tiếp tục sau mọi gián đoạn ghi chưa đạt. Payload/seal được ghi riêng và copied artifact ghi trực tiếp vào đích. Gián đoạn đúng lúc có thể để lại file thiếu seal hoặc copy dở. Lần chạy sau sẽ chặn theo checksum và giữ evidence. Cần giao dịch staging hoặc journal có fault-injection để bảo đảm hội tụ sau lỗi ghi. Run con hiện tại đã vượt bước import và rehearsal.
+Entry point offline `schema_prepare_transaction` bổ sung journal ý định và staged publication cho quá trình chuẩn bị. Fault-injection bao phủ payload trước seal, seal ghi dở, copy dở, import, rehearsal, fence ghi dở và hai lần ngắt liên tiếp khi target còn rỗng. Journal kiểm nguồn, đích và proof, giữ evidence ghi dở, chặn artifact khác đã seal hợp lệ, đường dẫn ngoài phạm vi và run con đã có event mới.
 
-Chưa diễn tập reopen sau khi tiêu thụ thêm wave cache trên run con. Kiểm binding và prefix đã qua review. AG cần giám sát mốc request 44 và cache reuse theo [hướng dẫn vận hành](CM4_AG_SCHEMA_CONTINUATION.md).
+Test hàm prepare gốc sử dụng SQLite Ledger thật, ngắt sau commit import và trước marker, rồi chạy lại để xác nhận prefix giữ đúng và không nhân đôi event. Các bước kiểm nguồn và tài nguyên trong fixture này được giả lập. Review độc lập đã kiểm staged evidence để tránh mất phần ghi dở khi ngắt đúng lúc lưu evidence.
+
+Test cache gọi reducer Engine để consume permit, lưu context và events bằng Ledger, rồi dựng lại HiddenCache và CacheRegistry. Permit consumed không còn ready, reconciliation ghi đúng một lần consume. Run con thật được kiểm mở lại riêng với prefix 171 events. Phần consume là fixture offline, run thật vẫn ở trước request 44. AG giám sát mốc này theo [hướng dẫn vận hành](CM4_AG_SCHEMA_CONTINUATION.md).
+
+Module chuẩn bị mới đứng ngoài closure runtime đã pin. Giao dịch ghi mới dùng journal phải được bắt đầu qua entry point này. Artifact hỏng của lần chuẩn bị cũ thiếu journal tiếp tục cần điều tra bằng evidence. Phạm vi kiểm chứng là các điểm fault-injection đã nêu, cùng quy tắc giữ dữ liệu của SQLite và atomic replace trên filesystem.
+
+Sau bổ sung, toàn bộ bộ local runtime chạy 53 tests PASS trong 213,523 giây, gồm 11 test giao dịch và 2 test cache/reopen mới.
 
 Gold train hiện thiếu. Các kiểm schema, offsets, provenance và workflow chưa đủ kết luận chất lượng ngữ nghĩa của kết quả tập 10. Giữ metrics null cho đến khi có gold đúng phiên bản hoặc review ngữ nghĩa được ghi nhận. Retrieval policy hiện hành là retrieval_query_plus_attributed_source_v3.
 

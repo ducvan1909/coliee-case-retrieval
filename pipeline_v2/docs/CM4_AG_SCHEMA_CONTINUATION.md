@@ -2,6 +2,16 @@
 
 Run nguồn là `selected10-fresh-20261211`. Query case `024310.txt` có 43 requests, 42 actions và receipt cuối từ chối action. Chín query case còn lại chưa bắt đầu. Dùng hướng dẫn này sau khi Codex xác nhận nghiệm thu run con `selected10-schemafix-20261211`.
 
+## Chuẩn bị có journal
+
+Codex dùng entry point offline sau khi cần chuẩn bị hoặc tiếp tục một giao dịch chuẩn bị bị gián đoạn. Lệnh ghi journal ý định trước khi xuất artifact, giữ bytes ghi dở làm evidence và kiểm nguồn trước khi hoàn tất phần ghi thiếu. Chạy một tiến trình chuẩn bị độc lập. Thư mục journal ở `cache/cm4-prepare-transactions/<name>/`. Run con hiện tại đã chuẩn bị xong.
+
+```powershell
+.\.venv\Scripts\python.exe -B -m pipeline_v2.experiments.cm4_local_runtime.schema_prepare_transaction --source-run selected10-fresh-20261211 --name selected10-schemafix-20261211
+```
+
+Journal chỉ phục hồi nội dung đã được ghi nhận hoặc copy có hash nguồn đã xác minh. Artifact hỏng thiếu journal sẽ cần Codex điều tra. Nếu run con đã có request mới, entry point chuẩn bị sẽ dừng trước replay. AG dùng lệnh resume bên dưới cho run đã nghiệm thu.
+
 ## Kiểm trước khi chạy
 
 Từ checkout `E:\Git\coliee-case-retrieval`, kiểm run con theo lệnh dưới. Yêu cầu có SCHEMA_IMPORTED và SCHEMA_REHEARSAL đã seal, rehearsal PASS_OFFLINE_READY, 43 requests, 42 actions, 12 helper receipts đã settle, drift rỗng và artifact_errors rỗng. SCHEMA_CONTINUATION_TARGET ở run nguồn phải trỏ đến đúng run con. Đối chiếu PLAN, PREFLIGHT, provider credentials tại máy AG và Qdrant theo [runbook](CM4_AG_RUNBOOK.md). Nếu thiếu điều kiện, giữ artifact và báo Codex.
