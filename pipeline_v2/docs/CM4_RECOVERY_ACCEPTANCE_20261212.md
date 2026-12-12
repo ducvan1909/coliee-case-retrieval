@@ -24,6 +24,8 @@ Module chuẩn bị mới đứng ngoài closure runtime đã pin. Giao dịch g
 
 Sau bổ sung, toàn bộ bộ local runtime chạy 53 tests PASS trong 213,523 giây, gồm 11 test giao dịch và 2 test cache/reopen mới.
 
+Review độc lập chạy lại 13/13 test mới PASS. Entry point có journal đã chạy trên run con thật với socket connections bị chặn, exit 0, PREPARED_SCHEMA_CONTINUATION, giữ 43 requests và 42 actions, 0 controller/Modal calls. Sau kiểm, RUN hash vẫn là `561c1c80829310bd36e4a99c512e2129ea873224b7bbd60f4e59cea66fc79bf5`, ledger 171 events và drift rỗng. Phần hoàn tất được push ở commit `1f36165`.
+
 Gold train hiện thiếu. Các kiểm schema, offsets, provenance và workflow chưa đủ kết luận chất lượng ngữ nghĩa của kết quả tập 10. Giữ metrics null cho đến khi có gold đúng phiên bản hoặc review ngữ nghĩa được ghi nhận. Retrieval policy hiện hành là retrieval_query_plus_attributed_source_v3.
 
 Các file runtime đã nằm trong pins của run con. Đợt sửa runtime tiếp theo cần continuation đã review, bảo toàn lịch sử và cost theo [kế hoạch](plan/CM4_RECOVERY_FIX_PLAN_20261211.md).
