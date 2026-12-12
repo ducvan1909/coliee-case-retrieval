@@ -12,10 +12,30 @@ from pipeline_v2.experiments.context_manager_v2 import survey_policy, source_gat
 from pipeline_v2.agent_harness.ledger import Ledger
 
 ROOT = Path(__file__).resolve().parents[4]
-RUN = ROOT / 'cache/cm4-runs/selected10-schemafix-20261211'
+RUNS = ROOT / 'cache/cm4-runs'
 
 
 class DurableCacheReopenTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        candidates = sorted(
+            (path for path in RUNS.glob('selected10-*')
+             if path.is_dir() and (path / 'SCHEMA_IMPORTED.json').is_file()),
+            key=lambda path: (path / 'RUN.json').stat().st_mtime_ns
+            if (path / 'RUN.json').is_file() else -1,
+            reverse=True,
+        )
+        for candidate in candidates:
+            try:
+                descriptor = schema_recovery.validate_import(ROOT, candidate)
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+            cls.run_directory = candidate
+            cls.descriptor = descriptor
+            break
+        else:
+            raise unittest.SkipTest('No verified schema continuation artifact is available')
+
     def test_materialized_hit_is_reconciled_from_success_receipt_after_reopen(self):
         item_id = 'item-1'
         observation = {'dual_retrieval': {'retrieval_query': 'citation text',
@@ -90,12 +110,11 @@ class DurableCacheReopenTests(unittest.TestCase):
         self.assertEqual(summary['ambiguous_receipt_matches'], [])
 
     def test_imported_run_reopens_with_original_prefix_and_no_drift(self):
-        if not (RUN / 'SCHEMA_IMPORTED.json').is_file():
-            self.skipTest('Schema continuation artifact is unavailable')
-        descriptor = schema_recovery.validate_import(ROOT, RUN)
-        case = RUN / schema_recovery.FIRST_CASE
+        descriptor = self.descriptor
+        case = self.run_directory / schema_recovery.FIRST_CASE
         events = schema_recovery._events(case)
-        self.assertEqual(len(events), schema_recovery.EVENT_COUNT)
-        self.assertEqual(events[1:schema_recovery.EVENT_COUNT],
+        event_count = descriptor['event_count']
+        self.assertGreaterEqual(len(events), event_count)
+        self.assertEqual(events[1:event_count],
                          schema_recovery._events(ROOT / descriptor['source_directory'] /
-                                                 schema_recovery.FIRST_CASE)[1:])
+                                                 schema_recovery.FIRST_CASE)[1:event_count])

@@ -40,6 +40,22 @@ ALLOWED_CHANGED = frozenset({
 ADDED_DEPENDENCIES = {'pipeline_v2/m0.py': '4a4cee6aee84f7d961b5dd46492e850abf95f9dd27da89acb487aec5806a6ef4'}
 
 
+RELEASE_INCIDENT = {
+    'source_run_sha256': '561c1c80829310bd36e4a99c512e2129ea873224b7bbd60f4e59cea66fc79bf5',
+    'source_events_sha256': '7d3aa8d887bdaabc801f43c1fed4a28f976fdb54105e10d36d2850dd466a8d7a',
+    'rejected_request': '5332b56970e1214d95f5de229b37f5ceaccb126eb4d770f87522b437a6c845dc',
+    'event_count': 293, 'requests': 74, 'actions': 72,
+}
+
+
+def incident(descriptor=None):
+    descriptor = descriptor or {}
+    if descriptor.get('source_run_sha256') == RELEASE_INCIDENT['source_run_sha256']:
+        return RELEASE_INCIDENT
+    return {'source_run_sha256': SOURCE_RUN_SHA256, 'source_events_sha256': SOURCE_EVENTS_SHA256,
+            'rejected_request': REJECTED_REQUEST, 'event_count': EVENT_COUNT, 'requests': 43, 'actions': 42}
+
+
 def _contained(directory, name):
     directory = Path(directory).resolve()
     path = (directory / name).resolve()
@@ -52,28 +68,29 @@ def _events(case):
     return Ledger(Path(case) / 'work/native/session').read()
 
 
-def _settled(events):
-    if (len(events) != EVENT_COUNT or fingerprint(events) != SOURCE_EVENTS_SHA256
-            or [event['seq'] for event in events] != list(range(1, EVENT_COUNT + 1))):
+def _settled(events, reviewed=None):
+    reviewed = incident(reviewed)
+    if (len(events) != reviewed['event_count'] or fingerprint(events) != reviewed['source_events_sha256']
+            or [event['seq'] for event in events] != list(range(1, reviewed['event_count'] + 1))):
         raise ValueError('Source is not the exact reviewed schema incident ledger')
     state = RunState(events)
     if (state.in_flight or state.pending_action or state.active_action or state.final
-            or state.usage()['requests'] != 43 or state.actions != 42
-            or not continuation_allowed(state, {'version': VERSION, 'rejected_request': REJECTED_REQUEST,
-                                                 'source_events_sha256': SOURCE_EVENTS_SHA256})):
+            or state.usage()['requests'] != reviewed['requests'] or state.actions != reviewed['actions']
+            or not continuation_allowed(state, {'version': VERSION, **reviewed})):
         raise ValueError('Schema recovery requires the reviewed settled malformed receipt')
     return state
 
 
 def continuation_allowed(state, descriptor):
+    reviewed = incident(descriptor)
     receipt = state.last_receipt or {}
     return bool(descriptor.get('version') == VERSION
-                and descriptor.get('rejected_request') == REJECTED_REQUEST
-                and descriptor.get('source_events_sha256') == SOURCE_EVENTS_SHA256
-                and len(state.requests) == 43 and state.actions == 42
+                and descriptor.get('rejected_request') == reviewed['rejected_request']
+                and descriptor.get('source_events_sha256') == reviewed['source_events_sha256']
+                and len(state.requests) == reviewed['requests'] and state.actions == reviewed['actions']
                 and not state.in_flight and not state.pending_action and not state.active_action
-                and not state.final and receipt.get('seq') == EVENT_COUNT
-                and receipt.get('request_id') == REJECTED_REQUEST
+                and not state.final and receipt.get('seq') == reviewed['event_count']
+                and receipt.get('request_id') == reviewed['rejected_request']
                 and receipt.get('status') == 'malformed'
                 and receipt.get('schema_validation') == 'rejected'
                 and receipt.get('error') == 'response_rejected:ValidationError'
@@ -134,12 +151,14 @@ def _assert_inventory(directory, inventory):
             raise ValueError('Recovery source artifact drift ' + name)
 
 
-def _schema_proof(case, events):
-    admission = next(event for event in events if event.get('request_id') == REJECTED_REQUEST
+def _schema_proof(case, events, reviewed=None):
+    reviewed = incident(reviewed)
+    rejected_request = reviewed['rejected_request']
+    admission = next(event for event in events if event.get('request_id') == rejected_request
                      and event['kind'] == 'request_admitted')
     manifest_path = _contained(case / 'work/native/session', admission['cm_manifest_path'])
     manifest = json.loads(manifest_path.read_bytes())
-    folder = case / 'work/native/openrouter_requests' / REJECTED_REQUEST
+    folder = case / 'work/native/openrouter_requests' / rejected_request
     attempt = json.loads((folder / 'attempt.json').read_bytes())
     response = json.loads((folder / 'response.json').read_bytes())
     body = json.loads(response['body'])
@@ -147,24 +166,37 @@ def _schema_proof(case, events):
     action = json.loads(text)
     schema = manifest['schema']
     if (fingerprint(manifest) != admission['cm_manifest_sha256']
-            or manifest['request_id'] != REJECTED_REQUEST
+            or manifest['request_id'] != rejected_request
             or manifest['payload_sha256'] != sha256(admission['payload'].encode()).hexdigest()
             or attempt['schema_sha256'] != fingerprint(schema)
             or attempt['body']['response_format']['json_schema']['schema'] != schema
             or response['status_code'] != 200 or text != events[-1]['raw_model_reply']
-            or action.get('action') != 'read_case_passages'
-            or action.get('args', {}).get('release_requests') != []):
+            ):
         raise ValueError('Rejected raw/admission/schema binding differs')
-    fixed = deepcopy(action)
-    fixed['args'].pop('release_requests')
-    branch = next(item for item in schema['anyOf']
-                  if item['properties']['action']['const'] == 'read_case_passages')
-    leaves = branch['properties']['args']['anyOf']
-    if (Draft202012Validator(schema).is_valid(action)
-            or not Draft202012Validator(schema).is_valid(fixed)
-            or not any(Draft202012Validator(leaf).is_valid(action['args']) for leaf in leaves)):
-        raise ValueError('Source rejection is not the reviewed same-object stale release schema defect')
-    return {'request_id': REJECTED_REQUEST, 'manifest_sha256': fingerprint(manifest),
+    if reviewed == RELEASE_INCIDENT:
+        reason = action.get('args', {}).get('reason')
+        branch = next(item for item in schema['anyOf']
+                      if item['properties']['action']['const'] == 'release_requested_evidence')
+        if (action.get('action') != 'release_requested_evidence'
+                or not Draft202012Validator(schema).is_valid(action)
+                or not isinstance(reason, str) or len(reason) != 160
+                or reason == reason.strip() or not 4 <= len(reason.strip()) <= 160
+                or action['args'].get('request_key') not in
+                   branch['properties']['args']['properties']['request_key']['enum']):
+            raise ValueError('Source is not the reviewed whitespace rejection')
+    else:
+        if action.get('action') != 'read_case_passages' or action['args'].get('release_requests') != []:
+            raise ValueError('Source is not the reviewed inline release rejection')
+        fixed = deepcopy(action)
+        fixed['args'].pop('release_requests')
+        branch = next(item for item in schema['anyOf']
+                      if item['properties']['action']['const'] == 'read_case_passages')
+        leaves = branch['properties']['args']['anyOf']
+        if (Draft202012Validator(schema).is_valid(action)
+                or not Draft202012Validator(schema).is_valid(fixed)
+                or not any(Draft202012Validator(leaf).is_valid(action['args']) for leaf in leaves)):
+            raise ValueError('Source rejection is not the reviewed same-object stale release schema defect')
+    return {'request_id': rejected_request, 'manifest_sha256': fingerprint(manifest),
             'raw_reply_sha256': sha256(text.encode()).hexdigest(),
             'schema_sha256': fingerprint(schema)}
 
@@ -172,16 +204,19 @@ def _schema_proof(case, events):
 def inspect_source(root, directory):
     root = Path(root).resolve()
     directory = train_run.run_path(root, directory)
-    if storage.digest(directory / 'RUN.json') != SOURCE_RUN_SHA256:
+    reviewed = incident({'source_run_sha256': storage.digest(directory / 'RUN.json')})
+    if storage.digest(directory / 'RUN.json') != reviewed['source_run_sha256']:
         raise ValueError('Recovery is restricted to the reviewed original named run')
     manifest = train_run.read_run(directory)
     if manifest['root'] != str(root) or manifest['cases'][0]['run_relative'] != FIRST_CASE:
         raise ValueError('Source named run location or first query case differs')
     case = directory / FIRST_CASE
     events = _events(case)
-    state = _settled(events)
+    state = _settled(events, reviewed)
     case_plan = storage.read(case / 'PLAN.json')
-    _schema_proof(case, events)
+    if manifest.get('schema_recovery'):
+        validate_import(root, directory, manifest, check_current_code=False)
+    _schema_proof(case, events, reviewed)
     for row in manifest['cases'][1:]:
         path = directory / row['run_relative']
         if path.exists() and any(path.iterdir()):
@@ -221,49 +256,55 @@ def inspect_source(root, directory):
                  FIRST_CASE + '/PREFLIGHT.json', FIRST_CASE + '/PREFLIGHT.json.sha256',
                  FIRST_CASE + '/work/native/session/events.sqlite3'):
         source_files[name] = storage.digest(directory / name)
-    proof = {'source_directory': str(directory), 'source_run_sha256': SOURCE_RUN_SHA256,
-             'source_events_sha256': SOURCE_EVENTS_SHA256, 'event_count': EVENT_COUNT,
-             'rejected_request': REJECTED_REQUEST, 'usage': state.usage(),
+    proof = {'source_directory': str(directory), 'source_run_sha256': reviewed['source_run_sha256'],
+             'source_events_sha256': reviewed['source_events_sha256'], 'event_count': reviewed['event_count'],
+             'rejected_request': reviewed['rejected_request'], 'usage': state.usage(),
              'source_files': source_files, 'copied_files': copied,
              'append_sizes': {name: (case / name).stat().st_size for name in copied
                               if name in ('work/checkpoints.jsonl', 'work/native/trace.jsonl')},
              'helper_bindings': bindings, 'original_case_code': case_plan['manifest']['code'],
-             'schema_proof': _schema_proof(case, events),
+             'schema_proof': _schema_proof(case, events, reviewed),
              'reviewed_code': {name: storage.digest(root / name) for name in sorted(ALLOWED_CHANGED)
                                if (root / name).is_file()}}
     return manifest, events, proof
 
 
-def validate_import(root, directory, manifest=None, *, require_fence=True):
+def validate_import(root, directory, manifest=None, *, require_fence=True, check_current_code=True):
     root = Path(root).resolve()
     directory = train_run.run_path(root, directory)
     manifest = manifest or train_run.read_run(directory)
     descriptor = manifest.get('schema_recovery')
+    reviewed = incident(descriptor)
+    event_count = reviewed['event_count']
     if (not isinstance(descriptor, dict) or descriptor.get('version') != VERSION
             or descriptor.get('target_directory') != str(directory)
-            or descriptor.get('source_run_sha256') != SOURCE_RUN_SHA256
-            or descriptor.get('source_events_sha256') != SOURCE_EVENTS_SHA256):
+            or descriptor.get('source_run_sha256') != reviewed['source_run_sha256']
+            or descriptor.get('source_events_sha256') != reviewed['source_events_sha256']):
         raise ValueError('Named schema recovery descriptor differs')
     source = train_run.run_path(root, descriptor['source_directory'])
-    _assert_inventory(root, descriptor['reviewed_code'])
+    if check_current_code:
+        _assert_inventory(root, descriptor['reviewed_code'])
     _assert_inventory(source, descriptor['source_files'])
+    source_manifest = train_run.read_run(source)
+    if source_manifest.get('schema_recovery'):
+        validate_import(root, source, source_manifest, check_current_code=False)
     if require_fence:
         fence = storage.read(source / FENCE)
         if fence != {'version': VERSION, 'target_directory': str(directory),
                      'descriptor_sha256': fingerprint(descriptor)}:
             raise ValueError('Source is not once-bound to this recovery child')
     parent_events = _events(source / FIRST_CASE)
-    _settled(parent_events)
+    _settled(parent_events, reviewed)
     child_case = directory / FIRST_CASE
     events = _events(child_case)
     marker = storage.read(directory / 'SCHEMA_IMPORTED.json')
-    if (len(events) < EVENT_COUNT or events[1:EVENT_COUNT] != parent_events[1:]
+    if (len(events) < event_count or events[1:event_count] != parent_events[1:]
             or marker != {'version': VERSION, 'descriptor_sha256': fingerprint(descriptor),
                           'header_sha256': fingerprint(events[0]),
-                          'prefix_sha256': fingerprint(events[:EVENT_COUNT])}):
+                          'prefix_sha256': fingerprint(events[:event_count])}):
         raise ValueError('Recovery inherited native ledger prefix differs')
     _compatible_header(parent_events[0], events[0])
-    if RunState(events[:EVENT_COUNT]).usage() != descriptor['usage']:
+    if RunState(events[:event_count]).usage() != descriptor['usage']:
         raise ValueError('Inherited native usage differs')
     for name, expected in descriptor['copied_files'].items():
         path = _contained(child_case, name)
@@ -308,6 +349,8 @@ def prepare(root, parent_run, name):
         raise ValueError('Recovery requires a new named run')
     with runner.writer_lock(source), runner.writer_lock(source / FIRST_CASE), windows_io.extended_path_io():
         parent, events, proof = inspect_source(root, source)
+        reviewed = incident(proof)
+        event_count = reviewed['event_count']
         descriptor = {'version': VERSION, 'target_directory': str(target), **proof}
         if not target.exists():
             child = train_run.create_run(root, name, parent['selection'], config=parent['config_path'],
@@ -348,7 +391,7 @@ def prepare(root, parent_run, name):
                     if not current:
                         raise ValueError('Recovery child native header is missing')
                     _compatible_header(events[0], current[0])
-                    if len(current) > EVENT_COUNT or current[1:] != events[1:len(current)]:
+                    if len(current) > event_count or current[1:] != events[1:len(current)]:
                         raise ValueError('Recovery child has effects beyond the approved imported prefix')
                     source_db = source / FIRST_CASE / 'work/native/session/events.sqlite3'
                     with sqlite3.connect(source_db.resolve().as_uri() + '?mode=ro', uri=True) as reader:
@@ -364,7 +407,7 @@ def prepare(root, parent_run, name):
                 with runner.runtime(root, case, case_plan, recovery_rehearsal=True) as (engine, transport, cache, checkpoint):
                     before = engine.state().usage()
                     preview = engine.prepare(admit=False)
-                    expected_request = fingerprint([engine.harness.identity.run_id, 'request', 44])
+                    expected_request = fingerprint([engine.harness.identity.run_id, 'request', reviewed['requests'] + 1])
                     if (preview.get('status') != 'ready' or engine.state().usage() != before
                             or preview.get('manifest', {}).get('request_id') != expected_request):
                         raise ValueError('Recovered native next request is not a clean non-admitting preview')
@@ -378,7 +421,7 @@ def prepare(root, parent_run, name):
                                              'descriptor_sha256': fingerprint(descriptor)})
                 validate_import(root, target, child)
     return {'status': 'PREPARED_SCHEMA_CONTINUATION', 'run': str(target),
-            'inherited_requests': 43, 'inherited_actions': 42, 'provider_calls': 0, 'modal_calls': 0}
+            'inherited_requests': reviewed['requests'], 'inherited_actions': reviewed['actions'], 'provider_calls': 0, 'modal_calls': 0}
 
 
 def main(argv=None):

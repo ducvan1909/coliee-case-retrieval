@@ -52,7 +52,13 @@ class PreparationJournal:
         path = self._path(path)
         prior = self.db.execute('SELECT kind,raw FROM writes WHERE path=?', (str(path),)).fetchone()
         if prior and prior != (kind, raw):
-            raise ValueError('Preparation intent changed ' + str(path))
+            if prior == ('sealed', raw) and kind == 'copy':
+                return path
+            if prior == ('copy', raw) and kind == 'sealed':
+                with self.db:
+                    self.db.execute('UPDATE writes SET kind=? WHERE path=?', (kind, str(path)))
+            else:
+                raise ValueError('Preparation intent changed ' + str(path))
         if not prior:
             with self.db:
                 self.db.execute('INSERT INTO writes VALUES (?,?,?)', (str(path), kind, raw))
@@ -172,7 +178,7 @@ def prepare(root, parent_run, name):
                             if saved.get('schema_recovery') != descriptor:
                                 raise ValueError('Existing target has a different recovery proof')
                             events = schema_recovery._events(target / schema_recovery.FIRST_CASE)
-                            if (len(events) > schema_recovery.EVENT_COUNT
+                            if (len(events) > schema_recovery.incident(descriptor)['event_count']
                                     or events[1:] != source_events[1:len(events)]):
                                 raise ValueError('Prepared target has new or conflicting native effects')
                         elif any(path.name != 'local-writer.sqlite3' for path in target.iterdir()):

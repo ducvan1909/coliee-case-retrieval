@@ -5,12 +5,10 @@ overlay scopes:
 - Strips conflicting `pattern` keywords from string schemas that already carry
   `minLength`/`maxLength` bounds (rejected by Chutes XGrammar with HTTP 200 +
   error 400).
-- Enforces the corresponding content checks on the host in `check_reason`.
+- Checks bounded, explicit reason content on the host, allowing edge whitespace.
 - Detects confirmed upstream invalid-request receipts so the runtime pauses
   nonterminally across restarts instead of terminalizing.
 """
-import re
-
 from jsonschema.exceptions import ValidationError
 from pipeline_v2.agent_harness.contracts import WorkflowPaused
 
@@ -43,7 +41,7 @@ def check_reason(action, *, unresolved=False, passage_mode=False):
     if action.get('action') == 'release_requested_evidence':
         reason = args.get('reason')
         if (not isinstance(reason, str) or not 4 <= len(reason) <= 160
-                or re.fullmatch(r'\S[\s\S]{2,}\S', reason) is None):
+                or len(reason.strip()) < 4):
             raise ValidationError('Evidence release requires a bounded explicit reason')
     if action.get('action') == 'conclude_search_query' and unresolved:
         reason = args.get('reason' if passage_mode else 'unresolved_reason')

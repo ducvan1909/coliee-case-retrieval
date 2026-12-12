@@ -2,7 +2,7 @@
 
 ## Điểm dừng hiện hành của selected10
 
-Sau phục hồi vector, `selected10-fresh-20261211` đã tới request 43 và dừng do schema tại receipt 171. Hướng dẫn resume ngay sau khôi phục shard bên dưới thuộc mốc trước đó. Dùng [bàn giao continuation sau receipt 171](pipeline_v2/docs/CM4_AG_SCHEMA_CONTINUATION.md) và kiểm bằng chứng nghiệm thu tại run con trước khi chạy AG.
+Sau continuation đầu, `selected10-schemafix-20261211` đã tới request 74 và dừng tại receipt 293 vì host từ chối khoảng trắng cuối reason. Dùng [bàn giao continuation sau request 74](pipeline_v2/docs/CM4_AG_RELEASE_CONTINUATION.md) sau khi Codex xác nhận run con `selected10-releasefix-20261212` có rehearsal PASS. Các lệnh phục hồi shard và receipt 171 bên dưới thuộc các điểm dừng trước.
 
 ## Khôi phục vector shard và resume run selected10 — 11/12/2026
 

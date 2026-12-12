@@ -17,6 +17,20 @@ REAL_EVENTS = transaction.schema_recovery._events
 
 
 class PreparationRetryTests(unittest.TestCase):
+    def test_copy_intent_can_be_sealed_only_with_identical_bytes(self):
+        directory = self.root / 'journal-copy'
+        directory.mkdir()
+        journal = transaction.PreparationJournal(directory, self.source, self.target, self.descriptor)
+        self.addCleanup(journal.close)
+        path = self.target / 'allowance.json'
+        value = {'max_requests': None}
+        journal.remember(path, storage.encode(value), 'copy')
+        journal.write(path, value)
+        self.assertEqual(storage.read(path), value)
+        journal.remember(path, storage.encode(value), 'copy')
+        with self.assertRaisesRegex(ValueError, 'intent changed'):
+            journal.write(path, {'max_requests': 10})
+
     def setUp(self):
         self.temporary = TemporaryDirectory(dir='cache')
         self.addCleanup(self.temporary.cleanup)
@@ -157,6 +171,41 @@ class PreparationRetryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'new or conflicting native effects'):
                 self.invoke()
         self.assertEqual(copied.read_bytes(), b'new work after continuation started')
+
+    def test_existing_target_guard_uses_release_incident_event_count(self):
+        release = transaction.schema_recovery.RELEASE_INCIDENT
+        proof = {
+            'source_run_sha256': release['source_run_sha256'],
+            'source_events_sha256': release['source_events_sha256'],
+            'rejected_request': release['rejected_request'],
+            'event_count': release['event_count'], 'requests': release['requests'],
+            'actions': release['actions'], 'usage': {}, 'source_files': {},
+            'copied_files': {},
+        }
+        source_events = [{'seq': index} for index in range(1, 301)]
+        for count in (200, 294):
+            with self.subTest(existing_events=count):
+                name = f'release-child-{count}'
+                target = self.root / 'cache/cm4-runs' / name
+                target.mkdir(parents=True)
+                descriptor = {'version': transaction.schema_recovery.VERSION,
+                              'target_directory': str(target), **proof}
+                storage.write(target / 'RUN.json', {'schema_recovery': descriptor})
+                with ExitStack() as stack:
+                    stack.enter_context(patch.object(transaction.schema_recovery, 'inspect_source',
+                                                     return_value=({}, source_events, proof)))
+                    stack.enter_context(patch.object(transaction.schema_recovery, '_events',
+                                                     return_value=source_events[:count]))
+                    stack.enter_context(patch.object(transaction.train_run, 'read_run',
+                                                     side_effect=lambda path, **kwargs: storage.read(path / 'RUN.json')))
+                    stack.enter_context(patch.object(transaction.schema_recovery, 'prepare',
+                                                     return_value={'status': 'prepared'}))
+                    if count <= release['event_count']:
+                        self.assertEqual(transaction.prepare(self.root, 'parent', name),
+                                         {'status': 'prepared'})
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'new or conflicting native effects'):
+                            transaction.prepare(self.root, 'parent', name)
 
     def test_adapter_rejects_external_path_and_changed_sealed_value(self):
         directory = self.root / 'journal'
