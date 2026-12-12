@@ -117,12 +117,12 @@ class OpenRouterQwenTransport(ModalQwenTransport):
         ) / Decimal(1000000)
         previous = Decimal(0)
         for path in self.directory.glob('*/attempt.json'):
-            attempt = json.loads(path.read_text())
+            attempt = json.loads(path.read_text(encoding='utf-8'))
             amount = Decimal(attempt['reserved_cost_usd'])
             saved = path.parent / 'response.json'
             if saved.is_file():
                 try:
-                    response_data = json.loads(json.loads(saved.read_text())['body'])
+                    response_data = json.loads(json.loads(saved.read_text(encoding='utf-8'))['body'])
                     usage = response_data['usage']
                     counts = (usage['prompt_tokens'], usage['completion_tokens'])
                     if all(type(n) is int and n >= 0 for n in counts):
@@ -249,7 +249,7 @@ class OpenRouterQwenTransport(ModalQwenTransport):
             raise OpenRouterTransportError('openrouter_http_error', **telemetry)
         if (
             data.get('model') != self.api['model']
-            or str(data.get('provider', '')).lower() != 'chutes'
+            or str(data.get('provider', '')).lower() != self.api['provider'].lower()
             or not isinstance(data.get('id'), str)
             or not data['id'].strip()
         ):
@@ -293,7 +293,7 @@ class OpenRouterQwenTransport(ModalQwenTransport):
     def recover_reply(self, payload, request_id, schema, spec):
         prompt, _ = self.verify_frozen_request(payload, schema, spec)
         folder = self.directory / request_id
-        attempt = json.loads((folder / 'attempt.json').read_text())
+        attempt = json.loads((folder / 'attempt.json').read_text(encoding='utf-8'))
         body = self._request_body(prompt, schema, spec['output_token_cap'])
         if (
             attempt.get('version') != 'openrouter-attempt-v1'
@@ -315,12 +315,12 @@ class OpenRouterQwenTransport(ModalQwenTransport):
             'recovered_without_post': True,
         }
         self.receipts.append(receipt)
-        return self._reply(json.loads((folder / 'response.json').read_text()), receipt, spec['output_token_cap'])
+        return self._reply(json.loads((folder / 'response.json').read_text(encoding='utf-8')), receipt, spec['output_token_cap'])
 
     def cost_summary(self):
         rows = []
         for path in sorted(self.directory.glob('*/attempt.json')):
-            attempt = json.loads(path.read_text())
+            attempt = json.loads(path.read_text(encoding='utf-8'))
             row = {
                 'request_id': attempt['request_id'],
                 'reserved_cost_usd': attempt['reserved_cost_usd'],
@@ -330,7 +330,7 @@ class OpenRouterQwenTransport(ModalQwenTransport):
             }
             saved = path.parent / 'response.json'
             if saved.is_file():
-                raw = json.loads(saved.read_text())
+                raw = json.loads(saved.read_text(encoding='utf-8'))
                 row['response_received'] = True
                 row['http_elapsed_ms'] = raw['http_elapsed_ms']
                 row['http_status'] = raw['status_code']

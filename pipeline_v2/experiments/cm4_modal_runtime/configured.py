@@ -248,12 +248,6 @@ def main(argv=None):
 
 
 def validate_spec(spec, manifest, root, workdir, *, allow_execution=False):
-    if spec.get('version') == 'cm4-configured-budget-successor-v1':
-        from .budget_successor import validate_spec as validate_successor
-        return validate_successor(spec, manifest, root, workdir, allow_execution=allow_execution)
-    if spec.get('version') == 'cm4-configured-transition-successor-v1':
-        from .query_transition_successor import validate_spec as validate_transition_successor
-        return validate_transition_successor(spec, manifest, root, workdir, allow_execution=allow_execution)
     if spec.get('version') not in SUPPORTED_VERSIONS:
         raise ValueError('Unknown configured spec version')
     if allow_execution and spec.get('allow_provider_execution') is not True:

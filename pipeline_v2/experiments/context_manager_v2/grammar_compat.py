@@ -38,7 +38,7 @@ def compatible_schema(value, field=None):
     return result
 
 
-def check_reason(action, *, unresolved=False):
+def check_reason(action, *, unresolved=False, passage_mode=False):
     args = action.get('args', {})
     if action.get('action') == 'release_requested_evidence':
         reason = args.get('reason')
@@ -46,7 +46,7 @@ def check_reason(action, *, unresolved=False):
                 or re.fullmatch(r'\S[\s\S]{2,}\S', reason) is None):
             raise ValidationError('Evidence release requires a bounded explicit reason')
     if action.get('action') == 'conclude_search_query' and unresolved:
-        reason = args.get('unresolved_reason')
+        reason = args.get('reason' if passage_mode else 'unresolved_reason')
         if not isinstance(reason, str) or not reason.strip():
             raise ValidationError('Unresolved query requires a disposition reason')
 

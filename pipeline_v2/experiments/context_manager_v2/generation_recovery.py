@@ -170,9 +170,19 @@ def pending(engine, context, events=None, *, span=None):
     # 1. Review phase: candidate / query / workflow review length recovery
     rwork = review_work(engine, context, rows)
     if rwork is not None:
-        for event in reversed(rows):
+        successes = []
+        for index in range(len(rows) - 1, -1, -1):
+            event = rows[index]
+            if event.get("kind") == "action_result" and event.get("status") == "success":
+                successes.append(index)
             marker = event.get('cm_generation_recovery') if event.get('kind') == 'request_result' else None
             if marker and marker.get('version') == REVIEW_VERSION and marker.get('work') == rwork:
+                for boundary in reversed(successes):
+                    prior = rows[:boundary]
+                    before = next((row['cm_context'] for row in reversed(prior)
+                                   if 'cm_context' in row), None)
+                    if before and review_work(engine, before, prior) == rwork:
+                        return None
                 return deepcopy(marker)
         return None
     # 2. Survey phase: shared paragraph allowance across trusted generation + repeated-context failures

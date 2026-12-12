@@ -3413,16 +3413,20 @@ class Engine:
             require(state.final is None, 'Run already terminal')
             from pipeline_v2.agent_harness.contracts import WorkflowPaused
             from . import action_contract, grammar_compat, generation_recovery
-            if getattr(self, 'action_contract_enabled', False) and action_contract.rejected_model_schema(state.last_receipt):
+            continuation_authorization = getattr(self, '_continuation_authorization', None)
+            reviewed_continuation = (callable(continuation_authorization)
+                                     and continuation_authorization(state))
+            if (getattr(self, 'action_contract_enabled', False)
+                    and action_contract.rejected_model_schema(state.last_receipt)
+                    and not reviewed_continuation):
                 raise WorkflowPaused('PAUSED', 'action_contract:schema_rejected')
             if getattr(self, 'grammar_compat_enabled', False) and grammar_compat.invalid_request_receipt(state.last_receipt):
                 raise WorkflowPaused('PAUSED', 'grammar_compat:upstream_invalid_request')
             recovery = (state.last_receipt or {}).get('cm_batch_length_recovery')
             generation_receipt = (state.last_receipt or {}).get('cm_generation_recovery')
-            continuation_authorization = getattr(self, '_continuation_authorization', None)
             require(not state.last_receipt or state.last_receipt['status'] == 'success'
                     or state.last_receipt.get('cm_tool_repair', {}).get('retry_allowed') or recovery or generation_receipt
-                    or (callable(continuation_authorization) and continuation_authorization(state)),
+                    or reviewed_continuation,
                     'Prior error/unknown receipt blocks a new request; no resend')
             if state.in_flight or state.active_action:
                 self.harness._recover(db, state)
@@ -3813,6 +3817,7 @@ class Engine:
                     active_q = query_review.active(self._events(db), manifest['context'])
                     grammar_compat.check_reason(
                         action,
+                        passage_mode=passage_review.enabled(active_q),
                         unresolved=bool(active_q is not None and query_review.unresolved_candidates(active_q, state)),
                     )
                 if getattr(getattr(self,'input_policy',None),'compact_v2',False):

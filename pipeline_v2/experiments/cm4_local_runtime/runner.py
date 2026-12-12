@@ -65,6 +65,8 @@ def qdrant_preflight(plan):
     """Read-only GET/count/schema checks. Never create, restore or upsert a collection."""
     from pipeline_v2.deployments.modal_cm4_runtime.qdrant_service import verify_snapshot_database
     verify_snapshot_database(plan['manifest'], resources=resources(plan))
+    from .retrieval_preflight import verify_assets
+    verify_assets(Path(plan['root']), plan['manifest']['retrieval'])
 
 
 class NoDirectRerank:
@@ -256,7 +258,7 @@ def durable_api_transport(root, directory, plan, checkpoint, *, max_upstream_ret
                 attempt_path = folder / 'attempt.json'
                 if not attempt_path.is_file():
                     raise OpenRouterTransportError('openrouter_recovery_binding_mismatch', unknown=True)
-                attempt = json.loads(attempt_path.read_text())
+                attempt = json.loads(attempt_path.read_text(encoding='utf-8'))
                 if (attempt.get('version') != 'openrouter-attempt-v1' or attempt.get('request_id') != request_id
                         or attempt.get('body') != body or attempt.get('body_sha256') != fingerprint(body)
                         or attempt.get('payload_sha256') != sha256(payload).hexdigest()
@@ -271,7 +273,7 @@ def durable_api_transport(root, directory, plan, checkpoint, *, max_upstream_ret
                        'local_estimated_input_tokens': spec['input_tokens'], 'recovered_without_post': True,
                        'retry_count': latest_idx}
             self.receipts.append(receipt)
-            return self._reply(json.loads((latest / 'response.json').read_text()), receipt, spec['output_token_cap'])
+            return self._reply(json.loads((latest / 'response.json').read_text(encoding='utf-8')), receipt, spec['output_token_cap'])
 
     cls = DurableLocalAPI
     if plan.get('local_provider_wait') is not None and max_upstream_retries is None:
@@ -284,7 +286,7 @@ def durable_api_transport(root, directory, plan, checkpoint, *, max_upstream_ret
 
 
 @contextmanager
-def runtime(root, directory, plan):
+def runtime(root, directory, plan, *, recovery_rehearsal=False):
     from pipeline_v2.agent_harness.contracts import RunIdentity, UnlimitedBudget
     from pipeline_v2.agent_harness.selection import select_supported_cases, selector_fingerprint
     from pipeline_v2.m6 import UnlimitedAdaptiveConfig
@@ -388,11 +390,18 @@ def runtime(root, directory, plan):
         install_controller_budget(engine, provider_usage=True)
         limits = {'embedding': {'max_requests': None, 'max_input_tokens': None, 'max_logical_items': None},
                   'reranker': {'max_requests': None, 'max_reserved_tokens': None, 'max_logical_items': None}}
+        from . import schema_recovery
+        history_bindings = schema_recovery.reviewed_bindings(root, directory, plan, require_fence=not recovery_rehearsal)
+        if history_bindings:
+            engine._continuation_authorization = lambda state: schema_recovery.continuation_allowed(
+                state, plan['history_source'])
         cache = CloudCacheManager(
             engine, root, plan['manifest'], work, checkpoint,
             allow_materialization=plan.get('acceptance_scope') != 'survey_only_v1',
             helper_limits=limits, execution_target=plan['execution_target'], fresh_query=plan['query_id'],
             resources=resources(plan), retrieval_policy=options['retrieval_policy'], allow_unlimited=True,
+            reviewed_history_bindings=history_bindings,
+            reviewed_history_code=(plan.get('history_source') or {}).get('original_case_code'),
         )
         disable_qdrant_keepalive(cache)
         state = engine.state()
@@ -481,12 +490,19 @@ def execute(root, directory, *, mode='preflight', check_qdrant=False):
     from pipeline_v2.experiments.uncapped_probe.runner import Trace
     directory = Path(directory).resolve()
     with writer_lock(directory), windows_io.extended_path_io():
+        if mode != 'preflight' and (directory.parent.parent / 'SCHEMA_CONTINUATION_TARGET.json').exists():
+            raise ValueError('Parent named run is fenced by a schema continuation target')
         if mode != 'preflight' and (directory.parent.parent / 'CONTINUATION_TARGET.json').exists():
             raise ValueError('Parent campaign is fenced by a continuation target')
         plan = plans.inspect(root, directory)
         if mode not in ('preflight', 'run', 'resume'):
             raise ValueError('Invalid local execution mode')
-        if mode != 'preflight' and plan.get('history_source') is not None:
+        if mode != 'preflight' and (plan.get('history_source') or {}).get('version') == 'cm4-inline-release-schema-recovery-v1':
+            from .schema_recovery import validate_import
+            validate_import(Path(root), directory.parent.parent)
+            if mode != 'resume':
+                raise ValueError('Inherited schema recovery requires resume')
+        elif mode != 'preflight' and plan.get('history_source') is not None:
             from .span_recovery import validate_import
             campaign_directory = directory.parent.parent
             validate_import(Path(root), campaign_directory,

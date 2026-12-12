@@ -1,13 +1,15 @@
 """Named sequential train-query runs over sealed local CM4 case plans."""
 from contextlib import redirect_stderr, redirect_stdout
+from copy import deepcopy
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import sqlite3
 from uuid import uuid4
 
-from pipeline_v2.agent_harness.contracts import fingerprint
+from pipeline_v2.agent_harness.contracts import HarnessError, fingerprint
 from pipeline_v2.agent_harness.ledger import Ledger, RunState
 from pipeline_v2.configuration import profile_closure
 from pipeline_v2.m0 import case_id
@@ -141,7 +143,7 @@ def _require_runtime_checkout(root):
         raise ValueError('Execution root must contain the exact running CLI and runtime checkout')
 
 
-def create_run(root, name, selection, *, config=plans.RECOVERY_ENTRY, bindings=None, dry_run=False):
+def create_run(root, name, selection, *, config=plans.RECOVERY_ENTRY, bindings=None, dry_run=False, schema_recovery=None):
     root = Path(root).resolve()
     if not isinstance(name, str) or not NAME.fullmatch(name) or name.upper() in RESERVED:
         raise ValueError('Invalid run name')
@@ -154,6 +156,8 @@ def create_run(root, name, selection, *, config=plans.RECOVERY_ENTRY, bindings=N
              'entry': entry, 'helper_bindings': bindings, 'source_pins': code,
              'input_pins': {**selection['input_pins'], **config_pins},
              'scope': 'full_case_v1', 'schedule': 'sequential', 'max_parallel_cases': 1}
+    if schema_recovery is not None:
+        value['schema_recovery'] = deepcopy(schema_recovery)
     if directory.exists():
         raise ValueError('Run name already exists, use resume for the saved run')
     if dry_run:
@@ -168,7 +172,7 @@ def create_run(root, name, selection, *, config=plans.RECOVERY_ENTRY, bindings=N
     return value
 
 
-def read_run(directory):
+def read_run(directory, *, validate_plans=True):
     directory = Path(directory).resolve()
     value = storage.read(directory / 'RUN.json')
     if (value.get('version') != VERSION or value.get('directory') != str(directory)
@@ -188,16 +192,19 @@ def read_run(directory):
         raise ValueError('Named run selection differs')
     for row in value['cases']:
         path = directory / row['run_relative'] / 'PLAN.json'
-        if path.exists() or path.with_name('PLAN.json.sha256').exists():
+        if validate_plans and (path.exists() or path.with_name('PLAN.json.sha256').exists()):
             _check_plan_identity(storage.read(path), value, row)
     return value
 
 
 def _check_plan_identity(plan, manifest, row):
+    history = manifest.get('schema_recovery') if row == manifest['cases'][0] else None
     if (plan.get('query_id') != row['query_id'] or plan.get('source_sha256') != row['source_sha256']
             or plan.get('entry') != manifest['entry'] or plan.get('acceptance_scope') != 'full_case_v1'
             or plan.get('helper_bindings') != manifest['helper_bindings']
-            or plan.get('fresh') is not True or plan.get('inherited_state') is not False):
+            or plan.get('fresh') is not (history is None)
+            or plan.get('inherited_state') is not (history is not None)
+            or plan.get('history_source') != history):
         raise ValueError('Case plan differs from named run ' + row['query_id'])
 
 
@@ -235,13 +242,40 @@ def _saved_result(directory, row):
     return result
 
 
+def _runtime_status(path):
+    if not path.exists():
+        return {}
+    try:
+        value = json.loads(path.read_bytes())
+        if not isinstance(value, dict):
+            raise ValueError('Runtime status must be an object')
+        return value
+    except (OSError, ValueError) as exc:
+        return {'status': 'INVALID_STATUS', 'artifact_error': str(exc)}
+
+
+def _durable_usage(directory):
+    from pipeline_v2.agent_harness.openrouter_qwen import OpenRouterQwenTransport
+    from pipeline_v2.experiments.cm4_modal_runtime.compute.journal import RPCJournal
+    transport = object.__new__(OpenRouterQwenTransport)
+    transport.directory = directory / 'work/native/openrouter_requests'
+    transport.api = {'max_cost_usd': None}
+    journal = RPCJournal(directory / 'work/helper-rpc', {
+        'embedding': {'max_requests': None}, 'reranker': {'max_requests': None}}, allow_unlimited=True)
+    return {'active_case_cost': transport.cost_summary(),
+            'active_case_helpers': {'components': journal.usage()}}
+
+
 def status_run(root, run):
     root = Path(root).resolve()
     directory = run_path(root, run)
-    manifest = read_run(directory)
+    manifest = read_run(directory, validate_plans=False)
     cases, errors = [], []
     for row in manifest['cases']:
         try:
+            plan_path = directory / row['run_relative'] / 'PLAN.json'
+            if plan_path.exists() or plan_path.with_name('PLAN.json.sha256').exists():
+                _check_plan_identity(storage.read(plan_path), manifest, row)
             summary = summarize_case(row, _saved_result(directory, row))
             if summary['status'] == 'NOT_TERMINAL':
                 case_dir = directory / row['run_relative']
@@ -250,18 +284,25 @@ def status_run(root, run):
                     state = RunState(events)
                     summary.update(native_usage=state.usage(), terminal_ledger=bool(state.final),
                                    request_in_flight=bool(state.in_flight), action_in_flight=bool(state.active_action))
+            case_status_path = directory / row['run_relative'] / 'STATUS.json'
+            if case_status_path.is_file():
+                case_status = _runtime_status(case_status_path)
+                summary['runtime_status'] = {key: case_status[key] for key in
+                    ('status', 'detail', 'updated_at_utc', 'request_id', 'stage') if key in case_status}
             cases.append(summary)
-        except (OSError, ValueError, KeyError) as exc:
+        except (OSError, ValueError, KeyError, HarnessError, sqlite3.Error) as exc:
             cases.append({'query_id': row['query_id'], 'status': 'INVALID_ARTIFACT'})
             errors.append({'query_id': row['query_id'], 'error': str(exc)})
-    runtime_status = {}
-    if (directory / 'STATUS.json').exists():
-        runtime_status = json.loads((directory / 'STATUS.json').read_bytes())
+    runtime_status = _runtime_status(directory / 'STATUS.json')
     changed = _drift(root, manifest)
+    continuation = None
+    if (directory / 'SCHEMA_CONTINUATION_TARGET.json').exists():
+        continuation = storage.read(directory / 'SCHEMA_CONTINUATION_TARGET.json')
     return {'status': runtime_status.get('status', 'PREPARING'), 'name': manifest['name'],
             'run': str(directory), 'case_count': len(cases), 'cases': cases,
             'runtime_status': runtime_status, 'drift': changed, 'runtime_compatible': not changed,
-            'artifact_errors': errors}
+            'artifact_errors': errors, 'continuation_target': continuation,
+            'inherited_history': manifest.get('schema_recovery') is not None}
 
 
 def _prepare_cases(root, directory, manifest, rows=None):
@@ -292,7 +333,14 @@ def execute_run(root, run, *, resume=False):
     directory = run_path(root, run)
     _require_runtime_checkout(root)
     with runner.writer_lock(directory), windows_io.extended_path_io():
+        if (directory / 'SCHEMA_CONTINUATION_TARGET.json').exists():
+            raise ValueError('Named run has a schema continuation target, preserve parent state')
         manifest = read_run(directory)
+        if manifest.get('schema_recovery') is not None:
+            from .schema_recovery import validate_import
+            validate_import(root, directory, manifest)
+            if not resume:
+                raise ValueError('Inherited schema recovery requires resume')
         changed = _drift(root, manifest)
         if changed:
             raise ValueError('Run input/runtime drift requires a reviewed migration, preserve original pins ' + ', '.join(changed))
@@ -317,9 +365,18 @@ def execute_run(root, run, *, resume=False):
                     log = log_dir / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + uuid4().hex[:8] + '.log')
                     write_status(directory, 'RUNNING', query_id=row['query_id'], run_relative=row['run_relative'],
                                  log=str(log.relative_to(directory)), cases=summaries)
-                    with log.open('x', encoding='utf-8') as stream, redirect_stdout(stream), redirect_stderr(stream):
-                        with credentials(root, manifest['entry']['configuration']):
-                            value = runner.execute(root, case_dir, mode='resume' if resume else 'run')
+                    exit_record = {'version': VERSION, 'query_id': row['query_id'],
+                                   'mode': 'resume' if resume else 'run', 'log': str(log.relative_to(directory))}
+                    try:
+                        with log.open('x', encoding='utf-8') as stream, redirect_stdout(stream), redirect_stderr(stream):
+                            with credentials(root, manifest['entry']['configuration']):
+                                value = runner.execute(root, case_dir, mode=exit_record['mode'])
+                    except BaseException as exc:
+                        exit_record.update(status='INTERRUPTED', exception_type=type(exc).__name__)
+                        storage.write(log.with_suffix('.exit.json'), exit_record)
+                        raise
+                    exit_record.update(status=value.get('status', 'RETURNED'), detail=value.get('detail'))
+                    storage.write(log.with_suffix('.exit.json'), exit_record)
                     result = _saved_result(directory, row)
                     if result is None:
                         return write_status(directory, 'PAUSED', query_id=row['query_id'], run_relative=row['run_relative'],
@@ -336,9 +393,15 @@ def execute_run(root, run, *, resume=False):
             write_status(directory, status, cases=summaries)
             return result
         except BaseException as exc:
-            current = json.loads((directory / 'STATUS.json').read_bytes()) if (directory / 'STATUS.json').exists() else {}
+            current = _runtime_status(directory / 'STATUS.json')
             retained = {key: value for key, value in current.items()
                         if key not in ('version', 'status', 'updated_at_utc', 'detail', 'exception_type')}
+            active = next((row for row in manifest['cases'] if row['run_relative'] == retained.get('run_relative')), None)
+            if active is not None:
+                try:
+                    retained.update(_durable_usage(directory / active['run_relative']))
+                except (OSError, ValueError, KeyError, HarnessError) as usage_error:
+                    retained['usage_artifact_error'] = str(usage_error)
             write_status(directory, 'BLOCKED', **retained,
                          detail='run_interrupted', exception_type=type(exc).__name__)
             raise
@@ -360,12 +423,20 @@ def resume_run(root, run):
 def pause_run(root, run):
     root = Path(root).resolve()
     directory = run_path(root, run)
-    manifest = read_run(directory)
+    manifest = read_run(directory, validate_plans=False)
     # Root marker prevents the next case while the active marker stops at its
     # next request/action boundary. Existing in-flight work remains preserved.
     (directory / 'PAUSE').touch(exist_ok=True)
-    current = json.loads((directory / 'STATUS.json').read_bytes()) if (directory / 'STATUS.json').exists() else {}
+    current = _runtime_status(directory / 'STATUS.json')
     active = next((row for row in manifest['cases'] if row['run_relative'] == current.get('run_relative')), None)
-    if active is not None:
-        (directory / active['run_relative'] / 'PAUSE').touch(exist_ok=True)
-    return {'status': 'PAUSE_REQUESTED', 'name': manifest['name'], 'active_query_id': active['query_id'] if active else None}
+    # Mark every initialized case to cover a status transition racing this read.
+    # The root marker prevents any uninitialized next case from starting.
+    marked = []
+    for row in manifest['cases']:
+        case_dir = directory / row['run_relative']
+        if (case_dir / 'PLAN.json').is_file() or row == active:
+            (case_dir / 'PAUSE').touch(exist_ok=True)
+            marked.append(row['query_id'])
+    return {'status': 'PAUSE_REQUESTED', 'name': manifest['name'],
+            'active_query_id': active['query_id'] if active else None,
+            'marked_query_ids': marked}

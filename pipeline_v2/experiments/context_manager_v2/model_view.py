@@ -141,7 +141,7 @@ def _compact(payload):
     if 'available_tools' in wire:
         wire['available_tools'] = _tool_guidance(wire['available_tools'])
         retained = False
-        controls = False
+        controls = set()
         for tool in wire['available_tools']:
             fields = tool.get('parameters', {}).get('properties', {})
             if 'retain_evidence' in fields:
@@ -149,15 +149,19 @@ def _compact(payload):
                 fields.pop('retain_evidence')
             for name in ('ready', 'missing_reason', 'release_requests'):
                 if name in fields:
-                    controls = True
+                    controls.add(name)
                     fields.pop(name)
         if retained or controls:
             # Decoder retains exact optional schemas; describe common controls
             # once instead of copying the object into every reading tool.
-            wire['m6']['evidence_controls'] = (
-                'Optional read retain_evidence={a_refs:[],b_identity_refs:[],b_rule_refs:[]} replaces selection; '
-                'omit keeps. Use current/retained refs. Optional ready, missing_reason, '
-                'release_requests:[{request_key,reason}] releases unread scopes.')
+            guidance = []
+            if retained:
+                guidance.append('Optional read retain_evidence={a_refs:[],b_identity_refs:[],b_rule_refs:[]} replaces selection; omit keeps. Use current/retained refs.')
+            if controls:
+                guidance.append('Optional fields: ' + ', '.join(sorted(controls)) + '.')
+            if 'release_requests' in controls:
+                guidance.append('release_requests:[{request_key,reason}] releases unread scopes.')
+            wire['m6']['evidence_controls'] = ' '.join(guidance)
     for key in _M6_HOST_FIELDS:
         m6.pop(key, None)
     for row in m6.get('source_needs', {}).values():

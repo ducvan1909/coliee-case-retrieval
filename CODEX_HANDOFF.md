@@ -1,5 +1,9 @@
 # Bàn giao Pipeline V2 cho Codex trên máy khác
 
+## Điểm dừng hiện hành của selected10
+
+Sau phục hồi vector, `selected10-fresh-20261211` đã tới request 43 và dừng do schema tại receipt 171. Hướng dẫn resume ngay sau khôi phục shard bên dưới thuộc mốc trước đó. Dùng [bàn giao continuation sau receipt 171](pipeline_v2/docs/CM4_AG_SCHEMA_CONTINUATION.md) và kiểm bằng chứng nghiệm thu tại run con trước khi chạy AG.
+
 ## Khôi phục vector shard và resume run selected10 — 11/12/2026
 
 Run mới dừng sau 8 embedding calls success do thiếu vector shard local. Đã khôi phục 9.022 file thiếu cùng một NPZ hỏng, rehash 12.992 files PASS, loader 6.496 batches / 415.693 passages PASS và 8 nhánh dense status ok / 0 model requests. Docker/Qdrant đã chạy lại. Run drift trống, giữ native 13 requests/actions và mọi helper receipts. Bằng chứng ở cache/cm4-runs/selected10-fresh-20261211/VECTOR_RESTORE_VALIDATION.json. AG dùng [hướng dẫn resume](pipeline_v2/docs/CM4_VECTOR_SHARD_RECOVERY.md), tiếp tục cùng run, giữ chi phí cũ. Runtime preflight vẫn cần hardening kiểm vector shards trước inference ở đợt code tiếp theo.

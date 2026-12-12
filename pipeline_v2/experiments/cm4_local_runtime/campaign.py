@@ -211,7 +211,7 @@ def _ready(directory, manifest):
 
 def _result(directory, row):
     path = directory / row['run_relative'] / 'RESULT.json'
-    if not path.exists():
+    if not path.exists() and not path.with_name('RESULT.json.sha256').exists():
         return None
     result = storage.read(path)
     case_plan = storage.read(path.parent / 'PLAN.json')

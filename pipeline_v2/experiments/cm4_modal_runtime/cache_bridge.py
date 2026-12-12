@@ -255,7 +255,7 @@ class CloudCacheManager:
                  *, allow_materialization=False, helper_limits=None, historical_manifest_path=None,
                  execution_target=None, historical_manifest_paths=(), fresh_query=None, resources=None,
                  checkpoint_source=None, catalog_recovery=None, retrieval_policy="locked_source_v1",
-                 allow_unlimited=False):
+                 allow_unlimited=False, reviewed_history_bindings=(), reviewed_history_code=None):
         self.engine, self.root = engine, Path(root)
         self.manifest, self.workdir, self.checkpoint = manifest, Path(workdir), checkpoint
         from .retrieval_policy import validate_policy, HISTORICAL_SOURCE_POLICY
@@ -317,6 +317,10 @@ class CloudCacheManager:
             self.registry.bindings = current
         self.new_bindings = self._runtime_bindings(require=allow_materialization)
         self.registry.accept(self.new_bindings)
+        for historical_binding in reviewed_history_bindings:
+            from pipeline_v2.experiments.cm4_local_runtime.schema_recovery import validate_cache_bindings
+            validate_cache_bindings(self.new_bindings, historical_binding, reviewed_history_code)
+            self.registry.accept(historical_binding)
         if catalog_recovery is not None:
             if checkpoint_source is not None or fresh_query is None:
                 raise HarnessError('Catalog recovery requires its own verified fresh-query cache bridge')

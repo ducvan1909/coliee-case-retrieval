@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 
+from pipeline_v2.agent_harness.ledger import Ledger
 from pipeline_v2.experiments.cm4_local_runtime import campaign
 from pipeline_v2.experiments.cm4_modal_runtime.compute import storage
 from pipeline_v2.experiments.cm4_modal_runtime.evaluation import LABELS
@@ -131,11 +132,27 @@ def _evaluate_cases(directory, labels, manifest, ready, manifest_hash, expected,
         if qid not in gold_by_query:
             continue
         truth = gold_by_query[qid]
+        events = Ledger(plan_path.parent / 'work/native/session').read()
+        record['shortlist_recall'] = None
+        if events:
+            native_plan = events[0]['config']['cm23']['run_binding']['local_plan']
+            if native_plan != plan:
+                raise ValueError('Retrieval ledger belongs to a different plan: ' + qid)
+            from pipeline_v2.experiments.context_manager_v2.query_review import queries
+            retrieved = {case for query in queries(events, result['context']).values()
+                         for case in query['candidate_ids']}
+            record['shortlist_size'] = len(retrieved)
+            record['shortlist_gold_hits'] = len(retrieved & truth)
+            if truth:
+                record['shortlist_recall'] = len(retrieved & truth) / len(truth)
         record.update(metrics=metrics(len(predicted & truth), len(predicted - truth), len(truth - predicted)),
                       false_positives=sorted(predicted - truth), false_negatives=sorted(truth - predicted))
     scored = [r['metrics'] for r in rows if r['metrics'] is not None]
     return {'campaign_sha256': manifest_hash, 'labels_sha256': sha256(raw).hexdigest() if raw is not None else None,
             'gold_available': len(gold_by_query) == len(expected), 'cases': rows, 'scored_cases': len(scored),
+            'selected_cases': len(rows), 'gold_cases': len(gold_by_query),
+            'complete_cases': sum(r['status'] == 'COMPLETE' for r in rows),
+            'unfinished_cases': sum(r['status'] not in ('COMPLETE', 'ACCEPTED_PARTIAL') for r in rows),
             'accepted_partial_cases': sum(r['status'] == 'ACCEPTED_PARTIAL' for r in rows),
             'campaign_micro': metrics(*(sum(m[k] for m in scored) for k in ('tp', 'fp', 'fn')))
                               if len(scored) == len(rows) else None}

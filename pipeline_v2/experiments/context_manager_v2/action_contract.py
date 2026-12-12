@@ -69,6 +69,15 @@ def intersects_pending(target, pending, engine):
     return False
 
 
+def _remove_inline_release(parameters):
+    parameters.get('properties', {}).pop('release_requests', None)
+    if 'required' in parameters:
+        parameters['required'] = [key for key in parameters['required'] if key != 'release_requests']
+    for composition in ('anyOf', 'oneOf', 'allOf'):
+        for branch in parameters.get(composition, []):
+            _remove_inline_release(branch)
+
+
 def project(engine, context, query, compiled):
     payload, schema, handles, rows = deepcopy(compiled)
     pending = pending_requests(engine, context, query)
@@ -81,8 +90,7 @@ def project(engine, context, query, compiled):
         parameters = tool['parameters']
         props = parameters['properties']
         # Release is a separate action with one stable pending key.
-        props.pop('release_requests', None)
-        parameters['required'] = [key for key in parameters.get('required', []) if key != 'release_requests']
+        _remove_inline_release(parameters)
         if pending and name in READS:
             field = next((key for key in ('target_ref', 'passage_ref') if key in props), None)
             if field is None:
