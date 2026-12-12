@@ -12,6 +12,7 @@ VERSION = 'cm4-model-controlled-survey-v1'
 POLICY = 'model_controlled_v1'
 ACTIONS = {'complete_source_survey', 'resume_source_survey', 'skip_source_region',
            'reopen_source_region', 'read_survey_region', 'show_survey_page', 'skip_before_survey_region'}
+ACTIONS.add('source_context_unavailable')
 ACTIONS.add('select_source_group_root')
 ACTIONS.add('show_source_need_details')
 ACTIONS |= {'continue_long_source', 'park_long_source'}
@@ -132,7 +133,8 @@ def pending_intervals(context, paragraphs, digest):
     pending = subtract(spans, assessed(context, digest))
     pending=union([*pending,*context['survey'].get('revision_work',[])])
     parked=[row['span_bytes'] for row in context['survey'].get('deferred_regions',[]) if row.get('source_hash')==digest]
-    return subtract(pending,parked)
+    from .source_unavailable import spans
+    return subtract(pending, [*parked, *spans(context, digest)])
 
 
 def decision_identity(row):
@@ -407,6 +409,14 @@ def catalog(engine, state, context, payload, schema, handles):
     def choices(refs):
         return {'region_ref': {'type': 'string', 'enum': list(refs)}}
     reason = {'type': 'string', 'minLength': 4, 'maxLength': 240}
+    from . import source_unavailable
+    unavailable = source_unavailable.offered(engine, context, payload)
+    if phase == 'survey' and unavailable:
+        add('source_context_unavailable', {
+            'request_id': {'type': 'string', 'enum': unavailable},
+            'reason': reason,
+        }, 'Record that the primary query case source remains insufficient after reading available neighbor context. Retain this span as unresolved and continue the survey.')
+
     digest = engine.harness.identity.query_source_hash
     pending = visible_intervals(context, engine.harness.query_paragraphs, digest)
     full = domain(engine.harness.query_paragraphs)
@@ -672,7 +682,7 @@ def catalog(engine, state, context, payload, schema, handles):
                                 fields['proposition_ref']['enum']=[ref for ref in refs if ref not in blocked_segments]
                                 if not fields['proposition_ref']['enum']: continue
                             refs=fields['paragraph_ref']['enum']
-                            blocked_paragraphs = (set(blocked) if not {'proposition_ref','proposition_quote'} & fields.keys() else set())
+                            blocked_paragraphs = set(blocked)
                             fields['paragraph_ref']['enum']=[ref for ref in refs if ref not in blocked_paragraphs]
                             if not fields['paragraph_ref']['enum']: continue
                         kept.append(branch)
@@ -683,5 +693,5 @@ def catalog(engine, state, context, payload, schema, handles):
         prune(schema)
         for tool in payload['available_tools']: prune(tool['parameters'])
         feedback['guidance'] += (' This exact query case evidence already requested more context. Choose another offered source read, '
-            'resolve a supported decision, defer unresolved work, or complete survey explicitly; repeating the same request adds no context.')
+            'resolve a supported decision or record source_context_unavailable when offered; repeating the same request adds no context.')
     return schema

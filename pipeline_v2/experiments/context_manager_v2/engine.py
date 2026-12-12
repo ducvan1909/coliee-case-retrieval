@@ -127,13 +127,16 @@ class IntegratedHarness(policy.AdaptiveHarness):
         if survey_policy.enabled(context):
             report = survey_policy.status(self.engine, context)
             remaining = [key for key,row in context.get('source_gate', {}).items()
-                         if row['status'] in ('unresolved', 'deferred', 'search_deferred')]
+                         if row['status'] in ('unresolved', 'deferred', 'search_deferred', 'context_unavailable')]
             final.update(source_survey=report, survey_scope=report['survey_scope'],
                          unresolved_source_need_ids=remaining,
                          approved_source_need_ids=[key for key,row in context.get('source_gate', {}).items() if row['status']=='approved'])
             if reason == 'complete' and (report['survey_scope'] != 'full' or remaining or context.get('anchor_drafts')):
                 from . import survey_completion
-                if survey_completion.deferred_outcome_proof(self.engine, context, self.engine._state(), final):
+                if survey_completion.unavailable_outcome_proof(self.engine, context, self.engine._state(), final):
+                    final['review_status'] = 'partial_source_context'
+                    final['source_context_unavailable'] = deepcopy(context['survey']['unavailable_context'])
+                elif survey_completion.deferred_outcome_proof(self.engine, context, self.engine._state(), final):
                     final['review_status'] = 'partial_deferred_searches'
                 else:
                     final['review_status'] = 'partial_source_survey'
@@ -3185,7 +3188,7 @@ class Engine:
         if context['survey']['phase'] != 'survey':
             return None
         requests = context['survey'].get('context_requests', [])
-        pending = next((row for row in reversed(requests) if row['status'] == 'pending'), None)
+        pending = next((row for row in reversed(requests) if row['status'] == 'pending' or row['status'] == 'blocked' and row.get('blocker') == 'paragraph_fully_visible' and not row.get('neighbor_expansion_attempted')), None)
         if pending is None:
             return None
         survey = deepcopy(context['survey'])
@@ -3209,13 +3212,58 @@ class Engine:
                 offered = view['survey_read']['offered_span']
             return view,packet
         request.update(status='blocked', blocker='paragraph_fully_visible', offered_span=[left,right])
-        return {'survey':survey}, None
+        paragraphs = self.harness.query_paragraphs
+        index = next((i for i, row in enumerate(paragraphs) if list(row['span_bytes']) == list(scope)), None)
+        neighbors = []
+        if index is not None:
+            for i in (index - 1, index + 1):
+                if 0 <= i < len(paragraphs):
+                    start, end = paragraphs[i]['span_bytes']
+                    if i < index:
+                        start = max(start, end - 512)
+                    else:
+                        end = min(end, start + 512)
+                    while start < end and raw[start] & 0xc0 == 0x80:
+                        start += 1
+                    while end < len(raw) and raw[end] & 0xc0 == 0x80:
+                        end -= 1
+                    if start < end:
+                        neighbors.append([start, end])
+        for limit in (512, 256, 128, 64):
+            offered_neighbors = []
+            for start, end in neighbors:
+                if end <= scope[0]:
+                    start = max(start, end - limit)
+                else:
+                    end = min(end, start + limit)
+                while start < end and raw[start] & 0xc0 == 0x80:
+                    start += 1
+                while end < len(raw) and raw[end] & 0xc0 == 0x80:
+                    end -= 1
+                if start < end:
+                    offered_neighbors.append([start, end])
+            request['neighbor_spans'] = offered_neighbors
+            request['neighbor_expansion_attempted'] = True
+            expanded = {**context, 'survey': survey, 'sticky_source_context_spans': offered_neighbors}
+            try:
+                view, packet = self._fit_model_survey_read(state, expanded, [left, right], progress_warning,
+                    logical_scope=scope, origin='context_request')
+            except SurveyReadUnfit:
+                if limit == 64:
+                    raise
+                continue
+            view.update(survey=survey, sticky_source_context_spans=offered_neighbors)
+            return view, packet
 
     def _execute_survey_action(self, context, state, name, args, manifest, action_id):
         survey = context['survey']
         require(query_review.active(self._events(), context) is None,
                 'Conclude the active query before changing survey navigation or phase')
-        if name in ('continue_long_source','park_long_source'):
+        if name == 'source_context_unavailable':
+            from . import source_unavailable
+            source_unavailable.commit(self, context, manifest, args, action_id)
+            return
+        elif name in ('continue_long_source','park_long_source'):
             require(survey['phase']=='survey','Long-source controls require survey phase')
             draft=survey.get('long_sentence_draft')
             require(draft and draft.get('source_hash')==self.harness.identity.query_source_hash,'No current long-source draft')
@@ -3437,7 +3485,7 @@ class Engine:
             context = self.context()
             context.pop('batch_item_limit', None)
             self._generation_pending = generation_recovery.pending(self, context)
-            if self._generation_pending and self._generation_pending['exhausted']:
+            if self._generation_pending and self._generation_pending['exhausted'] and not reviewed_continuation:
                 return {'status': 'generation_paused', 'model_requests': 0, 'admitted': False,
                         'diagnostic': generation_recovery.diagnostic(self._generation_pending)}
             review_prompt_spec = None

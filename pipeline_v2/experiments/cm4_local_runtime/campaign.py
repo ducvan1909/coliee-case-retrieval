@@ -237,6 +237,11 @@ def summarize_case(row, result):
     if final.get('workflow_complete', state.get('workflow_complete')) is True:
         status = 'COMPLETE'
         accepted_outcome = 'workflow_complete'
+    elif (final.get('review_status') == 'partial_source_context'
+          and final.get('stop_reason') == 'partial' and not final.get('fallback')
+          and final.get('source_context_unavailable')):
+        status = 'ACCEPTED_PARTIAL'
+        accepted_outcome = 'explicit_source_context_unavailable'
     elif (final.get('review_status') == 'partial_deferred_searches'
           and final.get('stop_reason') == 'partial'
           and not final.get('fallback')
@@ -304,7 +309,7 @@ def run_campaign(root, directory, *, resume=False):
             log_dir.mkdir(parents=True, exist_ok=True)
             log = log_dir / (invocation + '.log')
             exit_record = {'version': VERSION, 'query_id': row['query_id'], 'mode': mode, 'log': str(log.relative_to(directory))}
-            print(f"{mode} {row['query_id']} — log {log}", flush=True)
+            print(f"{mode} {row['query_id']} â€” log {log}", flush=True)
             try:
                 with log.open('x', encoding='utf-8') as stream, redirect_stdout(stream), redirect_stderr(stream):
                     with credentials(root, case_plan['entry']['configuration']):

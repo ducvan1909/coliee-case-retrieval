@@ -80,6 +80,8 @@ def readiness(context, paragraphs=None, digest=None):
         spans = _row_spans(row)
         if status in ('approved', 'screened', 'searched', 'grouped') and row.get('decision') in ('search_needed', 'no_search_needed'):
             accepted.extend(spans)
+        elif status == 'context_unavailable':
+            continue
         elif status in ('unresolved', 'needs_more_context') or row.get('context_request'):
             unresolved_context.append({'need_id': key, 'span_bytes': spans[0] if spans else None})
         elif status in ('draft', 'pending'):
@@ -103,7 +105,10 @@ def readiness(context, paragraphs=None, digest=None):
         'drafts': drafts,
         'deferred_source': deferred_source,
     }
-    ready = bool(domain) and not (unassessed or unresolved_context or drafts or deferred_source)
+    from .source_unavailable import spans
+    unavailable = survey_policy.union(spans(context, source_hash))
+    pending = survey_policy.subtract(unassessed, unavailable)
+    ready = bool(domain) and not (pending or unresolved_context or drafts or deferred_source)
     return {
         'version': VERSION,
         'ready': ready,
@@ -114,6 +119,8 @@ def readiness(context, paragraphs=None, digest=None):
         'domain_spans': domain,
         'assessed_spans': assessed,
         'unassessed_spans': unassessed,
+        'unavailable_context_spans': unavailable,
+        'pending_spans': pending,
         'blockers': blockers,
     }
 
@@ -163,3 +170,38 @@ def deferred_outcome_proof(engine, context, state, final):
     if final.get('stop_reason') == 'failure' or final.get('fallback'):
         return False
     return True
+
+
+def unavailable_outcome_proof(engine, context, state, final):
+    from .source_unavailable import spans
+    digest = engine.harness.identity.query_source_hash
+    if not spans(context, digest) or not snapshot(engine, context)['ready']:
+        return False
+    closure = survey_policy.current_closure(context)
+    if closure is None or context['survey']['phase'] != 'retrieval':
+        return False
+    active = (state.active_action or {}).get('action', {})
+    completing = (active.get('action') == 'finish_case_review'
+                  or active.get('action') == 'stop' and active.get('args', {}).get('reason') == 'complete')
+    if (state.in_flight or state.pending_action or state.pending_assessments
+            or active and not completing):
+        return False
+    consumed = set(context['survey'].get('consumed_permits', {}))
+    if any(row.get('status') == 'approved' and row.get('decision') == 'search_needed'
+           and key not in consumed for key, row in context.get('source_gate', {}).items()):
+        return False
+    if final.get('unfinished_search_query_count') or final.get('pending_candidate_pair_count'):
+        return False
+    events = engine._events()
+    starts = {row['action_id']: row for row in events if row['kind'] == 'action_started'}
+    successes = {row['action_id'] for row in events
+                 if row['kind'] == 'action_result' and row.get('status') == 'success'}
+    for proof in context['survey'].get('unavailable_context', []):
+        start = starts.get(proof.get('action_id'), {})
+        action = start.get('action', {})
+        if (proof.get('action_id') not in successes
+                or action.get('action') != 'source_context_unavailable'
+                or action.get('args', {}).get('request_id') != proof['request_id']
+                or action.get('args', {}).get('reason', '').strip() != proof['reason']):
+            return False
+    return not final.get('fallback') and final.get('stop_reason') != 'failure'

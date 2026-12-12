@@ -321,9 +321,10 @@ def feedback(marker):
             'repair_number': marker['failures'],
             'max_items': marker['max_items'],
             'guidance': (
-                'The requested source context is already present in this packet. '
-                'Do not request the same context again; assess the offered span as '
-                'search_needed or no_search_needed using the visible primary and read-only neighbor context.'
+                'The same source evidence has already been requested. '
+                'Do not repeat the unchanged context request. Use newly offered read-only neighbor '
+                'context if present. Assess the primary span when supported, or choose '
+                'source_context_unavailable when offered if the visible source remains insufficient.'
             ),
         }
     return {

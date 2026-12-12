@@ -143,7 +143,7 @@ def _require_runtime_checkout(root):
         raise ValueError('Execution root must contain the exact running CLI and runtime checkout')
 
 
-def create_run(root, name, selection, *, config=plans.RECOVERY_ENTRY, bindings=None, dry_run=False, schema_recovery=None):
+def create_run(root, name, selection, *, config=plans.RECOVERY_ENTRY, bindings=None, dry_run=False, schema_recovery=None, source_context_recovery=None):
     root = Path(root).resolve()
     if not isinstance(name, str) or not NAME.fullmatch(name) or name.upper() in RESERVED:
         raise ValueError('Invalid run name')
@@ -158,6 +158,8 @@ def create_run(root, name, selection, *, config=plans.RECOVERY_ENTRY, bindings=N
              'scope': 'full_case_v1', 'schedule': 'sequential', 'max_parallel_cases': 1}
     if schema_recovery is not None:
         value['schema_recovery'] = deepcopy(schema_recovery)
+    if source_context_recovery is not None:
+        value['source_context_recovery'] = deepcopy(source_context_recovery)
     if directory.exists():
         raise ValueError('Run name already exists, use resume for the saved run')
     if dry_run:
@@ -198,7 +200,13 @@ def read_run(directory, *, validate_plans=True):
 
 
 def _check_plan_identity(plan, manifest, row):
-    history = manifest.get('schema_recovery') if row == manifest['cases'][0] else None
+    recovery = manifest.get('source_context_recovery')
+    if recovery and row['run_relative'] in recovery['completed_plans']:
+        if plan != recovery['completed_plans'][row['run_relative']]:
+            raise ValueError('Completed inherited case plan differs')
+        return
+    history = (recovery if recovery and row['run_relative'] == recovery['active_case'] else
+               manifest.get('schema_recovery') if row == manifest['cases'][0] else None)
     if (plan.get('query_id') != row['query_id'] or plan.get('source_sha256') != row['source_sha256']
             or plan.get('entry') != manifest['entry'] or plan.get('acceptance_scope') != 'full_case_v1'
             or plan.get('helper_bindings') != manifest['helper_bindings']
@@ -336,6 +344,11 @@ def execute_run(root, run, *, resume=False):
         if (directory / 'SCHEMA_CONTINUATION_TARGET.json').exists():
             raise ValueError('Named run has a schema continuation target, preserve parent state')
         manifest = read_run(directory)
+        if manifest.get('source_context_recovery') is not None:
+            from .source_context_recovery import validate_import
+            validate_import(root, directory, manifest)
+            if not resume:
+                raise ValueError('Source context continuation requires resume')
         if manifest.get('schema_recovery') is not None:
             from .schema_recovery import validate_import
             validate_import(root, directory, manifest)
@@ -351,6 +364,13 @@ def execute_run(root, run, *, resume=False):
         try:
             summaries = []
             for row in manifest['cases']:
+                if row['run_relative'] in (manifest.get('source_context_recovery') or {}).get('completed_plans', {}):
+                    result = _saved_result(directory, row)
+                    summary = summarize_case(row, result)
+                    if summary['status'] not in ('COMPLETE', 'ACCEPTED_PARTIAL'):
+                        raise ValueError('Inherited completed result is no longer terminal')
+                    summaries.append(summary)
+                    continue
                 if not _prepare_cases(root, directory, manifest, rows=[row]):
                     return write_status(directory, 'PAUSED', detail='run_pause_during_preparation', cases=summaries)
                 result = _saved_result(directory, row)

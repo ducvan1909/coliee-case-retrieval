@@ -391,6 +391,11 @@ def runtime(root, directory, plan, *, recovery_rehearsal=False):
         limits = {'embedding': {'max_requests': None, 'max_input_tokens': None, 'max_logical_items': None},
                   'reranker': {'max_requests': None, 'max_reserved_tokens': None, 'max_logical_items': None}}
         from . import schema_recovery
+        context_history = (plan.get('history_source') or {}).get('version') == 'cm4-source-context-recovery-v1'
+        if context_history and (directory.parent.parent / 'CONTEXT_IMPORTED.json').exists():
+            from .source_context_recovery import validate_import, continuation_allowed
+            validate_import(root, directory.parent.parent, require_fence=not recovery_rehearsal)
+            engine._continuation_authorization = lambda state: continuation_allowed(state, plan['history_source'])
         history_bindings = schema_recovery.reviewed_bindings(root, directory, plan, require_fence=not recovery_rehearsal)
         if history_bindings:
             engine._continuation_authorization = lambda state: schema_recovery.continuation_allowed(
@@ -497,7 +502,12 @@ def execute(root, directory, *, mode='preflight', check_qdrant=False):
         plan = plans.inspect(root, directory)
         if mode not in ('preflight', 'run', 'resume'):
             raise ValueError('Invalid local execution mode')
-        if mode != 'preflight' and (plan.get('history_source') or {}).get('version') == 'cm4-inline-release-schema-recovery-v1':
+        if mode != 'preflight' and (plan.get('history_source') or {}).get('version') == 'cm4-source-context-recovery-v1':
+            from .source_context_recovery import validate_import
+            validate_import(Path(root), directory.parent.parent)
+            if mode != 'resume':
+                raise ValueError('Inherited context recovery requires resume')
+        elif mode != 'preflight' and (plan.get('history_source') or {}).get('version') == 'cm4-inline-release-schema-recovery-v1':
             from .schema_recovery import validate_import
             validate_import(Path(root), directory.parent.parent)
             if mode != 'resume':

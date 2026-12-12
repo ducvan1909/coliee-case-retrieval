@@ -486,8 +486,14 @@ class EngineMergedIntegrationTests(unittest.TestCase):
             engine2, _, _, _ = _make_survey_engine(directory, text)
             p3 = engine2.prepare()
             self.assertEqual(p3['status'], 'ready')
-            # Repeated need_more_context via literal quote of the same span -> nonterminal repeated_source_context recovery
+            # Neighbor context was newly delivered after restart, so an initial
+            # same-primary-span request can legitimately bind to additional
+            # source evidence. A second replay against that unchanged expanded
+            # view must be rejected as repeated context.
             para_ref3 = next(iter(p3['payload']['m6']['a_paragraphs']))
+            p2_spans = {tuple(row['span_bytes']) for row in p2['manifest']['excerpts']}
+            p3_spans = {tuple(row['span_bytes']) for row in p3['manifest']['excerpts']}
+            self.assertTrue(p3_spans - p2_spans, (p2_spans, p3_spans))
             engine2.reply(p3['request_id'], {
                 'action': 'assess_source_need',
                 'args': {
@@ -496,40 +502,27 @@ class EngineMergedIntegrationTests(unittest.TestCase):
                     'decision': 'need_more_context',
                     'attribution': 'party',
                     'reason_code': 'attribution_unclear',
-                    'reason': 'Repeating the same context request.',
+                    'reason': 'New neighboring source evidence allows one revised context request.',
                     'context_complete': False,
                 },
             })
-            receipt = engine2.state().last_receipt
-            self.assertEqual(receipt['status'], 'malformed')
-            self.assertEqual(receipt['error'], 'repeated_source_context')
-            self.assertIsNone(engine2.state().final)
-            self.assertEqual(receipt['cm_generation_recovery']['failures'], 2)
+            self.assertEqual(engine2.state().last_receipt['status'], 'success')
+            engine2.execute_pending()
 
-            # 3rd failure in same paragraph (overlong retrieval_query) exhausts shared paragraph allowance -> generation_paused
             p4 = engine2.prepare()
-            self.assertEqual(p4['status'], 'ready')
-            self.assertEqual(p4['manifest']['context']['batch_item_limit'], 1)
-            seg_ref = next(
-                ref for ref, row in p4['payload']['m6']['source_gate_segments'].items()
-                if row.get('proposition_selectable', True)
-            )
-            engine2.reply(p4['request_id'], {
+            para_ref4 = next(iter(p4['payload']['m6']['a_paragraphs']))
+            repeated = {
                 'action': 'assess_source_need',
-                'args': {
-                    'paragraph_ref': next(iter(p4['payload']['m6']['a_paragraphs'])),
-                    'proposition_ref': seg_ref,
-                    'decision': 'search_needed',
-                    'attribution': 'party',
-                    'reason_code': 'authority_reference',
-                    'retrieval_query': 'a ' * 400,
-                    'context_complete': True,
-                },
-            })
-            p5 = engine2.prepare()
-            self.assertEqual(p5['status'], 'generation_paused')
-            self.assertEqual(p5['diagnostic']['code'], 'generation_recovery_exhausted')
-            self.assertEqual(p5['diagnostic']['recovery']['failures'], 3)
+                'args': {'paragraph_ref': para_ref4,
+                    'proposition_quote': '[1] The applicant submits that the decision in 2019 SCC 12 governs the standard of review.',
+                    'decision': 'need_more_context', 'attribution': 'party',
+                    'reason_code': 'attribution_unclear', 'reason': 'Repeating unchanged context.',
+                    'context_complete': False}}
+            from jsonschema import Draft202012Validator
+            self.assertFalse(Draft202012Validator(p4['manifest']['schema']).is_valid(repeated))
+            self.assertIn('source_context_unavailable',
+                          {tool['name'] for tool in p4['payload']['available_tools']})
+            self.assertIsNone(engine2.state().final)
 
     def test_sticky_source_context_and_nonterminal_schema_rejection_pause(self):
         text = (
