@@ -1,0 +1,90 @@
+{
+  "date_local": "2026-12-13",
+  "status": "PASS_OFFLINE_READY_FOR_AG_PREFLIGHT",
+  "tests": {
+    "command": "./.venv/Scripts/python.exe -B -m unittest pipeline_v2.experiments.cm4_reranker_targeted.tests -v",
+    "passed": 16
+  },
+  "input_binding": "3fe90624729ae61ec0a084f0b70dc02601bae70dd3d16308dfa1ed0e761bc4cf",
+  "requests": 3,
+  "passages_per_model": 232,
+  "baseline_gold_hits": [
+    "033345.txt"
+  ],
+  "baseline_gold_recall": 0.25,
+  "source_artifact_checks": "prepared binding, source hash/offset/text, saved scores/top10 parity",
+  "runtime_status": {
+    "paused": false,
+    "claimed": false,
+    "client_records": [],
+    "validation_errors": [],
+    "calls": []
+  },
+  "new_inference_calls": 0,
+  "new_deployments": 0,
+  "live_modal_deployment_verified": false,
+  "modal_metadata_check": "app list produced no output; interrupted without model call",
+  "limits": {
+    "input_binding": "3fe90624729ae61ec0a084f0b70dc02601bae70dd3d16308dfa1ed0e761bc4cf",
+    "runtime_pins": {
+      "core.py": "e9399cdff1bb1c8644e682cf89916f8d0270666b5a0400119134cc69994f746e",
+      "replay.py": "c2ed101034ce027a36a10853f5a9e33fc0457366a5d2326e7ffb50b2f3497b81",
+      "cli.py": "a1512dbe18ff6f61757b63ca466886b203695cd8909f5246ec4e37a86cdab9a4"
+    },
+    "cells": [
+      {
+        "label": "4b-inspect",
+        "arm": "4b",
+        "operation": "inspect",
+        "request_id": null
+      },
+      {
+        "label": "8b-inspect",
+        "arm": "8b",
+        "operation": "inspect",
+        "request_id": null
+      },
+      {
+        "label": "4b-9dc081ddd437c8a8",
+        "arm": "4b",
+        "operation": "score",
+        "request_id": "9dc081ddd437c8a8"
+      },
+      {
+        "label": "4b-1cac6a61a4bcf13a",
+        "arm": "4b",
+        "operation": "score",
+        "request_id": "1cac6a61a4bcf13a"
+      },
+      {
+        "label": "4b-2b176d24bf1cd63a",
+        "arm": "4b",
+        "operation": "score",
+        "request_id": "2b176d24bf1cd63a"
+      },
+      {
+        "label": "8b-9dc081ddd437c8a8",
+        "arm": "8b",
+        "operation": "score",
+        "request_id": "9dc081ddd437c8a8"
+      },
+      {
+        "label": "8b-1cac6a61a4bcf13a",
+        "arm": "8b",
+        "operation": "score",
+        "request_id": "1cac6a61a4bcf13a"
+      },
+      {
+        "label": "8b-2b176d24bf1cd63a",
+        "arm": "8b",
+        "operation": "score",
+        "request_id": "2b176d24bf1cd63a"
+      }
+    ],
+    "max_calls": 8,
+    "automatic_retries": 0,
+    "max_wait_seconds_per_call": 1200,
+    "max_input_tokens": 3801088,
+    "cost_usd": null
+  }
+}

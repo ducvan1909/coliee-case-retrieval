@@ -1,5 +1,9 @@
 # CM4 — điểm vào hiện hành
 
+## Diagnostic shortlist 016438 — 13/12/2026
+
+Đối soát local `RESULT.json` và evaluate của `selected10-evidencefix-20261213`, query case `016438.txt`: workflow COMPLETE, prediction rỗng, 58 citation decisions (45 unresolved/13 cites_other), shortlist 52 có 1/4 gold. Cả 4 gold có passages trước rerank trong hợp ba search queries [7]/[9]/[11]; chỉ `033345.txt` vào shortlist và được review theo context [9]. Chuẩn bị [replay 4B/8B độc lập](../reviews/cm4_reranker_targeted_016438_20261213/REPORT.md) và [handoff AG](../reviews/cm4_reranker_targeted_016438_20261213/AG_RUN.md): exact3 inputs/232passages mỗi model, top10 giữ nguyên, reuse baseline0.6B, 2inspect+6score/0retry. Codex chỉ prepare/check local, chưa có quality4B/8B hoặc live deployment PASS. Đây là diagnostic riêng, không chuyển campaign vận hành và không thay worker/runtime đã pin. Trạng thái runtime ở các mục lịch sử bên dưới là snapshot trước lần review này; không dùng để suy run hiện tại chưa đi tiếp.
+
 ## Continuation sẵn sàng ngày 13/12/2026 sau request 8
 
 Run hiện hành đã chuẩn bị là `selected10-evidencefix-20261213`, nguồn `selected10-contextfix-v3-20261212`. Query case `016438.txt` giữ 8 requests / 5 actions / 27 events, hai query case đầu COMPLETE. Import, non-admitting prepare request 9 và reopen runtime thật PASS, drift/artifact_errors rỗng, 0 inference mới. Request 9 là `73d9cf4ccebf23e4dcb1989f1e092eef1e4d26fad905aa14d4939f268f268548`. AG dùng [bàn giao evidence continuation](CM4_AG_EVIDENCE_CONTINUATION.md). Nguồn đã fence sang target. Xem [lịch sử lỗi và bản sửa](CM4_CONTEXT_RECOVERY.md). Các hướng dẫn releasefix và resume contextfix trước request 8 bên dưới thuộc lịch sử.
