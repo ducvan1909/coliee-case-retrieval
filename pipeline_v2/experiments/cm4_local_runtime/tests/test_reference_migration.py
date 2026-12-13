@@ -4,6 +4,8 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sqlite3
+import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 
@@ -93,6 +95,22 @@ class ReferenceMigrationTests(unittest.TestCase):
         status = migration.train_run.status_run(self.root, target.name)
         self.assertEqual(status['artifact_errors'], [])
         self.assertEqual(status['cases'][0]['status'], 'COMPLETE')
+        code = (
+            'import json,sys; from pathlib import Path; '
+            'from pipeline_v2.experiments.cm4_local_runtime import train_run; '
+            'from pipeline_v2.experiments.evaluate_local_campaign import evaluate_run; '
+            'root=Path(sys.argv[1]); target=sys.argv[2]; '
+            'status=train_run.status_run(root,target); '
+            'evaluation=evaluate_run(train_run.run_path(root,target),Path(sys.argv[3])); '
+            'print(json.dumps({"errors":status["artifact_errors"],'
+            '"complete":evaluation["complete_cases"],"cases":evaluation["cases"]}))')
+        process = subprocess.run([sys.executable, '-B', '-c', code, str(self.root), target.name, str(self.labels)],
+                                 capture_output=True, text=True, timeout=90)
+        self.assertEqual(process.returncode, 0, process.stderr)
+        independent = json.loads(process.stdout)
+        self.assertEqual(independent['errors'], [])
+        self.assertEqual(independent['complete'], 1)
+        self.assertEqual(independent['cases'], self.baseline_evaluation['cases'])
         migration.train_run.pause_run(self.root, target.name)
         self.assertFalse((self.owner / 'PAUSE').exists())
         self.assertFalse((target / self.completed['run_relative']).exists())

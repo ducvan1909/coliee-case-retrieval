@@ -164,6 +164,7 @@ class MigrationTests(unittest.TestCase):
                 self.assertEqual(len(proof['completed_plans']), completed)
                 self.assertEqual(m.events(target / proof['active_case'])[1:], before[1:])
                 self.assertEqual(value['provider_calls'], 0)
+                self.assertEqual(value['accounting_scope'], 'selected_named_run_durable_receipts')
 
     def test_ready_progressed_child_returns_without_journal_replay(self):
         self.source(2)

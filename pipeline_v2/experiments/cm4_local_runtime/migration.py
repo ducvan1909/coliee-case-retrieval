@@ -363,6 +363,7 @@ def _response(target, manifest):
             'evaluate_command': './.venv/Scripts/python.exe -B -m pipeline_v2.run evaluate --run ' + target.name,
             'rehearsal': require_ready(target, manifest), 'current_position': current,
             'storage_mode': proof.get('storage_mode', 'copy'), 'reference_dependencies': dependencies(manifest),
+            'accounting_scope': proof.get('accounting_scope', 'selected_named_run_durable_receipts'),
             'required_runs': required_runs(target, manifest),
             'log_root': str(target / 'logs'),
             'active_artifacts': {name: str(active_path / relative) if active_path else None for name, relative in {
@@ -429,6 +430,7 @@ def build_descriptor(root, source, parent, classified, policy, code, *, storage_
             'completed_plans': classified['completed_plans'], 'active_case': active,
             'event_count': len(native), 'source_events_sha256': fingerprint(native),
             'usage': RunState(native).usage(), 'baseline': classified['baseline'],
+            'accounting_scope': 'selected_named_run_durable_receipts',
             'helper_bindings': historical_bindings,
             'original_case_code': storage.read(source / active / 'PLAN.json')['manifest']['code'] if active else {},
             'compatibility': policy, 'reviewed_code': code, 'storage_mode': storage_mode,
@@ -491,6 +493,13 @@ def migrate(root, run, *, compatibility=None, storage_mode='copy'):
                 resolve_case(source, row, parent, validate=True)
                 continue
             case = source / row['run_relative']
+            if not (case / 'PLAN.json').exists():
+                # The named-run lock serializes preparation of future query
+                # cases. Creating a case writer lock here would leave a file
+                # behind and make plans.prepare reject its nonempty directory.
+                if (case / 'work').exists():
+                    raise ValueError('Uninitialized query case has work requiring reconciliation: ' + row['query_id'])
+                continue
             locks.enter_context(runner.writer_lock(case))
             if (case / 'work/native/session/events.sqlite3').exists():
                 locks.enter_context(_ledger_writer_lock(case))
