@@ -3,7 +3,6 @@ from copy import deepcopy
 from pathlib import Path
 import sqlite3
 from uuid import uuid4
-from contextlib import ExitStack
 
 from pipeline_v2.agent_harness.contracts import fingerprint
 from pipeline_v2.agent_harness.ledger import Ledger, RunState
@@ -24,6 +23,46 @@ CHANGED = schema_recovery.ALLOWED_CHANGED | {
     'pipeline_v2/experiments/cm4_local_runtime/source_context_recovery.py',
     'pipeline_v2/experiments/cm4_local_runtime/schema_prepare_transaction.py',
 }
+
+EVIDENCE_SOURCE_RUN = '428cfa6520d09bb855b12529606c877d6f2e0b82fe5e651edf1d81503abc2d60'
+EVIDENCE_SOURCE_EVENTS = '3c8398a1468a343db2fdf267e9a9af080343600fc171a501630ef0cf8b89dbb7'
+EVIDENCE_REQUEST = 'ba3de859abfcf48d4ad18df150245279549c680e33ce964aafa937582705ac16'
+INCIDENTS = {
+    SOURCE_RUN: {'events': SOURCE_EVENTS, 'event_count': 23, 'requests': 7, 'actions': 4},
+    EVIDENCE_SOURCE_RUN: {'events': EVIDENCE_SOURCE_EVENTS, 'event_count': 27, 'requests': 8, 'actions': 5},
+}
+EVIDENCE_CHANGED = {
+    'pipeline_v2/experiments/cm4_local_runtime/train_run.py',
+    'pipeline_v2/experiments/context_manager_v2/generation_recovery.py',
+    'pipeline_v2/experiments/cm4_local_runtime/source_context_recovery.py',
+}
+
+
+def incident(proof):
+    reviewed = INCIDENTS.get(proof.get('source_run_sha256'))
+    if (proof.get('version') != VERSION or reviewed is None
+            or proof.get('source_events_sha256') != reviewed['events']):
+        raise ValueError('Unknown context continuation')
+    return reviewed
+
+
+def validate_source(root, source, manifest=None):
+    manifest = manifest or train_run.read_run(source)
+    if manifest.get('source_context_recovery'):
+        return validate_import(root, source, manifest, check_current_code=False)
+    return schema_recovery.validate_import(root, source, manifest, check_current_code=False)
+
+
+def settled_source(state, proof):
+    reviewed = incident(proof)
+    if proof['source_run_sha256'] == SOURCE_RUN:
+        return continuation_allowed(state, proof)
+    receipt = state.last_receipt or {}
+    return bool(len(state.requests) == reviewed['requests'] and state.actions == reviewed['actions']
+                and not any((state.in_flight, state.active_action, state.pending_action, state.final))
+                and receipt.get('request_id') == EVIDENCE_REQUEST and receipt.get('seq') == 25
+                and receipt.get('status') == 'success' and receipt.get('received_response') is True
+                and receipt.get('schema_validation') == 'passed' and not receipt.get('telemetry_error'))
 
 
 def compatible_plan(old, new):
@@ -70,32 +109,33 @@ def events(case):
     return Ledger(case / 'work/native/session').read()
 
 
-def validate_import(root, directory, manifest=None, require_fence=True):
+def validate_import(root, directory, manifest=None, require_fence=True, check_current_code=True):
     root, directory = Path(root).resolve(), Path(directory).resolve()
     manifest = manifest or train_run.read_run(directory)
     proof = manifest['source_context_recovery']
-    if proof.get('version') != VERSION or proof['source_run_sha256'] != SOURCE_RUN:
-        raise ValueError('Unknown context continuation')
+    reviewed = incident(proof)
+    event_count = reviewed['event_count']
     source = train_run.run_path(root, proof['source_directory'])
     if proof.get('target_directory') != str(directory) or proof.get('active_case') != ACTIVE:
         raise ValueError('Context recovery target identity differs')
-    if storage.digest(source / 'RUN.json') != SOURCE_RUN:
+    if storage.digest(source / 'RUN.json') != proof['source_run_sha256']:
         raise ValueError('Context recovery source manifest differs')
-    schema_recovery.validate_import(root, source, check_current_code=False)
+    validate_source(root, source)
     for name, pin in proof['source_files'].items():
         if storage.digest(source / name) != pin:
             raise ValueError('Context recovery source drift ' + name)
-    for name, pin in proof['reviewed_code'].items():
-        if storage.digest(root / name) != pin:
-            raise ValueError('Context recovery code drift ' + name)
+    if check_current_code:
+        for name, pin in proof['reviewed_code'].items():
+            if storage.digest(root / name) != pin:
+                raise ValueError('Context recovery code drift ' + name)
     parent_events = events(source / ACTIVE)
     child_events = events(directory / ACTIVE)
-    if (fingerprint(parent_events) != SOURCE_EVENTS or child_events[1:23] != parent_events[1:]
-            or len(child_events) < 23):
+    if (fingerprint(parent_events) != reviewed['events'] or child_events[1:event_count] != parent_events[1:]
+            or len(child_events) < event_count):
         raise ValueError('Context recovery native prefix differs')
     compatible_header(parent_events[0], child_events[0])
     marker = storage.read(directory / 'CONTEXT_IMPORTED.json')
-    if marker != {'descriptor_sha256': fingerprint(proof), 'prefix_sha256': fingerprint(child_events[:23])}:
+    if marker != {'descriptor_sha256': fingerprint(proof), 'prefix_sha256': fingerprint(child_events[:event_count])}:
         raise ValueError('Context recovery marker differs')
     for relative, pin in proof['source_files'].items():
         completed = any(relative.startswith(case + '/') for case in proof['completed_plans'])
@@ -130,20 +170,24 @@ def _prepare(root, source_name, name):
         if fence.exists() and storage.read(fence).get('target_directory') != str(target):
             raise ValueError('Source is fenced to another continuation')
         parent = train_run.read_run(source)
-        schema_recovery.validate_import(root, source, parent, check_current_code=False)
-        for relative, pin in {**parent['input_pins'], **parent['source_pins']}.items():
-            if relative not in CHANGED and storage.digest(root / relative) != pin:
-                raise ValueError('Unreviewed source input/code drift ' + relative)
-        if storage.digest(source / 'RUN.json') != SOURCE_RUN:
+        validate_source(root, source, parent)
+        source_hash = storage.digest(source / 'RUN.json')
+        if source_hash not in INCIDENTS:
             raise ValueError('Unexpected source run')
+        reviewed = INCIDENTS[source_hash]
+        allowed_changes = EVIDENCE_CHANGED if source_hash == EVIDENCE_SOURCE_RUN else CHANGED
+        for relative, pin in {**parent['input_pins'], **parent['source_pins']}.items():
+            if relative not in allowed_changes and storage.digest(root / relative) != pin:
+                raise ValueError('Unreviewed source input/code drift ' + relative)
         old_plan = storage.read(source / ACTIVE / 'PLAN.json')
         for relative, record in old_plan['manifest']['files'].items():
-            if relative not in CHANGED and storage.digest(root / relative) != record['sha256']:
+            if relative not in allowed_changes and storage.digest(root / relative) != record['sha256']:
                 raise ValueError('Unreviewed context source artifact drift ' + relative)
         parent_events = events(source / ACTIVE)
         state = RunState(parent_events)
-        if fingerprint(parent_events) != SOURCE_EVENTS or not continuation_allowed(
-                state, {'version': VERSION, 'source_events_sha256': SOURCE_EVENTS}):
+        source_proof = {'version': VERSION, 'source_run_sha256': source_hash,
+                        'source_events_sha256': reviewed['events']}
+        if fingerprint(parent_events) != reviewed['events'] or not settled_source(state, source_proof):
             raise ValueError('Context recovery requires exact settled source')
         completed = {}
         for row in parent['cases'][:2]:
@@ -160,8 +204,8 @@ def _prepare(root, source_name, name):
         inventory['RUN.json.sha256'] = storage.digest(source / 'RUN.json.sha256')
         from pipeline_v2.experiments.cm4_modal_runtime.source_closure import source_closure
         code = source_closure(root, entries=('pipeline_v2.run',))
-        proof = {'version': VERSION, 'source_run_sha256': SOURCE_RUN,
-                 'source_events_sha256': SOURCE_EVENTS, 'active_case': ACTIVE,
+        proof = {'version': VERSION, 'source_run_sha256': source_hash,
+                 'source_events_sha256': reviewed['events'], 'active_case': ACTIVE,
                  'source_directory': str(source), 'target_directory': str(target),
                  'completed_plans': completed, 'source_files': inventory,
                  'reviewed_code': {name: storage.digest(root / name) for name in code}}
@@ -170,7 +214,7 @@ def _prepare(root, source_name, name):
         with runner.writer_lock(transaction):
             journal = PreparationJournal(transaction, source, target, proof)
             try:
-                if target.exists() and len(events(target / ACTIVE)) > 23:
+                if target.exists() and len(events(target / ACTIVE)) > reviewed['event_count']:
                     raise ValueError('Context recovery target already has new native effects')
                 journal.recover()
                 if target.exists() and not (target / 'RUN.json').exists():
@@ -185,6 +229,8 @@ def _prepare(root, source_name, name):
 
 def materialize(root, source, target, parent, parent_events, proof, journal):
     name = target.name
+    reviewed = incident(proof)
+    event_count = reviewed['event_count']
     if not target.exists():
         manifest = train_run.create_run(root, name, parent['selection'],
             config=parent['config_path'], bindings=parent['helper_bindings'],
@@ -224,7 +270,7 @@ def materialize(root, source, target, parent, parent_events, proof, journal):
             with ledger.writer() as db:
                 current = ledger.read(db)
                 compatible_header(parent_events[0], current[0])
-                if current[1:] != parent_events[1:len(current)] or len(current) > 23:
+                if current[1:] != parent_events[1:len(current)] or len(current) > event_count:
                     raise ValueError('Context recovery already has new effects')
                 with sqlite3.connect((source / ACTIVE / 'work/native/session/events.sqlite3').resolve().as_uri() + '?mode=ro', uri=True) as reader:
                     records = reader.execute('SELECT seq,record FROM events WHERE seq > ? ORDER BY seq', (len(current),)).fetchall()
@@ -238,9 +284,15 @@ def materialize(root, source, target, parent, parent_events, proof, journal):
                 before = engine.state().usage()
                 preview = engine.prepare(admit=False)
                 if (preview.get('status') != 'ready' or engine.state().usage() != before
-                        or preview.get('manifest', {}).get('request_id') != fingerprint([engine.harness.identity.run_id, 'request', 8])
-                        or not preview['manifest']['context']['survey']['context_requests'][-1].get('neighbor_expansion_attempted')):
+                        or preview.get('manifest', {}).get('request_id') != fingerprint([engine.harness.identity.run_id, 'request', reviewed['requests'] + 1])
+                        or len(engine.events()) != event_count):
                     raise ValueError('Context recovery preview is not ready')
+                if proof['source_run_sha256'] == SOURCE_RUN:
+                    if not preview['manifest']['context']['survey']['context_requests'][-1].get('neighbor_expansion_attempted'):
+                        raise ValueError('Legacy context preview lacks neighbor expansion')
+                elif (engine._generation_pending is not None
+                      or 'source_context_unavailable' not in {tool['name'] for tool in preview['payload']['available_tools']}):
+                    raise ValueError('Evidence recovery preview retains stale recovery or lacks unavailable action')
                 storage.write(target / 'CONTEXT_REHEARSAL.json', {
                     'status': 'PASS_OFFLINE_READY', 'request_id': preview['manifest']['request_id'],
                     'native_usage': before, 'provider_calls': 0, 'modal_calls': 0})
@@ -248,7 +300,7 @@ def materialize(root, source, target, parent, parent_events, proof, journal):
                                       'descriptor_sha256': fingerprint(proof)})
         validate_import(root, target, manifest)
         return {'status': 'PREPARED_CONTEXT_CONTINUATION', 'run': str(target),
-                'inherited_requests': 7, 'provider_calls': 0, 'modal_calls': 0}
+                'inherited_requests': reviewed['requests'], 'provider_calls': 0, 'modal_calls': 0}
 
 
 

@@ -310,7 +310,7 @@ def status_run(root, run):
             'run': str(directory), 'case_count': len(cases), 'cases': cases,
             'runtime_status': runtime_status, 'drift': changed, 'runtime_compatible': not changed,
             'artifact_errors': errors, 'continuation_target': continuation,
-            'inherited_history': manifest.get('schema_recovery') is not None}
+            'inherited_history': any(manifest.get(key) is not None for key in ('schema_recovery', 'source_context_recovery'))}
 
 
 def _prepare_cases(root, directory, manifest, rows=None):
