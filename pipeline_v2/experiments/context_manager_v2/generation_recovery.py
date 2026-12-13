@@ -9,6 +9,7 @@ Unifies:
   query, and workflow review length truncation recovery with max 2 repairs.
 """
 from copy import deepcopy
+from hashlib import sha256
 
 from pipeline_v2.agent_harness.contracts import HarnessError, fingerprint
 
@@ -162,6 +163,67 @@ def evidence_binding(manifest):
     })
 
 
+def _survey_evidence_boundaries(engine, rows):
+    """Retire old failures after a successful assessment with newly delivered bytes.
+
+    Keep cumulative visibility per paragraph so revisiting an earlier view cannot
+    replenish the repair allowance. Read the immutable admissions for legacy
+    receipts as well as new ones, without relying on changing wire bindings.
+    """
+    from . import survey_policy
+    source_hash = engine.harness.identity.query_source_hash
+    seen = {}
+    admissions = {}
+    actions = {}
+    boundaries = {}
+    for index, event in enumerate(rows):
+        kind = event.get('kind')
+        if kind == 'request_admitted':
+            context = event.get('cm_context') or {}
+            source = context.get('query_span_record') or {}
+            if (context.get('survey', {}).get('phase') != 'survey'
+                    or source.get('source_hash') != source_hash):
+                continue
+            paragraph = _paragraph_span(engine, source.get('span_bytes'))
+            if not paragraph:
+                continue
+            key = tuple(paragraph)
+            spans = []
+            for excerpt in event.get('excerpts', []):
+                span = excerpt.get('span_bytes')
+                text = excerpt.get('text')
+                if (excerpt.get('source_hash') != source_hash or not isinstance(text, str)
+                        or not isinstance(span, (list, tuple)) or len(span) != 2
+                        or any(type(value) is not int for value in span)
+                        or span[0] < 0 or span[1] <= span[0]):
+                    continue
+                raw = text.encode('utf-8')
+                if (len(raw) != span[1] - span[0]
+                        or sha256(raw).hexdigest() != excerpt.get('text_sha256')):
+                    continue
+                spans.append(list(span))
+            previous = seen.get(key, [])
+            novel = bool(survey_policy.subtract(spans, previous))
+            admissions[event['request_id']] = (key, novel)
+            seen[key] = survey_policy.union([*previous, *spans])
+        elif kind == 'action_started':
+            action = event.get('action') or {}
+            admission = admissions.get(event.get('request_id'))
+            if action.get('action') in SURVEY_ACTIONS and admission:
+                args = action.get('args') or {}
+                assessments = (args.get('assessments', []) if action['action'] == 'assess_source_needs'
+                               else [args.get('assessment') or {}])
+                if any(assessment.get('source_hash') == source_hash
+                       and assessment.get('paragraph_span_bytes') == list(admission[0])
+                       for assessment in assessments):
+                    actions[event['action_id']] = admission
+        elif kind == 'action_result' and event.get('status') == 'success':
+            admission = actions.get(event.get('action_id'))
+            if admission and admission[1]:
+                boundaries[admission[0]] = index
+    return boundaries
+
+
 def pending(engine, context, events=None, *, span=None):
     """Return the most recent unresolved failed work across survey and review phases."""
     if not getattr(engine, 'generation_recovery_policy', None):
@@ -190,7 +252,8 @@ def pending(engine, context, events=None, *, span=None):
     target_para = _paragraph_span(engine, span) if span is not None else None
     latest = None
     distinct_requests = {}
-    for event in rows:
+    boundaries = _survey_evidence_boundaries(engine, rows)
+    for index, event in enumerate(rows):
         marker = event.get('cm_generation_recovery') if event.get('kind') == 'request_result' else None
         if not marker or marker.get('version') != VERSION:
             continue
@@ -206,10 +269,13 @@ def pending(engine, context, events=None, *, span=None):
             distinct_requests.pop(tuple(work_para or work['span_bytes']), None)
             continue
         key = tuple(work_para or work['span_bytes'])
+        if index < boundaries.get(key, -1):
+            continue
         bucket = distinct_requests.setdefault(key, {})
         bucket[marker['request_id']] = marker
     # Select the most recent active unresolved marker
-    for event in reversed(rows):
+    for index in range(len(rows) - 1, -1, -1):
+        event = rows[index]
         marker = event.get('cm_generation_recovery') if event.get('kind') == 'request_result' else None
         if not marker or marker.get('version') != VERSION:
             continue
@@ -227,6 +293,8 @@ def pending(engine, context, events=None, *, span=None):
             if not sub_rem:
                 continue
         key = tuple(work_para or work['span_bytes'])
+        if index < boundaries.get(key, -1):
+            continue
         count = len(distinct_requests.get(key, {}))
         resolved = deepcopy(marker)
         resolved['failures'] = max(resolved['failures'], count)

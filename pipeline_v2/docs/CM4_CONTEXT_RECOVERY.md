@@ -1,5 +1,17 @@
 # Phục hồi survey thiếu ngữ cảnh nguồn
 
+## Điểm dừng mới sau request 8 ngày 13/12/2026
+
+`selected10-contextfix-v3-20261212` đã ghi thành công request 8 và action result tại event 27, rồi pause trước request 9 vì marker recovery cũ tại event 23. Run SHA-256 là `428cfa6520d09bb855b12529606c877d6f2e0b82fe5e651edf1d81503abc2d60`, fingerprint 27 events là `3c8398a1468a343db2fdf267e9a9af080343600fc171a501630ef0cf8b89dbb7`.
+
+Bản sửa ngày 13/12 đọc immutable admissions và action results để kết thúc đợt recovery cũ khi successful survey assessment đã nhận thêm byte nguồn. Kiểm source hash, UTF-8 byte length, text SHA-256 và union coverage đã gửi cho paragraph. Binding, alias hoặc schema thay đổi riêng lẻ giữ nguyên allowance. Đọc lại vùng từng thấy giữ nguyên allowance. Ledger, markers cũ và usage được giữ để đối soát.
+
+Các lệnh resume bên dưới thuộc bàn giao trước request 8. Campaign này đã pin runtime trước bản sửa mới. Bước vận hành tiếp theo cần continuation mới nhập đủ 27 events, giữ hai query case COMPLETE và toàn bộ 8 requests của query case thứ ba, rồi kiểm non-admitting prepare request 9 trên pins mới. Chưa có campaign con sau event 27 được chuẩn bị hoặc nghiệm thu.
+
+Baseline mới toàn lineage là 635 controller requests, 2.592.148 input / 55.914 output, known USD 0,21273831480. Một controller unknown cost, reserved USD 0,0069021696 cùng bảy embedding calls lịch sử và Modal billing unknown tiếp tục được giữ riêng.
+
+Kiểm local bản sửa gồm 28 unittest PASS trong các modules test_recovery_contract_regressions, test_merged_hardening, test_context_request_recovery và test_source_context_recovery_boundary. Đọc ledger thật với survey_completion.snapshot thật xác nhận event 23 còn exhausted và event 27 trả pending=None, remaining vẫn [7872,7978]. Hai regression mới dùng ledger giả lập. Chưa kiểm Engine.prepare request 9 và reopen trên continuation mới sau event 27. Không có provider/helper inference trong đợt sửa này.
+
 Điểm dừng nguồn là run `selected10-releasefix-20261212`, query case thứ ba `016438.txt`, request `9249ed699e2f7fab1254f4c73648a997ae611fea816bc8e585941aad91cd5295`, receipt 23. Đoạn `[7872,7978]` có hai FRAGMENT_SUPPRESSED. Model lặp need_more_context trên evidence không đổi, tới failures=3 thì pause generation_recovery_exhausted.
 
 ## Contract phục hồi

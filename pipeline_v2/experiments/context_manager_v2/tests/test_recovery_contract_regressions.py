@@ -82,6 +82,62 @@ class RecoveredActionContractTests(unittest.TestCase):
         legacy = {'action': 'conclude_search_query', 'args': {'unresolved_reason': 'No supporting passage found.'}}
         grammar_compat.check_reason(legacy, unresolved=True)
 
+    def test_new_delivered_bytes_retire_exhausted_survey_recovery(self):
+        self._assert_survey_recovery_retirement(new_text='adjacent source bytes')
+
+    def test_new_binding_for_same_bytes_does_not_retire_exhausted_recovery(self):
+        self._assert_survey_recovery_retirement(new_text='old source bytes', expect_exhausted=True)
+
+    def _assert_survey_recovery_retirement(self, *, new_text, expect_exhausted=False):
+        from hashlib import sha256
+        from unittest.mock import patch
+
+        source_hash = 'a' * 64
+        paragraph = [0, 100]
+        engine = SimpleNamespace(
+            generation_recovery_policy=generation_recovery.POLICY,
+            harness=SimpleNamespace(
+                identity=SimpleNamespace(query_source_hash=source_hash),
+                query_paragraphs=({'span_bytes': paragraph},),
+            ),
+        )
+        context = {'survey': {'phase': 'survey'}}
+        work = {'kind': 'repeated_source_context', 'source_hash': source_hash,
+                'span_bytes': [10, 20], 'paragraph_span': paragraph}
+        events = []
+        for index in range(3):
+            events.extend([
+                {'kind': 'request_admitted', 'request_id': f'old-{index}',
+                 'cm_context': {'survey': {'phase': 'survey'}, 'query_span_record': {
+                     'source_hash': source_hash, 'span_bytes': paragraph}},
+                 'excerpts': [{'source_hash': source_hash, 'span_bytes': [0, len(b'old source bytes')],
+                               'text': 'old source bytes',
+                               'text_sha256': sha256(b'old source bytes').hexdigest()}]},
+                {'kind': 'request_result', 'cm_generation_recovery': {
+                    'version': generation_recovery.VERSION, 'request_id': f'old-{index}',
+                    'work': work, 'failures': index + 1}},
+            ])
+        events.extend([
+            {'kind': 'request_admitted', 'request_id': 'request-8',
+             'cm_context': {'survey': {'phase': 'survey'}, 'query_span_record': {
+                 'source_hash': source_hash, 'span_bytes': paragraph}},
+             'excerpts': [{'source_hash': source_hash, 'span_bytes':
+                           ([len(b'old source bytes'), len(b'old source bytes') + len(new_text.encode())]
+                            if new_text != 'old source bytes' else [0, len(b'old source bytes')]),
+                           'text': new_text, 'text_sha256': sha256(new_text.encode()).hexdigest()}]},
+            {'kind': 'action_started', 'action_id': 'action-8', 'request_id': 'request-8',
+             'action': {'action': 'assess_source_needs', 'args': {'assessments': [{
+                 'source_hash': source_hash, 'paragraph_span_bytes': paragraph}]}}},
+            {'kind': 'action_result', 'action_id': 'action-8', 'status': 'success'},
+        ])
+        with patch.object(generation_recovery, '_remaining', return_value=[[10, 20]]):
+            marker = generation_recovery.pending(engine, context, events, span=[10, 20])
+        if expect_exhausted:
+            self.assertIsNotNone(marker)
+            self.assertTrue(marker['exhausted'])
+        else:
+            self.assertIsNone(marker)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,5 +1,9 @@
 # CM4 — điểm vào hiện hành
 
+## Điểm dừng ngày 13/12/2026 sau request 8
+
+Run hiện hành là `selected10-contextfix-v3-20261212`, query case `016438.txt`, 8 requests / 5 actions / 27 events. Request 8 và action thành công, runtime pause trước request 9 vì survey recovery marker cũ. Hai query case đầu COMPLETE. Bản sửa retirement theo byte evidence mới đã được triển khai, xem [điểm dừng và điều kiện continuation](CM4_CONTEXT_RECOVERY.md). Cần chuẩn bị và nghiệm thu continuation sau event 27 trước inference tiếp theo. Các hướng dẫn releasefix và resume contextfix trước request 8 bên dưới thuộc lịch sử.
+
 Cập nhật ngày 12/12/2026 từ artifact local. Mục tiêu của trang này là tìm đúng run, điểm dừng và bằng chứng trước khi sửa hoặc vận hành. Đối chiếu lại trạng thái thực tế trước mỗi hành động.
 
 ## Workload hiện hành sau bản vá request 74
