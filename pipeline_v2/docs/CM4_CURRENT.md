@@ -1,8 +1,8 @@
 # CM4 — điểm vào hiện hành
 
-## Điểm dừng ngày 13/12/2026 sau request 8
+## Continuation sẵn sàng ngày 13/12/2026 sau request 8
 
-Run hiện hành là `selected10-contextfix-v3-20261212`, query case `016438.txt`, 8 requests / 5 actions / 27 events. Request 8 và action thành công, runtime pause trước request 9 vì survey recovery marker cũ. Hai query case đầu COMPLETE. Bản sửa retirement theo byte evidence mới đã được triển khai, xem [điểm dừng và điều kiện continuation](CM4_CONTEXT_RECOVERY.md). Cần chuẩn bị và nghiệm thu continuation sau event 27 trước inference tiếp theo. Các hướng dẫn releasefix và resume contextfix trước request 8 bên dưới thuộc lịch sử.
+Run hiện hành đã chuẩn bị là `selected10-evidencefix-20261213`, nguồn `selected10-contextfix-v3-20261212`. Query case `016438.txt` giữ 8 requests / 5 actions / 27 events, hai query case đầu COMPLETE. Import, non-admitting prepare request 9 và reopen runtime thật PASS, drift/artifact_errors rỗng, 0 inference mới. Request 9 là `73d9cf4ccebf23e4dcb1989f1e092eef1e4d26fad905aa14d4939f268f268548`. AG dùng [bàn giao evidence continuation](CM4_AG_EVIDENCE_CONTINUATION.md). Nguồn đã fence sang target. Xem [lịch sử lỗi và bản sửa](CM4_CONTEXT_RECOVERY.md). Các hướng dẫn releasefix và resume contextfix trước request 8 bên dưới thuộc lịch sử.
 
 Cập nhật ngày 12/12/2026 từ artifact local. Mục tiêu của trang này là tìm đúng run, điểm dừng và bằng chứng trước khi sửa hoặc vận hành. Đối chiếu lại trạng thái thực tế trước mỗi hành động.
 

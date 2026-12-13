@@ -1,5 +1,9 @@
 # Phục hồi survey thiếu ngữ cảnh nguồn
 
+## Continuation sau event 27 đã sẵn sàng
+
+Ngày 13/12/2026, `selected10-evidencefix-20261213` đã chuẩn bị exit 0, import và reopen PASS với 0 provider/Modal inference. Giữ hai query case COMPLETE, 27 events và usage 8 requests/5 actions của query case thứ ba. Request 9 sẵn sàng, marker recovery cũ đã hết hiệu lực. Bàn giao hiện hành tại [AG evidence continuation](CM4_AG_EVIDENCE_CONTINUATION.md). Phần chưa có campaign con bên dưới mô tả thời điểm kết thúc đợt sửa code trước khi chuẩn bị continuation này.
+
 ## Điểm dừng mới sau request 8 ngày 13/12/2026
 
 `selected10-contextfix-v3-20261212` đã ghi thành công request 8 và action result tại event 27, rồi pause trước request 9 vì marker recovery cũ tại event 23. Run SHA-256 là `428cfa6520d09bb855b12529606c877d6f2e0b82fe5e651edf1d81503abc2d60`, fingerprint 27 events là `3c8398a1468a343db2fdf267e9a9af080343600fc171a501630ef0cf8b89dbb7`.

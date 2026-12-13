@@ -1,5 +1,9 @@
 # Bàn giao Pipeline V2 cho Codex trên máy khác
 
+## Continuation sau event 27 ngày 13/12/2026
+
+Tra [CM4 hiện hành](pipeline_v2/docs/CM4_CURRENT.md) và [bàn giao evidence continuation](pipeline_v2/docs/CM4_AG_EVIDENCE_CONTINUATION.md) trước vận hành. Target mới là `selected10-evidencefix-20261213`, kế thừa hai query case COMPLETE và 8 requests/5 actions của `016438.txt`. Chỉ dùng lệnh khi mục nghiệm thu bàn giao ghi PASS. Các mốc request 74 và phục hồi bên dưới thuộc lịch sử.
+
 ## Điểm dừng hiện hành của selected10
 
 Sau continuation đầu, `selected10-schemafix-20261211` đã tới request 74 và dừng tại receipt 293 vì host từ chối khoảng trắng cuối reason. Dùng [bàn giao continuation sau request 74](pipeline_v2/docs/CM4_AG_RELEASE_CONTINUATION.md) sau khi Codex xác nhận run con `selected10-releasefix-20261212` có rehearsal PASS. Các lệnh phục hồi shard và receipt 171 bên dưới thuộc các điểm dừng trước.
