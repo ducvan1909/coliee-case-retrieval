@@ -23,6 +23,10 @@ def main(argv=None):
     train.add_argument('--config', default=train_run.plans.RECOVERY_ENTRY)
     train.add_argument('--helper-bindings', type=Path)
     train.add_argument('--dry-run', action='store_true')
+    migrate = commands.add_parser('migrate', help='Prepare a reviewed continuation offline; never run inference')
+    migrate.add_argument('--run', required=True)
+    migrate.add_argument('--compatibility', type=Path)
+    migrate.add_argument('--storage-mode', choices=('copy', 'reference'), default='copy')
     for command in ('status', 'resume', 'pause', 'evaluate'):
         child = commands.add_parser(command)
         child.add_argument('--run', required=True)
@@ -41,6 +45,9 @@ def main(argv=None):
         value = train_run.train(root, name=args.name, query=args.query, queries=args.queries,
                                 query_file=args.query_file, all_queries=args.all_queries,
                                 config=args.config, bindings=bindings, dry_run=args.dry_run)
+    elif args.command == 'migrate':
+        from pipeline_v2.experiments.cm4_local_runtime.migration import migrate
+        value = migrate(root, args.run, compatibility=args.compatibility, storage_mode=args.storage_mode)
     elif args.command == 'evaluate':
         from pipeline_v2.experiments.evaluate_local_campaign import evaluate_run
         labels = args.labels if args.labels.is_absolute() else root / args.labels

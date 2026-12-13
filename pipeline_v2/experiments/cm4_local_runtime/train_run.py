@@ -1,5 +1,5 @@
 """Named sequential train-query runs over sealed local CM4 case plans."""
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout, ExitStack
 from copy import deepcopy
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -16,6 +16,7 @@ from pipeline_v2.m0 import case_id
 from pipeline_v2.experiments.cm4_modal_runtime.compute import storage
 from pipeline_v2.experiments.cm4_modal_runtime.source_closure import source_closure
 from . import plan as plans, runner, windows_io
+from .case_artifacts import resolve_case
 from .__main__ import credentials
 from .campaign import summarize_case
 from .provider_wait import write_status
@@ -193,14 +194,15 @@ def read_run(directory, *, validate_plans=True):
             or value['cases'] != value['selection']['cases']):
         raise ValueError('Named run selection differs')
     for row in value['cases']:
-        path = directory / row['run_relative'] / 'PLAN.json'
+        resolved = resolve_case(directory, row, value)
+        path = resolved.path('PLAN.json', required=False)
         if validate_plans and (path.exists() or path.with_name('PLAN.json.sha256').exists()):
             _check_plan_identity(storage.read(path), value, row)
     return value
 
 
 def _check_plan_identity(plan, manifest, row):
-    recovery = manifest.get('source_context_recovery')
+    recovery = manifest.get('migration') or manifest.get('source_context_recovery')
     if recovery and row['run_relative'] in recovery['completed_plans']:
         if plan != recovery['completed_plans'][row['run_relative']]:
             raise ValueError('Completed inherited case plan differs')
@@ -238,12 +240,13 @@ def _case_plan(root, directory, manifest, row):
 
 
 def _saved_result(directory, row):
-    case_dir = directory / row['run_relative']
-    path = case_dir / 'RESULT.json'
+    resolved = resolve_case(directory, row)
+    case_dir = resolved.directory
+    path = resolved.path('RESULT.json', required=False)
     if not path.exists() and not path.with_name('RESULT.json.sha256').exists():
         return None
-    result = storage.read(path)
-    plan = storage.read(case_dir / 'PLAN.json')
+    result = resolved.read_json('RESULT.json')
+    plan = resolved.read_json('PLAN.json')
     recorded = result.get('state', {}).get('config', {}).get('cm23', {}).get('run_binding', {}).get('local_plan')
     if recorded != plan:
         raise ValueError('Saved result differs from its case plan ' + row['query_id'])
@@ -279,20 +282,28 @@ def status_run(root, run):
     directory = run_path(root, run)
     manifest = read_run(directory, validate_plans=False)
     cases, errors = [], []
+    if manifest.get('migration') is not None:
+        try:
+            from .migration import validate_import, require_ready
+            validate_import(root, directory, manifest)
+            require_ready(directory, manifest)
+        except (OSError, ValueError, KeyError, HarnessError, sqlite3.Error) as exc:
+            errors.append({'query_id': None, 'error': 'Continuation validation: ' + str(exc)})
     for row in manifest['cases']:
         try:
-            plan_path = directory / row['run_relative'] / 'PLAN.json'
+            resolved = resolve_case(directory, row, manifest)
+            plan_path = resolved.path('PLAN.json', required=False)
             if plan_path.exists() or plan_path.with_name('PLAN.json.sha256').exists():
                 _check_plan_identity(storage.read(plan_path), manifest, row)
             summary = summarize_case(row, _saved_result(directory, row))
             if summary['status'] == 'NOT_TERMINAL':
-                case_dir = directory / row['run_relative']
+                case_dir = resolved.directory
                 events = Ledger(case_dir / 'work/native/session').read()
                 if events:
                     state = RunState(events)
                     summary.update(native_usage=state.usage(), terminal_ledger=bool(state.final),
                                    request_in_flight=bool(state.in_flight), action_in_flight=bool(state.active_action))
-            case_status_path = directory / row['run_relative'] / 'STATUS.json'
+            case_status_path = resolved.directory / 'STATUS.json'
             if case_status_path.is_file():
                 case_status = _runtime_status(case_status_path)
                 summary['runtime_status'] = {key: case_status[key] for key in
@@ -310,7 +321,8 @@ def status_run(root, run):
             'run': str(directory), 'case_count': len(cases), 'cases': cases,
             'runtime_status': runtime_status, 'drift': changed, 'runtime_compatible': not changed,
             'artifact_errors': errors, 'continuation_target': continuation,
-            'inherited_history': any(manifest.get(key) is not None for key in ('schema_recovery', 'source_context_recovery'))}
+            'reference_dependencies': sorted({reference['source_run'] for reference in (manifest.get('migration') or {}).get('completed_references', {}).values()}),
+            'inherited_history': any(manifest.get(key) is not None for key in ('schema_recovery', 'source_context_recovery', 'migration'))}
 
 
 def _prepare_cases(root, directory, manifest, rows=None):
@@ -340,10 +352,17 @@ def execute_run(root, run, *, resume=False):
     root = Path(root).resolve()
     directory = run_path(root, run)
     _require_runtime_checkout(root)
-    with runner.writer_lock(directory), windows_io.extended_path_io():
-        if (directory / 'SCHEMA_CONTINUATION_TARGET.json').exists():
+    with runner.writer_lock(directory) as lease, windows_io.extended_path_io(), ExitStack() as validation_scope:
+        if (directory / 'SCHEMA_CONTINUATION_TARGET.json').exists() or (directory / 'SCHEMA_CONTINUATION_TARGET.json.sha256').exists():
             raise ValueError('Named run has a schema continuation target, preserve parent state')
         manifest = read_run(directory)
+        verified = None
+        if manifest.get('migration') is not None:
+            from .migration import verification_session, require_ready
+            verified = validation_scope.enter_context(verification_session(root, directory, manifest, lease))
+            require_ready(directory, manifest)
+            if not resume:
+                raise ValueError('Inherited generic continuation requires resume')
         if manifest.get('source_context_recovery') is not None:
             from .source_context_recovery import validate_import
             validate_import(root, directory, manifest)
@@ -364,7 +383,7 @@ def execute_run(root, run, *, resume=False):
         try:
             summaries = []
             for row in manifest['cases']:
-                if row['run_relative'] in (manifest.get('source_context_recovery') or {}).get('completed_plans', {}):
+                if row['run_relative'] in (manifest.get('migration') or manifest.get('source_context_recovery') or {}).get('completed_plans', {}):
                     result = _saved_result(directory, row)
                     summary = summarize_case(row, result)
                     if summary['status'] not in ('COMPLETE', 'ACCEPTED_PARTIAL'):
@@ -390,7 +409,9 @@ def execute_run(root, run, *, resume=False):
                     try:
                         with log.open('x', encoding='utf-8') as stream, redirect_stdout(stream), redirect_stderr(stream):
                             with credentials(root, manifest['entry']['configuration']):
-                                value = runner.execute(root, case_dir, mode=exit_record['mode'])
+                                value = runner.execute(root, case_dir, mode=exit_record['mode'],
+                                    **({'verification': verified} if verified is not None and
+                                       row['run_relative'] == manifest['migration']['active_case'] else {}))
                     except BaseException as exc:
                         exit_record.update(status='INTERRUPTED', exception_type=type(exc).__name__)
                         storage.write(log.with_suffix('.exit.json'), exit_record)

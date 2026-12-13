@@ -210,11 +210,13 @@ def _ready(directory, manifest):
 
 
 def _result(directory, row):
-    path = directory / row['run_relative'] / 'RESULT.json'
+    from .case_artifacts import resolve_case
+    resolved = resolve_case(directory, row)
+    path = resolved.path('RESULT.json', required=False)
     if not path.exists() and not path.with_name('RESULT.json.sha256').exists():
         return None
-    result = storage.read(path)
-    case_plan = storage.read(path.parent / 'PLAN.json')
+    result = resolved.read_json('RESULT.json')
+    case_plan = resolved.read_json('PLAN.json')
     recorded = result.get('state', {}).get('config', {}).get('cm23', {}).get('run_binding', {}).get('local_plan')
     if recorded != case_plan:
         raise ValueError('Result is not bound to its original case plan: ' + row['query_id'])

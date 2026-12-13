@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import sqlite3
 from uuid import uuid4
+from datetime import datetime, timezone
 
 from pipeline_v2.agent_harness.contracts import HarnessError, fingerprint
 from pipeline_v2.experiments.cm4_modal_runtime.compute import storage
@@ -22,15 +23,20 @@ VERSION = 'cm4-schema-prepare-transaction-v1'
 
 
 class PreparationJournal:
-    def __init__(self, directory, source, target, descriptor):
+    def __init__(self, directory, source, target, descriptor, *, allowed_copy_roots=()):
         self.directory = Path(directory)
         self.source, self.target = Path(source).resolve(), Path(target).resolve()
+        self.copy_roots = tuple(sorted({self.source, *(Path(path).resolve() for path in allowed_copy_roots)}, key=str))
         self.db = sqlite3.connect(self.directory / 'intents.sqlite3')
         self.db.execute('PRAGMA synchronous=FULL')
         self.db.execute('CREATE TABLE IF NOT EXISTS identity(value TEXT NOT NULL)')
         self.db.execute('CREATE TABLE IF NOT EXISTS writes(path TEXT PRIMARY KEY, kind TEXT, raw BLOB)')
-        identity = json.dumps({'version': VERSION, 'source': str(self.source),
-                               'target': str(self.target), 'proof': fingerprint(descriptor)}, sort_keys=True)
+        self.db.execute('CREATE TABLE IF NOT EXISTS copies(path TEXT PRIMARY KEY, source TEXT, size INTEGER, digest TEXT)')
+        identity_value = {'version': VERSION, 'source': str(self.source),
+                          'target': str(self.target), 'proof': fingerprint(descriptor)}
+        if allowed_copy_roots:
+            identity_value['copy_roots'] = [str(path) for path in self.copy_roots]
+        identity = json.dumps(identity_value, sort_keys=True)
         prior = self.db.execute('SELECT value FROM identity').fetchall()
         if prior and prior != [(identity,)]:
             self.db.close()
@@ -38,9 +44,47 @@ class PreparationJournal:
         with self.db:
             if not prior:
                 self.db.execute('INSERT INTO identity VALUES (?)', (identity,))
+        # Progress is advisory metadata. Read only the small locator table;
+        # never touch the potentially large legacy writes.raw BLOB column.
+        self.copy_count, self.copy_bytes = self.db.execute('SELECT COUNT(*),COALESCE(SUM(size),0) FROM copies').fetchone()
+        self.progress_value = {'phase': 'preparing', 'copy_files': self.copy_count, 'copy_bytes': self.copy_bytes}
+        self.progress()
 
     def close(self):
         self.db.close()
+
+    def progress(self, **fields):
+        self.progress_value.update(fields, updated_at_utc=datetime.now(timezone.utc).isoformat())
+        temporary = self.directory / 'progress.json.tmp'
+        temporary.write_bytes(json.dumps(self.progress_value, ensure_ascii=False).encode('utf-8'))
+        os.replace(temporary, self.directory / 'progress.json')
+
+    def copy_from(self, path, source, digest):
+        """Record a verified source locator, without duplicating its payload."""
+        path, source = self._path(path), Path(source).resolve()
+        if not any(source.is_relative_to(root) for root in self.copy_roots) or source.is_symlink():
+            raise ValueError('Copy source escaped its immutable source run')
+        size = source.stat().st_size
+        intent = (str(source), size, digest)
+        previous = self.db.execute('SELECT source,size,digest FROM copies WHERE path=?', (str(path),)).fetchone()
+        if previous is not None and previous != intent:
+            raise ValueError('Copy locator changed ' + str(path))
+        if previous is None:
+            with self.db:
+                self.db.execute('INSERT INTO copies VALUES (?,?,?,?)', (str(path), *intent))
+        raw = source.read_bytes()
+        if len(raw) != size or sha256(raw).hexdigest() != digest:
+            raise ValueError('Copy source differs from its recorded digest ' + str(source))
+        if path.exists() and path.name in ('checkpoints.jsonl', 'trace.jsonl'):
+            with path.open('rb') as stream:
+                if stream.read(len(raw)) == raw:
+                    return
+        self._publish(path, raw)
+        if previous is None:
+            self.copy_count += 1
+            self.copy_bytes += size
+        self.progress(phase='copying', copy_files=self.copy_count, copy_bytes=self.copy_bytes,
+                      current_artifact=str(path), source_artifact=str(source))
 
     def _path(self, path):
         path = Path(path).resolve()
@@ -124,6 +168,10 @@ class PreparationJournal:
                 self._sealed(path, raw)
             elif path.exists():
                 self._publish(path, raw)
+        for name, source, size, digest in self.db.execute('SELECT path,source,size,digest FROM copies ORDER BY rowid').fetchall():
+            if Path(source).stat().st_size != size:
+                raise ValueError('Copy source size changed ' + source)
+            self.copy_from(name, source, digest)
 
 
 @contextmanager

@@ -8,6 +8,7 @@ import re
 
 from pipeline_v2.agent_harness.ledger import Ledger
 from pipeline_v2.experiments.cm4_local_runtime import campaign
+from pipeline_v2.experiments.cm4_local_runtime.case_artifacts import resolve_case
 from pipeline_v2.experiments.cm4_modal_runtime.compute import storage
 from pipeline_v2.experiments.cm4_modal_runtime.evaluation import LABELS
 from pipeline_v2.experiments.context_manager_v2 import citation_contract
@@ -75,7 +76,7 @@ def evaluate_run(directory, labels):
     manifest = train_run.read_run(directory)
     ready = {'case_plans': {}}
     for row in manifest['cases']:
-        path = directory / row['run_relative'] / 'PLAN.json'
+        path = resolve_case(directory, row, manifest).path('PLAN.json', required=False)
         if path.exists():
             storage.read(path)
             ready['case_plans'][row['query_id']] = storage.digest(path)
@@ -99,12 +100,13 @@ def _evaluate_cases(directory, labels, manifest, ready, manifest_hash, expected,
     rows = []
     for row in manifest['cases']:
         qid = row['query_id']
-        plan_path = directory / row['run_relative'] / 'PLAN.json'
+        resolved = resolve_case(directory, row, manifest)
+        plan_path = resolved.path('PLAN.json', required=False)
         if allow_unprepared and not plan_path.exists():
             rows.append({'query_id': qid, 'status': 'NOT_STARTED',
                          'gold_available': qid in gold_by_query, 'metrics': None})
             continue
-        plan = storage.read(plan_path)
+        plan = resolved.read_json('PLAN.json')
         if (plan['query_id'] != qid or plan['source_sha256'] != row['source_sha256']
                 or ready['case_plans'][qid] != storage.digest(plan_path)):
             raise ValueError('Unbound query case plan: ' + qid)
@@ -114,7 +116,7 @@ def _evaluate_cases(directory, labels, manifest, ready, manifest_hash, expected,
         rows.append(record)
         if result is None:
             continue
-        record['result_sha256'] = storage.digest(plan_path.parent / 'RESULT.json')
+        record['result_sha256'] = storage.digest(resolved.path('RESULT.json'))
         if summary['status'] not in ('COMPLETE', 'ACCEPTED_PARTIAL'):
             continue
         state = result['state']
@@ -132,7 +134,7 @@ def _evaluate_cases(directory, labels, manifest, ready, manifest_hash, expected,
         if qid not in gold_by_query:
             continue
         truth = gold_by_query[qid]
-        events = Ledger(plan_path.parent / 'work/native/session').read()
+        events = Ledger(resolved.path('work/native/session/events.sqlite3', required=resolved.reference is not None).parent).read()
         record['shortlist_recall'] = None
         if events:
             native_plan = events[0]['config']['cm23']['run_binding']['local_plan']

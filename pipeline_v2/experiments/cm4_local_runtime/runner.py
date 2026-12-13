@@ -37,7 +37,12 @@ def writer_lock(directory):
             db.execute('BEGIN EXCLUSIVE')
         except sqlite3.OperationalError:
             raise RuntimeError('Another local writer owns this run') from None
-        yield
+        from .verification import WriterLease
+        lease = WriterLease(directory, db)
+        try:
+            yield lease
+        finally:
+            lease.release()
     finally:
         db.close()
 
@@ -75,6 +80,11 @@ class NoDirectRerank:
 
 
 TRANSIENT_UPSTREAM_CODES = frozenset({429, 502, 503, 504})
+
+
+def helper_limits():
+    return {'embedding': {'max_requests': None, 'max_input_tokens': None, 'max_logical_items': None},
+            'reranker': {'max_requests': None, 'max_reserved_tokens': None, 'max_logical_items': None}}
 
 
 def disable_qdrant_keepalive(cache):
@@ -286,7 +296,7 @@ def durable_api_transport(root, directory, plan, checkpoint, *, max_upstream_ret
 
 
 @contextmanager
-def runtime(root, directory, plan, *, recovery_rehearsal=False):
+def runtime(root, directory, plan, *, recovery_rehearsal=False, verification=None):
     from pipeline_v2.agent_harness.contracts import RunIdentity, UnlimitedBudget
     from pipeline_v2.agent_harness.selection import select_supported_cases, selector_fingerprint
     from pipeline_v2.m6 import UnlimitedAdaptiveConfig
@@ -297,6 +307,26 @@ def runtime(root, directory, plan, *, recovery_rehearsal=False):
     from pipeline_v2.experiments.cm4_modal_runtime.configured import verify_helper_models
     from pipeline_v2.experiments.cm4_modal_runtime.cache_bridge import CloudCacheManager
     root, directory = Path(root), Path(directory)
+    named_directory = directory.parent.parent
+    named_path = named_directory / 'RUN.json'
+    generic_history = (plan.get('history_source') or {}).get('version') == 'cm4-generic-continuation-v1'
+    if not recovery_rehearsal and named_path.is_file():
+        named_manifest = storage.read(named_path)
+        if named_manifest.get('migration') is not None:
+            from .migration import validate_import, require_ready
+            if ((named_directory / 'SCHEMA_CONTINUATION_TARGET.json').exists()
+                    or (named_directory / 'SCHEMA_CONTINUATION_TARGET.json.sha256').exists()):
+                raise ValueError('Generic continuation is fenced to its successor')
+            require_ready(named_directory, named_manifest)
+            if verification is not None:
+                verification.guard(root, named_directory, case=directory, plan=plan)
+            elif not generic_history:
+                validate_import(root, named_directory, named_manifest)
+                from .train_run import _check_plan_identity
+                row = next((row for row in named_manifest['cases'] if named_directory / row['run_relative'] == directory), None)
+                if row is None:
+                    raise ValueError('Runtime query case is outside its generic named run')
+                _check_plan_identity(plan, named_manifest, row)
     work = directory / 'work'
     job = work / 'native'
     checkpoint = checkpoint_writer(work)
@@ -388,16 +418,30 @@ def runtime(root, directory, plan, *, recovery_rehearsal=False):
         engine.survey_first = True
         from pipeline_v2.experiments.cm4_modal_runtime.controller_budget import install_controller_budget
         install_controller_budget(engine, provider_usage=True)
-        limits = {'embedding': {'max_requests': None, 'max_input_tokens': None, 'max_logical_items': None},
-                  'reranker': {'max_requests': None, 'max_reserved_tokens': None, 'max_logical_items': None}}
+        limits = helper_limits()
         from . import schema_recovery
+        generic_history = (plan.get('history_source') or {}).get('version') == 'cm4-generic-continuation-v1'
+        if generic_history and not recovery_rehearsal:
+            from .migration import require_ready
+            require_ready(directory.parent.parent, storage.read(directory.parent.parent / 'RUN.json'))
         context_history = (plan.get('history_source') or {}).get('version') == 'cm4-source-context-recovery-v1'
         if context_history and (directory.parent.parent / 'CONTEXT_IMPORTED.json').exists():
             from .source_context_recovery import validate_import, continuation_allowed
             validate_import(root, directory.parent.parent, require_fence=not recovery_rehearsal)
             engine._continuation_authorization = lambda state: continuation_allowed(state, plan['history_source'])
         history_bindings = schema_recovery.reviewed_bindings(root, directory, plan, require_fence=not recovery_rehearsal)
-        if history_bindings:
+        history_validator = None
+        if generic_history and (directory.parent.parent / 'MIGRATION_IMPORTED.json').exists():
+            from .migration import validate_import, validate_cache_bindings
+            if verification is not None:
+                verification.guard(root, directory.parent.parent, case=directory, plan=plan,
+                                   require_fence=not recovery_rehearsal)
+            proof = validate_import(root, directory.parent.parent, require_fence=not recovery_rehearsal, verification=verification)
+            if proof != plan['history_source']:
+                raise ValueError('Generic continuation case descriptor differs')
+            history_bindings = proof['helper_bindings']
+            history_validator = lambda current, historical: validate_cache_bindings(current, historical, proof)
+        if history_bindings and not generic_history:
             engine._continuation_authorization = lambda state: schema_recovery.continuation_allowed(
                 state, plan['history_source'])
         cache = CloudCacheManager(
@@ -407,6 +451,7 @@ def runtime(root, directory, plan, *, recovery_rehearsal=False):
             resources=resources(plan), retrieval_policy=options['retrieval_policy'], allow_unlimited=True,
             reviewed_history_bindings=history_bindings,
             reviewed_history_code=(plan.get('history_source') or {}).get('original_case_code'),
+            reviewed_history_validator=history_validator,
         )
         disable_qdrant_keepalive(cache)
         state = engine.state()
@@ -490,19 +535,29 @@ def _save_result(directory, engine, transport, cache, checkpoint):
     return result
 
 
-def execute(root, directory, *, mode='preflight', check_qdrant=False):
+def execute(root, directory, *, mode='preflight', check_qdrant=False, verification=None):
     from pipeline_v2.experiments.context_manager_v2 import live
     from pipeline_v2.experiments.uncapped_probe.runner import Trace
     directory = Path(directory).resolve()
-    with writer_lock(directory), windows_io.extended_path_io():
-        if mode != 'preflight' and (directory.parent.parent / 'SCHEMA_CONTINUATION_TARGET.json').exists():
+    with writer_lock(directory) as lease, windows_io.extended_path_io(), ExitStack() as validation_scope:
+        if mode != 'preflight' and ((directory.parent.parent / 'SCHEMA_CONTINUATION_TARGET.json').exists()
+                                   or (directory.parent.parent / 'SCHEMA_CONTINUATION_TARGET.json.sha256').exists()):
             raise ValueError('Parent named run is fenced by a schema continuation target')
         if mode != 'preflight' and (directory.parent.parent / 'CONTINUATION_TARGET.json').exists():
             raise ValueError('Parent campaign is fenced by a continuation target')
         plan = plans.inspect(root, directory)
         if mode not in ('preflight', 'run', 'resume'):
             raise ValueError('Invalid local execution mode')
-        if mode != 'preflight' and (plan.get('history_source') or {}).get('version') == 'cm4-source-context-recovery-v1':
+        if mode != 'preflight' and (plan.get('history_source') or {}).get('version') == 'cm4-generic-continuation-v1':
+            from .migration import verification_session, require_ready
+            manifest = storage.read(directory.parent.parent / 'RUN.json')
+            if verification is None:
+                verification = validation_scope.enter_context(verification_session(Path(root), directory.parent.parent, manifest, lease))
+            verification.guard(root, directory.parent.parent, case=directory, plan=plan)
+            require_ready(directory.parent.parent, manifest)
+            if mode != 'resume':
+                raise ValueError('Inherited generic continuation requires resume')
+        elif mode != 'preflight' and (plan.get('history_source') or {}).get('version') == 'cm4-source-context-recovery-v1':
             from .source_context_recovery import validate_import
             validate_import(Path(root), directory.parent.parent)
             if mode != 'resume':
@@ -525,7 +580,8 @@ def execute(root, directory, *, mode='preflight', check_qdrant=False):
             qdrant_preflight(plan)
         if mode != 'preflight':
             windows_io.probe_long_paths(directory)
-        with runtime(root, directory, plan) as (engine, transport, cache, checkpoint):
+        generic_preflight = mode == 'preflight' and (plan.get('history_source') or {}).get('version') == 'cm4-generic-continuation-v1'
+        with runtime(root, directory, plan, recovery_rehearsal=generic_preflight, verification=verification) as (engine, transport, cache, checkpoint):
             state = engine.state()
             if mode == 'preflight':
                 if state.usage()['requests']:

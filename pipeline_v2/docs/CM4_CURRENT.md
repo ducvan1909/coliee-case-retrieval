@@ -1,5 +1,13 @@
 # CM4 — điểm vào hiện hành
 
+## Generic migration offline — 13/12/2026
+
+Đợt sửa theo [kế hoạch continuation](plan/CM4_CONTINUATION_SIMPLIFICATION.md) thêm CLI `migrate --run`, compatibility theo cặp runtime digest, descriptor checkpoint động, journal locator, chế độ tham chiếu query case terminal và xác minh trong phiên giữ writer lock. Xem [hướng dẫn](CM4_GENERIC_MIGRATION.md) và [nghiệm thu](../reviews/cm4_generic_migration_20261213/REPORT.md) cho phạm vi và kết quả cuối. Không sửa pins hoặc fence run vận hành; Codex không chạy inference/deploy.
+
+Rehearsal copy đầu đã PASS trên event 27: request 9 giữ ID `73d9cf4ccebf23e4dcb1989f1e092eef1e4d26fad905aa14d4939f268f268548`, 8 requests/3 retries/5 actions, 44.299 input/1.897 output tokens; target `migration-offline-event27-20261213` thiếu READY và không được vận hành. Hai agent đã triển khai/review đợt đầu và unit contracts đợt hai, sau đó dừng do provider usage limit; Main tiếp tục nghiệm thu integration, không đổi model thay thế.
+
+Runtime thật đã tiến xa hơn checkpoint này: raw STATUS kiểm ngày 13/12 ghi `selected10-evidencefix-20261213` BLOCKED tại query case `038947.txt` vì terminal incomplete/response_rejected, ba query case đầu COMPLETE. CLI mới không cấp quyền fresh/resume vượt lỗi đó. Cần điều tra riêng trước bàn giao inference; các mục evidence continuation bên dưới là snapshot lịch sử.
+
 ## Reranker diagnostic 016438 đã hoàn tất — 13/12/2026
 
 [Nghiệm thu local](../reviews/cm4_reranker_targeted_acceptance_20261213/REPORT.md) xác nhận evaluation COMPLETE,8distinctcalls/2inspect+6score, giữ3calls kế thừa và chỉ5calls mới,0resubmission. Exact3searchqueries/232passages mỗi model/top10: union gold recall0.6B1/4,4B2/4,8B3/4. 4B đưa `097343.txt` [7]14→2;8B lại26. 8B thêm `026334.txt` [9]16→7 và `073772.txt` [11]23→3, nhưng mất `033345.txt` ở[9] và lấy lại[11]. Có gain thật ở shortlist, chưa chứng minh finalcitationF1 hoặc đủ căn cứ promote production. Tổng116788inputtokens/464pairs,scoretime4B17,591s/8B30,848s;costUSDunknown. Codex0remote calls trong nghiệm thu; không chạy lại handoff nguồn/continuation đã hoàn tất. Các mục bên dưới là snapshot chuẩn bị/lỗi lịch sử.
