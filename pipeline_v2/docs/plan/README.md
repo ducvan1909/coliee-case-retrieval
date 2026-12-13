@@ -2,6 +2,8 @@
 
 # Kế hoạch: KB cấu trúc, truy hồi hybrid và agent truy nguồn citation
 
+Kế hoạch sửa hiện hành ngày 13/12/2026: [pause lỗi parser và phục hồi host terminal qua generic migrate](CM4_RESPONSE_SCHEMA_RECOVERY.md), PLAN_ONLY; tra [CM4_CURRENT](../CM4_CURRENT.md) trước vận hành. Chưa có continuation READY cho lỗi `038947.txt`.
+
 ## Kế hoạch tập trung cấu hình — 04/12/2026
 
 **Đã triển khai code/local**, theo yêu cầu chưa bàn giao AG: [REPORT](../../reviews/config_env_implementation_20261204/REPORT.md), [hướng dẫn](../../configuration/README.md). Trạng thái PLAN_ONLY của mục kế hoạch phía dưới là mốc trước triển khai; model3.8 migration không tự coi là hoàn tất.

@@ -1,5 +1,9 @@
 # CM4 — điểm vào hiện hành
 
+## Kế hoạch pause parser và phục hồi terminal — 13/12/2026
+
+[Kế hoạch sửa](plan/CM4_RESPONSE_SCHEMA_RECOVERY.md), **PLAN_ONLY**. Đã xác nhận raw JSON lỗi của `038947.txt` tạo ResponseSchemaError/invalid_json, bộ nhận diện pause bỏ sót rồi host ghi terminal ở event 1464. Có 366 logical requests/367 physical attempts, ba query case trước COMPLETE. Kế hoạch gồm sửa pause cho response mới và adapter có proof trong generic migrate, giữ toàn ledger nguồn rồi append recovery event tại child. Chưa sửa runtime/chuẩn bị continuation/inference; vẫn không resume source terminal. Kế hoạch nêu gates reply/restart/prepare, replay/cache, accounting và crash trước bàn giao AG.
+
 ## Generic migration offline — 13/12/2026
 
 Đợt sửa theo [kế hoạch continuation](plan/CM4_CONTINUATION_SIMPLIFICATION.md) thêm CLI `migrate --run`, compatibility theo cặp runtime digest, descriptor checkpoint động, journal locator, chế độ tham chiếu query case terminal và xác minh trong phiên giữ writer lock. Xem [hướng dẫn](CM4_GENERIC_MIGRATION.md) và [nghiệm thu](../reviews/cm4_generic_migration_20261213/REPORT.md) cho phạm vi và kết quả cuối. Không sửa pins hoặc fence run vận hành; Codex không chạy inference/deploy.
