@@ -1,0 +1,58 @@
+{
+  "status": "PASS_OFFLINE_READY_FOR_AG_COLLECT",
+  "date_local": "2026-12-13",
+  "tests": {
+    "command": "./.venv/Scripts/python.exe -B -m unittest pipeline_v2.experiments.cm4_reranker_targeted.tests pipeline_v2.experiments.cm4_reranker_targeted.continuation_tests -q",
+    "passed": 24,
+    "new_regressions": 8
+  },
+  "input_binding": "3fe90624729ae61ec0a084f0b70dc02601bae70dd3d16308dfa1ed0e761bc4cf",
+  "continuation_binding": "931d6720024fc23885a9df07902efae7a3dad18b55807d553bb0c7e8ffc64d6b",
+  "inherited_calls": {
+    "4b-inspect": "fc-01M9PWYKKDDWDJK1SATJA1FN31",
+    "8b-inspect": "fc-01M9PWYWKDN82VCQS2QH28D4Z5",
+    "4b-9dc081ddd437c8a8": "fc-01M9PWZ5XAGJS6XVJQ3Z1618FE"
+  },
+  "inherited_receipts_valid": 2,
+  "score_receipt_to_collect": "fc-01M9PWZ5XAGJS6XVJQ3Z1618FE",
+  "max_new_calls": 5,
+  "new_cells": [
+    {
+      "label": "4b-1cac6a61a4bcf13a",
+      "arm": "4b",
+      "operation": "score",
+      "request_id": "1cac6a61a4bcf13a"
+    },
+    {
+      "label": "4b-2b176d24bf1cd63a",
+      "arm": "4b",
+      "operation": "score",
+      "request_id": "2b176d24bf1cd63a"
+    },
+    {
+      "label": "8b-9dc081ddd437c8a8",
+      "arm": "8b",
+      "operation": "score",
+      "request_id": "9dc081ddd437c8a8"
+    },
+    {
+      "label": "8b-1cac6a61a4bcf13a",
+      "arm": "8b",
+      "operation": "score",
+      "request_id": "1cac6a61a4bcf13a"
+    },
+    {
+      "label": "8b-2b176d24bf1cd63a",
+      "arm": "8b",
+      "operation": "score",
+      "request_id": "2b176d24bf1cd63a"
+    }
+  ],
+  "expected_new_input_tokens": 106933,
+  "max_new_input_tokens": 3366912,
+  "automatic_retries": 0,
+  "new_remote_calls_by_codex": 0,
+  "source_pinned_files_unchanged": true,
+  "modal_sdk_local": "1.5.3",
+  "scoring_quality": "PENDING_AG_COLLECT_AND_EXECUTION"
+}

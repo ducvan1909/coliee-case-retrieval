@@ -1,5 +1,9 @@
 # CM4 — điểm vào hiện hành
 
+## Reranker diagnostic 016438: continuation sau lỗi client — 13/12/2026
+
+AG đã chạy hai inspect calls hợp lệ và submit scoring4B đầu `fc-01M9PWZ5XAGJS6XVJQ3Z1618FE`, rồi client thoát do SDK1.5.3 ném built-in TimeoutError. Saved log ghi worker success3,912s, chưa có scoring receipt local tại lần kiểm Codex. Dùng [handoff timeoutfix continuation](../reviews/cm4_reranker_targeted_timeoutfix_20261213/AG_RUN.md) và [report](../reviews/cm4_reranker_targeted_timeoutfix_20261213/REPORT.md): collect cùng saved ID, reuse hai inspectors, chỉ submit5cells chưa admit,0retry. Module/manifest riêng giữ source pins và owner cũ; không chạy lại lệnh run nguồn. Codex kiểm local/chuẩn bị,0remote inference/deploy/collect; chưa có quality4B/8B cho diagnostic này. Runtime campaign case retrieval độc lập với gói diagnostic.
+
 ## Diagnostic shortlist 016438 — 13/12/2026
 
 Đối soát local `RESULT.json` và evaluate của `selected10-evidencefix-20261213`, query case `016438.txt`: workflow COMPLETE, prediction rỗng, 58 citation decisions (45 unresolved/13 cites_other), shortlist 52 có 1/4 gold. Cả 4 gold có passages trước rerank trong hợp ba search queries [7]/[9]/[11]; chỉ `033345.txt` vào shortlist và được review theo context [9]. Chuẩn bị [replay 4B/8B độc lập](../reviews/cm4_reranker_targeted_016438_20261213/REPORT.md) và [handoff AG](../reviews/cm4_reranker_targeted_016438_20261213/AG_RUN.md): exact3 inputs/232passages mỗi model, top10 giữ nguyên, reuse baseline0.6B, 2inspect+6score/0retry. Codex chỉ prepare/check local, chưa có quality4B/8B hoặc live deployment PASS. Đây là diagnostic riêng, không chuyển campaign vận hành và không thay worker/runtime đã pin. Trạng thái runtime ở các mục lịch sử bên dưới là snapshot trước lần review này; không dùng để suy run hiện tại chưa đi tiếp.
