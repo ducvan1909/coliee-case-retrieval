@@ -33,6 +33,8 @@ FINALIZE = {'conclude_candidate', 'request_identity_check'}
 def rejected_model_schema(receipt):
     return bool(
         receipt
+        and receipt.get('received_response') is True
+        and receipt.get('status') == 'malformed'
         and not receipt.get('telemetry_error')
         and receipt.get('schema_validation') == 'rejected'
         and receipt.get('error') in (
@@ -40,6 +42,8 @@ def rejected_model_schema(receipt):
             'scripted_rejected:ValidationError',
             'response_rejected:JSONDecodeError',
             'scripted_rejected:JSONDecodeError',
+            'response_rejected:ResponseSchemaError',
+            'scripted_rejected:ResponseSchemaError',
         )
     )
 

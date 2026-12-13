@@ -373,6 +373,7 @@ class ActionContractTests(unittest.TestCase):
     def test_rejected_model_schema_detection(self):
         self.assertTrue(action_contract.rejected_model_schema({
             'schema_validation': 'rejected', 'error': 'response_rejected:ValidationError',
+            'received_response': True, 'status': 'malformed',
         }))
         self.assertFalse(action_contract.rejected_model_schema({
             'schema_validation': 'rejected', 'error': 'response_rejected:ValidationError', 'telemetry_error': 'missing',

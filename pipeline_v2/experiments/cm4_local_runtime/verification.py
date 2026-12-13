@@ -68,6 +68,7 @@ class VerificationSession:
         descriptor = manifest.get('migration') or {}
         self.active_case = descriptor.get('active_case')
         self.event_count = descriptor.get('event_count', 0)
+        self.recovered_event_count = self.event_count + (1 if descriptor.get('response_schema_recovery') else 0)
         if type(self.event_count) is not int or self.event_count < 0:
             raise ValueError('Invalid verification inherited event count')
         allowed = {self.directory}
@@ -123,8 +124,8 @@ class VerificationSession:
         if not path.is_file():
             raise ValueError('Verification inherited ledger is missing')
         with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)) as db:
-            native = ledger.read_after(0, db=db, through_seq=self.event_count)
-        if len(native) != self.event_count:
+            native = ledger.read_after(0, db=db, through_seq=self.recovered_event_count)
+        if len(native) != self.recovered_event_count:
             raise ValueError('Verification inherited ledger prefix is missing')
         return fingerprint(native)
 
@@ -151,7 +152,13 @@ class VerificationSession:
             raise ValueError('Verification inherited ledger prefix changed')
         if self.active_case:
             imported = storage.read(self.directory / 'MIGRATION_IMPORTED.json')
-            if imported != {'descriptor_sha256': fingerprint(self.proof), 'prefix_sha256': self.prefix_sha256}:
+            if self.proof.get('response_schema_recovery'):
+                from .migration import import_marker
+                native = Ledger(self.directory / self.active_case / 'work/native/session').read_after(0, through_seq=self.recovered_event_count)
+                expected_import = import_marker(self.proof, native)
+            else:
+                expected_import = {'descriptor_sha256': fingerprint(self.proof), 'prefix_sha256': self.prefix_sha256}
+            if imported != expected_import:
                 raise ValueError('Verification inherited import marker changed')
         if require_fence:
             fence = storage.read(Path(self.proof['source_directory']) / 'SCHEMA_CONTINUATION_TARGET.json')
@@ -161,6 +168,10 @@ class VerificationSession:
             ready = storage.read(self.directory / 'MIGRATION_READY.json')
             if ready.get('status') != 'PASS_OFFLINE_READY' or ready.get('descriptor_sha256') != fingerprint(self.proof):
                 raise ValueError('Verification readiness changed')
+            if self.proof.get('response_schema_recovery') and (ready.get('recovered_head_count') != self.recovered_event_count
+                    or ready.get('recovered_head_sha256') != self.prefix_sha256
+                    or ready.get('source_prefix_count') != self.event_count):
+                raise ValueError('Verification readiness recovered head changed')
         return deepcopy(self.proof)
 
     def close(self):

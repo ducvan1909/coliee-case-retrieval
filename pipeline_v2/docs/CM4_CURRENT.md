@@ -1,8 +1,10 @@
 # CM4 — điểm vào hiện hành
 
-## Kế hoạch pause parser và phục hồi terminal — 13/12/2026
+## Parser pause/recovery: code đã triển khai, target đang nghiệm thu
 
-[Kế hoạch sửa](plan/CM4_RESPONSE_SCHEMA_RECOVERY.md), **PLAN_ONLY**. Đã xác nhận raw JSON lỗi của `038947.txt` tạo ResponseSchemaError/invalid_json, bộ nhận diện pause bỏ sót rồi host ghi terminal ở event 1464. Có 366 logical requests/367 physical attempts, ba query case trước COMPLETE. Kế hoạch gồm sửa pause cho response mới và adapter có proof trong generic migrate, giữ toàn ledger nguồn rồi append recovery event tại child. Chưa sửa runtime/chuẩn bị continuation/inference; vẫn không resume source terminal. Kế hoạch nêu gates reply/restart/prepare, replay/cache, accounting và crash trước bàn giao AG.
+[Kế hoạch](plan/CM4_RESPONSE_SCHEMA_RECOVERY.md), [checkpoint nghiệm thu](../reviews/cm4_response_schema_recovery_20261213/REPORT.md). Đã sửa nhận diện ResponseSchemaError để pause bền; adapter migrate giữ toàn prefix terminal rồi append recovery/authorization event có proof, quyền chỉ một admission mới, capsule authority hỗ trợ continuation tiếp theo. Reviewer độc lập latest adapter/RuntimeSnapshot **28/28 PASS**; sau actual header mismatch đã bổ sung derived assessment fingerprint rule hẹp, **18/18 targeted PASS**. Không đổi model/chunk/reranker/caps hoặc chạy inference/deploy.
+
+Nguồn `selected10-evidencefix-20261213`, active `038947.txt`: 1.464 events, 366 logical requests/367 physical attempts, ba query case trước COMPLETE. Failed target `continue-4d5619d4b80f4730e8c2a985` giữ nguyên unready, không import/fence; lỗi header do derived fingerprint của ledger đã được xác định và review. Freeze3 đang chuẩn bị target mới bằng policy exact digests. **Chưa có handoff READY cho AG; không resume source terminal hoặc failed target.** Chỉ dùng target/next request/lệnh từ nghiệm thu cuối sẽ được cập nhật ở đây.
 
 ## Generic migration offline — 13/12/2026
 

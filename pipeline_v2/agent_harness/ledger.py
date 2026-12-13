@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sqlite3
+from hashlib import sha256
 
 from pipeline_v2.runtime_timing import measure, timed
 from pipeline_v2.checkpoint_tracking import mutation,database_written
@@ -169,6 +170,10 @@ class RunState:
         self.abandoned_controller_generations = {}
         self.survey_packet_repairs = {}
         self.last_event_seq = 0
+        self.response_schema_authorizations = {}
+        self._response_recovery_suffix = None
+        self._response_recovery_suffix_count = 0
+        self._response_recovery_hash_enabled = False
         for event in events:
             self.apply(event)
 
@@ -201,6 +206,11 @@ class RunState:
         kind = event["kind"]
         if kind == "run_created":
             self.config = event["config"]
+            binding = (self.config.get('cm23') or {}).get('run_binding') or {}
+            history = (binding.get('local_plan') or {}).get('history_source') or {}
+            self._response_recovery_hash_enabled = bool(history.get('response_schema_recovery') or history.get('inherited_recovery_authorities'))
+            if self._response_recovery_hash_enabled:
+                self._response_recovery_suffix = sha256(b'[')
             self.candidates.update(dict.fromkeys(self.config["baseline"]))
             identity = self.config["identity"]
             self.source_hashes[identity["query_id"]] = identity["query_source_hash"]
@@ -208,6 +218,10 @@ class RunState:
             self.initial_result = event["initial_result"]
             self.add_result(self.initial_result)
         elif kind == "request_admitted":
+            for authorization in self.response_schema_authorizations.values():
+                if not authorization['consumed']:
+                    authorization['consumed'] = True
+                    authorization['consumed_request_id'] = event['request_id']
             request_id = event["request_id"]
             self.in_flight = event
             self.requests[request_id] = event
@@ -305,6 +319,17 @@ class RunState:
         elif kind == "run_stopped":
             self.final = event["final"]
             self.final_event = event
+        elif kind in ('host_terminal_reopened', 'response_schema_retry_authorized'):
+            from pipeline_v2.experiments.cm4_local_runtime.response_schema_recovery import validate_event
+            try:
+                proof = validate_event(self, event)
+            except (ValueError, KeyError, TypeError) as exc:
+                raise HarnessError('Invalid response schema recovery proof') from exc
+            self.response_schema_authorizations[proof['authorization_id']] = {
+                'event_sha256': fingerprint(event), 'request_id': proof['request_id'], 'consumed': False}
+            if kind == 'host_terminal_reopened':
+                self.final = None
+                self.final_event = None
         elif kind == 'survey_packet_context_repaired':
             from pipeline_v2.experiments.cm4_modal_runtime.survey_b_resume import validate_repair_state
             validate_repair_state(self,event)
@@ -315,6 +340,11 @@ class RunState:
         else:
             raise HarnessError(f"Unknown ledger event {kind}")
         self.last_event_seq = event.get('seq', self.last_event_seq)
+        if kind != 'run_created' and self._response_recovery_hash_enabled:
+            if self._response_recovery_suffix_count:
+                self._response_recovery_suffix.update(b',')
+            self._response_recovery_suffix.update(encode(event))
+            self._response_recovery_suffix_count += 1
 
     def _validate_pre_provider_abort(self, event):
         """Replay one pinned pre-effect attestation, without inventing a reply.

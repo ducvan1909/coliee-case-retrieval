@@ -441,6 +441,9 @@ def runtime(root, directory, plan, *, recovery_rehearsal=False, verification=Non
                 raise ValueError('Generic continuation case descriptor differs')
             history_bindings = proof['helper_bindings']
             history_validator = lambda current, historical: validate_cache_bindings(current, historical, proof)
+            if proof.get('response_schema_recovery') or proof.get('inherited_recovery_authorities'):
+                from .response_schema_recovery import continuation_allowed
+                engine._continuation_authorization = lambda state: continuation_allowed(state, proof)
         if history_bindings and not generic_history:
             engine._continuation_authorization = lambda state: schema_recovery.continuation_allowed(
                 state, plan['history_source'])

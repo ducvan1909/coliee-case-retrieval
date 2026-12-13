@@ -8,6 +8,7 @@ from copy import deepcopy
 from hashlib import sha256
 import json
 from inspect import signature
+from importlib.metadata import version as package_version
 from pathlib import Path
 import sqlite3
 
@@ -24,6 +25,8 @@ POLICY_VERSION = 'cm4-continuation-compatibility-v1'
 POLICY = 'pipeline_v2/configs/runtime/continuation-compatibility.json'
 FENCE = 'SCHEMA_CONTINUATION_TARGET.json'
 LOCK_FILES = {'local-writer.sqlite3', 'writer.sqlite3'}
+ASSESSMENT_HEADER_VERSION = 'cm4-assessment-validator-header-v1'
+ASSESSMENT_HEADER_FILES = ('assessment.py', 'evidence.py', 'contracts.py', 'schema.py', 'harness.py', 'ledger.py')
 
 
 def _lock_artifact(name):
@@ -77,6 +80,20 @@ def read_policy(root, path=None):
                     (not isinstance(pin, str) or len(pin) != 64 or any(c not in '0123456789abcdef' for c in pin))
                     for pin in change.values()):
                 raise ValueError('Invalid runtime digest transition: ' + name)
+    rules = value.get('header_contract_transitions', [])
+    if not isinstance(rules, list):
+        raise ValueError('Header contract transition reviews must be a list')
+    for rule in rules:
+        if (not isinstance(rule, dict) or set(rule) != {'version', 'validator_version', 'jsonschema_version', 'files'}
+                or rule['version'] != ASSESSMENT_HEADER_VERSION or rule['validator_version'] != 'm4-assessment-validator-v2'
+                or not isinstance(rule['jsonschema_version'], str) or not rule['jsonschema_version']
+                or not isinstance(rule['files'], dict) or set(rule['files']) != set(ASSESSMENT_HEADER_FILES)):
+            raise ValueError('Invalid reviewed assessment header transition contract')
+        for record in rule['files'].values():
+            if (not isinstance(record, dict) or set(record) != {'from', 'to', 'from_normalized', 'to_normalized'}
+                    or any(not isinstance(pin, str) or len(pin) != 64 or any(c not in '0123456789abcdef' for c in pin)
+                           for pin in record.values())):
+                raise ValueError('Invalid raw/normalized assessment header review binding')
     return value
 
 
@@ -105,11 +122,16 @@ def compatible_plan(old, new, policy):
         raise ValueError('Continuation changes query case, model, options, corpus or helper configuration')
 
 
-def compatible_header(old, new, policy):
+def compatible_header(old, new, policy, *, check_current_code=True):
     old, new = deepcopy(old), deepcopy(new)
     compatible_plan(old['config']['cm23']['run_binding']['local_plan'],
                     new['config']['cm23']['run_binding']['local_plan'], policy)
     compatible_code(old['config']['cm23']['code'], new['config']['cm23']['code'], policy)
+    old_fp = old['config'].get('assessment_validator_fingerprint')
+    new_fp = new['config'].get('assessment_validator_fingerprint')
+    if old_fp != new_fp:
+        validate_assessment_header_transition(old, new, policy, check_current_code=check_current_code)
+        new['config']['assessment_validator_fingerprint'] = old_fp
     for value in (old, new):
         value.pop('at_utc', None)
         value['config']['identity'].pop('profile_fingerprint', None)
@@ -117,6 +139,61 @@ def compatible_header(old, new, policy):
         value['config']['cm23'].pop('code')
     if old != new:
         raise ValueError('Continuation native header changes identity or semantics')
+
+
+def validate_assessment_header_transition(old, new, policy, *, check_current_code=True):
+    """Verify one reviewed derived fingerprint caused solely by ledger code.
+
+    Raw source pins and LF-normalized implementation digests are independent
+    review facts. Neither one can be inferred from the other when CRLF differs.
+    """
+    old_config, new_config = old['config'], new['config']
+    old_code = old_config['cm23']['run_binding']['local_plan']['manifest']['code']
+    new_code = new_config['cm23']['run_binding']['local_plan']['manifest']['code']
+    installed = package_version('jsonschema')
+    executing_root = Path(__file__).resolve().parents[3]
+    valid = []
+    for rule in policy.get('header_contract_transitions', []):
+        if (not isinstance(rule, dict) or set(rule) != {'version', 'validator_version', 'jsonschema_version', 'files'}
+                or rule['version'] != ASSESSMENT_HEADER_VERSION
+                or rule['validator_version'] != 'm4-assessment-validator-v2'
+                or rule['jsonschema_version'] != installed
+                or old_config.get('assessment_validator_version') != rule['validator_version']
+                or new_config.get('assessment_validator_version') != rule['validator_version']
+                or not isinstance(rule['files'], dict) or set(rule['files']) != set(ASSESSMENT_HEADER_FILES)):
+            continue
+        before, after = {}, {}
+        accepted = True
+        for name in ASSESSMENT_HEADER_FILES:
+            record = rule['files'][name]
+            path = 'pipeline_v2/agent_harness/' + name
+            if (not isinstance(record, dict) or set(record) != {'from', 'to', 'from_normalized', 'to_normalized'}
+                    or any(not isinstance(pin, str) or len(pin) != 64 or any(c not in '0123456789abcdef' for c in pin)
+                           for pin in record.values())
+                    or old_code.get(path) != record['from'] or new_code.get(path) != record['to']):
+                accepted = False
+                break
+            for header in (old_config, new_config):
+                pin = header['cm23']['code'].get(path)
+                expected = record['from'] if header is old_config else record['to']
+                if pin is not None and pin != expected:
+                    accepted = False
+            if name != 'ledger.py' and (record['from'] != record['to'] or record['from_normalized'] != record['to_normalized']):
+                accepted = False
+            if name == 'ledger.py' and (record['from'] == record['to'] or
+                    {'from': record['from'], 'to': record['to']} not in policy['changes'].get(path, [])):
+                accepted = False
+            if check_current_code:
+                raw = (executing_root / path).read_bytes()
+                if sha256(raw).hexdigest() != record['to'] or sha256(raw.replace(b'\r\n', b'\n')).hexdigest() != record['to_normalized']:
+                    accepted = False
+            before[name], after[name] = record['from_normalized'], record['to_normalized']
+        if (accepted and fingerprint([rule['validator_version'], installed, before]) == old_config['assessment_validator_fingerprint']
+                and fingerprint([rule['validator_version'], installed, after]) == new_config['assessment_validator_fingerprint']):
+            valid.append(rule)
+    if len(valid) != 1:
+        raise ValueError('Assessment validator derived header transition lacks one exact reviewed ledger-only recipe')
+    return valid[0]
 
 
 def validate_cache_bindings(current, historical, descriptor):
@@ -195,7 +272,7 @@ def classify(root, directory, manifest=None):
     manifest = manifest or train_run.read_run(directory)
     if train_run._runtime_status(directory / 'STATUS.json').get('artifact_error'):
         raise ValueError('Unreadable run runtime status: ' + str(directory / 'STATUS.json'))
-    completed, active, unseen, baseline = {}, None, False, []
+    completed, active, unseen, baseline, recovery = {}, None, False, [], None
     for row in manifest['cases']:
         relative = row['run_relative']
         case = resolve_case(directory, row, manifest).directory
@@ -214,6 +291,27 @@ def classify(root, directory, manifest=None):
         _controller_provenance(case, state)
         usage = {'query_id': row['query_id'], 'native': state.usage(), 'event_count': len(native), **_compact_usage(case)}
         baseline.append(usage)
+        receipt = state.last_receipt or {}
+        from . import response_schema_recovery
+        if ((manifest.get('migration') or {}).get('response_schema_recovery')
+                or (manifest.get('migration') or {}).get('inherited_recovery_authorities')):
+            if response_schema_recovery.continuation_allowed(state, manifest['migration']):
+                if active or unseen or result is not None:
+                    raise ValueError('Authorized recovery is outside its sequential active query case')
+                active = relative
+                continue
+        if response_schema_recovery.rejected(receipt):
+            if active or unseen:
+                raise ValueError('Response recovery is outside the sequential query case prefix: ' + row['query_id'])
+            try:
+                recovery = response_schema_recovery.inspect(case, native, result)
+            except (OSError, ValueError, KeyError, TypeError, HarnessError) as exc:
+                raise ValueError('Response recovery BLOCKED query_case=' + row['query_id'] +
+                    ' request_id=' + str(receipt.get('request_id')) +
+                    ' call_id=' + str((receipt.get('transport_metadata') or {}).get('call_id')) +
+                    ' checkpoint=' + str(case / 'work/native/session/events.sqlite3') + ': ' + str(exc)) from exc
+            active = relative
+            continue
         if result is not None:
             summary = train_run.summarize_case(row, result)
             if summary['status'] not in ('COMPLETE', 'ACCEPTED_PARTIAL') or active or unseen:
@@ -231,6 +329,7 @@ def classify(root, directory, manifest=None):
         else:
             unseen = True
     return {'completed_plans': completed, 'active_case': active, 'baseline': baseline,
+            **({'response_schema_recovery': recovery} if recovery else {}),
             'terminal': len(completed) == len(manifest['cases'])}
 
 
@@ -307,15 +406,26 @@ def _validate_import(root, directory, manifest=None, require_fence=True, check_c
     active = proof['active_case']
     if active:
         old, new = events(source / active), events(directory / active)
+        from .response_schema_recovery import inherited_authorities
+        if proof.get('inherited_recovery_authorities', {}) != inherited_authorities(parent, old):
+            raise ValueError('Continuation inherited recovery authority chain differs')
         count = proof['event_count']
         if fingerprint(old) != proof['source_events_sha256'] or len(new) < count or new[1:count] != old[1:]:
             raise ValueError('Continuation inherited ledger prefix differs')
-        compatible_header(old[0], new[0], proof['compatibility'])
+        compatible_header(old[0], new[0], proof['compatibility'], check_current_code=check_current_code)
         marker = storage.read(directory / 'MIGRATION_IMPORTED.json')
-        if marker != {'descriptor_sha256': fingerprint(proof), 'prefix_sha256': fingerprint(new[:count])}:
+        expected_marker = import_marker(proof, new)
+        if marker != expected_marker:
             raise ValueError('Continuation import marker differs')
         if RunState(new[:count]).usage() != proof['usage']:
             raise ValueError('Continuation inherited usage differs')
+        if proof.get('response_schema_recovery'):
+            from . import response_schema_recovery
+            original_result = train_run._saved_result(source, next(row for row in parent['cases'] if row['run_relative'] == active))
+            if response_schema_recovery.inspect(source / active, old, original_result) != proof['response_schema_recovery']:
+                raise ValueError('Continuation parser recovery source evidence differs')
+            response_schema_recovery.validate_descriptor(proof)
+            RunState(new[:count + 1])
         for name, pin in proof['source_files'].items():
             if not name.startswith(active + '/work/') or name.endswith('events.sqlite3'):
                 continue
@@ -385,6 +495,12 @@ def require_ready(directory, manifest):
     value = storage.read(Path(directory) / 'MIGRATION_READY.json')
     if value.get('status') != 'PASS_OFFLINE_READY' or value.get('descriptor_sha256') != fingerprint(manifest['migration']):
         raise ValueError('Continuation readiness identity differs')
+    if manifest['migration'].get('response_schema_recovery'):
+        marker = storage.read(Path(directory) / 'MIGRATION_IMPORTED.json')
+        if (value.get('source_prefix_count') != manifest['migration']['event_count']
+                or value.get('recovered_head_count') != marker.get('recovered_head_count')
+                or value.get('recovered_head_sha256') != marker.get('recovered_head_sha256')):
+            raise ValueError('Continuation readiness recovered head differs')
     return value
 
 
@@ -425,7 +541,7 @@ def build_descriptor(root, source, parent, classified, policy, code, *, storage_
             binding = storage.read(path)['bindings']
             if binding not in historical_bindings:
                 historical_bindings.append(binding)
-    return {'version': VERSION, 'source_directory': str(source),
+    descriptor = {'version': VERSION, 'source_directory': str(source),
             'source_run_sha256': inventory['RUN.json'], 'source_files': inventory,
             'completed_plans': classified['completed_plans'], 'active_case': active,
             'event_count': len(native), 'source_events_sha256': fingerprint(native),
@@ -439,6 +555,30 @@ def build_descriptor(root, source, parent, classified, policy, code, *, storage_
                 for relative in classified['completed_plans']} if storage_mode == 'reference' else {},
             'append_sizes': {name: source_reader.path(name, verify=False).stat().st_size for name in inventory
                              if name.endswith(('work/checkpoints.jsonl', 'work/native/trace.jsonl'))}}
+    if classified.get('response_schema_recovery'):
+        descriptor['response_schema_recovery'] = deepcopy(classified['response_schema_recovery'])
+        from .response_schema_recovery import validate_descriptor
+        validate_descriptor(descriptor)
+    from .response_schema_recovery import inherited_authorities
+    authorities = inherited_authorities(parent, native)
+    if authorities:
+        descriptor['inherited_recovery_authorities'] = authorities
+    return descriptor
+
+
+def recovered_head_count(proof):
+    return proof['event_count'] + (1 if proof.get('response_schema_recovery') else 0)
+
+
+def import_marker(proof, native):
+    count = proof['event_count']
+    marker = {'descriptor_sha256': fingerprint(proof), 'prefix_sha256': fingerprint(native[:count])}
+    if proof.get('response_schema_recovery'):
+        if len(native) < count + 1:
+            raise ValueError('Continuation recovery event is missing')
+        marker.update(recovered_head_count=count + 1, recovered_head_sha256=fingerprint(native[:count + 1]),
+                      recovery_event_sha256=fingerprint(native[count]))
+    return marker
 
 
 def verification_session(root, directory, manifest, lease, *, require_fence=True):
@@ -546,7 +686,7 @@ def migrate(root, run, *, compatibility=None, storage_mode='copy'):
             summaries = [train_run.summarize_case(row, train_run._saved_result(source, row)) for row in parent['cases']]
             return {'status': 'COMPLETE_WITH_PARTIAL' if any(row['status'] == 'ACCEPTED_PARTIAL' for row in summaries) else 'COMPLETE',
                     'run': str(source), 'cases': summaries, 'baseline': classified['baseline'], 'provider_calls': 0, 'modal_calls': 0}
-        if not train_run._drift(root, parent) and not (saved_fence or torn_fence):
+        if not train_run._drift(root, parent) and not (saved_fence or torn_fence) and not classified.get('response_schema_recovery'):
             return {'status': 'RESUME_COMPATIBLE', 'name': source.name,
                     'resume_command': './.venv/Scripts/python.exe -B -m pipeline_v2.run resume --run ' + source.name,
                     'provider_calls': 0, 'modal_calls': 0}
@@ -583,7 +723,7 @@ def migrate(root, run, *, compatibility=None, storage_mode='copy'):
                     if not intent or json.loads(intent[0]) != _fence(proof):
                         raise ValueError('Torn source fence has no matching durable transaction intent')
                 # Must check for new effects before replaying any old intent.
-                if (target / 'RUN.json').exists() and active and len(events(target / active)) > len(native):
+                if (target / 'RUN.json').exists() and active and len(events(target / active)) > recovered_head_count(proof):
                     raise ValueError('Unready continuation has new effects; reconcile target ' + target.name)
                 journal.recover()
                 with journaled_writes(journal):
@@ -609,6 +749,7 @@ def _materialize(root, source, target, parent, proof, journal, entry, bindings, 
                 journal.copy_from(target / name, source_reader.path(name, verify=False), pin)
     active = proof['active_case']
     previews = []
+    recovery_audit = None
     if active:
         case = target / active
         query_id = next(row['query_id'] for row in parent['cases'] if row['run_relative'] == active)
@@ -631,14 +772,22 @@ def _materialize(root, source, target, parent, proof, journal, entry, bindings, 
             with ledger.writer() as db:
                 current = ledger.read(db)
                 compatible_header(old[0], current[0], proof['compatibility'])
-                if len(current) > len(old) or current[1:] != old[1:len(current)]:
+                if len(current) > recovered_head_count(proof) or current[1:min(len(current), len(old))] != old[1:len(current)]:
                     raise ValueError('Continuation target has conflicting or new effects')
                 with closing(sqlite3.connect((source / active / 'work/native/session/events.sqlite3').resolve().as_uri() + '?mode=ro', uri=True)) as reader:
                     records = reader.execute('SELECT seq,record FROM events WHERE seq > ? ORDER BY seq', (len(current),)).fetchall()
                 with db:
                     db.executemany('INSERT INTO events(seq,record) VALUES (?,?)', records)
                 imported = ledger.read(db)
-            storage.write(target / 'MIGRATION_IMPORTED.json', {'descriptor_sha256': fingerprint(proof), 'prefix_sha256': fingerprint(imported)})
+                if proof.get('response_schema_recovery'):
+                    from .response_schema_recovery import append_recovery
+                    journal.progress(phase='append_recovery', query_id=query_id)
+                    imported = append_recovery(ledger, db, proof)
+            storage.write(target / 'MIGRATION_IMPORTED.json', import_marker(proof, imported))
+            if proof.get('response_schema_recovery'):
+                from .response_schema_recovery import audit_recovery
+                recovery_audit = audit_recovery(proof, old, imported)
+                storage.write(target / 'RESPONSE_SCHEMA_RECOVERY_AUDIT.json', recovery_audit)
             with ExitStack() as validation_scope:
                 verified = validation_scope.enter_context(verification_session(root, target, manifest, lease,
                     require_fence=False)) if lease is not None else None
@@ -647,7 +796,7 @@ def _materialize(root, source, target, parent, proof, journal, entry, bindings, 
                     with runner.runtime(root, case, plan, recovery_rehearsal=True, verification=verified) as (engine, transport, cache, checkpoint):
                         before = engine.state().usage()
                         preview = engine.prepare(admit=False)
-                        if preview.get('status') != 'ready' or engine.state().usage() != before or len(engine.events()) != proof['event_count']:
+                        if preview.get('status') != 'ready' or engine.state().usage() != before or len(engine.events()) != recovered_head_count(proof):
                             raise ValueError('Continuation next request is not ready without admission')
                         previews.append(preview['manifest']['request_id'])
                 if verified is not None:
@@ -660,6 +809,7 @@ def _materialize(root, source, target, parent, proof, journal, entry, bindings, 
         journal.progress(phase='offline_rehearsal_complete')
         return {'status': 'PASS_OFFLINE_REHEARSAL_UNFENCED', 'run': str(target),
                 'request_id': previews[0] if previews else None, 'native_usage': proof['usage'],
+                **({'recovery_audit': recovery_audit, 'preview_request_ids': previews} if recovery_audit else {}),
                 'baseline': proof['baseline'], 'provider_calls': 0, 'modal_calls': 0}
     storage.write(source / FENCE, _fence(proof))
     train_run.write_status(target, 'PREPARED', run_relative=active,
@@ -667,6 +817,10 @@ def _materialize(root, source, target, parent, proof, journal, entry, bindings, 
                            detail='offline_migration_ready', storage_mode=proof.get('storage_mode', 'copy'))
     storage.write(target / 'MIGRATION_READY.json', {'status': 'PASS_OFFLINE_READY', 'descriptor_sha256': fingerprint(proof),
                   'request_id': previews[0] if previews else None, 'native_usage': proof['usage'],
+                  **({'source_prefix_count': proof['event_count'], 'recovered_head_count': recovered_head_count(proof),
+                      'recovered_head_sha256': fingerprint(events(target / active)[:recovered_head_count(proof)]),
+                      'preview_request_ids': previews, 'recovery_audit': str(target / 'RESPONSE_SCHEMA_RECOVERY_AUDIT.json')}
+                     if proof.get('response_schema_recovery') else {}),
                   'baseline': proof['baseline'], 'provider_calls': 0, 'modal_calls': 0})
     if storage.read(source / FENCE) != _fence(proof):
         raise ValueError('Published continuation fence differs')
