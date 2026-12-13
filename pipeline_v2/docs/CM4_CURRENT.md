@@ -1,5 +1,9 @@
 # CM4 — điểm vào hiện hành
 
+## Reranker diagnostic 016438 đã hoàn tất — 13/12/2026
+
+[Nghiệm thu local](../reviews/cm4_reranker_targeted_acceptance_20261213/REPORT.md) xác nhận evaluation COMPLETE,8distinctcalls/2inspect+6score, giữ3calls kế thừa và chỉ5calls mới,0resubmission. Exact3searchqueries/232passages mỗi model/top10: union gold recall0.6B1/4,4B2/4,8B3/4. 4B đưa `097343.txt` [7]14→2;8B lại26. 8B thêm `026334.txt` [9]16→7 và `073772.txt` [11]23→3, nhưng mất `033345.txt` ở[9] và lấy lại[11]. Có gain thật ở shortlist, chưa chứng minh finalcitationF1 hoặc đủ căn cứ promote production. Tổng116788inputtokens/464pairs,scoretime4B17,591s/8B30,848s;costUSDunknown. Codex0remote calls trong nghiệm thu; không chạy lại handoff nguồn/continuation đã hoàn tất. Các mục bên dưới là snapshot chuẩn bị/lỗi lịch sử.
+
 ## Reranker diagnostic 016438: continuation sau lỗi client — 13/12/2026
 
 AG đã chạy hai inspect calls hợp lệ và submit scoring4B đầu `fc-01M9PWZ5XAGJS6XVJQ3Z1618FE`, rồi client thoát do SDK1.5.3 ném built-in TimeoutError. Saved log ghi worker success3,912s, chưa có scoring receipt local tại lần kiểm Codex. Dùng [handoff timeoutfix continuation](../reviews/cm4_reranker_targeted_timeoutfix_20261213/AG_RUN.md) và [report](../reviews/cm4_reranker_targeted_timeoutfix_20261213/REPORT.md): collect cùng saved ID, reuse hai inspectors, chỉ submit5cells chưa admit,0retry. Module/manifest riêng giữ source pins và owner cũ; không chạy lại lệnh run nguồn. Codex kiểm local/chuẩn bị,0remote inference/deploy/collect; chưa có quality4B/8B cho diagnostic này. Runtime campaign case retrieval độc lập với gói diagnostic.

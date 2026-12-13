@@ -1,0 +1,130 @@
+{
+  "status": "PASS_LOCAL_ACCEPTANCE",
+  "query_case": "016438.txt",
+  "input_binding": "3fe90624729ae61ec0a084f0b70dc02601bae70dd3d16308dfa1ed0e761bc4cf",
+  "continuation_binding": "931d6720024fc23885a9df07902efae7a3dad18b55807d553bb0c7e8ffc64d6b",
+  "calls": {
+    "4b-1cac6a61a4bcf13a": "fc-01M9PXRTR1Q4NJAT27SQPGD4C6",
+    "4b-2b176d24bf1cd63a": "fc-01M9PXSP9KQ2ZTSC58HG2Q6BHQ",
+    "4b-9dc081ddd437c8a8": "fc-01M9PWZ5XAGJS6XVJQ3Z1618FE",
+    "4b-inspect": "fc-01M9PWYKKDDWDJK1SATJA1FN31",
+    "8b-1cac6a61a4bcf13a": "fc-01M9PXVYV5MMWJ8Y1EE6GBWFEB",
+    "8b-2b176d24bf1cd63a": "fc-01M9PXWFY699V68FPHQ54MJZ8V",
+    "8b-9dc081ddd437c8a8": "fc-01M9PXSXC5DG9Y5ABHP69DY1QP",
+    "8b-inspect": "fc-01M9PWYWKDN82VCQS2QH28D4Z5"
+  },
+  "historical_client_errors": [
+    {
+      "status": "FAILED_OR_UNKNOWN",
+      "error": "TimeoutError: ",
+      "input_tokens": null,
+      "cost_usd": null,
+      "elapsed_seconds": 12.046999999991385
+    }
+  ],
+  "union": {
+    "4b": {
+      "unique_candidate_cases": 23,
+      "gold_hits": [
+        "033345.txt",
+        "097343.txt"
+      ],
+      "gold_recall": 0.5
+    },
+    "8b": {
+      "unique_candidate_cases": 27,
+      "gold_hits": [
+        "026334.txt",
+        "033345.txt",
+        "073772.txt"
+      ],
+      "gold_recall": 0.75
+    },
+    "baseline": {
+      "unique_candidate_cases": 25,
+      "gold_hits": [
+        "033345.txt"
+      ],
+      "gold_recall": 0.25
+    }
+  },
+  "descriptive_two_model_union": {
+    "candidate_cases": 39,
+    "gold_hits": [
+      "026334.txt",
+      "033345.txt",
+      "073772.txt",
+      "097343.txt"
+    ],
+    "note": "Not a matched-top10 treatment; not an adopted policy"
+  },
+  "models": {
+    "4b": {
+      "input_tokens": 58394,
+      "output_tokens": 0,
+      "score_seconds": 17.591070765,
+      "load_seconds_by_container": {
+        "ta-01M9PWZ691AE2BJ02WENBRE4AR": 10.83594279,
+        "ta-01M9PXRV3CB3P0GFKFJDW5B35R": 11.610695956
+      },
+      "peak_allocated_bytes": 8148647936,
+      "peak_reserved_bytes": 8176795648
+    },
+    "8b": {
+      "input_tokens": 58394,
+      "output_tokens": 0,
+      "score_seconds": 30.847612500999997,
+      "load_seconds_by_container": {
+        "ta-01M9PXTVP2VXGXK8DZE405SABR": 16.24589452
+      },
+      "peak_allocated_bytes": 16440282112,
+      "peak_reserved_bytes": 16596860928
+    }
+  },
+  "cost_usd": null,
+  "cost_note": "Modal billing not independently verified",
+  "new_remote_calls_by_codex": 0,
+  "evidence_pins": {
+    "cache/cm4-reranker-targeted-016438-20261213/execution/4b-1cac6a61a4bcf13a-admission.json": "b9360dcbdbcaa3f3ebbedeab5ec55a78c7a4485ee24696520ce1bbc9457857f6",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/4b-1cac6a61a4bcf13a-client.json": "1a01f543281872e87434b526fed483d343e04ddac1cf6a86e52215ec33a7de31",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/4b-1cac6a61a4bcf13a-receipt.json": "df35809a2615b177883cd558fe61fe941541544f8e8e10cfd214624dbb9f1223",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/4b-1cac6a61a4bcf13a-submission.json": "9b1678723109e78de3708acaec223a61fecdfa70f9e9a4e639ea6b09ba47893e",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/4b-2b176d24bf1cd63a-admission.json": "532e9f3dfd6b96e44d3d27d70c4b2f42f6f29c08ed6ec6d8c6dbe60e80d8b10b",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/4b-2b176d24bf1cd63a-client.json": "286fbe3bbbf2cb65498f6fb44f5ed9d803a3c1cba3c79689ff31194d30a21a25",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/4b-2b176d24bf1cd63a-receipt.json": "b0e3452c2478ff23ffaa09a72999fe0b9920c09a8505b4c3ffc72622df1cd5d2",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/4b-2b176d24bf1cd63a-submission.json": "325f8968b11ade3165312b047938d0a72cce470c2f727ded92459d0829c233e3",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/4b-9dc081ddd437c8a8-admission.json": "2a3a63b1cb30c80d7ad46a38949fd6d21b15403fa33b2392c1eea211ebee062d",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/4b-9dc081ddd437c8a8-client.json": "c4f6889f1dd3f91257c881eadaa02e1a777ed1003717e8379c027a91663ea118",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/4b-9dc081ddd437c8a8-error.json": "95c46ec79c96f199b4070e1daf4879515ffd1a0720cbfb8e9f8cd23c28f393d0",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/4b-9dc081ddd437c8a8-receipt.json": "829ef17b47e00d14b0e30d540dddbd0ad13fea57847f5ef54e11f37d708c432c",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/4b-9dc081ddd437c8a8-submission.json": "31ab3eaff1f12228a3a5aacd1d7981c8ca3ed7ae4798572b8671c54abbf4f984",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/4b-inspect-admission.json": "cb5612e41d7a0a1d55b4bd0ae402d6bfdf310d8bdfbd0486248855bb712516c4",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/4b-inspect-client.json": "1009f27e09ee424fc195eb26f647998b44bc12a37e093c840a7429f5ec67c448",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/4b-inspect-receipt.json": "31d952457b1d1509716c4331e0bc6ca2eb0375a1ff676d8d59e7b4c93606b87e",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/4b-inspect-submission.json": "f837777f413caa263f060371dd1a75cb0522451c26a09088117ce194a665900c",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/8b-1cac6a61a4bcf13a-admission.json": "a82feee1edea2da8052c3cb8c078bb382552e2d3c208320eeca1a94cbb82b9d3",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/8b-1cac6a61a4bcf13a-client.json": "5400d6cba7bd7b32e935b29f2b407da8d08d5023fd100235b18abf7bb393d630",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/8b-1cac6a61a4bcf13a-receipt.json": "da6b6a22119ea77789fb0a4aa3d65afaeb5ce57365ad3ad5503da23ffa70aab4",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/8b-1cac6a61a4bcf13a-submission.json": "70325db3523ca7c53cb4e20829100ec41bd637cb7943203ce6b17b41fcbf65fc",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/8b-2b176d24bf1cd63a-admission.json": "875d48e241652d60d7ce12307df71ef64805460c799ecf2c5603a7ec1673b7b1",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/8b-2b176d24bf1cd63a-client.json": "1dd7592303e5a33dcbfcc031c44f04dd30cd8765e420e68e560dc11d8d1f61f4",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/8b-2b176d24bf1cd63a-receipt.json": "4272790e84b1be6156944f38eaeffda015ce48e2f3fff3fd096297355a56af53",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/8b-2b176d24bf1cd63a-submission.json": "5c8311d59b40f048ed698ffb122ca64dee6045fa384f376323b3f5d830f3aef8",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/8b-9dc081ddd437c8a8-admission.json": "789b926fafcfa2c6a725caf400718d56362757f63e4c182afe4e3efae737886c",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/8b-9dc081ddd437c8a8-client.json": "106f6795126d90acc1ced8b389192a78ee7d82382f6387232ed0a7c42b248833",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/8b-9dc081ddd437c8a8-receipt.json": "b6e534039e8474ecd2475839373111c6f96bfcd26ac1db0dd358b7f74b75942b",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/8b-9dc081ddd437c8a8-submission.json": "58ac723b44188eea1ec66b7775dfe3341413b176087999ffa25f8fd1565060a7",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/8b-inspect-admission.json": "48349ff6daa70b09a41a68a0e8e6f8cf10c32a2cc5fc0abd64936de9e079b6b2",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/8b-inspect-client.json": "dd8407c31cc240e17dca5df6c0e50c92f7d86a5ed685698df0390ea1f86f0b42",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/8b-inspect-receipt.json": "67e7b4ec381c320e3d875be5dca57c5c772ea4579aef3994a6504cd7d1fc5b9a",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/8b-inspect-submission.json": "ccf3dd5a2cf0ce477f7532ca8e2d67e7a28af604a5e11328a97e9979b5c77f81",
+    "cache/cm4-reranker-targeted-016438-20261213/execution/functions.json": "992e31ab7d6c3df3e42535eefcc22b0f0fb2982941c02a9198722ac43c7457b8",
+    "cache/cm4-reranker-targeted-016438-20261213/input.json": "332e2a80e62f0a656e7cac3cd44bb996e7544e09a1ad065ede799956ea944f09",
+    "cache/cm4-reranker-targeted-016438-20261213/owner.json": "1dfa5ea6a35cc17bad5b5a868e9ebe516858a3da0b8b939aa97225737fa5a9bc",
+    "cache/cm4-reranker-targeted-016438-20261213/timeoutfix-v1/4b-9dc081ddd437c8a8-collection-0000.json": "e4d3e8b3ccf33defc192690afd19ef6c6657206af6822c793d8b358a26d94357",
+    "cache/cm4-reranker-targeted-016438-20261213/timeoutfix-v1/complete.json": "075fbd8116f0fa647c1a16e6a32d9ee869d127ab63fd00946e72f0f688e63086",
+    "cache/cm4-reranker-targeted-016438-20261213/timeoutfix-v1/evaluation.json": "f5b2a9c6a1b6477263c06586222b2356bd20bcdb86361f61a5f1615058fd7f83",
+    "cache/cm4-reranker-targeted-016438-20261213/timeoutfix-v1/manifest.json": "92e8d51f41d078e306ba0544f3a5eb249eff97686a94535c07bb19af2695202a",
+    "cache/cm4-reranker-targeted-016438-20261213/timeoutfix-v1/run-owner.json": "744d7f5dafcf1e37e86feac4b2df180d7408dcea6a4aa947f1b17839d8a1245a"
+  }
+}
