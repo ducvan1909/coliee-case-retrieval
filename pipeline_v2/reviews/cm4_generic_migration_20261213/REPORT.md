@@ -51,3 +51,39 @@ Journal ghi locator cho copy và file `progress.json` atomic nhỏ, đọc tiế
 Main chạy bản tích hợp cuối: **81 tests PASS, 413,216 giây**, gồm 15 migration, 10 reader (có nested Windows path >260 và process độc lập), continuation generic lần hai, reference→reference/copy, 10 verification, scripted real-engine sequence và 42 tests legacy/train/journal/boundary. Thêm **2 audit negative tests PASS**: native failure không bị RESULT complete che và compact cost giữ unknown/reservation. AST 22 production/review modules PASS, diff whitespace kiểm với `cr-at-eol` PASS.
 
 Reviewer độc lập đã kiểm reader 9 tests, verification 10 tests và real-engine sequence trước integration. Sau đó cả implementer và reviewer dừng vì provider usage limit; Main hoàn thiện/kiểm bản cuối, không thay model. Không tuyên bố review độc lập đầy đủ cho diff integration cuối.
+
+## Đo paired copy/reference — snapshot `ce70b99`
+
+Cả hai lần dùng cùng fixture event 27 và code snapshot `ce70b99`, không sửa source/fence, không tạo READY và không có inference. Chạy copy trước rồi reference, mỗi mode một mẫu, không flush OS cache; ở đầu lần copy còn có kiểm thử synthetic độc lập chạy đồng thời. Vì vậy thời gian là quan sát trên máy này, không phải speedup bảo đảm hoặc phép đo cold-cache có kiểm soát. Bản vá sau phép đo sửa bước khóa thư mục query case chưa bắt đầu và thêm nhãn phạm vi accounting; không thay materialize, reader hoặc verification đã đo.
+
+| Đại lượng | Copy | Reference |
+|---|---:|---:|
+| Tổng wall time | 2.029,756 s | 753,760 s |
+| Classify | 193,767 s | 50,412 s |
+| Descriptor | 54,443 s | 81,262 s |
+| Materialize + reopen | 1.771,271 s | 619,333 s |
+| Payload copy | 2.826 files / 1.311.086.904 B | 28 files / 1.376.158 B |
+| Target tăng | 1.323.412.375 B | 15.359.881 B |
+| Journal tăng | 9.540.075 B | 8.577.520 B |
+| Windows process logical read | 29.387.247.554 B | 31.113.837.100 B |
+| Windows process logical write | 4.418.816.806 B | 3.023.325.102 B |
+| Hash calls được instrument | 36.704 | 36.730 |
+| Hash bytes được instrument | 8.664.779.504 B | 8.737.686.983 B |
+
+Reference target giảm khoảng **98,84%**, payload copy giảm khoảng **99,90%**. Journal generic ở cả hai mode đã bỏ BLOB của file copy; journal historical khoảng 1,32 GB không được sửa/xóa. Reference không tạo bản payload terminal mới trong child; physical owner và các bản sao lịch sử giữ nguyên. Journal payload mới của reference vẫn 8.507.284 B vì descriptor, PLAN và các artifact tạo trong giao dịch phải bền.
+
+Logical write giảm khoảng 31,58%; logical read và số hash calls **không giảm** trong phép so này. Reference cần seal inventory và kiểm terminal ledger; corpus validation vẫn lặp. Không tuyên bố tối ưu toàn bộ đọc I/O đã đạt. Windows counters bao gồm SQLite và I/O process, không phải traffic vật lý ổ đĩa. Hash instrumentation gồm `storage.digest`, `plan.digest` và source SHA-256 trong `copy_from`, không bao gồm mọi hàm hash của corpus hoặc SQLite.
+
+Trong materialize, thời gian copy inclusive là 1.140,905 s so với 3,206 s; preflight 110,943 s so với 115,698 s; import validation wrapper 157,802 s so với 198,884 s. Wrapper được gọi 4 lần mỗi mode; code/session unit tests phân biệt một full validation với các guard dùng lại kết quả. Không có phép đo isolated trước/sau cho riêng verification token; hai mode paired đều đã bật token. Per-artifact hash counts/bytes, timings và OS counters đầy đủ nằm tại `OFFLINE_FIXTURE_REPORT.json` trong hai target `migration-paired-copy-20261213` và `migration-paired-reference-20261213`; dữ liệu lớn giữ ngoài Git.
+
+Cả hai preview/reopen cho cùng request 9 `73d9cf4ccebf23e4dcb1989f1e092eef1e4d26fad905aa14d4939f268f268548`, 27 events và usage 8 requests/3 retries/5 actions, 44.299 input/1.897 output tokens. Provider latency của 8 requests vẫn unknown. Trạng thái này chỉ là rehearsal, không cấp quyền chạy target benchmark hoặc vượt terminal failure của run vận hành.
+
+Phạm vi audit tự động là durable receipts của selected named run: **622 physical controller requests, known USD 0,20699788480**, một unknown cost request/reserved USD 0,0069021696. Không được gọi con số này là toàn bộ chi phí lịch sử. [Handoff nguồn](../../docs/CM4_AG_EVIDENCE_CONTINUATION.md) còn giữ baseline rộng 635 physical requests/known USD 0,21273831480, gồm 13 requests/known USD 0,005740430 của đợt cũ được giữ riêng, cùng bảy embedding calls lịch sử và Modal billing unknown. Các artifact/handoff ấy không bị xóa hoặc reset. Generic migrate không suy chi phí của campaign ngoài selected RUN từ văn bản; CLI nêu `accounting_scope=selected_named_run_durable_receipts`. So sánh before/after audit trong paired chỉ áp dụng cùng phạm vi này, không chứng minh đã tái dựng mọi chi phí bên ngoài lineage được seal.
+
+## Kết quả chốt
+
+[PAIRED_VALIDATION.json](PAIRED_VALIDATION.json) ghi **PASS_PAIRED_OFFLINE** từ tiến trình Python độc lập. Evaluation rows của copy và reference đều bằng source, gồm predictions, shortlist metrics và trạng thái của toàn bộ 10 query case; hai query case terminal được chấm gold, tám query case còn lại chưa terminal. PLAN/RESULT terminal khớp hash nguồn, reference child không có thư mục payload terminal. Usage/cost audits trước/sau cùng scope bằng nhau, request 9 và usage active bằng nhau; source fence giữ nguyên. Không suy diễn thành quality/F1 tốt hơn.
+
+Main bổ sung regression phát hiện migrate tạo lock file trong thư mục query case chưa bắt đầu, làm prepare về sau từ chối thư mục không rỗng. Đã tái hiện FAIL trước sửa. Bản sửa bỏ tạo case lock khi chưa có PLAN, chặn work không có PLAN để đối soát, vẫn giữ root writer lock và locks của query case đã khởi tạo. **22 tests liên quan PASS, 218,990 giây**, gồm cả status/evaluate reference từ subprocess độc lập. Sau thêm nhãn scope: **6 targeted tests PASS, 20,418 giây**. Compatibility policy exact digest đã refresh và kiểm khớp code hiện tại; AST và diff check PASS.
+
+Code đã commit/push `ce70b99`, bản vá boundary/accounting `e83af75` lên `origin/main`. Báo cáo/measurement summary được lưu ở đợt commit nghiệm thu tiếp theo. Không sửa các artifact đã seal để áp code mới; các target benchmark tiếp tục không được vận hành. Lỗi terminal của query case `038947.txt` nằm ngoài scope đợt này và vẫn cần điều tra riêng.

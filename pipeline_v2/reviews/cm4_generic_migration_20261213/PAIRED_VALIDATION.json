@@ -1,0 +1,313 @@
+{
+  "status": "PASS_PAIRED_OFFLINE",
+  "order": [
+    "migration-paired-copy-20261213",
+    "migration-paired-reference-20261213"
+  ],
+  "samples_per_mode": 1,
+  "cache_caveat": "Sequential copy then reference; OS caches not flushed. Observed timings are not guaranteed speedups.",
+  "hash_scope": "storage.digest, local plan.digest, and copy_from source SHA-256; excludes other direct sha256 and native SQLite hashing",
+  "io_scope": "Windows process logical I/O during materialize/reopen, including SQLite; not physical device traffic",
+  "runs": [
+    {
+      "storage_mode": "copy",
+      "elapsed_seconds": 2029.7556487999973,
+      "timings": {
+        "classify_seconds": 193.7673466999986,
+        "descriptor_seconds": 54.443484999996144,
+        "materialize_and_reopen_seconds": 1771.270586700004
+      },
+      "copied_files": 2826,
+      "copied_payload_bytes": 1311086904,
+      "journal_bytes": 9540075,
+      "target_bytes": 1323412375,
+      "journal_sealed_payload_bytes": 7401992,
+      "request_id": "73d9cf4ccebf23e4dcb1989f1e092eef1e4d26fad905aa14d4939f268f268548",
+      "native_usage": {
+        "actions": 5,
+        "admitted_input_tokens": 44299,
+        "charged_input_tokens": 44299,
+        "charged_output_tokens": 1897,
+        "observed_tool_elapsed_ms": 0,
+        "observed_transport_elapsed_ms": 66865.76150000474,
+        "repeated_source_refs": 4,
+        "reported_input_tokens": 44299,
+        "reported_output_tokens": 1897,
+        "reported_provider_latency_ms": 0,
+        "requests": 8,
+        "retries": 3,
+        "tool_calls": 0,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "unknown_provider_latency_requests": 8,
+        "unknown_receipts": 0,
+        "unknown_tool_elapsed_calls": 0,
+        "unknown_transport_elapsed_requests": 0
+      },
+      "provider_calls": 0,
+      "modal_calls": 0,
+      "source_fence_unchanged": true,
+      "run": "E:\\Git\\coliee-case-retrieval\\cache\\cm4-runs\\migration-paired-copy-20261213",
+      "total_native_usage": {
+        "requests": 621,
+        "retries": 3,
+        "actions": 616,
+        "reported_input_tokens": 2518128,
+        "reported_output_tokens": 53335,
+        "unknown_receipts": 0,
+        "unknown_provider_latency_requests": 621
+      },
+      "costs_by_query_case": [
+        {
+          "requests": 186,
+          "known_cost_usd": "0.05416431480",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        },
+        {
+          "requests": 428,
+          "known_cost_usd": "0.14780997104",
+          "unknown_cost_requests": 1,
+          "reserved_unknown_cost_usd": "0.0069021696"
+        },
+        {
+          "requests": 8,
+          "known_cost_usd": "0.00502359896",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        },
+        {
+          "requests": 0,
+          "known_cost_usd": "0",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        },
+        {
+          "requests": 0,
+          "known_cost_usd": "0",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        },
+        {
+          "requests": 0,
+          "known_cost_usd": "0",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        },
+        {
+          "requests": 0,
+          "known_cost_usd": "0",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        },
+        {
+          "requests": 0,
+          "known_cost_usd": "0",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        },
+        {
+          "requests": 0,
+          "known_cost_usd": "0",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        },
+        {
+          "requests": 0,
+          "known_cost_usd": "0",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        }
+      ],
+      "evaluation_equal": true,
+      "scored_cases": 2,
+      "process_io_delta": {
+        "other_bytes": 514930074,
+        "other_operations": 17837392,
+        "read_bytes": 29387247554,
+        "read_operations": 1197042,
+        "write_bytes": 4418816806,
+        "write_operations": 788016
+      },
+      "instrumented_hash_calls": 36704,
+      "instrumented_hash_bytes": 8664779504,
+      "instrumented_hash_count_histogram": {
+        "1": 5676,
+        "2": 8519,
+        "3": 28,
+        "4": 2611,
+        "5": 53,
+        "6": 105,
+        "7": 53,
+        "8": 2,
+        "9": 131,
+        "10": 7,
+        "11": 1,
+        "12": 74,
+        "16": 2
+      },
+      "materialization_calls": {
+        "copy_inclusive_seconds": 2826,
+        "preflight_inclusive_seconds": 1,
+        "validate_inclusive_seconds": 4
+      },
+      "materialization_timings_inclusive": {
+        "copy_inclusive_seconds": 1140.9054928995029,
+        "preflight_inclusive_seconds": 110.94253850000678,
+        "validate_inclusive_seconds": 157.80220479998388
+      },
+      "per_artifact_measurement": "E:\\Git\\coliee-case-retrieval\\cache\\cm4-runs\\migration-paired-copy-20261213\\OFFLINE_FIXTURE_REPORT.json"
+    },
+    {
+      "storage_mode": "reference",
+      "elapsed_seconds": 753.7598423000018,
+      "timings": {
+        "classify_seconds": 50.412249000000884,
+        "descriptor_seconds": 81.26181969999743,
+        "materialize_and_reopen_seconds": 619.3328758999996
+      },
+      "copied_files": 28,
+      "copied_payload_bytes": 1376158,
+      "journal_bytes": 8577520,
+      "target_bytes": 15359881,
+      "journal_sealed_payload_bytes": 8507284,
+      "request_id": "73d9cf4ccebf23e4dcb1989f1e092eef1e4d26fad905aa14d4939f268f268548",
+      "native_usage": {
+        "actions": 5,
+        "admitted_input_tokens": 44299,
+        "charged_input_tokens": 44299,
+        "charged_output_tokens": 1897,
+        "observed_tool_elapsed_ms": 0,
+        "observed_transport_elapsed_ms": 66865.76150000474,
+        "repeated_source_refs": 4,
+        "reported_input_tokens": 44299,
+        "reported_output_tokens": 1897,
+        "reported_provider_latency_ms": 0,
+        "requests": 8,
+        "retries": 3,
+        "tool_calls": 0,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "unknown_provider_latency_requests": 8,
+        "unknown_receipts": 0,
+        "unknown_tool_elapsed_calls": 0,
+        "unknown_transport_elapsed_requests": 0
+      },
+      "provider_calls": 0,
+      "modal_calls": 0,
+      "source_fence_unchanged": true,
+      "run": "E:\\Git\\coliee-case-retrieval\\cache\\cm4-runs\\migration-paired-reference-20261213",
+      "total_native_usage": {
+        "requests": 621,
+        "retries": 3,
+        "actions": 616,
+        "reported_input_tokens": 2518128,
+        "reported_output_tokens": 53335,
+        "unknown_receipts": 0,
+        "unknown_provider_latency_requests": 621
+      },
+      "costs_by_query_case": [
+        {
+          "requests": 186,
+          "known_cost_usd": "0.05416431480",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        },
+        {
+          "requests": 428,
+          "known_cost_usd": "0.14780997104",
+          "unknown_cost_requests": 1,
+          "reserved_unknown_cost_usd": "0.0069021696"
+        },
+        {
+          "requests": 8,
+          "known_cost_usd": "0.00502359896",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        },
+        {
+          "requests": 0,
+          "known_cost_usd": "0",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        },
+        {
+          "requests": 0,
+          "known_cost_usd": "0",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        },
+        {
+          "requests": 0,
+          "known_cost_usd": "0",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        },
+        {
+          "requests": 0,
+          "known_cost_usd": "0",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        },
+        {
+          "requests": 0,
+          "known_cost_usd": "0",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        },
+        {
+          "requests": 0,
+          "known_cost_usd": "0",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        },
+        {
+          "requests": 0,
+          "known_cost_usd": "0",
+          "unknown_cost_requests": 0,
+          "reserved_unknown_cost_usd": "0"
+        }
+      ],
+      "evaluation_equal": true,
+      "scored_cases": 2,
+      "process_io_delta": {
+        "other_bytes": 611365298,
+        "other_operations": 20525419,
+        "read_bytes": 31113837100,
+        "read_operations": 1583760,
+        "write_bytes": 3023325102,
+        "write_operations": 736088
+      },
+      "instrumented_hash_calls": 36730,
+      "instrumented_hash_bytes": 8737686983,
+      "instrumented_hash_count_histogram": {
+        "1": 2878,
+        "2": 8519,
+        "3": 24,
+        "4": 29,
+        "5": 2586,
+        "6": 54,
+        "7": 104,
+        "8": 51,
+        "9": 131,
+        "10": 9,
+        "11": 1,
+        "12": 74,
+        "13": 2,
+        "16": 1,
+        "26": 1
+      },
+      "materialization_calls": {
+        "copy_inclusive_seconds": 28,
+        "preflight_inclusive_seconds": 1,
+        "validate_inclusive_seconds": 4
+      },
+      "materialization_timings_inclusive": {
+        "copy_inclusive_seconds": 3.20584619998408,
+        "preflight_inclusive_seconds": 115.69815579999704,
+        "validate_inclusive_seconds": 198.8838426000002
+      },
+      "per_artifact_measurement": "E:\\Git\\coliee-case-retrieval\\cache\\cm4-runs\\migration-paired-reference-20261213\\OFFLINE_FIXTURE_REPORT.json"
+    }
+  ]
+}

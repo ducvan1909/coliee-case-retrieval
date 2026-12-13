@@ -6,6 +6,8 @@
 
 Rehearsal copy đầu đã PASS trên event 27: request 9 giữ ID `73d9cf4ccebf23e4dcb1989f1e092eef1e4d26fad905aa14d4939f268f268548`, 8 requests/3 retries/5 actions, 44.299 input/1.897 output tokens; target `migration-offline-event27-20261213` thiếu READY và không được vận hành. Hai agent đã triển khai/review đợt đầu và unit contracts đợt hai, sau đó dừng do provider usage limit; Main tiếp tục nghiệm thu integration, không đổi model thay thế.
 
+Paired rehearsal ở snapshot `ce70b99` cũng PASS cả copy/reference và reopen: target 1.323.412.375 → 15.359.881 bytes, wall time quan sát 2.029,756 → 753,760 giây, 0 provider/helper calls. Write I/O giảm nhưng read I/O và hash calls không giảm; mỗi mode một mẫu, copy chạy trước và có ảnh hưởng OS cache. Main đã kiểm 81 tests + 2 audit negatives; sau đó sửa thêm việc tạo khóa tại query case chưa bắt đầu, 22 tests liên quan + 6 targeted PASS. Bản vá `e83af75` không thay materialize/reader/verification của phép đo. [Đối chiếu độc lập](../reviews/cm4_generic_migration_20261213/PAIRED_VALIDATION.json) PASS: evaluation rows bằng nguồn, gold chấm 2/10 query case terminal, usage/cost trong cùng phạm vi audit giữ nguyên. CLI nêu scope receipts của selected named run; các chi phí lịch sử giữ riêng tiếp tục theo handoff nguồn. Target paired thiếu READY, không chạy inference.
+
 Runtime thật đã tiến xa hơn checkpoint này: raw STATUS kiểm ngày 13/12 ghi `selected10-evidencefix-20261213` BLOCKED tại query case `038947.txt` vì terminal incomplete/response_rejected, ba query case đầu COMPLETE. CLI mới không cấp quyền fresh/resume vượt lỗi đó. Cần điều tra riêng trước bàn giao inference; các mục evidence continuation bên dưới là snapshot lịch sử.
 
 ## Reranker diagnostic 016438 đã hoàn tất — 13/12/2026
