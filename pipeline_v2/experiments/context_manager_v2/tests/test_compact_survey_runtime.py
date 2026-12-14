@@ -540,6 +540,31 @@ class CompactSurveyRuntimeTests(unittest.TestCase):
             self.assertEqual(len(ctx['compact_survey']['accepted_needs']), 1)
             self.assertEqual(ctx['compact_survey']['accepted_needs'][0]['source_refs'], [ids[0], ids[1]])
 
+    def test_first_attempt_pass_succeeds_when_initial_catalog_has_no_batch_excerpts(self):
+        with TemporaryDirectory(prefix='compact-survey-empty-catalog-') as name:
+            directory = Path(name) / 'cases' / '0001-A'
+            directory.mkdir(parents=True)
+            engine, _ = self.make_engine(directory)
+            opened = engine.prepare(admit=True)
+            # Simulate real large-case runtime where initial_result does not pre-populate
+            # batch sentence excerpts in state.catalog before request_result is written.
+            orig_state = engine._state
+            def state_with_empty_catalog(*args, **kwargs):
+                st = orig_state(*args, **kwargs)
+                if st.in_flight is not None and not st.receipts:
+                    st.catalog.clear()
+                return st
+            engine._state = state_with_empty_catalog
+            ids = opened['manifest']['compact_batch']['primary_unit_ids']
+            payload = {'st': 'complete', 'needs': [], 'ns': ids, 'mc': [], 'cont': None}
+            engine.reply(opened['request_id'], action=json.dumps(payload),
+                         transport_metadata={'backend': 'offline_fixture', 'submission_attempted': False})
+            engine._state = orig_state
+            engine.execute_pending()
+            self.assertEqual(engine.context()['survey']['phase'], 'retrieval')
+            self.assertEqual(engine.state().usage()['requests'], 1)
+            self.assertEqual(engine.state().last_receipt['schema_validation'], 'passed')
+
 
 if __name__ == '__main__':
     unittest.main()

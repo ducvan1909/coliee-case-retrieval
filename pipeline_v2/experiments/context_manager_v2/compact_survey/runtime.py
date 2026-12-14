@@ -193,7 +193,10 @@ def _recorded_rows(engine,state,outcome,prepared,tokenizer,revision):
     for ref in outcome.coverage_summary['no_search_needed_ids']:
         rows.append(adapt_negative_unit_to_source_gate_row(ref,prepared,
             decision_revision=revision,provenance_kind='model_e1_compact_explicit_negative'))
-    catalog=state.catalog
+    catalog=dict(state.catalog)
+    if state.in_flight is not None:
+        for record in state.in_flight.get('excerpts',[]):
+            catalog.setdefault(record['ref'],record)
     def recorded(span):
         matches=[record for record in catalog.values()
             if record['case_id']==prepared.query_case_id and record['source_hash']==prepared.source_sha256
