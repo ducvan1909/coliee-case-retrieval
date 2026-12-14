@@ -111,6 +111,14 @@ class CompactSurveyValidationTests(unittest.TestCase):
         self.assertEqual(subset.failure_kind, 'anchor_coverage_mismatch')
         self.assertEqual(subset.resolved_needs, [])
 
+        typo = self._validate(
+            [self._need(['S001'], "The court applied 'Smith'", 'Smith legal authority')],
+            ['S002', 'S003'],
+        )
+        self.assertFalse(typo.valid)
+        self.assertEqual(typo.failure_kind, 'anchor_not_found')
+        self.assertEqual(typo.resolved_needs, [])
+
     def test_one_whole_sentence_null_and_two_explicit_needs_are_valid(self):
         valid_null = self._validate([self._need(['S001'], None, 'Smith authority rule')], ['S002', 'S003'])
         self.assertTrue(valid_null.valid, valid_null.errors)

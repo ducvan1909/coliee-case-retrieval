@@ -565,6 +565,38 @@ class CompactSurveyRuntimeTests(unittest.TestCase):
             self.assertEqual(engine.state().usage()['requests'], 1)
             self.assertEqual(engine.state().last_receipt['schema_validation'], 'passed')
 
+    def test_anchor_not_found_quote_typo_triggers_repair_instead_of_fatal_pause(self):
+        with TemporaryDirectory(prefix='compact-survey-anchor-typo-repair-') as name:
+            directory = Path(name) / 'cases' / '0001-A'
+            directory.mkdir(parents=True)
+            engine, _ = self.make_engine(directory)
+            opened = engine.prepare(admit=True)
+            ids = opened['manifest']['compact_batch']['primary_unit_ids']
+            typo = {'st': 'complete',
+                    'needs': [{'refs': [ids[0]], 'anc': "The court applied 'Smith'",
+                               'attr': 'court', 'rc': 'authority_reference', 'ok': True,
+                               'rq': 'Smith authority rule'}],
+                    'ns': ids[1:], 'mc': [], 'cont': None}
+            engine.reply(opened['request_id'], action=typo,
+                telemetry=ModelReply(action=typo, input_tokens=opened['input_tokens'],
+                                     output_tokens=30, latency_ms=10.0),
+                transport_metadata={'backend': 'offline_fixture', 'submission_attempted': False})
+            repaired_req = engine.prepare(admit=True)
+            self.assertEqual(repaired_req['manifest']['compact_batch']['request_kind'], 'repair')
+            self.assertIn('copy exact verbatim characters', repaired_req['payload']['compact_survey'])
+            fixed = {'st': 'complete',
+                     'needs': [{'refs': [ids[0]], 'anc': None,
+                                'attr': 'court', 'rc': 'authority_reference', 'ok': True,
+                                'rq': 'Smith authority rule'}],
+                     'ns': ids[1:], 'mc': [], 'cont': None}
+            engine.reply(repaired_req['request_id'], action=fixed,
+                telemetry=ModelReply(action=fixed, input_tokens=repaired_req['input_tokens'],
+                                     output_tokens=28, latency_ms=10.0),
+                transport_metadata={'backend': 'offline_fixture', 'submission_attempted': False})
+            engine.execute_pending()
+            self.assertEqual(engine.context()['survey']['phase'], 'retrieval')
+            self.assertEqual(len(engine.context()['compact_survey']['accepted_needs']), 1)
+
 
 if __name__ == '__main__':
     unittest.main()

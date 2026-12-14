@@ -269,8 +269,11 @@ def validate_needs_list(
                 extend_trailing_ws=extend_trailing_ws,
             )
             if not ok_anchor:
-                fail_k = 'ambiguous_anchor' if (anchor_err and 'Ambiguous' in anchor_err) else 'evidence_mismatch'
-                return False, fail_k, [f'need[{idx}]: {anchor_err}'], []
+                fail_k = 'ambiguous_anchor' if (anchor_err and 'Ambiguous' in anchor_err) else 'anchor_not_found'
+                detail = f'need[{idx}]: {anchor_err}'
+                if fail_k == 'anchor_not_found':
+                    detail += f'; copy exact verbatim characters from {refs} (including punctuation/quotes), or set anc=null if referencing exclusive whole sentence unit(s)'
+                return False, fail_k, [detail], []
             if {hit['source_unit_id'] for hit in anchor_hits} != set(refs):
                 return False, 'anchor_coverage_mismatch', [
                     f'need[{idx}]: anchor_quote did not match every unit in refs {refs}; set anc=null when referencing whole exclusive sentence unit(s), or ensure anc matches all refs'
