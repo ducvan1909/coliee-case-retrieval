@@ -1,15 +1,15 @@
-# Hai pipeline để so sánh cách tìm nhu cầu viện dẫn
+# So sánh Phase 1 trên hai nhánh Git
 
-**Kế hoạch ngày 14/12/2026.** Codex sẽ tạo nhánh Git `codex/cm4-e1` và xây pipeline mới trong `pipeline_e1/`. Pipeline hiện tại tiếp tục hoạt động như cũ.
+**Kế hoạch ngày 14/12/2026.** Codex sẽ tạo nhánh `compact-survey` trong một thư mục làm việc riêng (Git worktree). Cả hai nhánh dùng cấu trúc `pipeline_v2/`. Chỉ nhánh thử nghiệm thay cách tìm nhu cầu ở Phase 1.
 
-| | Pipeline hiện tại | Pipeline E1 |
+| | `main` · đối chứng | `compact-survey` · thử nghiệm |
 |---|---|---|
 | Vai trò | Cung cấp kết quả đối chứng và code để tham khảo | Thử cách tìm nhu cầu mới, chạy đến kết quả cuối |
 | Phase 1 | Đánh giá từng vùng nhỏ qua nhiều lượt | Đọc nhiều câu mỗi lượt, chỉ đọc thêm khi cần |
-| Các bước sau | Giữ nguyên | Giữ cùng cách tìm, xếp hạng và đánh giá án |
-| Trạng thái chạy | Giữ nguyên lịch sử hiện có | Lệnh chạy, cấu hình, nhật ký, điểm lưu và kết quả riêng |
+| Các bước sau | Giữ nguyên | Dùng nguyên code tìm, xếp hạng và đánh giá án |
+| Trạng thái chạy | Giữ nguyên lịch sử hiện có | Dùng lại lệnh hiện có với cấu hình thử nghiệm, tách riêng nhật ký, điểm lưu và kết quả |
 
-E1 phải chạy được khi không có mã nguồn pipeline cũ. Nếu tìm thấy lỗi trong lúc phát triển, Codex sửa ở nhánh E1 và ghi nhận khác biệt để người đọc biết kết quả nào còn so sánh được.
+Cách này giúp giảm lượng code Codex phải viết và kiểm thử. Nhánh mới dùng lại CLI, runtime, cơ chế lưu tiến độ và toàn bộ các bước sau Phase 1. Chi phí token khi triển khai chưa được đo. Số liệu dưới đây chỉ phản ánh chi phí xử lý query case.
 
 Phase 1 đọc **query case** để xác định những chỗ cần tìm án được viện dẫn hoặc sử dụng. Mỗi nhu cầu phải gắn với nguyên văn để bước sau có thể tìm và đối chiếu **candidate case**.
 
@@ -39,6 +39,6 @@ Trên cùng 5 query case, khi dùng lại các quyết định lịch sử để
 
 Codex sẽ kiểm tra hai chế độ. Chế độ đầu dừng khi tìm xong nhu cầu để đo riêng Phase 1. Chế độ đầy đủ đi đến danh sách candidate case được dự đoán, giúp kiểm tra liệu tiết kiệm token có đi kèm bỏ sót án hay không.
 
-Đợt triển khai kết thúc khi E1 chạy độc lập bằng dữ liệu thử và đã có hướng dẫn vận hành. AG hoặc người dùng sẽ chạy model thật riêng. Khi có kết quả, so sánh trên cùng query case về thời gian, chi phí, số án đúng tìm được và số án bị bỏ sót. **Chưa có quyết định thay thế pipeline hiện tại.**
+Đợt triển khai kết thúc khi `compact-survey` chạy trọn luồng bằng dữ liệu thử và đã có hướng dẫn vận hành. AG hoặc người dùng sẽ chạy model thật riêng. Khi có kết quả, so sánh trên cùng query case về thời gian, chi phí, số án đúng tìm được và số án bị bỏ sót. **Chưa có quyết định thay thế pipeline hiện tại.**
 
 [Chỉ dẫn triển khai cho Codex](CM4_E1_CODEX.md)

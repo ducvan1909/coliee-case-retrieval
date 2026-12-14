@@ -1,6 +1,6 @@
 # CM4 — điểm vào hiện hành
 
-**Pipeline E1 độc lập · PLAN_ONLY · 14/12/2026.** [Bản ngắn](plan/CM4_E1_OVERVIEW.md) và [chỉ dẫn triển khai cho Codex](plan/CM4_E1_CODEX.md) quy định tạo nhánh riêng `codex/cm4-e1`, giữ CM4 hiện hành làm đối chứng. Chưa tạo nhánh triển khai, chưa đổi campaign hay bàn giao vận hành bên dưới.
+**E1-Compact · PLAN_ONLY · 14/12/2026.** [Bản ngắn](plan/CM4_E1_OVERVIEW.md) và [chỉ dẫn triển khai cho Codex](plan/CM4_E1_CODEX.md) quy định tạo worktree cho nhánh `compact-survey`, kế thừa `pipeline_v2/` và chỉ thay Phase 1 cùng các điểm nối tối thiểu. `main` giữ vai trò đối chứng. Chưa tạo nhánh triển khai, chưa đổi campaign hoặc bàn giao vận hành bên dưới.
 
 ## Parser pause/recovery: AG tiếp quản phần vận hành còn lại
 

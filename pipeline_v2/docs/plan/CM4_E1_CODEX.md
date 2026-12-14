@@ -1,12 +1,12 @@
-# Pipeline E1 độc lập · Chỉ dẫn triển khai cho Codex
+# Phase 1 E1-Compact trên nhánh `compact-survey` · Chỉ dẫn triển khai cho Codex
 
-**14/12/2026 · PLAN_ONLY.** [Bản ngắn](CM4_E1_OVERVIEW.md). Kế hoạch này thay thế phạm vi chỉ sửa prototype. Khi được giao thực hiện kế hoạch, Codex tạo nhánh riêng và xây pipeline E1 có thể chạy từ query case đến kết quả cuối. Không triển khai vào pipeline hiện hành.
+**14/12/2026 · PLAN_ONLY.** [Bản ngắn](CM4_E1_OVERVIEW.md). Khi được giao triển khai, tạo worktree riêng cho `compact-survey` từ `main`. Kế thừa toàn bộ `pipeline_v2/`, chỉ thay Phase 1 và các điểm nối tối thiểu để chạy được đến kết quả cuối.
 
 ## 1. Phạm vi và nguyên tắc tách biệt
 
-- **Đối chứng** là phiên bản `pipeline_v2/` tại commit gốc và kết quả lịch sử có provenance riêng. Chỉ đọc code, contract và số liệu để đối chiếu hoặc chuyển phần cần thiết sang E1. Không sửa, thêm cờ, đăng ký plugin, gọi CLI cũ, import runtime cũ hoặc dùng nó làm fallback. Giữ nguyên checkout và campaign AG đang dùng.
-- **Thử nghiệm** nằm trên nhánh Git `codex/cm4-e1`, trong package mới `pipeline_e1/`. Có CLI, cấu hình, prompt, manifest, ledger, checkpoint, log và kết quả riêng. Mọi bản sửa tiếp theo chỉ nằm ở E1. Không merge về `main` trong nhiệm vụ này.
-- **Biến thay đổi duy nhất về thuật toán là Phase 1.** Dùng E1-Compact thay vòng survey cũ. Chuyển nguyên hành vi cần thiết của các bước sau vào nhánh mới để chạy trọn luồng. Không thiết kế lại retrieval, embedding, chunking, reranker, review, scoring hoặc đổi model, caps, corpus, tập query case. Không sao chép nguyên repo, lịch sử thử nghiệm hay toàn bộ controller cũ.
+- **Đối chứng** là `pipeline_v2/` tại commit gốc trên `main` cùng kết quả lịch sử có provenance riêng. Giữ nguyên checkout, code và campaign AG đang dùng. Mọi thay đổi triển khai, kể cả sửa lỗi phát hiện trong thử nghiệm, chỉ thực hiện trên `compact-survey` trong phạm vi mục 3.
+- **Thử nghiệm** sử dụng chính `pipeline_v2/` trong worktree `compact-survey`. Tái sử dụng trực tiếp CLI, runtime, transport, kiểm soát ngân sách, ledger, checkpoint và evaluation. Tách dữ liệu ghi theo run. Không tạo package pipeline thứ hai, sao chép downstream, đổi hàng loạt import hoặc merge về `main`.
+- **Biến thay đổi duy nhất về thuật toán là Phase 1.** Dùng E1-Compact thay vòng survey cũ cho workload thử nghiệm. Giữ nguyên code retrieval, embedding, chunking, reranker, candidate case review, scoring và các giá trị model, caps, corpus, tập query case. Nếu phát hiện lỗi ngoài Phase 1, ghi nhận riêng, không sửa trong mốc này.
 - Codex triển khai, kiểm local và chuẩn bị bàn giao. Codex không gọi inference, deploy, dịch vụ ngoài hoặc tạo run thật. Chạy thật do người dùng hoặc AG đảm nhiệm riêng theo phân công hiện hành. Nếu có vướng mắc, ghi rõ bước bị chặn và tiếp tục phần độc lập.
 
 ## 2. Khởi tạo nhánh mà không làm gián đoạn đối chứng
@@ -18,15 +18,15 @@ git rev-parse --show-toplevel
 git status --short --branch
 git rev-parse HEAD
 git worktree list
-git branch --list codex/cm4-e1
-git branch --remotes --list origin/codex/cm4-e1
+git branch --list compact-survey
+git branch --remotes --list origin/compact-survey
 Get-Content AGENTS.md -Encoding UTF8
 Get-Content pipeline_v2/docs/CM4_CURRENT.md -Encoding UTF8
 Get-Content pipeline_v2/docs/CASE_TERMINOLOGY.md -Encoding UTF8
 $root = git rev-parse --show-toplevel
 $base = git rev-parse HEAD
 $python = Join-Path $root '.venv/Scripts/python.exe'
-$target = Join-Path $HOME '.codex/worktrees/cm4-e1/coliee-case-retrieval'
+$target = Join-Path $HOME '.codex/worktrees/compact-survey/coliee-case-retrieval'
 $p = Join-Path $root 'pipeline_v2/experiments/cm4_phase1_batch_prototype'
 $r = Join-Path $root 'pipeline_v2/reviews/cm4_phase1_e1_refinement_20261214'
 Get-Content "$r/INTEGRATION_INPUTS.md" -Encoding UTF8
@@ -36,10 +36,10 @@ Import-Csv "$r/BENCHMARK_V2_METRICS.csv" | Where-Object { $_.config_label -eq 'E
 Xác minh HEAD là commit gốc dự định trên `main` chứa kế hoạch này. Ghi riêng commit, pins và lineage của từng run đối chứng, vì chúng có thể khác HEAD. Khi chuyển máy, đọc mục phục hồi trong `CODEX_HANDOFF.md`. Chỉ khi chưa có nhánh local/remote và đường dẫn đích chưa tồn tại, dùng lệnh sau để tạo worktree.
 
 ```powershell
-git worktree add -b codex/cm4-e1 $target $base
+git worktree add -b compact-survey $target $base
 ```
 
-Nếu đã tồn tại, kiểm tra nhánh, base và trạng thái rồi tiếp tục từ worktree hợp lệ. Nếu chỉ có nhánh remote, lấy đúng nhánh đó để tiếp tục. Không reset, force, stash, checkout đè hoặc tạo nhánh trùng. Gắn worktree mới vào chat theo công cụ Codex Desktop hiện hành. Từ đây mọi lệnh sửa, test, commit và push thực hiện trong worktree E1. Kiểm tra lại `git rev-parse --show-toplevel` và `git branch --show-current` trước khi sửa.
+Nếu đã có nhánh, kiểm tra base và trạng thái, tiếp tục từ worktree hợp lệ. Nếu chỉ có nhánh remote, lấy đúng nhánh đó. Không reset, force, stash, checkout đè hay tạo nhánh trùng. Gắn worktree vào chat theo công cụ Codex Desktop. Chạy `Set-Location -LiteralPath $target` với đường dẫn worktree đã xác minh. Kiểm tra `git rev-parse --show-toplevel`, `git branch --show-current` và đường dẫn `pipeline_v2.__file__` trước khi sửa. Dừng nếu nhánh khác `compact-survey` hoặc Python nạp code từ checkout đối chứng.
 
 **Đầu vào local cần bảo toàn.** Lúc lập kế hoạch, prototype AG và ba thư mục review audit, prototype, refinement chưa được Git theo dõi. Worktree mới không tự có các file này. Đọc qua đường dẫn gốc `$p`, `$r`, ghi hash trước khi chuyển code. Đọc `REPORT.md`, `COVERAGE_GAP_AUDIT.md`, `SOURCE_GATE_READINESS.json`, `REQUEST_ACCOUNTING.md`. Nếu thiếu dữ liệu, ghi blocker cụ thể, không dựng đáp án từ báo cáo. Không symlink ngược về code cũ. Chỉ dùng chung đầu vào bất biến như corpus, tokenizer và tài sản index theo đường dẫn cấu hình, kiểm hash và mở chỉ đọc. Không commit cache, credential hay nguyên văn án.
 
@@ -49,12 +49,13 @@ Main giữ base SHA, giao theo AGENTS.md, review diff và nghiệm thu. Tối đ
 
 | Chủ trách | Được ghi | Trách nhiệm |
 |---|---|---|
-| Implementer | `pipeline_e1/__init__.py`, `__main__.py` trong package, `configs/`, `survey/`, `runtime/`, `downstream/` bên trong `pipeline_e1/` | CLI, điều phối, E1-Compact, lưu trạng thái, kết nối các bước sau |
-| Tester | `pipeline_e1/tests/` | Test độc lập, fixture giả lập, kiểm tra cách ly và hồi quy |
-| Main | `pipeline_e1/README.md`, `pipeline_e1/docs/`, `pipeline_e1/reviews/` | Bảng nguồn gốc code, trạng thái, hướng dẫn AG và kết quả nhỏ |
-| Runtime và kiểm thử | `cache/cm4-e1/<run_id>/` trong worktree mới, ngoài Git | Trace, ledger, receipts, checkpoint, báo cáo theo run |
+| Implementer | `pipeline_v2/experiments/context_manager_v2/compact_survey/` mới, phần điều phối survey trong `context_manager_v2/engine.py` | Chỉ chuyển logic E1-Compact cần dùng từ prototype, nối vào vòng lặp sẵn có |
+| Implementer, khi có bằng chứng cần sửa | Trong `pipeline_v2/experiments/` chỉ phần chọn survey và kiểm tra cấu hình, pins, resume ở `cm4_local_runtime/runner.py` và `context_manager_v2/live.py`. Cho phép một cấu hình thử nghiệm riêng dưới `pipeline_v2/configs/runtime/` | Tận dụng cơ chế cấu hình hiện có, không viết lại CLI, transport, storage hoặc runtime |
+| Tester | `pipeline_v2/experiments/context_manager_v2/tests/test_compact_survey*.py` mới | Test độc lập, fixture giả lập, cách ly và hồi quy |
+| Main | `pipeline_v2/docs/CM4_CURRENT.md` **trên nhánh thử nghiệm** và `pipeline_v2/reviews/compact_survey/` mới | Trạng thái riêng, lệnh đã kiểm, hướng dẫn AG và số liệu nhỏ |
+| Runtime và kiểm thử | Root run chuẩn của CM4 trong worktree mới, ID có tiền tố `compact-survey-`, ngoài Git | Cache ghi, trace, ledger, receipts, checkpoint, kết quả theo run |
 
-Chỉ commit file thuộc `pipeline_e1/`. Tài liệu kế hoạch ở checkout gốc là đầu vào chỉ đọc trong đợt triển khai. Ghi trạng thái riêng tại `pipeline_e1/docs/CURRENT.md`. Không sửa `pipeline_v2/docs/CM4_CURRENT.md` để đổi campaign. Không sửa dependency hay cấu hình toàn repo. Nếu cần vượt phạm vi, ghi lý do và dừng riêng phần đó.
+Chỉ commit file trong phạm vi trên. Không sửa prototype gốc, báo cáo cũ, Source Gate, `survey_completion.py`, dependency hay cấu hình chung. Nếu cơ chế pin hoặc kiểm tra cấu hình yêu cầu file khác, ghi rõ symbol và lý do, dừng riêng phần đó để Main đánh giá, không tự mở rộng.
 
 ## 4. Giữ cố định điều kiện so sánh
 
@@ -71,16 +72,16 @@ Không mở sang `full_source` hoặc miễn trừ 9.108 byte ngoài miền trê
 
 ## 5. Các mốc triển khai theo thứ tự
 
-### 5.1. Tạo đường chạy E1 độc lập
+### 5.1. Tìm điểm thay survey trong runtime kế thừa
 
-1. Xác định đường đi thật từ `cm4_local_runtime/runner.py` qua `context_manager_v2/engine.py`, Source Gate, retrieval, review đến kết quả cuối. Lập bảng module nguồn, SHA, phần chuyển sang E1, khác biệt được phép và test tương ứng. Chuyển tối thiểu code cần thiết, thay đường import và đường dẫn bằng nội bộ E1. Các hằng, khóa protocol lịch sử chỉ giữ ở biên tương thích theo quy ước dự án.
-2. Xây CLI `python -m pipeline_e1` với `preflight`, `run`, `status`, `pause`, `resume`, `compare`. Phân biệt phạm vi `survey-only` và `full`. Mặc định offline, không tự chuyển sang live khi thiếu fixture. Dùng cùng đường điều phối cho replay và live, thay transport ở biên. Cô lập trình đọc quyết định lịch sử trong test hoặc replay. Cấm runtime live đọc nhãn, gold hay đáp án đối chứng.
-3. Mỗi run có manifest ghi phiên bản E1, commit, hash code/config/model/tokenizer/corpus, query case, phạm vi và đường dẫn output. Từ chối đường dẫn ngoài root E1 khi ghi, kể cả junction, đường tương đối thoát root và đích trùng run cũ. Không nhập state, dùng lại permit hay nối ledger của đối chứng. Giữ một writer, ghi nguyên tử và từ chối resume nếu pins khác. Không dựa vào CWD hoặc `PYTHONPATH` để tìm code cũ.
-4. Kiểm tra CLI khởi động và chạy fixture từ bản chỉ chứa `pipeline_e1/`, môi trường Python và đầu vào cho phép. Không có `pipeline_v2` trong module đã nạp, đường dẫn cấu hình mặc định hay thư mục ghi. Nếu kiểm tra thất bại, sửa trong E1.
+1. Lần theo luồng `cm4_local_runtime/runner.py` → `context_manager_v2/engine.py` → Source Gate → retrieval. Ghi rõ symbol bắt đầu survey, nơi nhận response, nơi lưu state và biên chuyển bước. Chỉ đọc phần sau đủ để kiểm chứng contract.
+2. Chọn E1-Compact bằng cấu hình workload thử nghiệm, không đổi mặc định chung. Giữ CLI và đường gọi provider hiện hành. Đưa payload và schema mới qua cơ chế request, guard, receipt và checkpoint sẵn có. Khi E1 bị lỗi, pause theo quy tắc hiện hành, không tự chuyển sang survey cũ. Responder lịch sử chỉ nằm trong test offline.
+3. Gắn phiên bản E1 và cấu hình vào pins của run mới. Dùng cơ chế lưu trạng thái hiện có để giữ batch, coverage, cursor và revision. Không tạo ledger song song. Từ chối resume checkpoint đối chứng, sai pins hoặc sai phiên bản. Không dùng lại permit, writer lock hay thư mục ghi của run cũ.
+4. Kiểm tra đường dẫn tuyệt đối sau khi resolve, kể cả junction. Mọi dữ liệu ghi phải nằm trong worktree thử nghiệm. Chỉ đọc corpus, tokenizer, index và bản sao bằng chứng lịch sử đã xác minh. Chạy thử bằng fixture và kiểm tra không có file đối chứng bị thay đổi.
 
 ### 5.2. Xây Phase 1 từ prototype đã kiểm chứng
 
-Chuyển phần cần thiết của `source_repr.py`, `planner.py`, `prompts.py`, `schemas.py`, `arch_e.py`, validator và state machine sang `pipeline_e1/survey/`. Không mang D, E1-Full, E1-Minimal, nghiên cứu so sánh hay responder giả vào luồng live.
+Chuyển phần cần thiết của `source_repr.py`, `planner.py`, `prompts.py`, `schemas.py`, `arch_e.py`, validator và state machine sang `pipeline_v2/experiments/context_manager_v2/compact_survey/`. Không mang D, E1-Full, E1-Minimal, nghiên cứu so sánh hay responder giả vào luồng live.
 
 - Tạo mã câu theo thứ tự nguồn, giữ bảng ID → paragraph, SHA và khoảng byte UTF-8. Không lọc bằng regex. Kiểm tra tái dựng nguồn và phân biệt primary với context chỉ đọc.
 - Đóng gói câu liền nhau theo cấu hình mục 4, tokenize payload cuối gồm prompt và trạng thái động. Điều chỉnh batch kế tiếp chỉ từ các lượt đã hoàn thành của query case hiện tại. Khi cần context, chỉ mở rộng phần liên quan. Không đánh giá hộ câu bị bỏ sót.
@@ -114,13 +115,13 @@ Lưu kết quả trước sửa. Đảm bảo lỗi đến từ quy tắc anchor
 - Chuyển các ca regression liên quan vào suite E1, không sửa test cũ. Chạy trong worktree mới bằng Python đã xác định ở mục 2.
 
 ```powershell
-& $python -B -m unittest discover -s pipeline_e1/tests -p "test_*.py" -v
-& $python -B -m pipeline_e1 --help
+& $python -B -m unittest discover -s pipeline_v2/experiments/context_manager_v2/tests -p "test_compact_survey*.py" -v
+& $python -B -m pipeline_v2.experiments.cm4_local_runtime --help
 ```
 
 ### 5.6. Đối soát replay trước và sau bản sửa
 
-Tạo test replay riêng trong E1, chuyển logic đọc fixture cần thiết vào test. Dùng `benchmark_v2.run_task11_end_to_end` làm tham chiếu cấu hình, chỉ chạy tổ hợp `E1_Compact_flat_hybrid` theo cấu hình của `studies_stage2._run_sim` qua CLI E1 offline với `checkpoint_dir=None` hoặc cache mới. Không gọi bộ tạo báo cáo vòng 2. Dùng `load_historical_decisions_for_case` và `make_historical_responder` ở mode `historical_decision`, giữ `strict_no_fake_negatives=True`. Riêng `006926.txt` bật `include_sqlite_survey_only=True` và báo tách riêng.
+Tạo test replay riêng trong E1, chuyển logic đọc fixture cần thiết vào test. Dùng `benchmark_v2.run_task11_end_to_end` làm tham chiếu cấu hình, chỉ chạy tổ hợp `E1_Compact_flat_hybrid` theo cấu hình của `studies_stage2._run_sim` qua runtime kế thừa với transport giả với `checkpoint_dir=None` hoặc cache mới. Không gọi bộ tạo báo cáo vòng 2. Dùng `load_historical_decisions_for_case` và `make_historical_responder` ở mode `historical_decision`, giữ `strict_no_fake_negatives=True`. Riêng `006926.txt` bật `include_sqlite_survey_only=True` và báo tách riêng.
 
 | Query case | Requests | Input | Output | Needs |
 |---|---:|---:|---:|---:|
@@ -135,11 +136,11 @@ Tạo test replay riêng trong E1, chuyển logic đọc fixture cần thiết v
 
 Đây là mốc replay trước sửa. Không ép số lượt hoặc token phải bằng bảng. Đối soát từng need bằng nguồn, evidence spans, attribution, revision và `rq`, không chỉ đếm số hàng. So sánh hợp khoảng byte negative với lịch sử, không gán phần bù thành negative. Báo riêng số request, attempts, split events, split children, retry, repair, continuation, unknown, input/output và thời gian local kể cả lỗi. Ghi rõ latency và chi phí provider của E1 chưa đo.
 
-## 6. Nối đầy đủ các bước còn lại trong E1
+## 6. Kiểm chứng biên Phase 1 với các bước kế thừa
 
-**Biên kết thúc survey.** Chuyển logic cần thiết của `evidence_gate.py`, `source_gate.py`, `survey_completion.py` vào E1, giữ contract `cm4-source-bound-v5`. Dựng proposition từ nguyên văn, gắn SHA, offsets, stable source ID, revision, attribution và `retrieval_query`. Đối soát hợp khoảng byte đã xử lý với miền yêu cầu. Kiểm tra readiness và quyền tìm kiếm từng need độc lập. Nếu còn khoảng trống, draft hoặc context chưa giải quyết, ghi pending/blocked. Không tự sinh negative. Khi chạy `survey-only`, đóng checkpoint tại biên này trước mọi thao tác tìm candidate case, materialize cache hay gọi helper.
+**Biên kết thúc survey.** Dùng `evidence_gate.py` của prototype làm tham khảo để ánh xạ kết quả E1 vào `source_gate.py` và `survey_completion.py` có sẵn, giữ contract `cm4-source-bound-v5`. Dựng proposition từ nguyên văn, gắn SHA, offsets, stable source ID, revision, attribution và `retrieval_query`. Đối soát hợp khoảng byte đã xử lý với miền yêu cầu. Kiểm tra readiness và quyền tìm kiếm từng need độc lập. Nếu còn khoảng trống, draft hoặc context chưa giải quyết, ghi pending/blocked. Không tự sinh negative. Khi chạy `survey-only`, đóng checkpoint tại biên này trước mọi thao tác tìm candidate case, materialize cache hay gọi helper.
 
-**Luồng đầy đủ.** Với `full`, chỉ chuyển các permit hợp lệ sau khi survey đóng sang phần retrieval của E1. Giữ nguyên cách lập search query, giới hạn embedding, index, top-k, reranker, shortlist, candidate case review, quyết định viện dẫn và cách chấm hiện hành. Không đưa survey cũ trở lại khi resume. Lưu liên kết từ need gốc tới search query, candidate case và prediction. Không nhập kết quả lịch sử vào đường live để làm cho hai nhánh giống nhau.
+**Luồng đầy đủ.** Với `full`, chỉ chuyển các permit hợp lệ sau khi survey đóng sang retrieval hiện hành. Giữ nguyên cách lập search query, giới hạn embedding, index, top-k, reranker, shortlist, candidate case review, quyết định viện dẫn và cách chấm hiện hành. Không đưa survey cũ trở lại khi resume. Lưu liên kết từ need gốc tới search query, candidate case và prediction. Không nhập kết quả lịch sử vào đường live để làm cho hai nhánh giống nhau.
 
 **Kiểm tra cô lập thay đổi.** Với cùng permit và cùng fixture phản hồi retrieval, reranker và review, so sánh thứ tự candidate case, shortlist, quyết định và prediction với kết quả đối chứng đã lưu. Chuẩn hóa riêng ID run và timestamp khi so sánh, giữ nguyên ID nguồn và offsets. Tách phép kiểm này khỏi phép đo chất lượng khi đầu vào Phase 1 khác nhau. Nếu thiếu fixture thực, kiểm bằng dữ liệu giả và đánh dấu đối soát lịch sử còn thiếu.
 
@@ -149,12 +150,12 @@ Tạo test replay riêng trong E1, chuyển logic đọc fixture cần thiết v
 
 | Điều kiện | Bằng chứng cần nộp |
 |---|---|
-| Nhánh độc lập | SHA gốc, SHA E1, bảng nguồn gốc module, kiểm tra chạy thiếu checkout cũ và kiểm tra đường ghi. Không đổi file đối chứng hoặc run đang hoạt động |
+| Cách ly hai nhánh | SHA gốc, SHA `compact-survey`, module nạp từ worktree thử nghiệm, đường ghi riêng, diff downstream rỗng. Không đổi file đối chứng hoặc run đang hoạt động |
 | Phase 1 | Test âm/dương và resume PASS. Đích replay giữ đúng 51/51 needs trên 5 query case và 19/19 bổ sung, 0 byte chưa đánh giá, readiness 5/5 và 6/6. Không tạo negative giả. Nếu thiếu căn cứ ghi ID, byte và blocker |
 | Hai phạm vi chạy | `survey-only` dừng đúng biên, 0 helper. `full` ra kết quả cuối và đối soát được downstream bằng fixture. Không còn đoạn chưa triển khai hoặc fallback về CM4 cũ |
 | So sánh | Báo riêng replay, synthetic và dữ liệu đã đo. Khi sau này có inference, so theo cùng query case về requests, token, thời gian, chi phí, recall trước/sau rerank, precision, recall và F1. Không chấm gold trong lúc chọn vùng hoặc tạo search query |
-| Bàn giao | README có lệnh offline đã chạy, test log, manifest mẫu không chứa dữ liệu nhạy cảm, báo cáo hạn chế và trạng thái từng tiêu chí. Chưa có bằng chứng live thì ghi chưa xác minh |
+| Bàn giao | Báo cáo có lệnh offline đã chạy, test log, manifest mẫu không chứa dữ liệu nhạy cảm, báo cáo hạn chế và trạng thái từng tiêu chí. Chưa có bằng chứng live thì ghi chưa xác minh |
 
-Trước commit chạy `git status --short --branch`, `git diff --cached --check` và xem từng file đã stage. Kiểm tra cả đường dẫn mới. Sau commit kiểm tra `git diff --name-only "$base...HEAD"` chỉ chứa `pipeline_e1/`. Chỉ push `git push -u origin codex/cm4-e1`, không push main hoặc force. Báo commit và kết quả push thật.
+Trước commit chạy `git status --short --branch`, `git diff --cached --check` và xem từng file đã stage. Sau commit kiểm tra `git diff --name-only "$base...HEAD"` chỉ chứa các file được phép tại mục 3. Chỉ push `git push -u origin compact-survey`, không push main hoặc force. Báo commit và kết quả push thật.
 
-Bàn giao riêng cho AG theo [quy trình giám sát](../CM4_AG_MONITORING.md) và [runbook](../CM4_AG_RUNBOOK.md). Trước khi cấp lệnh chạy thật phải xác minh CLI E1, tập query case, pins, preflight, guard và ngưỡng, tổng caps, log/trace/ledger/checkpoint, cách pause/stop và xử lý unknown. Không sao chép lệnh của campaign đối chứng. Không có đủ thông tin thì ghi blocker. **Dừng sau triển khai, kiểm offline và bàn giao trên nhánh riêng.** Chưa chạy inference, chưa đưa E1 thành mặc định, chưa hợp nhất hai pipeline.
+Bàn giao riêng cho AG theo [quy trình giám sát](../CM4_AG_MONITORING.md) và [runbook](../CM4_AG_RUNBOOK.md). Trước khi cấp lệnh chạy thật phải xác minh CLI CM4 trên nhánh thử nghiệm, tập query case, pins, preflight, guard và ngưỡng, tổng caps, log/trace/ledger/checkpoint, cách pause/stop và xử lý unknown. Không sao chép lệnh của campaign đối chứng. Không có đủ thông tin thì ghi blocker. **Dừng sau triển khai, kiểm offline và bàn giao trên nhánh riêng.** Chưa chạy inference, chưa đưa E1 thành mặc định, chưa hợp nhất hai pipeline.
