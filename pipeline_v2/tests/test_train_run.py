@@ -350,6 +350,75 @@ class TrainRunTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             evaluate_local_campaign.evaluate_run(directory, self.root / 'missing.json')
 
+    def test_compact_survey_named_run_rejects_invalid_name_or_root_before_writing(self):
+        selection = train_run.select_queries(self.root, query='000002')
+        compact_entry = {
+            'configuration': 'profile.json',
+            'acceptance_scope': 'full_case_v1',
+            'compact_survey': {'version': 'cm4-compact-survey-runtime-v1'},
+        }
+        inputs = (compact_entry, {'embedding': 'bound', 'reranker': 'bound'}, {}, {})
+        with patch.object(train_run, '_runtime_inputs', return_value=inputs):
+            # Wrong root (temp dir, not compact-survey worktree) fails before any directory/RUN.json write.
+            with self.assertRaises(HarnessError):
+                train_run.create_run(self.root, 'compact-survey-demo', selection, config='compact.json')
+            self.assertFalse((self.root / train_run.RUNS / 'compact-survey-demo').exists())
+
+            # Invalid prefix fails before writing even in dry_run or non-dry_run.
+            with self.assertRaises(HarnessError):
+                train_run.create_run(self.root, 'not-prefixed', selection, config='compact.json')
+            self.assertFalse((self.root / train_run.RUNS / 'not-prefixed').exists())
+
+            with self.assertRaises(HarnessError):
+                train_run.create_run(self.root, 'not-prefixed', selection, config='compact.json', dry_run=True)
+            self.assertFalse((self.root / train_run.RUNS / 'not-prefixed').exists())
+
+            # Legacy recovery cannot be combined with compact survey.
+            with self.assertRaisesRegex(ValueError, 'Compact survey cannot inherit'):
+                train_run.create_run(self.root, 'compact-survey-rec', selection, config='compact.json',
+                                     schema_recovery={'source': 'legacy'})
+            self.assertFalse((self.root / train_run.RUNS / 'compact-survey-rec').exists())
+
+    def test_compact_survey_auto_name_uses_compact_prefix_and_enforces_isolation(self):
+        selection = train_run.select_queries(self.root, query='000002')
+        compact_entry = {
+            'configuration': 'profile.json',
+            'acceptance_scope': 'full_case_v1',
+            'compact_survey': {'version': 'cm4-compact-survey-runtime-v1'},
+        }
+        inputs = (compact_entry, {'embedding': 'bound', 'reranker': 'bound'}, {}, {})
+        seen = {}
+        def record_isolation(root, directory, *, run_name=None):
+            seen['root'] = root
+            seen['directory'] = directory
+            seen['run_name'] = run_name
+            return directory
+        with patch.object(train_run, '_runtime_inputs', return_value=inputs), \
+             patch('pipeline_v2.experiments.context_manager_v2.compact_survey.runtime.enforce_isolation',
+                   side_effect=record_isolation):
+            manifest = train_run.create_run(self.root, 'auto', selection, config='compact.json', dry_run=True)
+        self.assertTrue(manifest['name'].startswith('compact-survey-'))
+        self.assertEqual(seen['run_name'], manifest['name'])
+        self.assertFalse((self.root / train_run.RUNS / manifest['name']).exists())
+
+    def test_compact_survey_execute_rejects_unisolated_run_before_writer_lock(self):
+        manifest = self.make_run(name='tampered-compact', ids=('000002',))
+        directory = Path(manifest['directory'])
+        manifest['entry'] = {
+            'configuration': 'profile.json',
+            'acceptance_scope': 'full_case_v1',
+            'compact_survey': {'version': 'cm4-compact-survey-runtime-v1'},
+        }
+        (directory / 'RUN.json').unlink()
+        (directory / 'RUN.json.sha256').unlink()
+        storage.write(directory / 'RUN.json', manifest)
+        lock_file = directory / 'local-writer.sqlite3'
+        if lock_file.exists():
+            lock_file.unlink()
+        with self.assertRaises(HarnessError):
+            train_run.execute_run(self.root, 'tampered-compact')
+        self.assertFalse(lock_file.exists())
+
 
 if __name__ == '__main__':
     unittest.main()

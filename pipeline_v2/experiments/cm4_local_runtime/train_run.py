@@ -120,6 +120,9 @@ def _runtime_inputs(root, config, bindings):
         bindings = json.loads((root / 'cache/HELPER_BINDINGS.json').read_bytes())
     from pipeline_v2.configuration import load_configuration
     snapshot = load_configuration(root, config=entry['configuration']).snapshot()
+    if 'compact_survey' in entry:
+        from pipeline_v2.experiments.context_manager_v2.compact_survey.runtime import validate_effective
+        validate_effective(snapshot)
     _, bound = plans.helper_bindings(snapshot, bindings, root)
     if not bound:
         raise ValueError('Train runs require explicit helper bindings')
@@ -148,10 +151,17 @@ def create_run(root, name, selection, *, config=plans.RECOVERY_ENTRY, bindings=N
     root = Path(root).resolve()
     if not isinstance(name, str) or not NAME.fullmatch(name) or name.upper() in RESERVED:
         raise ValueError('Invalid run name')
-    if name == 'auto':
-        name = 'train-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + uuid4().hex[:8]
-    directory = run_path(root, name)
     entry, bindings, config_pins, code = _runtime_inputs(root, config, bindings)
+    compact = 'compact_survey' in entry
+    if name == 'auto':
+        prefix = 'compact-survey-' if compact else 'train-'
+        name = prefix + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + uuid4().hex[:8]
+    directory = run_path(root, name)
+    if compact:
+        if schema_recovery is not None or source_context_recovery is not None:
+            raise ValueError('Compact survey cannot inherit a legacy campaign')
+        from pipeline_v2.experiments.context_manager_v2.compact_survey.runtime import enforce_isolation
+        enforce_isolation(root, directory, run_name=name)
     value = {'version': VERSION, 'root': str(root), 'directory': str(directory), 'name': name,
              'selection': selection, 'cases': selection['cases'], 'config_path': config,
              'entry': entry, 'helper_bindings': bindings, 'source_pins': code,
@@ -182,6 +192,9 @@ def read_run(directory, *, validate_plans=True):
             or run_path(value['root'], value['name']) != directory
             or value.get('scope') != 'full_case_v1' or not value.get('cases')):
         raise ValueError('Invalid named run identity')
+    if 'compact_survey' in (value.get('entry') or {}):
+        from pipeline_v2.experiments.context_manager_v2.compact_survey.runtime import enforce_isolation
+        enforce_isolation(value['root'], directory, run_name=value['name'])
     query_ids = []
     for index, row in enumerate(value['cases'], 1):
         query_id = case_id(row['query_id'])
@@ -351,6 +364,11 @@ def _prepare_cases(root, directory, manifest, rows=None):
 def execute_run(root, run, *, resume=False):
     root = Path(root).resolve()
     directory = run_path(root, run)
+    if (directory / 'RUN.json').is_file():
+        preview = storage.read(directory / 'RUN.json')
+        if 'compact_survey' in (preview.get('entry') or {}):
+            from pipeline_v2.experiments.context_manager_v2.compact_survey.runtime import enforce_isolation
+            enforce_isolation(root, directory, run_name=preview.get('name'))
     _require_runtime_checkout(root)
     with runner.writer_lock(directory) as lease, windows_io.extended_path_io(), ExitStack() as validation_scope:
         if (directory / 'SCHEMA_CONTINUATION_TARGET.json').exists() or (directory / 'SCHEMA_CONTINUATION_TARGET.json.sha256').exists():
