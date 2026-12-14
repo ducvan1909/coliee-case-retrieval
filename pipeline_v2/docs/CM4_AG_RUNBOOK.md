@@ -1,5 +1,11 @@
 # CM4 — một lệnh bàn giao AG
 
+## Phân công hiện hành — 14/12/2026
+
+Codex bàn giao code nền/phần cơ bản đã kiểm local, commit, cách dùng CLI và hạn chế. **AG tự chuẩn bị gói vận hành và chạy**: đọc [CM4 hiện hành](CM4_CURRENT.md), chọn tập query case theo mục tiêu được giao, xác định campaign/continuation, kiểm commit/tài sản/trạng thái và request còn in-flight, chốt cấu hình, khóa pins, prepare/preflight/verify/seal bằng CLI hiện có. Codex không làm các bước này trên run thật, kể cả offline. Các chỉ dẫn cũ bên dưới yêu cầu Codex chuẩn bị/khóa run thật được thay bằng phân công này; snapshot và lệnh lịch sử không phải quyền chạy lại.
+
+Trước execute, AG ghi lệnh cụ thể, query case, campaign/lineage, pins, kết quả gates, guard mode/ngưỡng, caps request/token/cost, đường log/trace/ledger/checkpoint và pause/stop; sau đó deploy/chạy/giám sát/đánh giá theo [quy trình AG](CM4_AG_MONITORING.md). Giữ phạm vi, model/chunk/reranker và ngân sách người dùng đã giao. Chưa có quyền thì hỏi người dùng; lỗi code/thiếu công cụ thì giữ evidence và trả Codex. Không vá pins/seal, reset state hoặc gửi lại outcome unknown để vượt gate.
+
 ## Hiện hành — continuation sau lỗi nested survey spans — 10/12/2026
 
 Campaign fresh đã dừng sau 3 requests/3 actions của `024310.txt`; không chạy lại lệnh fresh ở mục dưới. Dùng [CM4_AG_SPAN_RECOVERY.md](CM4_AG_SPAN_RECOVERY.md): campaign con `cache/cm4-spanfix-10cases-20261210`, import nguyên lịch sử và raw responses giữ usage/cost, case đầu inherited, chín case chưa có inference fresh. Chỉ execute khi chuẩn bị/import offline đã hoàn tất và proof/gates PASS; lệnh `campaign resume` trong tài liệu đó. Giữ parent artifacts/pins/once fence, giám sát và báo cáo như quy trình AG hiện hành.
@@ -14,7 +20,7 @@ Campaign fresh đã dừng sau 3 requests/3 actions của `024310.txt`; không c
 - `cache/HELPER_BINDINGS.json` pin đúng 2 Modal helper (`embedding`: `fu-dkUOzKaSt7R5DcfeEgV9Uz`, `reranker`: `fu-26OCERK87Az709kFkkOidW`).
 
 ### Lệnh vận hành (chạy tại `E:\Git\coliee-case-retrieval`)
-**Bàn giao AG đầy đủ:** đọc và thực hiện [prompt chạy 10 query case](CM4_AG_10CASES_PROMPT.md), cùng [quy trình monitoring](CM4_AG_MONITORING.md). Codex sửa code/kiểm local/chuẩn bị lệnh; AG chạy và giám sát đến khi hoàn tất hoặc dừng, rồi báo cáo. Không chạy campaign mà bỏ phiên giám sát.
+**Bàn giao lịch sử 10 query case:** [prompt chạy 10 query case](CM4_AG_10CASES_PROMPT.md) chỉ áp dụng khi trạng thái hiện hành còn cho phép. Với việc mới, AG tự chọn query case, chuẩn bị/khóa campaign và chạy theo phân công đầu trang, cùng [quy trình monitoring](CM4_AG_MONITORING.md). Không chạy campaign mà bỏ phiên giám sát.
 
 1. **Kiểm tra trạng thái campaign hiện hành (`cache/cm4-fresh-10cases`, đã `READY` 10/10 case)**:
    ```powershell

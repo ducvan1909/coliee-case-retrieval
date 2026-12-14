@@ -1,5 +1,11 @@
 # CM4 — điểm vào hiện hành
 
+## Phân công cho lần giao việc tiếp theo — 14/12/2026
+
+Người dùng giao **Codex chuẩn bị code nền/phần cơ bản và kiểm local; AG phụ trách toàn bộ chuẩn bị và vận hành run thật**. Codex bàn giao commit, kiểm fixture/mock, cách dùng CLI và hạn chế; không chọn query case, tạo/prepare campaign thật, khóa cấu hình/pins hay seal READY, kể cả offline. AG chọn query case trong phạm vi được giao, chốt campaign/continuation, kiểm tài sản/trạng thái, khóa pins, prepare/preflight/verify/seal và deploy/chạy/giám sát/đánh giá. Xem [phân công chi tiết](../../AGENTS.md), [runbook](CM4_AG_RUNBOOK.md) và [giám sát AG](CM4_AG_MONITORING.md).
+
+Đây là thay đổi hướng dẫn, không phải nghiệm thu runtime: chưa chạy, tạo, seal hoặc đổi campaign trong đợt này. Các snapshot, pins và evidence bên dưới giữ nguyên. Các yêu cầu cũ giao Codex chuẩn bị/khóa run thật được thay bằng phân công trên; gate kỹ thuật và giới hạn đã được giao vẫn áp dụng cho AG.
+
 **E1-Compact · PLAN_ONLY · 14/12/2026.** [Bản ngắn](plan/CM4_E1_OVERVIEW.md) và [chỉ dẫn triển khai cho Codex](plan/CM4_E1_CODEX.md) quy định tạo worktree cho nhánh `compact-survey`, kế thừa `pipeline_v2/` và chỉ thay Phase 1 cùng các điểm nối tối thiểu. `main` giữ vai trò đối chứng. Chưa tạo nhánh triển khai, chưa đổi campaign hoặc bàn giao vận hành bên dưới.
 
 ## Parser pause/recovery: AG tiếp quản phần vận hành còn lại
@@ -62,7 +68,7 @@ AG vận hành và giám sát run releasefix theo [bàn giao sau request 74](CM4
 - [Runbook môi trường](CM4_AG_RUNBOOK.md) dùng để đối chiếu PLAN/PREFLIGHT, provider credentials và Qdrant.
 - [Quy trình giám sát AG](CM4_AG_MONITORING.md) quy định đối chiếu canonical need–candidate case, ngưỡng lặp, unknown và xử lý in-flight.
 - Ngưỡng của bàn giao trước là guard stop, cycle 3, no-progress 6, tối đa hai lượt kiểm sau ngưỡng. Controller request tối đa 8.500 input/1.024 output tokens. Tổng requests/tokens/cost và helper allowances theo profile là unlimited. Khi có bàn giao mới, đối chiếu lại cấu hình đã seal và ngưỡng của chính workload.
-- Codex chuẩn bị code và kiểm local. Người dùng hoặc AG chạy inference/deploy theo bàn giao.
+- Codex chuẩn bị code nền và kiểm local; AG chọn query case, chuẩn bị/khóa campaign và chạy theo phân công ngày 14/12 ở đầu trang.
 
 ## Kiểm local với output gọn
 

@@ -1,5 +1,9 @@
 # Theo dõi run và dừng vòng lặp vô ích
 
+## Trách nhiệm chuẩn bị và vận hành — 14/12/2026
+
+AG phụ trách cả trước khi chạy: chọn query case trong phạm vi được giao, chuẩn bị campaign/continuation, khóa cấu hình/pins, chạy prepare/preflight/verify/seal, ghi ngưỡng và allowance thực vào gói vận hành theo [runbook](CM4_AG_RUNBOOK.md). Codex chỉ chuẩn bị code nền, kiểm fixture/mock và cách dùng CLI; không cần tạo hay seal run thật trước bàn giao. AG thực hiện deploy/chạy/resume/đánh giá và giám sát bên dưới. Phân công mới không bỏ gate, không cấp thêm ngân sách hoặc quyền đổi model; khi lỗi code thì giữ evidence và trả Codex, khi thiếu authorization thì hỏi người dùng.
+
 Áp dụng cho mọi prompt/lệnh bàn giao AG mới từ05/12/2026. Đây là trách nhiệm giám sát của AG; không thay runtime thành tự gác/chuyển candidate hoặc tự kết luận. Khi hướng dẫn này được viện dẫn trong gói chạy, AG được giao theo dõi và dừng đúng workload của gói nếu gặp các điều kiện bên dưới. Quyền chạy model/deploy vẫn theo scope/allowance của gói.
 
 ## Đoạn bắt buộc trong prompt AG

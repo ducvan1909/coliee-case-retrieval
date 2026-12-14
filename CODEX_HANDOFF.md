@@ -1,5 +1,11 @@
 # Bàn giao Pipeline V2 cho Codex trên máy khác
 
+## Phân công hiện hành — 14/12/2026
+
+Theo yêu cầu mới của người dùng, Codex chỉ chuẩn bị code nền/phần chức năng cơ bản, kiểm local bằng fixture/mock và bàn giao commit, cách dùng CLI, giới hạn cùng lỗi còn lại. AG chọn tập query case trong phạm vi được giao, chuẩn bị campaign/continuation, khóa cấu hình/pins, prepare/preflight/verify/seal rồi deploy, chạy, giám sát và báo cáo. Codex không chuẩn bị hay khóa run thật kể cả offline; không cần đợi AG chọn query case để hoàn tất code.
+
+Quy định chi tiết ở [AGENTS.md](AGENTS.md), [điểm vào hiện hành](pipeline_v2/docs/CM4_CURRENT.md), [runbook](pipeline_v2/docs/CM4_AG_RUNBOOK.md) và [giám sát AG](pipeline_v2/docs/CM4_AG_MONITORING.md). AG giữ mọi gate, provenance, usage/cost và scope/allowance đã được giao; không tự sửa code hoặc đổi pins của run đã seal. Thiếu công cụ/lỗi code thì chuyển evidence cho Codex; thiếu quyền chạy hoặc ngân sách thì hỏi người dùng. Phân công này thay các chỉ dẫn cũ yêu cầu Codex chọn query case, tạo/khóa campaign hoặc nghiệm thu prepare của run thật trước bàn giao. Các checkpoint bên dưới giữ nguyên làm lịch sử, không cấp quyền chạy lại.
+
 ## Continuation sau event 27 ngày 13/12/2026
 
 Tra [CM4 hiện hành](pipeline_v2/docs/CM4_CURRENT.md) và [bàn giao evidence continuation](pipeline_v2/docs/CM4_AG_EVIDENCE_CONTINUATION.md) trước vận hành. Target mới là `selected10-evidencefix-20261213`, kế thừa hai query case COMPLETE và 8 requests/5 actions của `016438.txt`. Chỉ dùng lệnh khi mục nghiệm thu bàn giao ghi PASS. Các mốc request 74 và phục hồi bên dưới thuộc lịch sử.

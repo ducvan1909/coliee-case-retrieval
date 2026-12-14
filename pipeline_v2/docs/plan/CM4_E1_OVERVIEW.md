@@ -39,6 +39,6 @@ Trên cùng 5 query case, khi dùng lại các quyết định lịch sử để
 
 Codex sẽ kiểm tra hai chế độ. Chế độ đầu dừng khi tìm xong nhu cầu để đo riêng Phase 1. Chế độ đầy đủ đi đến danh sách candidate case được dự đoán, giúp kiểm tra liệu tiết kiệm token có đi kèm bỏ sót án hay không.
 
-Đợt triển khai kết thúc khi `compact-survey` chạy trọn luồng bằng dữ liệu thử và đã có hướng dẫn vận hành. AG hoặc người dùng sẽ chạy model thật riêng. Khi có kết quả, so sánh trên cùng query case về thời gian, chi phí, số án đúng tìm được và số án bị bỏ sót. **Chưa có quyết định thay thế pipeline hiện tại.**
+Đợt triển khai của Codex kết thúc khi code nền `compact-survey` chạy trọn luồng bằng fixture/mock local và đã bàn giao cách dùng CLI cùng hạn chế. AG chọn query case, chuẩn bị campaign, khóa cấu hình/pins, prepare/preflight/verify/seal rồi chạy model thật, giám sát và báo cáo trong phạm vi được giao. Codex không cần chuẩn bị run thật trước bàn giao. Khi có kết quả, so sánh trên cùng query case về thời gian, chi phí, số án đúng tìm được và số án bị bỏ sót. **Chưa có quyết định thay thế pipeline hiện tại.**
 
 [Chỉ dẫn triển khai cho Codex](CM4_E1_CODEX.md)
