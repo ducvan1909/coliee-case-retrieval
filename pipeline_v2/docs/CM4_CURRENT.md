@@ -1,5 +1,7 @@
 # CM4 — điểm vào hiện hành
 
+**Phase 1 E1-Compact · PLAN_ONLY · kiểm tra ngày 14/12/2026 lúc 16:42 giờ Việt Nam.** [Bản ngắn](plan/CM4_E1_OVERVIEW.md) và [phạm vi thực hiện cho Codex](plan/CM4_E1_CODEX.md) chỉ áp dụng cho kiểm chứng offline. Prototype và số liệu AG đang ở checkout local. Chưa triển khai bản sửa validator, chưa đổi campaign hoặc bàn giao vận hành bên dưới.
+
 ## Parser pause/recovery: AG tiếp quản phần vận hành còn lại
 
 [Kế hoạch](plan/CM4_RESPONSE_SCHEMA_RECOVERY.md), [checkpoint nghiệm thu](../reviews/cm4_response_schema_recovery_20261213/REPORT.md). Đã sửa nhận diện ResponseSchemaError để pause bền; adapter migrate giữ toàn prefix terminal rồi append recovery/authorization event có proof, quyền chỉ một admission mới, capsule authority hỗ trợ continuation tiếp theo. Reviewer độc lập latest adapter/RuntimeSnapshot **28/28 PASS**; sau actual header mismatch đã bổ sung derived assessment fingerprint rule hẹp, **18/18 targeted PASS**. Không đổi model/chunk/reranker/caps hoặc chạy inference/deploy.
