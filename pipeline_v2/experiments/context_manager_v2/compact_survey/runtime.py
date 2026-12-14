@@ -304,7 +304,7 @@ def reject(engine,db,state,manifest,batch,compact,outcome,*,telemetry=None,start
     root=desc.get('repair_scope_id',desc['batch_id'])
     parent_batch_id=desc['batch_id']
     count=updated['repair_count'].get(root,0)
-    fatal=outcome.failure_kind in ('evidence_mismatch','stale_revision','contradictory_coverage','duplicate_result','output_cap_exceeded','embedding_budget_exceeded') or any('prior_response' in e for e in outcome.errors)
+    fatal=outcome.failure_kind in ('evidence_mismatch','stale_revision','output_cap_exceeded') or any('prior_response' in e for e in outcome.errors)
     retry=False
     recovery_kind='blocked'
     if not fatal and outcome.failure_kind not in ('truncated_length',) and count<2:

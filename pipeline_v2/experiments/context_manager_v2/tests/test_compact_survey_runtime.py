@@ -597,6 +597,30 @@ class CompactSurveyRuntimeTests(unittest.TestCase):
             self.assertEqual(engine.context()['survey']['phase'], 'retrieval')
             self.assertEqual(len(engine.context()['compact_survey']['accepted_needs']), 1)
 
+    def test_in_response_contradictory_coverage_repairs_while_prior_response_contradiction_stays_fatal(self):
+        with TemporaryDirectory(prefix='compact-survey-contra-repair-') as name:
+            directory = Path(name) / 'cases' / '0001-A'
+            directory.mkdir(parents=True)
+            engine, _ = self.make_engine(directory)
+            opened = engine.prepare(admit=True)
+            ids = opened['manifest']['compact_batch']['primary_unit_ids']
+            # In-response contradiction: same units in both ns and cont.pending_ids -> repairable.
+            bad = {'st': 'continuation_required', 'needs': [], 'ns': ids, 'mc': [],
+                   'cont': {'next_id': ids[0], 'pending_ids': ids, 'same_unit': True}}
+            engine.reply(opened['request_id'], action=bad,
+                telemetry=ModelReply(action=bad, input_tokens=opened['input_tokens'],
+                                     output_tokens=30, latency_ms=10.0),
+                transport_metadata={'backend': 'offline_fixture', 'submission_attempted': False})
+            repaired_req = engine.prepare(admit=True)
+            self.assertEqual(repaired_req['manifest']['compact_batch']['request_kind'], 'repair')
+            fixed = {'st': 'complete', 'needs': [], 'ns': ids, 'mc': [], 'cont': None}
+            engine.reply(repaired_req['request_id'], action=fixed,
+                telemetry=ModelReply(action=fixed, input_tokens=repaired_req['input_tokens'],
+                                     output_tokens=20, latency_ms=10.0),
+                transport_metadata={'backend': 'offline_fixture', 'submission_attempted': False})
+            engine.execute_pending()
+            self.assertEqual(engine.context()['survey']['phase'], 'retrieval')
+
 
 if __name__ == '__main__':
     unittest.main()

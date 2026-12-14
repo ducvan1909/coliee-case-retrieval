@@ -23,7 +23,10 @@ def build_instructions(
 
     user_instructions = rules_text + '\n\n' + arch_text
     if continuation_note:
-        user_instructions += f'\n\nCONTINUATION STATE:\n{continuation_note}'
+        user_instructions += (
+            f'\n\nCONTINUATION STATE (assess remaining units into needs[]/ns[] and set st="complete", cont=null once finished; '
+            f'never list the same unit ID in both ns and cont.pending_ids):\n{continuation_note}'
+        )
     if recovery_feedback:
         user_instructions += f'\n\nRECOVERY FEEDBACK (fix only the reported issue; do not duplicate prior accepted needs):\n{recovery_feedback}'
 

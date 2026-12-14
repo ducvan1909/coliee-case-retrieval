@@ -310,7 +310,9 @@ def validate_needs_list(
             },
             sort_keys=True,
         )
-        if sig in local_sigs or (seen_need_signatures is not None and sig in seen_need_signatures):
+        if seen_need_signatures is not None and sig in seen_need_signatures:
+            return False, 'duplicate_result', [f'need[{idx}]: duplicate need matches prior_response on same span/query'], []
+        if sig in local_sigs:
             return False, 'duplicate_result', [f'need[{idx}]: duplicate need on same span/query'], []
         local_sigs.add(sig)
 
