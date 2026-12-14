@@ -1,6 +1,6 @@
 # CM4 — điểm vào hiện hành
 
-**Phase 1 E1-Compact · PLAN_ONLY · kiểm tra ngày 14/12/2026 lúc 16:42 giờ Việt Nam.** [Bản ngắn](plan/CM4_E1_OVERVIEW.md) và [phạm vi thực hiện cho Codex](plan/CM4_E1_CODEX.md) chỉ áp dụng cho kiểm chứng offline. Prototype và số liệu AG đang ở checkout local. Chưa triển khai bản sửa validator, chưa đổi campaign hoặc bàn giao vận hành bên dưới.
+**Pipeline E1 độc lập · PLAN_ONLY · 14/12/2026.** [Bản ngắn](plan/CM4_E1_OVERVIEW.md) và [chỉ dẫn triển khai cho Codex](plan/CM4_E1_CODEX.md) quy định tạo nhánh riêng `codex/cm4-e1`, giữ CM4 hiện hành làm đối chứng. Chưa tạo nhánh triển khai, chưa đổi campaign hay bàn giao vận hành bên dưới.
 
 ## Parser pause/recovery: AG tiếp quản phần vận hành còn lại
 

@@ -1,6 +1,15 @@
-# Phase 1 sẽ tìm nhu cầu viện dẫn như thế nào?
+# Hai pipeline để so sánh cách tìm nhu cầu viện dẫn
 
-**Đề xuất ngày 14/12/2026 · Chưa áp dụng cho campaign đang chạy.**
+**Kế hoạch ngày 14/12/2026.** Codex sẽ tạo nhánh Git `codex/cm4-e1` và xây pipeline mới trong `pipeline_e1/`. Pipeline hiện tại tiếp tục hoạt động như cũ.
+
+| | Pipeline hiện tại | Pipeline E1 |
+|---|---|---|
+| Vai trò | Cung cấp kết quả đối chứng và code để tham khảo | Thử cách tìm nhu cầu mới, chạy đến kết quả cuối |
+| Phase 1 | Đánh giá từng vùng nhỏ qua nhiều lượt | Đọc nhiều câu mỗi lượt, chỉ đọc thêm khi cần |
+| Các bước sau | Giữ nguyên | Giữ cùng cách tìm, xếp hạng và đánh giá án |
+| Trạng thái chạy | Giữ nguyên lịch sử hiện có | Lệnh chạy, cấu hình, nhật ký, điểm lưu và kết quả riêng |
+
+E1 phải chạy được khi không có mã nguồn pipeline cũ. Nếu tìm thấy lỗi trong lúc phát triển, Codex sửa ở nhánh E1 và ghi nhận khác biệt để người đọc biết kết quả nào còn so sánh được.
 
 Phase 1 đọc **query case** để xác định những chỗ cần tìm án được viện dẫn hoặc sử dụng. Mỗi nhu cầu phải gắn với nguyên văn để bước sau có thể tìm và đối chiếu **candidate case**.
 
@@ -26,10 +35,10 @@ Trên cùng 5 query case, khi dùng lại các quyết định lịch sử để
 
 **14 lượt là kết quả mô phỏng có sẵn đáp án.** Thử nghiệm xác nhận hệ thống biểu diễn được 51 nhu cầu lịch sử và kiểm tra đủ vùng văn bản trên cả 5 query case. Khả năng model tự tìm đủ nhu cầu, thời gian thực tế và chất lượng truy hồi vẫn cần đo riêng.
 
-## Đợt này dừng ở đâu?
+## Khi nào có thể đánh giá E1?
 
-Codex sẽ sửa lỗi cho phép bỏ trích dẫn nguyên văn khi một nhu cầu tham chiếu nhiều câu hoặc nhiều nhu cầu dùng chung một câu. Sau đó Codex kiểm tra lại cả trường hợp xử lý tiếp sau khi tạm dừng và chạy lại thử nghiệm ngoại tuyến.
+Codex sẽ kiểm tra hai chế độ. Chế độ đầu dừng khi tìm xong nhu cầu để đo riêng Phase 1. Chế độ đầy đủ đi đến danh sách candidate case được dự đoán, giúp kiểm tra liệu tiết kiệm token có đi kèm bỏ sót án hay không.
 
-Giữ nguyên model, phạm vi văn bản, cách tìm và xếp hạng candidate case. Không dùng từ khóa để loại đoạn. **Chưa chạy inference, chưa thay pipeline đang vận hành.** Quyết định thử với model thật được đưa ra sau khi xem kết quả kiểm tra.
+Đợt triển khai kết thúc khi E1 chạy độc lập bằng dữ liệu thử và đã có hướng dẫn vận hành. AG hoặc người dùng sẽ chạy model thật riêng. Khi có kết quả, so sánh trên cùng query case về thời gian, chi phí, số án đúng tìm được và số án bị bỏ sót. **Chưa có quyết định thay thế pipeline hiện tại.**
 
-[Phạm vi và tiêu chí nghiệm thu dành cho Codex](CM4_E1_CODEX.md)
+[Chỉ dẫn triển khai cho Codex](CM4_E1_CODEX.md)
