@@ -1,5 +1,5 @@
 """Non-oracle hybrid planner for E1-Compact sentence batches."""
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, replace
 from hashlib import sha256
 from types import SimpleNamespace
 import json
@@ -355,6 +355,7 @@ def plan_batches(
     *,
     observed_rate: float | None = None,
     start_unit_idx: int = 0,
+    skip_unit_ids: set[str] | None = None,
 ) -> BatchPlan:
     from time import perf_counter
     t0 = perf_counter()
@@ -364,7 +365,17 @@ def plan_batches(
     if cfg.overlap_mode != 'on_demand':
         raise ValueError(f'Unknown overlap_mode: {cfg.overlap_mode!r}')
 
-    effective_prep = prepared
+    filtered = bool(skip_unit_ids)
+    if filtered:
+        remaining_units = [u for u in prepared.units if u.source_unit_id not in skip_unit_ids]
+        effective_prep = replace(
+            prepared,
+            units=remaining_units,
+            unit_by_id={u.source_unit_id: u for u in remaining_units},
+        )
+        start_unit_idx = 0
+    else:
+        effective_prep = prepared
     n = len(effective_prep.units)
     if n == 0:
         return BatchPlan(
@@ -441,7 +452,7 @@ def plan_batches(
             invariant_errors=[blocked_reason],
         )
 
-    if start_unit_idx == 0:
+    if start_unit_idx == 0 and not filtered:
         slices = _rebalance_slices(effective_prep, slices, tokenizer, cfg, check_output_target=check_out, unit_raw_toks=unit_raw_toks)
 
     batches: list[PlannedBatch] = []
@@ -455,7 +466,7 @@ def plan_batches(
         batch.batch_id = f'B{idx + 1:03d}'
         batches.append(batch)
 
-    if start_unit_idx == 0:
+    if start_unit_idx == 0 and not filtered:
         inv_ok, inv_errs = validate_batch_plan_invariants(effective_prep, batches, cfg)
     else:
         inv_ok, inv_errs = True, []

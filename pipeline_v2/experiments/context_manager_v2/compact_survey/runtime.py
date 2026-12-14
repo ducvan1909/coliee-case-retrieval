@@ -121,14 +121,14 @@ def prepare(engine,db,state,context,*,admit=True):
     queue=compact['queue']
     if not queue:
         done=set(compact.get('completed_unit_ids',[]))
-        index=next((i for i,u in enumerate(prepared.units) if u.source_unit_id not in done),len(prepared.units))
-        if index==len(prepared.units):
+        remaining=[u for u in prepared.units if u.source_unit_id not in done]
+        if not remaining:
             return {'status':'generation_paused','model_requests':0,'admitted':False,
                 'diagnostic':{'code':'compact_survey_unassessed_bytes',**state_machine.readiness(compact,prepared)}}
         rate=None
         if compact['completed_batches']:
             rate=len(compact['accepted_needs'])/max(1,len(done))
-        plan=plan_batches(prepared,tokenizer,PlannerConfig(),start_unit_idx=index,observed_rate=rate)
+        plan=plan_batches(prepared,tokenizer,PlannerConfig(),skip_unit_ids=done,observed_rate=rate)
         if plan.status!='PLANNED':
             return {'status':'unfit','reason':plan.blocked_reason,'model_requests':0,'admitted':False}
         desc=_descriptor(plan.batches[0])
@@ -440,6 +440,16 @@ def execute(engine,db,state):
                             retrieval_query=row['retrieval_query'],origin_need_id=key,
                             target_span=row['proposition']['span_bytes'],target_supports=row['a_supports'])
             pending=set(updated['pending_unit_ids']) | {k for r in updated['context_requests'] for k in r['unit_ids']}
+            completed_refs=[k for k in outcome.coverage_summary['search_needed_ids'] if k not in pending]
+            if completed_refs:
+                for key,row in rows:
+                    if row.get('proposed_decision')=='search_needed':
+                        covered=list(row.get('settled_spans',[]))
+                        for k in completed_refs:
+                            u=prepared.unit_by_id[k]
+                            if any(u.byte_start<span[1] and span[0]<u.byte_end for span in covered):
+                                covered.append(list(u.span_bytes))
+                        row['settled_spans']=union_intervals(covered)
             for row in context.get('source_gate',{}).values():
                 evidence=row.setdefault('compact_evidence_spans',deepcopy(row.get('settled_spans',[])))
                 is_pending=any(prepared.unit_by_id[k].byte_start<span[1] and span[0]<prepared.unit_by_id[k].byte_end

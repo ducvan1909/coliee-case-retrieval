@@ -102,8 +102,10 @@ def commit_or_recover(state,batch,outcome,raw_bytes):
     new['negative_spans']=union_intervals([*new['negative_spans'],
         *[unit_map[ref].span_bytes for ref in outcome.coverage_summary['no_search_needed_ids']]])
     partial=set(outcome.coverage_summary['partially_assessed_continuation_ids'])
+    deferred=partial | set(outcome.coverage_summary['pending_continuation_ids']) | set(outcome.coverage_summary['needs_more_context_ids'])
     settled=[a['span_bytes'] for n in new['accepted_needs'] for a in n['resolved_anchors'] if a['source_unit_id'] not in partial]
-    new['settled_spans']=union_intervals([*new['settled_spans'],*settled,*new['negative_spans']])
+    completed_need_units=[unit_map[ref].span_bytes for ref in outcome.coverage_summary['search_needed_ids'] if ref in unit_map and ref not in deferred]
+    new['settled_spans']=union_intervals([*new['settled_spans'],*settled,*completed_need_units,*new['negative_spans']])
     new['pending_unit_ids']=list(outcome.coverage_summary['pending_continuation_ids'])
     new['continuation']=deepcopy(outcome.canonical_json['continuation'])
     new['context_requests']=deepcopy(outcome.canonical_json['more_context'])

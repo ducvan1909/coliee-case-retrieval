@@ -621,6 +621,47 @@ class CompactSurveyRuntimeTests(unittest.TestCase):
             engine.execute_pending()
             self.assertEqual(engine.context()['survey']['phase'], 'retrieval')
 
+    def test_partial_anchor_on_completed_sentence_settles_unit_and_preserves_verbatim_proposition(self):
+        with TemporaryDirectory(prefix='compact-survey-partial-settle-') as name:
+            directory = Path(name) / 'cases' / '0001-A'
+            directory.mkdir(parents=True)
+            engine, _ = self.make_engine(directory)
+            opened = engine.prepare(admit=True)
+            ids = opened['manifest']['compact_batch']['primary_unit_ids']
+            # Two anchored needs on S001 leaving ' and ' unquoted between them, with st='complete'.
+            reply = {'st': 'complete',
+                     'needs': [
+                         {'refs': [ids[0]], 'anc': 'The court applied Smith',
+                          'attr': 'court', 'rc': 'authority_reference', 'ok': True,
+                          'rq': 'Smith authority rule'},
+                         {'refs': [ids[0]], 'anc': 'later followed Brown',
+                          'attr': 'court', 'rc': 'authority_reference', 'ok': True,
+                          'rq': 'Brown authority rule'},
+                     ],
+                     'ns': ids[1:], 'mc': [], 'cont': None}
+            engine.reply(opened['request_id'], action=reply,
+                telemetry=ModelReply(action=reply, input_tokens=opened['input_tokens'],
+                                     output_tokens=48, latency_ms=10.0),
+                transport_metadata={'backend': 'offline_fixture', 'submission_attempted': False})
+            engine.execute_pending()
+            ctx = engine.context()
+            self.assertEqual(ctx['survey']['phase'], 'retrieval')
+            self.assertIn(ids[0], ctx['compact_survey']['completed_unit_ids'])
+            props = sorted(row['proposition']['text'] for row in ctx['source_gate'].values()
+                           if row.get('proposed_decision') == 'search_needed')
+            self.assertEqual(props, ['The court applied Smith', 'later followed Brown'])
+
+    def test_planner_skip_unit_ids_never_requeues_already_completed_units(self):
+        from pipeline_v2.experiments.context_manager_v2.compact_survey.planner import PlannerConfig, plan_batches
+        from pipeline_v2.experiments.context_manager_v2.compact_survey.source_repr import prepare_source
+        from pipeline_v2.experiments.context_manager_v2.compact_survey.tokenizer_runtime import RuntimeTokenizer
+        raw = b'Sentence one. Sentence two. Sentence three.\n'
+        prepared = prepare_source(raw, {'paragraphs': [{'handle': 'p1', 'span_bytes': [0, len(raw) - 1]}]}, 'hole.txt')
+        tok = RuntimeTokenizer(lambda data: max(1, (len(data) + 3) // 4))
+        plan = plan_batches(prepared, tok, PlannerConfig(), skip_unit_ids={'S002'})
+        self.assertEqual(plan.status, 'PLANNED')
+        self.assertEqual(plan.batches[0].primary_unit_ids, ['S001', 'S003'])
+
 
 if __name__ == '__main__':
     unittest.main()
