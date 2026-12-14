@@ -1,6 +1,10 @@
 # CM4 — điểm vào hiện hành
 
-**E1-Compact · PLAN_ONLY · 14/12/2026.** [Bản ngắn](plan/CM4_E1_OVERVIEW.md) và [chỉ dẫn triển khai cho Codex](plan/CM4_E1_CODEX.md) quy định tạo worktree cho nhánh `compact-survey`, kế thừa `pipeline_v2/` và chỉ thay Phase 1 cùng các điểm nối tối thiểu. `main` giữ vai trò đối chứng. Chưa tạo nhánh triển khai, chưa đổi campaign hoặc bàn giao vận hành bên dưới.
+**E1-Compact · TRIỂN KHAI RIÊNG / KIỂM OFFLINE · 14/12/2026.** Nhánh `compact-survey`, worktree `C:/Users/ducva/.codex/worktrees/compact-survey/coliee-case-retrieval`, base `856a4147e1eed6cb080213b371e444f38f4e2a28`. E1 chỉ bật qua cấu hình thử nghiệm, kế thừa pipeline hiện có. Người dùng đã cho phép mở tối thiểu `cm4_local_runtime/plan.py` để seal/kiểm tùy chọn E1. Xem [nghiệm thu](../reviews/compact_survey/REPORT.md), [replay](../reviews/compact_survey/REPLAY.json) và [bàn giao AG](../reviews/compact_survey/AG_RUN.md).
+
+Replay qua Engine/ledger kế thừa với transport giả và policy context production: H5 giữ 51/51 needs, 006926 survey SQLite giữ riêng 19/19; readiness 6/6, 0 byte chưa đánh giá. Hợp khoảng negative và từng need (nguồn/refs, evidence spans, attribution, reason, search query) khớp replay đối chứng; revision gốc và revision mới lưu riêng. Tổng 18 requests, 44.611 input/6.552 output tokens local. Lượt lỗi đầu giữ tại `REPLAY_INITIAL_FAILURES.json`. Chưa đo latency/cost provider hay chất lượng live COLIEE; Codex 0 provider/0 helper calls, chưa tạo run thật.
+
+**Chưa cấp lệnh inference.** Worktree thiếu corpus/M2/M3/tokenizer/helper bindings để preflight độc lập. Không chạy campaign đối chứng hoặc resume checkpoint cũ bằng code E1. Các mục vận hành bên dưới là trạng thái/lịch sử đối chứng kế thừa từ base, không phải campaign E1. [Kế hoạch](plan/CM4_E1_CODEX.md) và [monitoring AG](CM4_AG_MONITORING.md) vẫn ràng buộc phạm vi.
 
 ## Parser pause/recovery: AG tiếp quản phần vận hành còn lại
 

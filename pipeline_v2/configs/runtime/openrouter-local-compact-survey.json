@@ -1,0 +1,40 @@
+{
+  "schema_version": "cm4-local-runtime-entry-compact-v1",
+  "configuration": "pipeline_v2/configs/runtime/openrouter.json",
+  "configured_version": "cm4-configured-fresh-v4",
+  "operational_limits": "unlimited",
+  "qdrant_url": "http://127.0.0.1:6333",
+  "survey_integrity_policy": {
+    "version": "cm4-survey-integrity-v1",
+    "closure_requirement": "full_assessed",
+    "progress_model": "survey_work_v1",
+    "blocked_behavior": "pause_with_evidence"
+  },
+  "acceptance_scope": "full_case_v1",
+  "generation_recovery_policy": {
+    "version": "cm4-generation-recovery-v1",
+    "retrieval_query_max_chars": 640,
+    "max_repairs_per_work": 2,
+    "exhausted_behavior": "pause_with_evidence"
+  },
+  "compact_survey": {
+    "version": "cm4-compact-survey-runtime-v1",
+    "contract": "cm4-batch-e1-compact-v2",
+    "domain": "existing_domain",
+    "granularity": "flat_sentence",
+    "planner": "hybrid_planner",
+    "overlap_mode": "on_demand",
+    "overflow_policy": "hybrid",
+    "max_source_tokens_per_batch": 3800,
+    "soft_output_target": 720,
+    "max_input_tokens": 8500,
+    "max_output_tokens": 1024,
+    "context_tokens": 12288,
+    "allow_subspan": false,
+    "allow_same_unit_continuation": true,
+    "max_repairs_per_batch": 2,
+    "max_split_depth": 6,
+    "max_context_expansions_per_unit": 2,
+    "max_continuations_per_batch": 6
+  }
+}

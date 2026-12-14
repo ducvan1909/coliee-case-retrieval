@@ -68,6 +68,7 @@ def code_binding():
                                            'read_options.py', 'query_options.py', 'model_view.py', 'anchor_quote.py',
                                            'citation_contract.py', 'citation_navigation.py', 'source_gate.py', 'query_review.py', 'passage_review.py', 'evidence_packet.py', 'shared_query_source_context.py', 'runtime_snapshot.py', 'payload_planning.py',
                                            'catalog_descriptor.py', 'prompt_profiles.py', 'candidate_navigation.py', 'survey_policy.py', 'survey_budget.py', 'source_boundaries.py', 'survey_priority.py', 'survey_need_priority.py', 'survey_packet.py', 'evidence_continuity.py', 'query_grounding.py', 'survey_completion.py', 'survey_progress.py', 'generation_recovery.py', 'action_contract.py', 'grammar_compat.py')]
+    files += sorted((directory / 'compact_survey').glob('*.py'))
     files += [directory.parent / 'context_manager_v1' / 'core.py', directory.parent / 'cm4_modal_runtime' / 'retrieval_policy.py']
     root = directory.parents[2]
     result = base_binding(root)
@@ -563,9 +564,21 @@ class Engine:
                  evidence_continuity_policy='legacy_v1', survey_batch_locality='legacy_v1',
                  retrieval_policy=None, survey_integrity_policy=None,
                  generation_recovery_policy=None, action_contract_enabled=False,
-                 grammar_compat_enabled=False):
+                 grammar_compat_enabled=False, compact_survey=None):
         from pipeline_v2.m6 import AdaptiveConfig
         require(execution_mode in ('offline', 'live'), 'Invalid execution mode')
+        from .compact_survey import runtime as compact_runtime
+        self.compact_survey = compact_runtime.validate_option(compact_survey) if compact_survey is not None else None
+        if self.compact_survey is not None:
+            self.survey_first = True
+        if self.compact_survey is not None and controller_budget is not None:
+            require(controller_budget.max_payload_tokens == 8500 and controller_budget.max_output_tokens == 1024,
+                    'Compact survey requires inherited 8500/1024 request caps')
+        require(self.compact_survey is None or gate_enabled and dual_search is not None
+                and source_query_contract == source_gate.QUERY_CONTRACT
+                and survey_completion_policy == survey_policy.POLICY,
+                'Compact survey requires the inherited one-way v5 source gate')
+
         from . import shared_query_source_context, survey_completion, generation_recovery
         require(query_source_context_policy in ("legacy", shared_query_source_context.POLICY), "Unknown query source context policy")
         self.query_source_context_policy = query_source_context_policy
@@ -654,6 +667,7 @@ class Engine:
             self.harness.config['m6'].update(model_attribution=True, model_support=True)
         self.harness.config['cm23'] = {'version': VERSION, 'code': code_binding(),
                                      'counter_binding': counter_binding, 'page_size': page_size,
+                                     **({'compact_survey':deepcopy(self.compact_survey)} if self.compact_survey is not None else {}),
                                      'passage_review': dual_search is not None,
                                      'source_gate': source_gate.VERSION if gate_enabled else None,
                                      'provider_execution': 'forbidden_offline' if execution_mode == 'offline' else 'live_user_or_AG',
@@ -3470,6 +3484,10 @@ class Engine:
                 raise WorkflowPaused('PAUSED', 'action_contract:schema_rejected')
             if getattr(self, 'grammar_compat_enabled', False) and grammar_compat.invalid_request_receipt(state.last_receipt):
                 raise WorkflowPaused('PAUSED', 'grammar_compat:upstream_invalid_request')
+            if self.compact_survey is not None:
+                compact = self.context().get('compact_survey', {})
+                if compact.get('status') == 'blocked':
+                    raise WorkflowPaused('PAUSED', 'compact_survey:' + str(compact.get('blocked_reason')))
             recovery = (state.last_receipt or {}).get('cm_batch_length_recovery')
             generation_receipt = (state.last_receipt or {}).get('cm_generation_recovery')
             require(not state.last_receipt or state.last_receipt['status'] == 'success'
@@ -3483,6 +3501,9 @@ class Engine:
                 return {'status': 'blocked_unknown', 'model_requests': 0}
             require(state.pending_action is None, 'Execute pending action before new request')
             context = self.context()
+            if self.compact_survey is not None and context.get('survey', {}).get('phase') == 'survey':
+                from .compact_survey import runtime as compact_runtime
+                return compact_runtime.prepare(self, db, state, context, admit=admit)
             context.pop('batch_item_limit', None)
             self._generation_pending = generation_recovery.pending(self, context)
             if self._generation_pending and self._generation_pending['exhausted'] and not reviewed_continuation:
@@ -3794,6 +3815,13 @@ class Engine:
             self._reply_metadata = {'cm_scripted_offline': self.execution_mode == 'offline',
                                     'transport_metadata': deepcopy(transport_metadata), 'raw_model_reply': raw_reply,
                                     'raw_model_reply_encoding': raw_encoding}
+            if 'compact_batch' in manifest:
+                from .compact_survey import runtime as compact_runtime
+                if status == 'success':
+                    return compact_runtime.receive(self, db, state, manifest, action,
+                        telemetry=telemetry, started=started)
+                return compact_runtime.transport_error(self, db, state, manifest, status,
+                    telemetry=telemetry, started=started, error=error)
             if status != 'success':
                 metadata = transport_metadata or {}
                 max_items = manifest['context'].get('batch_item_limit', 3)
@@ -4088,6 +4116,10 @@ class Engine:
             state = self._state(db)
             require(state.pending_action is not None, 'No pending model action')
             action = state.pending_action['action']
+            if action.get('action') == 'assess_source_needs' and 'compact_response' in action.get('args', {}):
+                require(self.compact_survey is not None, 'Compact action cannot execute in a legacy survey')
+                from .compact_survey import runtime as compact_runtime
+                return compact_runtime.execute(self, db, state)
             context = self.context()
             self._verify_gate_mutation(action['action'], context)
             if (action['action'] not in CONTEXT_ACTIONS

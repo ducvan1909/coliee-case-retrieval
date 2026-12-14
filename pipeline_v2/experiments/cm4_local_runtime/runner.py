@@ -307,6 +307,9 @@ def runtime(root, directory, plan, *, recovery_rehearsal=False, verification=Non
     from pipeline_v2.experiments.cm4_modal_runtime.configured import verify_helper_models
     from pipeline_v2.experiments.cm4_modal_runtime.cache_bridge import CloudCacheManager
     root, directory = Path(root), Path(directory)
+    if 'compact_survey' in plan.get('options', {}):
+        from pipeline_v2.experiments.context_manager_v2.compact_survey.runtime import enforce_isolation
+        enforce_isolation(root, directory)
     named_directory = directory.parent.parent
     named_path = named_directory / 'RUN.json'
     generic_history = (plan.get('history_source') or {}).get('version') == 'cm4-generic-continuation-v1'
@@ -542,6 +545,11 @@ def execute(root, directory, *, mode='preflight', check_qdrant=False, verificati
     from pipeline_v2.experiments.context_manager_v2 import live
     from pipeline_v2.experiments.uncapped_probe.runner import Trace
     directory = Path(directory).resolve()
+    if (directory / 'PLAN.json').is_file():
+        preview = storage.read(directory / 'PLAN.json')
+        if 'compact_survey' in preview.get('options', {}):
+            from pipeline_v2.experiments.context_manager_v2.compact_survey.runtime import enforce_isolation
+            enforce_isolation(root, directory)
     with writer_lock(directory) as lease, windows_io.extended_path_io(), ExitStack() as validation_scope:
         if mode != 'preflight' and ((directory.parent.parent / 'SCHEMA_CONTINUATION_TARGET.json').exists()
                                    or (directory.parent.parent / 'SCHEMA_CONTINUATION_TARGET.json.sha256').exists()):

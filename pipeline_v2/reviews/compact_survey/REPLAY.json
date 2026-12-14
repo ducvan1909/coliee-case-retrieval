@@ -1,0 +1,6480 @@
+{
+  "provider_calls": 0,
+  "helper_calls": 0,
+  "provider_cost_usd": 0,
+  "provider_latency_measured": false,
+  "cases": [
+    {
+      "query_case_id": "024310.txt",
+      "data_tag": "HISTORICAL_REPLAY",
+      "source_sha256": "3b86d1f7b2da73d9e7156fbdbeed3805b19b66df1007289a4b362cc9b5d3faed",
+      "baseline": {
+        "total_requests": 1,
+        "input_tokens": 1560,
+        "output_tokens": 365,
+        "accepted_needs_count": 4,
+        "final_state": "COMPLETE",
+        "blocked_reason": null,
+        "actual_split_events": 0,
+        "split_children_created": 0,
+        "repair_requests": 0,
+        "continuation_requests": 0,
+        "unknown_requests": 0
+      },
+      "baseline_needs": [
+        {
+          "spans": [
+            [
+              430,
+              583
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court Rules 704(6) cross-examination on affidavits leave of court onus applicant special circumstances",
+          "revision": null,
+          "refs": [
+            "S004"
+          ]
+        },
+        {
+          "spans": [
+            [
+              583,
+              675
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "In determining whether to grant leave to cross-examine, the following principles apply: 1. Cross-examination should not be permitted in areas that are within the knowledge or capability of knowledge of the examining party; 2. Cross-examination under this rule should not become an examination for discovery; 3. Cross-examination might be permitted in areas of ambiguity; and finally 4. It might be permitted to establish bias of an expert affiant",
+          "revision": null,
+          "refs": [
+            "S005"
+          ]
+        },
+        {
+          "spans": [
+            [
+              675,
+              811
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "principles leave to cross-examine affidavit not within knowledge of examining party not examination for discovery ambiguity bias expert affiant",
+          "revision": null,
+          "refs": [
+            "S006"
+          ]
+        },
+        {
+          "spans": [
+            [
+              1053,
+              1283
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "Mr. Justice Teitelbaum special circumstances must be shown to the court by an applicant to warrant cross-examination of an affiant affidavit ambiguous or confusing",
+          "revision": null,
+          "refs": [
+            "S010"
+          ]
+        }
+      ],
+      "historical_input": {
+        "path": "E:\\Git\\coliee-case-retrieval\\cache\\cm4-runs\\selected10-evidencefix-20261213\\cases\\0001-024310\\RESULT.json",
+        "sha256": "a3866ae9185263ba085c83514ac3228c3387bc2dcdf922e0fe2822bfec718f9d"
+      },
+      "historical_needs": [
+        {
+          "source_need_ref": "gate-6ee9019baff1ff3c3319c7ba",
+          "stable_source_id": "source-span-d70346490502d532686c86fc",
+          "span_bytes": [
+            430,
+            583
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court Rules 704(6) cross-examination on affidavits leave of court onus applicant special circumstances"
+        },
+        {
+          "source_need_ref": "gate-07b800324d0e434ceb592090",
+          "stable_source_id": "source-span-c3786c482e880d34ce8f96a0",
+          "span_bytes": [
+            583,
+            675
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "In determining whether to grant leave to cross-examine, the following principles apply: 1. Cross-examination should not be permitted in areas that are within the knowledge or capability of knowledge of the examining party; 2. Cross-examination under this rule should not become an examination for discovery; 3. Cross-examination might be permitted in areas of ambiguity; and finally 4. It might be permitted to establish bias of an expert affiant"
+        },
+        {
+          "source_need_ref": "gate-43f32013fecebf860b729d4f",
+          "stable_source_id": "source-span-11e075fb87b848605424fa19",
+          "span_bytes": [
+            675,
+            811
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "principles leave to cross-examine affidavit not within knowledge of examining party not examination for discovery ambiguity bias expert affiant"
+        },
+        {
+          "source_need_ref": "gate-4d8639422d2f7a2b815fe1de",
+          "stable_source_id": "source-span-e1e8e4f05717c1f9c7f4fc43",
+          "span_bytes": [
+            1053,
+            1283
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "Mr. Justice Teitelbaum special circumstances must be shown to the court by an applicant to warrant cross-examination of an affiant affidavit ambiguous or confusing"
+        }
+      ],
+      "historical_negative_union": [
+        [
+          0,
+          146
+        ],
+        [
+          148,
+          289
+        ],
+        [
+          291,
+          430
+        ],
+        [
+          811,
+          1051
+        ],
+        [
+          1283,
+          1490
+        ],
+        [
+          1492,
+          1639
+        ],
+        [
+          1641,
+          1854
+        ]
+      ],
+      "runtime": {
+        "requests": [
+          {
+            "request_id": "83572c17a457453890677341a8c8ba7d8f0573c069c51e9237ae71d88117cd4e",
+            "batch_id": "B001",
+            "input_tokens": 1650,
+            "output_tokens": 365,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "requests": 1,
+          "retries": 0,
+          "actions": 1,
+          "tool_calls": 0,
+          "observed_transport_elapsed_ms": 0,
+          "reported_provider_latency_ms": 0.0,
+          "observed_tool_elapsed_ms": 0,
+          "unknown_transport_elapsed_requests": 1,
+          "unknown_provider_latency_requests": 0,
+          "unknown_tool_elapsed_calls": 0,
+          "admitted_input_tokens": 1650,
+          "reported_input_tokens": 1650,
+          "reported_output_tokens": 365,
+          "unknown_input_token_requests": 0,
+          "unknown_output_token_requests": 0,
+          "charged_input_tokens": 1650,
+          "charged_output_tokens": 365,
+          "unknown_receipts": 0,
+          "repeated_source_refs": 0
+        },
+        "phase": "retrieval",
+        "status": "complete",
+        "blocked_reason": null,
+        "stop": null,
+        "readiness": {
+          "version": "cm4-survey-integrity-v1",
+          "ready": true,
+          "source_hash": "3b86d1f7b2da73d9e7156fbdbeed3805b19b66df1007289a4b362cc9b5d3faed",
+          "total_bytes": 1844,
+          "assessed_bytes": 1844,
+          "unassessed_bytes": 0,
+          "domain_spans": [
+            [
+              0,
+              146
+            ],
+            [
+              148,
+              289
+            ],
+            [
+              291,
+              1051
+            ],
+            [
+              1053,
+              1490
+            ],
+            [
+              1492,
+              1639
+            ],
+            [
+              1641,
+              1854
+            ]
+          ],
+          "assessed_spans": [
+            [
+              0,
+              146
+            ],
+            [
+              148,
+              289
+            ],
+            [
+              291,
+              1051
+            ],
+            [
+              1053,
+              1490
+            ],
+            [
+              1492,
+              1639
+            ],
+            [
+              1641,
+              1854
+            ]
+          ],
+          "unassessed_spans": [],
+          "unavailable_context_spans": [],
+          "pending_spans": [],
+          "blockers": {
+            "unassessed_spans": [],
+            "unresolved_context": [],
+            "drafts": [],
+            "deferred_source": []
+          }
+        },
+        "needs": [
+          {
+            "spans": [
+              [
+                430,
+                583
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Federal Court Rules 704(6) cross-examination on affidavits leave of court onus applicant special circumstances",
+            "revision": 1,
+            "refs": [
+              "S004"
+            ]
+          },
+          {
+            "spans": [
+              [
+                583,
+                675
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "In determining whether to grant leave to cross-examine, the following principles apply: 1. Cross-examination should not be permitted in areas that are within the knowledge or capability of knowledge of the examining party; 2. Cross-examination under this rule should not become an examination for discovery; 3. Cross-examination might be permitted in areas of ambiguity; and finally 4. It might be permitted to establish bias of an expert affiant",
+            "revision": 1,
+            "refs": [
+              "S005"
+            ]
+          },
+          {
+            "spans": [
+              [
+                675,
+                811
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "principles leave to cross-examine affidavit not within knowledge of examining party not examination for discovery ambiguity bias expert affiant",
+            "revision": 1,
+            "refs": [
+              "S006"
+            ]
+          },
+          {
+            "spans": [
+              [
+                1053,
+                1283
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "quoted_authority",
+            "retrieval_query": "Mr. Justice Teitelbaum special circumstances must be shown to the court by an applicant to warrant cross-examination of an affiant affidavit ambiguous or confusing",
+            "revision": 1,
+            "refs": [
+              "S010"
+            ]
+          }
+        ],
+        "negative_union": [
+          [
+            0,
+            146
+          ],
+          [
+            148,
+            289
+          ],
+          [
+            291,
+            430
+          ],
+          [
+            811,
+            1051
+          ],
+          [
+            1283,
+            1490
+          ],
+          [
+            1492,
+            1639
+          ],
+          [
+            1641,
+            1854
+          ]
+        ],
+        "attempts": [
+          {
+            "batch_id": "B001",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B001",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "83572c17a457453890677341a8c8ba7d8f0573c069c51e9237ae71d88117cd4e",
+            "valid": true
+          }
+        ],
+        "split_events": 0,
+        "split_children": 0
+      },
+      "local_seconds": 1.068,
+      "comparison": {
+        "per_need_source_refs_spans_attribution_reason_rq_equal": true,
+        "negative_union_equal": true,
+        "revision_note": "Historical decision revisions and new extraction revisions are retained separately; they belong to separate runs."
+      }
+    },
+    {
+      "query_case_id": "053591.txt",
+      "data_tag": "HISTORICAL_REPLAY",
+      "source_sha256": "3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989",
+      "baseline": {
+        "total_requests": 3,
+        "input_tokens": 6334,
+        "output_tokens": 1180,
+        "accepted_needs_count": 13,
+        "final_state": "COMPLETE",
+        "blocked_reason": null,
+        "actual_split_events": 0,
+        "split_children_created": 0,
+        "repair_requests": 0,
+        "continuation_requests": 0,
+        "unknown_requests": 0
+      },
+      "baseline_needs": [
+        {
+          "spans": [
+            [
+              5861,
+              6217
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "standard of review correctness for questions of natural justice, procedural fairness, and whether a PRRA officer applied the right test of hardship in a risk analysis in an H&C application under section 25 of IRPA",
+          "revision": null,
+          "refs": [
+            "S029"
+          ]
+        },
+        {
+          "spans": [
+            [
+              6219,
+              6703
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Immigration decision procedural fairness natural justice reliance on World Health Organization article not presented to applicants 324 F.T.R. 71 2004 F.C.J. No. 1739",
+          "revision": null,
+          "refs": [
+            "S030"
+          ]
+        },
+        {
+          "spans": [
+            [
+              6705,
+              7008
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Level extrinsic evidence medical report para 21 procedural fairness opportunity to correct prejudicial misunderstandings",
+          "revision": null,
+          "refs": [
+            "S031"
+          ]
+        },
+        {
+          "spans": [
+            [
+              7310,
+              7619
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "Lord Loreburn L.C. H.L. page 182 obtain information any way fair opportunity parties controversy correcting contradicting relevant statement prejudicial",
+          "revision": null,
+          "refs": [
+            "S035"
+          ]
+        },
+        {
+          "spans": [
+            [
+              8168,
+              8589
+            ]
+          ],
+          "attribution": "party",
+          "reason_code": "authority_reference",
+          "retrieval_query": "F.C.J. No. 1014 2008 F.C.J. No. 366 2005 hardship test evaluation officer incorrect legal test degree of establishment Canada loss of ties Mexico unusual undeserved disproportionate hardship return Mexico",
+          "revision": null,
+          "refs": [
+            "S040"
+          ]
+        },
+        {
+          "spans": [
+            [
+              8591,
+              8868
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice Lagac\u00e9 analysis of the state of the law regarding the distinction between pre-removal risk assessment and humanitarian and compassionate grounds application [2008] F.C.J. No 564 (QL) paras 23-24",
+          "revision": null,
+          "refs": [
+            "S041"
+          ]
+        },
+        {
+          "spans": [
+            [
+              8868,
+              9212
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court decision [2007] F.C.J. No. 882 (QL) para 1 stating clear distinction in law between pre-removal risk assessment and application for permanent residence on humanitarian and compassionate grounds",
+          "revision": null,
+          "refs": [
+            "S042"
+          ]
+        },
+        {
+          "spans": [
+            [
+              9212,
+              9774
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "F.C.J. No. 882 (QL) 2007 para 7 distinction between pre-removal risk assessment and humanitarian and compassionate grounds application risk assessment section 97 IRPA",
+          "revision": null,
+          "refs": [
+            "S043"
+          ]
+        },
+        {
+          "spans": [
+            [
+              9774,
+              9855
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "F.C.J. No. 882 (QL) 2007 para 8 H&C application risk addressed as one factor unusual undeserved or disproportionate hardship focus on hardship not risk",
+          "revision": null,
+          "refs": [
+            "S044"
+          ]
+        },
+        {
+          "spans": [
+            [
+              10475,
+              10892
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice D\u00e9cary best interest of the child H&C cases Baker Suresh weighing relevant factors responsibility of Minister or delegate immigration officer weight given to factors courts re-examine",
+          "revision": null,
+          "refs": [
+            "S049"
+          ]
+        },
+        {
+          "spans": [
+            [
+              11225,
+              11334
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "It is not the role of the courts to re-examine the weight given to the different factors by the officers. Suresh Baker immigration officer best interests of child weight factors discretion",
+          "revision": null,
+          "refs": [
+            "S052"
+          ]
+        },
+        {
+          "spans": [
+            [
+              11334,
+              11633
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Baker at paragraph 75 immigration officer must be alert alive and sensitive to interests of children in humanitarian and compassionate considerations",
+          "revision": null,
+          "refs": [
+            "S053"
+          ]
+        },
+        {
+          "spans": [
+            [
+              11909,
+              12160
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Parliament has not decided, as of yet, that the presence of children in Canada constitutes in itself an impediment to any refoulement of a parent illegally residing in Canada",
+          "revision": null,
+          "refs": [
+            "S055"
+          ]
+        }
+      ],
+      "historical_input": {
+        "path": "E:\\Git\\coliee-case-retrieval\\cache\\cm4-runs\\selected10-evidencefix-20261213\\cases\\0002-053591\\RESULT.json",
+        "sha256": "3a9c5a3586899a83230e3ca996d83faeaec842785e7ffc93a95d4961fbc14aa6"
+      },
+      "historical_needs": [
+        {
+          "source_need_ref": "gate-c87848c92130ac3c0fe1993f",
+          "stable_source_id": "source-span-11e5e737fff4e39bf887b2ef",
+          "span_bytes": [
+            5861,
+            6217
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "standard of review correctness for questions of natural justice, procedural fairness, and whether a PRRA officer applied the right test of hardship in a risk analysis in an H&C application under section 25 of IRPA"
+        },
+        {
+          "source_need_ref": "gate-944f4c200724479585c6e64e",
+          "stable_source_id": "source-span-3afd53f7121d082934c143cc",
+          "span_bytes": [
+            6219,
+            6703
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Immigration decision procedural fairness natural justice reliance on World Health Organization article not presented to applicants 324 F.T.R. 71 2004 F.C.J. No. 1739"
+        },
+        {
+          "source_need_ref": "gate-4bded563a9d24d6471aae0ed",
+          "stable_source_id": "source-span-c66438faec562eeedbdcc254",
+          "span_bytes": [
+            6705,
+            7008
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Level extrinsic evidence medical report para 21 procedural fairness opportunity to correct prejudicial misunderstandings"
+        },
+        {
+          "source_need_ref": "gate-0016d716728f9f6e8c2bbe4d",
+          "stable_source_id": "source-span-feb2796ab00e1b7de3f693ca",
+          "span_bytes": [
+            7310,
+            7619
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "Lord Loreburn L.C. H.L. page 182 obtain information any way fair opportunity parties controversy correcting contradicting relevant statement prejudicial"
+        },
+        {
+          "source_need_ref": "gate-ca9f1c37ead7de82419f9579",
+          "stable_source_id": "source-span-063eaa696346d999683b9130",
+          "span_bytes": [
+            8168,
+            8589
+          ],
+          "decision_revision": 1,
+          "attribution": "party",
+          "reason_code": "authority_reference",
+          "retrieval_query": "F.C.J. No. 1014 2008 F.C.J. No. 366 2005 hardship test evaluation officer incorrect legal test degree of establishment Canada loss of ties Mexico unusual undeserved disproportionate hardship return Mexico"
+        },
+        {
+          "source_need_ref": "gate-6603c1c5e0735fb8004aca59",
+          "stable_source_id": "source-span-07b0ce1b3be11087640523e8",
+          "span_bytes": [
+            8591,
+            8868
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice Lagac\u00e9 analysis of the state of the law regarding the distinction between pre-removal risk assessment and humanitarian and compassionate grounds application [2008] F.C.J. No 564 (QL) paras 23-24"
+        },
+        {
+          "source_need_ref": "gate-3b7c9c364d2954267ba90663",
+          "stable_source_id": "source-span-6e38e276dbfb7c5a3a2577b0",
+          "span_bytes": [
+            8868,
+            9212
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court decision [2007] F.C.J. No. 882 (QL) para 1 stating clear distinction in law between pre-removal risk assessment and application for permanent residence on humanitarian and compassionate grounds"
+        },
+        {
+          "source_need_ref": "gate-6ce6f1cce90e2732e7d1c18e",
+          "stable_source_id": "source-span-75a38d55a2e2d4b0f34c85a7",
+          "span_bytes": [
+            9212,
+            9774
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "F.C.J. No. 882 (QL) 2007 para 7 distinction between pre-removal risk assessment and humanitarian and compassionate grounds application risk assessment section 97 IRPA"
+        },
+        {
+          "source_need_ref": "gate-75d1ce27efa3f851831a9d99",
+          "stable_source_id": "source-span-27a025d24504a70eebb99046",
+          "span_bytes": [
+            9774,
+            9855
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "F.C.J. No. 882 (QL) 2007 para 8 H&C application risk addressed as one factor unusual undeserved or disproportionate hardship focus on hardship not risk"
+        },
+        {
+          "source_need_ref": "gate-0e9d656d35655b3e6d89a563",
+          "stable_source_id": "source-span-441311b2dff0a622399c981c",
+          "span_bytes": [
+            10475,
+            10892
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice D\u00e9cary best interest of the child H&C cases Baker Suresh weighing relevant factors responsibility of Minister or delegate immigration officer weight given to factors courts re-examine"
+        },
+        {
+          "source_need_ref": "gate-6c35990037854db56f029f94",
+          "stable_source_id": "source-span-67c5c1eef4e97cc47a4b5cae",
+          "span_bytes": [
+            11225,
+            11334
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "It is not the role of the courts to re-examine the weight given to the different factors by the officers. Suresh Baker immigration officer best interests of child weight factors discretion"
+        },
+        {
+          "source_need_ref": "gate-67a07b4d1427e5a6256560ac",
+          "stable_source_id": "source-span-0cc21230c90baad9d5d64cec",
+          "span_bytes": [
+            11334,
+            11633
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Baker at paragraph 75 immigration officer must be alert alive and sensitive to interests of children in humanitarian and compassionate considerations"
+        },
+        {
+          "source_need_ref": "gate-c2c8955b94fcf911008478c9",
+          "stable_source_id": "source-span-d7b4edd9e18e3d723de2cbbc",
+          "span_bytes": [
+            11909,
+            12160
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Parliament has not decided, as of yet, that the presence of children in Canada constitutes in itself an impediment to any refoulement of a parent illegally residing in Canada"
+        }
+      ],
+      "historical_negative_union": [
+        [
+          456,
+          962
+        ],
+        [
+          964,
+          1050
+        ],
+        [
+          1052,
+          1320
+        ],
+        [
+          1322,
+          1921
+        ],
+        [
+          1923,
+          2126
+        ],
+        [
+          2128,
+          2434
+        ],
+        [
+          2436,
+          3035
+        ],
+        [
+          3037,
+          3175
+        ],
+        [
+          3177,
+          3676
+        ],
+        [
+          3678,
+          3938
+        ],
+        [
+          3940,
+          4256
+        ],
+        [
+          4258,
+          4796
+        ],
+        [
+          4798,
+          5230
+        ],
+        [
+          5232,
+          5859
+        ],
+        [
+          7008,
+          7310
+        ],
+        [
+          7621,
+          8166
+        ],
+        [
+          9855,
+          9918
+        ],
+        [
+          9920,
+          10183
+        ],
+        [
+          10185,
+          10321
+        ],
+        [
+          10323,
+          10473
+        ],
+        [
+          10892,
+          11225
+        ],
+        [
+          11633,
+          11909
+        ],
+        [
+          12160,
+          12177
+        ],
+        [
+          12179,
+          12728
+        ],
+        [
+          12730,
+          12856
+        ],
+        [
+          12858,
+          13105
+        ],
+        [
+          13107,
+          13176
+        ],
+        [
+          13188,
+          13312
+        ]
+      ],
+      "runtime": {
+        "requests": [
+          {
+            "request_id": "2ecc0c6c6dc9c3a4a8693e1bfc05bbd2d370540c085c183b5dff760f1fba2fcd",
+            "batch_id": "B001",
+            "input_tokens": 2201,
+            "output_tokens": 132,
+            "finish_reason": "stop"
+          },
+          {
+            "request_id": "8d8688e4a5c7e99879dac0b9b0d37e48c62212ae42d2ea27f75ae7cb481c19be",
+            "batch_id": "B002",
+            "input_tokens": 3205,
+            "output_tokens": 991,
+            "finish_reason": "stop"
+          },
+          {
+            "request_id": "2f444552d9db9b4e744a27537da4e49e44a9904194b2e2d305bd4c5e44705b7f",
+            "batch_id": "B003",
+            "input_tokens": 1191,
+            "output_tokens": 57,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "requests": 3,
+          "retries": 0,
+          "actions": 3,
+          "tool_calls": 0,
+          "observed_transport_elapsed_ms": 0,
+          "reported_provider_latency_ms": 0.0,
+          "observed_tool_elapsed_ms": 0,
+          "unknown_transport_elapsed_requests": 3,
+          "unknown_provider_latency_requests": 0,
+          "unknown_tool_elapsed_calls": 0,
+          "admitted_input_tokens": 6597,
+          "reported_input_tokens": 6597,
+          "reported_output_tokens": 1180,
+          "unknown_input_token_requests": 0,
+          "unknown_output_token_requests": 0,
+          "charged_input_tokens": 6597,
+          "charged_output_tokens": 1180,
+          "unknown_receipts": 0,
+          "repeated_source_refs": 0
+        },
+        "phase": "retrieval",
+        "status": "complete",
+        "blocked_reason": null,
+        "stop": null,
+        "readiness": {
+          "version": "cm4-survey-integrity-v1",
+          "ready": true,
+          "source_hash": "3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989",
+          "total_bytes": 12790,
+          "assessed_bytes": 12790,
+          "unassessed_bytes": 0,
+          "domain_spans": [
+            [
+              456,
+              962
+            ],
+            [
+              964,
+              1050
+            ],
+            [
+              1052,
+              1320
+            ],
+            [
+              1322,
+              1921
+            ],
+            [
+              1923,
+              2126
+            ],
+            [
+              2128,
+              2434
+            ],
+            [
+              2436,
+              3035
+            ],
+            [
+              3037,
+              3175
+            ],
+            [
+              3177,
+              3676
+            ],
+            [
+              3678,
+              3938
+            ],
+            [
+              3940,
+              4256
+            ],
+            [
+              4258,
+              4796
+            ],
+            [
+              4798,
+              5230
+            ],
+            [
+              5232,
+              5859
+            ],
+            [
+              5861,
+              6217
+            ],
+            [
+              6219,
+              6703
+            ],
+            [
+              6705,
+              7619
+            ],
+            [
+              7621,
+              8166
+            ],
+            [
+              8168,
+              8589
+            ],
+            [
+              8591,
+              9918
+            ],
+            [
+              9920,
+              10183
+            ],
+            [
+              10185,
+              10321
+            ],
+            [
+              10323,
+              10473
+            ],
+            [
+              10475,
+              12177
+            ],
+            [
+              12179,
+              12728
+            ],
+            [
+              12730,
+              12856
+            ],
+            [
+              12858,
+              13105
+            ],
+            [
+              13107,
+              13176
+            ],
+            [
+              13188,
+              13312
+            ]
+          ],
+          "assessed_spans": [
+            [
+              456,
+              962
+            ],
+            [
+              964,
+              1050
+            ],
+            [
+              1052,
+              1320
+            ],
+            [
+              1322,
+              1921
+            ],
+            [
+              1923,
+              2126
+            ],
+            [
+              2128,
+              2434
+            ],
+            [
+              2436,
+              3035
+            ],
+            [
+              3037,
+              3175
+            ],
+            [
+              3177,
+              3676
+            ],
+            [
+              3678,
+              3938
+            ],
+            [
+              3940,
+              4256
+            ],
+            [
+              4258,
+              4796
+            ],
+            [
+              4798,
+              5230
+            ],
+            [
+              5232,
+              5859
+            ],
+            [
+              5861,
+              6217
+            ],
+            [
+              6219,
+              6703
+            ],
+            [
+              6705,
+              7619
+            ],
+            [
+              7621,
+              8166
+            ],
+            [
+              8168,
+              8589
+            ],
+            [
+              8591,
+              9918
+            ],
+            [
+              9920,
+              10183
+            ],
+            [
+              10185,
+              10321
+            ],
+            [
+              10323,
+              10473
+            ],
+            [
+              10475,
+              12177
+            ],
+            [
+              12179,
+              12728
+            ],
+            [
+              12730,
+              12856
+            ],
+            [
+              12858,
+              13105
+            ],
+            [
+              13107,
+              13176
+            ],
+            [
+              13188,
+              13312
+            ]
+          ],
+          "unassessed_spans": [],
+          "unavailable_context_spans": [],
+          "pending_spans": [],
+          "blockers": {
+            "unassessed_spans": [],
+            "unresolved_context": [],
+            "drafts": [],
+            "deferred_source": []
+          }
+        },
+        "needs": [
+          {
+            "spans": [
+              [
+                5861,
+                6217
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "standard of review correctness for questions of natural justice, procedural fairness, and whether a PRRA officer applied the right test of hardship in a risk analysis in an H&C application under section 25 of IRPA",
+            "revision": 2,
+            "refs": [
+              "S029"
+            ]
+          },
+          {
+            "spans": [
+              [
+                6219,
+                6703
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Immigration decision procedural fairness natural justice reliance on World Health Organization article not presented to applicants 324 F.T.R. 71 2004 F.C.J. No. 1739",
+            "revision": 2,
+            "refs": [
+              "S030"
+            ]
+          },
+          {
+            "spans": [
+              [
+                6705,
+                7008
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Level extrinsic evidence medical report para 21 procedural fairness opportunity to correct prejudicial misunderstandings",
+            "revision": 2,
+            "refs": [
+              "S031"
+            ]
+          },
+          {
+            "spans": [
+              [
+                7310,
+                7619
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "quoted_authority",
+            "retrieval_query": "Lord Loreburn L.C. H.L. page 182 obtain information any way fair opportunity parties controversy correcting contradicting relevant statement prejudicial",
+            "revision": 2,
+            "refs": [
+              "S035"
+            ]
+          },
+          {
+            "spans": [
+              [
+                8168,
+                8589
+              ]
+            ],
+            "attribution": "party",
+            "reason_code": "authority_reference",
+            "retrieval_query": "F.C.J. No. 1014 2008 F.C.J. No. 366 2005 hardship test evaluation officer incorrect legal test degree of establishment Canada loss of ties Mexico unusual undeserved disproportionate hardship return Mexico",
+            "revision": 2,
+            "refs": [
+              "S040"
+            ]
+          },
+          {
+            "spans": [
+              [
+                8591,
+                8868
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Justice Lagac\u00e9 analysis of the state of the law regarding the distinction between pre-removal risk assessment and humanitarian and compassionate grounds application [2008] F.C.J. No 564 (QL) paras 23-24",
+            "revision": 2,
+            "refs": [
+              "S041"
+            ]
+          },
+          {
+            "spans": [
+              [
+                8868,
+                9212
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Federal Court decision [2007] F.C.J. No. 882 (QL) para 1 stating clear distinction in law between pre-removal risk assessment and application for permanent residence on humanitarian and compassionate grounds",
+            "revision": 2,
+            "refs": [
+              "S042"
+            ]
+          },
+          {
+            "spans": [
+              [
+                9212,
+                9774
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "quoted_authority",
+            "retrieval_query": "F.C.J. No. 882 (QL) 2007 para 7 distinction between pre-removal risk assessment and humanitarian and compassionate grounds application risk assessment section 97 IRPA",
+            "revision": 2,
+            "refs": [
+              "S043"
+            ]
+          },
+          {
+            "spans": [
+              [
+                9774,
+                9855
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "quoted_authority",
+            "retrieval_query": "F.C.J. No. 882 (QL) 2007 para 8 H&C application risk addressed as one factor unusual undeserved or disproportionate hardship focus on hardship not risk",
+            "revision": 2,
+            "refs": [
+              "S044"
+            ]
+          },
+          {
+            "spans": [
+              [
+                10475,
+                10892
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Justice D\u00e9cary best interest of the child H&C cases Baker Suresh weighing relevant factors responsibility of Minister or delegate immigration officer weight given to factors courts re-examine",
+            "revision": 2,
+            "refs": [
+              "S049"
+            ]
+          },
+          {
+            "spans": [
+              [
+                11225,
+                11334
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "quoted_authority",
+            "retrieval_query": "It is not the role of the courts to re-examine the weight given to the different factors by the officers. Suresh Baker immigration officer best interests of child weight factors discretion",
+            "revision": 2,
+            "refs": [
+              "S052"
+            ]
+          },
+          {
+            "spans": [
+              [
+                11334,
+                11633
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Baker at paragraph 75 immigration officer must be alert alive and sensitive to interests of children in humanitarian and compassionate considerations",
+            "revision": 2,
+            "refs": [
+              "S053"
+            ]
+          },
+          {
+            "spans": [
+              [
+                11909,
+                12160
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Parliament has not decided, as of yet, that the presence of children in Canada constitutes in itself an impediment to any refoulement of a parent illegally residing in Canada",
+            "revision": 2,
+            "refs": [
+              "S055"
+            ]
+          }
+        ],
+        "negative_union": [
+          [
+            456,
+            962
+          ],
+          [
+            964,
+            1050
+          ],
+          [
+            1052,
+            1320
+          ],
+          [
+            1322,
+            1921
+          ],
+          [
+            1923,
+            2126
+          ],
+          [
+            2128,
+            2434
+          ],
+          [
+            2436,
+            3035
+          ],
+          [
+            3037,
+            3175
+          ],
+          [
+            3177,
+            3676
+          ],
+          [
+            3678,
+            3938
+          ],
+          [
+            3940,
+            4256
+          ],
+          [
+            4258,
+            4796
+          ],
+          [
+            4798,
+            5230
+          ],
+          [
+            5232,
+            5859
+          ],
+          [
+            7008,
+            7310
+          ],
+          [
+            7621,
+            8166
+          ],
+          [
+            9855,
+            9918
+          ],
+          [
+            9920,
+            10183
+          ],
+          [
+            10185,
+            10321
+          ],
+          [
+            10323,
+            10473
+          ],
+          [
+            10892,
+            11225
+          ],
+          [
+            11633,
+            11909
+          ],
+          [
+            12160,
+            12177
+          ],
+          [
+            12179,
+            12728
+          ],
+          [
+            12730,
+            12856
+          ],
+          [
+            12858,
+            13105
+          ],
+          [
+            13107,
+            13176
+          ],
+          [
+            13188,
+            13312
+          ]
+        ],
+        "attempts": [
+          {
+            "batch_id": "B001",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B001",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "2ecc0c6c6dc9c3a4a8693e1bfc05bbd2d370540c085c183b5dff760f1fba2fcd",
+            "valid": true
+          },
+          {
+            "batch_id": "B002",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B002",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "8d8688e4a5c7e99879dac0b9b0d37e48c62212ae42d2ea27f75ae7cb481c19be",
+            "valid": true
+          },
+          {
+            "batch_id": "B003",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B003",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "2f444552d9db9b4e744a27537da4e49e44a9904194b2e2d305bd4c5e44705b7f",
+            "valid": true
+          }
+        ],
+        "split_events": 0,
+        "split_children": 0
+      },
+      "local_seconds": 2.765,
+      "comparison": {
+        "per_need_source_refs_spans_attribution_reason_rq_equal": true,
+        "negative_union_equal": true,
+        "revision_note": "Historical decision revisions and new extraction revisions are retained separately; they belong to separate runs."
+      }
+    },
+    {
+      "query_case_id": "016438.txt",
+      "data_tag": "HISTORICAL_REPLAY",
+      "source_sha256": "a2cd0333033142674b4a51a69fc21259aa62488fd741ba51b117b77659880f45",
+      "baseline": {
+        "total_requests": 3,
+        "input_tokens": 6015,
+        "output_tokens": 739,
+        "accepted_needs_count": 6,
+        "final_state": "COMPLETE",
+        "blocked_reason": null,
+        "actual_split_events": 0,
+        "split_children_created": 0,
+        "repair_requests": 0,
+        "continuation_requests": 0,
+        "unknown_requests": 0
+      },
+      "baseline_needs": [
+        {
+          "spans": [
+            [
+              7872,
+              7978
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "masked_authority",
+          "retrieval_query": "Justice Tremblay-Lamer found at para 11 in FRAGMENT_SUPPRESSED",
+          "revision": null,
+          "refs": [
+            "S022"
+          ]
+        },
+        {
+          "spans": [
+            [
+              8163,
+              8229
+            ]
+          ],
+          "attribution": "lower_tribunal",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Board decision finding no compelling reasons due to lack of evidence of persecution so 'atrocious and appalling' regarding claimant's psychological condition",
+          "revision": null,
+          "refs": [
+            "S024"
+          ]
+        },
+        {
+          "spans": [
+            [
+              9269,
+              9432
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "compelling reasons considerations only apply once there is a finding of Convention refugee or person in need of protection",
+          "revision": null,
+          "refs": [
+            "S029"
+          ]
+        },
+        {
+          "spans": [
+            [
+              9752,
+              9971
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "masked_authority",
+          "retrieval_query": "decision stating Board properly applied FRAGMENT_SUPPRESSED or should have followed FRAGMENT_SUPPRESSED as suggested by Applicant in asylum case involving lack of subjective fear",
+          "revision": null,
+          "refs": [
+            "S035"
+          ]
+        },
+        {
+          "spans": [
+            [
+              13826,
+              13956
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice Muldoon Board's decision is not reasonable",
+          "revision": null,
+          "refs": [
+            "S066"
+          ]
+        },
+        {
+          "spans": [
+            [
+              15169,
+              15319
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice Muldoon decision regarding the legal issue where the current court reached the same conclusion, leading to the decision not to certify the first question.",
+          "revision": null,
+          "refs": [
+            "S078"
+          ]
+        }
+      ],
+      "historical_input": {
+        "path": "E:\\Git\\coliee-case-retrieval\\cache\\cm4-runs\\selected10-evidencefix-20261213\\cases\\0003-016438\\RESULT.json",
+        "sha256": "5594722745b1b4dd33ffcc8376b09f7dd6e69daa7cfe3a4edd1b792beaa58024"
+      },
+      "historical_needs": [
+        {
+          "source_need_ref": "gate-e5f866509efe061f76b0d408",
+          "stable_source_id": "source-span-bdf2d8212eeb3b6bc8705b57",
+          "span_bytes": [
+            7872,
+            7978
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "masked_authority",
+          "retrieval_query": "Justice Tremblay-Lamer found at para 11 in FRAGMENT_SUPPRESSED"
+        },
+        {
+          "source_need_ref": "gate-9592e1c765a48b2e969b2f21",
+          "stable_source_id": "source-span-76878f4ca2c435b52501dd95",
+          "span_bytes": [
+            8163,
+            8229
+          ],
+          "decision_revision": 1,
+          "attribution": "lower_tribunal",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Board decision finding no compelling reasons due to lack of evidence of persecution so 'atrocious and appalling' regarding claimant's psychological condition"
+        },
+        {
+          "source_need_ref": "gate-d3bb1fef431cbdc23074490a",
+          "stable_source_id": "source-span-1d70fd09a68798c3d9f1b694",
+          "span_bytes": [
+            9269,
+            9432
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "compelling reasons considerations only apply once there is a finding of Convention refugee or person in need of protection"
+        },
+        {
+          "source_need_ref": "gate-3b0d9951f0d17759b64f8d77",
+          "stable_source_id": "source-span-bc32fae4dc237cfae4da2263",
+          "span_bytes": [
+            9752,
+            9971
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "masked_authority",
+          "retrieval_query": "decision stating Board properly applied FRAGMENT_SUPPRESSED or should have followed FRAGMENT_SUPPRESSED as suggested by Applicant in asylum case involving lack of subjective fear"
+        },
+        {
+          "source_need_ref": "gate-b96464ba29b843eba726bdd9",
+          "stable_source_id": "source-span-e67ab8c7a6515afcf9563e0b",
+          "span_bytes": [
+            13826,
+            13956
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice Muldoon Board's decision is not reasonable"
+        },
+        {
+          "source_need_ref": "gate-4f9d7351a10c070903684480",
+          "stable_source_id": "source-span-362d4b4fb8e743c141e88341",
+          "span_bytes": [
+            15169,
+            15319
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice Muldoon decision regarding the legal issue where the current court reached the same conclusion, leading to the decision not to certify the first question."
+        }
+      ],
+      "historical_negative_union": [
+        [
+          4599,
+          5169
+        ],
+        [
+          5182,
+          5597
+        ],
+        [
+          5610,
+          5894
+        ],
+        [
+          5907,
+          6440
+        ],
+        [
+          6474,
+          6963
+        ],
+        [
+          6995,
+          7828
+        ],
+        [
+          7990,
+          8098
+        ],
+        [
+          8229,
+          8490
+        ],
+        [
+          8503,
+          9256
+        ],
+        [
+          9432,
+          9651
+        ],
+        [
+          9664,
+          9752
+        ],
+        [
+          9971,
+          9994
+        ],
+        [
+          10007,
+          11104
+        ],
+        [
+          11117,
+          12110
+        ],
+        [
+          12123,
+          13105
+        ],
+        [
+          13118,
+          13452
+        ],
+        [
+          13465,
+          13813
+        ],
+        [
+          13966,
+          14199
+        ],
+        [
+          14212,
+          14669
+        ],
+        [
+          14682,
+          14832
+        ],
+        [
+          14845,
+          15156
+        ],
+        [
+          15319,
+          15444
+        ],
+        [
+          15457,
+          15509
+        ],
+        [
+          15540,
+          15813
+        ]
+      ],
+      "runtime": {
+        "requests": [
+          {
+            "request_id": "96f0bf4ef6f1414d29d945c46630104e3fa75b14c3046b52c35bdbbb82841cf8",
+            "batch_id": "B001",
+            "input_tokens": 2427,
+            "output_tokens": 250,
+            "finish_reason": "stop"
+          },
+          {
+            "request_id": "b6c3d5ab38827fda5fa1d713003f255458006cb3ad71c334dc05d53e50bf2ed4",
+            "batch_id": "B002",
+            "input_tokens": 2463,
+            "output_tokens": 293,
+            "finish_reason": "stop"
+          },
+          {
+            "request_id": "17b126804665b6846ccd4edf889253b52f1bdacf769da6069c21228cc01c0363",
+            "batch_id": "B003",
+            "input_tokens": 1724,
+            "output_tokens": 196,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "requests": 3,
+          "retries": 0,
+          "actions": 3,
+          "tool_calls": 0,
+          "observed_transport_elapsed_ms": 0,
+          "reported_provider_latency_ms": 0.0,
+          "observed_tool_elapsed_ms": 0,
+          "unknown_transport_elapsed_requests": 3,
+          "unknown_provider_latency_requests": 0,
+          "unknown_tool_elapsed_calls": 0,
+          "admitted_input_tokens": 6614,
+          "reported_input_tokens": 6614,
+          "reported_output_tokens": 739,
+          "unknown_input_token_requests": 0,
+          "unknown_output_token_requests": 0,
+          "charged_input_tokens": 6614,
+          "charged_output_tokens": 739,
+          "unknown_receipts": 0,
+          "repeated_source_refs": 0
+        },
+        "phase": "retrieval",
+        "status": "complete",
+        "blocked_reason": null,
+        "stop": null,
+        "readiness": {
+          "version": "cm4-survey-integrity-v1",
+          "ready": true,
+          "source_hash": "a2cd0333033142674b4a51a69fc21259aa62488fd741ba51b117b77659880f45",
+          "total_bytes": 10765,
+          "assessed_bytes": 10765,
+          "unassessed_bytes": 0,
+          "domain_spans": [
+            [
+              4599,
+              5169
+            ],
+            [
+              5182,
+              5597
+            ],
+            [
+              5610,
+              5894
+            ],
+            [
+              5907,
+              6440
+            ],
+            [
+              6474,
+              6963
+            ],
+            [
+              6995,
+              7828
+            ],
+            [
+              7872,
+              7978
+            ],
+            [
+              7990,
+              8098
+            ],
+            [
+              8163,
+              8490
+            ],
+            [
+              8503,
+              9256
+            ],
+            [
+              9269,
+              9651
+            ],
+            [
+              9664,
+              9994
+            ],
+            [
+              10007,
+              11104
+            ],
+            [
+              11117,
+              12110
+            ],
+            [
+              12123,
+              13105
+            ],
+            [
+              13118,
+              13452
+            ],
+            [
+              13465,
+              13813
+            ],
+            [
+              13826,
+              13956
+            ],
+            [
+              13966,
+              14199
+            ],
+            [
+              14212,
+              14669
+            ],
+            [
+              14682,
+              14832
+            ],
+            [
+              14845,
+              15156
+            ],
+            [
+              15169,
+              15444
+            ],
+            [
+              15457,
+              15509
+            ],
+            [
+              15540,
+              15813
+            ]
+          ],
+          "assessed_spans": [
+            [
+              4599,
+              5169
+            ],
+            [
+              5182,
+              5597
+            ],
+            [
+              5610,
+              5894
+            ],
+            [
+              5907,
+              6440
+            ],
+            [
+              6474,
+              6963
+            ],
+            [
+              6995,
+              7828
+            ],
+            [
+              7872,
+              7978
+            ],
+            [
+              7990,
+              8098
+            ],
+            [
+              8163,
+              8490
+            ],
+            [
+              8503,
+              9256
+            ],
+            [
+              9269,
+              9651
+            ],
+            [
+              9664,
+              9994
+            ],
+            [
+              10007,
+              11104
+            ],
+            [
+              11117,
+              12110
+            ],
+            [
+              12123,
+              13105
+            ],
+            [
+              13118,
+              13452
+            ],
+            [
+              13465,
+              13813
+            ],
+            [
+              13826,
+              13956
+            ],
+            [
+              13966,
+              14199
+            ],
+            [
+              14212,
+              14669
+            ],
+            [
+              14682,
+              14832
+            ],
+            [
+              14845,
+              15156
+            ],
+            [
+              15169,
+              15444
+            ],
+            [
+              15457,
+              15509
+            ],
+            [
+              15540,
+              15813
+            ]
+          ],
+          "unassessed_spans": [],
+          "unavailable_context_spans": [],
+          "pending_spans": [],
+          "blockers": {
+            "unassessed_spans": [],
+            "unresolved_context": [],
+            "drafts": [],
+            "deferred_source": []
+          }
+        },
+        "needs": [
+          {
+            "spans": [
+              [
+                7872,
+                7978
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "masked_authority",
+            "retrieval_query": "Justice Tremblay-Lamer found at para 11 in FRAGMENT_SUPPRESSED",
+            "revision": 1,
+            "refs": [
+              "S022"
+            ]
+          },
+          {
+            "spans": [
+              [
+                8163,
+                8229
+              ]
+            ],
+            "attribution": "lower_tribunal",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Board decision finding no compelling reasons due to lack of evidence of persecution so 'atrocious and appalling' regarding claimant's psychological condition",
+            "revision": 1,
+            "refs": [
+              "S024"
+            ]
+          },
+          {
+            "spans": [
+              [
+                9269,
+                9432
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "compelling reasons considerations only apply once there is a finding of Convention refugee or person in need of protection",
+            "revision": 2,
+            "refs": [
+              "S029"
+            ]
+          },
+          {
+            "spans": [
+              [
+                9752,
+                9971
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "masked_authority",
+            "retrieval_query": "decision stating Board properly applied FRAGMENT_SUPPRESSED or should have followed FRAGMENT_SUPPRESSED as suggested by Applicant in asylum case involving lack of subjective fear",
+            "revision": 2,
+            "refs": [
+              "S035"
+            ]
+          },
+          {
+            "spans": [
+              [
+                13826,
+                13956
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Justice Muldoon Board's decision is not reasonable",
+            "revision": 3,
+            "refs": [
+              "S066"
+            ]
+          },
+          {
+            "spans": [
+              [
+                15169,
+                15319
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Justice Muldoon decision regarding the legal issue where the current court reached the same conclusion, leading to the decision not to certify the first question.",
+            "revision": 3,
+            "refs": [
+              "S078"
+            ]
+          }
+        ],
+        "negative_union": [
+          [
+            4599,
+            5169
+          ],
+          [
+            5182,
+            5597
+          ],
+          [
+            5610,
+            5894
+          ],
+          [
+            5907,
+            6440
+          ],
+          [
+            6474,
+            6963
+          ],
+          [
+            6995,
+            7828
+          ],
+          [
+            7990,
+            8098
+          ],
+          [
+            8229,
+            8490
+          ],
+          [
+            8503,
+            9256
+          ],
+          [
+            9432,
+            9651
+          ],
+          [
+            9664,
+            9752
+          ],
+          [
+            9971,
+            9994
+          ],
+          [
+            10007,
+            11104
+          ],
+          [
+            11117,
+            12110
+          ],
+          [
+            12123,
+            13105
+          ],
+          [
+            13118,
+            13452
+          ],
+          [
+            13465,
+            13813
+          ],
+          [
+            13966,
+            14199
+          ],
+          [
+            14212,
+            14669
+          ],
+          [
+            14682,
+            14832
+          ],
+          [
+            14845,
+            15156
+          ],
+          [
+            15319,
+            15444
+          ],
+          [
+            15457,
+            15509
+          ],
+          [
+            15540,
+            15813
+          ]
+        ],
+        "attempts": [
+          {
+            "batch_id": "B001",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B001",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "96f0bf4ef6f1414d29d945c46630104e3fa75b14c3046b52c35bdbbb82841cf8",
+            "valid": true
+          },
+          {
+            "batch_id": "B002",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B002",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "b6c3d5ab38827fda5fa1d713003f255458006cb3ad71c334dc05d53e50bf2ed4",
+            "valid": true
+          },
+          {
+            "batch_id": "B003",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B003",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "17b126804665b6846ccd4edf889253b52f1bdacf769da6069c21228cc01c0363",
+            "valid": true
+          }
+        ],
+        "split_events": 0,
+        "split_children": 0
+      },
+      "local_seconds": 2.38,
+      "comparison": {
+        "per_need_source_refs_spans_attribution_reason_rq_equal": true,
+        "negative_union_equal": true,
+        "revision_note": "Historical decision revisions and new extraction revisions are retained separately; they belong to separate runs."
+      }
+    },
+    {
+      "query_case_id": "038947.txt",
+      "data_tag": "HISTORICAL_REPLAY",
+      "source_sha256": "74022ac067f96b6275867f7e2ae6b37491fbd301d69ab119ffc85a813de195fe",
+      "baseline": {
+        "total_requests": 3,
+        "input_tokens": 7135,
+        "output_tokens": 1240,
+        "accepted_needs_count": 15,
+        "final_state": "COMPLETE",
+        "blocked_reason": null,
+        "actual_split_events": 0,
+        "split_children_created": 0,
+        "repair_requests": 0,
+        "continuation_requests": 0,
+        "unknown_requests": 0
+      },
+      "baseline_needs": [
+        {
+          "spans": [
+            [
+              8635,
+              8832
+            ]
+          ],
+          "attribution": "party",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court interpretation of 'clerical error' in s. 8 of the Patent Act regarding erroneous charge or transcribing error",
+          "revision": null,
+          "refs": [
+            "S034"
+          ]
+        },
+        {
+          "spans": [
+            [
+              9041,
+              9281
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court decision emphasizing that the clerical origin of an error is important in the context of a lapsed patent and clerical error in Patent Office records",
+          "revision": null,
+          "refs": [
+            "S036"
+          ]
+        },
+        {
+          "spans": [
+            [
+              11137,
+              11318
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "Justice Mahoney interpretation of section 8 Patent Act 1970 p. 73 maintenance fee reinstatement clerical error",
+          "revision": null,
+          "refs": [
+            "S047"
+          ]
+        },
+        {
+          "spans": [
+            [
+              11644,
+              11861
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "legal_proposition",
+          "retrieval_query": "Whether the applicant's inadvertent failure to submit the prescribed maintenance fee within the prescribed time frame was due to its or its agent's clerical error or otherwise is immaterial to the application of s. 8.",
+          "revision": null,
+          "refs": [
+            "S051"
+          ]
+        },
+        {
+          "spans": [
+            [
+              11874,
+              11950
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "masked_authority",
+          "retrieval_query": "Patent Act s. 8 clerical error instrument of record international patent application designated state Canada",
+          "revision": null,
+          "refs": [
+            "S052"
+          ]
+        },
+        {
+          "spans": [
+            [
+              11950,
+              12074
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "masked_authority",
+          "retrieval_query": "Patent Act s. 8 instrument of record erroneous international application not claiming Canada as designated state",
+          "revision": null,
+          "refs": [
+            "S053"
+          ]
+        },
+        {
+          "spans": [
+            [
+              12074,
+              12277
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "masked_authority",
+          "retrieval_query": "Patent Act s. 8 clerical error instrument of record erroneous international application not claiming Canada designated state",
+          "revision": null,
+          "refs": [
+            "S054"
+          ]
+        },
+        {
+          "spans": [
+            [
+              12627,
+              12900
+            ]
+          ],
+          "attribution": "party",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court of Appeal decision inherent jurisdiction to correct error resulting from genuine mistake patentee agent revive lapsed patent Commissioner refused",
+          "revision": null,
+          "refs": [
+            "S057"
+          ]
+        },
+        {
+          "spans": [
+            [
+              12900,
+              13066
+            ]
+          ],
+          "attribution": "party",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court of Appeal decision regarding inherent jurisdiction to correct error resulting from genuine mistake by patentee or agent in reviving lapsed patent",
+          "revision": null,
+          "refs": [
+            "S058"
+          ]
+        },
+        {
+          "spans": [
+            [
+              15454,
+              15778
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Commissioner does not have authority pursuant to the Act or Rules to extend deadline for payment of fees or offer relief against consequences of underpaying maintenance fee",
+          "revision": null,
+          "refs": [
+            "S065"
+          ]
+        },
+        {
+          "spans": [
+            [
+              16152,
+              16269
+            ]
+          ],
+          "attribution": "party",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court of Appeal decision holding Registrar of Trademarks lacks inherent power to grant relief not found in express statutory language or necessary implication",
+          "revision": null,
+          "refs": [
+            "S068"
+          ]
+        },
+        {
+          "spans": [
+            [
+              16269,
+              16517
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court of Appeal decision holding that the Registrar of Trademarks does not have an inherent power to grant relief when such authority cannot be found through express statutory language or by necessary implication from the provisions of the statute",
+          "revision": null,
+          "refs": [
+            "S069"
+          ]
+        },
+        {
+          "spans": [
+            [
+              16875,
+              16959
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Parke-Davis decision regarding the effect of dedicating a patent to the public and whether such dedication occurred, distinct from Commissioner's jurisdiction",
+          "revision": null,
+          "refs": [
+            "S072"
+          ]
+        },
+        {
+          "spans": [
+            [
+              16959,
+              17178
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Parke-Davis holding that a common law principle not contradicting the Patent Act may affect patent law despite the Act's silence, applied to Commissioner's jurisdiction over maintenance fees",
+          "revision": null,
+          "refs": [
+            "S073"
+          ]
+        },
+        {
+          "spans": [
+            [
+              17178,
+              17414
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Parke-Davis patent dedication to public common law principle Act silence effect on law of patents",
+          "revision": null,
+          "refs": [
+            "S074"
+          ]
+        }
+      ],
+      "historical_input": {
+        "path": "E:\\Git\\coliee-case-retrieval\\cache\\cm4-runs\\continue-c74bfd5566f396690c56a784\\cases\\0004-038947\\RESULT.json",
+        "sha256": "3e39b15ceee1338879c3de453f4d6d77b75611c6f00b6b9a8714dcfbc290d2e5"
+      },
+      "historical_needs": [
+        {
+          "source_need_ref": "gate-5a47ba034478f11a1f719a81",
+          "stable_source_id": "source-span-5be2e699a6c14a1cd18c651c",
+          "span_bytes": [
+            8635,
+            8832
+          ],
+          "decision_revision": 1,
+          "attribution": "party",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court interpretation of 'clerical error' in s. 8 of the Patent Act regarding erroneous charge or transcribing error"
+        },
+        {
+          "source_need_ref": "gate-5ad3f88855e8471d72f6ba33",
+          "stable_source_id": "source-span-669f00519cc91e8c2b2504c8",
+          "span_bytes": [
+            9041,
+            9281
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court decision emphasizing that the clerical origin of an error is important in the context of a lapsed patent and clerical error in Patent Office records"
+        },
+        {
+          "source_need_ref": "gate-b2bc9a9d7a2ac291ced930de",
+          "stable_source_id": "source-span-536946f847d9acccbe5b2fd6",
+          "span_bytes": [
+            11137,
+            11318
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "Justice Mahoney interpretation of section 8 Patent Act 1970 p. 73 maintenance fee reinstatement clerical error"
+        },
+        {
+          "source_need_ref": "gate-d24cf3732c62c825c1427770",
+          "stable_source_id": "source-span-d0a538f4950c23441660a078",
+          "span_bytes": [
+            11644,
+            11861
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "legal_proposition",
+          "retrieval_query": "Whether the applicant's inadvertent failure to submit the prescribed maintenance fee within the prescribed time frame was due to its or its agent's clerical error or otherwise is immaterial to the application of s. 8."
+        },
+        {
+          "source_need_ref": "gate-9e1abfd0cb141bd48e29a15a",
+          "stable_source_id": "source-span-08a4854679172cb45db965e7",
+          "span_bytes": [
+            11874,
+            11950
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "masked_authority",
+          "retrieval_query": "Patent Act s. 8 clerical error instrument of record international patent application designated state Canada"
+        },
+        {
+          "source_need_ref": "gate-6f7a29bf01659f5d2ede532b",
+          "stable_source_id": "source-span-16e95e721e2ab33e033b702b",
+          "span_bytes": [
+            11950,
+            12074
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "masked_authority",
+          "retrieval_query": "Patent Act s. 8 instrument of record erroneous international application not claiming Canada as designated state"
+        },
+        {
+          "source_need_ref": "gate-507d8fb5e5659ad9ea9a4b1c",
+          "stable_source_id": "source-span-4d2adf6602fd4ef8d9f714ce",
+          "span_bytes": [
+            12074,
+            12277
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "masked_authority",
+          "retrieval_query": "Patent Act s. 8 clerical error instrument of record erroneous international application not claiming Canada designated state"
+        },
+        {
+          "source_need_ref": "gate-0ef4cb15c59b218173f1fb8b",
+          "stable_source_id": "source-span-0b828d6b86ebe97cabf996b5",
+          "span_bytes": [
+            12627,
+            12900
+          ],
+          "decision_revision": 1,
+          "attribution": "party",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court of Appeal decision inherent jurisdiction to correct error resulting from genuine mistake patentee agent revive lapsed patent Commissioner refused"
+        },
+        {
+          "source_need_ref": "gate-4cf935d7b206995f7a9701d4",
+          "stable_source_id": "source-span-8b39429fa2ebaae23749caa0",
+          "span_bytes": [
+            12900,
+            13066
+          ],
+          "decision_revision": 1,
+          "attribution": "party",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court of Appeal decision regarding inherent jurisdiction to correct error resulting from genuine mistake by patentee or agent in reviving lapsed patent"
+        },
+        {
+          "source_need_ref": "gate-3963ba45c7fbea2dec44ed22",
+          "stable_source_id": "source-span-51b50e11caf78cec375fa32e",
+          "span_bytes": [
+            15454,
+            15778
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Commissioner does not have authority pursuant to the Act or Rules to extend deadline for payment of fees or offer relief against consequences of underpaying maintenance fee"
+        },
+        {
+          "source_need_ref": "gate-186e47bccb15aafe9c8c6a96",
+          "stable_source_id": "source-span-c8b77a5c2dde274275e25b50",
+          "span_bytes": [
+            16152,
+            16269
+          ],
+          "decision_revision": 1,
+          "attribution": "party",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court of Appeal decision holding Registrar of Trademarks lacks inherent power to grant relief not found in express statutory language or necessary implication"
+        },
+        {
+          "source_need_ref": "gate-c8d7d591e4f5936039f2921c",
+          "stable_source_id": "source-span-e91da7d4a5180bdcb3f56bb3",
+          "span_bytes": [
+            16269,
+            16517
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court of Appeal decision holding that the Registrar of Trademarks does not have an inherent power to grant relief when such authority cannot be found through express statutory language or by necessary implication from the provisions of the statute"
+        },
+        {
+          "source_need_ref": "gate-a54323d884ff57d0a0c56f21",
+          "stable_source_id": "source-span-f95950b05e9f7466fd3af455",
+          "span_bytes": [
+            16875,
+            16959
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Parke-Davis decision regarding the effect of dedicating a patent to the public and whether such dedication occurred, distinct from Commissioner's jurisdiction"
+        },
+        {
+          "source_need_ref": "gate-046a0d3097933d52a82d4ce9",
+          "stable_source_id": "source-span-13c030b8d99a84c3a04f43d5",
+          "span_bytes": [
+            16959,
+            17178
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Parke-Davis holding that a common law principle not contradicting the Patent Act may affect patent law despite the Act's silence, applied to Commissioner's jurisdiction over maintenance fees"
+        },
+        {
+          "source_need_ref": "gate-c719344fbcaa92166bd3e581",
+          "stable_source_id": "source-span-a8f55a3c24bf48266d55b32d",
+          "span_bytes": [
+            17178,
+            17414
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Parke-Davis patent dedication to public common law principle Act silence effect on law of patents"
+        }
+      ],
+      "historical_negative_union": [
+        [
+          3573,
+          4137
+        ],
+        [
+          4173,
+          4475
+        ],
+        [
+          4488,
+          4785
+        ],
+        [
+          4798,
+          5453
+        ],
+        [
+          5466,
+          6174
+        ],
+        [
+          6187,
+          6913
+        ],
+        [
+          6926,
+          7519
+        ],
+        [
+          7551,
+          8019
+        ],
+        [
+          8032,
+          8635
+        ],
+        [
+          8844,
+          9041
+        ],
+        [
+          9294,
+          9957
+        ],
+        [
+          9970,
+          11021
+        ],
+        [
+          11034,
+          11137
+        ],
+        [
+          11328,
+          11644
+        ],
+        [
+          12277,
+          12614
+        ],
+        [
+          13079,
+          13477
+        ],
+        [
+          13490,
+          15441
+        ],
+        [
+          15778,
+          16139
+        ],
+        [
+          16517,
+          16862
+        ],
+        [
+          17414,
+          17799
+        ],
+        [
+          17812,
+          18563
+        ],
+        [
+          18576,
+          18877
+        ],
+        [
+          18890,
+          19015
+        ],
+        [
+          19046,
+          19486
+        ]
+      ],
+      "runtime": {
+        "requests": [
+          {
+            "request_id": "aff2adc9c36e525a6f150d0f4b6deb92bd995ca7cc6c8c6b450997765ed7fbb3",
+            "batch_id": "B001",
+            "input_tokens": 2453,
+            "output_tokens": 167,
+            "finish_reason": "stop"
+          },
+          {
+            "request_id": "8307c21c24bbeaa1c70c27ad6ad9eeda2b74368529d397e486ecf8a68214dd33",
+            "batch_id": "B002",
+            "input_tokens": 3271,
+            "output_tokens": 689,
+            "finish_reason": "stop"
+          },
+          {
+            "request_id": "b0f1e9a84c8056c8c3bd1b854b3d0c1ef78345a83f80c7f8c0640c1df9df87ed",
+            "batch_id": "B003",
+            "input_tokens": 2051,
+            "output_tokens": 384,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "requests": 3,
+          "retries": 0,
+          "actions": 3,
+          "tool_calls": 0,
+          "observed_transport_elapsed_ms": 0,
+          "reported_provider_latency_ms": 0.0,
+          "observed_tool_elapsed_ms": 0,
+          "unknown_transport_elapsed_requests": 3,
+          "unknown_provider_latency_requests": 0,
+          "unknown_tool_elapsed_calls": 0,
+          "admitted_input_tokens": 7775,
+          "reported_input_tokens": 7775,
+          "reported_output_tokens": 1240,
+          "unknown_input_token_requests": 0,
+          "unknown_output_token_requests": 0,
+          "charged_input_tokens": 7775,
+          "charged_output_tokens": 1240,
+          "unknown_receipts": 0,
+          "repeated_source_refs": 0
+        },
+        "phase": "retrieval",
+        "status": "complete",
+        "blocked_reason": null,
+        "stop": null,
+        "readiness": {
+          "version": "cm4-survey-integrity-v1",
+          "ready": true,
+          "source_hash": "74022ac067f96b6275867f7e2ae6b37491fbd301d69ab119ffc85a813de195fe",
+          "total_bytes": 15545,
+          "assessed_bytes": 15545,
+          "unassessed_bytes": 0,
+          "domain_spans": [
+            [
+              3573,
+              4137
+            ],
+            [
+              4173,
+              4475
+            ],
+            [
+              4488,
+              4785
+            ],
+            [
+              4798,
+              5453
+            ],
+            [
+              5466,
+              6174
+            ],
+            [
+              6187,
+              6913
+            ],
+            [
+              6926,
+              7519
+            ],
+            [
+              7551,
+              8019
+            ],
+            [
+              8032,
+              8832
+            ],
+            [
+              8844,
+              9281
+            ],
+            [
+              9294,
+              9957
+            ],
+            [
+              9970,
+              11021
+            ],
+            [
+              11034,
+              11318
+            ],
+            [
+              11328,
+              11861
+            ],
+            [
+              11874,
+              12614
+            ],
+            [
+              12627,
+              13066
+            ],
+            [
+              13079,
+              13477
+            ],
+            [
+              13490,
+              15441
+            ],
+            [
+              15454,
+              16139
+            ],
+            [
+              16152,
+              16862
+            ],
+            [
+              16875,
+              17799
+            ],
+            [
+              17812,
+              18563
+            ],
+            [
+              18576,
+              18877
+            ],
+            [
+              18890,
+              19015
+            ],
+            [
+              19046,
+              19486
+            ]
+          ],
+          "assessed_spans": [
+            [
+              3573,
+              4137
+            ],
+            [
+              4173,
+              4475
+            ],
+            [
+              4488,
+              4785
+            ],
+            [
+              4798,
+              5453
+            ],
+            [
+              5466,
+              6174
+            ],
+            [
+              6187,
+              6913
+            ],
+            [
+              6926,
+              7519
+            ],
+            [
+              7551,
+              8019
+            ],
+            [
+              8032,
+              8832
+            ],
+            [
+              8844,
+              9281
+            ],
+            [
+              9294,
+              9957
+            ],
+            [
+              9970,
+              11021
+            ],
+            [
+              11034,
+              11318
+            ],
+            [
+              11328,
+              11861
+            ],
+            [
+              11874,
+              12614
+            ],
+            [
+              12627,
+              13066
+            ],
+            [
+              13079,
+              13477
+            ],
+            [
+              13490,
+              15441
+            ],
+            [
+              15454,
+              16139
+            ],
+            [
+              16152,
+              16862
+            ],
+            [
+              16875,
+              17799
+            ],
+            [
+              17812,
+              18563
+            ],
+            [
+              18576,
+              18877
+            ],
+            [
+              18890,
+              19015
+            ],
+            [
+              19046,
+              19486
+            ]
+          ],
+          "unassessed_spans": [],
+          "unavailable_context_spans": [],
+          "pending_spans": [],
+          "blockers": {
+            "unassessed_spans": [],
+            "unresolved_context": [],
+            "drafts": [],
+            "deferred_source": []
+          }
+        },
+        "needs": [
+          {
+            "spans": [
+              [
+                8635,
+                8832
+              ]
+            ],
+            "attribution": "party",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Federal Court interpretation of 'clerical error' in s. 8 of the Patent Act regarding erroneous charge or transcribing error",
+            "revision": 2,
+            "refs": [
+              "S034"
+            ]
+          },
+          {
+            "spans": [
+              [
+                9041,
+                9281
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Federal Court decision emphasizing that the clerical origin of an error is important in the context of a lapsed patent and clerical error in Patent Office records",
+            "revision": 2,
+            "refs": [
+              "S036"
+            ]
+          },
+          {
+            "spans": [
+              [
+                11137,
+                11318
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "quoted_authority",
+            "retrieval_query": "Justice Mahoney interpretation of section 8 Patent Act 1970 p. 73 maintenance fee reinstatement clerical error",
+            "revision": 2,
+            "refs": [
+              "S047"
+            ]
+          },
+          {
+            "spans": [
+              [
+                11644,
+                11861
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "legal_proposition",
+            "retrieval_query": "Whether the applicant's inadvertent failure to submit the prescribed maintenance fee within the prescribed time frame was due to its or its agent's clerical error or otherwise is immaterial to the application of s. 8.",
+            "revision": 2,
+            "refs": [
+              "S051"
+            ]
+          },
+          {
+            "spans": [
+              [
+                11874,
+                11950
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "masked_authority",
+            "retrieval_query": "Patent Act s. 8 clerical error instrument of record international patent application designated state Canada",
+            "revision": 2,
+            "refs": [
+              "S052"
+            ]
+          },
+          {
+            "spans": [
+              [
+                11950,
+                12074
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "masked_authority",
+            "retrieval_query": "Patent Act s. 8 instrument of record erroneous international application not claiming Canada as designated state",
+            "revision": 2,
+            "refs": [
+              "S053"
+            ]
+          },
+          {
+            "spans": [
+              [
+                12074,
+                12277
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "masked_authority",
+            "retrieval_query": "Patent Act s. 8 clerical error instrument of record erroneous international application not claiming Canada designated state",
+            "revision": 2,
+            "refs": [
+              "S054"
+            ]
+          },
+          {
+            "spans": [
+              [
+                12627,
+                12900
+              ]
+            ],
+            "attribution": "party",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Federal Court of Appeal decision inherent jurisdiction to correct error resulting from genuine mistake patentee agent revive lapsed patent Commissioner refused",
+            "revision": 2,
+            "refs": [
+              "S057"
+            ]
+          },
+          {
+            "spans": [
+              [
+                12900,
+                13066
+              ]
+            ],
+            "attribution": "party",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Federal Court of Appeal decision regarding inherent jurisdiction to correct error resulting from genuine mistake by patentee or agent in reviving lapsed patent",
+            "revision": 2,
+            "refs": [
+              "S058"
+            ]
+          },
+          {
+            "spans": [
+              [
+                15454,
+                15778
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Commissioner does not have authority pursuant to the Act or Rules to extend deadline for payment of fees or offer relief against consequences of underpaying maintenance fee",
+            "revision": 2,
+            "refs": [
+              "S065"
+            ]
+          },
+          {
+            "spans": [
+              [
+                16152,
+                16269
+              ]
+            ],
+            "attribution": "party",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Federal Court of Appeal decision holding Registrar of Trademarks lacks inherent power to grant relief not found in express statutory language or necessary implication",
+            "revision": 3,
+            "refs": [
+              "S068"
+            ]
+          },
+          {
+            "spans": [
+              [
+                16269,
+                16517
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Federal Court of Appeal decision holding that the Registrar of Trademarks does not have an inherent power to grant relief when such authority cannot be found through express statutory language or by necessary implication from the provisions of the statute",
+            "revision": 3,
+            "refs": [
+              "S069"
+            ]
+          },
+          {
+            "spans": [
+              [
+                16875,
+                16959
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Parke-Davis decision regarding the effect of dedicating a patent to the public and whether such dedication occurred, distinct from Commissioner's jurisdiction",
+            "revision": 3,
+            "refs": [
+              "S072"
+            ]
+          },
+          {
+            "spans": [
+              [
+                16959,
+                17178
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Parke-Davis holding that a common law principle not contradicting the Patent Act may affect patent law despite the Act's silence, applied to Commissioner's jurisdiction over maintenance fees",
+            "revision": 3,
+            "refs": [
+              "S073"
+            ]
+          },
+          {
+            "spans": [
+              [
+                17178,
+                17414
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Parke-Davis patent dedication to public common law principle Act silence effect on law of patents",
+            "revision": 3,
+            "refs": [
+              "S074"
+            ]
+          }
+        ],
+        "negative_union": [
+          [
+            3573,
+            4137
+          ],
+          [
+            4173,
+            4475
+          ],
+          [
+            4488,
+            4785
+          ],
+          [
+            4798,
+            5453
+          ],
+          [
+            5466,
+            6174
+          ],
+          [
+            6187,
+            6913
+          ],
+          [
+            6926,
+            7519
+          ],
+          [
+            7551,
+            8019
+          ],
+          [
+            8032,
+            8635
+          ],
+          [
+            8844,
+            9041
+          ],
+          [
+            9294,
+            9957
+          ],
+          [
+            9970,
+            11021
+          ],
+          [
+            11034,
+            11137
+          ],
+          [
+            11328,
+            11644
+          ],
+          [
+            12277,
+            12614
+          ],
+          [
+            13079,
+            13477
+          ],
+          [
+            13490,
+            15441
+          ],
+          [
+            15778,
+            16139
+          ],
+          [
+            16517,
+            16862
+          ],
+          [
+            17414,
+            17799
+          ],
+          [
+            17812,
+            18563
+          ],
+          [
+            18576,
+            18877
+          ],
+          [
+            18890,
+            19015
+          ],
+          [
+            19046,
+            19486
+          ]
+        ],
+        "attempts": [
+          {
+            "batch_id": "B001",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B001",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "aff2adc9c36e525a6f150d0f4b6deb92bd995ca7cc6c8c6b450997765ed7fbb3",
+            "valid": true
+          },
+          {
+            "batch_id": "B002",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B002",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "8307c21c24bbeaa1c70c27ad6ad9eeda2b74368529d397e486ecf8a68214dd33",
+            "valid": true
+          },
+          {
+            "batch_id": "B003",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B003",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "b0f1e9a84c8056c8c3bd1b854b3d0c1ef78345a83f80c7f8c0640c1df9df87ed",
+            "valid": true
+          }
+        ],
+        "split_events": 0,
+        "split_children": 0
+      },
+      "local_seconds": 2.596,
+      "comparison": {
+        "per_need_source_refs_spans_attribution_reason_rq_equal": true,
+        "negative_union_equal": true,
+        "revision_note": "Historical decision revisions and new extraction revisions are retained separately; they belong to separate runs."
+      }
+    },
+    {
+      "query_case_id": "028250.txt",
+      "data_tag": "HISTORICAL_REPLAY",
+      "source_sha256": "37374820eea6cd465ee134685956d7b5d8bdd91ed6eb2b419674f155d04c297b",
+      "baseline": {
+        "total_requests": 4,
+        "input_tokens": 10073,
+        "output_tokens": 1348,
+        "accepted_needs_count": 13,
+        "final_state": "COMPLETE",
+        "blocked_reason": null,
+        "actual_split_events": 0,
+        "split_children_created": 0,
+        "repair_requests": 0,
+        "continuation_requests": 0,
+        "unknown_requests": 0
+      },
+      "baseline_needs": [
+        {
+          "spans": [
+            [
+              6989,
+              7197
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Canada (Citizenship and Immigration) 2009 FCJ No 12 reasonableness standard immigration officer assessment of evidence",
+          "revision": null,
+          "refs": [
+            "S039"
+          ]
+        },
+        {
+          "spans": [
+            [
+              7197,
+              7344
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "2010 FCJ No 692 reasonableness standard second issue reviewable",
+          "revision": null,
+          "refs": [
+            "S040"
+          ]
+        },
+        {
+          "spans": [
+            [
+              7346,
+              7713
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "immigration officer findings deference range of possible acceptable outcomes defensible in respect of facts and law",
+          "revision": null,
+          "refs": [
+            "S041"
+          ]
+        },
+        {
+          "spans": [
+            [
+              11313,
+              11624
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court of Canada 2010 FCJ No 587 onus on applicant to provide pertinent information and documentation to establish APR statutory requirements",
+          "revision": null,
+          "refs": [
+            "S062"
+          ]
+        },
+        {
+          "spans": [
+            [
+              15266,
+              15510
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "187 FTR 47 best interests of the child examination adult children humanitarian and compassionate grounds application",
+          "revision": null,
+          "refs": [
+            "S085"
+          ]
+        },
+        {
+          "spans": [
+            [
+              15687,
+              15990
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice de Montigny Federal Court 2009 FCJ No 1387 limits scope of best interests of the child analysis for adult children in humanitarian and compassionate grounds",
+          "revision": null,
+          "refs": [
+            "S087"
+          ]
+        },
+        {
+          "spans": [
+            [
+              15990,
+              16273
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice Mandamin Federal Court decision applying best interests of the child analysis to adult children based on judicial comity following Justice Gibson",
+          "revision": null,
+          "refs": [
+            "S088"
+          ]
+        },
+        {
+          "spans": [
+            [
+              16273,
+              16574
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice MacKay 2002 F.C.J. No. 340 following decision on best interests of the child analysis for adult children",
+          "revision": null,
+          "refs": [
+            "S089"
+          ]
+        },
+        {
+          "spans": [
+            [
+              16899,
+              17235
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Baker v. Canada (Minister of Citizenship and Immigration) best interests of the child analysis humanitarian and compassionate grounds immigration removal adult child over 18",
+          "revision": null,
+          "refs": [
+            "S092"
+          ]
+        },
+        {
+          "spans": [
+            [
+              17364,
+              17959
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Baker v. Canada (Minister of Citizenship and Immigration) [1999] 2 SCR 817, Justice L'Heureux-Dub\u00e9, best interests of the child analysis, UN Convention on the Rights of the Child, paragraphs 71 and 73, minor children, childhood",
+          "revision": null,
+          "refs": [
+            "S094"
+          ]
+        },
+        {
+          "spans": [
+            [
+              17959,
+              18252
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice MacKay decision holding 19-year-old child is a 'child' for Baker best interests analysis because dependent and not authorized to work or continue studies in Canada",
+          "revision": null,
+          "refs": [
+            "S095"
+          ]
+        },
+        {
+          "spans": [
+            [
+              18252,
+              18479
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice Mandamin decision holding adult sons are deserving of best interests of the child analysis because financially dependent on father while pursuing education",
+          "revision": null,
+          "refs": [
+            "S096"
+          ]
+        },
+        {
+          "spans": [
+            [
+              18497,
+              18685
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice de Montigny best interests of the child analysis adult child dependent on parent",
+          "revision": null,
+          "refs": [
+            "S098"
+          ]
+        }
+      ],
+      "historical_input": {
+        "path": "E:\\Git\\coliee-case-retrieval\\cache\\cm4-runs\\continue-c74bfd5566f396690c56a784\\cases\\0005-028250\\RESULT.json",
+        "sha256": "9fbd410954f6a28f254aee3acc0121c85012a08b9a41e93ade72d1b85f351249"
+      },
+      "historical_needs": [
+        {
+          "source_need_ref": "gate-d75b9e78758085a6d964f2be",
+          "stable_source_id": "source-span-b8edb3e7a7076f3dca4229c6",
+          "span_bytes": [
+            6989,
+            7197
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Canada (Citizenship and Immigration) 2009 FCJ No 12 reasonableness standard immigration officer assessment of evidence"
+        },
+        {
+          "source_need_ref": "gate-6a47cc625372153729c9d221",
+          "stable_source_id": "source-span-60b52d6520752727df11f240",
+          "span_bytes": [
+            7197,
+            7344
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "2010 FCJ No 692 reasonableness standard second issue reviewable"
+        },
+        {
+          "source_need_ref": "gate-feaf394344ede2c431c31883",
+          "stable_source_id": "source-span-86b55a41aec2f3a3d0a9ddee",
+          "span_bytes": [
+            7346,
+            7713
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "immigration officer findings deference range of possible acceptable outcomes defensible in respect of facts and law"
+        },
+        {
+          "source_need_ref": "gate-6dbf2a5fa11285ad0436536a",
+          "stable_source_id": "source-span-f1b5e93fefcb8a22826b8029",
+          "span_bytes": [
+            11313,
+            11624
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Federal Court of Canada 2010 FCJ No 587 onus on applicant to provide pertinent information and documentation to establish APR statutory requirements"
+        },
+        {
+          "source_need_ref": "gate-20d21950911c6f1c35c8464a",
+          "stable_source_id": "source-span-3ce91a31d4e9d86112438559",
+          "span_bytes": [
+            15266,
+            15510
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "187 FTR 47 best interests of the child examination adult children humanitarian and compassionate grounds application"
+        },
+        {
+          "source_need_ref": "gate-65b26f58e8cc1e7daf6b6f4a",
+          "stable_source_id": "source-span-43323fd5ba5b9bb616030ce9",
+          "span_bytes": [
+            15687,
+            15990
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice de Montigny Federal Court 2009 FCJ No 1387 limits scope of best interests of the child analysis for adult children in humanitarian and compassionate grounds"
+        },
+        {
+          "source_need_ref": "gate-300ed815cff3e9979effb8d7",
+          "stable_source_id": "source-span-f6e3cf9c4581bd4050303a14",
+          "span_bytes": [
+            15990,
+            16273
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice Mandamin Federal Court decision applying best interests of the child analysis to adult children based on judicial comity following Justice Gibson"
+        },
+        {
+          "source_need_ref": "gate-0e9cbf1d406f8d25cc1ff598",
+          "stable_source_id": "source-span-295fc617a36cb2daf037de83",
+          "span_bytes": [
+            16273,
+            16574
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice MacKay 2002 F.C.J. No. 340 following decision on best interests of the child analysis for adult children"
+        },
+        {
+          "source_need_ref": "gate-8b44ab34f9f673c6dc87b060",
+          "stable_source_id": "source-span-110cdd59d84d4238a05d468a",
+          "span_bytes": [
+            16899,
+            17235
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Baker v. Canada (Minister of Citizenship and Immigration) best interests of the child analysis humanitarian and compassionate grounds immigration removal adult child over 18"
+        },
+        {
+          "source_need_ref": "gate-0b7dfdc7c89addcc7b9ee222",
+          "stable_source_id": "source-span-b68467ff760638bdd7e47025",
+          "span_bytes": [
+            17364,
+            17959
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Baker v. Canada (Minister of Citizenship and Immigration) [1999] 2 SCR 817, Justice L'Heureux-Dub\u00e9, best interests of the child analysis, UN Convention on the Rights of the Child, paragraphs 71 and 73, minor children, childhood"
+        },
+        {
+          "source_need_ref": "gate-0d362c9d7c262213b1299cb2",
+          "stable_source_id": "source-span-bdf53cd936539fca5011afce",
+          "span_bytes": [
+            17959,
+            18252
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice MacKay decision holding 19-year-old child is a 'child' for Baker best interests analysis because dependent and not authorized to work or continue studies in Canada"
+        },
+        {
+          "source_need_ref": "gate-1236f059425514c1742542c9",
+          "stable_source_id": "source-span-61793b46c2abb8c4b7c9ee00",
+          "span_bytes": [
+            18252,
+            18479
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice Mandamin decision holding adult sons are deserving of best interests of the child analysis because financially dependent on father while pursuing education"
+        },
+        {
+          "source_need_ref": "gate-f659e82c99a6b8736fc2a1a4",
+          "stable_source_id": "source-span-9bdbdd7adc6a0a1ec55b8e3f",
+          "span_bytes": [
+            18497,
+            18685
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice de Montigny best interests of the child analysis adult child dependent on parent"
+        }
+      ],
+      "historical_negative_union": [
+        [
+          18,
+          508
+        ],
+        [
+          522,
+          807
+        ],
+        [
+          809,
+          1053
+        ],
+        [
+          1055,
+          1302
+        ],
+        [
+          1304,
+          1823
+        ],
+        [
+          1825,
+          1954
+        ],
+        [
+          1956,
+          2187
+        ],
+        [
+          2214,
+          3119
+        ],
+        [
+          3149,
+          3871
+        ],
+        [
+          3901,
+          4941
+        ],
+        [
+          4943,
+          5593
+        ],
+        [
+          5619,
+          6585
+        ],
+        [
+          6601,
+          6960
+        ],
+        [
+          7753,
+          8005
+        ],
+        [
+          8007,
+          10330
+        ],
+        [
+          10332,
+          10755
+        ],
+        [
+          10757,
+          11313
+        ],
+        [
+          11626,
+          12054
+        ],
+        [
+          12056,
+          13282
+        ],
+        [
+          13284,
+          13770
+        ],
+        [
+          13772,
+          14493
+        ],
+        [
+          14495,
+          14944
+        ],
+        [
+          14946,
+          15067
+        ],
+        [
+          15069,
+          15266
+        ],
+        [
+          15510,
+          15685
+        ],
+        [
+          16574,
+          16899
+        ],
+        [
+          17235,
+          17364
+        ],
+        [
+          18479,
+          18495
+        ],
+        [
+          18685,
+          19328
+        ],
+        [
+          19330,
+          19555
+        ],
+        [
+          19557,
+          19651
+        ],
+        [
+          19660,
+          22918
+        ]
+      ],
+      "runtime": {
+        "requests": [
+          {
+            "request_id": "9b69deac703991452d23ba5d51ece4d256d0f90c9d9c9399865a249eb0f61921",
+            "batch_id": "B001",
+            "input_tokens": 2591,
+            "output_tokens": 172,
+            "finish_reason": "stop"
+          },
+          {
+            "request_id": "dab8f3673e70c68b7724bfd88a6f25cb7106e73ee1ba8478d53b374ab177d7a8",
+            "batch_id": "B002",
+            "input_tokens": 2941,
+            "output_tokens": 382,
+            "finish_reason": "stop"
+          },
+          {
+            "request_id": "6a440d512a9f9e903bd085406fd9c427e350d635f36bace044f731d0dc600cf2",
+            "batch_id": "B003",
+            "input_tokens": 2917,
+            "output_tokens": 677,
+            "finish_reason": "stop"
+          },
+          {
+            "request_id": "821a0b90ec0c1e0c9b5921cc38d117c7824cf454ee4881b264c22b6173f04aeb",
+            "batch_id": "B004",
+            "input_tokens": 2119,
+            "output_tokens": 117,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "requests": 4,
+          "retries": 0,
+          "actions": 4,
+          "tool_calls": 0,
+          "observed_transport_elapsed_ms": 0,
+          "reported_provider_latency_ms": 0.0,
+          "observed_tool_elapsed_ms": 0,
+          "unknown_transport_elapsed_requests": 4,
+          "unknown_provider_latency_requests": 0,
+          "unknown_tool_elapsed_calls": 0,
+          "admitted_input_tokens": 10568,
+          "reported_input_tokens": 10568,
+          "reported_output_tokens": 1348,
+          "unknown_input_token_requests": 0,
+          "unknown_output_token_requests": 0,
+          "charged_input_tokens": 10568,
+          "charged_output_tokens": 1348,
+          "unknown_receipts": 0,
+          "repeated_source_refs": 0
+        },
+        "phase": "retrieval",
+        "status": "complete",
+        "blocked_reason": null,
+        "stop": null,
+        "readiness": {
+          "version": "cm4-survey-integrity-v1",
+          "ready": true,
+          "source_hash": "37374820eea6cd465ee134685956d7b5d8bdd91ed6eb2b419674f155d04c297b",
+          "total_bytes": 22637,
+          "assessed_bytes": 22637,
+          "unassessed_bytes": 0,
+          "domain_spans": [
+            [
+              18,
+              508
+            ],
+            [
+              522,
+              807
+            ],
+            [
+              809,
+              1053
+            ],
+            [
+              1055,
+              1302
+            ],
+            [
+              1304,
+              1823
+            ],
+            [
+              1825,
+              1954
+            ],
+            [
+              1956,
+              2187
+            ],
+            [
+              2214,
+              3119
+            ],
+            [
+              3149,
+              3871
+            ],
+            [
+              3901,
+              4941
+            ],
+            [
+              4943,
+              5593
+            ],
+            [
+              5619,
+              6585
+            ],
+            [
+              6601,
+              6960
+            ],
+            [
+              6989,
+              7344
+            ],
+            [
+              7346,
+              7713
+            ],
+            [
+              7753,
+              8005
+            ],
+            [
+              8007,
+              10330
+            ],
+            [
+              10332,
+              10755
+            ],
+            [
+              10757,
+              11624
+            ],
+            [
+              11626,
+              12054
+            ],
+            [
+              12056,
+              13282
+            ],
+            [
+              13284,
+              13770
+            ],
+            [
+              13772,
+              14493
+            ],
+            [
+              14495,
+              14944
+            ],
+            [
+              14946,
+              15067
+            ],
+            [
+              15069,
+              15685
+            ],
+            [
+              15687,
+              18495
+            ],
+            [
+              18497,
+              19328
+            ],
+            [
+              19330,
+              19555
+            ],
+            [
+              19557,
+              19651
+            ],
+            [
+              19660,
+              22918
+            ]
+          ],
+          "assessed_spans": [
+            [
+              18,
+              508
+            ],
+            [
+              522,
+              807
+            ],
+            [
+              809,
+              1053
+            ],
+            [
+              1055,
+              1302
+            ],
+            [
+              1304,
+              1823
+            ],
+            [
+              1825,
+              1954
+            ],
+            [
+              1956,
+              2187
+            ],
+            [
+              2214,
+              3119
+            ],
+            [
+              3149,
+              3871
+            ],
+            [
+              3901,
+              4941
+            ],
+            [
+              4943,
+              5593
+            ],
+            [
+              5619,
+              6585
+            ],
+            [
+              6601,
+              6960
+            ],
+            [
+              6989,
+              7344
+            ],
+            [
+              7346,
+              7713
+            ],
+            [
+              7753,
+              8005
+            ],
+            [
+              8007,
+              10330
+            ],
+            [
+              10332,
+              10755
+            ],
+            [
+              10757,
+              11624
+            ],
+            [
+              11626,
+              12054
+            ],
+            [
+              12056,
+              13282
+            ],
+            [
+              13284,
+              13770
+            ],
+            [
+              13772,
+              14493
+            ],
+            [
+              14495,
+              14944
+            ],
+            [
+              14946,
+              15067
+            ],
+            [
+              15069,
+              15685
+            ],
+            [
+              15687,
+              18495
+            ],
+            [
+              18497,
+              19328
+            ],
+            [
+              19330,
+              19555
+            ],
+            [
+              19557,
+              19651
+            ],
+            [
+              19660,
+              22918
+            ]
+          ],
+          "unassessed_spans": [],
+          "unavailable_context_spans": [],
+          "pending_spans": [],
+          "blockers": {
+            "unassessed_spans": [],
+            "unresolved_context": [],
+            "drafts": [],
+            "deferred_source": []
+          }
+        },
+        "needs": [
+          {
+            "spans": [
+              [
+                6989,
+                7197
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Canada (Citizenship and Immigration) 2009 FCJ No 12 reasonableness standard immigration officer assessment of evidence",
+            "revision": 2,
+            "refs": [
+              "S039"
+            ]
+          },
+          {
+            "spans": [
+              [
+                7197,
+                7344
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "2010 FCJ No 692 reasonableness standard second issue reviewable",
+            "revision": 2,
+            "refs": [
+              "S040"
+            ]
+          },
+          {
+            "spans": [
+              [
+                7346,
+                7713
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "immigration officer findings deference range of possible acceptable outcomes defensible in respect of facts and law",
+            "revision": 2,
+            "refs": [
+              "S041"
+            ]
+          },
+          {
+            "spans": [
+              [
+                11313,
+                11624
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Federal Court of Canada 2010 FCJ No 587 onus on applicant to provide pertinent information and documentation to establish APR statutory requirements",
+            "revision": 2,
+            "refs": [
+              "S062"
+            ]
+          },
+          {
+            "spans": [
+              [
+                15266,
+                15510
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "authority_reference",
+            "retrieval_query": "187 FTR 47 best interests of the child examination adult children humanitarian and compassionate grounds application",
+            "revision": 3,
+            "refs": [
+              "S085"
+            ]
+          },
+          {
+            "spans": [
+              [
+                15687,
+                15990
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Justice de Montigny Federal Court 2009 FCJ No 1387 limits scope of best interests of the child analysis for adult children in humanitarian and compassionate grounds",
+            "revision": 3,
+            "refs": [
+              "S087"
+            ]
+          },
+          {
+            "spans": [
+              [
+                15990,
+                16273
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Justice Mandamin Federal Court decision applying best interests of the child analysis to adult children based on judicial comity following Justice Gibson",
+            "revision": 3,
+            "refs": [
+              "S088"
+            ]
+          },
+          {
+            "spans": [
+              [
+                16273,
+                16574
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Justice MacKay 2002 F.C.J. No. 340 following decision on best interests of the child analysis for adult children",
+            "revision": 3,
+            "refs": [
+              "S089"
+            ]
+          },
+          {
+            "spans": [
+              [
+                16899,
+                17235
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Baker v. Canada (Minister of Citizenship and Immigration) best interests of the child analysis humanitarian and compassionate grounds immigration removal adult child over 18",
+            "revision": 3,
+            "refs": [
+              "S092"
+            ]
+          },
+          {
+            "spans": [
+              [
+                17364,
+                17959
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Baker v. Canada (Minister of Citizenship and Immigration) [1999] 2 SCR 817, Justice L'Heureux-Dub\u00e9, best interests of the child analysis, UN Convention on the Rights of the Child, paragraphs 71 and 73, minor children, childhood",
+            "revision": 3,
+            "refs": [
+              "S094"
+            ]
+          },
+          {
+            "spans": [
+              [
+                17959,
+                18252
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Justice MacKay decision holding 19-year-old child is a 'child' for Baker best interests analysis because dependent and not authorized to work or continue studies in Canada",
+            "revision": 3,
+            "refs": [
+              "S095"
+            ]
+          },
+          {
+            "spans": [
+              [
+                18252,
+                18479
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Justice Mandamin decision holding adult sons are deserving of best interests of the child analysis because financially dependent on father while pursuing education",
+            "revision": 3,
+            "refs": [
+              "S096"
+            ]
+          },
+          {
+            "spans": [
+              [
+                18497,
+                18685
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Justice de Montigny best interests of the child analysis adult child dependent on parent",
+            "revision": 3,
+            "refs": [
+              "S098"
+            ]
+          }
+        ],
+        "negative_union": [
+          [
+            18,
+            508
+          ],
+          [
+            522,
+            807
+          ],
+          [
+            809,
+            1053
+          ],
+          [
+            1055,
+            1302
+          ],
+          [
+            1304,
+            1823
+          ],
+          [
+            1825,
+            1954
+          ],
+          [
+            1956,
+            2187
+          ],
+          [
+            2214,
+            3119
+          ],
+          [
+            3149,
+            3871
+          ],
+          [
+            3901,
+            4941
+          ],
+          [
+            4943,
+            5593
+          ],
+          [
+            5619,
+            6585
+          ],
+          [
+            6601,
+            6960
+          ],
+          [
+            7753,
+            8005
+          ],
+          [
+            8007,
+            10330
+          ],
+          [
+            10332,
+            10755
+          ],
+          [
+            10757,
+            11313
+          ],
+          [
+            11626,
+            12054
+          ],
+          [
+            12056,
+            13282
+          ],
+          [
+            13284,
+            13770
+          ],
+          [
+            13772,
+            14493
+          ],
+          [
+            14495,
+            14944
+          ],
+          [
+            14946,
+            15067
+          ],
+          [
+            15069,
+            15266
+          ],
+          [
+            15510,
+            15685
+          ],
+          [
+            16574,
+            16899
+          ],
+          [
+            17235,
+            17364
+          ],
+          [
+            18479,
+            18495
+          ],
+          [
+            18685,
+            19328
+          ],
+          [
+            19330,
+            19555
+          ],
+          [
+            19557,
+            19651
+          ],
+          [
+            19660,
+            22918
+          ]
+        ],
+        "attempts": [
+          {
+            "batch_id": "B001",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B001",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "9b69deac703991452d23ba5d51ece4d256d0f90c9d9c9399865a249eb0f61921",
+            "valid": true
+          },
+          {
+            "batch_id": "B002",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B002",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "dab8f3673e70c68b7724bfd88a6f25cb7106e73ee1ba8478d53b374ab177d7a8",
+            "valid": true
+          },
+          {
+            "batch_id": "B003",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B003",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "6a440d512a9f9e903bd085406fd9c427e350d635f36bace044f731d0dc600cf2",
+            "valid": true
+          },
+          {
+            "batch_id": "B004",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B004",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "821a0b90ec0c1e0c9b5921cc38d117c7824cf454ee4881b264c22b6173f04aeb",
+            "valid": true
+          }
+        ],
+        "split_events": 0,
+        "split_children": 0
+      },
+      "local_seconds": 3.489,
+      "comparison": {
+        "per_need_source_refs_spans_attribution_reason_rq_equal": true,
+        "negative_union_equal": true,
+        "revision_note": "Historical decision revisions and new extraction revisions are retained separately; they belong to separate runs."
+      }
+    },
+    {
+      "query_case_id": "006926.txt",
+      "data_tag": "HISTORICAL_SURVEY_SQLITE_ONLY",
+      "source_sha256": "7e8634b9c26b3f28c850350d6828462332493e0df72a8741a9dedc200ca5ead8",
+      "baseline": {
+        "total_requests": 4,
+        "input_tokens": 11002,
+        "output_tokens": 1680,
+        "accepted_needs_count": 19,
+        "final_state": "COMPLETE",
+        "blocked_reason": null,
+        "actual_split_events": 0,
+        "split_children_created": 0,
+        "repair_requests": 0,
+        "continuation_requests": 0,
+        "unknown_requests": 0
+      },
+      "baseline_needs": [
+        {
+          "spans": [
+            [
+              10452,
+              10842
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "decisions by the Chief of Staff made in the grievance process involve questions of mixed fact and law and are reviewable on the reasonableness standard",
+          "revision": null,
+          "refs": [
+            "S040"
+          ]
+        },
+        {
+          "spans": [
+            [
+              10844,
+              11196
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "masked_authority",
+          "retrieval_query": "standard of review deference Chief of Staff intervene only if findings lack justification transparency intelligibility fall outside range of possible acceptable outcomes defensible facts law",
+          "revision": null,
+          "refs": [
+            "S041"
+          ]
+        },
+        {
+          "spans": [
+            [
+              11198,
+              11600
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "legal_proposition",
+          "retrieval_query": "Chief of Staff reasons for decision adequacy review standard subsection 29.13(2) Act finding recommendation Board mixed fact and law reasonableness standard Justice Richard Boivin Federal Court of Appeal",
+          "revision": null,
+          "refs": [
+            "S042"
+          ]
+        },
+        {
+          "spans": [
+            [
+              11600,
+              11838
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "masked_authority",
+          "retrieval_query": "Justice Richard Boivin Federal Court of Appeal mixed fact and law reviewable under the reasonableness standard Chief of Staff reasons for decision subsection 29.13(2) Act",
+          "revision": null,
+          "refs": [
+            "S043"
+          ]
+        },
+        {
+          "spans": [
+            [
+              12270,
+              12624
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Supreme Court of Canada administrative law reasonableness standard obligation to give reasons sufficient if reasons explain basis of decision without explicit finding on each constituent element leading to final conclusion",
+          "revision": null,
+          "refs": [
+            "S046"
+          ]
+        },
+        {
+          "spans": [
+            [
+              12624,
+              12712
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Supreme Court of Canada administrative law reasonableness standard obligation to give reasons sufficient if reasons explain basis of decision without explicit finding on each constituent element leading to final conclusion",
+          "revision": null,
+          "refs": [
+            "S047"
+          ]
+        },
+        {
+          "spans": [
+            [
+              12964,
+              13133
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Decision-maker is not required to make an explicit finding on each constituent element, however subordinate, leading to its final conclusion under reasonableness review",
+          "revision": null,
+          "refs": [
+            "S049"
+          ]
+        },
+        {
+          "spans": [
+            [
+              14682,
+              15124
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Canadian Forces General Court Martial Chief of Staff power to authorize different rate of pay Treasury Board subsection 35(1) Act Queen's Regulations and Orders CBI",
+          "revision": null,
+          "refs": [
+            "S057"
+          ]
+        },
+        {
+          "spans": [
+            [
+              15400,
+              15963
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "legal_proposition",
+          "retrieval_query": "Canadian Forces enrollment process contractually bound the Crown despite non-contractual military relationship and unilateral commitment to serve",
+          "revision": null,
+          "refs": [
+            "S060"
+          ]
+        },
+        {
+          "spans": [
+            [
+              23234,
+              23319
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "masked_authority",
+          "retrieval_query": "Canadian Forces leader receives support from subordinates in performance of duties otherwise job impossible Court noted",
+          "revision": null,
+          "refs": [
+            "S098"
+          ]
+        },
+        {
+          "spans": [
+            [
+              23319,
+              23576
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Commissioner of the Royal Canadian Mounted Police internal appeal discharge criticized for delegating decision-making function not rendering decision himself",
+          "revision": null,
+          "refs": [
+            "S099"
+          ]
+        },
+        {
+          "spans": [
+            [
+              23576,
+              23807
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "masked_authority",
+          "retrieval_query": "Justice Rothstein Court of Appeal for Ontario realities of modern decision-making guidelines underlying its implementation",
+          "revision": null,
+          "refs": [
+            "S100"
+          ]
+        },
+        {
+          "spans": [
+            [
+              23809,
+              24439
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "Doherty J.A. Ontario Court of Appeal guidelines determination whether involvement non-decision-makers drafting process compromised fairness proceedings integrity process no single formula procedure referrable drafting process uniformly applied broad spectrum decision-making pages 672-673",
+          "revision": null,
+          "refs": [
+            "S101"
+          ]
+        },
+        {
+          "spans": [
+            [
+              24439,
+              24771
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "Doherty J.A. Ontario Court of Appeal guidelines non-decision-makers involvement drafting process fairness integrity proceedings nature issues composition tribunal enabling legislation support structure workload propriety preparation reasons",
+          "revision": null,
+          "refs": [
+            "S102"
+          ]
+        },
+        {
+          "spans": [
+            [
+              24771,
+              24893
+            ]
+          ],
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "judicial paradigm of reason writing cannot be imposed on all boards and tribunals",
+          "revision": null,
+          "refs": [
+            "S103"
+          ]
+        },
+        {
+          "spans": [
+            [
+              25641,
+              25934
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "legal_proposition",
+          "retrieval_query": "Justice Rothstein agreed it was not realistic for the Commissioner to make internal appeal decisions in discharge matters without delegating to subordinates preparation of material to enable expeditious performance of function",
+          "revision": null,
+          "refs": [
+            "S109"
+          ]
+        },
+        {
+          "spans": [
+            [
+              26714,
+              27032
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice Rothstein Chief of Staff grievance decisions delegating to subordinates section 29.11 Act expeditiously perform function",
+          "revision": null,
+          "refs": [
+            "S116"
+          ]
+        },
+        {
+          "spans": [
+            [
+              27032,
+              27359
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "masked_authority",
+          "retrieval_query": "modern decision-making power Chief of Staff reasons prepared by third party approved considered his own",
+          "revision": null,
+          "refs": [
+            "S117"
+          ]
+        },
+        {
+          "spans": [
+            [
+              28113,
+              28480
+            ]
+          ],
+          "attribution": "court",
+          "reason_code": "masked_authority",
+          "retrieval_query": "Justice O'Keefe decision dismissing application for judicial review without costs where error by Recruiting Group regarding rank and pay at re-enrollment was source of dispute",
+          "revision": null,
+          "refs": [
+            "S123"
+          ]
+        }
+      ],
+      "historical_input": {
+        "path": "E:\\Git\\coliee-case-retrieval\\cache\\cm4-runs\\continue-c74bfd5566f396690c56a784\\cases\\0006-006926\\work\\native\\session\\events.sqlite3",
+        "sha256": "439b36833cc9cb515319a22a99f89767f4338924a3f70b3fef20edb076802231"
+      },
+      "historical_needs": [
+        {
+          "source_need_ref": "gate-2e384c7064a587b3c2d177b4",
+          "stable_source_id": "source-span-a52fa32cd52dfd796e6bb0af",
+          "span_bytes": [
+            10452,
+            10842
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "decisions by the Chief of Staff made in the grievance process involve questions of mixed fact and law and are reviewable on the reasonableness standard"
+        },
+        {
+          "source_need_ref": "gate-220407190f53022051c7c927",
+          "stable_source_id": "source-span-2330c0bb24ea4fcce44a3b44",
+          "span_bytes": [
+            10844,
+            11196
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "masked_authority",
+          "retrieval_query": "standard of review deference Chief of Staff intervene only if findings lack justification transparency intelligibility fall outside range of possible acceptable outcomes defensible facts law"
+        },
+        {
+          "source_need_ref": "gate-b6317125c3122e06498f2556",
+          "stable_source_id": "source-span-2a2ddc2c73846c58c0a1b6c5",
+          "span_bytes": [
+            11198,
+            11600
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "legal_proposition",
+          "retrieval_query": "Chief of Staff reasons for decision adequacy review standard subsection 29.13(2) Act finding recommendation Board mixed fact and law reasonableness standard Justice Richard Boivin Federal Court of Appeal"
+        },
+        {
+          "source_need_ref": "gate-6878e1bfe7f596281f8cfde6",
+          "stable_source_id": "source-span-4a865b7415da57021bedec00",
+          "span_bytes": [
+            11600,
+            11838
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "masked_authority",
+          "retrieval_query": "Justice Richard Boivin Federal Court of Appeal mixed fact and law reviewable under the reasonableness standard Chief of Staff reasons for decision subsection 29.13(2) Act"
+        },
+        {
+          "source_need_ref": "gate-a071ce3fa62de75628660e7e",
+          "stable_source_id": "source-span-2cabe897731fae627e7deec7",
+          "span_bytes": [
+            12270,
+            12624
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Supreme Court of Canada administrative law reasonableness standard obligation to give reasons sufficient if reasons explain basis of decision without explicit finding on each constituent element leading to final conclusion"
+        },
+        {
+          "source_need_ref": "gate-60da31e14825845129058d7b",
+          "stable_source_id": "source-span-03b42e84e4d33644726920f5",
+          "span_bytes": [
+            12624,
+            12712
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Supreme Court of Canada administrative law reasonableness standard obligation to give reasons sufficient if reasons explain basis of decision without explicit finding on each constituent element leading to final conclusion"
+        },
+        {
+          "source_need_ref": "gate-21ff2778c2749d9d7943d7d3",
+          "stable_source_id": "source-span-4006d0ee67466cb6582c0a62",
+          "span_bytes": [
+            12964,
+            13133
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Decision-maker is not required to make an explicit finding on each constituent element, however subordinate, leading to its final conclusion under reasonableness review"
+        },
+        {
+          "source_need_ref": "gate-14f9181450d1bec1eb83ca0e",
+          "stable_source_id": "source-span-2826bd2774bd0167a5669a3c",
+          "span_bytes": [
+            14682,
+            15124
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Canadian Forces General Court Martial Chief of Staff power to authorize different rate of pay Treasury Board subsection 35(1) Act Queen's Regulations and Orders CBI"
+        },
+        {
+          "source_need_ref": "gate-12161f33b32d2d4f7599e5f9",
+          "stable_source_id": "source-span-16484b14decd84a467984964",
+          "span_bytes": [
+            15400,
+            15963
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "legal_proposition",
+          "retrieval_query": "Canadian Forces enrollment process contractually bound the Crown despite non-contractual military relationship and unilateral commitment to serve"
+        },
+        {
+          "source_need_ref": "gate-81f22d847228cd1c347d1da1",
+          "stable_source_id": "source-span-9d15396bbe1cbeef5be9936e",
+          "span_bytes": [
+            23234,
+            23319
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "masked_authority",
+          "retrieval_query": "Canadian Forces leader receives support from subordinates in performance of duties otherwise job impossible Court noted"
+        },
+        {
+          "source_need_ref": "gate-97534db80c95258c6dd36edd",
+          "stable_source_id": "source-span-fbe00dae5c905f15fd961067",
+          "span_bytes": [
+            23319,
+            23576
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Commissioner of the Royal Canadian Mounted Police internal appeal discharge criticized for delegating decision-making function not rendering decision himself"
+        },
+        {
+          "source_need_ref": "gate-d83e983c0f6635a2a50c002c",
+          "stable_source_id": "source-span-6c49fbf3a76249f88099ff1c",
+          "span_bytes": [
+            23576,
+            23807
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "masked_authority",
+          "retrieval_query": "Justice Rothstein Court of Appeal for Ontario realities of modern decision-making guidelines underlying its implementation"
+        },
+        {
+          "source_need_ref": "gate-2ea1665f846deeadbcc980cd",
+          "stable_source_id": "source-span-1960c3321f2922ddd83f2762",
+          "span_bytes": [
+            23809,
+            24439
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "Doherty J.A. Ontario Court of Appeal guidelines determination whether involvement non-decision-makers drafting process compromised fairness proceedings integrity process no single formula procedure referrable drafting process uniformly applied broad spectrum decision-making pages 672-673"
+        },
+        {
+          "source_need_ref": "gate-7a475a4779151d8660ba6b4c",
+          "stable_source_id": "source-span-fb118db37ba571869eb360b1",
+          "span_bytes": [
+            24439,
+            24771
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "Doherty J.A. Ontario Court of Appeal guidelines non-decision-makers involvement drafting process fairness integrity proceedings nature issues composition tribunal enabling legislation support structure workload propriety preparation reasons"
+        },
+        {
+          "source_need_ref": "gate-720cb37fa357ab5674c6e5ec",
+          "stable_source_id": "source-span-4ad7146e789cf5273300001a",
+          "span_bytes": [
+            24771,
+            24893
+          ],
+          "decision_revision": 1,
+          "attribution": "quoted_source",
+          "reason_code": "quoted_authority",
+          "retrieval_query": "judicial paradigm of reason writing cannot be imposed on all boards and tribunals"
+        },
+        {
+          "source_need_ref": "gate-4babe87ebd21c550673f29e0",
+          "stable_source_id": "source-span-6422022036e3a725ee14ebc0",
+          "span_bytes": [
+            25641,
+            25934
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "legal_proposition",
+          "retrieval_query": "Justice Rothstein agreed it was not realistic for the Commissioner to make internal appeal decisions in discharge matters without delegating to subordinates preparation of material to enable expeditious performance of function"
+        },
+        {
+          "source_need_ref": "gate-d79a3ee777c45a6ffb1c9ab0",
+          "stable_source_id": "source-span-6489bccb473efa24b12af171",
+          "span_bytes": [
+            26714,
+            27032
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "authority_reference",
+          "retrieval_query": "Justice Rothstein Chief of Staff grievance decisions delegating to subordinates section 29.11 Act expeditiously perform function"
+        },
+        {
+          "source_need_ref": "gate-32e7f0f6a4960d243f2b72bb",
+          "stable_source_id": "source-span-8b2f7c699b762b59c318b841",
+          "span_bytes": [
+            27032,
+            27359
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "masked_authority",
+          "retrieval_query": "modern decision-making power Chief of Staff reasons prepared by third party approved considered his own"
+        },
+        {
+          "source_need_ref": "gate-9bc6066bf8322ee997185ffd",
+          "stable_source_id": "source-span-26695cd429287be9f48f9ad1",
+          "span_bytes": [
+            28113,
+            28480
+          ],
+          "decision_revision": 1,
+          "attribution": "court",
+          "reason_code": "masked_authority",
+          "retrieval_query": "Justice O'Keefe decision dismissing application for judicial review without costs where error by Recruiting Group regarding rank and pay at re-enrollment was source of dispute"
+        }
+      ],
+      "historical_negative_union": [
+        [
+          193,
+          767
+        ],
+        [
+          769,
+          862
+        ],
+        [
+          881,
+          958
+        ],
+        [
+          960,
+          1382
+        ],
+        [
+          1384,
+          1815
+        ],
+        [
+          1817,
+          2733
+        ],
+        [
+          2735,
+          3292
+        ],
+        [
+          3294,
+          4002
+        ],
+        [
+          4004,
+          5106
+        ],
+        [
+          5192,
+          5879
+        ],
+        [
+          5881,
+          6181
+        ],
+        [
+          6183,
+          6709
+        ],
+        [
+          6746,
+          8407
+        ],
+        [
+          8409,
+          8780
+        ],
+        [
+          8782,
+          9330
+        ],
+        [
+          9332,
+          9516
+        ],
+        [
+          9518,
+          10009
+        ],
+        [
+          10047,
+          10217
+        ],
+        [
+          10219,
+          10417
+        ],
+        [
+          10419,
+          10452
+        ],
+        [
+          11921,
+          12268
+        ],
+        [
+          12714,
+          12964
+        ],
+        [
+          13133,
+          13376
+        ],
+        [
+          13378,
+          13613
+        ],
+        [
+          13615,
+          14181
+        ],
+        [
+          14183,
+          14576
+        ],
+        [
+          14578,
+          14682
+        ],
+        [
+          15126,
+          15398
+        ],
+        [
+          15965,
+          16605
+        ],
+        [
+          16607,
+          17666
+        ],
+        [
+          17668,
+          18556
+        ],
+        [
+          18558,
+          19048
+        ],
+        [
+          19050,
+          19326
+        ],
+        [
+          19328,
+          19931
+        ],
+        [
+          19933,
+          20665
+        ],
+        [
+          20667,
+          21204
+        ],
+        [
+          21206,
+          21571
+        ],
+        [
+          21573,
+          22198
+        ],
+        [
+          22200,
+          22351
+        ],
+        [
+          22353,
+          22586
+        ],
+        [
+          22588,
+          23055
+        ],
+        [
+          23057,
+          23234
+        ],
+        [
+          24893,
+          25639
+        ],
+        [
+          25936,
+          26712
+        ],
+        [
+          27361,
+          27710
+        ],
+        [
+          27712,
+          27810
+        ],
+        [
+          27812,
+          28113
+        ],
+        [
+          28492,
+          28660
+        ]
+      ],
+      "runtime": {
+        "requests": [
+          {
+            "request_id": "9ba263e7592d29b7a0e59cf19954d08bd5f14b4f67b90a0ba0fc8e5835cc4434",
+            "batch_id": "B001",
+            "input_tokens": 3291,
+            "output_tokens": 172,
+            "finish_reason": "stop"
+          },
+          {
+            "request_id": "8eefbcfcce1edb21f00d6de5acc5ab8fa37ae3eb9f9341e0d83ff56336525a19",
+            "batch_id": "B002",
+            "input_tokens": 3191,
+            "output_tokens": 683,
+            "finish_reason": "stop"
+          },
+          {
+            "request_id": "72df33300b4d4b5c594171fb86e9dedc23d0b94d516dae27938f79f6cbf81629",
+            "batch_id": "B003",
+            "input_tokens": 2928,
+            "output_tokens": 492,
+            "finish_reason": "stop"
+          },
+          {
+            "request_id": "e2d8f0f1f9b68b0f6530fdd116e241805828387df68f747163956924de3956d9",
+            "batch_id": "B004",
+            "input_tokens": 1997,
+            "output_tokens": 333,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "requests": 4,
+          "retries": 0,
+          "actions": 4,
+          "tool_calls": 0,
+          "observed_transport_elapsed_ms": 0,
+          "reported_provider_latency_ms": 0.0,
+          "observed_tool_elapsed_ms": 0,
+          "unknown_transport_elapsed_requests": 4,
+          "unknown_provider_latency_requests": 0,
+          "unknown_tool_elapsed_calls": 0,
+          "admitted_input_tokens": 11407,
+          "reported_input_tokens": 11407,
+          "reported_output_tokens": 1680,
+          "unknown_input_token_requests": 0,
+          "unknown_output_token_requests": 0,
+          "charged_input_tokens": 11407,
+          "charged_output_tokens": 1680,
+          "unknown_receipts": 0,
+          "repeated_source_refs": 0
+        },
+        "phase": "retrieval",
+        "status": "complete",
+        "blocked_reason": null,
+        "stop": null,
+        "readiness": {
+          "version": "cm4-survey-integrity-v1",
+          "ready": true,
+          "source_hash": "7e8634b9c26b3f28c850350d6828462332493e0df72a8741a9dedc200ca5ead8",
+          "total_bytes": 28100,
+          "assessed_bytes": 28100,
+          "unassessed_bytes": 0,
+          "domain_spans": [
+            [
+              193,
+              767
+            ],
+            [
+              769,
+              862
+            ],
+            [
+              881,
+              958
+            ],
+            [
+              960,
+              1382
+            ],
+            [
+              1384,
+              1815
+            ],
+            [
+              1817,
+              2733
+            ],
+            [
+              2735,
+              3292
+            ],
+            [
+              3294,
+              4002
+            ],
+            [
+              4004,
+              5106
+            ],
+            [
+              5192,
+              5879
+            ],
+            [
+              5881,
+              6181
+            ],
+            [
+              6183,
+              6709
+            ],
+            [
+              6746,
+              8407
+            ],
+            [
+              8409,
+              8780
+            ],
+            [
+              8782,
+              9330
+            ],
+            [
+              9332,
+              9516
+            ],
+            [
+              9518,
+              10009
+            ],
+            [
+              10047,
+              10217
+            ],
+            [
+              10219,
+              10417
+            ],
+            [
+              10419,
+              10842
+            ],
+            [
+              10844,
+              11196
+            ],
+            [
+              11198,
+              11838
+            ],
+            [
+              11921,
+              12268
+            ],
+            [
+              12270,
+              12712
+            ],
+            [
+              12714,
+              13376
+            ],
+            [
+              13378,
+              13613
+            ],
+            [
+              13615,
+              14181
+            ],
+            [
+              14183,
+              14576
+            ],
+            [
+              14578,
+              15124
+            ],
+            [
+              15126,
+              15398
+            ],
+            [
+              15400,
+              15963
+            ],
+            [
+              15965,
+              16605
+            ],
+            [
+              16607,
+              17666
+            ],
+            [
+              17668,
+              18556
+            ],
+            [
+              18558,
+              19048
+            ],
+            [
+              19050,
+              19326
+            ],
+            [
+              19328,
+              19931
+            ],
+            [
+              19933,
+              20665
+            ],
+            [
+              20667,
+              21204
+            ],
+            [
+              21206,
+              21571
+            ],
+            [
+              21573,
+              22198
+            ],
+            [
+              22200,
+              22351
+            ],
+            [
+              22353,
+              22586
+            ],
+            [
+              22588,
+              23055
+            ],
+            [
+              23057,
+              23807
+            ],
+            [
+              23809,
+              25639
+            ],
+            [
+              25641,
+              25934
+            ],
+            [
+              25936,
+              26712
+            ],
+            [
+              26714,
+              27359
+            ],
+            [
+              27361,
+              27710
+            ],
+            [
+              27712,
+              27810
+            ],
+            [
+              27812,
+              28480
+            ],
+            [
+              28492,
+              28660
+            ]
+          ],
+          "assessed_spans": [
+            [
+              193,
+              767
+            ],
+            [
+              769,
+              862
+            ],
+            [
+              881,
+              958
+            ],
+            [
+              960,
+              1382
+            ],
+            [
+              1384,
+              1815
+            ],
+            [
+              1817,
+              2733
+            ],
+            [
+              2735,
+              3292
+            ],
+            [
+              3294,
+              4002
+            ],
+            [
+              4004,
+              5106
+            ],
+            [
+              5192,
+              5879
+            ],
+            [
+              5881,
+              6181
+            ],
+            [
+              6183,
+              6709
+            ],
+            [
+              6746,
+              8407
+            ],
+            [
+              8409,
+              8780
+            ],
+            [
+              8782,
+              9330
+            ],
+            [
+              9332,
+              9516
+            ],
+            [
+              9518,
+              10009
+            ],
+            [
+              10047,
+              10217
+            ],
+            [
+              10219,
+              10417
+            ],
+            [
+              10419,
+              10842
+            ],
+            [
+              10844,
+              11196
+            ],
+            [
+              11198,
+              11838
+            ],
+            [
+              11921,
+              12268
+            ],
+            [
+              12270,
+              12712
+            ],
+            [
+              12714,
+              13376
+            ],
+            [
+              13378,
+              13613
+            ],
+            [
+              13615,
+              14181
+            ],
+            [
+              14183,
+              14576
+            ],
+            [
+              14578,
+              15124
+            ],
+            [
+              15126,
+              15398
+            ],
+            [
+              15400,
+              15963
+            ],
+            [
+              15965,
+              16605
+            ],
+            [
+              16607,
+              17666
+            ],
+            [
+              17668,
+              18556
+            ],
+            [
+              18558,
+              19048
+            ],
+            [
+              19050,
+              19326
+            ],
+            [
+              19328,
+              19931
+            ],
+            [
+              19933,
+              20665
+            ],
+            [
+              20667,
+              21204
+            ],
+            [
+              21206,
+              21571
+            ],
+            [
+              21573,
+              22198
+            ],
+            [
+              22200,
+              22351
+            ],
+            [
+              22353,
+              22586
+            ],
+            [
+              22588,
+              23055
+            ],
+            [
+              23057,
+              23807
+            ],
+            [
+              23809,
+              25639
+            ],
+            [
+              25641,
+              25934
+            ],
+            [
+              25936,
+              26712
+            ],
+            [
+              26714,
+              27359
+            ],
+            [
+              27361,
+              27710
+            ],
+            [
+              27712,
+              27810
+            ],
+            [
+              27812,
+              28480
+            ],
+            [
+              28492,
+              28660
+            ]
+          ],
+          "unassessed_spans": [],
+          "unavailable_context_spans": [],
+          "pending_spans": [],
+          "blockers": {
+            "unassessed_spans": [],
+            "unresolved_context": [],
+            "drafts": [],
+            "deferred_source": []
+          }
+        },
+        "needs": [
+          {
+            "spans": [
+              [
+                10452,
+                10842
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "decisions by the Chief of Staff made in the grievance process involve questions of mixed fact and law and are reviewable on the reasonableness standard",
+            "revision": 2,
+            "refs": [
+              "S040"
+            ]
+          },
+          {
+            "spans": [
+              [
+                10844,
+                11196
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "masked_authority",
+            "retrieval_query": "standard of review deference Chief of Staff intervene only if findings lack justification transparency intelligibility fall outside range of possible acceptable outcomes defensible facts law",
+            "revision": 2,
+            "refs": [
+              "S041"
+            ]
+          },
+          {
+            "spans": [
+              [
+                11198,
+                11600
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "legal_proposition",
+            "retrieval_query": "Chief of Staff reasons for decision adequacy review standard subsection 29.13(2) Act finding recommendation Board mixed fact and law reasonableness standard Justice Richard Boivin Federal Court of Appeal",
+            "revision": 2,
+            "refs": [
+              "S042"
+            ]
+          },
+          {
+            "spans": [
+              [
+                11600,
+                11838
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "masked_authority",
+            "retrieval_query": "Justice Richard Boivin Federal Court of Appeal mixed fact and law reviewable under the reasonableness standard Chief of Staff reasons for decision subsection 29.13(2) Act",
+            "revision": 2,
+            "refs": [
+              "S043"
+            ]
+          },
+          {
+            "spans": [
+              [
+                12270,
+                12624
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Supreme Court of Canada administrative law reasonableness standard obligation to give reasons sufficient if reasons explain basis of decision without explicit finding on each constituent element leading to final conclusion",
+            "revision": 2,
+            "refs": [
+              "S046"
+            ]
+          },
+          {
+            "spans": [
+              [
+                12624,
+                12712
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Supreme Court of Canada administrative law reasonableness standard obligation to give reasons sufficient if reasons explain basis of decision without explicit finding on each constituent element leading to final conclusion",
+            "revision": 2,
+            "refs": [
+              "S047"
+            ]
+          },
+          {
+            "spans": [
+              [
+                12964,
+                13133
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Decision-maker is not required to make an explicit finding on each constituent element, however subordinate, leading to its final conclusion under reasonableness review",
+            "revision": 2,
+            "refs": [
+              "S049"
+            ]
+          },
+          {
+            "spans": [
+              [
+                14682,
+                15124
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Canadian Forces General Court Martial Chief of Staff power to authorize different rate of pay Treasury Board subsection 35(1) Act Queen's Regulations and Orders CBI",
+            "revision": 2,
+            "refs": [
+              "S057"
+            ]
+          },
+          {
+            "spans": [
+              [
+                15400,
+                15963
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "legal_proposition",
+            "retrieval_query": "Canadian Forces enrollment process contractually bound the Crown despite non-contractual military relationship and unilateral commitment to serve",
+            "revision": 2,
+            "refs": [
+              "S060"
+            ]
+          },
+          {
+            "spans": [
+              [
+                23234,
+                23319
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "masked_authority",
+            "retrieval_query": "Canadian Forces leader receives support from subordinates in performance of duties otherwise job impossible Court noted",
+            "revision": 3,
+            "refs": [
+              "S098"
+            ]
+          },
+          {
+            "spans": [
+              [
+                23319,
+                23576
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Commissioner of the Royal Canadian Mounted Police internal appeal discharge criticized for delegating decision-making function not rendering decision himself",
+            "revision": 3,
+            "refs": [
+              "S099"
+            ]
+          },
+          {
+            "spans": [
+              [
+                23576,
+                23807
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "masked_authority",
+            "retrieval_query": "Justice Rothstein Court of Appeal for Ontario realities of modern decision-making guidelines underlying its implementation",
+            "revision": 3,
+            "refs": [
+              "S100"
+            ]
+          },
+          {
+            "spans": [
+              [
+                23809,
+                24439
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "quoted_authority",
+            "retrieval_query": "Doherty J.A. Ontario Court of Appeal guidelines determination whether involvement non-decision-makers drafting process compromised fairness proceedings integrity process no single formula procedure referrable drafting process uniformly applied broad spectrum decision-making pages 672-673",
+            "revision": 3,
+            "refs": [
+              "S101"
+            ]
+          },
+          {
+            "spans": [
+              [
+                24439,
+                24771
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "quoted_authority",
+            "retrieval_query": "Doherty J.A. Ontario Court of Appeal guidelines non-decision-makers involvement drafting process fairness integrity proceedings nature issues composition tribunal enabling legislation support structure workload propriety preparation reasons",
+            "revision": 3,
+            "refs": [
+              "S102"
+            ]
+          },
+          {
+            "spans": [
+              [
+                24771,
+                24893
+              ]
+            ],
+            "attribution": "quoted_source",
+            "reason_code": "quoted_authority",
+            "retrieval_query": "judicial paradigm of reason writing cannot be imposed on all boards and tribunals",
+            "revision": 3,
+            "refs": [
+              "S103"
+            ]
+          },
+          {
+            "spans": [
+              [
+                25641,
+                25934
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "legal_proposition",
+            "retrieval_query": "Justice Rothstein agreed it was not realistic for the Commissioner to make internal appeal decisions in discharge matters without delegating to subordinates preparation of material to enable expeditious performance of function",
+            "revision": 4,
+            "refs": [
+              "S109"
+            ]
+          },
+          {
+            "spans": [
+              [
+                26714,
+                27032
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "authority_reference",
+            "retrieval_query": "Justice Rothstein Chief of Staff grievance decisions delegating to subordinates section 29.11 Act expeditiously perform function",
+            "revision": 4,
+            "refs": [
+              "S116"
+            ]
+          },
+          {
+            "spans": [
+              [
+                27032,
+                27359
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "masked_authority",
+            "retrieval_query": "modern decision-making power Chief of Staff reasons prepared by third party approved considered his own",
+            "revision": 4,
+            "refs": [
+              "S117"
+            ]
+          },
+          {
+            "spans": [
+              [
+                28113,
+                28480
+              ]
+            ],
+            "attribution": "court",
+            "reason_code": "masked_authority",
+            "retrieval_query": "Justice O'Keefe decision dismissing application for judicial review without costs where error by Recruiting Group regarding rank and pay at re-enrollment was source of dispute",
+            "revision": 4,
+            "refs": [
+              "S123"
+            ]
+          }
+        ],
+        "negative_union": [
+          [
+            193,
+            767
+          ],
+          [
+            769,
+            862
+          ],
+          [
+            881,
+            958
+          ],
+          [
+            960,
+            1382
+          ],
+          [
+            1384,
+            1815
+          ],
+          [
+            1817,
+            2733
+          ],
+          [
+            2735,
+            3292
+          ],
+          [
+            3294,
+            4002
+          ],
+          [
+            4004,
+            5106
+          ],
+          [
+            5192,
+            5879
+          ],
+          [
+            5881,
+            6181
+          ],
+          [
+            6183,
+            6709
+          ],
+          [
+            6746,
+            8407
+          ],
+          [
+            8409,
+            8780
+          ],
+          [
+            8782,
+            9330
+          ],
+          [
+            9332,
+            9516
+          ],
+          [
+            9518,
+            10009
+          ],
+          [
+            10047,
+            10217
+          ],
+          [
+            10219,
+            10417
+          ],
+          [
+            10419,
+            10452
+          ],
+          [
+            11921,
+            12268
+          ],
+          [
+            12714,
+            12964
+          ],
+          [
+            13133,
+            13376
+          ],
+          [
+            13378,
+            13613
+          ],
+          [
+            13615,
+            14181
+          ],
+          [
+            14183,
+            14576
+          ],
+          [
+            14578,
+            14682
+          ],
+          [
+            15126,
+            15398
+          ],
+          [
+            15965,
+            16605
+          ],
+          [
+            16607,
+            17666
+          ],
+          [
+            17668,
+            18556
+          ],
+          [
+            18558,
+            19048
+          ],
+          [
+            19050,
+            19326
+          ],
+          [
+            19328,
+            19931
+          ],
+          [
+            19933,
+            20665
+          ],
+          [
+            20667,
+            21204
+          ],
+          [
+            21206,
+            21571
+          ],
+          [
+            21573,
+            22198
+          ],
+          [
+            22200,
+            22351
+          ],
+          [
+            22353,
+            22586
+          ],
+          [
+            22588,
+            23055
+          ],
+          [
+            23057,
+            23234
+          ],
+          [
+            24893,
+            25639
+          ],
+          [
+            25936,
+            26712
+          ],
+          [
+            27361,
+            27710
+          ],
+          [
+            27712,
+            27810
+          ],
+          [
+            27812,
+            28113
+          ],
+          [
+            28492,
+            28660
+          ]
+        ],
+        "attempts": [
+          {
+            "batch_id": "B001",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B001",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "9ba263e7592d29b7a0e59cf19954d08bd5f14b4f67b90a0ba0fc8e5835cc4434",
+            "valid": true
+          },
+          {
+            "batch_id": "B002",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B002",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "8eefbcfcce1edb21f00d6de5acc5ab8fa37ae3eb9f9341e0d83ff56336525a19",
+            "valid": true
+          },
+          {
+            "batch_id": "B003",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B003",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "72df33300b4d4b5c594171fb86e9dedc23d0b94d516dae27938f79f6cbf81629",
+            "valid": true
+          },
+          {
+            "batch_id": "B004",
+            "errors": [],
+            "failure_kind": null,
+            "kind": "primary",
+            "origin_batch_id": "B004",
+            "parent_batch_id": null,
+            "parent_request_id": null,
+            "request_id": "e2d8f0f1f9b68b0f6530fdd116e241805828387df68f747163956924de3956d9",
+            "valid": true
+          }
+        ],
+        "split_events": 0,
+        "split_children": 0
+      },
+      "local_seconds": 30.359,
+      "comparison": {
+        "per_need_source_refs_spans_attribution_reason_rq_equal": true,
+        "negative_union_equal": true,
+        "revision_note": "Historical decision revisions and new extraction revisions are retained separately; they belong to separate runs."
+      }
+    }
+  ]
+}

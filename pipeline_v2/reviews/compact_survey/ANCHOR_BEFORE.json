@@ -1,0 +1,15 @@
+{
+  "stage": "prototype_before_fix",
+  "validator": "cm4_phase1_batch_prototype.arch_e.validate_e_batch_response",
+  "contract": "E1_Compact",
+  "source": "two synthetic primary sentences S001,S002",
+  "observed_by": "independent tester",
+  "cases": [
+    {"refs": [["S001","S002"]], "anchors": [null], "valid": true, "accepted_needs": 1, "expected": "reject_anchor_ambiguity"},
+    {"refs": [["S001","S002"],["S001"]], "anchors": [null,null], "valid": true, "accepted_needs": 2, "expected": "reject_anchor_ambiguity"},
+    {"refs": [["S001","S002"],["S001"]], "anchors": ["The court applied Smith",null], "valid": true, "expected": "reject_shared_null_anchor"},
+    {"refs": [["S001"],["S001","S002"]], "anchors": [null,"The court applied Smith"], "valid": true, "expected": "reject_shared_null_anchor"}
+  ],
+  "provider_calls": 0,
+  "helper_calls": 0
+}

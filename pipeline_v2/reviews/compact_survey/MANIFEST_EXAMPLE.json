@@ -1,0 +1,15 @@
+{
+  "status": "DOCUMENTATION_ONLY_NOT_PREPARED",
+  "run_name_example": "compact-survey-example",
+  "query_case_example": "024310.txt",
+  "entry": "pipeline_v2/configs/runtime/openrouter-local-compact-survey.json",
+  "acceptance_scope": "full_case_v1",
+  "survey_contract": "cm4-batch-e1-compact-v2",
+  "source_query_contract": "cm4-source-bound-v5",
+  "guard": {"mode": "stop", "cycle_limit": 3, "no_progress_limit": 6},
+  "controller_limits": {"input_per_request": 8500, "output_per_request": 1024, "context": 12288, "total_requests": null, "total_tokens": null, "total_cost_usd": null},
+  "execute_permit": false,
+  "provider_calls": 0,
+  "helper_calls": 0,
+  "note": "Illustration only; no case selection, pins, campaign or real run is created."
+}

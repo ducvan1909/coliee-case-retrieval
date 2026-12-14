@@ -23,6 +23,7 @@ VERSION = 'cm4-local-openrouter-v2'
 INTEGRITY_VERSION = 'cm4-local-openrouter-v3'
 FULL_CASE_VERSION = 'cm4-local-openrouter-v4'
 RECOVERY_VERSION = 'cm4-local-openrouter-v5'
+COMPACT_VERSION = 'cm4-local-openrouter-compact-v1'
 
 ENTRY = 'pipeline_v2/configs/runtime/openrouter-local.json'
 INTEGRITY_ENTRY = 'pipeline_v2/configs/runtime/openrouter-local-full-survey.json'
@@ -61,17 +62,20 @@ def _entry(root, name):
     value = read_json(contained(root, name))
     schema = value.get('schema_version')
     base_fields = {'schema_version', 'configuration', 'configured_version', 'operational_limits', 'qdrant_url'}
-    strict = schema in ('cm4-local-runtime-entry-v2', 'cm4-local-runtime-entry-v3', 'cm4-local-runtime-entry-v4')
-    recovery = schema == 'cm4-local-runtime-entry-v4'
+    compact = schema == 'cm4-local-runtime-entry-compact-v1'
+    strict = compact or schema in ('cm4-local-runtime-entry-v2', 'cm4-local-runtime-entry-v3', 'cm4-local-runtime-entry-v4')
+    recovery = compact or schema == 'cm4-local-runtime-entry-v4'
     expected_fields = set(base_fields)
     if strict:
         expected_fields |= {'survey_integrity_policy', 'acceptance_scope'}
     if recovery:
         expected_fields |= {'generation_recovery_policy'}
+    if compact:
+        expected_fields.add('compact_survey')
     if set(value) != expected_fields:
         raise ValueError('Unknown local entry field')
     if (schema not in ('cm4-local-runtime-entry-v1', 'cm4-local-runtime-entry-v2',
-                       'cm4-local-runtime-entry-v3', 'cm4-local-runtime-entry-v4')
+                       'cm4-local-runtime-entry-v3', 'cm4-local-runtime-entry-v4', 'cm4-local-runtime-entry-compact-v1')
             or value['operational_limits'] != 'unlimited'):
         raise ValueError('Local runner requires explicit unlimited operational limits')
     if strict:
@@ -79,6 +83,12 @@ def _entry(root, name):
         validate_survey(value['survey_integrity_policy'])
         expected_scope = ('full_case_v1' if schema in ('cm4-local-runtime-entry-v3', 'cm4-local-runtime-entry-v4')
                           else 'survey_only_v1')
+        if compact:
+            from pipeline_v2.experiments.context_manager_v2.compact_survey.runtime import validate_option
+            validate_option(value['compact_survey'])
+            if value['acceptance_scope'] not in ('survey_only_v1', 'full_case_v1'):
+                raise ValueError('Unknown compact survey acceptance scope')
+            expected_scope = value['acceptance_scope']
         if (value['survey_integrity_policy'] is None or value['acceptance_scope'] != expected_scope
                 or value['configured_version'] != configured.PARAGRAPH_CONTEXT_VERSION):
             raise ValueError('Strict local entry requires paragraph context and matching versioned scope')
@@ -160,12 +170,21 @@ def prepare(root, directory, query_id, *, config=RECOVERY_ENTRY, bindings=None, 
     if Path(query_id).name != query_id or not re.fullmatch('[0-9]+[.]txt', query_id):
         raise ValueError('Expected a query case corpus filename')
     entry = _entry(root, config)
+    compact = 'compact_survey' in entry
+    if compact:
+        from pipeline_v2.experiments.context_manager_v2.compact_survey.runtime import enforce_isolation
+        enforce_isolation(root, directory)
+        if history_source is not None:
+            raise ValueError('Compact survey cannot inherit a legacy campaign')
     strict = 'survey_integrity_policy' in entry
     recovery = 'generation_recovery_policy' in entry
     full_case = strict and entry['acceptance_scope'] == 'full_case_v1'
-    if strict and not full_case and query_id != '024310.txt':
+    if strict and not full_case and not compact and query_id != '024310.txt':
         raise ValueError('Survey-only acceptance is restricted to query case 024310.txt')
     snapshot = load_configuration(root, config=entry['configuration']).snapshot()
+    if compact:
+        from pipeline_v2.experiments.context_manager_v2.compact_survey.runtime import validate_effective
+        validate_effective(snapshot)
     if snapshot['models']['controller'].get('transport', {}).get('backend') != 'openrouter':
         raise ValueError('Local runner requires the OpenRouter controller profile')
     has_legacy, base, template = _load_templates(root)
@@ -184,12 +203,14 @@ def prepare(root, directory, query_id, *, config=RECOVERY_ENTRY, bindings=None, 
     options.update(snapshot['policy']['survey_options'])
     if strict:
         options['survey_integrity_policy'] = deepcopy(entry['survey_integrity_policy'])
+    if compact:
+        options['compact_survey'] = deepcopy(entry['compact_survey'])
     if recovery:
         options['generation_recovery_policy'] = deepcopy(entry['generation_recovery_policy'])
     options.update(
         reranker_function_id=target['function_ids']['reranker'],
         controller_function_id=None,
-        loop_guard_mode='stop' if full_case else 'warn',
+        loop_guard_mode='stop' if full_case or compact else 'warn',
         wait_seconds=None,
         action_contract_enabled=bool(full_case),
         grammar_compat_enabled=True,
@@ -242,6 +263,7 @@ def prepare(root, directory, query_id, *, config=RECOVERY_ENTRY, bindings=None, 
     else:
         standalone_fresh_bindings(root, manifest, target)
     plan_version = (
+        COMPACT_VERSION if compact else
         RECOVERY_VERSION if recovery else
         FULL_CASE_VERSION if full_case else
         INTEGRITY_VERSION if strict else
@@ -282,28 +304,40 @@ def prepare(root, directory, query_id, *, config=RECOVERY_ENTRY, bindings=None, 
 def inspect(root, directory):
     root = Path(root).resolve()
     value = storage.read(Path(directory) / 'PLAN.json')
-    if value.get('version') not in (VERSION, INTEGRITY_VERSION, FULL_CASE_VERSION, RECOVERY_VERSION) or value.get('root') != str(root):
+    if value.get('version') not in (VERSION, INTEGRITY_VERSION, FULL_CASE_VERSION, RECOVERY_VERSION, COMPACT_VERSION) or value.get('root') != str(root):
         raise ValueError('Local plan version/root changed')
-    strict = value['version'] in (INTEGRITY_VERSION, FULL_CASE_VERSION, RECOVERY_VERSION)
-    recovery = value['version'] == RECOVERY_VERSION
+    compact = value['version'] == COMPACT_VERSION
+    strict = compact or value['version'] in (INTEGRITY_VERSION, FULL_CASE_VERSION, RECOVERY_VERSION)
+    recovery = compact or value['version'] == RECOVERY_VERSION
     if strict:
         entry = _entry(root, value['entry_path'])
         full_case = value['version'] in (FULL_CASE_VERSION, RECOVERY_VERSION)
-        expected_scope = 'full_case_v1' if full_case else 'survey_only_v1'
+        expected_scope = value['acceptance_scope'] if compact else 'full_case_v1' if full_case else 'survey_only_v1'
         expected_schema = (
+            'cm4-local-runtime-entry-compact-v1' if compact else
             'cm4-local-runtime-entry-v4' if recovery else
             'cm4-local-runtime-entry-v3' if full_case else
             'cm4-local-runtime-entry-v2'
         )
         if (value['entry'] != entry or value.get('acceptance_scope') != expected_scope
                 or entry['schema_version'] != expected_schema or entry['acceptance_scope'] != expected_scope
-                or (not full_case and value['query_id'] != '024310.txt')
+                or (not compact and not full_case and value['query_id'] != '024310.txt')
                 or value['options'].get('survey_integrity_policy') != entry['survey_integrity_policy']):
             raise ValueError('Local survey integrity policy/scope mismatch')
         if recovery and value['options'].get('generation_recovery_policy') != entry['generation_recovery_policy']:
             raise ValueError('Local generation recovery policy mismatch')
     elif 'acceptance_scope' in value or 'survey_integrity_policy' in value.get('options', {}) or 'survey_integrity_policy' in value.get('entry', {}):
         raise ValueError('Legacy local plan cannot activate survey integrity')
+    if compact:
+        from pipeline_v2.experiments.context_manager_v2.compact_survey.runtime import enforce_isolation, validate_option
+        enforce_isolation(root, directory)
+        validate_option(value['options'].get('compact_survey'))
+        from pipeline_v2.experiments.context_manager_v2.compact_survey.runtime import validate_effective
+        validate_effective(value['configuration'])
+        if value['options']['compact_survey'] != entry['compact_survey'] or value.get('history_source') is not None:
+            raise ValueError('Compact survey pins/history mismatch')
+    elif 'compact_survey' in value.get('options', {}) or 'compact_survey' in value.get('entry', {}):
+        raise ValueError('Legacy plan cannot activate compact survey')
     validate_policy(value.get('local_provider_wait'))
     for name, record in value['manifest']['files'].items():
         path = contained(root, name)

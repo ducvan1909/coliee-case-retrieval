@@ -48,6 +48,9 @@ SURVEY_OPTION_KEYS = ('survey_read_order', 'survey_pack_mode', 'survey_boundary_
 def survey_runtime_options(options):
     """Validate prepared survey options before transport; omit absent legacy keys."""
     result = {key: options[key] for key in SURVEY_OPTION_KEYS if key in options}
+    if 'compact_survey' in options:
+        from .compact_survey.runtime import validate_option
+        result['compact_survey'] = validate_option(options['compact_survey'])
     for key, choices in (('survey_read_order', SURVEY_READ_ORDERS),
                          ('survey_pack_mode', SURVEY_PACK_MODES),
                          ('survey_boundary_policy', SURVEY_BOUNDARY_POLICIES)):
@@ -620,6 +623,8 @@ def deepcopy_receipt(transport):
 
 @contextmanager
 def runtime(root, run_dir, cfg, options, trace):
+    if 'compact_survey' in options:
+        raise ValueError('E1-Compact requires the isolated configured local runtime plan')
     if options.get('controller_backend') == 'openrouter' or cfg.get('controller_backend') == 'openrouter':
         raise ValueError('OpenRouter requires the configured/local runner path; historical local runner remains Modal')
     survey_options = survey_runtime_options(options)
