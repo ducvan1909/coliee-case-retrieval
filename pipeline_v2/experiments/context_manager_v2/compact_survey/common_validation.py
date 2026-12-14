@@ -218,8 +218,8 @@ def validate_needs_list(
 
     for need in needs:
         refs=need.get('source_refs',[])
-        if need.get('anchor_quote') is None and (len(refs)!=1 or any(single_unit_need_counts.get(ref,0)>1 for ref in refs)):
-            return False, 'ambiguous_anchor', ['Null anchor must identify exactly one exclusive primary sentence'], []
+        if need.get('anchor_quote') is None and (not refs or any(single_unit_need_counts.get(ref,0)>1 for ref in refs)):
+            return False, 'ambiguous_anchor', ['Null anchor requires every referenced primary sentence to be exclusive to one need'], []
 
     for idx, need in enumerate(needs):
         refs = need.get('source_refs', [])
@@ -242,16 +242,14 @@ def validate_needs_list(
                 return False, 'evidence_mismatch', ['Source identity/hash mismatch'], []
 
         if anc_quote is None:
-            if len(refs) != 1:
-                return False, 'ambiguous_anchor', ['Null anchor requires exactly one primary sentence'], []
             # Null anchor_quote is ONLY valid when referencing whole sentence unit(s) with unambiguous 1-need mapping
             if any(u.sentence_id is None for u in ref_units):
                 return False, 'evidence_mismatch', [
                     f'need[{idx}]: null anchor_quote is forbidden on paragraph-level unit {refs}'
                 ], []
-            if len(refs) == 1 and single_unit_need_counts.get(refs[0], 0) > 1:
+            if any(single_unit_need_counts.get(r, 0) > 1 for r in refs):
                 return False, 'ambiguous_anchor', [
-                    f'need[{idx}]: multiple needs on {refs[0]} require explicit anchor_quote disambiguation'
+                    f'need[{idx}]: multiple needs sharing {refs} require explicit anchor_quote disambiguation'
                 ], []
             anchor_hits = [
                 {
@@ -274,7 +272,9 @@ def validate_needs_list(
                 fail_k = 'ambiguous_anchor' if (anchor_err and 'Ambiguous' in anchor_err) else 'evidence_mismatch'
                 return False, fail_k, [f'need[{idx}]: {anchor_err}'], []
             if {hit['source_unit_id'] for hit in anchor_hits} != set(refs):
-                return False, 'evidence_mismatch', ['Every ref requires corresponding anchor evidence'], []
+                return False, 'anchor_coverage_mismatch', [
+                    f'need[{idx}]: anchor_quote did not match every unit in refs {refs}; set anc=null when referencing whole exclusive sentence unit(s), or ensure anc matches all refs'
+                ], []
             anchor_mode = 'verbatim_quote'
 
         ref_text_joined = ' '.join(raw_bytes[u.byte_start:u.byte_end].decode('utf-8') for u in ref_units)

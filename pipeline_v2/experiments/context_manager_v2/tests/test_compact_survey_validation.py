@@ -66,13 +66,16 @@ class CompactSurveyValidationTests(unittest.TestCase):
         self.assertEqual(rejected.failure_kind, 'schema_invalid')
 
     def test_three_preintegration_anchor_regressions_are_rejected(self):
-        # Reproduced against the prototype before integration: the first two
-        # variants and these multi-ref forms were incorrectly accepted.
+        # Shared-unit null regressions and partial-coverage multi-ref anchors
+        # must still be rejected regardless of response order.
         cases = [
-            ('null with two refs', [self._need(['S001', 'S002'], None, 'Smith legal authority')], []),
             ('multi-ref null plus shared single-ref null', [
                 self._need(['S001', 'S002'], None, 'Smith legal authority'),
                 self._need(['S001'], None, 'Brown legal authority'),
+            ], ['S003']),
+            ('overlapping multi-ref null', [
+                self._need(['S001', 'S002'], None, 'Smith legal authority'),
+                self._need(['S002', 'S003'], None, 'Baker legal authority'),
             ], []),
             ('explicit multi-ref then shared null', [
                 self._need(['S001', 'S002'], 'The court applied Smith', 'Smith and Brown authority'),
@@ -87,8 +90,26 @@ class CompactSurveyValidationTests(unittest.TestCase):
             with self.subTest(label=label):
                 result = self._validate(needs, ns)
                 self.assertFalse(result.valid, result.errors)
-                self.assertIn(result.failure_kind, ('ambiguous_anchor', 'evidence_mismatch'))
+                self.assertIn(result.failure_kind, ('ambiguous_anchor', 'anchor_coverage_mismatch'))
                 self.assertEqual(result.resolved_needs, [])
+
+    def test_exclusive_multi_unit_null_anchor_is_valid_and_subset_anchor_is_repairable(self):
+        valid_multi = self._validate(
+            [self._need(['S001', 'S002'], None, 'Smith and Brown legal authority')],
+            ['S003'],
+        )
+        self.assertTrue(valid_multi.valid, valid_multi.errors)
+        resolved = valid_multi.resolved_needs[0]
+        self.assertEqual(resolved['anchor_resolution_mode'], 'full_unit_ref')
+        self.assertEqual([a['source_unit_id'] for a in resolved['resolved_anchors']], ['S001', 'S002'])
+
+        subset = self._validate(
+            [self._need(['S001', 'S002'], 'The court applied Smith', 'Smith and Brown legal authority')],
+            ['S003'],
+        )
+        self.assertFalse(subset.valid)
+        self.assertEqual(subset.failure_kind, 'anchor_coverage_mismatch')
+        self.assertEqual(subset.resolved_needs, [])
 
     def test_one_whole_sentence_null_and_two_explicit_needs_are_valid(self):
         valid_null = self._validate([self._need(['S001'], None, 'Smith authority rule')], ['S002', 'S003'])

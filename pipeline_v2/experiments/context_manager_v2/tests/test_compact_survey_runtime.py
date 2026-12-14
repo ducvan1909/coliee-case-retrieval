@@ -504,6 +504,42 @@ class CompactSurveyRuntimeTests(unittest.TestCase):
             self.assertTrue(report['scope_complete'])
             self.assertFalse(report['workflow_complete'])
 
+    def test_anchor_coverage_mismatch_repairs_into_exclusive_multi_unit_null_anchor(self):
+        with TemporaryDirectory(prefix='compact-survey-anchor-repair-') as name:
+            directory = Path(name) / 'cases' / '0001-A'
+            directory.mkdir(parents=True)
+            engine, _ = self.make_engine(directory)
+            opened = engine.prepare(admit=True)
+            ids = opened['manifest']['compact_batch']['primary_unit_ids']
+            self.assertGreaterEqual(len(ids), 3)
+            # First reply supplies a 1-sentence anchor for a 2-sentence need -> repairable anchor_coverage_mismatch.
+            bad = {'st': 'complete',
+                   'needs': [{'refs': [ids[0], ids[1]], 'anc': 'The court applied Smith',
+                              'attr': 'court', 'rc': 'authority_reference', 'ok': True,
+                              'rq': 'Smith authority rule and Brown application'}],
+                   'ns': ids[2:], 'mc': [], 'cont': None}
+            engine.reply(opened['request_id'], action=bad,
+                telemetry=ModelReply(action=bad, input_tokens=opened['input_tokens'],
+                                     output_tokens=40, latency_ms=10.0),
+                transport_metadata={'backend': 'offline_fixture', 'submission_attempted': False})
+            repaired_req = engine.prepare(admit=True)
+            self.assertEqual(repaired_req['manifest']['compact_batch']['request_kind'], 'repair')
+            self.assertIn('set anc=null', repaired_req['payload']['compact_survey'])
+            fixed = {'st': 'complete',
+                     'needs': [{'refs': [ids[0], ids[1]], 'anc': None,
+                                'attr': 'court', 'rc': 'authority_reference', 'ok': True,
+                                'rq': 'Smith authority rule and Brown application'}],
+                     'ns': ids[2:], 'mc': [], 'cont': None}
+            engine.reply(repaired_req['request_id'], action=fixed,
+                telemetry=ModelReply(action=fixed, input_tokens=repaired_req['input_tokens'],
+                                     output_tokens=32, latency_ms=10.0),
+                transport_metadata={'backend': 'offline_fixture', 'submission_attempted': False})
+            engine.execute_pending()
+            ctx = engine.context()
+            self.assertEqual(ctx['survey']['phase'], 'retrieval')
+            self.assertEqual(len(ctx['compact_survey']['accepted_needs']), 1)
+            self.assertEqual(ctx['compact_survey']['accepted_needs'][0]['source_refs'], [ids[0], ids[1]])
+
 
 if __name__ == '__main__':
     unittest.main()
