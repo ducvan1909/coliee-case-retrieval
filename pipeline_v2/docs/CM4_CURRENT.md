@@ -1,5 +1,7 @@
 # CM4 — điểm vào hiện hành
 
+**Citation Review · PLAN_ONLY · 15/12/2026.** [Bản ngắn](plan/CM4_CITATION_REVIEW_OVERVIEW.md) và [kế hoạch cho Codex](plan/CM4_CITATION_REVIEW_CODEX.md) tách hồ sơ bản án dùng lại khỏi bằng chứng đối chiếu từng viện dẫn. Đề xuất độc lập với E1-Compact. Chưa đổi runtime, campaign hay phân công vận hành.
+
 ## Phân công cho lần giao việc tiếp theo — 14/12/2026
 
 Người dùng giao **Codex chuẩn bị code nền/phần cơ bản và kiểm local; AG phụ trách toàn bộ chuẩn bị và vận hành run thật**. Codex bàn giao commit, kiểm fixture/mock, cách dùng CLI và hạn chế; không chọn query case, tạo/prepare campaign thật, khóa cấu hình/pins hay seal READY, kể cả offline. AG chọn query case trong phạm vi được giao, chốt campaign/continuation, kiểm tài sản/trạng thái, khóa pins, prepare/preflight/verify/seal và deploy/chạy/giám sát/đánh giá. Xem [phân công chi tiết](../../AGENTS.md), [runbook](CM4_AG_RUNBOOK.md) và [giám sát AG](CM4_AG_MONITORING.md).
