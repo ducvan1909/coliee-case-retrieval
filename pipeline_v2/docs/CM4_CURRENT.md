@@ -1,10 +1,14 @@
 # CM4 — điểm vào hiện hành
 
-## Parser pause/recovery: code đã triển khai, target đang nghiệm thu
+## Parser pause/recovery: AG tiếp quản phần vận hành còn lại
 
 [Kế hoạch](plan/CM4_RESPONSE_SCHEMA_RECOVERY.md), [checkpoint nghiệm thu](../reviews/cm4_response_schema_recovery_20261213/REPORT.md). Đã sửa nhận diện ResponseSchemaError để pause bền; adapter migrate giữ toàn prefix terminal rồi append recovery/authorization event có proof, quyền chỉ một admission mới, capsule authority hỗ trợ continuation tiếp theo. Reviewer độc lập latest adapter/RuntimeSnapshot **28/28 PASS**; sau actual header mismatch đã bổ sung derived assessment fingerprint rule hẹp, **18/18 targeted PASS**. Không đổi model/chunk/reranker/caps hoặc chạy inference/deploy.
 
-Nguồn `selected10-evidencefix-20261213`, active `038947.txt`: 1.464 events, 366 logical requests/367 physical attempts, ba query case trước COMPLETE. Failed target `continue-4d5619d4b80f4730e8c2a985` giữ nguyên unready, không import/fence; lỗi header do derived fingerprint của ledger đã được xác định và review. Freeze3 đang chuẩn bị target mới bằng policy exact digests. **Chưa có handoff READY cho AG; không resume source terminal hoặc failed target.** Chỉ dùng target/next request/lệnh từ nghiệm thu cuối sẽ được cập nhật ở đây.
+Nguồn `selected10-evidencefix-20261213`, active `038947.txt`: 1.464 events, 366 logical requests/367 physical attempts, ba query case trước COMPLETE. Failed target `continue-4d5619d4b80f4730e8c2a985` giữ nguyên unready, không import/fence; lỗi header do derived fingerprint của ledger đã được xác định và review. Code freeze3 đã push `fcd2e0f`; target mới đang prepare là `continue-c74bfd5566f396690c56a784`.
+
+Người dùng ngày 14/12 giao phần còn lại cho AG. Dùng [gói tiếp quản AG](../reviews/cm4_response_schema_recovery_20261213/AG_RUN.md): theo dõi prepare hiện có, không tạo lượt chạy trùng; nghiệm thu offline bằng verify; chỉ resume khi READY/PREPARED/ACCEPTANCE và status gates đều PASS, rồi giám sát theo workload đã pin. Lần kiểm bàn giao 00:25 giờ Việt Nam: phase append_recovery, 1.901 files/378.824.841 bytes đã copy, **READY và PREPARED chưa có**. Đây là snapshot bàn giao, không phải PASS vận hành. Không resume source terminal hoặc failed target. AG lưu next request ID và evidence cuối từ artifact thật, không đoán ID hoặc sửa pins.
+
+**Cập nhật:** prepare đã ghi ready lúc 00:50:57 ngày 14/12 giờ Việt Nam. Sealed READY/PREPARED PASS, source prefix 1.464 → recovered head 1.465, hai preview cùng request `7ffa1b4cf662056550c9cbb137b079ac6f15a7a36e05e887f2f9e6520f49cd5a`, 0 provider/helper calls. ACCEPTANCE chưa có; AG chạy bước 2 trong gói bàn giao, không chạy lại prepare và chưa resume trước verify/status PASS.
 
 ## Generic migration offline — 13/12/2026
 
