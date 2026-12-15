@@ -2670,6 +2670,21 @@ class Engine:
                     tokens = self.harness._count(encode(wire))
             if tokens > budget.max_payload_tokens:
                 return {'unfit': 'Review packet exceeds input budget'}
+            # Fit legacy first: savings never admit a larger byte window or menu.
+            from .model_view import deduplicate_candidate_text, expand_candidate_text
+            candidate = deduplicate_candidate_text(wire, payload.get('excerpts', []), aliases)
+            if candidate is not wire:
+                try:
+                    if policy is not None:
+                        projected, count, frozen = policy.prepare(candidate, wire_schema,
+                            max_payload_tokens=budget.max_payload_tokens)
+                    else:
+                        projected, frozen = candidate, None
+                        count = self.harness._count(encode(candidate))
+                    if (count < tokens and expand_candidate_text(projected, payload.get('excerpts', []), aliases) == wire):
+                        wire, tokens, spec = projected, count, frozen
+                except (PromptBudgetExceeded, KeyError, TypeError, ValueError):
+                    pass  # Unsupported renderers retain the already fitted legacy input.
             return wire, wire_schema, aliases, tokens, spec
         result = memo.get_or_build(key, build) if memo is not None else build()
         if isinstance(result, dict) and 'unfit' in result:

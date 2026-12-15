@@ -219,6 +219,10 @@ def visible_refs(wire, rows, aliases):
     to the verified canonical source, then compare case, bytes and literal text.
     Truncated records conservatively prove no delivery of their canonical ref.
     """
+    from .model_view import expand_candidate_text
+    wire = expand_candidate_text(wire, rows, aliases)
+    if wire is None:
+        return []
     records = {row['ref']: row for row in rows}
     found = set()
     for item in wire.get('excerpts', []):

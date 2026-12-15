@@ -405,3 +405,142 @@ def restore_action(action, aliases, *, compact_v2=False):
         elif field == 'speaker' and isinstance(value, dict) and isinstance(side := value.get('side'), str):
             value['side'] = _INTERNAL_SIDES.get(side, side)
     return restored
+
+
+def expand_candidate_text(wire, rows, aliases):
+    """Reconstruct only source-bound literal slices actually present on the wire."""
+    if 'candidate_text_blocks' not in wire:
+        return wire
+    blocks = wire['candidate_text_blocks']
+    if not isinstance(blocks, dict) or not blocks:
+        return None
+    canonical = {row['ref']: row for row in rows}
+    if len(canonical) != len(rows) or len(set(aliases.values())) != len(aliases):
+        return None
+    result = deepcopy(wire)
+    result.pop('candidate_text_blocks')
+    if result.pop('candidate_text_guidance', None) != _CANDIDATE_TEXT_GUIDANCE:
+        return None
+    used, seen = set(), set()
+    for item in result.get('excerpts', []):
+        if 'text_block' not in item:
+            continue
+        key = item.pop('text_block')
+        ref = aliases.get(item.get('ref'), item.get('ref'))
+        row = canonical.get(ref)
+        if not isinstance(key, str):
+            return None
+        block = blocks.get(key)
+        if ref in seen or key in aliases or key in canonical or row is None or not isinstance(block, dict) or 'text' in item:
+            return None
+        seen.add(ref)
+        used.add(key)
+        span, outer = item.get('span_bytes'), block.get('span_bytes')
+        if not all(isinstance(v, (list, tuple)) and len(v) == 2 and all(type(n) is int for n in v) for v in (span, outer)):
+            return None
+        if not (outer[0] <= span[0] < span[1] <= outer[1]) or not isinstance(block.get('text'), str):
+            return None
+        raw = block['text'].encode('utf-8')
+        if len(raw) != outer[1]-outer[0] or (block.get('case_id'), block.get('source_hash')) != (row['case_id'], row.get('source_hash')):
+            return None
+        if block.get('source_version') != repr((row.get('source_version'), row.get('version'), row.get('source_revision'))):
+            return None
+        if item.get('case_id') != row['case_id'] or list(span) != list(row['span_bytes']):
+            return None
+        try:
+            item['text'] = raw[span[0]-outer[0]:span[1]-outer[0]].decode('utf-8')
+        except UnicodeDecodeError:
+            return None
+        if item['text'] != row['text']:
+            return None
+    if used != set(blocks):
+        return None
+    # Every block byte must be accounted for by an original canonical ref.
+    for key in used:
+        spans = sorted(tuple(item['span_bytes']) for item in wire['excerpts'] if item.get('text_block') == key)
+        cursor = blocks[key]['span_bytes'][0]
+        for left, right in spans:
+            if left > cursor:
+                return None
+            cursor = max(cursor, right)
+        if cursor != blocks[key]['span_bytes'][1]:
+            return None
+    return result
+
+
+def deduplicate_candidate_text(wire, rows, aliases):
+    """Offer shared UTF-8 blocks; caller must measure the complete rendered input."""
+    if 'candidate_text_blocks' in wire or 'candidate_text_guidance' in wire:
+        return wire
+    canonical = {row['ref']: row for row in rows}
+    if len(canonical) != len(rows) or len(set(aliases.values())) != len(aliases):
+        return wire
+    context = wire.get('m6', {}).get('cm_context', {})
+    candidate_id = context.get('candidate_id')
+    if context.get('mode') not in ('assessment', 'identity_check') or not candidate_id:
+        return wire
+    groups = {}
+    seen = set()
+    for index, item in enumerate(wire.get('excerpts', [])):
+        ref = aliases.get(item.get('ref'), item.get('ref'))
+        if ref in seen:
+            return wire
+        seen.add(ref)
+        row = canonical.get(ref)
+        if row is None or row.get('case_id') != candidate_id or not row.get('source_hash') or item.get('source_hash', row['source_hash']) != row['source_hash']:
+            continue
+        span = row.get('span_bytes')
+        if not (isinstance(span, (list, tuple)) and len(span) == 2 and all(type(n) is int for n in span) and 0 <= span[0] < span[1]):
+            continue
+        if (item.get('case_id') != row['case_id'] or item.get('text') != row.get('text') or list(item.get('span_bytes', [])) != list(span)
+                or not isinstance(row.get('text'), str) or len(row['text'].encode('utf-8')) != span[1]-span[0]):
+            continue
+        version = repr((row.get('source_version'), row.get('version'), row.get('source_revision')))
+        groups.setdefault((row['case_id'], row['source_hash'], version), []).append((index, row))
+    result = deepcopy(wire)
+    blocks = {}
+    for (case_id, source_hash, version), members in groups.items():
+        members.sort(key=lambda pair: tuple(pair[1]['span_bytes']))
+        components = []
+        for member in members:
+            if not components or member[1]['span_bytes'][0] >= max(r['span_bytes'][1] for _, r in components[-1]):
+                components.append([])
+            components[-1].append(member)
+        for component in components:
+            if len(component) < 2:
+                continue
+            start = component[0][1]['span_bytes'][0]
+            raw = b''
+            valid = True
+            for _, row in component:
+                left, right = row['span_bytes']
+                value = row['text'].encode('utf-8')
+                overlap = min(len(raw)-(left-start), len(value))
+                if overlap < 0 or raw[left-start:left-start+overlap] != value[:overlap]:
+                    valid = False
+                    break
+                raw += value[overlap:]
+            if not valid:
+                continue
+            key = 'candidate_text_' + str(len(blocks)+1)
+            def contains(value):
+                if isinstance(value, dict):
+                    return key in value or any(contains(v) for v in value.values())
+                if isinstance(value, (list, tuple)):
+                    return any(contains(v) for v in value)
+                return value == key
+            if key in aliases or key in canonical or contains(wire):
+                return wire
+            blocks[key] = {'case_id': case_id, 'source_hash': source_hash, 'source_version': version,
+                           'span_bytes': [start, start+len(raw)], 'text': raw.decode('utf-8')}
+            for index, _ in component:
+                result['excerpts'][index].pop('text')
+                result['excerpts'][index]['text_block'] = key
+    if not blocks:
+        return wire
+    result['candidate_text_blocks'] = blocks
+    result['candidate_text_guidance'] = _CANDIDATE_TEXT_GUIDANCE
+    return result if expand_candidate_text(result, rows, aliases) == wire else wire
+
+
+_CANDIDATE_TEXT_GUIDANCE = ('Each excerpt text_block points to candidate_text_blocks. Its original span_bytes selects only that UTF-8 byte slice relative to the block span start. Preserve each excerpt ref, role and attribution separately; block keys are not action refs.')
