@@ -1,24 +1,32 @@
-# Giảm thời gian chờ và chi phí review sau E1-Compact
+# Giảm chi phí review sau E1-Compact
 
-**15/12/2026 · Đề xuất cho nhánh compact-survey.** [Hướng dẫn triển khai](CM4_REVIEW_EFFICIENCY_CODEX.md)
+**15/12/2026 · M1 đã kiểm offline, tiếp theo là M2a.** [Kế hoạch chi tiết cho Codex](CM4_REVIEW_EFFICIENCY_CODEX.md)
 
-Survey đã rẻ hơn, nhưng toàn bộ hai query case thử nghiệm tốn thêm 26,7% chi phí OpenRouter đã biết so với đối chứng. Số án đúng tìm được vẫn là 2/6. Có hai vấn đề cần xử lý riêng.
+Giữ mỗi lượt đánh giá tập trung vào **một candidate case cho một mục tiêu viện dẫn**. Cho phép model đọc thêm khi cần. Một candidate case có thể phù hợp với viện dẫn này và không phù hợp với viện dẫn khác.
 
-| Vấn đề | Bằng chứng | Thay đổi đề xuất |
-|---|---|---|
-| Máy mất nhiều thời gian kiểm ngân sách | Trên `053591.txt`, dựng context mất 73 phút. Khoảng từ lúc kết thúc chờ model tới lúc thực thi action chiếm thêm khoảng 76 phút. Profiling cho thấy việc sao chép lịch sử request rất tốn thời gian | Khi kiểm ngân sách, chỉ đọc các con số cần thiết. Giữ nguyên giới hạn, cách tính tiền và lịch sử gốc |
-| Model nhận lại dữ liệu và phải điều hướng nhiều lần | 263/669 lượt Phase 2 dùng để mở candidate case, chuyển trang hoặc đóng search query | Bỏ phần gửi trùng khi vẫn giữ đủ dẫn chứng. Để máy thực hiện thao tác chỉ còn một lựa chọn hợp lệ |
+## Vì sao ưu tiên cách này?
 
-## Ba con số cùng đúng
+Trong hai query case E1, Phase 2 chiếm 669/704 lượt gọi và 94,38% phí OpenRouter đã biết. Trong input do tokenizer local đo, nguyên văn candidate case chỉ chiếm 10,39%. Tham chiếu bằng chứng chiếm 19,89%, schema trong prompt 12,54% và nội dung query case 11,96%. Vì vậy cần đo phần gửi trùng trước khi cắt nội dung bản án.
 
-Trên hai query case E1, tổng phí OpenRouter đã biết là **0,25592 USD**. Riêng các lượt đánh giá và kiểm tra định danh chiếm **80,43%**. Cộng mở candidate case là **90,81%**. Cộng cả chuyển trang và đóng search query là **94,38%**. Còn ba lần gọi chưa rõ phí và chi phí Modal chưa được xác định.
+Mô phỏng với 40% cặp cần đọc thêm một lượt và không lỗi cho chi phí Phase 2 khoảng 0,07604 USD khi đánh giá riêng và 0,07646 USD khi ghép bốn candidate case. Cả hai đều giả định host thay toàn bộ điều hướng. **Mức giảm 68–75% chưa được xác nhận**. Chưa có bằng chứng về chất lượng hoặc thời gian chạy thật sau thay đổi.
 
-## Giữ điều gì khi tối ưu?
+## Thứ tự thực hiện
 
-Vẫn đánh giá từng nguồn được viện dẫn với từng candidate case. Một candidate case có thể đúng cho nguồn này và sai cho nguồn khác. Ví dụ, `053591.txt` trích quyết định năm 2008 của Lagacé, bên trong có viện dẫn năm 2007. Bác `030760.txt` cho nguồn năm 2007 không giải quyết câu hỏi về nguồn năm 2008.
+| Mốc | Thay đổi và điều kiện |
+|---|---|
+| M1 · Xong offline | Trên fixture 535 requests, thời gian kiểm usage giảm từ 1,59 giây xuống 0,022 giây. Chưa đo toàn pipeline sau sửa |
+| **M2a · Làm ngay** | Kiểm tra vì sao model còn phải giải phóng yêu cầu đọc khi đoạn cần đọc có vẻ đã xuất hiện. Chỉ sửa khi chứng minh đủ bằng chứng ở đúng lượt |
+| **AG · Song song M2a** | Dựng lại chi phí từng thay đổi trên lịch sử, giữ các lượt đọc thêm, retry và kết luận cần thiết |
+| M2b → M2c | Sau audit, lần lượt bỏ đoạn trùng và rút gọn cách biểu diễn refs, hướng dẫn, schema. Đo riêng từng bước |
+| M3a → M3b | Tự động hóa thao tác chỉ có một lựa chọn. Thử riêng phương án host quản lý toàn bộ hàng đợi nếu bảo toàn được công việc |
+| M4 | Thử trích định danh và vị trí bằng CPU, có nguồn đối chiếu và cache trong một query case |
+| M5 · Chất lượng | Theo [kế hoạch Citation Review](CM4_CITATION_REVIEW_OVERVIEW.md), đánh giá riêng cách xác định nguồn và phân biệt viện dẫn lồng |
+| M6 · Tùy kết quả | Chỉ cân nhắc ghép nhiều candidate case khi có lợi ích bổ sung so với đánh giá riêng đã tối ưu |
 
-Không tự đổi kết quả chưa rõ thành âm, không bỏ bằng chứng cần phân biệt hai nguồn, không gộp nhiều candidate case vào một lượt. [Kế hoạch hồ sơ và bằng chứng viện dẫn](CM4_CITATION_REVIEW_OVERVIEW.md) vẫn là thử nghiệm chất lượng riêng.
+## Vai trò của Case Profile
 
-## Khi nào coi là có tiến bộ?
+Giữ nguyên E1. Header trước đoạn đánh số có thể nằm ngoài phần survey gửi model. CPU có thể đọc nguồn đầy đủ để tìm ngày, tòa, thẩm phán và vị trí bằng chứng. Trường mơ hồ cần được xác minh. Không dùng metadata thiếu để loại án hoặc dùng lại kết luận của cặp khác.
 
-Đo riêng thời gian máy xử lý và số token đã gửi. Bước đầu phải cho cùng quyết định kiểm ngân sách và cùng nội dung gửi model. Các bước làm thay đổi prompt hoặc thứ tự tương tác cần so sánh với model thật trước khi kết luận chất lượng được giữ nguyên. Mức giảm chi phí 36–43% trong các mô phỏng có phạm vi khác nhau, chưa phải cam kết.
+Trong hai tập lịch sử mở rộng, khoảng 81–82% candidate case chỉ xuất hiện một lần. Hoãn tạo hồ sơ hàng loạt bằng model và cache xuyên query case. Đo lợi ích tăng thêm của profile sau khi đã bỏ đoạn trùng.
+
+**Điểm dừng hiện tại là M2a.** Mỗi mốc tiếp theo cần được giao riêng. Giữ main, compact-survey và M1 làm đối chứng runtime. AG phụ trách mọi vận hành thật khi được giao.
