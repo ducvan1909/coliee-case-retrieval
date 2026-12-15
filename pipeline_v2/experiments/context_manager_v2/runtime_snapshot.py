@@ -32,6 +32,19 @@ class StateView:
     def __init__(self, runtime):
         self._runtime, self._generation = runtime, runtime.generation
 
+    def request_budget_limits(self, request_id):
+        """Detach only admission counters, checked against this view's generation.
+
+        Keep absent keys absent so the caller retains its ordered, short-circuit
+        checks. No payload or context is traversed and nothing is cached.
+        """
+        runtime = self._runtime
+        if runtime.generation != self._generation or not runtime.valid:
+            raise HarnessError('Runtime read view crossed a committed boundary')
+        request = runtime.state.requests[request_id]
+        return {key: deepcopy(request[key])
+                for key in ('admitted_input_tokens', 'output_token_cap') if key in request}
+
     def __getattr__(self, name):
         runtime = self._runtime
         if runtime.generation != self._generation or not runtime.valid:
