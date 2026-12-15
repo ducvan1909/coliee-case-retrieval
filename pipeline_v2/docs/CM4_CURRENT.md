@@ -1,5 +1,7 @@
 # CM4 — điểm vào hiện hành
 
+**Hiệu năng review · PLAN_ONLY · 15/12/2026, 12:27 giờ Việt Nam.** [Bản ngắn](plan/CM4_REVIEW_EFFICIENCY_OVERVIEW.md) và [chỉ dẫn Codex](plan/CM4_REVIEW_EFFICIENCY_CODEX.md) dựa trên audit hai query case E1. Mốc đầu chỉ tối ưu kiểm ngân sách trên bản thử cách ly từ compact-survey. Giữ riêng kế hoạch Citation Review bên dưới. Chưa sửa runtime hoặc chuyển campaign.
+
 **Citation Review · PLAN_ONLY · 15/12/2026.** [Bản ngắn](plan/CM4_CITATION_REVIEW_OVERVIEW.md) và [kế hoạch cho Codex](plan/CM4_CITATION_REVIEW_CODEX.md) tách hồ sơ bản án dùng lại khỏi bằng chứng đối chiếu từng viện dẫn. Đề xuất độc lập với E1-Compact. Chưa đổi runtime, campaign hay phân công vận hành.
 
 ## Phân công cho lần giao việc tiếp theo — 14/12/2026
