@@ -499,7 +499,7 @@ def _identity_view(engine, state, context, query, packet):
     return payload, {'type': 'object', 'anyOf': [branch]}, {}, rows
 
 
-def compile_view(engine, state, context, query, byte_limit):
+def compile_view(engine, state, context, query, byte_limit, *, project_actions=True):
     """Build only source text and valid choices; retrieval scores stay outside."""
     from . import query_review
     local = context.get('passage_session', {})
@@ -960,7 +960,7 @@ def compile_view(engine, state, context, query, byte_limit):
         payload['m6']['citation_schema_policy'] = citation_contract.NATIVE_SCHEMA_POLICY
         payload['m6']['citation_prompt_version'] = getattr(engine,'citation_prompt_version','citation_v1')
     compiled = (payload, {'type':'object','anyOf':branches}, handles, rows)
-    if getattr(engine, 'action_contract_enabled', False) and active_case and identity_enabled:
+    if project_actions and getattr(engine, 'action_contract_enabled', False) and active_case and identity_enabled:
         from . import action_contract
         return action_contract.project(engine, context, query, compiled)
     return compiled
@@ -971,7 +971,14 @@ def execute(engine, db, state, context, query, action, manifest, action_id):
     # Writes always operate on the writer-synchronized internal state.
     if getattr(engine, '_runtime', None) is not None:
         state = engine._state(db)
+    from . import action_contract
+    action_contract.validate_visibility(engine, state, context, query, manifest)
     name, args = action['action'], action['args']
+    if manifest.get('review_evidence_visibility') is not None:
+        refs = [ref for field in ('a_refs', 'b_refs', 'identity_refs') for ref in args.get(field, [])]
+        refs.extend(ref for values in args.get('retain_evidence', {}).values() for ref in values)
+        if any(ref not in state.delivered for ref in refs):
+            raise HarnessError('Review action requires receipt-confirmed evidence refs')
     if name == 'release_requested_evidence':
         from . import action_contract, grammar_compat
         grammar_compat.check_reason(action)

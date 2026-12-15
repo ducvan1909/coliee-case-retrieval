@@ -1,4 +1,90 @@
-# M2a — Review Evidence Lifecycle investigation (BLOCKED_SCOPE)
+# M2a — Review Evidence Lifecycle Fix
+
+**LOCAL ACCEPTANCE WITH PRE-EXISTING ASSET ERRORS · 15/12/2026, 17:59 ICT.** Continued on `codex/review-efficiency-m2a` from checkpoint `9010e29`, exact M1 base `53761fc5801dcd7b1dcf92b3a73ed31838c5e533`. The user's new authorization explicitly permits `Engine.prepare` and its direct final-fit/request/manifest helpers. BLOCKED_SCOPE is resolved. No new branch or main merge; M1 and operational compact-survey are unchanged. Stop after M2a.
+
+## Final solution and lifecycle
+
+The original one-turn mismatch is confirmed: menu projection used receipt-confirmed historical bytes before the current request's final wire was known. The repair keeps historical receipt coverage, current visibility and durable received state separate.
+
+- `passage_review.compile_view(..., project_actions=False)` lets Engine retain the unrestricted semantic action contract; the default remains conservative for other callers.
+- `Engine._fit_review_evidence_payload` first fits the conservative menu. `action_contract.visible_refs/visibility` then compares actual final wire literals against canonical verified records through issued aliases: exact case, source hash binding, byte offsets, literal text and UTF-8 length. Metadata/handles/previews alone do not count. Complete canonical records may union across adjacent/overlapping spans and with prior receipt bytes; truncated records are conservatively excluded.
+- If new pending keys are fully covered, project and fit the expanded menu once. Recheck the resulting final wire using the same historical snapshot. If a grant disappears, overflows, or leaves no action, reuse the already fitted safe payload/schema. At most **two fit calls per payload/byte window**; the existing bounded outer byte-window search remains, so this is not a claim of two calls for every whole prepare under overflow.
+- Only after the chosen fit does prepare compute the logical request ID and freeze proof into the existing fingerprinted manifest. Proof binds request/revision, canonical query case–search query–candidate case pair, pending key/role/source/hash/span, final payload/schema and prior/current coverage. No admission, usage increment, received state or delivery is written by trial fits or `admit=False`.
+- Admission keeps canonical records/provenance but `current_payload_source_refs` includes only complete literals actually visible in that final wire. Hidden canonical records cannot become falsely delivered after receipt.
+- `passage_review.execute` validates proof against the exact admitted manifest/payload/schema/excerpts, unchanged context and matching successful receipt (`received_response=True`, schema passed, no telemetry error). It handles both pending-action validation and Engine's active-action stage, where pending_action has already cleared. Coverage is recomputed; mismatches fail closed. Action evidence refs must be receipt-confirmed before use.
+- Only the existing valid receipt lifecycle can resolve persistent pending to received. Explicit release still requires the correct key/reason, and conclusion still uses all original verdict/ref/identity checks. No automatic release/conclusion or fabricated receipt.
+
+Legacy manifests without the optional proof retain their existing compatibility behavior; this is not a migration or retroactive repair of historical receipts. No ledger/checkpoint schema version, receipt writer or Engine.execute_pending change.
+
+Production files/symbols changed: `action_contract.py` (project, visible_refs, visibility, validate_visibility), `engine.py` (direct final-fit helper and both normal/frozen-fallback prepare paths plus manifest/admission construction), `passage_review.py` (deferred projection and action validation). `evidence_packet.py` and M1 budget code remain unchanged. Other changed files are the existing lifecycle test, this report and branch-local CM4_CURRENT.
+
+## Offline result, not realized savings
+
+The original 64-row classification/provenance table is preserved below; no full audit was rerun. New coverage acceptance reads those exact historical final-wire payloads/manifests and exercises the new path with a controlled menu/renderer fixture.
+
+| Evidence category | Requests | M2a coverage/menu fixture result |
+|---|---:|---|
+| B: fully in the current payload | 44 | Current-request grant possible; old scope no longer blocks by itself |
+| C: partial current, complete with prior receipt bytes | 3 | Union grant possible |
+| C: still missing bytes after the union | 17 | Finalization remains blocked |
+| A / D / E / F / G | 0 | None in these 64 under the recorded audit method |
+
+**REPLAYED:** source-bound historical coverage. **SIMULATED:** the unrestricted menu/renderer fixture and downstream choices, not the original full prompt/schema or model judgment. Controlled menus change for 47 scopes, with 34 distinct query case/candidate case pairs; the 44 current-only scopes affect 31 such pairs. All 17 missing scopes remain pending. Actual historical commits already recorded 47 received/17 released; they are preserved, not rewritten.
+
+A coverage grant does not prove the semantic prerequisites for conclusion. **Potential request savings remain UNKNOWN; actual requests saved=0 in this offline work.** The 47 are coverage opportunities, not 47 removable model calls. Legal verdict quality/COLIEE F1 and production prompt token delta remain unmeasured.
+
+## Tests and independent acceptance
+
+- New lifecycle module: **27/27 PASS, no expected failure**. The original reproducer now passes through the actual final-fit helper; direct pre-fit project remains conservative.
+- Final Main run: **114 tests in 36.098 s, 3 subtest errors, 5 skips**. Independent tester_advanced run: **113 tests in 29.566 s, same 3 errors/5 skips** (same final production, before the additional positive frozen test); independent final lifecycle 27/27 PASS in 8.494 s. No new regression was found. The whole regression suite is not labeled PASS.
+- All three errors are the same missing historical `case.json` files for `Q22_032817`, `Q49_087624`, `Q47_018712` in `test_real_source_examples_preserve_union_hashes_and_original_provenance`. The reviewer ran the identical test on M1: 1 test with the same 3 FileNotFoundError subtests. Searches/checks at main, compact-survey, M1 and local files did not recover matching version/provenance; no fake fixture or historical snapshot edit.
+- Five existing skips: pinned local tokenizer assets expected by the old fixture path (one); original pilot candidate (two); canonical pilot corpus (two). The separate CPU benchmark uses the installed tokenizer by absolute path and verifies its pinned SHA-256; this does not restore the old integration fixtures.
+
+Coverage includes full/one-byte-short/partial, adjacency/overlap/gap, multibyte UTF-8, wrong source/case/role/ref/alias, many pending keys, historical/current union, second-fit drop/truncate/overflow/nonconvergence, safe fallback/no actions, pure preview, one admission/usage increment, manifest/payload/schema/key/source/span/revision mismatch, invalid/stale/duplicate receipt, real error/unknown rejection, valid receipt commit, crash before receipt, reopen after receipt and duplicate commit rejection. Added actual newly-unlocked conclusion commit, positive frozen conclusion with original identity/ref checks, fault-injected inconsistent menu blocked at commit, and frozen fallback through receipt/commit/reopen. Retry proof with a new request retains the old failed receipt; inherited M1 tests verify retry charges. This is fixture/mock acceptance, not provider retry execution.
+
+Local bugs found and corrected during review: tuple/list offset equality after JSON serialization, mixed tuple/list coverage union, and the no-admissible-action optimistic branch. Final tests exercise those cases. Main reviewed the diff against M1; implementer and tester_advanced independently reviewed the final production boundaries.
+
+## CPU cost and preservation of M1
+
+MEASURED fixture medians, three repeats. Actual Engine.prepare compares the frozen M1 method with M2a, using real pinned Qwen tokenizer on JSON payload/schema and actual admission budget wrappers. Fit trials do not create provider requests.
+
+| Fixture, admitted prepare | Fits / tokenizer calls M1→M2a | JSON serializations | CPU ms | Peak Python bytes |
+|---|---|---|---|---|
+| Small partial scope | 1→1 / 1→1 | 59→59 | 78.125→78.125 | 556540→560572 |
+| Full scope fixture | 1→2 / 1→2 | 67→70 | 78.125→125.000 | 578429→685680 |
+| Full scope + 535 synthetic history entries | 1→2 / 1→2 | 67→70 | 93.750→125.000 | 579101→689472 |
+
+All samples: **historical payload deepcopy count=0**, preview budget checks=0, admitted budget checks=2, preview request usage delta=0 and admitted delta=1. The fix adds bounded current-payload work; it does not restore M1's historical-payload deepcopy. Existing receipt scans and usage aggregation remain.
+
+Limits: the source fixture is small, “full” means a complete requested scope rather than a production-sized full review; 535 entries are in-memory synthetic admissions/receipts added to a tiny real durable fixture, not a 535-event ledger replay. M1's frozen prepare uses unchanged helpers/current conservative projection defaults. The tokenizer input excludes the real production chat template/instructions. M1 runs before M2a, preview before admission, and instrumentation/tracemalloc/cache effects are included; Windows CPU timer granularity is about 15.625 ms. Peak is extra Python allocation, not RSS. The raw 36 samples are retained at the end. A full-scope fixture has **+650 JSON/schema input tokens (2082→2732)** due to the expanded available actions; this is not a production token-saving measurement. No new CPU optimization was added.
+
+## Reproduction and operational handoff
+
+From this isolated checkout:
+
+```powershell
+E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -B -m unittest -v pipeline_v2.experiments.context_manager_v2.tests.test_review_evidence_lifecycle
+E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -B -m unittest pipeline_v2.experiments.context_manager_v2.tests.test_review_evidence_lifecycle pipeline_v2.experiments.context_manager_v2.tests.test_evidence_packet pipeline_v2.experiments.context_manager_v2.tests.test_evidence_continuity pipeline_v2.experiments.context_manager_v2.tests.test_passage_review pipeline_v2.experiments.context_manager_v2.tests.test_merged_hardening pipeline_v2.experiments.context_manager_v2.tests.test_recovery_contract_regressions pipeline_v2.experiments.context_manager_v2.tests.test_review_budget_view
+E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -B -c "import json; from pipeline_v2.experiments.context_manager_v2.tests.test_review_evidence_lifecycle import offline_prepare_benchmark; print(json.dumps(offline_prepare_benchmark(), indent=2))"
+```
+
+Prove the missing dependency on the M1 checkout without modifying it:
+
+```powershell
+E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -B -m unittest -v pipeline_v2.experiments.context_manager_v2.tests.test_evidence_packet.PacketEngineTests.test_real_source_examples_preserve_union_hashes_and_original_provenance
+```
+
+CLI/operational scope is unchanged. No campaign was selected/prepared/pinned/sealed/migrated/resumed, no inference/deploy/helper call. New provider requests/tokens/retries/errors/unknown attempts and cost are all zero; benchmark/test telemetry is synthetic, not charged usage. Existing historical costs/unknowns/retries remain in their original artifacts.
+
+AG must use separately authorized provenance-checked runtime preparation for any future operational use; this code does not authorize old pinned campaign resume. No M2b/M2c/M3, profile, batching, prompt/schema compression, semantic verdict change, model/chunk/reranker/cap or budget policy change. Remaining limitations are missing historical regression assets, conservative all-or-nothing canonical-ref visibility, compatibility behavior for old manifests, and absence of live quality/performance evidence.
+
+---
+
+## Preserved checkpoint investigation
+
+The following checkpoint-9010e29 investigation, original 64-row source table, reproducible audit code and earlier test results are retained for provenance. Its BLOCKED_SCOPE and “not implemented” statements describe that checkpoint only and are superseded by the final acceptance above. The final measured CPU samples follow the retained checkpoint.
+
+### Checkpoint 9010e29 — Review Evidence Lifecycle investigation (then BLOCKED_SCOPE)
 
 Checked 15 December 2026 (Asia/Saigon). Isolated branch `codex/review-efficiency-m2a`, exact base `53761fc5801dcd7b1dcf92b3a73ed31838c5e533`; main documents read at `2d8cb81`. M1 and operational compact-survey remain unchanged. This is an offline investigation/test handoff, **not completed acceptance of the lifecycle fix**.
 
@@ -451,3 +537,796 @@ Changed files: only the new lifecycle test, this REPORT.md and branch-local CM4_
 Root menu gate: action_contract.py:51 (pending_requests), :85 (project); passage_review.py:126 (delivered), :502 (compile_view), :969 (execute). Proposed additional file is only engine.py:3472 (Engine.prepare), with normal final fit at :3606 and frozen-packet fallback final fit at :3629; actual request ID at :3715 and manifest at :3717. Existing commit binding is :4259 (context equality) inside execute_pending (:4114). _fit_review_payload is :2633. These line numbers refer to exact M1/M2a base, not main.
 
 This is the recommended direct insertion point, not a proof that every imaginable in-scope design is impossible. Both implementer and independent reviewer found no verified in-scope design satisfying all required final-fit/request/commit guarantees; fitting inside project alone is insufficient. The explicit user scope gate is why implementation remains blocked.
+
+## M2a offline prepare CPU measurements (MEASURED fixture)
+
+```json
+{
+  "method": "Actual Engine.prepare M1 frozen method versus M2a, tiny durable fixture plus synthetic in-memory history, actual pinned Qwen tokenizer on JSON payload+schema; no production chat template or provider",
+  "repeats": 3,
+  "summary": [
+    {
+      "scenario": "small_partial",
+      "mode": "M1",
+      "admit": false,
+      "fits": 1,
+      "serializes": 55,
+      "tokenizes": 1,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.0625,
+      "wall_s": 0.05980599999020342,
+      "peak_bytes": 555541,
+      "input_tokens": 1734
+    },
+    {
+      "scenario": "small_partial",
+      "mode": "M1",
+      "admit": true,
+      "fits": 1,
+      "serializes": 59,
+      "tokenizes": 1,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.078125,
+      "wall_s": 0.07361759999184869,
+      "peak_bytes": 556540,
+      "input_tokens": 1734
+    },
+    {
+      "scenario": "small_partial",
+      "mode": "M2a",
+      "admit": false,
+      "fits": 1,
+      "serializes": 55,
+      "tokenizes": 1,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.046875,
+      "wall_s": 0.057916599995223805,
+      "peak_bytes": 558973,
+      "input_tokens": 1734
+    },
+    {
+      "scenario": "small_partial",
+      "mode": "M2a",
+      "admit": true,
+      "fits": 1,
+      "serializes": 59,
+      "tokenizes": 1,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.078125,
+      "wall_s": 0.07873350000591017,
+      "peak_bytes": 560572,
+      "input_tokens": 1734
+    },
+    {
+      "scenario": "large_full",
+      "mode": "M1",
+      "admit": false,
+      "fits": 1,
+      "serializes": 63,
+      "tokenizes": 1,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.0625,
+      "wall_s": 0.06215179999708198,
+      "peak_bytes": 576486,
+      "input_tokens": 2082
+    },
+    {
+      "scenario": "large_full",
+      "mode": "M1",
+      "admit": true,
+      "fits": 1,
+      "serializes": 67,
+      "tokenizes": 1,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.078125,
+      "wall_s": 0.07706980001239572,
+      "peak_bytes": 578429,
+      "input_tokens": 2082
+    },
+    {
+      "scenario": "large_full",
+      "mode": "M2a",
+      "admit": false,
+      "fits": 2,
+      "serializes": 66,
+      "tokenizes": 2,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.078125,
+      "wall_s": 0.08510709999245591,
+      "peak_bytes": 685041,
+      "input_tokens": 2732
+    },
+    {
+      "scenario": "large_full",
+      "mode": "M2a",
+      "admit": true,
+      "fits": 2,
+      "serializes": 70,
+      "tokenizes": 2,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.125,
+      "wall_s": 0.11764520000724588,
+      "peak_bytes": 685680,
+      "input_tokens": 2732
+    },
+    {
+      "scenario": "long_history_full",
+      "mode": "M1",
+      "admit": false,
+      "fits": 1,
+      "serializes": 63,
+      "tokenizes": 1,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.0625,
+      "wall_s": 0.06464210001286119,
+      "peak_bytes": 587886,
+      "input_tokens": 2082
+    },
+    {
+      "scenario": "long_history_full",
+      "mode": "M1",
+      "admit": true,
+      "fits": 1,
+      "serializes": 67,
+      "tokenizes": 1,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.09375,
+      "wall_s": 0.09672080000746064,
+      "peak_bytes": 579101,
+      "input_tokens": 2082
+    },
+    {
+      "scenario": "long_history_full",
+      "mode": "M2a",
+      "admit": false,
+      "fits": 2,
+      "serializes": 66,
+      "tokenizes": 2,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.09375,
+      "wall_s": 0.09156200000143144,
+      "peak_bytes": 699089,
+      "input_tokens": 2732
+    },
+    {
+      "scenario": "long_history_full",
+      "mode": "M2a",
+      "admit": true,
+      "fits": 2,
+      "serializes": 70,
+      "tokenizes": 2,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.125,
+      "wall_s": 0.12501940000220202,
+      "peak_bytes": 689472,
+      "input_tokens": 2732
+    }
+  ],
+  "samples": [
+    {
+      "scenario": "small_partial",
+      "mode": "M1",
+      "repeat": 0,
+      "admit": false,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 55,
+      "tokenizes": 1,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.078125,
+      "wall_s": 0.07459620000736322,
+      "peak_bytes": 555541,
+      "usage_request_delta": 0,
+      "input_tokens": 1734
+    },
+    {
+      "scenario": "small_partial",
+      "mode": "M1",
+      "repeat": 0,
+      "admit": true,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 59,
+      "tokenizes": 1,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.046875,
+      "wall_s": 0.073275000002468,
+      "peak_bytes": 556612,
+      "usage_request_delta": 1,
+      "input_tokens": 1734
+    },
+    {
+      "scenario": "small_partial",
+      "mode": "M1",
+      "repeat": 1,
+      "admit": false,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 55,
+      "tokenizes": 1,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.0625,
+      "wall_s": 0.058128500008024275,
+      "peak_bytes": 555549,
+      "usage_request_delta": 0,
+      "input_tokens": 1734
+    },
+    {
+      "scenario": "small_partial",
+      "mode": "M1",
+      "repeat": 1,
+      "admit": true,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 59,
+      "tokenizes": 1,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.09375,
+      "wall_s": 0.08631329999479931,
+      "peak_bytes": 556540,
+      "usage_request_delta": 1,
+      "input_tokens": 1734
+    },
+    {
+      "scenario": "small_partial",
+      "mode": "M1",
+      "repeat": 2,
+      "admit": false,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 55,
+      "tokenizes": 1,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.046875,
+      "wall_s": 0.05980599999020342,
+      "peak_bytes": 552917,
+      "usage_request_delta": 0,
+      "input_tokens": 1734
+    },
+    {
+      "scenario": "small_partial",
+      "mode": "M1",
+      "repeat": 2,
+      "admit": true,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 59,
+      "tokenizes": 1,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.078125,
+      "wall_s": 0.07361759999184869,
+      "peak_bytes": 553932,
+      "usage_request_delta": 1,
+      "input_tokens": 1734
+    },
+    {
+      "scenario": "small_partial",
+      "mode": "M2a",
+      "repeat": 0,
+      "admit": false,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 55,
+      "tokenizes": 1,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.046875,
+      "wall_s": 0.062312399997608736,
+      "peak_bytes": 561669,
+      "usage_request_delta": 0,
+      "input_tokens": 1734
+    },
+    {
+      "scenario": "small_partial",
+      "mode": "M2a",
+      "repeat": 0,
+      "admit": true,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 59,
+      "tokenizes": 1,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.078125,
+      "wall_s": 0.07873350000591017,
+      "peak_bytes": 562572,
+      "usage_request_delta": 1,
+      "input_tokens": 1734
+    },
+    {
+      "scenario": "small_partial",
+      "mode": "M2a",
+      "repeat": 1,
+      "admit": false,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 55,
+      "tokenizes": 1,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.046875,
+      "wall_s": 0.05698540000594221,
+      "peak_bytes": 558973,
+      "usage_request_delta": 0,
+      "input_tokens": 1734
+    },
+    {
+      "scenario": "small_partial",
+      "mode": "M2a",
+      "repeat": 1,
+      "admit": true,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 59,
+      "tokenizes": 1,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.046875,
+      "wall_s": 0.07081360000302084,
+      "peak_bytes": 560572,
+      "usage_request_delta": 1,
+      "input_tokens": 1734
+    },
+    {
+      "scenario": "small_partial",
+      "mode": "M2a",
+      "repeat": 2,
+      "admit": false,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 55,
+      "tokenizes": 1,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.046875,
+      "wall_s": 0.057916599995223805,
+      "peak_bytes": 547589,
+      "usage_request_delta": 0,
+      "input_tokens": 1734
+    },
+    {
+      "scenario": "small_partial",
+      "mode": "M2a",
+      "repeat": 2,
+      "admit": true,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 59,
+      "tokenizes": 1,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.09375,
+      "wall_s": 0.09269269999640528,
+      "peak_bytes": 559852,
+      "usage_request_delta": 1,
+      "input_tokens": 1734
+    },
+    {
+      "scenario": "large_full",
+      "mode": "M1",
+      "repeat": 0,
+      "admit": false,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 63,
+      "tokenizes": 1,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.0625,
+      "wall_s": 0.06317300000227988,
+      "peak_bytes": 576486,
+      "usage_request_delta": 0,
+      "input_tokens": 2082
+    },
+    {
+      "scenario": "large_full",
+      "mode": "M1",
+      "repeat": 0,
+      "admit": true,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 67,
+      "tokenizes": 1,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.078125,
+      "wall_s": 0.07706980001239572,
+      "peak_bytes": 578429,
+      "usage_request_delta": 1,
+      "input_tokens": 2082
+    },
+    {
+      "scenario": "large_full",
+      "mode": "M1",
+      "repeat": 1,
+      "admit": false,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 63,
+      "tokenizes": 1,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.0625,
+      "wall_s": 0.06215179999708198,
+      "peak_bytes": 574878,
+      "usage_request_delta": 0,
+      "input_tokens": 2082
+    },
+    {
+      "scenario": "large_full",
+      "mode": "M1",
+      "repeat": 1,
+      "admit": true,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 67,
+      "tokenizes": 1,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.09375,
+      "wall_s": 0.08682559999579098,
+      "peak_bytes": 575453,
+      "usage_request_delta": 1,
+      "input_tokens": 2082
+    },
+    {
+      "scenario": "large_full",
+      "mode": "M1",
+      "repeat": 2,
+      "admit": false,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 63,
+      "tokenizes": 1,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.0625,
+      "wall_s": 0.06072470000071917,
+      "peak_bytes": 577494,
+      "usage_request_delta": 0,
+      "input_tokens": 2082
+    },
+    {
+      "scenario": "large_full",
+      "mode": "M1",
+      "repeat": 2,
+      "admit": true,
+      "history_count": 0,
+      "fits": 1,
+      "serializes": 67,
+      "tokenizes": 1,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.078125,
+      "wall_s": 0.07494059999589808,
+      "peak_bytes": 578429,
+      "usage_request_delta": 1,
+      "input_tokens": 2082
+    },
+    {
+      "scenario": "large_full",
+      "mode": "M2a",
+      "repeat": 0,
+      "admit": false,
+      "history_count": 0,
+      "fits": 2,
+      "serializes": 66,
+      "tokenizes": 2,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.078125,
+      "wall_s": 0.08372170000802726,
+      "peak_bytes": 688185,
+      "usage_request_delta": 0,
+      "input_tokens": 2732
+    },
+    {
+      "scenario": "large_full",
+      "mode": "M2a",
+      "repeat": 0,
+      "admit": true,
+      "history_count": 0,
+      "fits": 2,
+      "serializes": 70,
+      "tokenizes": 2,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.125,
+      "wall_s": 0.136186000003363,
+      "peak_bytes": 688800,
+      "usage_request_delta": 1,
+      "input_tokens": 2732
+    },
+    {
+      "scenario": "large_full",
+      "mode": "M2a",
+      "repeat": 1,
+      "admit": false,
+      "history_count": 0,
+      "fits": 2,
+      "serializes": 66,
+      "tokenizes": 2,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.078125,
+      "wall_s": 0.08673179999459535,
+      "peak_bytes": 685041,
+      "usage_request_delta": 0,
+      "input_tokens": 2732
+    },
+    {
+      "scenario": "large_full",
+      "mode": "M2a",
+      "repeat": 1,
+      "admit": true,
+      "history_count": 0,
+      "fits": 2,
+      "serializes": 70,
+      "tokenizes": 2,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.125,
+      "wall_s": 0.11484780001046602,
+      "peak_bytes": 685552,
+      "usage_request_delta": 1,
+      "input_tokens": 2732
+    },
+    {
+      "scenario": "large_full",
+      "mode": "M2a",
+      "repeat": 2,
+      "admit": false,
+      "history_count": 0,
+      "fits": 2,
+      "serializes": 66,
+      "tokenizes": 2,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.09375,
+      "wall_s": 0.08510709999245591,
+      "peak_bytes": 667577,
+      "usage_request_delta": 0,
+      "input_tokens": 2732
+    },
+    {
+      "scenario": "large_full",
+      "mode": "M2a",
+      "repeat": 2,
+      "admit": true,
+      "history_count": 0,
+      "fits": 2,
+      "serializes": 70,
+      "tokenizes": 2,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.109375,
+      "wall_s": 0.11764520000724588,
+      "peak_bytes": 685680,
+      "usage_request_delta": 1,
+      "input_tokens": 2732
+    },
+    {
+      "scenario": "long_history_full",
+      "mode": "M1",
+      "repeat": 0,
+      "admit": false,
+      "history_count": 535,
+      "fits": 1,
+      "serializes": 63,
+      "tokenizes": 1,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.0625,
+      "wall_s": 0.06325620001007337,
+      "peak_bytes": 586318,
+      "usage_request_delta": 0,
+      "input_tokens": 2082
+    },
+    {
+      "scenario": "long_history_full",
+      "mode": "M1",
+      "repeat": 0,
+      "admit": true,
+      "history_count": 535,
+      "fits": 1,
+      "serializes": 67,
+      "tokenizes": 1,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.09375,
+      "wall_s": 0.093127000000095,
+      "peak_bytes": 579101,
+      "usage_request_delta": 1,
+      "input_tokens": 2082
+    },
+    {
+      "scenario": "long_history_full",
+      "mode": "M1",
+      "repeat": 1,
+      "admit": false,
+      "history_count": 535,
+      "fits": 1,
+      "serializes": 63,
+      "tokenizes": 1,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.0625,
+      "wall_s": 0.06464210001286119,
+      "peak_bytes": 587886,
+      "usage_request_delta": 0,
+      "input_tokens": 2082
+    },
+    {
+      "scenario": "long_history_full",
+      "mode": "M1",
+      "repeat": 1,
+      "admit": true,
+      "history_count": 535,
+      "fits": 1,
+      "serializes": 67,
+      "tokenizes": 1,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.078125,
+      "wall_s": 0.09802370000397786,
+      "peak_bytes": 579101,
+      "usage_request_delta": 1,
+      "input_tokens": 2082
+    },
+    {
+      "scenario": "long_history_full",
+      "mode": "M1",
+      "repeat": 2,
+      "admit": false,
+      "history_count": 535,
+      "fits": 1,
+      "serializes": 63,
+      "tokenizes": 1,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.0625,
+      "wall_s": 0.06817959999898449,
+      "peak_bytes": 587886,
+      "usage_request_delta": 0,
+      "input_tokens": 2082
+    },
+    {
+      "scenario": "long_history_full",
+      "mode": "M1",
+      "repeat": 2,
+      "admit": true,
+      "history_count": 535,
+      "fits": 1,
+      "serializes": 67,
+      "tokenizes": 1,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.09375,
+      "wall_s": 0.09672080000746064,
+      "peak_bytes": 579101,
+      "usage_request_delta": 1,
+      "input_tokens": 2082
+    },
+    {
+      "scenario": "long_history_full",
+      "mode": "M2a",
+      "repeat": 0,
+      "admit": false,
+      "history_count": 535,
+      "fits": 2,
+      "serializes": 66,
+      "tokenizes": 2,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.09375,
+      "wall_s": 0.09156200000143144,
+      "peak_bytes": 699041,
+      "usage_request_delta": 0,
+      "input_tokens": 2732
+    },
+    {
+      "scenario": "long_history_full",
+      "mode": "M2a",
+      "repeat": 0,
+      "admit": true,
+      "history_count": 535,
+      "fits": 2,
+      "serializes": 70,
+      "tokenizes": 2,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.109375,
+      "wall_s": 0.12408480000158306,
+      "peak_bytes": 689472,
+      "usage_request_delta": 1,
+      "input_tokens": 2732
+    },
+    {
+      "scenario": "long_history_full",
+      "mode": "M2a",
+      "repeat": 1,
+      "admit": false,
+      "history_count": 535,
+      "fits": 2,
+      "serializes": 66,
+      "tokenizes": 2,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.09375,
+      "wall_s": 0.09757030000037048,
+      "peak_bytes": 699089,
+      "usage_request_delta": 0,
+      "input_tokens": 2732
+    },
+    {
+      "scenario": "long_history_full",
+      "mode": "M2a",
+      "repeat": 1,
+      "admit": true,
+      "history_count": 535,
+      "fits": 2,
+      "serializes": 70,
+      "tokenizes": 2,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.125,
+      "wall_s": 0.13095120000070892,
+      "peak_bytes": 689472,
+      "usage_request_delta": 1,
+      "input_tokens": 2732
+    },
+    {
+      "scenario": "long_history_full",
+      "mode": "M2a",
+      "repeat": 2,
+      "admit": false,
+      "history_count": 535,
+      "fits": 2,
+      "serializes": 66,
+      "tokenizes": 2,
+      "budget_checks": 0,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.078125,
+      "wall_s": 0.08372410001175012,
+      "peak_bytes": 699089,
+      "usage_request_delta": 0,
+      "input_tokens": 2732
+    },
+    {
+      "scenario": "long_history_full",
+      "mode": "M2a",
+      "repeat": 2,
+      "admit": true,
+      "history_count": 535,
+      "fits": 2,
+      "serializes": 70,
+      "tokenizes": 2,
+      "budget_checks": 2,
+      "historical_payload_copies": 0,
+      "cpu_s": 0.125,
+      "wall_s": 0.12501940000220202,
+      "peak_bytes": 689472,
+      "usage_request_delta": 1,
+      "input_tokens": 2732
+    }
+  ]
+}
+```

@@ -2676,6 +2676,38 @@ class Engine:
             raise PromptBudgetExceeded(result['unfit'])
         return result
 
+    def _fit_review_evidence_payload(self, state, context, query, compiled):
+        """At most two fits, with a cached conservative fallback and no writes.
+
+        Canonical rows never establish visibility: the final rendered literal
+        records must match them. Refit may invalidate the optimistic grant;
+        retain the already fitted safe menu instead of chasing a fixed point.
+        """
+        from . import action_contract
+        from pipeline_v2.agent_harness.contracts import WorkflowPaused
+        payload, schema, handles, rows = compiled
+        active = context.get('passage_session', {}).get('candidate_id')
+        if not (getattr(self, 'action_contract_enabled', False)
+                and getattr(self, 'identity_check_enabled', False) and active):
+            return (*self._fit_review_payload(payload, schema), None)
+        safe = action_contract.project(self, context, query, compiled)
+        fitted = self._fit_review_payload(safe[0], safe[1])
+        proof = action_contract.visibility(self, context, query, fitted[0], rows, fitted[2])
+        pending = action_contract.pending_requests(self, context, query)
+        grants = set(proof['covered_keys']) & {row['request_key'] for row in pending}
+        if grants:
+            try:
+                proposed = action_contract.project(self, context, query, compiled, visible_keys=grants)
+                candidate = self._fit_review_payload(proposed[0], proposed[1])
+            except (PromptBudgetExceeded, WorkflowPaused):
+                candidate = None
+            if candidate is not None:
+                checked = action_contract.visibility(self, context, query, candidate[0], rows,
+                    candidate[2], prior=proof['historical_coverage'])
+                if grants.issubset(checked['covered_keys']):
+                    fitted, proof = candidate, checked
+        return (*fitted, proof)
+
     def _fit_review_packet(self, state, context, query, packet):
         """Preflight the actual identity phase, not canonical/raw packet JSON."""
         payload, schema, _, _ = passage_review._identity_view(self, state, context, query, packet)
@@ -3511,6 +3543,7 @@ class Engine:
                         'diagnostic': generation_recovery.diagnostic(self._generation_pending)}
             review_prompt_spec = None
             review_packet_reset = None
+            review_visibility = None
             if recovery:
                 context['batch_item_limit'] = recovery['max_items']
             if self._generation_pending:
@@ -3585,7 +3618,7 @@ class Engine:
                     limits = (5000,) if frozen else (5000, 3000, 1800, 900, 450, 180)
                     for byte_limit in limits:
                         payload, schema, handles, rows = passage_review.compile_view(
-                            self, state, context, review, byte_limit)
+                            self, state, context, review, byte_limit, project_actions=False)
                         if survey_policy.enabled(context) and not frozen:
                             payload['m6']['source_survey'] = survey_policy.status(self, context, payload=True)
                         if getattr(self, 'deterministic_candidate_paging', False) and auto_candidate_view is None:
@@ -3596,14 +3629,15 @@ class Engine:
                                 auto_candidate_view = proposal
                                 context.update(deepcopy(proposal))
                                 payload, schema, handles, rows = passage_review.compile_view(
-                                    self, state, context, review, byte_limit)
+                                    self, state, context, review, byte_limit, project_actions=False)
                                 if survey_policy.enabled(context) and not frozen:
                                     payload['m6']['source_survey'] = survey_policy.status(self, context, payload=True)
                         if progress_warning is not None:
                             payload['last_action_feedback']['progress_warning'] = deepcopy(progress_warning)
                         dispatch = payload['m6']
                         try:
-                            payload, schema, aliases, tokens, fitted_spec = self._fit_review_payload(payload, schema)
+                            payload, schema, aliases, tokens, fitted_spec, review_visibility = self._fit_review_evidence_payload(
+                                state, context, review, (payload, schema, handles, rows))
                         except PromptBudgetExceeded:
                             continue
                         if tokens <= self.harness.budget.max_payload_tokens:
@@ -3619,14 +3653,15 @@ class Engine:
                             'reason': 'packet_unfit: packet retained; replace or drop selected refs explicitly'}
                         thaw(context, review_packet_reset)
                         for byte_limit in (5000, 3000, 1800, 900, 450, 180):
-                            payload, schema, handles, rows = passage_review.compile_view(self, state, context, review, byte_limit)
+                            payload, schema, handles, rows = passage_review.compile_view(self, state, context, review, byte_limit, project_actions=False)
                             if survey_policy.enabled(context):
                                 payload['m6']['source_survey'] = survey_policy.status(self, context, payload=True)
                             if progress_warning is not None:
                                 payload['last_action_feedback']['progress_warning'] = deepcopy(progress_warning)
                             dispatch = payload['m6']
                             try:
-                                payload, schema, aliases, tokens, fitted_spec = self._fit_review_payload(payload, schema)
+                                payload, schema, aliases, tokens, fitted_spec, review_visibility = self._fit_review_evidence_payload(
+                                state, context, review, (payload, schema, handles, rows))
                             except PromptBudgetExceeded:
                                 continue
                             best = payload, schema, handles, rows, [], tokens, dispatch, aliases
@@ -3721,6 +3756,10 @@ class Engine:
                         'dispatch_m6': dispatch_m6, 'wire_aliases': aliases,
                         'excerpts': rows, 'excerpts_sha256': fingerprint(rows),
                         **({'cm_prompt_spec': prompt_spec} if prompt_spec is not None else {})}
+            if review_visibility is not None:
+                review_visibility.update(request_id=request_id,
+                    payload_sha256=manifest['payload_sha256'], schema_sha256=manifest['schema_sha256'])
+                manifest['review_evidence_visibility'] = review_visibility
             relative = f'manifests/{request_id}.json'
             if not admit:
                 return {'status': 'ready', 'input_tokens': tokens, 'soft_target_exceeded': tokens > 7900,
@@ -3730,7 +3769,8 @@ class Engine:
             retry_of = state.last_receipt['request_id'] if (recovery or generation_receipt) else None
             self.harness._write(db, state, 'request_admitted', request_id=request_id, retry_of=retry_of,
                 payload=body.decode('utf-8'), admitted_input_tokens=tokens, output_token_cap=self.harness.budget.max_output_tokens,
-                consumed_refs=[], remaining_excerpts=[], excerpts=rows, current_payload_source_refs=[r['ref'] for r in rows],
+                consumed_refs=[], remaining_excerpts=[], excerpts=rows, current_payload_source_refs=(review_visibility['visible_refs']
+                    if review_visibility is not None else [r['ref'] for r in rows]),
                 cm_query_navigation=dispatch_m6.get('query_navigation'),
                 cm_search_query_id=dispatch_m6.get('query_review', {}).get('query_id'),
                 cm_survey_candidates=[card['case_id'] for card in dispatch_m6.get('cm_page', {}).get('candidates', [])],
