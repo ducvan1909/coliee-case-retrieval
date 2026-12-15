@@ -1,6 +1,6 @@
 # CM4 — điểm vào hiện hành
 
-**Hiệu năng review · 15/12/2026, 14:11 giờ Việt Nam.** [Bản ngắn](plan/CM4_REVIEW_EFFICIENCY_OVERVIEW.md) và [kế hoạch Codex](plan/CM4_REVIEW_EFFICIENCY_CODEX.md). M1 đã kiểm offline trên `codex/review-efficiency-m1` tại `53761fc`. Tiếp theo chỉ giao M2a kiểm vòng đời evidence và AG audit Single Review song song. M2b trở đi chờ kết quả. Main chỉ cập nhật tài liệu, chưa áp runtime M1 hoặc chuyển campaign.
+**Hiệu năng review · 15/12/2026, 19:08 giờ Việt Nam.** [Bản ngắn](plan/CM4_REVIEW_EFFICIENCY_OVERVIEW.md) và [kế hoạch kỹ thuật](plan/CM4_REVIEW_EFFICIENCY_CODEX.md) đang chờ duyệt. M1 tại `53761fc` và M2a tại `e6a5a15` đã kiểm offline trên nhánh thử. M2a đạt 27/27 lifecycle tests, bộ hồi quy còn 3 lỗi thiếu fixture đã tái hiện trên M1 và 5 skip. Đã nhận audit Single Review. Đề xuất tiếp theo là M2b.1 gộp nguyên văn trùng của candidate case, bảo toàn từng ref. Chưa giao triển khai, chưa đo tiết kiệm live hoặc chuyển campaign.
 
 **Citation Review · PLAN_ONLY · 15/12/2026.** [Bản ngắn](plan/CM4_CITATION_REVIEW_OVERVIEW.md) và [kế hoạch cho Codex](plan/CM4_CITATION_REVIEW_CODEX.md) tách hồ sơ bản án dùng lại khỏi bằng chứng đối chiếu từng viện dẫn. Đề xuất độc lập với E1-Compact. Chưa đổi runtime, campaign hay phân công vận hành.
 
