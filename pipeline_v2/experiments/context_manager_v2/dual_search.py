@@ -8,6 +8,7 @@ from pipeline_v2.agent_harness import ToolResult
 from pipeline_v2.agent_harness.contracts import HarnessError, fingerprint
 from pipeline_v2.full_search.hybrid import RRF_K
 from pipeline_v2.runtime_timing import measure
+from .shortlist_policy import select_baseline_shortlist
 
 
 def _source_text(raw, span):
@@ -172,15 +173,16 @@ class DualSearch:
             raise HarnessError('CM4 reranker returned invalid scores')
         for passage, score in zip(passages, scores):
             passage['score'] = score
-        passages.sort(key=lambda row: (-row['score'], row['case_rank'], row['hit_ref']))
-        hits = [{**row, 'rank': rank} for rank, row in enumerate(passages[:self.review_limit], 1)]
+        selection = select_baseline_shortlist(passages, review_limit=self.review_limit)
+        passages = selection.ranked_passages
+        hits = selection.hits
         return ToolResult({
             'cm4_passage_review': True, 'm6_source_need': need, 'query_case': query_case,
             'hits': hits, 'dual_retrieval': {'branches': branch_records, 'case_union': case_order,
                 'case_rrf': case_scores, 'rerank_pool': case_order[:self.pool_limit],
                 'missing_passage': missing, 'scored_passages': [
                     {key: value for key, value in row.items() if key != 'preview'} for row in passages]},
-        }, candidates=tuple(dict.fromkeys(row['case_id'] for row in hits)))
+        }, candidates=selection.candidate_case_ids)
 
 
 def _add_lead(leads, case, lead, branch, channel):
