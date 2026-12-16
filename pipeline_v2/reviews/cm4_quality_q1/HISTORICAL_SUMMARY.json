@@ -1,0 +1,102 @@
+{
+  "distributions": {
+    "E1_053591": {
+      "|cm4-batch-e1-compact-v2|normal": 9,
+      "assessment|candidate_review|normal": 263,
+      "assessment|full|pending": 57,
+      "identity_check|identity_only|normal": 3,
+      "query|permit_selection|normal": 17,
+      "results|candidate_list|normal": 189
+    },
+    "E1_024310": {
+      "|cm4-batch-e1-compact-v2|normal": 2,
+      "assessment|candidate_review|normal": 74,
+      "assessment|full|pending": 7,
+      "identity_check|identity_only|normal": 2,
+      "query|permit_selection|normal": 7,
+      "results|candidate_list|normal": 74
+    },
+    "PROD_053591": {
+      "assessment|candidate_review|normal": 177,
+      "assessment|full|pending": 28,
+      "identity_check|identity_only|normal": 6,
+      "query|permit_selection|normal": 13,
+      "query_span|permit_selection|normal": 1,
+      "query_span|source_survey|normal": 42,
+      "results|candidate_list|normal": 161
+    },
+    "PROD_024310": {
+      "assessment|candidate_review|normal": 97,
+      "assessment|full|pending": 20,
+      "identity_check|identity_only|normal": 1,
+      "query|permit_selection|normal": 4,
+      "query_span|permit_selection|normal": 1,
+      "query_span|source_survey|normal": 13,
+      "results|candidate_list|normal": 50
+    }
+  },
+  "physical_attempt_rows": 1318,
+  "missing": [],
+  "historical_wire_reroutes": 112,
+  "release_actions": 110,
+  "tokenizer_sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+  "instruction_token_delta_histogram": {
+    "-150": 84,
+    "-243": 28
+  },
+  "note": "No inference; historical-wire routing only, not post-M2a full-state replay; token delta excludes chat/payload/schema and recovery supplements.",
+  "cohorts": {
+    "E1_053591": {
+      "physical_attempts": 538,
+      "logical_requests": 535,
+      "logical_review_requests": 321,
+      "physical_assessment": 320,
+      "retry_attempts": 3,
+      "release_actions": 57,
+      "non200_attempts": 3,
+      "known_input_tokens": 2534414,
+      "known_output_tokens": 46468,
+      "unknown_usage_attempts": 3,
+      "http_elapsed_ms_sum": 2887076.216599875
+    },
+    "E1_024310": {
+      "physical_attempts": 166,
+      "logical_requests": 166,
+      "logical_review_requests": 83,
+      "physical_assessment": 81,
+      "retry_attempts": 0,
+      "release_actions": 7,
+      "non200_attempts": 0,
+      "known_input_tokens": 571914,
+      "known_output_tokens": 13730,
+      "unknown_usage_attempts": 0,
+      "http_elapsed_ms_sum": 654389.573399938
+    },
+    "PROD_053591": {
+      "physical_attempts": 428,
+      "logical_requests": 427,
+      "logical_review_requests": 210,
+      "physical_assessment": 205,
+      "retry_attempts": 1,
+      "release_actions": 28,
+      "non200_attempts": 1,
+      "known_input_tokens": 1751859,
+      "known_output_tokens": 38068,
+      "unknown_usage_attempts": 1,
+      "http_elapsed_ms_sum": 2336393.0429999894
+    },
+    "PROD_024310": {
+      "physical_attempts": 186,
+      "logical_requests": 186,
+      "logical_review_requests": 118,
+      "physical_assessment": 117,
+      "retry_attempts": 0,
+      "release_actions": 18,
+      "non200_attempts": 0,
+      "known_input_tokens": 721970,
+      "known_output_tokens": 13370,
+      "unknown_usage_attempts": 0,
+      "http_elapsed_ms_sum": 1231286.8496000264
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "checkout": "C:\\Users\\ducva\\.codex\\worktrees\\review-quality\\coliee-case-retrieval",
+  "action_contract_module": "C:\\Users\\ducva\\.codex\\worktrees\\review-quality\\coliee-case-retrieval\\pipeline_v2\\experiments\\context_manager_v2\\action_contract.py",
+  "remote_calls": 0,
+  "steps": [
+    {
+      "request_id": "<non-admitting preview>",
+      "offered_keys": [
+        "r2"
+      ],
+      "canonical_pending": [
+        "d7beb4948f69f2f7faf8"
+      ],
+      "submitted_action": {
+        "action": "release_requested_evidence",
+        "args": {
+          "request_key": "r2",
+          "reason": "Inspect other candidate case evidence after explicit release."
+        }
+      },
+      "feedback": null,
+      "after_requests": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "resolution_reason": "Inspect other candidate case evidence after explicit release.",
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "released"
+        }
+      ]
+    }
+  ],
+  "restored_tools": [
+    "conclude_candidate",
+    "return_to_candidates",
+    "read_case_passages",
+    "read_passage_attribution",
+    "read_candidate_identity"
+  ]
+}

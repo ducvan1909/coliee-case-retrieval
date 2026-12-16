@@ -281,6 +281,22 @@ def registry(survey_completion_policy='full_coverage', decision_contract=citatio
             if text.startswith(title) and text.count(title) == 2:
                 result['templates'][phase] = title + text[len(title):].replace(title, '', 1)
         result['version'] += '-review-title-dedup-v1'
+        # Pending evidence intentionally hides finalization. Keep the citation
+        # rules, but do not instruct an action absent from this safe menu.
+        final_direction = (
+            'Return the offered conclude_candidate schema with citation_relation, a_refs, identity_refs, b_refs '
+            'and one short reason citing the actual link, contradiction or gap. No additional analysis fields.')
+        citation_rules = citation_text.removesuffix(final_direction)
+        result['templates']['candidate_evidence'] = (
+            CORE + citation_rules.replace(title, '', 1) + ' '
+            'EVIDENCE ACCESS: This candidate case remains open with requested evidence pending. '
+            'Read missing evidence using an offered action, or explicitly release a requested scope with '
+            'a reason. Releasing a scope is not a citation finding and does not supply missing evidence. '
+            'You may return to candidates while preserving pending work. Conclusion and identity check '
+            'are unavailable until the host resolves all pending scopes. Do not attempt an unavailable '
+            'conclusion or infer a negative from this gate. Preserve the source target, attribution, '
+            'uncertainty and all evidence requirements for any later decision.')
+        result['version'] += '-pending-review-routing-v1'
     return result
 
 
@@ -303,6 +319,13 @@ def phase_for(payload):
         return 'permit_selection'
     if mode == 'assessment' and names.intersection({'conclude_candidate', 'request_identity_check'}):
         return 'candidate_review'
+    if (mode == 'assessment' and 'release_requested_evidence' in names
+            and payload.get('m6', {}).get('requested_evidence')
+            and names <= {'release_requested_evidence', 'return_to_candidates',
+                          'read_query_citation_context', 'read_passage_attribution',
+                          'read_candidate_identity', 'revisit_case_passage',
+                          'read_case_passages', 'continue_raw_evidence'}):
+        return 'candidate_evidence'
     if mode == 'results' and names.intersection({'open_candidate_passages', 'show_context_page', 'conclude_search_query'}):
         return 'candidate_list'
     if mode in ('query', 'query_leaf', 'query_span') and names.intersection({
@@ -407,6 +430,8 @@ class InputPolicy:
                     tool['description'] = tool.get('description', '') + TOOL_GUIDANCE
         rendered = compact(payload, self.catalog_profile)
         phase = phase_for(payload) if self.instruction_profile != 'full' else 'full'
+        if phase == 'candidate_evidence' and phase not in self.registry['templates']:
+            phase = 'full'  # Preserve legacy/custom citation instruction contracts.
         instructions = self.transport._instructions if phase == 'full' else self.registry['templates'][phase]
         if phase == 'full' and is_query_contract(self.source_query_contract):
             instructions += '\n' + RETRIEVAL_QUERY_GUIDANCE

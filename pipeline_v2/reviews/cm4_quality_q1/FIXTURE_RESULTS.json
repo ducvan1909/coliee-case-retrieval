@@ -1,0 +1,768 @@
+{
+  "base": "f9c1ce48657b69310db10ee5475dcdac61e7fac2",
+  "summary": [
+    {
+      "scenario": "partial",
+      "profiles": [
+        "full",
+        "candidate_evidence"
+      ],
+      "tokens": [
+        1972,
+        1822
+      ],
+      "cpu_median_ms": [
+        31.25,
+        15.625
+      ],
+      "wall_median_ms": [
+        23.98479999828851,
+        23.258099998201942
+      ],
+      "invariant_fields": [
+        "payload",
+        "schema",
+        "visible_refs",
+        "covered_keys",
+        "pending",
+        "tools"
+      ]
+    },
+    {
+      "scenario": "covered",
+      "profiles": [
+        "candidate_review",
+        "candidate_review"
+      ],
+      "tokens": [
+        2484,
+        2484
+      ],
+      "cpu_median_ms": [
+        46.875,
+        46.875
+      ],
+      "wall_median_ms": [
+        45.54380000263336,
+        46.39339999994263
+      ],
+      "invariant_fields": [
+        "payload",
+        "schema",
+        "visible_refs",
+        "covered_keys",
+        "pending",
+        "tools"
+      ]
+    },
+    {
+      "scenario": "forced_full",
+      "profiles": [
+        "full",
+        "full"
+      ],
+      "tokens": [
+        1972,
+        1972
+      ],
+      "cpu_median_ms": [
+        31.25,
+        15.625
+      ],
+      "wall_median_ms": [
+        23.621800002729287,
+        24.000199999136385
+      ],
+      "invariant_fields": [
+        "payload",
+        "schema",
+        "visible_refs",
+        "covered_keys",
+        "pending",
+        "tools"
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "scenario": "partial",
+      "version": "base",
+      "repeat": 0,
+      "profile": "full",
+      "input_tokens": 1972,
+      "wall_ms": 26.823699998203665,
+      "cpu_ms": 31.25,
+      "instructions_sha256": "d6a55677a79c80c23d9616d1e0a16ac92a2b05873b64fe1d0f95144d9d55a5aa",
+      "schema": "eca6eb0b3644e70ff9ff1975be7861c1ee786f0cab2e229437d7ee7945f073e2",
+      "payload": "57df16e0a824abb6a02ef424fdf6be909b529971b774fc17ae571308b5f5bfa0",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272"
+      ],
+      "covered_keys": [],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "return_to_candidates",
+        "read_passage_attribution",
+        "release_requested_evidence"
+      ]
+    },
+    {
+      "scenario": "partial",
+      "version": "base",
+      "repeat": 1,
+      "profile": "full",
+      "input_tokens": 1972,
+      "wall_ms": 23.022299999865936,
+      "cpu_ms": 31.25,
+      "instructions_sha256": "d6a55677a79c80c23d9616d1e0a16ac92a2b05873b64fe1d0f95144d9d55a5aa",
+      "schema": "eca6eb0b3644e70ff9ff1975be7861c1ee786f0cab2e229437d7ee7945f073e2",
+      "payload": "57df16e0a824abb6a02ef424fdf6be909b529971b774fc17ae571308b5f5bfa0",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272"
+      ],
+      "covered_keys": [],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "return_to_candidates",
+        "read_passage_attribution",
+        "release_requested_evidence"
+      ]
+    },
+    {
+      "scenario": "partial",
+      "version": "base",
+      "repeat": 2,
+      "profile": "full",
+      "input_tokens": 1972,
+      "wall_ms": 23.98479999828851,
+      "cpu_ms": 31.25,
+      "instructions_sha256": "d6a55677a79c80c23d9616d1e0a16ac92a2b05873b64fe1d0f95144d9d55a5aa",
+      "schema": "eca6eb0b3644e70ff9ff1975be7861c1ee786f0cab2e229437d7ee7945f073e2",
+      "payload": "57df16e0a824abb6a02ef424fdf6be909b529971b774fc17ae571308b5f5bfa0",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272"
+      ],
+      "covered_keys": [],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "return_to_candidates",
+        "read_passage_attribution",
+        "release_requested_evidence"
+      ]
+    },
+    {
+      "scenario": "partial",
+      "version": "final",
+      "repeat": 0,
+      "profile": "candidate_evidence",
+      "input_tokens": 1822,
+      "wall_ms": 24.768799998128088,
+      "cpu_ms": 15.625,
+      "instructions_sha256": "81f2721ede9a4d69f384e889a29b3e67f62bf36865bb1fe2309f243e198a6798",
+      "schema": "eca6eb0b3644e70ff9ff1975be7861c1ee786f0cab2e229437d7ee7945f073e2",
+      "payload": "57df16e0a824abb6a02ef424fdf6be909b529971b774fc17ae571308b5f5bfa0",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272"
+      ],
+      "covered_keys": [],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "return_to_candidates",
+        "read_passage_attribution",
+        "release_requested_evidence"
+      ]
+    },
+    {
+      "scenario": "partial",
+      "version": "final",
+      "repeat": 1,
+      "profile": "candidate_evidence",
+      "input_tokens": 1822,
+      "wall_ms": 23.230700000567595,
+      "cpu_ms": 31.25,
+      "instructions_sha256": "81f2721ede9a4d69f384e889a29b3e67f62bf36865bb1fe2309f243e198a6798",
+      "schema": "eca6eb0b3644e70ff9ff1975be7861c1ee786f0cab2e229437d7ee7945f073e2",
+      "payload": "57df16e0a824abb6a02ef424fdf6be909b529971b774fc17ae571308b5f5bfa0",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272"
+      ],
+      "covered_keys": [],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "return_to_candidates",
+        "read_passage_attribution",
+        "release_requested_evidence"
+      ]
+    },
+    {
+      "scenario": "partial",
+      "version": "final",
+      "repeat": 2,
+      "profile": "candidate_evidence",
+      "input_tokens": 1822,
+      "wall_ms": 23.258099998201942,
+      "cpu_ms": 15.625,
+      "instructions_sha256": "81f2721ede9a4d69f384e889a29b3e67f62bf36865bb1fe2309f243e198a6798",
+      "schema": "eca6eb0b3644e70ff9ff1975be7861c1ee786f0cab2e229437d7ee7945f073e2",
+      "payload": "57df16e0a824abb6a02ef424fdf6be909b529971b774fc17ae571308b5f5bfa0",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272"
+      ],
+      "covered_keys": [],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "return_to_candidates",
+        "read_passage_attribution",
+        "release_requested_evidence"
+      ]
+    },
+    {
+      "scenario": "covered",
+      "version": "base",
+      "repeat": 0,
+      "profile": "candidate_review",
+      "input_tokens": 2484,
+      "wall_ms": 46.63989999971818,
+      "cpu_ms": 46.875,
+      "instructions_sha256": "b92bd2041354290f8bb0f83a4a56d6adf30477900d54c62f7f326f76630d7a13",
+      "schema": "8a0c441afa58cf3c8caae28aee4a55a65015ffcfa9e3c3c3df3eb32f352b3d7b",
+      "payload": "14e5cb4089266d2b48bfe3b63df95cfef763366ff65f508db80eb87e3124b758",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+        "4b72ace0423b9637966f3bb89e18f64f286f39c8b1ef4dd0e225011109592113"
+      ],
+      "covered_keys": [
+        "d7beb4948f69f2f7faf8"
+      ],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "conclude_candidate",
+        "return_to_candidates",
+        "read_case_passages",
+        "read_passage_attribution",
+        "read_candidate_identity"
+      ]
+    },
+    {
+      "scenario": "covered",
+      "version": "base",
+      "repeat": 1,
+      "profile": "candidate_review",
+      "input_tokens": 2484,
+      "wall_ms": 45.54380000263336,
+      "cpu_ms": 31.25,
+      "instructions_sha256": "b92bd2041354290f8bb0f83a4a56d6adf30477900d54c62f7f326f76630d7a13",
+      "schema": "8a0c441afa58cf3c8caae28aee4a55a65015ffcfa9e3c3c3df3eb32f352b3d7b",
+      "payload": "14e5cb4089266d2b48bfe3b63df95cfef763366ff65f508db80eb87e3124b758",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+        "4b72ace0423b9637966f3bb89e18f64f286f39c8b1ef4dd0e225011109592113"
+      ],
+      "covered_keys": [
+        "d7beb4948f69f2f7faf8"
+      ],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "conclude_candidate",
+        "return_to_candidates",
+        "read_case_passages",
+        "read_passage_attribution",
+        "read_candidate_identity"
+      ]
+    },
+    {
+      "scenario": "covered",
+      "version": "base",
+      "repeat": 2,
+      "profile": "candidate_review",
+      "input_tokens": 2484,
+      "wall_ms": 45.49069999848143,
+      "cpu_ms": 46.875,
+      "instructions_sha256": "b92bd2041354290f8bb0f83a4a56d6adf30477900d54c62f7f326f76630d7a13",
+      "schema": "8a0c441afa58cf3c8caae28aee4a55a65015ffcfa9e3c3c3df3eb32f352b3d7b",
+      "payload": "14e5cb4089266d2b48bfe3b63df95cfef763366ff65f508db80eb87e3124b758",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+        "4b72ace0423b9637966f3bb89e18f64f286f39c8b1ef4dd0e225011109592113"
+      ],
+      "covered_keys": [
+        "d7beb4948f69f2f7faf8"
+      ],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "conclude_candidate",
+        "return_to_candidates",
+        "read_case_passages",
+        "read_passage_attribution",
+        "read_candidate_identity"
+      ]
+    },
+    {
+      "scenario": "covered",
+      "version": "final",
+      "repeat": 0,
+      "profile": "candidate_review",
+      "input_tokens": 2484,
+      "wall_ms": 47.004100000776816,
+      "cpu_ms": 62.5,
+      "instructions_sha256": "b92bd2041354290f8bb0f83a4a56d6adf30477900d54c62f7f326f76630d7a13",
+      "schema": "8a0c441afa58cf3c8caae28aee4a55a65015ffcfa9e3c3c3df3eb32f352b3d7b",
+      "payload": "14e5cb4089266d2b48bfe3b63df95cfef763366ff65f508db80eb87e3124b758",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+        "4b72ace0423b9637966f3bb89e18f64f286f39c8b1ef4dd0e225011109592113"
+      ],
+      "covered_keys": [
+        "d7beb4948f69f2f7faf8"
+      ],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "conclude_candidate",
+        "return_to_candidates",
+        "read_case_passages",
+        "read_passage_attribution",
+        "read_candidate_identity"
+      ]
+    },
+    {
+      "scenario": "covered",
+      "version": "final",
+      "repeat": 1,
+      "profile": "candidate_review",
+      "input_tokens": 2484,
+      "wall_ms": 46.39339999994263,
+      "cpu_ms": 46.875,
+      "instructions_sha256": "b92bd2041354290f8bb0f83a4a56d6adf30477900d54c62f7f326f76630d7a13",
+      "schema": "8a0c441afa58cf3c8caae28aee4a55a65015ffcfa9e3c3c3df3eb32f352b3d7b",
+      "payload": "14e5cb4089266d2b48bfe3b63df95cfef763366ff65f508db80eb87e3124b758",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+        "4b72ace0423b9637966f3bb89e18f64f286f39c8b1ef4dd0e225011109592113"
+      ],
+      "covered_keys": [
+        "d7beb4948f69f2f7faf8"
+      ],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "conclude_candidate",
+        "return_to_candidates",
+        "read_case_passages",
+        "read_passage_attribution",
+        "read_candidate_identity"
+      ]
+    },
+    {
+      "scenario": "covered",
+      "version": "final",
+      "repeat": 2,
+      "profile": "candidate_review",
+      "input_tokens": 2484,
+      "wall_ms": 45.52020000119228,
+      "cpu_ms": 46.875,
+      "instructions_sha256": "b92bd2041354290f8bb0f83a4a56d6adf30477900d54c62f7f326f76630d7a13",
+      "schema": "8a0c441afa58cf3c8caae28aee4a55a65015ffcfa9e3c3c3df3eb32f352b3d7b",
+      "payload": "14e5cb4089266d2b48bfe3b63df95cfef763366ff65f508db80eb87e3124b758",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+        "4b72ace0423b9637966f3bb89e18f64f286f39c8b1ef4dd0e225011109592113"
+      ],
+      "covered_keys": [
+        "d7beb4948f69f2f7faf8"
+      ],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "conclude_candidate",
+        "return_to_candidates",
+        "read_case_passages",
+        "read_passage_attribution",
+        "read_candidate_identity"
+      ]
+    },
+    {
+      "scenario": "forced_full",
+      "version": "base",
+      "repeat": 0,
+      "profile": "full",
+      "input_tokens": 1972,
+      "wall_ms": 23.697699998592725,
+      "cpu_ms": 31.25,
+      "instructions_sha256": "d6a55677a79c80c23d9616d1e0a16ac92a2b05873b64fe1d0f95144d9d55a5aa",
+      "schema": "eca6eb0b3644e70ff9ff1975be7861c1ee786f0cab2e229437d7ee7945f073e2",
+      "payload": "57df16e0a824abb6a02ef424fdf6be909b529971b774fc17ae571308b5f5bfa0",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272"
+      ],
+      "covered_keys": [],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "return_to_candidates",
+        "read_passage_attribution",
+        "release_requested_evidence"
+      ]
+    },
+    {
+      "scenario": "forced_full",
+      "version": "base",
+      "repeat": 1,
+      "profile": "full",
+      "input_tokens": 1972,
+      "wall_ms": 23.40399999957299,
+      "cpu_ms": 31.25,
+      "instructions_sha256": "d6a55677a79c80c23d9616d1e0a16ac92a2b05873b64fe1d0f95144d9d55a5aa",
+      "schema": "eca6eb0b3644e70ff9ff1975be7861c1ee786f0cab2e229437d7ee7945f073e2",
+      "payload": "57df16e0a824abb6a02ef424fdf6be909b529971b774fc17ae571308b5f5bfa0",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272"
+      ],
+      "covered_keys": [],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "return_to_candidates",
+        "read_passage_attribution",
+        "release_requested_evidence"
+      ]
+    },
+    {
+      "scenario": "forced_full",
+      "version": "base",
+      "repeat": 2,
+      "profile": "full",
+      "input_tokens": 1972,
+      "wall_ms": 23.621800002729287,
+      "cpu_ms": 31.25,
+      "instructions_sha256": "d6a55677a79c80c23d9616d1e0a16ac92a2b05873b64fe1d0f95144d9d55a5aa",
+      "schema": "eca6eb0b3644e70ff9ff1975be7861c1ee786f0cab2e229437d7ee7945f073e2",
+      "payload": "57df16e0a824abb6a02ef424fdf6be909b529971b774fc17ae571308b5f5bfa0",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272"
+      ],
+      "covered_keys": [],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "return_to_candidates",
+        "read_passage_attribution",
+        "release_requested_evidence"
+      ]
+    },
+    {
+      "scenario": "forced_full",
+      "version": "final",
+      "repeat": 0,
+      "profile": "full",
+      "input_tokens": 1972,
+      "wall_ms": 24.553600000217557,
+      "cpu_ms": 15.625,
+      "instructions_sha256": "d6a55677a79c80c23d9616d1e0a16ac92a2b05873b64fe1d0f95144d9d55a5aa",
+      "schema": "eca6eb0b3644e70ff9ff1975be7861c1ee786f0cab2e229437d7ee7945f073e2",
+      "payload": "57df16e0a824abb6a02ef424fdf6be909b529971b774fc17ae571308b5f5bfa0",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272"
+      ],
+      "covered_keys": [],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "return_to_candidates",
+        "read_passage_attribution",
+        "release_requested_evidence"
+      ]
+    },
+    {
+      "scenario": "forced_full",
+      "version": "final",
+      "repeat": 1,
+      "profile": "full",
+      "input_tokens": 1972,
+      "wall_ms": 23.69149999867659,
+      "cpu_ms": 31.25,
+      "instructions_sha256": "d6a55677a79c80c23d9616d1e0a16ac92a2b05873b64fe1d0f95144d9d55a5aa",
+      "schema": "eca6eb0b3644e70ff9ff1975be7861c1ee786f0cab2e229437d7ee7945f073e2",
+      "payload": "57df16e0a824abb6a02ef424fdf6be909b529971b774fc17ae571308b5f5bfa0",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272"
+      ],
+      "covered_keys": [],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "return_to_candidates",
+        "read_passage_attribution",
+        "release_requested_evidence"
+      ]
+    },
+    {
+      "scenario": "forced_full",
+      "version": "final",
+      "repeat": 2,
+      "profile": "full",
+      "input_tokens": 1972,
+      "wall_ms": 24.000199999136385,
+      "cpu_ms": 15.625,
+      "instructions_sha256": "d6a55677a79c80c23d9616d1e0a16ac92a2b05873b64fe1d0f95144d9d55a5aa",
+      "schema": "eca6eb0b3644e70ff9ff1975be7861c1ee786f0cab2e229437d7ee7945f073e2",
+      "payload": "57df16e0a824abb6a02ef424fdf6be909b529971b774fc17ae571308b5f5bfa0",
+      "visible_refs": [
+        "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42",
+        "086fb8d378ee059accf8ae88dfaee7aa483501a3907a86d683b1dcf33879b2c0",
+        "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272"
+      ],
+      "covered_keys": [],
+      "pending": [
+        {
+          "case_id": "B_A",
+          "request_key": "d7beb4948f69f2f7faf8",
+          "requested_span": [
+            1120,
+            4380
+          ],
+          "role": "b_rule_refs",
+          "source_hash": "e67048d9cbf0fa3d89da1a26b780c4a20872791372585c349e4113993cb2f4d8",
+          "status": "pending"
+        }
+      ],
+      "tools": [
+        "return_to_candidates",
+        "read_passage_attribution",
+        "release_requested_evidence"
+      ]
+    }
+  ],
+  "remote_calls": 0,
+  "note": "Real pinned Qwen tokenizer, synthetic chat template and small Engine fixture; repeated preview only, no production inference or realized savings."
+}
