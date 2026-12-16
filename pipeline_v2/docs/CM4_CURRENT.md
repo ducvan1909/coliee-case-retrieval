@@ -1,6 +1,8 @@
 # CM4 — điểm vào hiện hành
 
-**Hiệu năng review · 15/12/2026, 19:08 giờ Việt Nam.** [Bản ngắn](plan/CM4_REVIEW_EFFICIENCY_OVERVIEW.md) và [kế hoạch kỹ thuật](plan/CM4_REVIEW_EFFICIENCY_CODEX.md) đang chờ duyệt. M1 tại `53761fc` và M2a tại `e6a5a15` đã kiểm offline trên nhánh thử. M2a đạt 27/27 lifecycle tests, bộ hồi quy còn 3 lỗi thiếu fixture đã tái hiện trên M1 và 5 skip. Đã nhận audit Single Review. Đề xuất tiếp theo là M2b.1 gộp nguyên văn trùng của candidate case, bảo toàn từng ref. Chưa giao triển khai, chưa đo tiết kiệm live hoặc chuyển campaign.
+**Chất lượng và tài nguyên · PLAN_ONLY · kiểm 16/12/2026, 14:45 giờ Việt Nam.** [Bản ngắn](plan/CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kế hoạch hai hướng](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Prompt AG chạy offline](plan/CM4_ADAPTIVE_SHORTLIST_AG.md). Đề xuất Codex làm riêng Q1 trên nền `f9c1ce4` và AG thử shortlist song song từ điểm lịch sử. Chưa triển khai hai hướng, chưa chạy AG, inference hoặc chuyển campaign.
+
+**Hiệu năng review · lịch sử nhánh thử.** [Bản ngắn](plan/CM4_REVIEW_EFFICIENCY_OVERVIEW.md) và [kế hoạch cũ](plan/CM4_REVIEW_EFFICIENCY_CODEX.md) dùng tra cứu. Sau M1 và M2a, M2b.1 và M2c.1 đã kiểm offline, M2b.2 còn BLOCKED_PROVENANCE. M2c.2 tại `f9c1ce4` tắt mặc định, bộ 173 tests còn 3 lỗi fixture lịch sử và 6 skip. Hoãn M2c.3. Main chỉ cập nhật tài liệu.
 
 **Citation Review · PLAN_ONLY · 15/12/2026.** [Bản ngắn](plan/CM4_CITATION_REVIEW_OVERVIEW.md) và [kế hoạch cho Codex](plan/CM4_CITATION_REVIEW_CODEX.md) tách hồ sơ bản án dùng lại khỏi bằng chứng đối chiếu từng viện dẫn. Đề xuất độc lập với E1-Compact. Chưa đổi runtime, campaign hay phân công vận hành.
 
