@@ -131,8 +131,11 @@ def _validate_baseline(baseline, scope, review_limit):
 
 
 def _baseline_binding(baseline, scope, review_limit):
-    return fingerprint({'scope': asdict(scope), 'review_limit': review_limit,
-                        'baseline': asdict(baseline)})
+    try:
+        return fingerprint({'scope': asdict(scope), 'review_limit': review_limit,
+                            'baseline': asdict(baseline)})
+    except (TypeError, ValueError):
+        raise HarnessError('Invalid baseline shortlist binding data') from None
 
 
 def bind_baseline_shortlist(baseline, *, scope, review_limit):
@@ -176,3 +179,34 @@ def select_p1_evidence(bound_baseline, retained_candidate_case_ids, *, scope):
         evidence.setdefault(hit['case_id'], []).append(hit['hit_ref'])
     return BaselineShortlist(deepcopy(baseline.ranked_passages), hits, tuple(evidence),
                              {case: tuple(refs) for case, refs in evidence.items()})
+
+
+def select_offline_shortlist(bound_baseline, *, scope, policy='b0'):
+    """Select B0, or explicitly opt into B4a + P1 for offline experiments.
+
+    B4a considers only the B0 Top 10 passages: keep the first three when
+    available, then stop at the first score below 0.985. Candidate selection is
+    followed by P1 against the original B0, preserving every B0 hit of retained
+    candidate cases. Custom limits and equal-score distributions keep B0.
+    Validation always precedes fallback; no invalid score is silently dropped.
+    This API is not connected to campaign configuration or model payloads.
+    """
+    if (type(bound_baseline) is not BoundBaselineShortlist
+            or type(bound_baseline.baseline) is not BaselineShortlist):
+        raise HarnessError('Invalid offline baseline shortlist')
+    baseline = select_p1_evidence(
+        bound_baseline, bound_baseline.baseline.candidate_case_ids, scope=scope)
+    if type(policy) is not str or policy not in ('b0', 'b4a_p1'):
+        raise HarnessError('Invalid offline shortlist policy')
+    if policy == 'b0' or bound_baseline.review_limit != 10:
+        return baseline
+    scores = [row['score'] for row in baseline.ranked_passages]
+    if not scores or all(score == scores[0] for score in scores):
+        return baseline
+    selected = []
+    for index, hit in enumerate(baseline.hits[:10]):
+        if index >= 3 and hit['score'] < 0.985:
+            break
+        selected.append(hit)
+    retained = tuple(dict.fromkeys(hit['case_id'] for hit in selected))
+    return select_p1_evidence(bound_baseline, retained, scope=scope)

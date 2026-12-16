@@ -8,7 +8,7 @@ import json
 from pipeline_v2.agent_harness.contracts import HarnessError, fingerprint
 from pipeline_v2.experiments.context_manager_v2.shortlist_policy import (
     BoundBaselineShortlist, BaselineShortlist, ShortlistScope, bind_baseline_shortlist,
-    select_baseline_shortlist, select_p1_evidence,
+    select_baseline_shortlist, select_p1_evidence, select_offline_shortlist,
 )
 
 
@@ -131,6 +131,115 @@ class ShortlistEvidenceTests(unittest.TestCase):
         expected = select_p1_evidence(bound, ['A', 'C'], scope=self.scope())
         actual = select_p1_evidence(restored, ['A', 'C'], scope=self.scope())
         self.assertEqual(actual, expected)
+
+
+    def bind_scored_rows(self, specs, review_limit=10):
+        rows = []
+        case_digests = {}
+        for i, (case, score) in enumerate(specs, 1):
+            digest = case_digests.setdefault(case, format(i, '064x'))
+            span = [i * 10, i * 10 + 4]
+            rows.append({'hit_ref': fingerprint([case, digest, span]), 'case_id': case,
+                         'source_hash': digest, 'span_bytes': span, 'case_rank': i,
+                         'score': score,
+                         'open_ref': {'case_id': case, 'source_hash': digest},
+                         'origins': [{'open_ref': {'case_id': case, 'source_hash': digest}}]})
+        b0 = select_baseline_shortlist(rows, review_limit=review_limit)
+        return rows, b0, self.bind(b0, review_limit=review_limit)
+
+    def test_offline_b4a_threshold_boundary_minimum_and_p1_restore(self):
+        specs = [('candidate-a', .999), ('candidate-b', .998), ('candidate-c', .986),
+                 ('candidate-d', .985), ('candidate-e', .984999), ('candidate-a', .90)]
+        rows, b0, bound = self.bind_scored_rows(specs)
+        before = deepcopy((rows, bound))
+        selected = select_offline_shortlist(bound, scope=self.scope(), policy='b4a_p1')
+        # .985 is inclusive. First below-threshold passage stops candidate selection.
+        # P1 then restores candidate-a's later B0 hit while retaining original rank 6.
+        self.assertEqual(selected.candidate_case_ids,
+                         ('candidate-a', 'candidate-b', 'candidate-c', 'candidate-d'))
+        self.assertEqual([hit['rank'] for hit in selected.hits], [1, 2, 3, 4, 6])
+        self.assertEqual([hit['case_id'] for hit in selected.hits],
+                         ['candidate-a', 'candidate-b', 'candidate-c', 'candidate-d', 'candidate-a'])
+        self.assertNotIn('candidate-e', selected.candidate_case_ids)
+        self.assertEqual((rows, bound), before)
+
+        just_below = [('candidate-a', .999), ('candidate-b', .998), ('candidate-c', .986),
+                      ('candidate-d', .984999)]
+        _, _, bound_below = self.bind_scored_rows(just_below)
+        result_below = select_offline_shortlist(bound_below, scope=self.scope(), policy='b4a_p1')
+        self.assertEqual(result_below.candidate_case_ids, ('candidate-a', 'candidate-b', 'candidate-c'))
+
+    def test_offline_b4a_top_ten_cap_and_default_b0(self):
+        specs = [(f'candidate-{i:02d}', .999 - i * .0001) for i in range(12)]
+        _, b0, bound = self.bind_scored_rows(specs)
+        default = select_offline_shortlist(bound, scope=self.scope())
+        explicit_b0 = select_offline_shortlist(bound, scope=self.scope(), policy='b0')
+        self.assertEqual(default, b0)
+        self.assertEqual(explicit_b0, b0)
+        selected = select_offline_shortlist(bound, scope=self.scope(), policy='b4a_p1')
+        self.assertLessEqual(len(selected.hits), 10)
+        self.assertLessEqual(len(selected.candidate_case_ids), 10)
+        self.assertEqual(len(b0.hits), 10)
+
+    def test_offline_policy_falls_back_to_b0_on_degenerate_scores_or_nonstandard_k(self):
+        degenerate = [('candidate-a', .99), ('candidate-b', .99), ('candidate-c', .99),
+                      ('candidate-d', .99)]
+        _, b0, bound = self.bind_scored_rows(degenerate)
+        self.assertEqual(select_offline_shortlist(bound, scope=self.scope(), policy='b4a_p1'), b0)
+
+        specs = [('candidate-a', .999), ('candidate-b', .998), ('candidate-c', .97),
+                 ('candidate-d', .96)]
+        _, custom_b0, custom_bound = self.bind_scored_rows(specs, review_limit=3)
+        selected = select_offline_shortlist(custom_bound, scope=self.scope(), policy='b4a_p1')
+        self.assertEqual(selected, custom_b0)
+
+    def test_offline_policy_never_bypasses_scope_binding_or_invalid_score_validation(self):
+        _, _, bound = self.bind_scored_rows([('candidate-a', .999), ('candidate-b', .998),
+                                             ('candidate-c', .97)])
+        with self.assertRaises(HarnessError):
+            select_offline_shortlist(bound, scope=self.scope('other-sq'), policy='b4a_p1')
+        tampered = BoundBaselineShortlist(bound.baseline, bound.scope, bound.review_limit, 'tampered')
+        for policy in ('b0', 'b4a_p1'):
+            with self.subTest(policy=policy), self.assertRaises(HarnessError):
+                select_offline_shortlist(tampered, scope=self.scope(), policy=policy)
+        with self.assertRaises(HarnessError):
+            select_offline_shortlist(self.bind(), scope=self.scope(), policy='unknown')
+
+        # Rebind malformed score rows so only the offline policy's own validation can reject them.
+        good_rows, _, _ = self.bind_scored_rows([('candidate-a', .999), ('candidate-b', .998),
+                                                 ('candidate-c', .97)])
+        for bad_score in (float('nan'), float('inf'), float('-inf'), True, None):
+            invalid_rows = deepcopy(good_rows)
+            invalid_rows[0]['score'] = bad_score
+            valid = self.baseline(good_rows)
+            malformed_rows = deepcopy(valid.ranked_passages)
+            malformed_rows[0]['score'] = bad_score
+            malformed_hits = deepcopy(valid.hits)
+            malformed_hits[0]['score'] = bad_score
+            malformed = BaselineShortlist(malformed_rows, malformed_hits,
+                                          valid.candidate_case_ids,
+                                          deepcopy(valid.evidence_hit_refs_by_candidate))
+            # Model a malformed host object with a consistent wrapper digest so the
+            # offline entry point itself must validate, even on the B0/default path.
+            malformed_scope = self.scope()
+            try:
+                binding = fingerprint({'scope': asdict(malformed_scope), 'review_limit': 10,
+                                       'baseline': asdict(malformed)})
+            except ValueError:  # canonical fingerprint rejects NaN and infinities
+                binding = 'stale-binding'
+            malformed_bound = BoundBaselineShortlist(malformed, malformed_scope, 10, binding)
+            for policy in ('b0', 'b4a_p1'):
+                with self.subTest(score=bad_score, policy=policy), self.assertRaises(HarnessError):
+                    select_offline_shortlist(malformed_bound, scope=self.scope(), policy=policy)
+
+    def test_offline_policy_is_deterministic_and_rejects_unknown_names(self):
+        _, _, bound = self.bind_scored_rows([('candidate-a', .999), ('candidate-b', .998),
+                                             ('candidate-c', .97), ('candidate-a', .90)])
+        first = select_offline_shortlist(bound, scope=self.scope(), policy='b4a_p1')
+        second = select_offline_shortlist(bound, scope=self.scope(), policy='b4a_p1')
+        self.assertEqual(first, second)
+        with self.assertRaises(HarnessError):
+            select_offline_shortlist(bound, scope=self.scope(), policy='b4d')
 
     def test_binding_is_query_scoped_and_post_bind_mutation_is_rejected(self):
         bound = self.bind()
