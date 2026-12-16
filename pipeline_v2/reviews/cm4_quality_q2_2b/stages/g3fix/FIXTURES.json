@@ -1,0 +1,99 @@
+{
+  "stage": "g3fix",
+  "test_file_sha256": "6e6c239b1c6a831721be02f825421a366391d164d5f7e19107fb4bfac2809a4d",
+  "run": 17,
+  "failures": 6,
+  "errors": 0,
+  "results": [
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_artificial_header_byte_cutoff_drops_partial_panel_and_citation_lines (field='judges')",
+      "status": "SUBTEST_FAIL",
+      "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\review-quality\\coliee-case-retrieval\\pipeline_v2\\experiments\\context_manager_v2\\tests\\test_case_identity_refinement.py\", line 297, in test_artificial_header_byte_cutoff_drops_partial_panel_and_citation_lines\n    self.assertEqual(values(p, field_name), ())\nAssertionError: Tuples differ: (ProfileValue(value='Justice Extraordinari[1474 chars]5'),) != ()\n\nFirst tuple contains 1 additional elements.\nFirst extra element 0:\nProfileValue(value='Justice ExtraordinarilyLongSurname345ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ', raw_text='Justice ExtraordinarilyLongSurname345ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ', span_bytes=(16350, 16987), method='self_header_label:judges', status='explicit', reason='Anchored self-header observation', ref='host-profile-cd31a2a38af285cfeb5e6d48c54a63d23dbb8342bc31a6e4061737da4cad0b25')\n\nDiff is 1678 characters long. Set self.maxDiff to None to see it.\n"
+    },
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_artificial_header_byte_cutoff_drops_partial_panel_and_citation_lines (field='neutral_citation')",
+      "status": "SUBTEST_FAIL",
+      "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\review-quality\\coliee-case-retrieval\\pipeline_v2\\experiments\\context_manager_v2\\tests\\test_case_identity_refinement.py\", line 297, in test_artificial_header_byte_cutoff_drops_partial_panel_and_citation_lines\n    self.assertEqual(values(p, field_name), ())\nAssertionError: Tuples differ: (ProfileValue(value='2024 ONCA 12345ZZZZZZ[1440 chars]9'),) != ()\n\nFirst tuple contains 1 additional elements.\nFirst extra element 0:\nProfileValue(value='2024 ONCA 12345ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ', raw_text='2024 ONCA 12345ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ', span_bytes=(16372, 16987), method='self_header_label:neutral_citation', status='explicit', reason='Anchored self-header observation', ref='host-profile-819b6d6d35c96476cc9d7e76b28e62bf576a66b2a2d681dc5eec77044abaada9')\n\nDiff is 1644 characters long. Set self.maxDiff to None to see it.\n"
+    },
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_both_source_roles_and_reused_index_keep_profile_binding",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_caption_and_indexed_as_preserve_refs_without_false_conflict",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_comma_and_conjunction_panel_spellings_are_equivalent",
+      "status": "FAIL",
+      "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\review-quality\\coliee-case-retrieval\\pipeline_v2\\experiments\\context_manager_v2\\tests\\test_case_identity_refinement.py\", line 322, in test_comma_and_conjunction_panel_spellings_are_equivalent\n    self.assertEqual(len(judges), 3)\nAssertionError: 1 != 3\n"
+    },
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_contradictory_explicit_panels_remain_conflicting_not_unioned",
+      "status": "FAIL",
+      "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\review-quality\\coliee-case-retrieval\\pipeline_v2\\experiments\\context_manager_v2\\tests\\test_case_identity_refinement.py\", line 308, in test_contradictory_explicit_panels_remain_conflicting_not_unioned\n    self.assertEqual(p.field(\"judges\").status, \"conflicting\")\nAssertionError: 'explicit' != 'conflicting'\n- explicit\n+ conflicting\n\n"
+    },
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_decision_date_not_hearing_review_or_signature_and_bare_date_stays_inferred",
+      "status": "FAIL",
+      "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\review-quality\\coliee-case-retrieval\\pipeline_v2\\experiments\\context_manager_v2\\tests\\test_case_identity_refinement.py\", line 237, in test_decision_date_not_hearing_review_or_signature_and_bare_date_stays_inferred\n    self.assertEqual([v.value for v in dates], [\"2023-02-08\"])\nAssertionError: Lists differ: [] != ['2023-02-08']\n\nSecond list contains 1 additional elements.\nFirst extra element 0:\n'2023-02-08'\n\n- []\n+ ['2023-02-08']\n"
+    },
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_first_paragraph_and_bounded_judgment_identify_panel_not_author_clerk_or_party",
+      "status": "FAIL",
+      "detail": "Traceback (most recent call last):\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\review-quality\\coliee-case-retrieval\\pipeline_v2\\experiments\\context_manager_v2\\tests\\test_case_identity_refinement.py\", line 256, in test_first_paragraph_and_bounded_judgment_identify_panel_not_author_clerk_or_party\n    self.assertIn(\"Justice Noor Patel\", judges)\nAssertionError: 'Justice Noor Patel' not found in []\n"
+    },
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_fixtures_have_frozen_utf8_anchor_spans",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_french_english_neutral_abbreviations_normalize_but_keep_each_raw_ref",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_header_citations_keep_parallel_and_multiple_reporters_not_body_citations",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_panel_is_not_expanded_by_author_signer_party_quote_or_footnote",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_parallel_citation_occurrences_keep_refs_and_true_number_conflicts",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_partial_suppression_masks_never_emit_incomplete_identity_values",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_standalone_neutral_citation_formats_are_not_reporter_citations",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_under_review_and_nested_quote_citations_are_not_self_identity",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_version_bump_makes_pre_refinement_profile_and_ref_stale",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "_q22b_independent_tests.CaseIdentityRefinementTests.test_visible_fields_survive_adjacent_field_suppression_without_restoration",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

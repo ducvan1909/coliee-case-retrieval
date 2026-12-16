@@ -1,0 +1,13 @@
+stage,operation,split,samples,cpu_p50_ms,cpu_p95_ms,wall_p50_ms,wall_p95_ms,peak_python_alloc_bytes,full_source_verified_bytes,note
+baseline,index,ALL_TIMING_ONLY,360,46.875,171.875,46.1633,175.12784000000002,7084194,3793591,"fresh includes index; reuse excludes construction, includes source binding checks; peak is separate 120-case pass"
+baseline,index,IND_REPRESENTATIVE,150,46.875,180.46874999999974,44.542950000000005,182.06992499999998,7084194,3793591,"fresh includes index; reuse excludes construction, includes source binding checks; peak is separate 120-case pass"
+baseline,index,IND_CHALLENGE,120,62.5,188.28124999999994,54.80415,198.54579499999997,7084194,3793591,"fresh includes index; reuse excludes construction, includes source binding checks; peak is separate 120-case pass"
+baseline,index,REGRESSION_AUDIT,90,46.875,102.34374999999996,39.2263,100.62374999999997,7084194,3793591,"fresh includes index; reuse excludes construction, includes source binding checks; peak is separate 120-case pass"
+baseline,fresh,ALL_TIMING_ONLY,360,46.875,172.65625000000017,47.45035,181.19091000000003,7134182,3793591,"fresh includes index; reuse excludes construction, includes source binding checks; peak is separate 120-case pass"
+baseline,fresh,IND_REPRESENTATIVE,150,46.875,187.5,46.5553,184.74828499999998,7134182,3793591,"fresh includes index; reuse excludes construction, includes source binding checks; peak is separate 120-case pass"
+baseline,fresh,IND_CHALLENGE,120,62.5,203.125,56.182900000000004,204.64691499999998,7134182,3793591,"fresh includes index; reuse excludes construction, includes source binding checks; peak is separate 120-case pass"
+baseline,fresh,REGRESSION_AUDIT,90,31.25,93.75,40.42505,97.00010499999999,7134182,3793591,"fresh includes index; reuse excludes construction, includes source binding checks; peak is separate 120-case pass"
+baseline,reuse,ALL_TIMING_ONLY,360,0.0,15.625,0.87035,2.1004750000000003,431446,3793591,"fresh includes index; reuse excludes construction, includes source binding checks; peak is separate 120-case pass"
+baseline,reuse,IND_REPRESENTATIVE,150,0.0,15.625,0.93605,2.051709999999999,431446,3793591,"fresh includes index; reuse excludes construction, includes source binding checks; peak is separate 120-case pass"
+baseline,reuse,IND_CHALLENGE,120,0.0,15.625,0.8518,2.379695,431446,3793591,"fresh includes index; reuse excludes construction, includes source binding checks; peak is separate 120-case pass"
+baseline,reuse,REGRESSION_AUDIT,90,0.0,15.625,0.7607999999999999,1.6182899999999998,431446,3793591,"fresh includes index; reuse excludes construction, includes source binding checks; peak is separate 120-case pass"
