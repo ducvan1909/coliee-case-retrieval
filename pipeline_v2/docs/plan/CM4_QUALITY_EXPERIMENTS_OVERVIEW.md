@@ -1,16 +1,18 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
-**Đề xuất ngày 16/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Prompt chạy AG](CM4_ADAPTIVE_SHORTLIST_AG.md)
+**Đề xuất ngày 16/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Codex Q2.2](CM4_Q2_2_CASE_PROFILE_CODEX.md) · [Codex R2.1–R2.2](CM4_R2_EVIDENCE_CODEX.md) · [AG lập tập tham chiếu](CM4_PROFILE_REFERENCE_AG.md)
 
 ## Ba việc chạy song song khi được giao
 
-[Codex Q2.1](CM4_Q2_SOURCE_INDEX_CODEX.md) · [Codex R1](CM4_R1_SHORTLIST_CODEX.md) · [AG audit passage](CM4_PASSAGE_EVIDENCE_AG.md)
-
-| Người thực hiện | Điểm bắt đầu | Bàn giao |
+| Người thực hiện | Tiếp tục từ | Bàn giao |
 |---|---|---|
-| Codex Review Quality | Tiếp tục Q1 tại `56c0d8e` | Q2.1 lập chỉ mục toàn query case, gồm header và footnote. Chưa đưa thêm nội dung vào prompt |
-| Codex Retrieval Quality | Nhánh độc lập từ `f9c1ce4` | R1 tách logic Top 10 và chứng minh kết quả không đổi |
-| AG | Dùng score, passage và receipt lịch sử | Kiểm tra khi giữ candidate case nhưng đổi passage thì model còn đủ bằng chứng nào |
+| Codex Review Quality | Q2.1 `41eb361` | Q2.2 trích thông tin định danh bằng CPU, kiểm nguồn và giữ hồ sơ nội bộ |
+| Codex Retrieval Quality | R1 `b7d58c0` | R2.1 bảo toàn passage, đạt kiểm thử mới làm R2.2 thử thu hẹp shortlist offline |
+| AG | Nguyên văn corpus local | Lập tập tham chiếu độc lập, mục tiêu 120 án. Chốt nhãn trước khi xem kết quả Q2.2 |
+
+## Model cần thấy gì?
+
+Host giữ `source_hash`, phiên bản, khoảng byte và cách trích để kiểm tra từng dữ kiện. Q2.2 chưa gửi hồ sơ cho model. Ở Q2.3, chỉ gửi thông tin giúp đối chiếu một viện dẫn cụ thể, kể cả chi tiết có thể bác bỏ giả thuyết. Ví dụ khi cần phân biệt hai quyết định cùng tên, có thể chỉ cần tòa, ngày quyết định và ref ngắn. Bỏ năm trùng ngày, trường trống và thông tin đã thấy. Nếu các nguồn mâu thuẫn, giữ cảnh báo. Không có dữ kiện hữu ích thì bỏ cả mục.
 
 Q1 đã sửa routing khi còn yêu cầu đọc. Trên fixture, model nhận hướng dẫn phù hợp thay vì rơi về profile full. Lỗi release alias ở đường legacy chuyển sang Q4. Chưa đo tác động lên chất lượng live.
 
@@ -36,9 +38,9 @@ Trên **2 query case E1** đã có trong nhóm trên, 5/6 án gold vào pool, 4/
 | B4a · Thu hẹp theo điểm | 7/12 · 375 | 4/6 · 160 |
 | B4d · Mở rộng theo candidate case duy nhất | 9/12 · 440 | 4/6 · 238 |
 
-B4d đưa thêm `036378.txt` và `097343.txt` vào Review ở Production. Trên E1, B4d thêm 35 cặp và không thêm án gold. B4a giảm khoảng 21% số cặp trên cả hai nhóm nhưng với `092108.txt` ở E1 chỉ giữ 4/5 passage refs. Cần xác minh đoạn bị loại có góp phần vào kết luận đúng trước đây hay không.
+Audit passage cho thấy B4a làm mất một ref của `092108.txt` ở E1. P1 lấy lại mọi passage Top 10 của candidate case còn giữ trong cùng search query. Số passage tăng từ 405 lên 410 ở Production và từ 163 lên 166 ở E1. P1 không cứu được candidate case đã bị loại.
 
-**Giữ mặc định B0.** Sau khi có R1 và kết quả AG, R2 sẽ kiểm tra cách giữ passage cho các án được chọn. R3 chỉ thử B4a/B4d khi được bật riêng. Review Quality có thể tiếp tục Q2.2–Q2.3 sau nghiệm thu Q2.1, độc lập với R2. Sau đó mới thử nhận diện mục tiêu viện dẫn, bổ sung bằng chứng và kiểm tra lại. Chỉ kết hợp hai nhánh sau đối chứng riêng.
+**Giữ mặc định B0.** B4a + P1 giảm khoảng 21% số cặp trên mẫu này. Chưa biết tác động lên TP, chi phí hay thời gian thực. B4d thêm hai án gold ở Production nhưng vượt giới hạn 10 passage trong một số search query khi áp dụng P1. Hoãn B4d và mọi thay đổi campaign. Chỉ kết hợp hai nhánh sau đối chứng riêng.
 
 ## Quyết định dựa trên kết quả nào?
 
