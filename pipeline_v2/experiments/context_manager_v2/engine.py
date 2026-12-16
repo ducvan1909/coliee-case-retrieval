@@ -67,7 +67,7 @@ def code_binding():
     files = [directory / name for name in ('engine.py', 'evidence.py', 'tool_repair.py', 'assessment_options.py',
                                            'read_options.py', 'query_options.py', 'model_view.py', 'anchor_quote.py',
                                            'citation_contract.py', 'citation_navigation.py', 'source_gate.py', 'query_review.py', 'passage_review.py', 'evidence_packet.py', 'shared_query_source_context.py', 'runtime_snapshot.py', 'payload_planning.py',
-                                           'catalog_descriptor.py', 'prompt_profiles.py', 'candidate_navigation.py', 'survey_policy.py', 'survey_budget.py', 'source_boundaries.py', 'survey_priority.py', 'survey_need_priority.py', 'survey_packet.py', 'evidence_continuity.py', 'query_grounding.py', 'survey_completion.py', 'survey_progress.py', 'generation_recovery.py', 'action_contract.py', 'grammar_compat.py')]
+                                           'catalog_descriptor.py', 'prompt_profiles.py', 'review_schema.py', 'candidate_navigation.py', 'survey_policy.py', 'survey_budget.py', 'source_boundaries.py', 'survey_priority.py', 'survey_need_priority.py', 'survey_packet.py', 'evidence_continuity.py', 'query_grounding.py', 'survey_completion.py', 'survey_progress.py', 'generation_recovery.py', 'action_contract.py', 'grammar_compat.py')]
     files += sorted((directory / 'compact_survey').glob('*.py'))
     files += [directory.parent / 'context_manager_v1' / 'core.py', directory.parent / 'cm4_modal_runtime' / 'retrieval_policy.py']
     root = directory.parents[2]

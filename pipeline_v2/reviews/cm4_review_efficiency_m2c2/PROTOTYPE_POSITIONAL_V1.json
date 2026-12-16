@@ -1,0 +1,109 @@
+{
+  "kind": "REPLAYED exact fixed windows; old descriptors versus lossless input-only notation",
+  "base": "6d65d1bbf52a765be16fdbe80b0e6f97a49dac68",
+  "assets": {
+    "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+    "chat_template.jinja": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375"
+  },
+  "notation_version": "cm4-review-schema-positional-v1",
+  "totals": {
+    "attempts": 704,
+    "base_tokens": 3091734,
+    "after_tokens": 3091667,
+    "fixed_selection_after_tokens": 3091667,
+    "eligible_attempts": 605,
+    "selected_attempts": 11,
+    "old_candidate_dedup": 231,
+    "new_candidate_dedup": 231,
+    "gate_interactions": 0,
+    "changed_attempts": 11,
+    "eligible_base_tokens": 2641387,
+    "eligible_after_tokens": 2641320,
+    "selected_base_tokens": 68470,
+    "selected_after_tokens": 68403,
+    "regressed_attempts": 0,
+    "selected_legend_standalone_tokens": 1111
+  },
+  "decisions": {
+    "nonpositive_net_tokens": 594,
+    "full_or_nonreview": 99,
+    "selected": 11
+  },
+  "phases": {
+    "candidate_list": {
+      "attempts": 263,
+      "before": 411205,
+      "after": 411205,
+      "supported": 263,
+      "selected": 0
+    },
+    "candidate_review": {
+      "attempts": 337,
+      "before": 2209307,
+      "after": 2209240,
+      "supported": 337,
+      "selected": 11
+    },
+    "permit_selection": {
+      "attempts": 24,
+      "before": 64130,
+      "after": 64130,
+      "supported": 0,
+      "selected": 0
+    },
+    "full": {
+      "attempts": 64,
+      "before": 364292,
+      "after": 364292,
+      "supported": 0,
+      "selected": 0
+    },
+    "identity_only": {
+      "attempts": 5,
+      "before": 20875,
+      "after": 20875,
+      "supported": 5,
+      "selected": 0
+    },
+    "cm4-batch-e1-compact-v2": {
+      "attempts": 11,
+      "before": 21925,
+      "after": 21925,
+      "supported": 0,
+      "selected": 0
+    }
+  },
+  "named_pairs": {
+    "024310.txt / 064454.txt": {
+      "attempts": 6,
+      "before": 30232,
+      "after": 30232,
+      "selected": 0
+    },
+    "053591.txt / 045501.txt": {
+      "attempts": 13,
+      "before": 82188,
+      "after": 82188,
+      "selected": 0
+    },
+    "053591.txt / 086229.txt": {
+      "attempts": 4,
+      "before": 22480,
+      "after": 22480,
+      "selected": 0
+    },
+    "053591.txt / 030760.txt": {
+      "attempts": 4,
+      "before": 28121,
+      "after": 28121,
+      "selected": 0
+    }
+  },
+  "audit_rows_sha256": "2ea925a6a7d3a1f41a2752398c871c3949d2370422a157658b50025942d50d49",
+  "cpu_seconds": 37.09375,
+  "wall_seconds": 42.8224237000004,
+  "new_provider_calls": 0,
+  "new_helper_calls": 0,
+  "requests_saved": 0,
+  "limits": "Local tokenizer; legend count standalone nonadditive; schema/actions/refs/evidence retained; no live cost or quality claim."
+}

@@ -318,7 +318,7 @@ class InputPolicy:
                  survey_completion_policy='full_coverage', decision_contract=citation_contract.LEGACY,
                  citation_prompt_version='citation_v1', source_query_contract=BOUND_VERSION,
                  evidence_continuity_policy='legacy_v1', source_need_decision_policy='legacy_v1',
-                 survey_integrity_policy=None):
+                 survey_integrity_policy=None, review_schema_compaction=False):
         from .catalog_descriptor import PROFILES as catalog_profiles
         if catalog_profile not in catalog_profiles or instruction_profile not in PROFILES:
             raise HarnessError('Unknown CM4 input profile')
@@ -353,6 +353,11 @@ class InputPolicy:
             )
         if frozen_registry is not None and frozen_registry != expected:
             raise HarnessError('CM4 frozen instruction registry changed')
+        if type(review_schema_compaction) is not bool:
+            raise HarnessError('Review schema compaction must be a boolean')
+        if review_schema_compaction and catalog_profile != 'compact_catalog_v2':
+            raise HarnessError('Review schema compaction requires compact_catalog_v2')
+        self.review_schema_compaction = review_schema_compaction
         self.transport = transport
         self.catalog_profile = catalog_profile
         self.compact_v2 = catalog_profile == 'compact_catalog_v2'
@@ -369,6 +374,10 @@ class InputPolicy:
             'counter': transport.tokenizer_fingerprint, 'legacy_prompt': transport.prompt_fingerprint})
         from .input_compaction import REVIEW_INSTRUCTIONS_VERSION
         self.fingerprint = fingerprint({'base':self.fingerprint,'review_instructions':REVIEW_INSTRUCTIONS_VERSION})
+        if self.review_schema_compaction:
+            from .review_schema import VERSION as REVIEW_SCHEMA_VERSION
+            self.fingerprint = fingerprint({'base':self.fingerprint,
+                'review_schema':{'version':REVIEW_SCHEMA_VERSION,'enabled':True}})
         if self.compact_v2:
             from .model_view import PROJECTION_V2_VERSION
             self.fingerprint = fingerprint({'base':self.fingerprint,'model_projection':PROJECTION_V2_VERSION})
@@ -388,6 +397,8 @@ class InputPolicy:
         return json.loads(self._registry_bytes)
 
     def prepare(self, payload, schema, max_payload_tokens=8500):
+        from . import review_schema
+        payload = review_schema.expand(payload)
         if self.source_need_decision_policy != 'legacy_v1':
             from pipeline_v2.experiments.cm4_source_need_decision.policy import TOOL_GUIDANCE
             payload = deepcopy(payload)
@@ -427,4 +438,14 @@ class InputPolicy:
                                               profile_id=phase, policy_fingerprint=self.fingerprint)
         if spec['input_tokens'] > max_payload_tokens:
             raise PromptBudgetExceeded('CM4 experimental prompt exceeds the selected packet budget')
+        if self.review_schema_compaction and phase in ('candidate_review','identity_only','candidate_list'):
+            proposal = review_schema.propose(rendered)
+            if proposal is not rendered:
+                try:
+                    candidate = self.transport.freeze_request(encode(proposal),schema,instructions=instructions,
+                        profile_id=phase,policy_fingerprint=self.fingerprint)
+                    if candidate['input_tokens'] < spec['input_tokens'] and review_schema.expand(proposal)==rendered:
+                        rendered,spec = proposal,candidate
+                except (HarnessError,ValueError,TypeError,KeyError):
+                    pass  # The already fitted baseline is authoritative for fallback.
         return rendered, spec['input_tokens'], spec
