@@ -1,14 +1,20 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
-**Đề xuất ngày 16/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Codex Q2.2](CM4_Q2_2_CASE_PROFILE_CODEX.md) · [Codex R2.1–R2.2](CM4_R2_EVIDENCE_CODEX.md) · [AG lập tập tham chiếu](CM4_PROFILE_REFERENCE_AG.md)
+**Đề xuất ngày 16/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [AG chấm Q2.2](CM4_Q22_EVALUATION_AG.md) · [Codex audit định danh](CM4_Q22_EXTENSION_AUDIT_CODEX.md) · [Codex R2.3](CM4_R23_EXPANSION_CODEX.md)
 
 ## Ba việc chạy song song khi được giao
 
 | Người thực hiện | Tiếp tục từ | Bàn giao |
 |---|---|---|
-| Codex Review Quality | Q2.1 `41eb361` | Q2.2 trích thông tin định danh bằng CPU, kiểm nguồn và giữ hồ sơ nội bộ |
-| Codex Retrieval Quality | R1 `b7d58c0` | R2.1 bảo toàn passage, đạt kiểm thử mới làm R2.2 thử thu hẹp shortlist offline |
-| AG | Nguyên văn corpus local | Lập tập tham chiếu độc lập, mục tiêu 120 án. Chốt nhãn trước khi xem kết quả Q2.2 |
+| AG | Q2.2 `f03d4a1` và tập tham chiếu đã cố định | Đo từng trường trên 50 án đại diện, 40 án thử thách và 30 án hồi quy, báo riêng từng nhóm |
+| Codex Review Quality | Q2.2 `f03d4a1` | Kiểm cách khai thác đoạn đầu, chữ ký, footnote và parties bằng fixture riêng. Giữ nguyên extractor |
+| Codex Retrieval Quality | R2.2 `33bf8df` | Thử dùng chỗ còn trống sau B4a + P1 cho candidate case mới, tối đa 10 passage mỗi search query |
+
+## Khi nào đưa Case Profile vào Review?
+
+Q2.2 qua 67/67 test kỹ thuật. Khả năng nhận đúng chủ thể vẫn cần đo. Trong 120 án tham chiếu, có thông tin thẩm phán ở 120 án, tòa ở 103 án (38 suy luận), ngày quyết định ở 67 án và tên án ở 8 án. Đây là độ phủ nhãn. Cần kiểm riêng tác giả và hội đồng xét xử. Có 60 án có parties, đủ lý do khảo sát trường này trước khi quyết định mở rộng.
+
+Sau khi có cả hai báo cáo, chọn từng trường để sửa, thử ở Q2.3 hoặc tiếp tục giữ nội bộ. Một trường thường xuất hiện vẫn có thể ít giúp phân biệt hai candidate case.
 
 ## Model cần thấy gì?
 
@@ -40,7 +46,7 @@ Trên **2 query case E1** đã có trong nhóm trên, 5/6 án gold vào pool, 4/
 
 Audit passage cho thấy B4a làm mất một ref của `092108.txt` ở E1. P1 lấy lại mọi passage Top 10 của candidate case còn giữ trong cùng search query. Số passage tăng từ 405 lên 410 ở Production và từ 163 lên 166 ở E1. P1 không cứu được candidate case đã bị loại.
 
-**Giữ mặc định B0.** B4a + P1 giảm khoảng 21% số cặp trên mẫu này. Chưa biết tác động lên TP, chi phí hay thời gian thực. B4d thêm hai án gold ở Production nhưng vượt giới hạn 10 passage trong một số search query khi áp dụng P1. Hoãn B4d và mọi thay đổi campaign. Chỉ kết hợp hai nhánh sau đối chứng riêng.
+**Giữ mặc định B0.** B4a + P1 giảm khoảng 21% số cặp trên mẫu này. Chưa biết tác động lên TP, chi phí hay thời gian thực. B4d thêm hai án gold ở Production nhưng vượt giới hạn 10 passage trong một số search query khi áp dụng P1. R2.3 chỉ dùng B4d làm đối chứng offline. Chỉ đề xuất thử tiếp nếu giữ được các án gold cũ, có thêm cơ hội tìm đúng và báo rõ chi phí tăng thêm. Chỉ kết hợp hai nhánh sau đối chứng riêng.
 
 ## Quyết định dựa trên kết quả nào?
 

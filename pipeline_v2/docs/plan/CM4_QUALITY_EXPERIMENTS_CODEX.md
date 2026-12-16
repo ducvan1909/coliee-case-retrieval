@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**16/12/2026 · PLAN_ONLY** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Codex Q2.2](CM4_Q2_2_CASE_PROFILE_CODEX.md) · [Codex R2.1–R2.2](CM4_R2_EVIDENCE_CODEX.md) · [AG lập tập tham chiếu](CM4_PROFILE_REFERENCE_AG.md)
+**16/12/2026 · PLAN_ONLY** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [AG chấm Q2.2](CM4_Q22_EVALUATION_AG.md) · [Codex audit định danh](CM4_Q22_EXTENSION_AUDIT_CODEX.md) · [Codex R2.3](CM4_R23_EXPANSION_CODEX.md)
 
 ## 1. Mục tiêu và ranh giới công việc
 
@@ -8,15 +8,15 @@ Tăng số candidate case gold đi đến Review và tăng tỷ lệ chọn đú
 
 | Hướng | Giả thuyết | Giữ cố định | Mốc tiếp theo |
 |---|---|---|---|
-| Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Q2.2 trích định danh nội bộ |
-| Retrieval Quality | Phân bổ số passage theo tín hiệu xếp hạng đưa thêm gold vào Review mà không phải tăng đồng loạt K | Survey, search query, tập đã chấm điểm, model và chính sách Review | R2.1 bảo toàn passage rồi R2.2 thử B4a + P1 |
+| Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Chấm Q2.2 và audit vùng nguồn độc lập |
+| Retrieval Quality | Phân bổ số passage theo tín hiệu xếp hạng đưa thêm gold vào Review mà không phải tăng đồng loạt K | Survey, search query, tập đã chấm điểm, model và chính sách Review | R2.3 thử mở rộng trong giới hạn 10 hit |
 
-Đọc hướng dẫn tương ứng từ main. Ba nhiệm vụ độc lập, mỗi nhánh ghi trạng thái trong checkout của mình. AG lập tập tham chiếu song song, chỉ đối chiếu sau khi cố định cả nhãn và commit Q2.2 và được giao riêng. Không hợp nhất hai nhánh ở đợt này.
+Đọc đúng hướng dẫn từ main. AG giữ riêng đáp án và kết quả từng án. Codex Review chỉ đọc fixture phát triển và mã nguồn đã chốt. Codex Retrieval dùng replay lịch sử riêng. Không merge các nhánh. Không mở Q2.3 hay R3 trong đợt này.
 
 ## 2. Base và dữ liệu
 
 - Đọc tài liệu mới tại checkout main `E:/Git/coliee-case-retrieval`, cả khi nhánh thử chưa có tài liệu này. Kiểm tra `git rev-parse --show-toplevel`, `git worktree list`, HEAD, trạng thái, import path, AGENTS.md, CM4_CURRENT.md và CASE_TERMINOLOGY.md trước sửa.
-- Base chung cố định `f9c1ce48657b69310db10ee5475dcdac61e7fac2` trên `codex/review-efficiency-m2c2`. Tiếp tục hai worktree hiện có của `codex/review-quality` tại `41eb361` và `codex/retrieval-quality` tại `b7d58c0`. Không merge main vào nhánh thử.
+- Base chung cố định `f9c1ce48657b69310db10ee5475dcdac61e7fac2` trên `codex/review-efficiency-m2c2`. Tiếp tục hai worktree hiện có của `codex/review-quality` tại `f03d4a1` và `codex/retrieval-quality` tại `33bf8df`. Không merge main vào nhánh thử.
 - Kế thừa M1, M2a, M2b.1 và M2c.1. M2b.2 chưa đủ provenance để cắt context. Giữ M2c.2 tắt mặc định vì chỉ giảm 67 input tokens trên 704 lượt khi bật thử. Hoãn M2c.3, batching và thay đổi model/chunk/reranker. Giữ guard, coverage, receipt, manifest, resume, source hash, offsets, snapshot và pin lịch sử.
 - Đọc các audit local dưới `pipeline_v2/reviews/` tại main. `cm4_quality_funnel_audit_20261216` có GOLD_JOURNEY, QUALITY_FUNNEL, RANKING_SENSITIVITY, ORACLE_UPPER_BOUND và QUALITY_COST_FRONTIER. `cm4_citation_intelligence_audit_20261216` có NEED_TARGET_MATRIX, TOOL_CAPABILITIES và CONTEXT_RECALL_CORRECTED. `cm4_review_decision_audit_20261216` có REVIEW_DECISIONS, UNRESOLVED_BREAKDOWN, PROMPT_FINDINGS và RECHECK_BENCHMARK. Các thư mục này có thể không được theo dõi trong Git. Đối chiếu request gốc khi kết luận lỗi. Thiếu dữ liệu thì báo phần chưa xác minh.
 - Trên Production hoàn chỉnh, 12 gold trong pool → 7 vào Review → 4 TP, 7 FP, 8 FN. Trên E1 ghép cặp, 6 gold → 5 trong pool → 4 vào Review → 2 TP, 1 FP, 4 FN. Không gán nguyên nhân cho Survey chỉ từ việc án xuất hiện trong pool của search query khác. Không gộp run dở, retry hoặc query case lặp thành mẫu độc lập.
@@ -60,14 +60,17 @@ Checkpoint `56c0d8e906f92a05f77e60fc8b1dab6cd16864ae` trên `codex/review-qualit
 
 Lỗi khôi phục request_key của release trên đường legacy khi input_policy=None đã tái hiện trước/sau Q1. Nhánh compact v2 khôi phục được. Chuyển lỗi legacy, kiểm continuation và truy cập sau pending sang Q4. Q2.1 chỉ làm cho vùng nguồn tra được bằng CPU. Việc có index không chứng minh model đọc được vùng đó.
 
-## 5. Review Quality · Giao Q2.2, giữ Q2.3 cho đợt sau
+## 5. Review Quality · Chấm Q2.2 và khảo sát mở rộng
 
 [Q2.1](CM4_Q2_SOURCE_INDEX_CODEX.md) đã bảo toàn 96.919/96.919 byte trên 7 nguồn. Nhận diện vùng đạt 14/14 tín hiệu thường và 5/10 thử thách tiếng Pháp. Bản serialize index trên hai nguồn lịch sử lớn khoảng 7–10 lần nguồn. Dùng index để tra cứu ở host. Không suy ra trường vắng mặt chỉ vì parser bỏ sót vùng.
 
 | Mốc | Thử nghiệm | Điều kiện qua mốc |
 |---|---|---|
 | Q2.1 · Đã kiểm offline | Chỉ mục CPU cho toàn nguồn | Giữ tra cứu header, footnote và đoạn đánh số theo hash |
-| Q2.2 · [Case Profile](CM4_Q2_2_CASE_PROFILE_CODEX.md) | Trích định danh có evidence cho query case và candidate case. Tách chủ thể, trạng thái giá trị và mức kiểm tra | Kiểm fixture độc lập, giữ nguyên payload. Cố định commit trước khi chấm trên tập AG |
+| Q2.2 · [Đã kiểm kỹ thuật](CM4_Q2_2_CASE_PROFILE_CODEX.md) | `f03d4a1` đạt 67/67 test, benchmark 15 nguồn. P0 kiểm một phần, P1 chưa kiểm | Cố định extractor và validator ở host. Chưa có điểm trên tập tham chiếu |
+| [AG đánh giá độc lập](CM4_Q22_EVALUATION_AG.md) | Chấm từng trường P0, 45 bẫy chủ thể, bằng chứng, hiệu năng và hành vi khi thiếu dữ kiện | Báo riêng 50 đại diện, 40 thử thách, 30 hồi quy. Tách độ phủ nhãn khỏi độ chính xác extractor |
+| [Codex audit mở rộng](CM4_Q22_EXTENSION_AUDIT_CODEX.md) | Đo khả năng lấy thêm dữ kiện ngoài header và nguy cơ sai chủ thể bằng fixture riêng | Chỉ báo cáo và script offline. Không đổi extractor đang chấm |
+| Sau hai báo cáo · Chưa giao | Lập bảng từng trường theo độ chính xác, lỗi nặng, độ phủ và giá trị phân biệt | Lỗi gán nhầm, phục hồi tên bị che hoặc ref sai chưa xử lý thì giữ trường liên quan ở host. Mẫu ít hoặc chưa rõ phải ghi thiếu bằng chứng. Nếu sửa theo lỗi đã xem, kiểm lại bằng mẫu độc lập mới trước khi khẳng định tổng quát |
 | Q2.3 · Chưa giao | Sau đối chiếu độc lập, so không profile với dữ kiện chọn lọc và thử bỏ từng nhóm trường | Áp dụng mục 3, đo token và lỗi đối chiếu. Không dùng bản dump host làm nhánh so sánh |
 | Q3 · Citation target | Tạo giả thuyết sau Survey từ query case. Tách trực tiếp/lồng, liên kết nhiều need, không tự hợp nhất chỉ vì giống tên. Trong nhánh này chỉ gắn thông tin cho Review, không đổi search query hoặc mở cặp mới | Đo target bị gộp, tách sai, thiếu, trùng và chưa rõ. Selector không được xem annotation chấm điểm. Tách kết quả fixture khỏi target do model thực sự nhận diện |
 | Q4 · Context enrichment | Thử T8 giữ writer snapshot, thêm có chọn lọc câu dẫn, attribution, header và đoạn ngoài batch. Tận dụng tool sẵn có trước khi thêm action. Khi vượt cap, giữ nguồn gốc và mở rộng theo yêu cầu | Đo riêng phần giữ được trong batch, phần bổ sung ngoài batch, số đọc lại và truncation. Không đánh dấu phần chưa hiển thị là delivered. Không dùng ±300 byte làm bằng chứng loại đoạn |
@@ -78,22 +81,22 @@ Dùng ca hồi quy `053591.txt` với `030760.txt` (nguồn 2008 và viện dẫ
 
 Audit ghi 15/21 need liên quan header và 5/21 có phụ thuộc thân văn bản xuyên batch, có thể giao nhau. T5–T7 giữ 114/123 đơn vị bắt buộc trong batch khi bổ sung 27 đơn vị ngoài batch. Vì vậy thử bổ sung trước khi cắt. Các số 14/14 target, hiệu quả R6, chi phí T7 và lợi ích recheck vẫn cần xác minh. Không coi 124/126 unresolved chưa gắn target là lý do hạ chuẩn verdict.
 
-## 6. Retrieval Quality · Hai checkpoint offline
+## 6. Retrieval Quality · R2.3 thử mở rộng offline
 
 [R1](CM4_R1_SHORTLIST_CODEX.md) đạt 36/36 test và khớp 86/86 search query khi tái dựng preparation. Còn giới hạn asset archive và cache bridge. [AG audit passage](CM4_PASSAGE_EVIDENCE_AG.md) đã có kết quả local tại `pipeline_v2/reviews/cm4_passage_evidence_audit_20261216/`. Giữ B0 Top 10 passage, pool 50 trong runtime.
 
 | Mốc | Phạm vi | Tiêu chí và điểm dừng |
 |---|---|---|
-| R2.1 | P1 giữ mọi passage B0 của candidate case được giữ trong cùng search query | Khớp B0 khi giữ toàn bộ, bảo toàn refs và thứ tự. Commit riêng trước R2.2 |
-| R2.2 | B4a giữ 3 passage đầu nếu đủ rồi lấy tiếp đến 10 khi điểm ≥ 0,985. Áp P1 sau chọn án | API offline bật tường minh theo [hướng dẫn R2](CM4_R2_EVIDENCE_CODEX.md). Không sửa DualSearch hoặc payload mặc định |
-| R2.3 · Hoãn | B4d chọn 5–18 candidate case duy nhất theo ngưỡng 0,995 | Phải giải quyết giới hạn passage và kiểm riêng evidence trước khi đề xuất đổi cap |
+| R2.1 · `8be3ccc` | P1 giữ toàn bộ hit B0 của candidate case được giữ trong cùng search query | 44/44 test, 86/86 replay |
+| R2.2 · `33bf8df` | [B4a + P1](CM4_R2_EVIDENCE_CODEX.md) chỉ bật tường minh offline | 49/49 test, 86/86 replay. 410/166/99 hit, tối đa 10 mỗi search query |
+| [R2.3 · Prototype](CM4_R23_EXPANSION_CODEX.md) | Chỉ thêm candidate case ngoài Top 10 từ pool đã chấm khi còn chỗ sau B4a + P1. So B0, B4a + P1 và B4d + P1 | Giữ nguyên mọi hit đã cấp bởi B4a + P1. Tách hit mới khỏi P1. Đo gold thêm và mất, số cặp, passage và rủi ro downstream. Cho phép kết luận không đạt |
 | R3 · Chưa giao | Xem xét cấu hình opt-in, version, CLI, pins và tương thích resume | Cần nghiệm thu riêng, không tự bật policy |
 | R4 | Phân tích trường hợp ngoài pool, cơ chế mở rộng có điều kiện | Không bịa điểm cho passage chưa chấm. Nếu cần retrieval/rerank mới, ghi yêu cầu thử nghiệm riêng cho AG |
 | R5 | Thử search query theo target sau khi Q3 có contract ổn định | Là thí nghiệm mới vì thay đổi upstream. Không gộp vào so sánh R1–R3 |
 
 Production hoàn chỉnh, E1 ghép cặp và partial `006926` có 473/203/124 cặp B0, còn 375/160/87 với B4a + P1. Hai nhóm hoàn chỉnh giữ 7/12 và 4/6 gold ở shortlist. P1 tăng số passage từ 405 lên 410 và 163 lên 166 so với B4a + P0. Kiểm riêng `064454.txt` và `092108.txt`. Bảo toàn passage cho cặp giữ lại chưa chứng minh model thấy cùng byte sau fit hoặc giữ nguyên kết luận.
 
-B4d + P1 đạt 9/12 gold với 440 cặp và 4/6 với 238 cặp. Vượt 10 passage ở 16/51 và 11/21 search query. Các cực đại 20 và 19 chỉ là quan sát. Ước lượng theo số cặp chưa phản ánh chi phí thực.
+B4d + P1 đạt 9/12 gold với 440 cặp và 4/6 với 238 cặp. Vượt 10 passage ở 16/51 và 11/21 search query. Các cực đại 20 và 19 chỉ là quan sát. Ước lượng theo số cặp chưa phản ánh chi phí thực. R2.2 đã phân bổ chi phí lịch sử theo request ID, còn bốn retry thiếu usage. Chi phí cặp mới, byte thực thấy sau fit và verdict mới vẫn chưa biết.
 
 
 ## 7. Đối chứng, cách tính và quyết định
