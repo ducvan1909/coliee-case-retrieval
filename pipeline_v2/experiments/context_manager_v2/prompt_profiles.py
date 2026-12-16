@@ -272,6 +272,15 @@ def registry(survey_completion_policy='full_coverage', decision_contract=citatio
     if source_need_decision_policy != 'legacy_v1':
         from pipeline_v2.experiments.cm4_source_need_decision.policy import apply_registry
         result = apply_registry(result, source_need_decision_policy)
+    if decision_contract == citation_contract.VERSION and citation_prompt_version == 'citation_v2':
+        # Both known review templates prepend CORE to CITATION_V2, each of
+        # which contains this exact controller title. Keep the first copy.
+        title = 'You are the COLIEE source-retrieval controller. '
+        for phase in ('candidate_review', 'identity_only'):
+            text = result['templates'][phase]
+            if text.startswith(title) and text.count(title) == 2:
+                result['templates'][phase] = title + text[len(title):].replace(title, '', 1)
+        result['version'] += '-review-title-dedup-v1'
     return result
 
 
@@ -358,6 +367,8 @@ class InputPolicy:
             'instructions': [instruction_profile, self.registry], 'evidence_policy': self.evidence_policy,
             'survey_completion_policy': survey_completion_policy,
             'counter': transport.tokenizer_fingerprint, 'legacy_prompt': transport.prompt_fingerprint})
+        from .input_compaction import REVIEW_INSTRUCTIONS_VERSION
+        self.fingerprint = fingerprint({'base':self.fingerprint,'review_instructions':REVIEW_INSTRUCTIONS_VERSION})
         if self.compact_v2:
             from .model_view import PROJECTION_V2_VERSION
             self.fingerprint = fingerprint({'base':self.fingerprint,'model_projection':PROJECTION_V2_VERSION})
@@ -410,6 +421,8 @@ class InputPolicy:
             instructions += '\n' + self.registry['recovery_supplement']
         if paired and feedback.get('progress_warning'):
             instructions += '\n' + self.registry['progress_supplement']
+        from .input_compaction import compact_review_instructions
+        rendered = compact_review_instructions(rendered, instructions, phase)
         spec = self.transport.freeze_request(encode(rendered), schema, instructions=instructions,
                                               profile_id=phase, policy_fingerprint=self.fingerprint)
         if spec['input_tokens'] > max_payload_tokens:

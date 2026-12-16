@@ -1,0 +1,96 @@
+{
+  "kind": "REPLAYED fixed historical windows; base ac2bca2 with M2b.1 token gate",
+  "base": "ac2bca2f685608e2e6273e93a67aa4ed6f384cfc",
+  "assets": {
+    "tokenizer.json": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+    "chat_template.jinja": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375"
+  },
+  "totals": {
+    "attempts": 704,
+    "historical_tokens": 3124668,
+    "base_tokens": 3101238,
+    "after_tokens": 3091734,
+    "instructions_only_tokens": 3097134,
+    "payload_only_tokens": 3095838,
+    "eligible_attempts": 605,
+    "old_dedup_selected": 231,
+    "new_dedup_selected": 231,
+    "eligible_base_tokens": 2650891,
+    "eligible_after_tokens": 2641387
+  },
+  "phases": {
+    "candidate_list": {
+      "attempts": 263,
+      "before": 413572,
+      "after": 411205,
+      "changed": 263
+    },
+    "candidate_review": {
+      "attempts": 337,
+      "before": 2216384,
+      "after": 2209307,
+      "changed": 337
+    },
+    "permit_selection": {
+      "attempts": 24,
+      "before": 64130,
+      "after": 64130,
+      "changed": 0
+    },
+    "full": {
+      "attempts": 64,
+      "before": 364292,
+      "after": 364292,
+      "changed": 0
+    },
+    "identity_only": {
+      "attempts": 5,
+      "before": 20935,
+      "after": 20875,
+      "changed": 5
+    },
+    "cm4-batch-e1-compact-v2": {
+      "attempts": 11,
+      "before": 21925,
+      "after": 21925,
+      "changed": 0
+    }
+  },
+  "edits": {
+    "duplicate_survey_label": 600,
+    "duplicate_controller_title": 342
+  },
+  "instruction_mapping": {
+    "known_review_template": 605,
+    "nonreview_or_full_template_unchanged": 99
+  },
+  "named_pairs": {
+    "024310.txt / 064454.txt": {
+      "attempts": 6,
+      "before": 30358,
+      "after": 30232
+    },
+    "053591.txt / 045501.txt": {
+      "attempts": 13,
+      "before": 82356,
+      "after": 82188
+    },
+    "053591.txt / 086229.txt": {
+      "attempts": 4,
+      "before": 22555,
+      "after": 22480
+    },
+    "053591.txt / 030760.txt": {
+      "attempts": 4,
+      "before": 28184,
+      "after": 28121
+    }
+  },
+  "audit_rows_sha256": "98094def0dcf39574d6913cf858412bc845dbc6c2af44b00af1e438ac12efd8b",
+  "cpu_seconds": 67.015625,
+  "wall_seconds": 68.48346839999977,
+  "new_provider_calls": 0,
+  "new_helper_calls": 0,
+  "requests_saved": 0,
+  "limits": "Local tokenizer, unchanged historical schema/actions/windows; not live provider cost or semantic quality."
+}

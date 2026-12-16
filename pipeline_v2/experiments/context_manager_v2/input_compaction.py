@@ -184,3 +184,32 @@ def compact_tool_descriptors(payload):
     if len(encode(result)) >= len(encode(payload)):
         return deepcopy(payload)
     return result
+
+
+REVIEW_INSTRUCTIONS_VERSION = 'cm4-review-instructions-v1'
+
+
+def compact_review_instructions(payload, instructions, phase):
+    """Remove only exact review duplicates after phase/recovery consumers ran.
+
+    Custom/full instructions and unknown phases retain their original payload.
+    Schemas, choices, source evidence and substantive survey state stay intact.
+    """
+    if phase not in ('candidate_review', 'identity_only', 'candidate_list'):
+        return payload
+    feedback = payload.get('last_action_feedback', {})
+    guidance = feedback.get('guidance')
+    duplicated = isinstance(guidance, str) and bool(guidance.strip()) and (
+        guidance == instructions or any(guidance == tool.get('description')
+            for tool in payload.get('available_tools', [])))
+    survey = payload.get('m6', {}).get('source_survey', {})
+    label = (survey.get('policy') == 'model_controlled_v1'
+             and survey.get('phase') == 'retrieval' and survey.get('label') == 'RETRIEVAL PHASE')
+    if not duplicated and not label:
+        return payload
+    result = deepcopy(payload)
+    if duplicated:
+        result['last_action_feedback'].pop('guidance')
+    if label:
+        result['m6']['source_survey'].pop('label')
+    return result
