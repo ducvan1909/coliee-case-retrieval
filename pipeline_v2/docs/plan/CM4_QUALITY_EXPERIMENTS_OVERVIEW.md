@@ -2,9 +2,17 @@
 
 **Đề xuất ngày 16/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Prompt chạy AG](CM4_ADAPTIVE_SHORTLIST_AG.md)
 
-## Quyết định đề xuất
+## Ba việc chạy song song khi được giao
 
-Khởi động song song hai việc offline. Codex kiểm tra model có nhận đúng hướng dẫn và có đường đọc đủ bằng chứng trong Review hay không. AG thử cách chọn candidate case từ các passage đã có điểm để đưa thêm án đúng vào Review với cùng khối lượng công việc. Mỗi hướng giữ nguyên phần còn lại để đo được tác động riêng.
+[Codex Q2.1](CM4_Q2_SOURCE_INDEX_CODEX.md) · [Codex R1](CM4_R1_SHORTLIST_CODEX.md) · [AG audit passage](CM4_PASSAGE_EVIDENCE_AG.md)
+
+| Người thực hiện | Điểm bắt đầu | Bàn giao |
+|---|---|---|
+| Codex Review Quality | Tiếp tục Q1 tại `56c0d8e` | Q2.1 lập chỉ mục toàn query case, gồm header và footnote. Chưa đưa thêm nội dung vào prompt |
+| Codex Retrieval Quality | Nhánh độc lập từ `f9c1ce4` | R1 tách logic Top 10 và chứng minh kết quả không đổi |
+| AG | Dùng score, passage và receipt lịch sử | Kiểm tra khi giữ candidate case nhưng đổi passage thì model còn đủ bằng chứng nào |
+
+Q1 đã sửa routing khi còn yêu cầu đọc. Trên fixture, model nhận hướng dẫn phù hợp thay vì rơi về profile full. Lỗi release alias ở đường legacy chuyển sang Q4. Chưa đo tác động lên chất lượng live.
 
 ## Tại sao cần cả hai hướng?
 
@@ -20,19 +28,20 @@ Trên **2 query case E1** đã có trong nhóm trên, 5/6 án gold vào pool, 4/
 
 Đây là replay thứ hạng. Án được đưa vào Review vẫn có thể bị bác. Tăng đồng loạt lên 20 gần gấp đôi số cặp của E1 mà không thêm án gold nào trên mẫu này.
 
-## Làm gì trước?
+## Kết quả thử shortlist và điều kiện chọn
 
-| Giai đoạn | Review Quality | Retrieval Quality |
-|---|---|---|
-| Ngay khi giao việc | Q1 kiểm tra chọn prompt và công cụ đọc khi còn yêu cầu bằng chứng | AG tái tạo Top 10 và thử shortlist thích ứng trên điểm lịch sử |
-| Sau kết quả đầu tiên | Q2–Q4 xác định nguồn trực tiếp, nguồn lồng và bổ sung ngữ cảnh còn thiếu, giữ nguyên văn đang có | R1–R3 kiểm tra phương án tốt nhất bằng fixture, giữ nguyên model và reranker |
-| Đối chứng riêng | Q5 thử quyết định dựa vào định danh, nguồn phát biểu và bằng chứng. Q6 kiểm tra lại có điều kiện là thử nghiệm riêng | Đo recall shortlist, số cặp và kết quả cuối với Review đối chứng |
-| Sau đối chứng | Chỉ kết hợp các thay đổi chứng minh được lợi ích riêng. Đo lại lỗi mới và tổng chi phí | Xét mở rộng pool hoặc thay search query riêng nếu còn án đúng nằm ngoài pool |
+| Chính sách | Production · gold / cặp | E1 · gold / cặp |
+|---|---:|---:|
+| B0 · Top 10 passage hiện tại | 7/12 · 473 | 4/6 · 203 |
+| B4a · Thu hẹp theo điểm | 7/12 · 375 | 4/6 · 160 |
+| B4d · Mở rộng theo candidate case duy nhất | 9/12 · 440 | 4/6 · 238 |
 
-**Ví dụ cần giải quyết** — Với query case `053591.txt`, candidate case `030760.txt` có thể bị đối chiếu với viện dẫn năm 2007 nằm trong một quyết định năm 2008. Review cần phân biệt hai nguồn. Cũng trong query case này, `036378.txt` đứng thứ 61 ở một đường E1 có pool 50. Đổi thứ tự trong 50 án không thể phục hồi đường đó.
+B4d đưa thêm `036378.txt` và `097343.txt` vào Review ở Production. Trên E1, B4d thêm 35 cặp và không thêm án gold. B4a giảm khoảng 21% số cặp trên cả hai nhóm nhưng với `092108.txt` ở E1 chỉ giữ 4/5 passage refs. Cần xác minh đoạn bị loại có góp phần vào kết luận đúng trước đây hay không.
+
+**Giữ mặc định B0.** Sau khi có R1 và kết quả AG, R2 sẽ kiểm tra cách giữ passage cho các án được chọn. R3 chỉ thử B4a/B4d khi được bật riêng. Review Quality có thể tiếp tục Q2.2–Q2.3 sau nghiệm thu Q2.1, độc lập với R2. Sau đó mới thử nhận diện mục tiêu viện dẫn, bổ sung bằng chứng và kiểm tra lại. Chỉ kết hợp hai nhánh sau đối chứng riêng.
 
 ## Quyết định dựa trên kết quả nào?
 
 Ưu tiên thêm án đúng và giảm án sai. Đo TP, FP, FN, precision, recall và F1 cùng số cặp, requests, token, chi phí và thời gian. Nếu chất lượng tương đương, ưu tiên phương án ít tốn tài nguyên hơn. Nếu chất lượng tăng kèm chi phí tăng, báo phí cho mỗi án đúng tăng thêm và các lỗi mới để quyết định.
 
-Chưa đặt mục tiêu tiết kiệm theo phần trăm. Chưa có kết quả inference cho thiết kế mới. Giữ E1, tắt codec M2c.2 mặc định, hoãn M2c.3 và việc cắt context M2b.2. Không cần chờ AG để bắt đầu Q1 khi được giao.
+Chưa đặt mục tiêu tiết kiệm theo phần trăm. Chưa có kết quả inference cho thiết kế mới. Giữ E1, tắt codec M2c.2 mặc định, hoãn M2c.3 và việc cắt context M2b.2.

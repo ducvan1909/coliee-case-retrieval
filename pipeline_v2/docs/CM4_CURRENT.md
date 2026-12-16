@@ -1,6 +1,6 @@
 # CM4 — điểm vào hiện hành
 
-**Chất lượng và tài nguyên · PLAN_ONLY · kiểm 16/12/2026, 14:45 giờ Việt Nam.** [Bản ngắn](plan/CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kế hoạch hai hướng](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Prompt AG chạy offline](plan/CM4_ADAPTIVE_SHORTLIST_AG.md). Đề xuất Codex làm riêng Q1 trên nền `f9c1ce4` và AG thử shortlist song song từ điểm lịch sử. Chưa triển khai hai hướng, chưa chạy AG, inference hoặc chuyển campaign.
+**Chất lượng và tài nguyên · kế hoạch cập nhật 16/12/2026, 19:38 giờ Việt Nam.** [Tổng quan](plan/CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kế hoạch chi tiết](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md). Q1 đã kiểm offline trên `codex/review-quality` tại `56c0d8e`. AG đã replay shortlist, giữ mặc định B0. Ba nhiệm vụ song song khi được giao gồm [Codex Q2.1](plan/CM4_Q2_SOURCE_INDEX_CODEX.md) tiếp tục Q1, [Codex R1](plan/CM4_R1_SHORTLIST_CODEX.md) từ `f9c1ce4` và [AG kiểm passage](plan/CM4_PASSAGE_EVIDENCE_AG.md). R2 chờ R1 và AG. Đợt cập nhật chỉ thay tài liệu, chưa chạy các nhiệm vụ mới hay thay campaign.
 
 **Hiệu năng review · lịch sử nhánh thử.** [Bản ngắn](plan/CM4_REVIEW_EFFICIENCY_OVERVIEW.md) và [kế hoạch cũ](plan/CM4_REVIEW_EFFICIENCY_CODEX.md) dùng tra cứu. Sau M1 và M2a, M2b.1 và M2c.1 đã kiểm offline, M2b.2 còn BLOCKED_PROVENANCE. M2c.2 tại `f9c1ce4` tắt mặc định, bộ 173 tests còn 3 lỗi fixture lịch sử và 6 skip. Hoãn M2c.3. Main chỉ cập nhật tài liệu.
 
