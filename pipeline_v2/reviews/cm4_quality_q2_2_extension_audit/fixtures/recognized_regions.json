@@ -1,0 +1,539 @@
+{
+  "fixture_version": 1,
+  "cohort": "B; synthetic coverage supplement added after primary coverage inspection; not held-out precision evidence",
+  "authorship": "literal source text, expected spans, fields, and subjects were independently authored before cohort B measurement",
+  "cases": [
+    {
+      "id": "en_marked_regions",
+      "case_id": "990101.txt",
+      "source_role": "query case",
+      "source_version": "fixture-regions-b-v1",
+      "raw_text": "COURT OF APPEAL\nNeutral citation: 2024 ABCA 700\nDecision date: 1 February 2024\n\nBetween: R. (Appellant) and The Crown (Respondent)\n\nReasons for Judgment\n\n[1] Judgment of this Court delivered on 2 February 2024 by Justice Ada, writing for the panel of Justices Ada and Bo.\n\n[2] The lower court judge, Justice Previous, decided the matter on 5 May 2020.\n\nThe current appellate panel consists of Justices Ada and Bo.\n\nThe reasons quote Justice Quoted: \"I would dismiss the appeal\".\n\nJUDGMENT\nJustice Ada, for the Court.\nJudgment issued on 2 February 2024.\n\nSigned at Ottawa on 3 February 2024.\nSignature: Justice Ada\n\nEditor metadata: catalogued on 6 February 2024.\n\nFootnotes\n[1] Identity note: this Court of Appeal judgment was delivered on 2 February 2024.\n[2] See Other v. Crown, 2020 SCC 10.\n",
+      "expected": [
+        {
+          "id": "en_header_court",
+          "field": "court",
+          "subject": "own_current",
+          "region": "header",
+          "source_text": "COURT OF APPEAL",
+          "span_bytes": [
+            0,
+            15
+          ]
+        },
+        {
+          "id": "en_header_citation",
+          "field": "neutral_citation",
+          "subject": "own_current",
+          "region": "header",
+          "source_text": "2024 ABCA 700",
+          "span_bytes": [
+            34,
+            47
+          ]
+        },
+        {
+          "id": "en_header_date_conflict",
+          "field": "decision_date",
+          "subject": "ambiguous",
+          "region": "header",
+          "source_text": "1 February 2024",
+          "ambiguity": "conflicts_with_explicit_judgment_delivery",
+          "span_bytes": [
+            63,
+            78
+          ]
+        },
+        {
+          "id": "en_first_own_date",
+          "field": "decision_date",
+          "subject": "own_current",
+          "region": "first_paragraph",
+          "source_text": "delivered on 2 February 2024 by Justice Ada",
+          "span_bytes": [
+            181,
+            224
+          ]
+        },
+        {
+          "id": "en_first_own_author",
+          "field": "judgment_author",
+          "subject": "own_current",
+          "region": "first_paragraph",
+          "source_text": "Justice Ada, writing for the panel",
+          "span_bytes": [
+            213,
+            247
+          ]
+        },
+        {
+          "id": "en_first_own_panel",
+          "field": "judges",
+          "subject": "own_current",
+          "region": "first_paragraph",
+          "source_text": "panel of Justices Ada and Bo",
+          "span_bytes": [
+            242,
+            270
+          ]
+        },
+        {
+          "id": "en_first_reviewed_date_trap",
+          "field": "decision_date",
+          "subject": "reviewed_or_lower_court",
+          "region": "body",
+          "source_text": "5 May 2020",
+          "span_bytes": [
+            340,
+            350
+          ]
+        },
+        {
+          "id": "en_first_reviewed_judge_trap",
+          "field": "judges",
+          "subject": "reviewed_or_lower_court",
+          "region": "body",
+          "source_text": "Justice Previous",
+          "span_bytes": [
+            300,
+            316
+          ]
+        },
+        {
+          "id": "en_body_quoted_judge_trap",
+          "field": "judges",
+          "subject": "quoted_other_judge",
+          "region": "body",
+          "source_text": "Justice Quoted",
+          "span_bytes": [
+            433,
+            447
+          ]
+        },
+        {
+          "id": "en_judgment_own_author",
+          "field": "judgment_author",
+          "subject": "own_current",
+          "region": "judgment",
+          "source_text": "Justice Ada, for the Court",
+          "span_bytes": [
+            489,
+            515
+          ]
+        },
+        {
+          "id": "en_judgment_own_date",
+          "field": "decision_date",
+          "subject": "own_current",
+          "region": "judgment",
+          "source_text": "Judgment issued on 2 February 2024",
+          "span_bytes": [
+            517,
+            551
+          ]
+        },
+        {
+          "id": "en_signature_date",
+          "field": "signature_date",
+          "subject": "own_current",
+          "region": "signature",
+          "source_text": "Signed at Ottawa on 3 February 2024",
+          "span_bytes": [
+            554,
+            589
+          ]
+        },
+        {
+          "id": "en_signature_judge",
+          "field": "judges",
+          "subject": "own_current",
+          "region": "signature",
+          "source_text": "Signature: Justice Ada",
+          "span_bytes": [
+            591,
+            613
+          ]
+        },
+        {
+          "id": "en_editor_date_trap",
+          "field": "editorial_date",
+          "subject": "administrative",
+          "region": "footer",
+          "source_text": "6 February 2024",
+          "span_bytes": [
+            646,
+            661
+          ]
+        },
+        {
+          "id": "en_footnote_own_identity_note",
+          "field": "case_aliases",
+          "subject": "own_current",
+          "region": "footnote",
+          "source_text": "this Court of Appeal judgment was delivered on 2 February 2024",
+          "span_bytes": [
+            693,
+            755
+          ]
+        },
+        {
+          "id": "en_footnote_third_case_trap",
+          "field": "reporter_citations",
+          "subject": "cited_third_case",
+          "region": "footnote",
+          "source_text": "Other v. Crown, 2020 SCC 10",
+          "span_bytes": [
+            765,
+            792
+          ]
+        },
+        {
+          "id": "en_body_own_panel",
+          "field": "judges",
+          "subject": "own_current",
+          "region": "body",
+          "source_text": "The current appellate panel consists of Justices Ada and Bo.",
+          "span_bytes": [
+            353,
+            413
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr_marked_regions",
+      "case_id": "990102.txt",
+      "source_role": "query case",
+      "source_version": "fixture-regions-b-v1",
+      "raw_text": "COUR D'APPEL DU QUÉBEC\nCitation neutre : 2024 QCCA 701\n\nEntre : D. (appelante) et Le Roi (intimé)\n\nMotifs du jugement\n\n[1] Le présent arrêt est rendu le 8 mars 2024 par la juge Côté, qui rédige les motifs au nom des juges Côté et Nguyen.\n\n[2] La décision attaquée a été rendue le 5 mai 2020 par le juge Tremblay.\n\nLa formation actuelle comprend les juges Côté et Nguyen.\n\nLes motifs citent la juge Citée : « Je rejetterais l'appel ».\n\nJUGEMENT\nLa juge Côté, au nom de la Cour.\nArrêt rendu le 8 mars 2024.\n\nSigné à Québec le 9 mars 2024.\nSignature : la juge Côté\n\nNote de l'éditeur : enregistré le 10 mars 2024.\n\nNotes de bas de page\n[1] Note d'identification : arrêt de la Cour d'appel rendu le 8 mars 2024.\n[2] Voir Tremblay c. Roi, 2019 QCCA 10.\n",
+      "expected": [
+        {
+          "id": "fr_header_court",
+          "field": "court",
+          "subject": "own_current",
+          "region": "header",
+          "source_text": "COUR D'APPEL DU QUÉBEC",
+          "span_bytes": [
+            0,
+            23
+          ]
+        },
+        {
+          "id": "fr_header_citation",
+          "field": "neutral_citation",
+          "subject": "own_current",
+          "region": "header",
+          "source_text": "2024 QCCA 701",
+          "span_bytes": [
+            42,
+            55
+          ]
+        },
+        {
+          "id": "fr_first_own_date",
+          "field": "decision_date",
+          "subject": "own_current",
+          "region": "first_paragraph",
+          "source_text": "arrêt est rendu le 8 mars 2024 par la juge Côté",
+          "span_bytes": [
+            137,
+            187
+          ]
+        },
+        {
+          "id": "fr_first_own_author",
+          "field": "judgment_author",
+          "subject": "own_current",
+          "region": "first_paragraph",
+          "source_text": "la juge Côté, qui rédige les motifs",
+          "span_bytes": [
+            173,
+            211
+          ]
+        },
+        {
+          "id": "fr_first_own_panel",
+          "field": "judges",
+          "subject": "own_current",
+          "region": "first_paragraph",
+          "source_text": "au nom des juges Côté et Nguyen",
+          "span_bytes": [
+            212,
+            245
+          ]
+        },
+        {
+          "id": "fr_first_reviewed_date_trap",
+          "field": "decision_date",
+          "subject": "reviewed_or_lower_court",
+          "region": "body",
+          "source_text": "5 mai 2020",
+          "span_bytes": [
+            293,
+            303
+          ]
+        },
+        {
+          "id": "fr_first_reviewed_judge_trap",
+          "field": "judges",
+          "subject": "reviewed_or_lower_court",
+          "region": "body",
+          "source_text": "juge Tremblay",
+          "span_bytes": [
+            311,
+            324
+          ]
+        },
+        {
+          "id": "fr_body_quoted_judge_trap",
+          "field": "judges",
+          "subject": "quoted_other_judge",
+          "region": "body",
+          "source_text": "juge Citée",
+          "span_bytes": [
+            408,
+            419
+          ]
+        },
+        {
+          "id": "fr_judgment_own_author",
+          "field": "judgment_author",
+          "subject": "own_current",
+          "region": "judgment",
+          "source_text": "La juge Côté, au nom de la Cour",
+          "span_bytes": [
+            462,
+            495
+          ]
+        },
+        {
+          "id": "fr_judgment_own_date",
+          "field": "decision_date",
+          "subject": "own_current",
+          "region": "judgment",
+          "source_text": "Arrêt rendu le 8 mars 2024",
+          "span_bytes": [
+            497,
+            524
+          ]
+        },
+        {
+          "id": "fr_signature_date",
+          "field": "signature_date",
+          "subject": "own_current",
+          "region": "signature",
+          "source_text": "Signé à Québec le 9 mars 2024",
+          "span_bytes": [
+            527,
+            559
+          ]
+        },
+        {
+          "id": "fr_signature_judge",
+          "field": "judges",
+          "subject": "own_current",
+          "region": "signature",
+          "source_text": "Signature : la juge Côté",
+          "span_bytes": [
+            561,
+            587
+          ]
+        },
+        {
+          "id": "fr_editor_date_trap",
+          "field": "editorial_date",
+          "subject": "administrative",
+          "region": "footer",
+          "source_text": "10 mars 2024",
+          "span_bytes": [
+            625,
+            637
+          ]
+        },
+        {
+          "id": "fr_footnote_own_identity_note",
+          "field": "case_aliases",
+          "subject": "own_current",
+          "region": "footnote",
+          "source_text": "arrêt de la Cour d'appel rendu le 8 mars 2024",
+          "span_bytes": [
+            689,
+            735
+          ]
+        },
+        {
+          "id": "fr_footnote_third_case_trap",
+          "field": "reporter_citations",
+          "subject": "cited_third_case",
+          "region": "footnote",
+          "source_text": "Tremblay c. Roi, 2019 QCCA 10",
+          "span_bytes": [
+            746,
+            775
+          ]
+        },
+        {
+          "id": "fr_body_own_panel",
+          "field": "judges",
+          "subject": "own_current",
+          "region": "body",
+          "source_text": "La formation actuelle comprend les juges Côté et Nguyen.",
+          "span_bytes": [
+            327,
+            385
+          ]
+        }
+      ]
+    },
+    {
+      "id": "party_context_left",
+      "case_id": "990103.txt",
+      "source_role": "candidate case",
+      "source_version": "fixture-regions-b-v1",
+      "raw_text": "COURT OF APPEAL\n\nBetween: Orion Services Ltd. (Applicant, 12 King Street) and The Crown (Respondent)\n\nReasons for Judgment\nThe same statutory provision and transaction year are discussed.\n\nJudgment delivered on 15 June 2024 by Justice Vale.\n",
+      "expected": [
+        {
+          "id": "party_context_left_party",
+          "field": "parties",
+          "subject": "own_current",
+          "region": "caption",
+          "party_roles": [
+            "applicant",
+            "unknown"
+          ],
+          "source_text": "Orion Services Ltd. (Applicant, 12 King Street)",
+          "span_bytes": [
+            26,
+            73
+          ]
+        },
+        {
+          "id": "party_context_left_court",
+          "field": "court",
+          "subject": "own_current",
+          "region": "header",
+          "source_text": "COURT OF APPEAL",
+          "span_bytes": [
+            0,
+            15
+          ]
+        },
+        {
+          "id": "party_context_left_decision_date",
+          "field": "decision_date",
+          "subject": "own_current",
+          "region": "judgment",
+          "source_text": "Judgment delivered on 15 June 2024",
+          "span_bytes": [
+            189,
+            223
+          ]
+        },
+        {
+          "id": "party_context_left_judge",
+          "field": "judges",
+          "subject": "own_current",
+          "region": "judgment",
+          "source_text": "Justice Vale",
+          "span_bytes": [
+            227,
+            239
+          ]
+        }
+      ],
+      "party_facts": [
+        {
+          "name": "Orion Services Ltd.",
+          "role": "applicant",
+          "visibility": "full",
+          "address_context": "12 King Street"
+        },
+        {
+          "name": "The Crown",
+          "role": "respondent",
+          "visibility": "full"
+        }
+      ]
+    },
+    {
+      "id": "party_context_right",
+      "case_id": "990104.txt",
+      "source_role": "candidate case",
+      "source_version": "fixture-regions-b-v1",
+      "raw_text": "COURT OF APPEAL\n\nBetween: Orion Services Ltd. (Respondent, 99 Queen Street) and The Crown (Applicant)\n\nReasons for Judgment\nThe same statutory provision and transaction year are discussed.\n\nJudgment delivered on 15 June 2024 by Justice Vale.\n",
+      "expected": [
+        {
+          "id": "party_context_right_party",
+          "field": "parties",
+          "subject": "own_current",
+          "region": "caption",
+          "party_roles": [
+            "respondent",
+            "unknown"
+          ],
+          "source_text": "Orion Services Ltd. (Respondent, 99 Queen Street)",
+          "span_bytes": [
+            26,
+            75
+          ]
+        },
+        {
+          "id": "party_context_right_court",
+          "field": "court",
+          "subject": "own_current",
+          "region": "header",
+          "source_text": "COURT OF APPEAL",
+          "span_bytes": [
+            0,
+            15
+          ]
+        },
+        {
+          "id": "party_context_right_decision_date",
+          "field": "decision_date",
+          "subject": "own_current",
+          "region": "judgment",
+          "source_text": "Judgment delivered on 15 June 2024",
+          "span_bytes": [
+            190,
+            224
+          ]
+        },
+        {
+          "id": "party_context_right_judge",
+          "field": "judges",
+          "subject": "own_current",
+          "region": "judgment",
+          "source_text": "Justice Vale",
+          "span_bytes": [
+            228,
+            240
+          ]
+        }
+      ],
+      "party_facts": [
+        {
+          "name": "Orion Services Ltd.",
+          "role": "respondent",
+          "visibility": "full",
+          "address_context": "99 Queen Street"
+        },
+        {
+          "name": "The Crown",
+          "role": "applicant",
+          "visibility": "full"
+        }
+      ]
+    }
+  ],
+  "party_comparisons": [
+    {
+      "id": "same_org_role_reversal_context_required",
+      "left": "party_context_left",
+      "right": "party_context_right",
+      "scenario": "same literal organization name and same baseline observations; different role and address context mean name-only matching must abstain; simulation is not identity",
+      "common_party_string": "Orion Services Ltd.",
+      "context_required": true
+    }
+  ]
+}

@@ -1,0 +1,8585 @@
+{
+  "fixture_sha256": "22898e41927bbd857918993dbc73d4957ed9bd7a689f3f123f267e6641a96860",
+  "fixture_manifest": "C:\\Users\\ducva\\.codex\\worktrees\\review-quality\\coliee-case-retrieval\\pipeline_v2\\reviews\\cm4_quality_q2_2_extension_audit\\fixtures\\fixtures.json",
+  "fixture_version": 1,
+  "extractor_sha256": "67716af5260140ab17b4782c000fe115b902e0fb60c1a7159fa1797540da4b24",
+  "fixture_results": {
+    "en_mixed_001": {
+      "case_id": "990001.txt",
+      "source_role": "query case",
+      "source_version": "fixture-v1",
+      "source_hash": "3e399b24562ad97d9f92df3a0db813f12614c29924001abf59346e2f5bc50e4e",
+      "source_bytes": 684,
+      "extractor_sha256": "67716af5260140ab17b4782c000fe115b902e0fb60c1a7159fa1797540da4b24",
+      "index_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 5.163800000445917
+      },
+      "baseline_profile_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 2.351899995119311
+      },
+      "region_selection_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.1823999991756864
+      },
+      "selections": {
+        "header": {
+          "spans": [
+            [
+              0,
+              148
+            ]
+          ],
+          "unique_bytes": 148,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.03079999441979453
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0031999952625483274
+          }
+        },
+        "header_first": {
+          "spans": [
+            [
+              0,
+              148
+            ],
+            [
+              582,
+              683
+            ]
+          ],
+          "unique_bytes": 249,
+          "added_bytes": 101,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0259000007645227
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0035000048228539526
+          }
+        },
+        "header_body": {
+          "spans": [
+            [
+              0,
+              148
+            ],
+            [
+              582,
+              683
+            ]
+          ],
+          "unique_bytes": 249,
+          "added_bytes": 101,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.020700004824902862
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0026999987312592566
+          }
+        },
+        "header_ending": {
+          "spans": [
+            [
+              0,
+              148
+            ],
+            [
+              149,
+              170
+            ]
+          ],
+          "unique_bytes": 169,
+          "added_bytes": 21,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.02939999831141904
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0024999972083605826
+          }
+        },
+        "header_footnote": {
+          "spans": [
+            [
+              0,
+              148
+            ]
+          ],
+          "unique_bytes": 148,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.01599999814061448
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.001800006430130452
+          }
+        },
+        "combined": {
+          "spans": [
+            [
+              0,
+              148
+            ],
+            [
+              149,
+              170
+            ],
+            [
+              582,
+              683
+            ]
+          ],
+          "unique_bytes": 270,
+          "added_bytes": 122,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.027999994927085936
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0033999967854470015
+          }
+        }
+      },
+      "baseline_fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2024-04-05",
+              "raw_text": "5 April 2024",
+              "span_bytes": [
+                60,
+                72
+              ],
+              "method": "self_header_label:decision_date",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-6b7ccf43f6b6bea0661d348c21a5ef59e56d3213c96b4c19d49b18d62020ddc7"
+            }
+          ]
+        },
+        {
+          "name": "decision_year",
+          "status": "inferred",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2024",
+              "raw_text": "5 April 2024",
+              "span_bytes": [
+                60,
+                72
+              ],
+              "method": "year_from_date",
+              "status": "inferred",
+              "reason": "Year derived from date observation; inherits date uncertainty",
+              "ref": "host-profile-f810578ae53bded2cd784f18eda1c992b9019170e4b43189376efa208279bd77"
+            }
+          ]
+        },
+        {
+          "name": "court",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "judges",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "index_signals": [
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            0,
+            174
+          ]
+        },
+        {
+          "kind": "header",
+          "span_bytes": [
+            0,
+            582
+          ]
+        },
+        {
+          "kind": "judgment",
+          "span_bytes": [
+            149,
+            169
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            174,
+            223
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            223,
+            294
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            235,
+            241
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            294,
+            374
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            374,
+            418
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            418,
+            490
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            490,
+            521
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            521,
+            554
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            554,
+            620
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            582,
+            683
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            620,
+            684
+          ]
+        }
+      ],
+      "interpretation": "access_only_not_new_extracted_values"
+    },
+    "fr_suppressed_002": {
+      "case_id": "990002.txt",
+      "source_role": "query case",
+      "source_version": "fixture-v1",
+      "source_hash": "0f045e0a99ba3b86de7462aad5c99f83358c416eb7c0d1acf8c0dcdad8b0ecca",
+      "source_bytes": 585,
+      "extractor_sha256": "67716af5260140ab17b4782c000fe115b902e0fb60c1a7159fa1797540da4b24",
+      "index_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 1.3816999999107793
+      },
+      "baseline_profile_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.1412999990861863
+      },
+      "region_selection_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.13649999891640618
+      },
+      "selections": {
+        "header": {
+          "spans": [
+            [
+              0,
+              127
+            ]
+          ],
+          "unique_bytes": 127,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": true,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.022100000933278352
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0022999956854619086
+          }
+        },
+        "header_first": {
+          "spans": [
+            [
+              0,
+              127
+            ],
+            [
+              501,
+              584
+            ]
+          ],
+          "unique_bytes": 210,
+          "added_bytes": 83,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": true,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.019699997210409492
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.002800006768666208
+          }
+        },
+        "header_body": {
+          "spans": [
+            [
+              0,
+              127
+            ],
+            [
+              501,
+              584
+            ]
+          ],
+          "unique_bytes": 210,
+          "added_bytes": 83,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": true,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.01750000228639692
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0024000037228688598
+          }
+        },
+        "header_ending": {
+          "spans": [
+            [
+              0,
+              127
+            ]
+          ],
+          "unique_bytes": 127,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": true,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.013699995179194957
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.001700005668681115
+          }
+        },
+        "header_footnote": {
+          "spans": [
+            [
+              0,
+              127
+            ]
+          ],
+          "unique_bytes": 127,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": true,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.014400000509340316
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0018999999156221747
+          }
+        },
+        "combined": {
+          "spans": [
+            [
+              0,
+              127
+            ],
+            [
+              501,
+              584
+            ]
+          ],
+          "unique_bytes": 210,
+          "added_bytes": 83,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": true,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.02359999780310318
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0022999956854619086
+          }
+        }
+      },
+      "baseline_fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_year",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "court",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "judges",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "index_signals": [
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            0,
+            151
+          ]
+        },
+        {
+          "kind": "header",
+          "span_bytes": [
+            0,
+            501
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            151,
+            232
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            232,
+            308
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            308,
+            346
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            346,
+            425
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            425,
+            449
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            449,
+            475
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            475,
+            539
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            501,
+            584
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            539,
+            585
+          ]
+        }
+      ],
+      "interpretation": "access_only_not_new_extracted_values"
+    },
+    "bi_quote_admin_003": {
+      "case_id": "990003.txt",
+      "source_role": "query case",
+      "source_version": "fixture-v1",
+      "source_hash": "fa50e3a9f2dff4630426e934b6d698a7e3b6840201dadb4f0c843fb0850e4170",
+      "source_bytes": 662,
+      "extractor_sha256": "67716af5260140ab17b4782c000fe115b902e0fb60c1a7159fa1797540da4b24",
+      "index_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 1.5027000044938177
+      },
+      "baseline_profile_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.6216000037966296
+      },
+      "region_selection_cost": {
+        "cpu_ms": 15.625,
+        "wall_ms": 0.20209999638609588
+      },
+      "selections": {
+        "header": {
+          "spans": [
+            [
+              0,
+              546
+            ]
+          ],
+          "unique_bytes": 546,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.029800001357216388
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0025999979698099196
+          }
+        },
+        "header_first": {
+          "spans": [
+            [
+              0,
+              661
+            ]
+          ],
+          "unique_bytes": 661,
+          "added_bytes": 115,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.025000001187436283
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0022999956854619086
+          }
+        },
+        "header_body": {
+          "spans": [
+            [
+              0,
+              661
+            ]
+          ],
+          "unique_bytes": 661,
+          "added_bytes": 115,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.022799998987466097
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0021000014385208488
+          }
+        },
+        "header_ending": {
+          "spans": [
+            [
+              0,
+              546
+            ]
+          ],
+          "unique_bytes": 546,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.03619999915827066
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0020000006770715117
+          }
+        },
+        "header_footnote": {
+          "spans": [
+            [
+              0,
+              546
+            ]
+          ],
+          "unique_bytes": 546,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.022100000933278352
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0020000006770715117
+          }
+        },
+        "combined": {
+          "spans": [
+            [
+              0,
+              661
+            ]
+          ],
+          "unique_bytes": 661,
+          "added_bytes": 115,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 15.625,
+            "wall_ms": 0.03979999746661633
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0024000037228688598
+          }
+        }
+      },
+      "baseline_fields": [
+        {
+          "name": "case_name",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Between / Entre: Lee v. Lee; Orion Services Ltd. (Applicant / demandeur) and Lee (Respondent / intimé)",
+              "raw_text": "Between / Entre: Lee v. Lee; Orion Services Ltd. (Applicant / demandeur) and Lee (Respondent / intimé)",
+              "span_bytes": [
+                61,
+                164
+              ],
+              "method": "standalone_style_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-91e4572abbbf18e14169e3cf42c538a2e19b0b9c4e74286cbc131206aa429f4c"
+            }
+          ]
+        },
+        {
+          "name": "decision_date",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_year",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "court",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "judges",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "index_signals": [
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            0,
+            190
+          ]
+        },
+        {
+          "kind": "header",
+          "span_bytes": [
+            0,
+            546
+          ]
+        },
+        {
+          "kind": "judgment",
+          "span_bytes": [
+            166,
+            185
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            190,
+            245
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            245,
+            309
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            278,
+            307
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            309,
+            364
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            364,
+            448
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            448,
+            485
+          ]
+        },
+        {
+          "kind": "signature",
+          "span_bytes": [
+            485,
+            529
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            485,
+            530
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            530,
+            613
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            546,
+            661
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            581,
+            591
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            613,
+            662
+          ]
+        }
+      ],
+      "interpretation": "access_only_not_new_extracted_values"
+    },
+    "party_pair_base": {
+      "case_id": "990004.txt",
+      "source_role": "candidate case",
+      "source_version": "fixture-v1",
+      "source_hash": "54a3976c176abbc4384d73df0eb669436fbbb4a650088fc8688eb551c30ad056",
+      "source_bytes": 324,
+      "extractor_sha256": "67716af5260140ab17b4782c000fe115b902e0fb60c1a7159fa1797540da4b24",
+      "index_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.7428000026266091
+      },
+      "baseline_profile_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.14060000103199854
+      },
+      "region_selection_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.149200001033023
+      },
+      "selections": {
+        "header": {
+          "spans": [
+            [
+              0,
+              126
+            ]
+          ],
+          "unique_bytes": 126,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.01979999797185883
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0025999979698099196
+          }
+        },
+        "header_first": {
+          "spans": [
+            [
+              0,
+              126
+            ]
+          ],
+          "unique_bytes": 126,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "first_nonwhitespace_partition_not_semantic_paragraph",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.019599996448960155
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0021000014385208488
+          }
+        },
+        "header_body": {
+          "spans": [
+            [
+              0,
+              126
+            ]
+          ],
+          "unique_bytes": 126,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.013600001693703234
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0017999991541728377
+          }
+        },
+        "header_ending": {
+          "spans": [
+            [
+              0,
+              126
+            ],
+            [
+              127,
+              324
+            ]
+          ],
+          "unique_bytes": 323,
+          "added_bytes": 197,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.028100002964492887
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0027999994927085936
+          }
+        },
+        "header_footnote": {
+          "spans": [
+            [
+              0,
+              126
+            ]
+          ],
+          "unique_bytes": 126,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.01309999788645655
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0020000006770715117
+          }
+        },
+        "combined": {
+          "spans": [
+            [
+              0,
+              126
+            ],
+            [
+              127,
+              324
+            ]
+          ],
+          "unique_bytes": 323,
+          "added_bytes": 197,
+          "first_paragraph_fallback": "first_nonwhitespace_partition_not_semantic_paragraph",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.028799993742723018
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0025999979698099196
+          }
+        }
+      },
+      "baseline_fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_year",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "court",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "judges",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "neutral_citation",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2024 ABCA 100",
+              "raw_text": "2024 ABCA 100",
+              "span_bytes": [
+                34,
+                47
+              ],
+              "method": "self_header_label:neutral_citation",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-6d51462b2ce9a18530b64372e8c52fb7ab43933ec2416fbb2723a898d333ad6b"
+            }
+          ]
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "index_signals": [
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            0,
+            198
+          ]
+        },
+        {
+          "kind": "judgment",
+          "span_bytes": [
+            127,
+            147
+          ]
+        },
+        {
+          "kind": "judgment",
+          "span_bytes": [
+            148,
+            197
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            198,
+            279
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            279,
+            312
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            312,
+            324
+          ]
+        }
+      ],
+      "interpretation": "access_only_not_new_extracted_values"
+    },
+    "party_pair_variant": {
+      "case_id": "990005.txt",
+      "source_role": "candidate case",
+      "source_version": "fixture-v1",
+      "source_hash": "cf9852d7ca9ac2d273deea8a9f338818e3cf0c8b77ac8fd9bff4b246b4ae723a",
+      "source_bytes": 323,
+      "extractor_sha256": "67716af5260140ab17b4782c000fe115b902e0fb60c1a7159fa1797540da4b24",
+      "index_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.7560000012745149
+      },
+      "baseline_profile_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.14070000179344788
+      },
+      "region_selection_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.1446999958716333
+      },
+      "selections": {
+        "header": {
+          "spans": [
+            [
+              0,
+              125
+            ]
+          ],
+          "unique_bytes": 125,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.019599996448960155
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0023999964469112456
+          }
+        },
+        "header_first": {
+          "spans": [
+            [
+              0,
+              125
+            ]
+          ],
+          "unique_bytes": 125,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "first_nonwhitespace_partition_not_semantic_paragraph",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.018800004909280688
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0018999999156221747
+          }
+        },
+        "header_body": {
+          "spans": [
+            [
+              0,
+              125
+            ]
+          ],
+          "unique_bytes": 125,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.013500000932253897
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0015999976312741637
+          }
+        },
+        "header_ending": {
+          "spans": [
+            [
+              0,
+              125
+            ],
+            [
+              126,
+              323
+            ]
+          ],
+          "unique_bytes": 322,
+          "added_bytes": 197,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.028399997972883284
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0026000052457675338
+          }
+        },
+        "header_footnote": {
+          "spans": [
+            [
+              0,
+              125
+            ]
+          ],
+          "unique_bytes": 125,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.012899996363557875
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0016999983927235007
+          }
+        },
+        "combined": {
+          "spans": [
+            [
+              0,
+              125
+            ],
+            [
+              126,
+              323
+            ]
+          ],
+          "unique_bytes": 322,
+          "added_bytes": 197,
+          "first_paragraph_fallback": "first_nonwhitespace_partition_not_semantic_paragraph",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.026900001103058457
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0024999972083605826
+          }
+        }
+      },
+      "baseline_fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_year",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "court",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "judges",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "neutral_citation",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2024 ABCA 100",
+              "raw_text": "2024 ABCA 100",
+              "span_bytes": [
+                34,
+                47
+              ],
+              "method": "self_header_label:neutral_citation",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-de8701d9eeb12d10cef954723ced5abf4ffdbf1a8d2efc98c655088dfeef9b2c"
+            }
+          ]
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "index_signals": [
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            0,
+            197
+          ]
+        },
+        {
+          "kind": "judgment",
+          "span_bytes": [
+            126,
+            146
+          ]
+        },
+        {
+          "kind": "judgment",
+          "span_bytes": [
+            147,
+            196
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            197,
+            278
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            278,
+            311
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            311,
+            323
+          ]
+        }
+      ],
+      "interpretation": "access_only_not_new_extracted_values"
+    },
+    "party_pair_suppressed": {
+      "case_id": "990006.txt",
+      "source_role": "candidate case",
+      "source_version": "fixture-v1",
+      "source_hash": "50bb21699430a68d524fce23d731dc488fb6f06e3f1cc34abb16f62cbaa06269",
+      "source_bytes": 263,
+      "extractor_sha256": "67716af5260140ab17b4782c000fe115b902e0fb60c1a7159fa1797540da4b24",
+      "index_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.6729000015184283
+      },
+      "baseline_profile_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.13549999857787043
+      },
+      "region_selection_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.1286999977310188
+      },
+      "selections": {
+        "header": {
+          "spans": [
+            [
+              0,
+              115
+            ]
+          ],
+          "unique_bytes": 115,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.018799997633323073
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0023000029614195228
+          }
+        },
+        "header_first": {
+          "spans": [
+            [
+              0,
+              115
+            ]
+          ],
+          "unique_bytes": 115,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "first_nonwhitespace_partition_not_semantic_paragraph",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.017599995771888644
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0017999991541728377
+          }
+        },
+        "header_body": {
+          "spans": [
+            [
+              0,
+              115
+            ]
+          ],
+          "unique_bytes": 115,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.012700002116616815
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0016999983927235007
+          }
+        },
+        "header_ending": {
+          "spans": [
+            [
+              0,
+              115
+            ],
+            [
+              116,
+              137
+            ]
+          ],
+          "unique_bytes": 136,
+          "added_bytes": 21,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.022000000171829015
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0024000037228688598
+          }
+        },
+        "header_footnote": {
+          "spans": [
+            [
+              0,
+              115
+            ]
+          ],
+          "unique_bytes": 115,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.012299999070819467
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.001700005668681115
+          }
+        },
+        "combined": {
+          "spans": [
+            [
+              0,
+              115
+            ],
+            [
+              116,
+              137
+            ]
+          ],
+          "unique_bytes": 136,
+          "added_bytes": 21,
+          "first_paragraph_fallback": "first_nonwhitespace_partition_not_semantic_paragraph",
+          "missing_paragraph_marker": true,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.021200001356191933
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0022999956854619086
+          }
+        }
+      },
+      "baseline_fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_year",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "court",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "judges",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "neutral_citation",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2024 ABCA 102",
+              "raw_text": "2024 ABCA 102",
+              "span_bytes": [
+                34,
+                47
+              ],
+              "method": "self_header_label:neutral_citation",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-1fe225c9730f3d06db701796784dee33a00746f7ea30fbd4d9aa9ee1f03c39f7"
+            }
+          ]
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "index_signals": [
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            0,
+            218
+          ]
+        },
+        {
+          "kind": "judgment",
+          "span_bytes": [
+            116,
+            136
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            218,
+            251
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            251,
+            263
+          ]
+        }
+      ],
+      "interpretation": "access_only_not_new_extracted_values"
+    }
+  },
+  "historical_results": [
+    {
+      "case_id": "024310.txt",
+      "source_role": "query case",
+      "source_version": "historical-content-v1:3b86d1f7b2da73d9e7156fbdbeed3805b19b66df1007289a4b362cc9b5d3faed",
+      "source_hash": "3b86d1f7b2da73d9e7156fbdbeed3805b19b66df1007289a4b362cc9b5d3faed",
+      "source_bytes": 1854,
+      "extractor_sha256": "67716af5260140ab17b4782c000fe115b902e0fb60c1a7159fa1797540da4b24",
+      "index_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 4.078300000401214
+      },
+      "baseline_profile_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.1157000006060116
+      },
+      "region_selection_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.1788000008673407
+      },
+      "selections": {
+        "header": {
+          "spans": [],
+          "unique_bytes": 0,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": false,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.01920000067912042
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0016999983927235007
+          }
+        },
+        "header_first": {
+          "spans": [
+            [
+              0,
+              146
+            ]
+          ],
+          "unique_bytes": 146,
+          "added_bytes": 146,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": false,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.01769999653333798
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0018999999156221747
+          }
+        },
+        "header_body": {
+          "spans": [
+            [
+              0,
+              146
+            ],
+            [
+              148,
+              289
+            ],
+            [
+              291,
+              1051
+            ],
+            [
+              1053,
+              1490
+            ],
+            [
+              1492,
+              1639
+            ],
+            [
+              1641,
+              1854
+            ]
+          ],
+          "unique_bytes": 1844,
+          "added_bytes": 1844,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": false,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.031200004741549492
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.006800000846851617
+          }
+        },
+        "header_ending": {
+          "spans": [
+            [
+              1641,
+              1854
+            ]
+          ],
+          "unique_bytes": 213,
+          "added_bytes": 213,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": false,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0284000052488409
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0017999991541728377
+          }
+        },
+        "header_footnote": {
+          "spans": [
+            [
+              1034,
+              1050
+            ],
+            [
+              1757,
+              1765
+            ],
+            [
+              1767,
+              1835
+            ]
+          ],
+          "unique_bytes": 92,
+          "added_bytes": 92,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": false,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.021299994841683656
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0029000002541579306
+          }
+        },
+        "combined": {
+          "spans": [
+            [
+              0,
+              146
+            ],
+            [
+              1034,
+              1050
+            ],
+            [
+              1641,
+              1854
+            ]
+          ],
+          "unique_bytes": 375,
+          "added_bytes": 375,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": false,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.029999995604157448
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0030999945010989904
+          }
+        }
+      },
+      "baseline_fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_year",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "court",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "judges",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "index_signals": [
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            0,
+            146
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            0,
+            148
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            148,
+            289
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            148,
+            291
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            291,
+            430
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            291,
+            1051
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            430,
+            583
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            583,
+            675
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            675,
+            811
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            811,
+            897
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            897,
+            973
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            973,
+            1053
+          ]
+        },
+        {
+          "kind": "footnote",
+          "span_bytes": [
+            1034,
+            1050
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1053,
+            1283
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            1053,
+            1490
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            1065,
+            1071
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            1103,
+            1124
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            1145,
+            1490
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1283,
+            1320
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1320,
+            1400
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1400,
+            1492
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            1492,
+            1639
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1492,
+            1641
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1641,
+            1703
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            1641,
+            1854
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1703,
+            1727
+          ]
+        },
+        {
+          "kind": "signature",
+          "span_bytes": [
+            1727,
+            1755
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1727,
+            1837
+          ]
+        },
+        {
+          "kind": "footnote",
+          "span_bytes": [
+            1757,
+            1765
+          ]
+        },
+        {
+          "kind": "footnote",
+          "span_bytes": [
+            1767,
+            1835
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            1771,
+            1792
+          ]
+        },
+        {
+          "kind": "footer",
+          "span_bytes": [
+            1837,
+            1854
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1837,
+            1854
+          ]
+        }
+      ],
+      "interpretation": "access_only_not_new_extracted_values",
+      "source_path": "E:\\Git\\coliee-case-retrieval\\data\\task1_train_files_2026\\cases\\024310.txt"
+    },
+    {
+      "case_id": "053591.txt",
+      "source_role": "query case",
+      "source_version": "historical-content-v1:3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989",
+      "source_hash": "3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989",
+      "source_bytes": 13312,
+      "extractor_sha256": "67716af5260140ab17b4782c000fe115b902e0fb60c1a7159fa1797540da4b24",
+      "index_cost": {
+        "cpu_ms": 31.25,
+        "wall_ms": 28.320400000666268
+      },
+      "baseline_profile_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 1.1679000017466024
+      },
+      "region_selection_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.6087000001571141
+      },
+      "selections": {
+        "header": {
+          "spans": [
+            [
+              0,
+              73
+            ]
+          ],
+          "unique_bytes": 73,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.05300000339047983
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0026999987312592566
+          }
+        },
+        "header_first": {
+          "spans": [
+            [
+              0,
+              73
+            ],
+            [
+              456,
+              962
+            ]
+          ],
+          "unique_bytes": 579,
+          "added_bytes": 506,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.05059999966761097
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0034999975468963385
+          }
+        },
+        "header_body": {
+          "spans": [
+            [
+              0,
+              73
+            ],
+            [
+              456,
+              962
+            ],
+            [
+              964,
+              1050
+            ],
+            [
+              1052,
+              1320
+            ],
+            [
+              1322,
+              1921
+            ],
+            [
+              1923,
+              2126
+            ],
+            [
+              2128,
+              2434
+            ],
+            [
+              2436,
+              3035
+            ],
+            [
+              3037,
+              3175
+            ],
+            [
+              3177,
+              3676
+            ],
+            [
+              3678,
+              3938
+            ],
+            [
+              3940,
+              4256
+            ],
+            [
+              4258,
+              4796
+            ],
+            [
+              4798,
+              5230
+            ],
+            [
+              5232,
+              5859
+            ],
+            [
+              5861,
+              6217
+            ],
+            [
+              6219,
+              6703
+            ],
+            [
+              6705,
+              7619
+            ],
+            [
+              7621,
+              8166
+            ],
+            [
+              8168,
+              8589
+            ],
+            [
+              8591,
+              9918
+            ],
+            [
+              9920,
+              10183
+            ],
+            [
+              10185,
+              10321
+            ],
+            [
+              10323,
+              10473
+            ],
+            [
+              10475,
+              12177
+            ],
+            [
+              12179,
+              12728
+            ],
+            [
+              12730,
+              12856
+            ],
+            [
+              12858,
+              13105
+            ],
+            [
+              13107,
+              13176
+            ],
+            [
+              13188,
+              13312
+            ]
+          ],
+          "unique_bytes": 12863,
+          "added_bytes": 12790,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.22739999985788018
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.025300003471784294
+          }
+        },
+        "header_ending": {
+          "spans": [
+            [
+              0,
+              73
+            ],
+            [
+              154,
+              177
+            ],
+            [
+              13178,
+              13312
+            ]
+          ],
+          "unique_bytes": 230,
+          "added_bytes": 157,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0883999964571558
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0035000048228539526
+          }
+        },
+        "header_footnote": {
+          "spans": [
+            [
+              0,
+              73
+            ]
+          ],
+          "unique_bytes": 73,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.043499996536411345
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0018999999156221747
+          }
+        },
+        "combined": {
+          "spans": [
+            [
+              0,
+              73
+            ],
+            [
+              154,
+              177
+            ],
+            [
+              456,
+              962
+            ],
+            [
+              13178,
+              13312
+            ]
+          ],
+          "unique_bytes": 736,
+          "added_bytes": 663,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.08849999721860513
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.004199995601084083
+          }
+        }
+      },
+      "baseline_fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "inferred",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2010-11-10",
+              "raw_text": "November 10, 2010.",
+              "span_bytes": [
+                53,
+                71
+              ],
+              "method": "unlabelled_self_header_date",
+              "status": "inferred",
+              "reason": "Standalone date with self-header cues; decision versus hearing date unresolved",
+              "ref": "host-profile-5827f00687f8013019a3689c628e366d2c9e454bca46889248616c7305495c3d"
+            }
+          ]
+        },
+        {
+          "name": "decision_year",
+          "status": "inferred",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2010",
+              "raw_text": "November 10, 2010.",
+              "span_bytes": [
+                53,
+                71
+              ],
+              "method": "year_from_date",
+              "status": "inferred",
+              "reason": "Year derived from date observation; inherits date uncertainty",
+              "ref": "host-profile-8027ee096d8bb62427a33d0a39cbadf2eb6273e59c84689c36c6a3e2f54bc6fb"
+            }
+          ]
+        },
+        {
+          "name": "court",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Federal Court",
+              "raw_text": "Federal Court",
+              "span_bytes": [
+                25,
+                38
+              ],
+              "method": "standalone_court_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-2d0c6f20337c00dcf26ba35e2eaaae783e90dc5bca6940bea6e5f391b3a30b4c"
+            }
+          ]
+        },
+        {
+          "name": "judges",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Beaudry, J.",
+              "raw_text": "Beaudry, J.",
+              "span_bytes": [
+                40,
+                51
+              ],
+              "method": "standalone_judicial_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-841255f1927a1bc1688fae3f921cf1c003a3cbdf390e051469881549fe143dfb"
+            }
+          ]
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "index_signals": [
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            0,
+            73
+          ]
+        },
+        {
+          "kind": "header",
+          "span_bytes": [
+            0,
+            456
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            1,
+            22
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            73,
+            154
+          ]
+        },
+        {
+          "kind": "footer",
+          "span_bytes": [
+            154,
+            175
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            154,
+            323
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            323,
+            387
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            387,
+            456
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            456,
+            962
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            456,
+            964
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            741,
+            2756
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            964,
+            1050
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            964,
+            1052
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1052,
+            1096
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            1052,
+            1320
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1096,
+            1322
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1322,
+            1566
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            1322,
+            1921
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1566,
+            1774
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1774,
+            1923
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            1923,
+            2126
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1923,
+            2128
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            2128,
+            2302
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            2128,
+            2434
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            2302,
+            2436
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            2436,
+            2535
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            2436,
+            3035
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            2535,
+            2670
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            2670,
+            2908
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            2908,
+            3037
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            3037,
+            3175
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            3037,
+            3177
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            3177,
+            3676
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            3177,
+            3678
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            3678,
+            3792
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            3678,
+            3938
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            3792,
+            3833
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            3833,
+            3940
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            3940,
+            4178
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            3940,
+            4256
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            4024,
+            4295
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            4178,
+            4258
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            4258,
+            4651
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            4258,
+            4796
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            4325,
+            4330
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            4605,
+            4649
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            4651,
+            4798
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            4685,
+            13312
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            4798,
+            4978
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            4798,
+            5230
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            4978,
+            5232
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            5232,
+            5559
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            5232,
+            5859
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            5559,
+            5750
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            5579,
+            5584
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            5590,
+            9320
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            5750,
+            5861
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            5861,
+            6217
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            5861,
+            6219
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            6146,
+            6167
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            6169,
+            6190
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            6193,
+            6214
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            6219,
+            6703
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            6219,
+            6705
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            6592,
+            6613
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            6651,
+            6672
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            6674,
+            6696
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            6705,
+            7008
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            6705,
+            7619
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            6796,
+            6802
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            6806,
+            6814
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            7008,
+            7125
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            7125,
+            7213
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            7213,
+            7310
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            7310,
+            7621
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            7361,
+            7382
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            7621,
+            7686
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            7621,
+            8166
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            7686,
+            7869
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            7869,
+            8065
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            8065,
+            8168
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            8168,
+            8589
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            8168,
+            8591
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            8490,
+            8511
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            8513,
+            8535
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            8538,
+            8559
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            8561,
+            8582
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            8591,
+            8868
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            8591,
+            9918
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            8697,
+            8718
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            8720,
+            8740
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            8750,
+            8762
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            8868,
+            9212
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            8907,
+            8928
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            8930,
+            8951
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            8961,
+            8968
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            9212,
+            9774
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            9320,
+            9326
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            9515,
+            9609
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            9519,
+            9540
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            9553,
+            9560
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            9774,
+            9855
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            9853,
+            11377
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            9855,
+            9920
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            9875,
+            9896
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            9909,
+            9916
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            9920,
+            10183
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            9920,
+            10185
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            10101,
+            10106
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            10185,
+            10321
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            10185,
+            10323
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            10323,
+            10473
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            10323,
+            10475
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            10475,
+            10892
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            10475,
+            12177
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            10604,
+            10625
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            10651,
+            10659
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            10684,
+            10690
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            10892,
+            11045
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            11045,
+            11225
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            11225,
+            11334
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            11334,
+            11633
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            11403,
+            12032
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            11427,
+            11439
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            11633,
+            11909
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            11782,
+            11788
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            11896,
+            11900
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            11909,
+            12160
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            12043,
+            13312
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            12080,
+            12101
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            12160,
+            12179
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            12179,
+            12415
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            12179,
+            12728
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            12415,
+            12544
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            12544,
+            12647
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            12647,
+            12730
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            12730,
+            12856
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            12730,
+            12858
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            12858,
+            12993
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            12858,
+            13105
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            12993,
+            13107
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            13107,
+            13176
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            13107,
+            13178
+          ]
+        },
+        {
+          "kind": "judgment",
+          "span_bytes": [
+            13178,
+            13186
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            13178,
+            13268
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            13188,
+            13312
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            13268,
+            13295
+          ]
+        },
+        {
+          "kind": "footer",
+          "span_bytes": [
+            13295,
+            13312
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            13295,
+            13312
+          ]
+        }
+      ],
+      "interpretation": "access_only_not_new_extracted_values",
+      "source_path": "E:\\Git\\coliee-case-retrieval\\data\\task1_train_files_2026\\cases\\053591.txt"
+    },
+    {
+      "case_id": "030760.txt",
+      "source_role": "candidate case",
+      "source_version": "historical-content-v1:3539089fb78b1a410576dbeb15f7117e1f7e025a7fe3e39b2f15fdef5e06bc50",
+      "source_hash": "3539089fb78b1a410576dbeb15f7117e1f7e025a7fe3e39b2f15fdef5e06bc50",
+      "source_bytes": 22510,
+      "extractor_sha256": "67716af5260140ab17b4782c000fe115b902e0fb60c1a7159fa1797540da4b24",
+      "index_cost": {
+        "cpu_ms": 62.5,
+        "wall_ms": 52.66890000348212
+      },
+      "baseline_profile_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.8516000016243197
+      },
+      "region_selection_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 1.0668000031728297
+      },
+      "selections": {
+        "header": {
+          "spans": [
+            [
+              0,
+              71
+            ]
+          ],
+          "unique_bytes": 71,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.09419999696547166
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.003999994078185409
+          }
+        },
+        "header_first": {
+          "spans": [
+            [
+              0,
+              71
+            ],
+            [
+              453,
+              966
+            ]
+          ],
+          "unique_bytes": 584,
+          "added_bytes": 513,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.07950000144774094
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0033999967854470015
+          }
+        },
+        "header_body": {
+          "spans": [
+            [
+              0,
+              71
+            ],
+            [
+              453,
+              966
+            ],
+            [
+              975,
+              1102
+            ],
+            [
+              1104,
+              1328
+            ],
+            [
+              1330,
+              1466
+            ],
+            [
+              1468,
+              1862
+            ],
+            [
+              1864,
+              2348
+            ],
+            [
+              2350,
+              2932
+            ],
+            [
+              2934,
+              3382
+            ],
+            [
+              3384,
+              3486
+            ],
+            [
+              3488,
+              4469
+            ],
+            [
+              4471,
+              4892
+            ],
+            [
+              4894,
+              5352
+            ],
+            [
+              5354,
+              5869
+            ],
+            [
+              5871,
+              6179
+            ],
+            [
+              6181,
+              6468
+            ],
+            [
+              6478,
+              6775
+            ],
+            [
+              6797,
+              7388
+            ],
+            [
+              7390,
+              7846
+            ],
+            [
+              7848,
+              8308
+            ],
+            [
+              8310,
+              8722
+            ],
+            [
+              8724,
+              9129
+            ],
+            [
+              9131,
+              9558
+            ],
+            [
+              9686,
+              10137
+            ],
+            [
+              10139,
+              10851
+            ],
+            [
+              10853,
+              11430
+            ],
+            [
+              11432,
+              12244
+            ],
+            [
+              12246,
+              12805
+            ],
+            [
+              12807,
+              13751
+            ],
+            [
+              13753,
+              14579
+            ],
+            [
+              14581,
+              15035
+            ],
+            [
+              15037,
+              15452
+            ],
+            [
+              15454,
+              16158
+            ],
+            [
+              16160,
+              17343
+            ],
+            [
+              17345,
+              18189
+            ],
+            [
+              18191,
+              18876
+            ],
+            [
+              18878,
+              19143
+            ],
+            [
+              19145,
+              19822
+            ],
+            [
+              19824,
+              20297
+            ],
+            [
+              20299,
+              20710
+            ],
+            [
+              20712,
+              21429
+            ],
+            [
+              21431,
+              21618
+            ],
+            [
+              21620,
+              22059
+            ],
+            [
+              22061,
+              22283
+            ],
+            [
+              22295,
+              22510
+            ]
+          ],
+          "unique_bytes": 21871,
+          "added_bytes": 21800,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.4963000028510578
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.03399999695830047
+          }
+        },
+        "header_ending": {
+          "spans": [
+            [
+              0,
+              71
+            ],
+            [
+              149,
+              172
+            ],
+            [
+              22285,
+              22510
+            ]
+          ],
+          "unique_bytes": 319,
+          "added_bytes": 248,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.1336999994236976
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0035999983083456755
+          }
+        },
+        "header_footnote": {
+          "spans": [
+            [
+              0,
+              71
+            ]
+          ],
+          "unique_bytes": 71,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0653000024612993
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0020000006770715117
+          }
+        },
+        "combined": {
+          "spans": [
+            [
+              0,
+              71
+            ],
+            [
+              149,
+              172
+            ],
+            [
+              453,
+              966
+            ],
+            [
+              22285,
+              22510
+            ]
+          ],
+          "unique_bytes": 832,
+          "added_bytes": 761,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": true,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.12749999586958438
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0042000028770416975
+          }
+        }
+      },
+      "baseline_fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "inferred",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2008-04-03",
+              "raw_text": "April 3, 2008.",
+              "span_bytes": [
+                55,
+                69
+              ],
+              "method": "unlabelled_self_header_date",
+              "status": "inferred",
+              "reason": "Standalone date with self-header cues; decision versus hearing date unresolved",
+              "ref": "host-profile-2574c15ff569243e5157c571eb061c51bfb50ea721664c7e149b8ba25d064394"
+            }
+          ]
+        },
+        {
+          "name": "decision_year",
+          "status": "inferred",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2008",
+              "raw_text": "April 3, 2008.",
+              "span_bytes": [
+                55,
+                69
+              ],
+              "method": "year_from_date",
+              "status": "inferred",
+              "reason": "Year derived from date observation; inherits date uncertainty",
+              "ref": "host-profile-f8f36b00d0f2a021608a5048960e6befc8b936dea104f8dcccc48726dbfd3e78"
+            }
+          ]
+        },
+        {
+          "name": "court",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Federal Court",
+              "raw_text": "Federal Court",
+              "span_bytes": [
+                25,
+                38
+              ],
+              "method": "standalone_court_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-8b08099ae12757df0ba99bdef53708623f3e4d983b09d0f40eb391149909aef6"
+            }
+          ]
+        },
+        {
+          "name": "judges",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Lagacé, D.J.",
+              "raw_text": "Lagacé, D.J.",
+              "span_bytes": [
+                40,
+                53
+              ],
+              "method": "standalone_judicial_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-52551758a6117c816c80351eb558eb56519febc3739a64aa72bbfd6d8d5524f7"
+            }
+          ]
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "index_signals": [
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            0,
+            71
+          ]
+        },
+        {
+          "kind": "header",
+          "span_bytes": [
+            0,
+            453
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            1,
+            22
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            71,
+            149
+          ]
+        },
+        {
+          "kind": "footer",
+          "span_bytes": [
+            149,
+            170
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            149,
+            320
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            320,
+            384
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            384,
+            453
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            453,
+            966
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            453,
+            968
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            739,
+            1562
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            968,
+            1104
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            975,
+            1102
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            1104,
+            1328
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1104,
+            1330
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1330,
+            1448
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            1330,
+            1466
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1448,
+            1864
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            1468,
+            1862
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1864,
+            2072
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            1864,
+            2348
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            2072,
+            2171
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            2171,
+            2350
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            2350,
+            2549
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            2350,
+            2932
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            2414,
+            2420
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            2549,
+            2725
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            2552,
+            2558
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            2725,
+            2934
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            2934,
+            3180
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            2934,
+            3382
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            3180,
+            3384
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            3384,
+            3486
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            3384,
+            3488
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            3488,
+            3755
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            3488,
+            4469
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            3755,
+            3823
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            3823,
+            4072
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            4072,
+            4225
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            4155,
+            15353
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            4225,
+            4471
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            4471,
+            4892
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            4471,
+            4894
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            4894,
+            5299
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            4894,
+            5352
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            5032,
+            5135
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            5299,
+            5354
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            5354,
+            5513
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            5354,
+            5869
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            5513,
+            5871
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            5871,
+            6179
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            5871,
+            6181
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            5898,
+            5904
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            6181,
+            6468
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            6181,
+            6470
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            6470,
+            6777
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            6478,
+            6775
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            6777,
+            6994
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            6797,
+            7388
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            6855,
+            6876
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            6994,
+            7304
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            7004,
+            7010
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            7014,
+            7035
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            7039,
+            7047
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            7304,
+            7390
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            7390,
+            7684
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            7390,
+            7846
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            7408,
+            7416
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            7684,
+            7848
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            7848,
+            8169
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            7848,
+            8308
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            8050,
+            8071
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            8073,
+            8095
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            8105,
+            8113
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            8117,
+            8138
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            8140,
+            8161
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            8169,
+            8310
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            8181,
+            8202
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            8310,
+            8567
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            8310,
+            8722
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            8567,
+            8724
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            8583,
+            8604
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            8724,
+            9129
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            8724,
+            9131
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            8830,
+            9082
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            9085,
+            9106
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            9119,
+            9127
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            9131,
+            9234
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            9131,
+            9558
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            9234,
+            9477
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            9327,
+            9348
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            9359,
+            9368
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            9370,
+            9476
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            9477,
+            9560
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            9560,
+            9686
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            9686,
+            9795
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            9686,
+            10137
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            9795,
+            10139
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            9834,
+            9855
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            9857,
+            9878
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            9888,
+            9895
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            10139,
+            10707
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            10139,
+            10851
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            10252,
+            10254
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            10258,
+            10449
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            10452,
+            10473
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            10486,
+            10493
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            10541,
+            10787
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            10707,
+            10788
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            10788,
+            10853
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            10808,
+            10829
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            10842,
+            10849
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            10853,
+            11153
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            10853,
+            11430
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            10890,
+            10911
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            10924,
+            10931
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            10938,
+            11152
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            11153,
+            11432
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            11175,
+            11185
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            11214,
+            11220
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            11298,
+            11319
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            11321,
+            11343
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            11353,
+            11361
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            11365,
+            11386
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            11388,
+            11410
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            11420,
+            11428
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            11432,
+            11658
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            11432,
+            12244
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            11516,
+            11530
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            11594,
+            11615
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            11617,
+            11638
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            11658,
+            11957
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            11692,
+            11743
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            11760,
+            11909
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            11914,
+            11935
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            11946,
+            11954
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            11957,
+            12246
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            11977,
+            11981
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            12016,
+            12086
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            12116,
+            12137
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            12139,
+            12161
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            12168,
+            12176
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            12180,
+            12201
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            12203,
+            12224
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            12234,
+            12242
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            12246,
+            12587
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            12246,
+            12805
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            12333,
+            12392
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            12401,
+            12433
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            12587,
+            12807
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            12807,
+            13332
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            12807,
+            13751
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            12859,
+            12878
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            13080,
+            13330
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            13332,
+            13547
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            13547,
+            13753
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            13753,
+            13948
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            13753,
+            14579
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            13948,
+            14308
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            14056,
+            14202
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            14308,
+            14348
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            14348,
+            14378
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            14378,
+            14486
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            14486,
+            14562
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            14562,
+            14581
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            14581,
+            14864
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            14581,
+            15035
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            14624,
+            14756
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            14864,
+            15018
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            15018,
+            15037
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            15037,
+            15196
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            15037,
+            15452
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            15196,
+            15454
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            15387,
+            15408
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            15410,
+            15432
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            15442,
+            15450
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            15454,
+            15668
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            15454,
+            16158
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            15668,
+            15764
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            15764,
+            15909
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            15909,
+            16084
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            16084,
+            16160
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            16160,
+            16280
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            16160,
+            17343
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            16280,
+            16597
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            16313,
+            16341
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            16370,
+            16518
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            16523,
+            16544
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            16546,
+            16567
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            16586,
+            16594
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            16597,
+            16996
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            16724,
+            16745
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            16747,
+            16769
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            16788,
+            16795
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            16996,
+            17345
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            17345,
+            17476
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            17345,
+            18189
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            17476,
+            17666
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            17666,
+            17793
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            17793,
+            18146
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            18007,
+            18028
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            18030,
+            18050
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            18060,
+            18068
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            18072,
+            18093
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            18095,
+            18116
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            18135,
+            18142
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            18146,
+            18191
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            18191,
+            18518
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            18191,
+            18876
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            18409,
+            18430
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            18432,
+            18453
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            18463,
+            18471
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            18473,
+            18494
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            18507,
+            18515
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            18518,
+            18878
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            18587,
+            18797
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            18802,
+            18823
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            18825,
+            18847
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            18866,
+            18874
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            18878,
+            19026
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            18878,
+            19143
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            18994,
+            19015
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            19026,
+            19145
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            19110,
+            19131
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            19134,
+            19141
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            19145,
+            19302
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            19145,
+            19822
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            19177,
+            22510
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            19302,
+            19544
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            19544,
+            19824
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            19824,
+            20047
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            19824,
+            20297
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            20047,
+            20299
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            20188,
+            20209
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            20222,
+            20229
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            20233,
+            20254
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            20256,
+            20277
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            20287,
+            20295
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            20299,
+            20710
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            20299,
+            20712
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            20712,
+            21192
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            20712,
+            21429
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            21192,
+            21431
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            21431,
+            21618
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            21431,
+            21620
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            21620,
+            22059
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            21620,
+            22061
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            22061,
+            22122
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            22061,
+            22283
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            22122,
+            22285
+          ]
+        },
+        {
+          "kind": "judgment",
+          "span_bytes": [
+            22285,
+            22293
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            22285,
+            22493
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            22295,
+            22510
+          ]
+        },
+        {
+          "kind": "footer",
+          "span_bytes": [
+            22493,
+            22510
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            22493,
+            22510
+          ]
+        }
+      ],
+      "interpretation": "access_only_not_new_extracted_values",
+      "source_path": "E:\\Git\\coliee-case-retrieval\\data\\task1_train_files_2026\\cases\\030760.txt"
+    },
+    {
+      "case_id": "086229.txt",
+      "source_role": "candidate case",
+      "source_version": "historical-content-v1:4f364e84fb7b649e031641f5c9179a8984e54f073ea9c64bf4a8264c8848c606",
+      "source_hash": "4f364e84fb7b649e031641f5c9179a8984e54f073ea9c64bf4a8264c8848c606",
+      "source_bytes": 25349,
+      "extractor_sha256": "67716af5260140ab17b4782c000fe115b902e0fb60c1a7159fa1797540da4b24",
+      "index_cost": {
+        "cpu_ms": 46.875,
+        "wall_ms": 50.48590000660624
+      },
+      "baseline_profile_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.9321000034105964
+      },
+      "region_selection_cost": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.8900999964680523
+      },
+      "selections": {
+        "header": {
+          "spans": [
+            [
+              0,
+              253
+            ]
+          ],
+          "unique_bytes": 253,
+          "added_bytes": 0,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": false,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.07599999662488699
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0029999937396496534
+          }
+        },
+        "header_first": {
+          "spans": [
+            [
+              0,
+              253
+            ],
+            [
+              2766,
+              3094
+            ]
+          ],
+          "unique_bytes": 581,
+          "added_bytes": 328,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": false,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.07520000508520752
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0032000025385059416
+          }
+        },
+        "header_body": {
+          "spans": [
+            [
+              0,
+              253
+            ],
+            [
+              2766,
+              3094
+            ],
+            [
+              3099,
+              3693
+            ],
+            [
+              3698,
+              5825
+            ],
+            [
+              5830,
+              6092
+            ],
+            [
+              6097,
+              8005
+            ],
+            [
+              8013,
+              9504
+            ],
+            [
+              9509,
+              10097
+            ],
+            [
+              10102,
+              11090
+            ],
+            [
+              11095,
+              11503
+            ],
+            [
+              11508,
+              12144
+            ],
+            [
+              12149,
+              12619
+            ],
+            [
+              12624,
+              13580
+            ],
+            [
+              13585,
+              15119
+            ],
+            [
+              15124,
+              15491
+            ],
+            [
+              15496,
+              15667
+            ],
+            [
+              15672,
+              16627
+            ],
+            [
+              16632,
+              17169
+            ],
+            [
+              17174,
+              17877
+            ],
+            [
+              17882,
+              18441
+            ],
+            [
+              18446,
+              19741
+            ],
+            [
+              19746,
+              20812
+            ],
+            [
+              20817,
+              22180
+            ],
+            [
+              22185,
+              22989
+            ],
+            [
+              22994,
+              23790
+            ],
+            [
+              23795,
+              25339
+            ]
+          ],
+          "unique_bytes": 22703,
+          "added_bytes": 22450,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": false,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.320099999953527
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.03170000127283856
+          }
+        },
+        "header_ending": {
+          "spans": [
+            [
+              0,
+              253
+            ],
+            [
+              2073,
+              2102
+            ],
+            [
+              23795,
+              25349
+            ]
+          ],
+          "unique_bytes": 1836,
+          "added_bytes": 1583,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": false,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.1360000023851171
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.00429999636253342
+          }
+        },
+        "header_footnote": {
+          "spans": [
+            [
+              0,
+              253
+            ],
+            [
+              5159,
+              5175
+            ],
+            [
+              24975,
+              25009
+            ]
+          ],
+          "unique_bytes": 303,
+          "added_bytes": 50,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": false,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.08299999899463728
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.0034999975468963385
+          }
+        },
+        "combined": {
+          "spans": [
+            [
+              0,
+              253
+            ],
+            [
+              2073,
+              2102
+            ],
+            [
+              2766,
+              3094
+            ],
+            [
+              5159,
+              5175
+            ],
+            [
+              23795,
+              25349
+            ]
+          ],
+          "unique_bytes": 2180,
+          "added_bytes": 1927,
+          "first_paragraph_fallback": "none",
+          "missing_paragraph_marker": false,
+          "missing_ending_cue": false,
+          "missing_footnote_cue": false,
+          "selector_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.1303999961237423
+          },
+          "slice_cost": {
+            "cpu_ms": 0.0,
+            "wall_ms": 0.005000001692678779
+          }
+        }
+      },
+      "baseline_fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_year",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "court",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "judges",
+          "status": "suppressed",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "<FRAGMENT_SUPPRESSED>  Rothstein, J.",
+              "raw_text": "<FRAGMENT_SUPPRESSED>  Rothstein, J.",
+              "span_bytes": [
+                166,
+                202
+              ],
+              "method": "standalone_judicial_header",
+              "status": "suppressed",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-d0bbf01ed56057af057d221cf2a29b18b12089fbf88b0e2cfebb1d6bb16a9820"
+            }
+          ]
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "index_signals": [
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            0,
+            319
+          ]
+        },
+        {
+          "kind": "header",
+          "span_bytes": [
+            0,
+            2766
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            2,
+            23
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            26,
+            47
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            56,
+            77
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            85,
+            106
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            139,
+            160
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            166,
+            187
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            228,
+            249
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            319,
+            432
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            432,
+            1713
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            471,
+            492
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            568,
+            589
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            1015,
+            1019
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            1475,
+            1496
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            1646,
+            1667
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            1673,
+            1694
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1713,
+            1771
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            1714,
+            1721
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            1731,
+            1752
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            1771,
+            3992
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            1772,
+            1780
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            1784,
+            1805
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            1885,
+            1893
+          ]
+        },
+        {
+          "kind": "citation_marker",
+          "span_bytes": [
+            1910,
+            1919
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            1934,
+            1955
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            2048,
+            2069
+          ]
+        },
+        {
+          "kind": "footer",
+          "span_bytes": [
+            2073,
+            2096
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            2268,
+            2289
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            2492,
+            2513
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            2516,
+            2537
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            2740,
+            2761
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            2766,
+            3094
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            3073,
+            3094
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            3099,
+            3693
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            3154,
+            3175
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            3245,
+            3266
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            3353,
+            3374
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            3492,
+            3513
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            3579,
+            3600
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            3672,
+            3693
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            3698,
+            5825
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            3744,
+            3765
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            3992,
+            4638
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            4115,
+            4136
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            4431,
+            4452
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            4638,
+            4782
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            4782,
+            5159
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            4811,
+            4832
+          ]
+        },
+        {
+          "kind": "footnote",
+          "span_bytes": [
+            5159,
+            5175
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            5159,
+            5518
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            5518,
+            5690
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            5690,
+            6435
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            5804,
+            5825
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            5830,
+            6092
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            6071,
+            6092
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            6097,
+            8005
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            6199,
+            6205
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            6208,
+            6229
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            6234,
+            6658
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            6435,
+            6843
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            6511,
+            6532
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            6631,
+            6652
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            6708,
+            6774
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            6832,
+            11376
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            6843,
+            6920
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            6854,
+            6875
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            6920,
+            6941
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            6941,
+            7039
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            7039,
+            7278
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            7195,
+            7216
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            7233,
+            7254
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            7278,
+            7360
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            7360,
+            7581
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            7581,
+            7824
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            7660,
+            7681
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            7698,
+            7719
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            7824,
+            7852
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            7852,
+            8119
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            7984,
+            8005
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            8013,
+            9504
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            8119,
+            8229
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            8229,
+            8439
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            8439,
+            8466
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            8466,
+            8534
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            8534,
+            8695
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            8695,
+            8864
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            8864,
+            9033
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            9033,
+            9631
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            9166,
+            9187
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            9275,
+            9296
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            9390,
+            9411
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            9483,
+            9504
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            9509,
+            10097
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            9631,
+            9762
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            9762,
+            10383
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            10076,
+            10097
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            10102,
+            11090
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            10383,
+            10480
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            10480,
+            10570
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            10570,
+            10734
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            10734,
+            11389
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            11069,
+            11090
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            11095,
+            11503
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            11389,
+            11767
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            11410,
+            11431
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            11450,
+            11471
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            11482,
+            11503
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            11508,
+            12144
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            11767,
+            11905
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            11774,
+            11778
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            11905,
+            12523
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            12072,
+            12086
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            12123,
+            12144
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            12149,
+            12619
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            12317,
+            12338
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            12374,
+            12380
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            12523,
+            12886
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            12561,
+            12565
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            12598,
+            12619
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            12624,
+            13580
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            12759,
+            12817
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            12886,
+            13138
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            12910,
+            12916
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            12919,
+            12940
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            12945,
+            13520
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            13138,
+            13294
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            13294,
+            13864
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            13559,
+            13580
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            13585,
+            15119
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            13864,
+            14035
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            14035,
+            14354
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            14354,
+            14453
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            14453,
+            14614
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            14488,
+            14494
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            14614,
+            14928
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            14928,
+            15875
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            15098,
+            15119
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            15124,
+            15491
+          ]
+        },
+        {
+          "kind": "attribution",
+          "span_bytes": [
+            15152,
+            15158
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            15470,
+            15491
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            15496,
+            15667
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            15646,
+            15667
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            15672,
+            16627
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            15875,
+            16277
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            16027,
+            16048
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            16277,
+            16913
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            16606,
+            16627
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            16632,
+            17169
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            16697,
+            16718
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            16913,
+            17474
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            17148,
+            17169
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            17174,
+            17877
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            17474,
+            18541
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            17540,
+            17561
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            17566,
+            25349
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            17705,
+            17726
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            17856,
+            17877
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            17882,
+            18441
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            18287,
+            25349
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            18420,
+            18441
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            18446,
+            19741
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            18464,
+            18484
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            18541,
+            18780
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            18780,
+            18836
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            18836,
+            19192
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            18883,
+            18921
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            18966,
+            18986
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            19047,
+            19104
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            19192,
+            19354
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            19354,
+            19941
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            19426,
+            19447
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            19720,
+            19741
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            19746,
+            20812
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            19941,
+            20058
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            20058,
+            20146
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            20146,
+            20243
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            20243,
+            20684
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            20299,
+            20320
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            20342,
+            20363
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            20368,
+            21719
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            20584,
+            20605
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            20684,
+            20999
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            20791,
+            20812
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            20817,
+            22180
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            20999,
+            21115
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            21115,
+            21308
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            21308,
+            21428
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            21428,
+            21536
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            21536,
+            21684
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            21684,
+            21853
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            21731,
+            24061
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            21853,
+            22025
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            22025,
+            22383
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            22159,
+            22180
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            22185,
+            22989
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            22383,
+            22418
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            22418,
+            22649
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            22649,
+            22821
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            22821,
+            23459
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            22968,
+            22989
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            22994,
+            23790
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            23459,
+            23618
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            23618,
+            23939
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            23769,
+            23790
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "span_bytes": [
+            23795,
+            25339
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            23939,
+            24064
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            24034,
+            24055
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            24064,
+            24454
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            24424,
+            24445
+          ]
+        },
+        {
+          "kind": "quotation",
+          "span_bytes": [
+            24450,
+            25349
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            24454,
+            25015
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            24839,
+            24860
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            24890,
+            24911
+          ]
+        },
+        {
+          "kind": "signature",
+          "span_bytes": [
+            24915,
+            24973
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            24950,
+            24971
+          ]
+        },
+        {
+          "kind": "footnote",
+          "span_bytes": [
+            24975,
+            25009
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            24986,
+            25007
+          ]
+        },
+        {
+          "kind": "sentence",
+          "span_bytes": [
+            25015,
+            25349
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            25273,
+            25294
+          ]
+        },
+        {
+          "kind": "footer",
+          "span_bytes": [
+            25298,
+            25341
+          ]
+        },
+        {
+          "kind": "suppression",
+          "span_bytes": [
+            25318,
+            25339
+          ]
+        }
+      ],
+      "interpretation": "access_only_not_new_extracted_values",
+      "source_path": "E:\\Git\\coliee-case-retrieval\\data\\task1_train_files_2026\\cases\\086229.txt"
+    }
+  ],
+  "selected_output_fingerprints": {
+    "en_mixed_001": "e280b4bdb3596252444186334a297365d975ac9ea2bbd005875a11f4d58cfd87",
+    "fr_suppressed_002": "d9f2c7d2a10233040aec2375d7ae0277bf9d2adddc96b354185e757c96241161",
+    "bi_quote_admin_003": "b446b51089e1840b0e9781e5a9e09f5d4388c0868283a5e7003a4c02a695eb31",
+    "party_pair_base": "2c88d3df7a6b123fb211ebda4dc524230fd7d9cbc5d37194d223d3f00b0bfc5e",
+    "party_pair_variant": "07bba8bd263df3fb202576cdff4231f34a2b6337ee061bb18454576511518b7b",
+    "party_pair_suppressed": "05080b1ad8a7cdc66ef0f7cfb7e5bdf4276c6a6051435e9a29f88f5afae454c3"
+  },
+  "region_matrix": [
+    {
+      "cohort": "fixtures",
+      "policy": "header",
+      "sources": 6,
+      "unique_bytes": 1187,
+      "added_bytes": 0,
+      "expected_own_spans": 29,
+      "reachable_own_spans": 14,
+      "added_own_spans": 0,
+      "added_own_identity_field_spans": 0,
+      "potential_unknown_field_evidence": 0,
+      "expected_foreign_traps": 12,
+      "newly_exposed_foreign_traps": 0,
+      "expected_ambiguous": 1,
+      "newly_exposed_ambiguous": 0,
+      "selector_cpu_ms": 0.0,
+      "selector_wall_ms_sum": 0.14089998876443133,
+      "bytecopy_cpu_ms": 0.0,
+      "bytecopy_wall_ms_sum": 0.015399986295960844
+    },
+    {
+      "cohort": "fixtures",
+      "policy": "header_first",
+      "sources": 6,
+      "unique_bytes": 1486,
+      "added_bytes": 299,
+      "expected_own_spans": 29,
+      "reachable_own_spans": 14,
+      "added_own_spans": 0,
+      "added_own_identity_field_spans": 0,
+      "potential_unknown_field_evidence": 0,
+      "expected_foreign_traps": 12,
+      "newly_exposed_foreign_traps": 6,
+      "expected_ambiguous": 1,
+      "newly_exposed_ambiguous": 0,
+      "selector_cpu_ms": 0.0,
+      "selector_wall_ms_sum": 0.12659999629249796,
+      "bytecopy_cpu_ms": 0.0,
+      "bytecopy_wall_ms_sum": 0.01440000778529793
+    },
+    {
+      "cohort": "fixtures",
+      "policy": "header_body",
+      "sources": 6,
+      "unique_bytes": 1486,
+      "added_bytes": 299,
+      "expected_own_spans": 29,
+      "reachable_own_spans": 14,
+      "added_own_spans": 0,
+      "added_own_identity_field_spans": 0,
+      "potential_unknown_field_evidence": 0,
+      "expected_foreign_traps": 12,
+      "newly_exposed_foreign_traps": 6,
+      "expected_ambiguous": 1,
+      "newly_exposed_ambiguous": 0,
+      "selector_cpu_ms": 0.0,
+      "selector_wall_ms_sum": 0.10080001084133983,
+      "bytecopy_cpu_ms": 0.0,
+      "bytecopy_wall_ms_sum": 0.012299999070819467
+    },
+    {
+      "cohort": "fixtures",
+      "policy": "header_ending",
+      "sources": 6,
+      "unique_bytes": 1623,
+      "added_bytes": 436,
+      "expected_own_spans": 29,
+      "reachable_own_spans": 20,
+      "added_own_spans": 6,
+      "added_own_identity_field_spans": 4,
+      "potential_unknown_field_evidence": 4,
+      "expected_foreign_traps": 12,
+      "newly_exposed_foreign_traps": 0,
+      "expected_ambiguous": 1,
+      "newly_exposed_ambiguous": 0,
+      "selector_cpu_ms": 0.0,
+      "selector_wall_ms_sum": 0.15779999375808984,
+      "bytecopy_cpu_ms": 0.0,
+      "bytecopy_wall_ms_sum": 0.014000012015458196
+    },
+    {
+      "cohort": "fixtures",
+      "policy": "header_footnote",
+      "sources": 6,
+      "unique_bytes": 1187,
+      "added_bytes": 0,
+      "expected_own_spans": 29,
+      "reachable_own_spans": 14,
+      "added_own_spans": 0,
+      "added_own_identity_field_spans": 0,
+      "potential_unknown_field_evidence": 0,
+      "expected_foreign_traps": 12,
+      "newly_exposed_foreign_traps": 0,
+      "expected_ambiguous": 1,
+      "newly_exposed_ambiguous": 0,
+      "selector_cpu_ms": 0.0,
+      "selector_wall_ms_sum": 0.09079999290406704,
+      "bytecopy_cpu_ms": 0.0,
+      "bytecopy_wall_ms_sum": 0.011100011761300266
+    },
+    {
+      "cohort": "fixtures",
+      "policy": "combined",
+      "sources": 6,
+      "unique_bytes": 1922,
+      "added_bytes": 735,
+      "expected_own_spans": 29,
+      "reachable_own_spans": 20,
+      "added_own_spans": 6,
+      "added_own_identity_field_spans": 4,
+      "potential_unknown_field_evidence": 4,
+      "expected_foreign_traps": 12,
+      "newly_exposed_foreign_traps": 6,
+      "expected_ambiguous": 1,
+      "newly_exposed_ambiguous": 0,
+      "selector_cpu_ms": 15.625,
+      "selector_wall_ms_sum": 0.16829998639877886,
+      "bytecopy_cpu_ms": 0.0,
+      "bytecopy_wall_ms_sum": 0.01549998705741018
+    }
+  ],
+  "missing": [],
+  "party_comparisons": [
+    {
+      "comparison_id": "same_p0_incremental_party_fact",
+      "left": "party_pair_base",
+      "right": "party_pair_variant",
+      "policy": "header",
+      "same_baseline_observed_facts": true,
+      "caption_spans_visible_both": true,
+      "partial_suppression_abstain": false,
+      "complete_caption_strings_differ": true,
+      "missing_caption_abstain": false,
+      "fixed_role_aware_party_facts_complete": true,
+      "fixed_role_aware_party_facts_differ": true,
+      "potential_added_literal_discrimination": true,
+      "shared_common_party_visible": true,
+      "shared_visible_party_names": [
+        "Prairie Bank Ltd."
+      ],
+      "shared_name_alone_unsafe": true,
+      "manual_scenario": "equal court, explicit judgment date, judge and strong facts; different respondent is the only candidate distinction carried by caption party evidence",
+      "interpretation": "simulated_literal_difference_not_identity_or_precision"
+    },
+    {
+      "comparison_id": "same_p0_incremental_party_fact",
+      "left": "party_pair_base",
+      "right": "party_pair_variant",
+      "policy": "header_first",
+      "same_baseline_observed_facts": true,
+      "caption_spans_visible_both": true,
+      "partial_suppression_abstain": false,
+      "complete_caption_strings_differ": true,
+      "missing_caption_abstain": false,
+      "fixed_role_aware_party_facts_complete": true,
+      "fixed_role_aware_party_facts_differ": true,
+      "potential_added_literal_discrimination": true,
+      "shared_common_party_visible": true,
+      "shared_visible_party_names": [
+        "Prairie Bank Ltd."
+      ],
+      "shared_name_alone_unsafe": true,
+      "manual_scenario": "equal court, explicit judgment date, judge and strong facts; different respondent is the only candidate distinction carried by caption party evidence",
+      "interpretation": "simulated_literal_difference_not_identity_or_precision"
+    },
+    {
+      "comparison_id": "same_p0_incremental_party_fact",
+      "left": "party_pair_base",
+      "right": "party_pair_variant",
+      "policy": "combined",
+      "same_baseline_observed_facts": true,
+      "caption_spans_visible_both": true,
+      "partial_suppression_abstain": false,
+      "complete_caption_strings_differ": true,
+      "missing_caption_abstain": false,
+      "fixed_role_aware_party_facts_complete": true,
+      "fixed_role_aware_party_facts_differ": true,
+      "potential_added_literal_discrimination": true,
+      "shared_common_party_visible": true,
+      "shared_visible_party_names": [
+        "Prairie Bank Ltd."
+      ],
+      "shared_name_alone_unsafe": true,
+      "manual_scenario": "equal court, explicit judgment date, judge and strong facts; different respondent is the only candidate distinction carried by caption party evidence",
+      "interpretation": "simulated_literal_difference_not_identity_or_precision"
+    },
+    {
+      "comparison_id": "shared_common_party_unsafe",
+      "left": "party_pair_base",
+      "right": "party_pair_variant",
+      "policy": "header",
+      "same_baseline_observed_facts": true,
+      "caption_spans_visible_both": true,
+      "partial_suppression_abstain": false,
+      "complete_caption_strings_differ": true,
+      "missing_caption_abstain": false,
+      "fixed_role_aware_party_facts_complete": true,
+      "fixed_role_aware_party_facts_differ": true,
+      "potential_added_literal_discrimination": true,
+      "shared_common_party_visible": false,
+      "shared_visible_party_names": [
+        "Prairie Bank Ltd."
+      ],
+      "shared_name_alone_unsafe": true,
+      "manual_scenario": "Prairie Bank Ltd. alone is shared and cannot safely discriminate",
+      "interpretation": "simulated_literal_difference_not_identity_or_precision"
+    },
+    {
+      "comparison_id": "shared_common_party_unsafe",
+      "left": "party_pair_base",
+      "right": "party_pair_variant",
+      "policy": "header_first",
+      "same_baseline_observed_facts": true,
+      "caption_spans_visible_both": true,
+      "partial_suppression_abstain": false,
+      "complete_caption_strings_differ": true,
+      "missing_caption_abstain": false,
+      "fixed_role_aware_party_facts_complete": true,
+      "fixed_role_aware_party_facts_differ": true,
+      "potential_added_literal_discrimination": true,
+      "shared_common_party_visible": false,
+      "shared_visible_party_names": [
+        "Prairie Bank Ltd."
+      ],
+      "shared_name_alone_unsafe": true,
+      "manual_scenario": "Prairie Bank Ltd. alone is shared and cannot safely discriminate",
+      "interpretation": "simulated_literal_difference_not_identity_or_precision"
+    },
+    {
+      "comparison_id": "shared_common_party_unsafe",
+      "left": "party_pair_base",
+      "right": "party_pair_variant",
+      "policy": "combined",
+      "same_baseline_observed_facts": true,
+      "caption_spans_visible_both": true,
+      "partial_suppression_abstain": false,
+      "complete_caption_strings_differ": true,
+      "missing_caption_abstain": false,
+      "fixed_role_aware_party_facts_complete": true,
+      "fixed_role_aware_party_facts_differ": true,
+      "potential_added_literal_discrimination": true,
+      "shared_common_party_visible": false,
+      "shared_visible_party_names": [
+        "Prairie Bank Ltd."
+      ],
+      "shared_name_alone_unsafe": true,
+      "manual_scenario": "Prairie Bank Ltd. alone is shared and cannot safely discriminate",
+      "interpretation": "simulated_literal_difference_not_identity_or_precision"
+    },
+    {
+      "comparison_id": "partial_suppression_abstain",
+      "left": "party_pair_base",
+      "right": "party_pair_suppressed",
+      "policy": "header",
+      "same_baseline_observed_facts": false,
+      "caption_spans_visible_both": true,
+      "partial_suppression_abstain": true,
+      "complete_caption_strings_differ": false,
+      "missing_caption_abstain": false,
+      "fixed_role_aware_party_facts_complete": false,
+      "fixed_role_aware_party_facts_differ": false,
+      "potential_added_literal_discrimination": false,
+      "shared_common_party_visible": true,
+      "shared_visible_party_names": [
+        "Prairie Bank Ltd."
+      ],
+      "shared_name_alone_unsafe": false,
+      "manual_scenario": "one party partly suppressed; abstain from exact identity match",
+      "interpretation": "simulated_literal_difference_not_identity_or_precision"
+    },
+    {
+      "comparison_id": "partial_suppression_abstain",
+      "left": "party_pair_base",
+      "right": "party_pair_suppressed",
+      "policy": "header_first",
+      "same_baseline_observed_facts": false,
+      "caption_spans_visible_both": true,
+      "partial_suppression_abstain": true,
+      "complete_caption_strings_differ": false,
+      "missing_caption_abstain": false,
+      "fixed_role_aware_party_facts_complete": false,
+      "fixed_role_aware_party_facts_differ": false,
+      "potential_added_literal_discrimination": false,
+      "shared_common_party_visible": true,
+      "shared_visible_party_names": [
+        "Prairie Bank Ltd."
+      ],
+      "shared_name_alone_unsafe": false,
+      "manual_scenario": "one party partly suppressed; abstain from exact identity match",
+      "interpretation": "simulated_literal_difference_not_identity_or_precision"
+    },
+    {
+      "comparison_id": "partial_suppression_abstain",
+      "left": "party_pair_base",
+      "right": "party_pair_suppressed",
+      "policy": "combined",
+      "same_baseline_observed_facts": false,
+      "caption_spans_visible_both": true,
+      "partial_suppression_abstain": true,
+      "complete_caption_strings_differ": false,
+      "missing_caption_abstain": false,
+      "fixed_role_aware_party_facts_complete": false,
+      "fixed_role_aware_party_facts_differ": false,
+      "potential_added_literal_discrimination": false,
+      "shared_common_party_visible": true,
+      "shared_visible_party_names": [
+        "Prairie Bank Ltd."
+      ],
+      "shared_name_alone_unsafe": false,
+      "manual_scenario": "one party partly suppressed; abstain from exact identity match",
+      "interpretation": "simulated_literal_difference_not_identity_or_precision"
+    },
+    {
+      "comparison_id": "multi_party_order_and_appeal",
+      "left": "bi_quote_admin_003",
+      "right": "party_pair_base",
+      "policy": "header",
+      "same_baseline_observed_facts": false,
+      "caption_spans_visible_both": true,
+      "partial_suppression_abstain": false,
+      "complete_caption_strings_differ": true,
+      "missing_caption_abstain": false,
+      "fixed_role_aware_party_facts_complete": false,
+      "fixed_role_aware_party_facts_differ": false,
+      "potential_added_literal_discrimination": false,
+      "shared_common_party_visible": false,
+      "shared_visible_party_names": [],
+      "shared_name_alone_unsafe": false,
+      "manual_scenario": "multi-party ordering and appellate roles require role-aware comparison",
+      "interpretation": "simulated_literal_difference_not_identity_or_precision"
+    },
+    {
+      "comparison_id": "multi_party_order_and_appeal",
+      "left": "bi_quote_admin_003",
+      "right": "party_pair_base",
+      "policy": "header_first",
+      "same_baseline_observed_facts": false,
+      "caption_spans_visible_both": true,
+      "partial_suppression_abstain": false,
+      "complete_caption_strings_differ": true,
+      "missing_caption_abstain": false,
+      "fixed_role_aware_party_facts_complete": false,
+      "fixed_role_aware_party_facts_differ": false,
+      "potential_added_literal_discrimination": false,
+      "shared_common_party_visible": false,
+      "shared_visible_party_names": [],
+      "shared_name_alone_unsafe": false,
+      "manual_scenario": "multi-party ordering and appellate roles require role-aware comparison",
+      "interpretation": "simulated_literal_difference_not_identity_or_precision"
+    },
+    {
+      "comparison_id": "multi_party_order_and_appeal",
+      "left": "bi_quote_admin_003",
+      "right": "party_pair_base",
+      "policy": "combined",
+      "same_baseline_observed_facts": false,
+      "caption_spans_visible_both": true,
+      "partial_suppression_abstain": false,
+      "complete_caption_strings_differ": true,
+      "missing_caption_abstain": false,
+      "fixed_role_aware_party_facts_complete": false,
+      "fixed_role_aware_party_facts_differ": false,
+      "potential_added_literal_discrimination": false,
+      "shared_common_party_visible": false,
+      "shared_visible_party_names": [],
+      "shared_name_alone_unsafe": false,
+      "manual_scenario": "multi-party ordering and appellate roles require role-aware comparison",
+      "interpretation": "simulated_literal_difference_not_identity_or_precision"
+    },
+    {
+      "comparison_id": "homonymous_org_ambiguity",
+      "left": "bi_quote_admin_003",
+      "right": "party_pair_base",
+      "policy": "header",
+      "same_baseline_observed_facts": false,
+      "caption_spans_visible_both": true,
+      "partial_suppression_abstain": false,
+      "complete_caption_strings_differ": true,
+      "missing_caption_abstain": false,
+      "fixed_role_aware_party_facts_complete": false,
+      "fixed_role_aware_party_facts_differ": false,
+      "potential_added_literal_discrimination": false,
+      "shared_common_party_visible": false,
+      "shared_visible_party_names": [],
+      "shared_name_alone_unsafe": false,
+      "manual_scenario": "homonymous/common organization strings are ambiguous without context",
+      "interpretation": "simulated_literal_difference_not_identity_or_precision"
+    },
+    {
+      "comparison_id": "homonymous_org_ambiguity",
+      "left": "bi_quote_admin_003",
+      "right": "party_pair_base",
+      "policy": "header_first",
+      "same_baseline_observed_facts": false,
+      "caption_spans_visible_both": true,
+      "partial_suppression_abstain": false,
+      "complete_caption_strings_differ": true,
+      "missing_caption_abstain": false,
+      "fixed_role_aware_party_facts_complete": false,
+      "fixed_role_aware_party_facts_differ": false,
+      "potential_added_literal_discrimination": false,
+      "shared_common_party_visible": false,
+      "shared_visible_party_names": [],
+      "shared_name_alone_unsafe": false,
+      "manual_scenario": "homonymous/common organization strings are ambiguous without context",
+      "interpretation": "simulated_literal_difference_not_identity_or_precision"
+    },
+    {
+      "comparison_id": "homonymous_org_ambiguity",
+      "left": "bi_quote_admin_003",
+      "right": "party_pair_base",
+      "policy": "combined",
+      "same_baseline_observed_facts": false,
+      "caption_spans_visible_both": true,
+      "partial_suppression_abstain": false,
+      "complete_caption_strings_differ": true,
+      "missing_caption_abstain": false,
+      "fixed_role_aware_party_facts_complete": false,
+      "fixed_role_aware_party_facts_differ": false,
+      "potential_added_literal_discrimination": false,
+      "shared_common_party_visible": false,
+      "shared_visible_party_names": [],
+      "shared_name_alone_unsafe": false,
+      "manual_scenario": "homonymous/common organization strings are ambiguous without context",
+      "interpretation": "simulated_literal_difference_not_identity_or_precision"
+    }
+  ],
+  "remote_calls": 0,
+  "note": "Access and fixed-fixture simulation only. No new Case Profile values, subject classifier, alternate extractor or model DTO."
+}

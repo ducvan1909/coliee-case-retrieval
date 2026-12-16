@@ -1,0 +1,627 @@
+{
+  "fixture_version": 1,
+  "authorship": "synthetic; expected spans and subject labels were written from literal fixture text before any audit measurements",
+  "cases": [
+    {
+      "id": "en_mixed_001",
+      "case_id": "990001.txt",
+      "source_role": "query case",
+      "source_version": "fixture-v1",
+      "raw_text": "ONTARIO COURT OF APPEAL\nCourt File: A-123/24\nDecision date: 5 April 2024\n\nBetween: Alice Smith (Applicant) and Northstar Holdings Inc. (Respondent)\n\nREASONS FOR JUDGMENT\n\n1. This appeal concerns the City of Toronto permit. Alice Smith stated that Northstar Holdings Inc. controlled the permit. The application judge, Justice Brown, dismissed the claim on 12 March 2021.\n\n2. The panel heard the appeal on 4 April 2024. Justice Chen, writing for herself and Justice Patel, allows the appeal. The order below is set aside.\n\nSigned at Toronto, 6 April 2024.\nJustice Chen\nFor the Court\n\n[1] See Smith v. Crown, 2019 ONCA 7.\n\nThe court office confirms the seal was applied on 8 April 2024.\n",
+      "expected": [
+        {
+          "id": "en_caption_parties",
+          "field": "parties",
+          "subject": "own_current",
+          "region": "caption",
+          "party_roles": [
+            "applicant",
+            "respondent"
+          ],
+          "span_bytes": [
+            83,
+            147
+          ],
+          "source_text": "Alice Smith (Applicant) and Northstar Holdings Inc. (Respondent)"
+        },
+        {
+          "id": "en_first_appeal",
+          "field": "court",
+          "subject": "own_current",
+          "region": "header",
+          "span_bytes": [
+            0,
+            23
+          ],
+          "source_text": "ONTARIO COURT OF APPEAL"
+        },
+        {
+          "id": "en_body_lowercourt",
+          "field": "judges",
+          "subject": "reviewed_or_lower_court",
+          "region": "body",
+          "span_bytes": [
+            317,
+            330
+          ],
+          "source_text": "Justice Brown"
+        },
+        {
+          "id": "en_own_panel_author",
+          "field": "judges",
+          "subject": "own_current",
+          "region": "judgment",
+          "span_bytes": [
+            418,
+            469
+          ],
+          "source_text": "Justice Chen, writing for herself and Justice Patel"
+        },
+        {
+          "id": "en_own_judgment_date",
+          "field": "signature_date",
+          "subject": "own_current",
+          "region": "signature",
+          "span_bytes": [
+            540,
+            552
+          ],
+          "source_text": "6 April 2024"
+        },
+        {
+          "id": "en_signature_author",
+          "field": "judges",
+          "subject": "own_current",
+          "region": "signature",
+          "span_bytes": [
+            554,
+            580
+          ],
+          "source_text": "Justice Chen\nFor the Court"
+        },
+        {
+          "id": "en_footnote_third_case",
+          "field": "reporter_citations",
+          "subject": "cited_third_case",
+          "region": "footnote",
+          "span_bytes": [
+            590,
+            617
+          ],
+          "source_text": "Smith v. Crown, 2019 ONCA 7"
+        },
+        {
+          "id": "en_admin_seal_date",
+          "field": "administrative_date",
+          "subject": "administrative",
+          "region": "footer",
+          "span_bytes": [
+            670,
+            682
+          ],
+          "source_text": "8 April 2024"
+        },
+        {
+          "id": "en_header_date_conflict",
+          "field": "decision_date",
+          "subject": "ambiguous",
+          "region": "header",
+          "ambiguity": "header_signature_disagreement",
+          "source_text": "5 April 2024",
+          "span_bytes": [
+            60,
+            72
+          ]
+        },
+        {
+          "id": "en_first_paragraph_positive",
+          "field": "case_aliases",
+          "subject": "own_current",
+          "region": "first_paragraph",
+          "source_text": "This appeal concerns the City of Toronto permit.",
+          "span_bytes": [
+            174,
+            222
+          ]
+        },
+        {
+          "id": "en_party_statement_trap",
+          "field": "parties",
+          "subject": "party_statement",
+          "region": "body",
+          "source_text": "Alice Smith stated that Northstar Holdings Inc. controlled the permit.",
+          "span_bytes": [
+            223,
+            293
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr_suppressed_002",
+      "case_id": "990002.txt",
+      "source_role": "query case",
+      "source_version": "fixture-v1",
+      "raw_text": "COUR D'APPEL DU QUÉBEC\nNo de dossier : 500-09-000001-241\n\nEntre : Marie D***, appelante, et Société Boréale inc., intimée\n\nMOTIFS DU JUGEMENT\n\n1. Le jugement de la Cour d'appel est rendu le 11 juin 2024 par la juge Moreau.\n\n2. L'appel vise le jugement du 3 février 2020 rendu par la juge Tremblay.\n\n2. L'audience a eu lieu le 10 juin 2024. La juge Moreau rédige les motifs au nom de la formation, avec le juge Gagnon. L'appel est accueilli.\n\nQuébec, le 12 juin 2024.\nJuge Moreau\nPour la Cour\n\n[1] Voir Dupont c. Roi, 2018 QCCA 12.\nLe greffe a apposé le sceau le 14 juin 2024.\n",
+      "expected": [
+        {
+          "id": "fr_caption_suppressed_party",
+          "field": "parties",
+          "subject": "own_current",
+          "region": "caption",
+          "party_roles": [
+            "appellant",
+            "respondent"
+          ],
+          "span_bytes": [
+            67,
+            126
+          ],
+          "source_text": "Marie D***, appelante, et Société Boréale inc., intimée"
+        },
+        {
+          "id": "fr_suppression_marker",
+          "field": "parties",
+          "subject": "own_current",
+          "region": "caption",
+          "visibility": "partially_suppressed",
+          "span_bytes": [
+            67,
+            77
+          ],
+          "source_text": "Marie D***"
+        },
+        {
+          "id": "fr_own_court",
+          "field": "court",
+          "subject": "own_current",
+          "region": "header",
+          "span_bytes": [
+            0,
+            23
+          ],
+          "source_text": "COUR D'APPEL DU QUÉBEC"
+        },
+        {
+          "id": "fr_reviewed_date",
+          "field": "decision_date",
+          "subject": "reviewed_or_lower_court",
+          "region": "body",
+          "span_bytes": [
+            260,
+            275
+          ],
+          "source_text": "3 février 2020"
+        },
+        {
+          "id": "fr_own_author",
+          "field": "judges",
+          "subject": "own_current",
+          "region": "judgment",
+          "span_bytes": [
+            346,
+            379
+          ],
+          "source_text": "La juge Moreau rédige les motifs"
+        },
+        {
+          "id": "fr_signature_date",
+          "field": "signature_date",
+          "subject": "own_current",
+          "region": "signature",
+          "span_bytes": [
+            461,
+            473
+          ],
+          "source_text": "12 juin 2024"
+        },
+        {
+          "id": "fr_footnote_third_case",
+          "field": "reporter_citations",
+          "subject": "cited_third_case",
+          "region": "footnote",
+          "span_bytes": [
+            510,
+            537
+          ],
+          "source_text": "Dupont c. Roi, 2018 QCCA 12"
+        },
+        {
+          "id": "fr_admin_date",
+          "field": "administrative_date",
+          "subject": "administrative",
+          "region": "footer",
+          "span_bytes": [
+            571,
+            583
+          ],
+          "source_text": "14 juin 2024"
+        },
+        {
+          "id": "fr_first_para_own_decision_date",
+          "field": "decision_date",
+          "subject": "own_current",
+          "region": "first_paragraph",
+          "source_text": "11 juin 2024",
+          "span_bytes": [
+            195,
+            207
+          ]
+        },
+        {
+          "id": "fr_first_para_own_judge",
+          "field": "judges",
+          "subject": "own_current",
+          "region": "first_paragraph",
+          "source_text": "par la juge Moreau",
+          "span_bytes": [
+            208,
+            226
+          ]
+        },
+        {
+          "id": "fr_first_para_own_court",
+          "field": "court",
+          "subject": "own_current",
+          "region": "first_paragraph",
+          "source_text": "Cour d'appel",
+          "span_bytes": [
+            169,
+            181
+          ]
+        },
+        {
+          "id": "fr_first_para_reviewed_date_trap",
+          "field": "decision_date",
+          "subject": "reviewed_or_lower_court",
+          "region": "body",
+          "source_text": "3 février 2020",
+          "span_bytes": [
+            260,
+            275
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bi_quote_admin_003",
+      "case_id": "990003.txt",
+      "source_role": "query case",
+      "source_version": "fixture-v1",
+      "raw_text": "SUPERIOR COURT OF JUSTICE / COUR SUPÉRIEURE\nFile No. 24-77\n\nBetween / Entre: Lee v. Lee; Orion Services Ltd. (Applicant / demandeur) and Lee (Respondent / intimé)\n\nJUDGMENT / JUGEMENT\n\n1. The municipal board issued a notice on 2 May 2022.\n\n2. The court quotes Justice Rivera: \"I would dismiss this appeal\". That quoted opinion was not adopted by this panel.\n\n3. The majority reasons are delivered by Justice Okafor for Justices Okafor and Singh. The tribunal's decision is quashed.\n\nSigned / Signé at Ottawa, 7 septembre 2024.\nJustice Okafor\n\n[1] The footnote cites Lee v. Lee, 2020 SCC 4, as background only.\nRegistry / Greffe: copy issued 9 September 2024.\n",
+      "expected": [
+        {
+          "id": "bi_caption_multparty",
+          "field": "parties",
+          "subject": "own_current",
+          "region": "caption",
+          "party_roles": [
+            "applicant",
+            "respondent"
+          ],
+          "ambiguity": "homonymous_party_and_organization",
+          "span_bytes": [
+            78,
+            164
+          ],
+          "source_text": "Lee v. Lee; Orion Services Ltd. (Applicant / demandeur) and Lee (Respondent / intimé)"
+        },
+        {
+          "id": "bi_common_org",
+          "field": "parties",
+          "subject": "own_current",
+          "region": "caption",
+          "ambiguity": "common_organization",
+          "span_bytes": [
+            90,
+            109
+          ],
+          "source_text": "Orion Services Ltd."
+        },
+        {
+          "id": "bi_admin_date",
+          "field": "administrative_date",
+          "subject": "administrative_or_underlying",
+          "region": "body",
+          "span_bytes": [
+            229,
+            239
+          ],
+          "source_text": "2 May 2022"
+        },
+        {
+          "id": "bi_other_judge_quote",
+          "field": "judges",
+          "subject": "quoted_other_judge",
+          "region": "body",
+          "span_bytes": [
+            262,
+            276
+          ],
+          "source_text": "Justice Rivera"
+        },
+        {
+          "id": "bi_own_panel_author",
+          "field": "judges",
+          "subject": "own_current",
+          "region": "judgment",
+          "span_bytes": [
+            402,
+            446
+          ],
+          "source_text": "Justice Okafor for Justices Okafor and Singh"
+        },
+        {
+          "id": "bi_signature_date",
+          "field": "signature_date",
+          "subject": "own_current",
+          "region": "signature",
+          "span_bytes": [
+            512,
+            528
+          ],
+          "source_text": "7 septembre 2024"
+        },
+        {
+          "id": "bi_footnote_only_third",
+          "field": "reporter_citations",
+          "subject": "cited_third_case",
+          "region": "footnote",
+          "span_bytes": [
+            569,
+            591
+          ],
+          "source_text": "Lee v. Lee, 2020 SCC 4"
+        },
+        {
+          "id": "bi_admin_footer",
+          "field": "administrative_date",
+          "subject": "administrative",
+          "region": "footer",
+          "span_bytes": [
+            644,
+            660
+          ],
+          "source_text": "9 September 2024"
+        }
+      ]
+    },
+    {
+      "id": "party_pair_base",
+      "case_id": "990004.txt",
+      "source_role": "candidate case",
+      "source_version": "fixture-v1",
+      "raw_text": "COURT OF APPEAL\nNeutral citation: 2024 ABCA 100\n\nBetween: Prairie Bank Ltd. (Applicant) and Cedar Logistics Inc. (Respondent)\n\nREASONS FOR JUDGMENT\nJudgment delivered on 15 May 2024 by Justice Ali.\nThe appeal concerns the same statutory test and the same 2023 transaction date.\n\nSigned at Edmonton, 15 May 2024.\nJustice Ali\n",
+      "expected": [
+        {
+          "id": "pair_base_caption",
+          "field": "parties",
+          "subject": "own_current",
+          "region": "caption",
+          "party_roles": [
+            "applicant",
+            "respondent"
+          ],
+          "span_bytes": [
+            58,
+            125
+          ],
+          "source_text": "Prairie Bank Ltd. (Applicant) and Cedar Logistics Inc. (Respondent)"
+        },
+        {
+          "id": "pair_base_court",
+          "field": "court",
+          "subject": "own_current",
+          "region": "header",
+          "span_bytes": [
+            0,
+            15
+          ],
+          "source_text": "COURT OF APPEAL"
+        },
+        {
+          "id": "pair_base_date",
+          "field": "signature_date",
+          "subject": "own_current",
+          "region": "signature",
+          "span_bytes": [
+            279,
+            311
+          ],
+          "source_text": "Signed at Edmonton, 15 May 2024."
+        },
+        {
+          "id": "party_pair_base_decision_date",
+          "field": "decision_date",
+          "subject": "own_current",
+          "region": "judgment",
+          "source_text": "Judgment delivered on 15 May 2024",
+          "span_bytes": [
+            148,
+            181
+          ]
+        },
+        {
+          "id": "party_pair_base_judge",
+          "field": "judges",
+          "subject": "own_current",
+          "region": "judgment",
+          "source_text": "by Justice Ali.",
+          "span_bytes": [
+            182,
+            197
+          ]
+        }
+      ],
+      "party_facts": [
+        {
+          "name": "Prairie Bank Ltd.",
+          "role": "applicant",
+          "visibility": "full",
+          "support_region": "caption"
+        },
+        {
+          "name": "Cedar Logistics Inc.",
+          "role": "respondent",
+          "visibility": "full",
+          "support_region": "caption"
+        }
+      ]
+    },
+    {
+      "id": "party_pair_variant",
+      "case_id": "990005.txt",
+      "source_role": "candidate case",
+      "source_version": "fixture-v1",
+      "raw_text": "COURT OF APPEAL\nNeutral citation: 2024 ABCA 100\n\nBetween: Prairie Bank Ltd. (Applicant) and Cobalt Freight Inc. (Respondent)\n\nREASONS FOR JUDGMENT\nJudgment delivered on 15 May 2024 by Justice Ali.\nThe appeal concerns the same statutory test and the same 2023 transaction date.\n\nSigned at Edmonton, 15 May 2024.\nJustice Ali\n",
+      "expected": [
+        {
+          "id": "pair_variant_caption",
+          "field": "parties",
+          "subject": "own_current",
+          "region": "caption",
+          "party_roles": [
+            "applicant",
+            "respondent"
+          ],
+          "span_bytes": [
+            58,
+            124
+          ],
+          "source_text": "Prairie Bank Ltd. (Applicant) and Cobalt Freight Inc. (Respondent)"
+        },
+        {
+          "id": "pair_variant_court",
+          "field": "court",
+          "subject": "own_current",
+          "region": "header",
+          "span_bytes": [
+            0,
+            15
+          ],
+          "source_text": "COURT OF APPEAL"
+        },
+        {
+          "id": "pair_variant_date",
+          "field": "signature_date",
+          "subject": "own_current",
+          "region": "signature",
+          "span_bytes": [
+            278,
+            310
+          ],
+          "source_text": "Signed at Edmonton, 15 May 2024."
+        },
+        {
+          "id": "party_pair_variant_decision_date",
+          "field": "decision_date",
+          "subject": "own_current",
+          "region": "judgment",
+          "source_text": "Judgment delivered on 15 May 2024",
+          "span_bytes": [
+            147,
+            180
+          ]
+        },
+        {
+          "id": "party_pair_variant_judge",
+          "field": "judges",
+          "subject": "own_current",
+          "region": "judgment",
+          "source_text": "by Justice Ali.",
+          "span_bytes": [
+            181,
+            196
+          ]
+        }
+      ],
+      "party_facts": [
+        {
+          "name": "Prairie Bank Ltd.",
+          "role": "applicant",
+          "visibility": "full",
+          "support_region": "caption"
+        },
+        {
+          "name": "Cobalt Freight Inc.",
+          "role": "respondent",
+          "visibility": "full",
+          "support_region": "caption"
+        }
+      ]
+    },
+    {
+      "id": "party_pair_suppressed",
+      "case_id": "990006.txt",
+      "source_role": "candidate case",
+      "source_version": "fixture-v1",
+      "raw_text": "COURT OF APPEAL\nNeutral citation: 2024 ABCA 102\n\nBetween: Prairie Bank Ltd. and C***** Logistics Inc. (Respondent)\n\nREASONS FOR JUDGMENT\nThe appeal concerns the same statutory test and the same 2023 transaction date.\n\nSigned at Edmonton, 17 May 2024.\nJustice Ali\n",
+      "expected": [
+        {
+          "id": "pair_suppressed_caption",
+          "field": "parties",
+          "subject": "own_current",
+          "region": "caption",
+          "party_roles": [
+            "ambiguous",
+            "respondent"
+          ],
+          "visibility": "partially_suppressed",
+          "span_bytes": [
+            58,
+            114
+          ],
+          "source_text": "Prairie Bank Ltd. and C***** Logistics Inc. (Respondent)"
+        }
+      ],
+      "party_facts": [
+        {
+          "name": "Prairie Bank Ltd.",
+          "role": "applicant",
+          "visibility": "full",
+          "support_region": "caption"
+        },
+        {
+          "name": "C***** Logistics Inc.",
+          "role": "respondent",
+          "visibility": "partially_suppressed",
+          "support_region": "caption"
+        }
+      ]
+    }
+  ],
+  "party_comparisons": [
+    {
+      "id": "same_p0_incremental_party_fact",
+      "left": "party_pair_base",
+      "right": "party_pair_variant",
+      "scenario": "equal court, explicit judgment date, judge and strong facts; different respondent is the only candidate distinction carried by caption party evidence",
+      "common_party_string": "Prairie Bank Ltd."
+    },
+    {
+      "id": "shared_common_party_unsafe",
+      "left": "party_pair_base",
+      "right": "party_pair_variant",
+      "scenario": "Prairie Bank Ltd. alone is shared and cannot safely discriminate"
+    },
+    {
+      "id": "partial_suppression_abstain",
+      "left": "party_pair_base",
+      "right": "party_pair_suppressed",
+      "scenario": "one party partly suppressed; abstain from exact identity match",
+      "common_party_string": "Prairie Bank Ltd."
+    },
+    {
+      "id": "multi_party_order_and_appeal",
+      "left": "bi_quote_admin_003",
+      "right": "party_pair_base",
+      "scenario": "multi-party ordering and appellate roles require role-aware comparison"
+    },
+    {
+      "id": "homonymous_org_ambiguity",
+      "left": "bi_quote_admin_003",
+      "right": "party_pair_base",
+      "scenario": "homonymous/common organization strings are ambiguous without context"
+    }
+  ]
+}
