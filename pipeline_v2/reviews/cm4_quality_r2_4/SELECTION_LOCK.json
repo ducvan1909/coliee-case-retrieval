@@ -1,0 +1,80 @@
+{
+  "config": {
+    "experimental_hit_cap": 20,
+    "demand_group_cap": 20,
+    "epsilon": 1e-12,
+    "threshold": 0.985,
+    "variants": [
+      "r24a",
+      "r24b",
+      "r24c"
+    ],
+    "normalization": "within_search_query_minmax",
+    "proximity": "1/(1+abs(z-t))",
+    "demand": "sum(first20groups proximity/cost)",
+    "concentration": "sum(((z+epsilon)/sum(z+epsilon))**2)",
+    "weight_ab": "D",
+    "weight_c": "D*(1-C)",
+    "sequential_quota": "floor(available_surplus*W/(1+W))",
+    "foresight_priority": "W/(1+added_hit_cost)",
+    "tradeoff": "saturated_seed_remove_worst_best_rank_group_add_best_nonB0_once"
+  },
+  "config_checksum": "90a7a2de37e2d963a63356a7f560edbc8f8e476426f2ae45d2291726fc53fc8f",
+  "input_and_code_checksums": {
+    "C:\\Users\\ducva\\.codex\\worktrees\\retrieval-quality\\coliee-case-retrieval\\pipeline_v2\\reviews\\cm4_quality_r2_4\\replay_adapter.py": "ed4196fe2a447d4917de54fce00f293e16d555045e4d231a223ee27c3f998730",
+    "C:\\Users\\ducva\\.codex\\worktrees\\retrieval-quality\\coliee-case-retrieval\\pipeline_v2\\reviews\\cm4_quality_r2_4\\budget_policy.py": "10969b7e9bd4923fad8637d9099d335c7ce5c963b183b72c9703597e59255552",
+    "C:\\Users\\ducva\\.codex\\worktrees\\retrieval-quality\\coliee-case-retrieval\\pipeline_v2\\reviews\\cm4_quality_r2_3\\expansion_policy.py": "0affe2d414b13b5e8df745492c75b69befe2c1c5037d8b2436bf07f40389459c",
+    "C:\\Users\\ducva\\.codex\\worktrees\\retrieval-quality\\coliee-case-retrieval\\pipeline_v2\\reviews\\cm4_quality_r2_3\\replay_adapter.py": "cf3be41849c7f62b0afba17e7c20b6ffe0c0586426362b094c1012a9e0455c17",
+    "C:\\Users\\ducva\\.codex\\worktrees\\retrieval-quality\\coliee-case-retrieval\\pipeline_v2\\experiments\\context_manager_v2\\shortlist_policy.py": "767060f1b18104a46dcbe073df41bc91a500f6b5d1af711e3abd635bdbf1f209",
+    "E:\\Git\\coliee-case-retrieval\\pipeline_v2\\reviews\\cm4_adaptive_shortlist_offline_20261216\\RESULTS\\raw_verified_dataset.json": "4f29f6864904eff21d04d39e880514bb7698e85a1a2515e33f3e5d81fdaad197"
+  },
+  "comparator_lock": {
+    "config": {
+      "seed": "b4a_p1",
+      "variants": [
+        "add_one",
+        "fill_slots"
+      ],
+      "hit_cap": 10,
+      "candidate_pool_cap": 50,
+      "start_rank": 11,
+      "exclude": "all_b0_candidate_cases"
+    },
+    "config_checksum": "25f6cd693d27b682f8c9c3b4036c6bb0fca28b3bd6faa26af69b7772e0abe138",
+    "input_and_code_checksums": {
+      "E:\\Git\\coliee-case-retrieval\\pipeline_v2\\reviews\\cm4_adaptive_shortlist_offline_20261216\\RESULTS\\raw_verified_dataset.json": "4f29f6864904eff21d04d39e880514bb7698e85a1a2515e33f3e5d81fdaad197",
+      "C:\\Users\\ducva\\.codex\\worktrees\\retrieval-quality\\coliee-case-retrieval\\pipeline_v2\\reviews\\cm4_quality_r2_3\\replay_adapter.py": "cf3be41849c7f62b0afba17e7c20b6ffe0c0586426362b094c1012a9e0455c17",
+      "C:\\Users\\ducva\\.codex\\worktrees\\retrieval-quality\\coliee-case-retrieval\\pipeline_v2\\reviews\\cm4_quality_r2_3\\expansion_policy.py": "0affe2d414b13b5e8df745492c75b69befe2c1c5037d8b2436bf07f40389459c",
+      "C:\\Users\\ducva\\.codex\\worktrees\\retrieval-quality\\coliee-case-retrieval\\pipeline_v2\\experiments\\context_manager_v2\\shortlist_policy.py": "767060f1b18104a46dcbe073df41bc91a500f6b5d1af711e3abd635bdbf1f209",
+      "E:\\Git\\coliee-case-retrieval\\pipeline_v2\\reviews\\cm4_passage_evidence_audit_20261216\\RESULTS\\frozen_selections.json": "f88535bd788c6c5e5cc6efc055aadd28b1df85bc0dbb735039ddd1b7e983a309"
+    },
+    "selection_checksum": "a31159f7cb5e9266b42547942b0124e25cb6851433dc27aae9d5a7a193643d8d",
+    "search_queries": 86,
+    "statuses": {
+      "EVALUATED": 86,
+      "UNKNOWN": 0,
+      "MISMATCH": 0
+    },
+    "wall_s": 18.633200700001908,
+    "cpu_s": 18.578125,
+    "new_requests": 0,
+    "new_tokens": 0,
+    "new_cost": 0,
+    "limitation": "Reconstructed host binding; new hits do not grant read authority or prove bytes seen"
+  },
+  "comparator_selection_checksum": "a31159f7cb5e9266b42547942b0124e25cb6851433dc27aae9d5a7a193643d8d",
+  "selection_checksum": "8065173a7fddf5e4b1eb22f41ae2cc4b56f3b47b2a748aa568b72b014a8a5181",
+  "search_queries": 86,
+  "budget_unknown_search_queries": 0,
+  "comparator_mismatches": 0,
+  "wall_s": 106.21672060000128,
+  "cpu_s": 105.625,
+  "new_requests": 0,
+  "new_tokens": 0,
+  "new_cost": 0,
+  "limitations": [
+    "Fixed historical search query replay; future generation may depend on prior decisions",
+    "Foresight requires all scores; runtime currently interleaves retrieval and Review",
+    "New passage permission, fitted bytes, verdict and cost remain UNKNOWN"
+  ]
+}
