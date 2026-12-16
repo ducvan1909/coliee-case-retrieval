@@ -1,0 +1,2396 @@
+{
+  "profile_version": "cm4-host-case-identity-profile-v1",
+  "extractor_version": "cm4-case-identity-extractor-v1",
+  "extractor_source_sha256": "67716af5260140ab17b4782c000fe115b902e0fb60c1a7159fa1797540da4b24",
+  "sources": [
+    {
+      "case_id": "910001.txt",
+      "source_role": "query case",
+      "label": "en-labelled",
+      "source_bytes": 255,
+      "source_hash": "2bced6f30adb9f6eb9313c788e8d3b71149b59f60b23ccdd60a5ae2b498af2a3",
+      "source_version": "development-fixture-v1",
+      "fresh_including_index": {
+        "cpu_ms": 78.125,
+        "wall_ms": 71.6069999980391,
+        "retained_python_bytes": 58088,
+        "peak_python_bytes": 192366
+      },
+      "index_build": {
+        "cpu_ms": 0.0,
+        "wall_ms": 6.238800000573974,
+        "retained_python_bytes": 4872,
+        "peak_python_bytes": 13584
+      },
+      "reused_index_profile": {
+        "cpu_ms": 0.0,
+        "wall_ms": 1.8657999971765094,
+        "retained_python_bytes": 6037,
+        "peak_python_bytes": 11180
+      },
+      "validation": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.5206999994697981,
+        "retained_python_bytes": 192,
+        "peak_python_bytes": 2298
+      },
+      "index_json_bytes": 4532,
+      "profile_json_bytes": 3268,
+      "profile_sha256": "b917e94d1becc35bb37b1f641b978ff460fb538ade3f70742459e31c62711af5",
+      "fields": [
+        {
+          "name": "case_name",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "River v. Canada",
+              "raw_text": "River v. Canada",
+              "span_bytes": [
+                26,
+                41
+              ],
+              "method": "self_header_label:case_name",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-ce886d8c25ca5fb79245d85d3cfda6cef44658f7e247e56a6407b709202bab2c"
+            }
+          ]
+        },
+        {
+          "name": "decision_date",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2020-05-04",
+              "raw_text": "May 4, 2020",
+              "span_bytes": [
+                58,
+                69
+              ],
+              "method": "self_header_label:decision_date",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-dd0cb47d27a400d573f13793fbad828d451413871f8dfa6380a26c4dfebafc8f"
+            }
+          ]
+        },
+        {
+          "name": "decision_year",
+          "status": "inferred",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2020",
+              "raw_text": "May 4, 2020",
+              "span_bytes": [
+                58,
+                69
+              ],
+              "method": "year_from_date",
+              "status": "inferred",
+              "reason": "Year derived from date observation; inherits date uncertainty",
+              "ref": "host-profile-4657e86712559140f4a404ecb707f56efff8f79efc80ea26826b6a96664ffb0d"
+            }
+          ]
+        },
+        {
+          "name": "court",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Federal Court",
+              "raw_text": "Federal Court",
+              "span_bytes": [
+                0,
+                13
+              ],
+              "method": "standalone_court_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-1ddbd16ad4ae86ee63536603c7d0de95c56ac737ebe3f3653099690ccc1a7222"
+            }
+          ]
+        },
+        {
+          "name": "judges",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Martin J.; Lee J.",
+              "raw_text": "Martin J.; Lee J.",
+              "span_bytes": [
+                79,
+                96
+              ],
+              "method": "self_header_label:judges",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-254cc7f3c5cd385db413c37382a36a12520f306b2df9e490e8aeda2bf7c21052"
+            }
+          ]
+        },
+        {
+          "name": "neutral_citation",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2020 FC 123",
+              "raw_text": "2020 FC 123",
+              "span_bytes": [
+                116,
+                127
+              ],
+              "method": "self_header_label:neutral_citation",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-c2f91b24a372ab237c0efb127de669d21bb9be216a8873f48274b8463f890e85"
+            }
+          ]
+        },
+        {
+          "name": "reporter_citations",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "[2020] 2 F.C.R. 99",
+              "raw_text": "[2020] 2 F.C.R. 99",
+              "span_bytes": [
+                148,
+                166
+              ],
+              "method": "self_header_label:reporter_citations",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-bf668bbec52d49091f66ddda524018a6635e763f91dfc1e866e70d798a2ec60c"
+            }
+          ]
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "kind": "fixture"
+      }
+    },
+    {
+      "case_id": "910002.txt",
+      "source_role": "candidate case",
+      "label": "fr-labelled",
+      "source_bytes": 200,
+      "source_hash": "d9bf755efa94a0e9ebe2a291fdd967cda571eac74667f62e4f974757381f85c5",
+      "source_version": "development-fixture-v1",
+      "fresh_including_index": {
+        "cpu_ms": 15.625,
+        "wall_ms": 5.324600002495572,
+        "retained_python_bytes": 5547,
+        "peak_python_bytes": 12761
+      },
+      "index_build": {
+        "cpu_ms": 0.0,
+        "wall_ms": 4.696400006650947,
+        "retained_python_bytes": 3765,
+        "peak_python_bytes": 12160
+      },
+      "reused_index_profile": {
+        "cpu_ms": 0.0,
+        "wall_ms": 2.5483999997959472,
+        "retained_python_bytes": 4047,
+        "peak_python_bytes": 8812
+      },
+      "validation": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.9406000026501715,
+        "retained_python_bytes": 192,
+        "peak_python_bytes": 2297
+      },
+      "index_json_bytes": 3466,
+      "profile_json_bytes": 2997,
+      "profile_sha256": "c246c040668eaf7dfb69d9a6e6996f2a833523198e50a343c9223cf681eebd84",
+      "fields": [
+        {
+          "name": "case_name",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Rivière c. Canada",
+              "raw_text": "Rivière c. Canada",
+              "span_bytes": [
+                28,
+                46
+              ],
+              "method": "self_header_label:case_name",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-dcf9e17f91ed3e3942a29bb11fd539a3bf3ac800712b14bfed6f7e31c13987df"
+            }
+          ]
+        },
+        {
+          "name": "decision_date",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2020-05-04",
+              "raw_text": "4 mai 2020",
+              "span_bytes": [
+                66,
+                76
+              ],
+              "method": "self_header_label:decision_date",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-2eb1d6b4b332b9decdd4932fcc4df51e06ff6de2700937dd6d6b53583afc6d98"
+            }
+          ]
+        },
+        {
+          "name": "decision_year",
+          "status": "inferred",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2020",
+              "raw_text": "4 mai 2020",
+              "span_bytes": [
+                66,
+                76
+              ],
+              "method": "year_from_date",
+              "status": "inferred",
+              "reason": "Year derived from date observation; inherits date uncertainty",
+              "ref": "host-profile-32fffc90f4e2a9c9477d7a8c5fbc961694f5c776b4a912d264f5fbdcaba66400"
+            }
+          ]
+        },
+        {
+          "name": "court",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Cour fédérale",
+              "raw_text": "Cour fédérale",
+              "span_bytes": [
+                0,
+                15
+              ],
+              "method": "standalone_court_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-678caa697b1b23d0d3439bfe50ea622b9f8b6cd69273fb704676efb54c737184"
+            }
+          ]
+        },
+        {
+          "name": "judges",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Martin et Leclerc",
+              "raw_text": "Martin et Leclerc",
+              "span_bytes": [
+                85,
+                102
+              ],
+              "method": "self_header_label:judges",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-d382cc9c34373685855865e018c55c86dafe0e51051e2ecfd537664410f7e06d"
+            }
+          ]
+        },
+        {
+          "name": "neutral_citation",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2020 CF 123",
+              "raw_text": "2020 CF 123",
+              "span_bytes": [
+                124,
+                135
+              ],
+              "method": "self_header_label:neutral_citation",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-47582d807cbe2e93c16a0c53c22d0658c8b50bef6446862a5ca4318b4832aa6a"
+            }
+          ]
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "kind": "fixture"
+      }
+    },
+    {
+      "case_id": "910003.txt",
+      "source_role": "query case",
+      "label": "bilingual",
+      "source_bytes": 174,
+      "source_hash": "154bbaa04d77caa0675e3b1f21106c74f13ef5ac8590d7a00dd90ded1816f074",
+      "source_version": "development-fixture-v1",
+      "fresh_including_index": {
+        "cpu_ms": 15.625,
+        "wall_ms": 4.764199999044649,
+        "retained_python_bytes": 5999,
+        "peak_python_bytes": 12994
+      },
+      "index_build": {
+        "cpu_ms": 0.0,
+        "wall_ms": 2.5205999991158023,
+        "retained_python_bytes": 3547,
+        "peak_python_bytes": 11260
+      },
+      "reused_index_profile": {
+        "cpu_ms": 0.0,
+        "wall_ms": 2.1991999965393916,
+        "retained_python_bytes": 4715,
+        "peak_python_bytes": 9526
+      },
+      "validation": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.8089999973890372,
+        "retained_python_bytes": 192,
+        "peak_python_bytes": 2298
+      },
+      "index_json_bytes": 3113,
+      "profile_json_bytes": 3519,
+      "profile_sha256": "613ee2b7c4e580361a50d10ea0f12efba061044b7c033e540e2ea22bc30e54a9",
+      "fields": [
+        {
+          "name": "case_name",
+          "status": "conflicting",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "River v. Canada",
+              "raw_text": "River v. Canada",
+              "span_bytes": [
+                101,
+                116
+              ],
+              "method": "self_header_label:case_name",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-0ae5af2ed99307148ac01b73d4e7406cfa8ea3a86a60d84fdf976716b2922b61"
+            },
+            {
+              "value": "Rivière c. Canada",
+              "raw_text": "Rivière c. Canada",
+              "span_bytes": [
+                129,
+                147
+              ],
+              "method": "self_header_label:case_name",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-e839c345846a3f879baedef3bd783bd41ceb331d64a4dce5d3477bd7c648d93e"
+            }
+          ]
+        },
+        {
+          "name": "decision_date",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2020-05-04",
+              "raw_text": "May 4, 2020",
+              "span_bytes": [
+                47,
+                58
+              ],
+              "method": "self_header_label:decision_date",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-a956729459ae2ab34642286a9995da942312bb458b89f1e04dcc61d0ac21926d"
+            },
+            {
+              "value": "2020-05-04",
+              "raw_text": "4 mai 2020",
+              "span_bytes": [
+                78,
+                88
+              ],
+              "method": "self_header_label:decision_date",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-5fcbce1f09a9cc236fb76fed1c4ab374105f95b3bd330333075fa0cec3759a90"
+            }
+          ]
+        },
+        {
+          "name": "decision_year",
+          "status": "inferred",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2020",
+              "raw_text": "May 4, 2020",
+              "span_bytes": [
+                47,
+                58
+              ],
+              "method": "year_from_date",
+              "status": "inferred",
+              "reason": "Year derived from date observation; inherits date uncertainty",
+              "ref": "host-profile-fe5e54f3c0e92e5d3a251290325d48559b95224e4bd3a68847709f6f550bf515"
+            },
+            {
+              "value": "2020",
+              "raw_text": "4 mai 2020",
+              "span_bytes": [
+                78,
+                88
+              ],
+              "method": "year_from_date",
+              "status": "inferred",
+              "reason": "Year derived from date observation; inherits date uncertainty",
+              "ref": "host-profile-a57f6d727033df605401db7ff598bd9dd0f116d74819a3720de7b6837894500e"
+            }
+          ]
+        },
+        {
+          "name": "court",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Federal Court",
+              "raw_text": "Federal Court",
+              "span_bytes": [
+                0,
+                13
+              ],
+              "method": "standalone_court_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-167677d798daffa20e8eb9829c9b6e81f84f0856838873f32bc762d280323e6e"
+            },
+            {
+              "value": "Cour fédérale",
+              "raw_text": "Cour fédérale",
+              "span_bytes": [
+                15,
+                30
+              ],
+              "method": "standalone_court_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-4e9e0ea7a65f837f4eea6fa29f4469053e223b5ad64f3dbfa6f4ea83c320994d"
+            }
+          ]
+        },
+        {
+          "name": "judges",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "kind": "fixture"
+      }
+    },
+    {
+      "case_id": "910004.txt",
+      "source_role": "candidate case",
+      "label": "conflicting-dates",
+      "source_bytes": 151,
+      "source_hash": "87fb07c4c44cb788e12c6185be3735679a407edb833f69dc9a87107af8635642",
+      "source_version": "development-fixture-v1",
+      "fresh_including_index": {
+        "cpu_ms": 15.625,
+        "wall_ms": 6.791799998609349,
+        "retained_python_bytes": 5509,
+        "peak_python_bytes": 12249
+      },
+      "index_build": {
+        "cpu_ms": 0.0,
+        "wall_ms": 3.9525999964098446,
+        "retained_python_bytes": 3355,
+        "peak_python_bytes": 10632
+      },
+      "reused_index_profile": {
+        "cpu_ms": 0.0,
+        "wall_ms": 2.483899996150285,
+        "retained_python_bytes": 4338,
+        "peak_python_bytes": 8910
+      },
+      "validation": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.6686999986413866,
+        "retained_python_bytes": 192,
+        "peak_python_bytes": 2298
+      },
+      "index_json_bytes": 3113,
+      "profile_json_bytes": 3217,
+      "profile_sha256": "14880900d018df0038f14ae115201a0137e0f4e6c8b27a299e33cc772af47830",
+      "fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "conflicting",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2020-05-04",
+              "raw_text": "May 4, 2020",
+              "span_bytes": [
+                30,
+                41
+              ],
+              "method": "self_header_label:decision_date",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-d23c7b974f94af42024f939353243c949d9a732a4a4da821dff8f60fa6744172"
+            },
+            {
+              "value": "2020-05-05",
+              "raw_text": "May 5, 2020",
+              "span_bytes": [
+                58,
+                69
+              ],
+              "method": "self_header_label:decision_date",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-ceec42d12d77e796da0199e38f02553cf0ae9984e657f17bcc59269de0dd99e5"
+            }
+          ]
+        },
+        {
+          "name": "decision_year",
+          "status": "inferred",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2020",
+              "raw_text": "May 4, 2020",
+              "span_bytes": [
+                30,
+                41
+              ],
+              "method": "year_from_date",
+              "status": "inferred",
+              "reason": "Year derived from date observation; inherits date uncertainty",
+              "ref": "host-profile-11357fb3674703cdd043c9609f93835f1f7d43fd716a6fae6e077cdf733ffde1"
+            },
+            {
+              "value": "2020",
+              "raw_text": "May 5, 2020",
+              "span_bytes": [
+                58,
+                69
+              ],
+              "method": "year_from_date",
+              "status": "inferred",
+              "reason": "Year derived from date observation; inherits date uncertainty",
+              "ref": "host-profile-35418b8b13d1c1ca269d32b0dd7609df20cfa811af24d52942e18538ff9d5eaf"
+            }
+          ]
+        },
+        {
+          "name": "court",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Federal Court",
+              "raw_text": "Federal Court",
+              "span_bytes": [
+                0,
+                13
+              ],
+              "method": "standalone_court_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-5f1b79f23f222c51630f367200fb8a2ada25a0bb0756a2798b7b1aa27c82a587"
+            }
+          ]
+        },
+        {
+          "name": "judges",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Martin J.",
+              "raw_text": "Martin J.",
+              "span_bytes": [
+                79,
+                88
+              ],
+              "method": "self_header_label:judges",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-a343d5b90ef4d48f7708338875f2da4f93fe85457d2a878cd85eb8407260d497"
+            },
+            {
+              "value": "Lee J.",
+              "raw_text": "Lee J.",
+              "span_bytes": [
+                98,
+                104
+              ],
+              "method": "self_header_label:judges",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-34b39884fc083f28871980c43399e4ced05dae5089ec1c360d646f7de81605f7"
+            }
+          ]
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "kind": "fixture"
+      }
+    },
+    {
+      "case_id": "910005.txt",
+      "source_role": "query case",
+      "label": "field-suppression",
+      "source_bytes": 138,
+      "source_hash": "e3a4942f515465c76598265b5e0d812312123fc9727856738ee91b6183cc9938",
+      "source_version": "development-fixture-v1",
+      "fresh_including_index": {
+        "cpu_ms": 0.0,
+        "wall_ms": 3.966500000387896,
+        "retained_python_bytes": 4070,
+        "peak_python_bytes": 11124
+      },
+      "index_build": {
+        "cpu_ms": 15.625,
+        "wall_ms": 2.5313000005553477,
+        "retained_python_bytes": 3555,
+        "peak_python_bytes": 10578
+      },
+      "reused_index_profile": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.9050000007846393,
+        "retained_python_bytes": 2827,
+        "peak_python_bytes": 6671
+      },
+      "validation": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.25150000146823004,
+        "retained_python_bytes": 192,
+        "peak_python_bytes": 1980
+      },
+      "index_json_bytes": 3805,
+      "profile_json_bytes": 2213,
+      "profile_sha256": "8398f642b45058de36c4f7ac6466bc4c436ad7f539c86a16bfd944a4a6499690",
+      "fields": [
+        {
+          "name": "case_name",
+          "status": "suppressed",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "<FRAGMENT_SUPPRESSED>",
+              "raw_text": "<FRAGMENT_SUPPRESSED>",
+              "span_bytes": [
+                26,
+                47
+              ],
+              "method": "self_header_label:case_name",
+              "status": "suppressed",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-7e49803ad9d8e68433f539effc603354a86c7f019245025255cc1346610430fc"
+            }
+          ]
+        },
+        {
+          "name": "decision_date",
+          "status": "suppressed",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "<DATE_SUPPRESSED>",
+              "raw_text": "<DATE_SUPPRESSED>",
+              "span_bytes": [
+                64,
+                81
+              ],
+              "method": "self_header_label:decision_date",
+              "status": "suppressed",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-8e90f043dd4c13a69ab7d29f1bcae6fb774e9cd9d3afbfd14dd311bc274d84fd"
+            }
+          ]
+        },
+        {
+          "name": "decision_year",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "court",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Federal Court",
+              "raw_text": "Federal Court",
+              "span_bytes": [
+                0,
+                13
+              ],
+              "method": "standalone_court_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-996e2c903301ac7775920c291b4f05a35f7b9b0582851effa34d0caaf6342f3b"
+            }
+          ]
+        },
+        {
+          "name": "judges",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "kind": "fixture"
+      }
+    },
+    {
+      "case_id": "910006.txt",
+      "source_role": "candidate case",
+      "label": "hearing-administrative-only",
+      "source_bytes": 149,
+      "source_hash": "91adad7c0d94bb33e35bbc5509e565381dc4fd3dd83e5b7adb57340f8f04c3a1",
+      "source_version": "development-fixture-v1",
+      "fresh_including_index": {
+        "cpu_ms": 0.0,
+        "wall_ms": 6.54759999451926,
+        "retained_python_bytes": 4328,
+        "peak_python_bytes": 10545
+      },
+      "index_build": {
+        "cpu_ms": 0.0,
+        "wall_ms": 3.197600002749823,
+        "retained_python_bytes": 3276,
+        "peak_python_bytes": 10281
+      },
+      "reused_index_profile": {
+        "cpu_ms": 0.0,
+        "wall_ms": 1.013499997498002,
+        "retained_python_bytes": 2059,
+        "peak_python_bytes": 5269
+      },
+      "validation": {
+        "cpu_ms": 15.625,
+        "wall_ms": 0.24190000112866983,
+        "retained_python_bytes": 192,
+        "peak_python_bytes": 1370
+      },
+      "index_json_bytes": 3107,
+      "profile_json_bytes": 1655,
+      "profile_sha256": "2bea55cbaa5289697ac9f5bee3e0b922d380ae57a5cb9305487021aad7eb92fd",
+      "fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_year",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "court",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Federal Court",
+              "raw_text": "Federal Court",
+              "span_bytes": [
+                0,
+                13
+              ],
+              "method": "standalone_court_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-cd15f0e2efe81a2845e0bea11c149b5219e71410587d01c620a1727d92569a7e"
+            }
+          ]
+        },
+        {
+          "name": "judges",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "kind": "fixture"
+      }
+    },
+    {
+      "case_id": "910007.txt",
+      "source_role": "query case",
+      "label": "quoted-header-trap",
+      "source_bytes": 236,
+      "source_hash": "1d07d1dffb1e3d8e13cd3207dcfac7a666db8af58badc7aa0c24a695f5e14e3e",
+      "source_version": "development-fixture-v1",
+      "fresh_including_index": {
+        "cpu_ms": 0.0,
+        "wall_ms": 7.036399998469278,
+        "retained_python_bytes": 5133,
+        "peak_python_bytes": 16071
+      },
+      "index_build": {
+        "cpu_ms": 0.0,
+        "wall_ms": 5.247399996733293,
+        "retained_python_bytes": 5226,
+        "peak_python_bytes": 14599
+      },
+      "reused_index_profile": {
+        "cpu_ms": 0.0,
+        "wall_ms": 1.4636999985668808,
+        "retained_python_bytes": 2523,
+        "peak_python_bytes": 6525
+      },
+      "validation": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.26500000240048394,
+        "retained_python_bytes": 192,
+        "peak_python_bytes": 1362
+      },
+      "index_json_bytes": 5611,
+      "profile_json_bytes": 1651,
+      "profile_sha256": "cae397300919bde6930f36ef1fe94b5bb716bc9562d0ff14a61617cff28a50dd",
+      "fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_year",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "court",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Federal Court",
+              "raw_text": "Federal Court",
+              "span_bytes": [
+                0,
+                13
+              ],
+              "method": "standalone_court_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-c905a4cee7ae2742111d61358b37eca115ed4fe66253f18fbc53377b8a7bf880"
+            }
+          ]
+        },
+        {
+          "name": "judges",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "kind": "fixture"
+      }
+    },
+    {
+      "case_id": "910008.txt",
+      "source_role": "candidate case",
+      "label": "empty",
+      "source_bytes": 0,
+      "source_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_version": "development-fixture-v1",
+      "fresh_including_index": {
+        "cpu_ms": 15.625,
+        "wall_ms": 1.1185999974259175,
+        "retained_python_bytes": 2082,
+        "peak_python_bytes": 4601
+      },
+      "index_build": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.5356000037863851,
+        "retained_python_bytes": 1287,
+        "peak_python_bytes": 3065
+      },
+      "reused_index_profile": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.54190000082599,
+        "retained_python_bytes": 1719,
+        "peak_python_bytes": 3941
+      },
+      "validation": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.1756999990902841,
+        "retained_python_bytes": 192,
+        "peak_python_bytes": 1254
+      },
+      "index_json_bytes": 556,
+      "profile_json_bytes": 1397,
+      "profile_sha256": "4525868261aa93aa9536bb13b0520d118a2a37e1b63bfb55528e00bb06abbb1e",
+      "fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_year",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "court",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "judges",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "kind": "fixture"
+      }
+    },
+    {
+      "case_id": "910009.txt",
+      "source_role": "query case",
+      "label": "appealed-source-header",
+      "source_bytes": 126,
+      "source_hash": "f147973d29fcb22ad7efbb4a18ef69287fd5ea8b5dc09b44067487a9c5ebf5a6",
+      "source_version": "development-fixture-v1",
+      "fresh_including_index": {
+        "cpu_ms": 0.0,
+        "wall_ms": 3.9233999996213242,
+        "retained_python_bytes": 3166,
+        "peak_python_bytes": 10102
+      },
+      "index_build": {
+        "cpu_ms": 0.0,
+        "wall_ms": 2.9969000024721026,
+        "retained_python_bytes": 2891,
+        "peak_python_bytes": 9760
+      },
+      "reused_index_profile": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.913399999262765,
+        "retained_python_bytes": 2003,
+        "peak_python_bytes": 5058
+      },
+      "validation": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.23189999774331227,
+        "retained_python_bytes": 192,
+        "peak_python_bytes": 1362
+      },
+      "index_json_bytes": 3107,
+      "profile_json_bytes": 1651,
+      "profile_sha256": "282bcee2f89d470af03499f8ce41af855d45b46f62dd89c7a424e21882940785",
+      "fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_year",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "court",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Federal Court",
+              "raw_text": "Federal Court",
+              "span_bytes": [
+                0,
+                13
+              ],
+              "method": "standalone_court_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-fcc19971d2f8c7991b39f1e86cf28da3b5a44f3facf882f06e6dfadc35750711"
+            }
+          ]
+        },
+        {
+          "name": "judges",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "kind": "fixture"
+      }
+    },
+    {
+      "case_id": "910010.txt",
+      "source_role": "candidate case",
+      "label": "unlabelled-date-punctuation",
+      "source_bytes": 57,
+      "source_hash": "a56554f94071562ce8ef7ef93ecdd550ed12230f897199b9ce0cbfa75f15a84c",
+      "source_version": "development-fixture-v1",
+      "fresh_including_index": {
+        "cpu_ms": 15.625,
+        "wall_ms": 4.240900001605041,
+        "retained_python_bytes": 3386,
+        "peak_python_bytes": 9802
+      },
+      "index_build": {
+        "cpu_ms": 0.0,
+        "wall_ms": 2.6090000028489158,
+        "retained_python_bytes": 3359,
+        "peak_python_bytes": 9516
+      },
+      "reused_index_profile": {
+        "cpu_ms": 0.0,
+        "wall_ms": 1.232099995831959,
+        "retained_python_bytes": 2693,
+        "peak_python_bytes": 6804
+      },
+      "validation": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.4858999964199029,
+        "retained_python_bytes": 192,
+        "peak_python_bytes": 2390
+      },
+      "index_json_bytes": 3459,
+      "profile_json_bytes": 2241,
+      "profile_sha256": "2a05f257752c32fa026e565ff510383212b7c3b07ed565012a1dbd4f004f43ac",
+      "fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "inferred",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2010-11-10",
+              "raw_text": "November 10, 2010.",
+              "span_bytes": [
+                15,
+                33
+              ],
+              "method": "unlabelled_self_header_date",
+              "status": "inferred",
+              "reason": "Standalone date with self-header cues; decision versus hearing date unresolved",
+              "ref": "host-profile-4c818f405135de2817c77b985056b8c7966e24876b104718064cc088b00aa494"
+            }
+          ]
+        },
+        {
+          "name": "decision_year",
+          "status": "inferred",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2010",
+              "raw_text": "November 10, 2010.",
+              "span_bytes": [
+                15,
+                33
+              ],
+              "method": "year_from_date",
+              "status": "inferred",
+              "reason": "Year derived from date observation; inherits date uncertainty",
+              "ref": "host-profile-1004eb58c78bbbfae0c3e66bbea9afe02fe62ffd0666680be01e5e59ccc15151"
+            }
+          ]
+        },
+        {
+          "name": "court",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Federal Court",
+              "raw_text": "Federal Court",
+              "span_bytes": [
+                0,
+                13
+              ],
+              "method": "standalone_court_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-638d75c6ac2c50c4e0c8555f0bca89f033d133472461291ddf86e21084bee41b"
+            }
+          ]
+        },
+        {
+          "name": "judges",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "kind": "fixture"
+      }
+    },
+    {
+      "case_id": "910011.txt",
+      "source_role": "query case",
+      "label": "statute-style-trap",
+      "source_bytes": 87,
+      "source_hash": "2318c4e77f7eb88843cf04fc52d1e04e86f93f71f60e9fb9dcc8d08ec2fad4c7",
+      "source_version": "development-fixture-v1",
+      "fresh_including_index": {
+        "cpu_ms": 15.625,
+        "wall_ms": 9.105500001169275,
+        "retained_python_bytes": 13950,
+        "peak_python_bytes": 142336
+      },
+      "index_build": {
+        "cpu_ms": 0.0,
+        "wall_ms": 3.1237000002874993,
+        "retained_python_bytes": 3445,
+        "peak_python_bytes": 9811
+      },
+      "reused_index_profile": {
+        "cpu_ms": 0.0,
+        "wall_ms": 1.0823999982676469,
+        "retained_python_bytes": 1971,
+        "peak_python_bytes": 4992
+      },
+      "validation": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.24850000045262277,
+        "retained_python_bytes": 192,
+        "peak_python_bytes": 1362
+      },
+      "index_json_bytes": 3450,
+      "profile_json_bytes": 1651,
+      "profile_sha256": "88aa0d31303a67c869d12ef2b6389949bd8ee9063315edfe6ffb3c422b178eb5",
+      "fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_year",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "court",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Federal Court",
+              "raw_text": "Federal Court",
+              "span_bytes": [
+                0,
+                13
+              ],
+              "method": "standalone_court_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-607d42a3e41c4654700b9cf47902d2c4ad6f099b296451655babdc1a9659cb1e"
+            }
+          ]
+        },
+        {
+          "name": "judges",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "kind": "fixture"
+      }
+    },
+    {
+      "case_id": "024310.txt",
+      "source_role": "query case",
+      "label": "known-historical",
+      "source_bytes": 1854,
+      "source_hash": "3b86d1f7b2da73d9e7156fbdbeed3805b19b66df1007289a4b362cc9b5d3faed",
+      "source_version": "historical-content-v1:3b86d1f7b2da73d9e7156fbdbeed3805b19b66df1007289a4b362cc9b5d3faed",
+      "fresh_including_index": {
+        "cpu_ms": 31.25,
+        "wall_ms": 40.979700002935715,
+        "retained_python_bytes": 4591,
+        "peak_python_bytes": 100678
+      },
+      "index_build": {
+        "cpu_ms": 46.875,
+        "wall_ms": 36.4421999984188,
+        "retained_python_bytes": 15229,
+        "peak_python_bytes": 99491
+      },
+      "reused_index_profile": {
+        "cpu_ms": 0.0,
+        "wall_ms": 1.1039000019081868,
+        "retained_python_bytes": 1671,
+        "peak_python_bytes": 6469
+      },
+      "validation": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.1666999960434623,
+        "retained_python_bytes": 192,
+        "peak_python_bytes": 1935
+      },
+      "index_json_bytes": 19451,
+      "profile_json_bytes": 1457,
+      "profile_sha256": "93decc2488ae3908933a10fef5d96fed93b011710b07749b07325e4998e538b8",
+      "fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_year",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "court",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "judges",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "source_path": "E:\\Git\\coliee-case-retrieval\\data\\task1_train_files_2026\\cases\\024310.txt",
+        "manifest_path": "C:\\Users\\ducva\\.codex\\worktrees\\compact-survey\\coliee-case-retrieval\\cache\\cm4-runs\\compact-survey-e1-2cases-v2-20261214\\cases\\0001-024310\\work\\native\\session\\manifests\\025c4547b4a32d071791cc3344899dc8c4de95fd29a8a7a240d2c37f9ee594c3.json",
+        "manifest_sha256": "7a2656a83153e320d98a2915c6caad33f64ff854ef709c5393c3b96f11ce1292",
+        "request_id": "025c4547b4a32d071791cc3344899dc8c4de95fd29a8a7a240d2c37f9ee594c3"
+      }
+    },
+    {
+      "case_id": "053591.txt",
+      "source_role": "query case",
+      "label": "known-historical",
+      "source_bytes": 13312,
+      "source_hash": "3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989",
+      "source_version": "historical-content-v1:3bef0cb1fb1c9d34fe4f393f96912cec8532b71f5c93e12c2b29e9ba7c4cb989",
+      "fresh_including_index": {
+        "cpu_ms": 296.875,
+        "wall_ms": 298.83110000082524,
+        "retained_python_bytes": 15112,
+        "peak_python_bytes": 721191
+      },
+      "index_build": {
+        "cpu_ms": 296.875,
+        "wall_ms": 289.863999998488,
+        "retained_python_bytes": 71049,
+        "peak_python_bytes": 712956
+      },
+      "reused_index_profile": {
+        "cpu_ms": 0.0,
+        "wall_ms": 3.6665000006905757,
+        "retained_python_bytes": 2975,
+        "peak_python_bytes": 45774
+      },
+      "validation": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.46270000166259706,
+        "retained_python_bytes": 192,
+        "peak_python_bytes": 26762
+      },
+      "index_json_bytes": 96695,
+      "profile_json_bytes": 2560,
+      "profile_sha256": "0bea4744e9c023abc7af4cd77fc5977981bc7b7bac76d2c1c405c4a6c1770eb5",
+      "fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "inferred",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2010-11-10",
+              "raw_text": "November 10, 2010.",
+              "span_bytes": [
+                53,
+                71
+              ],
+              "method": "unlabelled_self_header_date",
+              "status": "inferred",
+              "reason": "Standalone date with self-header cues; decision versus hearing date unresolved",
+              "ref": "host-profile-5827f00687f8013019a3689c628e366d2c9e454bca46889248616c7305495c3d"
+            }
+          ]
+        },
+        {
+          "name": "decision_year",
+          "status": "inferred",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2010",
+              "raw_text": "November 10, 2010.",
+              "span_bytes": [
+                53,
+                71
+              ],
+              "method": "year_from_date",
+              "status": "inferred",
+              "reason": "Year derived from date observation; inherits date uncertainty",
+              "ref": "host-profile-8027ee096d8bb62427a33d0a39cbadf2eb6273e59c84689c36c6a3e2f54bc6fb"
+            }
+          ]
+        },
+        {
+          "name": "court",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Federal Court",
+              "raw_text": "Federal Court",
+              "span_bytes": [
+                25,
+                38
+              ],
+              "method": "standalone_court_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-2d0c6f20337c00dcf26ba35e2eaaae783e90dc5bca6940bea6e5f391b3a30b4c"
+            }
+          ]
+        },
+        {
+          "name": "judges",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Beaudry, J.",
+              "raw_text": "Beaudry, J.",
+              "span_bytes": [
+                40,
+                51
+              ],
+              "method": "standalone_judicial_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-841255f1927a1bc1688fae3f921cf1c003a3cbdf390e051469881549fe143dfb"
+            }
+          ]
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "source_path": "E:\\Git\\coliee-case-retrieval\\data\\task1_train_files_2026\\cases\\053591.txt",
+        "manifest_path": "C:\\Users\\ducva\\.codex\\worktrees\\compact-survey\\coliee-case-retrieval\\cache\\cm4-runs\\compact-survey-e1-053591-v4-20261215\\cases\\0001-053591\\work\\native\\session\\manifests\\000241bcf7a57a970be3cf63a7310bde73b6b6ed873b1d4cbf6fe91ca1a51791.json",
+        "manifest_sha256": "a3d1567cfc18a5049ec6e95aedcefc648ad7dc207d6bbf81cb54e2551919cc8a",
+        "request_id": "000241bcf7a57a970be3cf63a7310bde73b6b6ed873b1d4cbf6fe91ca1a51791"
+      }
+    },
+    {
+      "case_id": "030760.txt",
+      "source_role": "candidate case",
+      "label": "known-historical",
+      "source_bytes": 22510,
+      "source_hash": "3539089fb78b1a410576dbeb15f7117e1f7e025a7fe3e39b2f15fdef5e06bc50",
+      "source_version": "historical-content-v1:3539089fb78b1a410576dbeb15f7117e1f7e025a7fe3e39b2f15fdef5e06bc50",
+      "fresh_including_index": {
+        "cpu_ms": 562.5,
+        "wall_ms": 568.1139000007533,
+        "retained_python_bytes": 38519,
+        "peak_python_bytes": 1247341
+      },
+      "index_build": {
+        "cpu_ms": 578.125,
+        "wall_ms": 590.7623000020976,
+        "retained_python_bytes": 116366,
+        "peak_python_bytes": 1215242
+      },
+      "reused_index_profile": {
+        "cpu_ms": 15.625,
+        "wall_ms": 6.923500004631933,
+        "retained_python_bytes": 2984,
+        "peak_python_bytes": 73393
+      },
+      "validation": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.8884999988367781,
+        "retained_python_bytes": 192,
+        "peak_python_bytes": 45158
+      },
+      "index_json_bytes": 159826,
+      "profile_json_bytes": 2560,
+      "profile_sha256": "1ddb1aea7f6062806ced41523e3500ab13b760cdc4b0baeee8e41cd9e9f02e54",
+      "fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "inferred",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2008-04-03",
+              "raw_text": "April 3, 2008.",
+              "span_bytes": [
+                55,
+                69
+              ],
+              "method": "unlabelled_self_header_date",
+              "status": "inferred",
+              "reason": "Standalone date with self-header cues; decision versus hearing date unresolved",
+              "ref": "host-profile-2574c15ff569243e5157c571eb061c51bfb50ea721664c7e149b8ba25d064394"
+            }
+          ]
+        },
+        {
+          "name": "decision_year",
+          "status": "inferred",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "2008",
+              "raw_text": "April 3, 2008.",
+              "span_bytes": [
+                55,
+                69
+              ],
+              "method": "year_from_date",
+              "status": "inferred",
+              "reason": "Year derived from date observation; inherits date uncertainty",
+              "ref": "host-profile-f8f36b00d0f2a021608a5048960e6befc8b936dea104f8dcccc48726dbfd3e78"
+            }
+          ]
+        },
+        {
+          "name": "court",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Federal Court",
+              "raw_text": "Federal Court",
+              "span_bytes": [
+                25,
+                38
+              ],
+              "method": "standalone_court_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-8b08099ae12757df0ba99bdef53708623f3e4d983b09d0f40eb391149909aef6"
+            }
+          ]
+        },
+        {
+          "name": "judges",
+          "status": "explicit",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "Lagacé, D.J.",
+              "raw_text": "Lagacé, D.J.",
+              "span_bytes": [
+                40,
+                53
+              ],
+              "method": "standalone_judicial_header",
+              "status": "explicit",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-52551758a6117c816c80351eb558eb56519febc3739a64aa72bbfd6d8d5524f7"
+            }
+          ]
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "source_path": "E:\\Git\\coliee-case-retrieval\\data\\task1_train_files_2026\\cases\\030760.txt",
+        "manifest_path": "C:\\Users\\ducva\\.codex\\worktrees\\compact-survey\\coliee-case-retrieval\\cache\\cm4-runs\\compact-survey-e1-053591-v4-20261215\\cases\\0001-053591\\work\\native\\session\\manifests\\290768a2f9ab817a11b9fc38621a4a53301bfdb01bca2da35cc86c252dcebed5.json",
+        "manifest_sha256": "8de1b463a66fbc208ad00e31f815384b87062847eb58edf6397b847f5924fb6a",
+        "request_id": "290768a2f9ab817a11b9fc38621a4a53301bfdb01bca2da35cc86c252dcebed5"
+      }
+    },
+    {
+      "case_id": "086229.txt",
+      "source_role": "candidate case",
+      "label": "known-historical",
+      "source_bytes": 25349,
+      "source_hash": "4f364e84fb7b649e031641f5c9179a8984e54f073ea9c64bf4a8264c8848c606",
+      "source_version": "historical-content-v1:4f364e84fb7b649e031641f5c9179a8984e54f073ea9c64bf4a8264c8848c606",
+      "fresh_including_index": {
+        "cpu_ms": 484.375,
+        "wall_ms": 483.33789999742294,
+        "retained_python_bytes": 15114,
+        "peak_python_bytes": 1327415
+      },
+      "index_build": {
+        "cpu_ms": 578.125,
+        "wall_ms": 679.3118999994476,
+        "retained_python_bytes": 106655,
+        "peak_python_bytes": 1322327
+      },
+      "reused_index_profile": {
+        "cpu_ms": 0.0,
+        "wall_ms": 7.576999996672384,
+        "retained_python_bytes": 1994,
+        "peak_python_bytes": 83373
+      },
+      "validation": {
+        "cpu_ms": 0.0,
+        "wall_ms": 0.4889999981969595,
+        "retained_python_bytes": 192,
+        "peak_python_bytes": 50836
+      },
+      "index_json_bytes": 136948,
+      "profile_json_bytes": 1775,
+      "profile_sha256": "aaab9db847df242f3df7e610b2f36f82997b937eafea0ee391e020d3f6f7b981",
+      "fields": [
+        {
+          "name": "case_name",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_date",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "decision_year",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "court",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "judges",
+          "status": "suppressed",
+          "check_level": "partially_checked",
+          "values": [
+            {
+              "value": "<FRAGMENT_SUPPRESSED>  Rothstein, J.",
+              "raw_text": "<FRAGMENT_SUPPRESSED>  Rothstein, J.",
+              "span_bytes": [
+                166,
+                202
+              ],
+              "method": "standalone_judicial_header",
+              "status": "suppressed",
+              "reason": "Anchored self-header observation",
+              "ref": "host-profile-d0bbf01ed56057af057d221cf2a29b18b12089fbf88b0e2cfebb1d6bb16a9820"
+            }
+          ]
+        },
+        {
+          "name": "neutral_citation",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "reporter_citations",
+          "status": "unknown",
+          "check_level": "partially_checked",
+          "values": []
+        },
+        {
+          "name": "docket_number",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "parties",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "case_aliases",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "judgment_author",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "language",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        },
+        {
+          "name": "decision_type",
+          "status": "unknown",
+          "check_level": "unchecked",
+          "values": []
+        }
+      ],
+      "provenance": {
+        "source_path": "E:\\Git\\coliee-case-retrieval\\data\\task1_train_files_2026\\cases\\086229.txt",
+        "manifest_path": "C:\\Users\\ducva\\.codex\\worktrees\\compact-survey\\coliee-case-retrieval\\cache\\cm4-runs\\compact-survey-e1-053591-v4-20261215\\cases\\0001-053591\\work\\native\\session\\manifests\\213557903c036e1162af0f76f869400667a06c8cc0c9684efdab7e211c607b96.json",
+        "manifest_sha256": "467f7521f74dfb81e400fe8fc66f4e468f3cbb70029219c0d1cddc70c03103d8",
+        "request_id": "213557903c036e1162af0f76f869400667a06c8cc0c9684efdab7e211c607b96"
+      }
+    }
+  ],
+  "missing": [],
+  "remote_calls": 0,
+  "note": "Host-only development fixtures and previously known historical raw. No AG reference labels or independent precision. Fresh builds one index; reuse builds none. Timings include tracemalloc overhead."
+}

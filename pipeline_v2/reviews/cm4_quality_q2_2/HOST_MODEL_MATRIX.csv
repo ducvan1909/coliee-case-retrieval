@@ -1,0 +1,12 @@
+field_group,host_Q2_2,Q2_3_eligibility,reason
+case_id/source_role,required correct source identity and role,only when necessary to distinguish sources and audited at host,do not relabel candidate case as query case
+source_hash/source_version/index_version/profile_version/extractor_version,required checked binding and reproducibility,internal only,technical source integrity cannot be profile facts sent to model
+byte_offsets/raw_text/method/technical_confidence/check_level,required provenance and validator evidence,internal only,raw evidence delivered by existing lifecycle is separate from a profile dump
+ref,host source-bound resolvable reference only,short request/revision/source-checked ref when seen or clearly a lead to open,profile does not mint evidence receipt or conclusion permission
+case_name/court/judges/neutral_citation/reporter_citations,P0 host extraction with value status,only selected facts useful to the current source hypothesis,avoid duplicating delivered facts and retain adverse facts
+decision_date/decision_year,P0 with derivation provenance and date subject,selected full date or year if date unavailable,hearing and administrative dates are not decision dates
+docket_number/parties/case_aliases/judgment_author/language/decision_type,P1 unchecked unless explicitly supported,only when needed for a concrete source question and host audit reason,unchecked is not evidence of absence
+unknown/unchecked/null/empty,host tracks gaps,omit,no automatic filling or blanket suppression
+inferred/conflicting/suppressed,host preserves value-specific provenance and reasons,only relevant inference/conflict or useful suppression with explicit qualification,do not silently promote uncertain values
+holdings/relevance/verdict,not supported,not part of Case Profile Q2_2,no semantic or retrieval decision is made
+index/cache/timestamp/mapping_ID/log/debug,host only and no production cache added,internal only,never serialize internal object and remove a few keys to make a model DTO
