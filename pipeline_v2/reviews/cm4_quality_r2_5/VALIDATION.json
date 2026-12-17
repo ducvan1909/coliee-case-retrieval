@@ -1,0 +1,110 @@
+{
+  "status": "PASS_OFFLINE_AUDIT_WITH_LIMITATIONS",
+  "checked_at_utc": "2026-12-17T01:43:53.493216+00:00",
+  "base_commit": "38ea65c61ae65edfa4af457d5f32f7e5f8ad8b10",
+  "branch": "codex/retrieval-quality",
+  "baseline": {
+    "search_queries": 86,
+    "exact_full_observation_and_ordered_candidates": 86,
+    "unknown": 0,
+    "cohorts": {
+      "Production_complete": [
+        51,
+        473,
+        510
+      ],
+      "E1_complete": [
+        21,
+        203,
+        210
+      ],
+      "006926_partial_audit": [
+        14,
+        124,
+        140
+      ]
+    }
+  },
+  "provenance": {
+    "scored_source_rows": 6354,
+    "passage_alignment_rows": 475,
+    "gold_journey_rows": 282,
+    "profile_rows": 200,
+    "ordered_helper_mapping_known": 73,
+    "ordered_helper_mapping_unknown": 13,
+    "partial_frozen_scope_event_seq": 1988,
+    "partial_max_review_result_seq": 1969
+  },
+  "tests": {
+    "independent_r25_fixtures": {
+      "passed": 11,
+      "failed": 0
+    },
+    "shortlist_evidence_dual_search_regression": {
+      "passed": 31,
+      "failed": 0
+    }
+  },
+  "independent_review": [
+    "native_events_vs_inventory_retained_fields86",
+    "canonical_source_hash_byte_span_text6354",
+    "gold_journeys282",
+    "reranker_controls447",
+    "case_union_summaries48",
+    "passage_alignment475",
+    "profile_fields_cues_distractors200",
+    "query_cost_joins86",
+    "first_gold_mrr_all_methods"
+  ],
+  "new_runtime_usage": {
+    "provider_calls": 0,
+    "helper_calls": 0,
+    "retrieval_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0
+  },
+  "historical_usage_unknown": {
+    "retry_attempts_with_missing_usage": 4,
+    "raw_helper_billing": "UNKNOWN"
+  },
+  "final_raw_extraction": {
+    "wall_seconds": 86.62827580000021,
+    "cpu_seconds": 28.03125,
+    "total_interactive_audit_latency": "UNKNOWN"
+  },
+  "limitations": [
+    "13 helper original document-score mappings ambiguous",
+    "per-document token/truncation history incomplete",
+    "downstream actual wire not completely adjudicated",
+    "semantic control labels not exhaustively adjudicated",
+    "partial censored",
+    "cohorts overlap; no held-out quality claim",
+    "no production promotion or final F1 claim"
+  ],
+  "output_sha256": {
+    "AGGREGATION_GOLD_DELTA.csv": "b909ba7e57a27c9358d5d3112fd5e54b5c904456029ba4ab063002691dbed731",
+    "audit_data.py": "13c840d693689a77b152df24fea11a6c60ec27759ae5e6b005b596d786735170",
+    "BASELINE_DIFF.csv": "d7e6c151b18619b7fe5e40bb54702930f3a168bca3b30cd04493a5804702d7bb",
+    "CANDIDATE_AGGREGATION.csv": "9b05ebfc348eb733eb600a877f5b5891e589e440216f7c28a3066e0655c34c79",
+    "diagnostics.py": "95bb8b0114c1db351eae4fe9ef780f746b7cc82dbfe9ccf2408c035c2b2433b9",
+    "EXECUTIVE_SUMMARY.md": "d8e63bad937854e4890097eaef4030f1903981cd7164eb602c32d3dbe54d6f17",
+    "GOLD_JOURNEY.csv": "1a8b8de0fe38a1da96bb85b95b77aa57016b02d3c052f43e36b7664a1f56a36b",
+    "NEXT_EXPERIMENTS.md": "893266f3bb861e153c222e6265113f12e7c34bbcb9f29679a539bd4498f2ee9b",
+    "OPPORTUNITY_MATRIX.csv": "7576f0acd6e3d04d52df2ea7c316fc05556f04518f989fc860be53a9159effa3",
+    "PASSAGE_ALIGNMENT.csv": "02acba1d8f1eda94573edaf0e1cc2504c3a2c03cd7e7dd6b95aeb1322c8f444a",
+    "profile_audit.py": "97dc24895ab34ad4835c65df6b6e098d5b2bc46d2dbd357f22c58d49af907267",
+    "PROFILE_UTILITY.csv": "4e58be57a3ce988870c625b927830272419701413704fa23253e4e2049710cf2",
+    "QUERY_COSTS.csv": "d44a00e4abb8b10a49ced7beae80fe9a1ec623e6d87d0b53f7cac29a55f03747",
+    "QUERY_REDUNDANCY.csv": "9bee759ffe9c4832994c5970024e45c4f72efc36043a5e258e41d4ff99e9da23",
+    "REPORT.md": "be1bf8b900d5d46fbf66a9c9f5c796098eeef8886089253a9155dd557b6db298",
+    "RERANKER_DIAGNOSTICS.csv": "fd80766d9befcb639fb2b2acee354c277b669972f9ec39d82bab3aea58c6d5c0",
+    "RETRIEVAL_ARCHITECTURE.md": "b0a57bb9adc5956249aec61bc782e2a21c18a922edd9d0e930d7deaeac66a589",
+    "ROOT_CAUSE_MATRIX.csv": "f31795aa7bac25fe281f915a0ff4c53ce9ab72157c3bf6042c599766b1127386",
+    "SEARCH_QUERY_QUALITY.csv": "59a782a4e454cb3c7ab0ac1544054e86723a25060d43bb1ce3d563af9a810935",
+    "semantic_audit.py": "a3aa6a80c383a2e37fc93c042bf86fe343604b734b8ec8908ca6d76a592f32da",
+    "summarize.py": "18a227958c2260c46185642c4bf208b8e21028f6a8eeff8728d6ac22ea282958",
+    "validate_audit.py": "1797f8c01dd094796d2b7c3d0ed81d6785f28368d64308055ac7436e5317cf5f"
+  },
+  "evidence_pack_sha256": "21860f514229dde4b236d52785e74ddda69ad494c4f9354b773b9f8e2bf22425"
+}

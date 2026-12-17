@@ -1,0 +1,6 @@
+# Quoted historical source excerpts preserve CRLF and significant trailing spaces.
+# Validate CSV provenance by source SHA256/UTF-8 spans, never trim source text.
+*.csv -whitespace
+*.py whitespace=trailing-space,space-before-tab,cr-at-eol
+*.md whitespace=trailing-space,space-before-tab,cr-at-eol
+*.json whitespace=trailing-space,space-before-tab,cr-at-eol
