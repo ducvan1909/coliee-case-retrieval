@@ -1,0 +1,132 @@
+{
+  "fixture_only": true,
+  "physical_attempts": 4,
+  "resume_extra_calls": 0,
+  "collect_extra_calls": 0,
+  "ag_source_sha256": "e0577094d875853a0035ffaf01f280e4430fa516dfa8c0313f411e657a436ec9",
+  "ag_comparison": "PASS",
+  "micro_recall": [
+    0.3333333333333333,
+    0.6666666666666666
+  ],
+  "macro_recall": [
+    0.25,
+    0.75
+  ],
+  "gold_gain_lost_case_gate": false,
+  "new_live_calls": 0,
+  "status": "FIXTURE_MOCK_ACCEPTED",
+  "checked_at_utc": "2026-12-17T11:03:01.702471+00:00",
+  "base_commit": "a5fa8712b6b90238e2760a59824e0c60b5eea3b7",
+  "documentation_commit": "a4ef456",
+  "measurement_manifest": {
+    "branch": "codex/retrieval-quality",
+    "bundle": "215ff5ed035d69a66262e6f96ad9cb53761a422473ce530f8ee007f236c93fa9",
+    "code": {
+      "__init__.py": "a4009717bda3cfed4b96dd1c9bce7e7911e459dcc7cf06778eda15ccf9379a54",
+      "__main__.py": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+      "cli.py": "5dfce0902f318f146d2b1f7afc1b639fc664ec055a6c202afb99fc7110871d79",
+      "contracts.py": "9443266eecd71fb91d4479091a44ab8affd291e11cf191abf96088b7cdbd0e35",
+      "engine.py": "3825b75c5dc54c808a3adc80847a59b5f649f1792beccb430238027bcd5b9eff",
+      "evaluation.py": "1755480c4f7151904d7a3f6c61547f099fe076a24fdf6a6370b1a054b46872df",
+      "importer.py": "da5987e7fa114c0b38610691902a0e3078d07747c763e524219aca8f7b0dd5de",
+      "transport.py": "cdd0126c5822c4084008226f33622dd8de3a79a112a328778f9b227832f1358a"
+    },
+    "commit": "a5fa8712b6b90238e2760a59824e0c60b5eea3b7",
+    "reused_sources": {
+      "pipeline_v2/agent_harness/contracts.py": "2d2539d6064c66097d9792a45fc7273ca4682e91b5d27768cd7d94b2df62c1a6",
+      "pipeline_v2/experiments/context_manager_v2/reranker_input_builder.py": "245767ed4c35edbbbd1877c8e77e5a8ff1881246873a5f3d79fa584b2b15687d",
+      "pipeline_v2/experiments/context_manager_v2/reranker_modal.py": "7522154b6d0e76dbcc44c726f14c1101bf32489924ce12dd0ebd468d0aebe3f7",
+      "pipeline_v2/experiments/context_manager_v2/reranker_protocol.py": "1e33a3f68ca764a2da736862ba291dede1643d5750b8103b9146e0458afa9a28",
+      "pipeline_v2/experiments/context_manager_v2/shortlist_policy.py": "767060f1b18104a46dcbe073df41bc91a500f6b5d1af711e3abd635bdbf1f209",
+      "pipeline_v2/experiments/context_manager_v2/source_gate.py": "b7b5444c44a66c018f69abd3ab8b5495b00bf76899415c299df575fb6063ca40",
+      "pipeline_v2/reviews/cm4_quality_r2_5/audit_data.py": "13c840d693689a77b152df24fea11a6c60ec27759ae5e6b005b596d786735170",
+      "pipeline_v2/reviews/cm4_quality_r2_7b/build_inputs.py": "bc6b6b05c9e08c83e95c753a4f21fffdebf7d3b418323092885261be3b017804",
+      "pipeline_v2/reviews/cm4_quality_r2_7b/inventory.py": "6a0f5ca4f46306b4df4639167b88746dfce3dc8dd2341450e67cc06000c6288f",
+      "pipeline_v2/reviews/cm4_quality_r2_7b/token_limits.py": "1b9b0614ccee06a67602cac6be54c59f4cb7b6979c0a2ee52e92f38ead7dd727"
+    },
+    "version": "cm4-controlled-rerank-v1"
+  },
+  "tests": {
+    "new_package": {
+      "run": 26,
+      "pass": 26,
+      "wall_seconds": 10.302
+    },
+    "r27b_regression": {
+      "run": 32,
+      "pass": 32
+    },
+    "shortlist_evidence_dualsearch": {
+      "run": 31,
+      "pass": 31
+    },
+    "deployment_import": {
+      "run": 2,
+      "pass": 2
+    },
+    "retrieval_query_contract": {
+      "run": 16,
+      "pass": 15,
+      "errors": 1,
+      "reason": "missing chat tokenizer qwen36_27b_fp8"
+    },
+    "old_comparison_replay": {
+      "status": "SETUP_ERROR",
+      "reason": "missing cm4_reranker_compare_20261206/input.json"
+    }
+  },
+  "cli_smoke": [
+    "import-inputs",
+    "validate",
+    "dry-run",
+    "status",
+    "execute",
+    "collect",
+    "evaluate",
+    "resume"
+  ],
+  "importer": {
+    "synthetic_search_queries": 2,
+    "arms": 4,
+    "ordered_documents_and_passages_exact": true,
+    "historical_unknown_preserved": 4,
+    "new_pre_send_verified": 4,
+    "token_status": "MOCK"
+  },
+  "baseline_equivalence": {
+    "runtime_changed": false,
+    "historical_score_reuse": false,
+    "historical_baseline_drift": "UNKNOWN_NO_VERIFIED_HISTORICAL_SCORE_REUSE",
+    "new_historical_rerank": false,
+    "source_dependencies_bound": 10
+  },
+  "remote_calls": 0,
+  "reranker_tokenizer": "UNKNOWN_MISSING_LOCAL_ASSET",
+  "limits": [
+    "No live adapter acceptance",
+    "No hard USD or remote time limit support",
+    "No backend exactly-once or cross-root protection",
+    "Historical original mapping UNKNOWN remains separate"
+  ],
+  "independent_signoff": {
+    "role": "tester_advanced",
+    "new_package_tests": 26,
+    "passed": 26,
+    "wall_seconds": 9.995,
+    "additional_fault_checks": [
+      "returned_vs_durable_receipt",
+      "ten_unknown_resumes_no_send",
+      "same_attempt_collect",
+      "deleted_sql_row_orphan_guard",
+      "failed_collections_accounted",
+      "AG_AST_fixture_oracle"
+    ],
+    "network_guard": "socket.connect/create_connection blocked in independent supplemental script",
+    "remaining_confirmed_blockers": []
+  },
+  "formatting": {
+    "new_sources": "LF",
+    "python_ast_unchanged_after_line_ending_normalization": true
+  }
+}

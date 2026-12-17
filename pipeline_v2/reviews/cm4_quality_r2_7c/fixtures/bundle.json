@@ -1,0 +1,1439 @@
+{
+  "version": "cm4-controlled-rerank-v1",
+  "mode": "mock",
+  "scorer": {
+    "app_name": "coliee-cm4-qwen3-reranker-l4",
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+    "instruction": "Given a passage from a Canadian court decision, retrieve passages relevant to identifying the legal proposition and the judicial authority being discussed.",
+    "max_tokens": 8192,
+    "batch_size": 8,
+    "padding_side": "left",
+    "dtype": "bfloat16",
+    "template_sha256": "c121f3f58991533a6cf1dd73429dc22a4bf0072b65b87b5ccfed274c7b55dde9",
+    "protocol_sha256": "1e33a3f68ca764a2da736862ba291dede1643d5750b8103b9146e0458afa9a28",
+    "function_id": "MOCK_ONLY_NO_REMOTE_FUNCTION"
+  },
+  "budget": {
+    "requests": 4,
+    "pairs": 48,
+    "batches": 8,
+    "tokens": 12288,
+    "attempts": 5,
+    "retries": 1,
+    "inflight": 1,
+    "cost_usd": null,
+    "gpu_seconds": null,
+    "startup_seconds": null,
+    "queue_seconds": null,
+    "idle_seconds": null,
+    "deadline_seconds": null,
+    "unsupported_ack": [
+      "cost_usd",
+      "gpu_seconds",
+      "startup_seconds",
+      "queue_seconds",
+      "idle_seconds",
+      "deadline_seconds"
+    ]
+  },
+  "arms": [
+    {
+      "run_id": "MOCK_R27C",
+      "query_case_id": "mock_query_01.txt",
+      "search_query_id": "mock_search_01",
+      "need_id": "mock_need_01",
+      "variant": "BASELINE",
+      "query": "The Court stated the rule.",
+      "query_sha256": "8856d212b88b6e387aff893afea1abc235197e07ddc9cfee6c1fb5de50a736ae",
+      "documents": [
+        "First evidence.",
+        "Same document text.",
+        "Same document text.",
+        "Fixture authority number 4.",
+        "Fixture authority number 5.",
+        "Fixture authority number 6.",
+        "Fixture authority number 7.",
+        "Fixture authority number 8.",
+        "Fixture authority number 9.",
+        "Fixture authority number 10.",
+        "Second evidence.",
+        "Fixture authority number 11."
+      ],
+      "documents_sha256": "f6373a8a0f21baad517812e5d171cffcead9061d62c3caeb11f345147d5de91d",
+      "passages": [
+        {
+          "document_index": 0,
+          "case_id": "mock_candidate_01.txt",
+          "case_rank": 1,
+          "hit_ref": "8a295379593de5a54ee7ac74f7539b03d0cf150e993d52d7317c1c077da3409f",
+          "source_hash": "e7dfcdaf806d3382b753db51eb9117db62f388fcf92c17d2cd2fdb30595dbea4",
+          "span_bytes": [
+            0,
+            15
+          ]
+        },
+        {
+          "document_index": 1,
+          "case_id": "mock_candidate_02.txt",
+          "case_rank": 2,
+          "hit_ref": "d9e2a59e5f1502cb479831cc3ecf6f602313980945f055b7d71149e0eb99d214",
+          "source_hash": "e1317ff64b655d62bb61063e7c8b8a287201166a50f850694639349f3bc61e23",
+          "span_bytes": [
+            0,
+            19
+          ]
+        },
+        {
+          "document_index": 2,
+          "case_id": "mock_candidate_03.txt",
+          "case_rank": 3,
+          "hit_ref": "8ba3838e6c90f2fd4a6c46267aa7b623170129cc5118b9dcc58310e1bc4c7fac",
+          "source_hash": "e1317ff64b655d62bb61063e7c8b8a287201166a50f850694639349f3bc61e23",
+          "span_bytes": [
+            0,
+            19
+          ]
+        },
+        {
+          "document_index": 3,
+          "case_id": "mock_candidate_04.txt",
+          "case_rank": 4,
+          "hit_ref": "a464530123bc6a4d479ac7483fd92faceda733d8872e802843217a6941e35af9",
+          "source_hash": "e55ac61666c08b74494ebbb2432faeeab1c7424badfa8165ccc5953a976a29e3",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 4,
+          "case_id": "mock_candidate_05.txt",
+          "case_rank": 5,
+          "hit_ref": "0014818af296fbc9a2c16f37526e1ed77d45237eabecc63d5fbce6b0a5c86ab9",
+          "source_hash": "c6665d5eaed465576eb711a438c8f8485a53563cd47cae583624a04bcbdc0c65",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 5,
+          "case_id": "mock_candidate_06.txt",
+          "case_rank": 6,
+          "hit_ref": "1bfe0c48689a0575035d9f85aadf15dd8fa8d12d96fcc5175e978db3c0b6ad69",
+          "source_hash": "e0aa256610064753c603a08d7facae1360be6b16556309def36c7f154ee078e3",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 6,
+          "case_id": "mock_candidate_07.txt",
+          "case_rank": 7,
+          "hit_ref": "e0292b0610b0945e88dad4bbb481a109d7bf1f0fc9db7abeafd35153b187a565",
+          "source_hash": "e0c45a993db4f47bba6ef45f8f3a8298810ab1ecbbd3b447c71c64ce7604d44b",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 7,
+          "case_id": "mock_candidate_08.txt",
+          "case_rank": 8,
+          "hit_ref": "58d214f12a6647106a9f3bf077d5edb5527057bf43467f9b888fb82c4b24b838",
+          "source_hash": "71582747b706652ebe1cace98e5eac4929e39061bdcbb99a3b1c93f6cf8ba98a",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 8,
+          "case_id": "mock_candidate_09.txt",
+          "case_rank": 9,
+          "hit_ref": "e4743fbc2cae259b0ba8a6e361186571248374f4739f82d6200a68b0934ec72a",
+          "source_hash": "ea9e6acc01449665fd088b95d502e1f247f2b72c5fd08bafe7f3faf27ef4afe8",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 9,
+          "case_id": "mock_candidate_10.txt",
+          "case_rank": 10,
+          "hit_ref": "79f2683805f1d42aeb11b206ca71d5f9d4ed6d791cfd583666ea9f002a332b61",
+          "source_hash": "f91a7c4262b071614fc6ea5001df7148ea8e8ad56e4c2280bfc683f9a4344fba",
+          "span_bytes": [
+            0,
+            28
+          ]
+        },
+        {
+          "document_index": 10,
+          "case_id": "mock_candidate_01.txt",
+          "case_rank": 1,
+          "hit_ref": "59fe81acd1f5bf735e9cc9d339a5c361a23a61b8b34e4b10630f232366540481",
+          "source_hash": "e7dfcdaf806d3382b753db51eb9117db62f388fcf92c17d2cd2fdb30595dbea4",
+          "span_bytes": [
+            16,
+            32
+          ]
+        },
+        {
+          "document_index": 11,
+          "case_id": "mock_candidate_11.txt",
+          "case_rank": 11,
+          "hit_ref": "a230c16ec22a18f5bd9cffbaeabdb38169c1e5a7201a14f5511510a1dca635cb",
+          "source_hash": "9986fce134a82e2c39b68ebf8b286a72b4dc36131f61a4b39b6139866c4ea065",
+          "span_bytes": [
+            0,
+            28
+          ]
+        }
+      ],
+      "sources": {
+        "mock_candidate_01.txt": "First evidence.\nSecond evidence.",
+        "mock_candidate_02.txt": "Same document text.",
+        "mock_candidate_03.txt": "Same document text.",
+        "mock_candidate_04.txt": "Fixture authority number 4.",
+        "mock_candidate_05.txt": "Fixture authority number 5.",
+        "mock_candidate_06.txt": "Fixture authority number 6.",
+        "mock_candidate_07.txt": "Fixture authority number 7.",
+        "mock_candidate_08.txt": "Fixture authority number 8.",
+        "mock_candidate_09.txt": "Fixture authority number 9.",
+        "mock_candidate_10.txt": "Fixture authority number 10.",
+        "mock_candidate_11.txt": "Fixture authority number 11."
+      },
+      "token_status": "MOCK",
+      "pair_tokens": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+      ],
+      "historical_mapping_status": "UNKNOWN",
+      "cohort": "MOCK_COMPLETE",
+      "preparation": {
+        "documents": [
+          "First evidence.",
+          "Same document text.",
+          "Same document text.",
+          "Fixture authority number 4.",
+          "Fixture authority number 5.",
+          "Fixture authority number 6.",
+          "Fixture authority number 7.",
+          "Fixture authority number 8.",
+          "Fixture authority number 9.",
+          "Fixture authority number 10.",
+          "Second evidence.",
+          "Fixture authority number 11."
+        ],
+        "passages": [
+          {
+            "document_index": 0,
+            "case_id": "mock_candidate_01.txt",
+            "case_rank": 1,
+            "hit_ref": "8a295379593de5a54ee7ac74f7539b03d0cf150e993d52d7317c1c077da3409f",
+            "source_hash": "e7dfcdaf806d3382b753db51eb9117db62f388fcf92c17d2cd2fdb30595dbea4",
+            "span_bytes": [
+              0,
+              15
+            ]
+          },
+          {
+            "document_index": 1,
+            "case_id": "mock_candidate_02.txt",
+            "case_rank": 2,
+            "hit_ref": "d9e2a59e5f1502cb479831cc3ecf6f602313980945f055b7d71149e0eb99d214",
+            "source_hash": "e1317ff64b655d62bb61063e7c8b8a287201166a50f850694639349f3bc61e23",
+            "span_bytes": [
+              0,
+              19
+            ]
+          },
+          {
+            "document_index": 2,
+            "case_id": "mock_candidate_03.txt",
+            "case_rank": 3,
+            "hit_ref": "8ba3838e6c90f2fd4a6c46267aa7b623170129cc5118b9dcc58310e1bc4c7fac",
+            "source_hash": "e1317ff64b655d62bb61063e7c8b8a287201166a50f850694639349f3bc61e23",
+            "span_bytes": [
+              0,
+              19
+            ]
+          },
+          {
+            "document_index": 3,
+            "case_id": "mock_candidate_04.txt",
+            "case_rank": 4,
+            "hit_ref": "a464530123bc6a4d479ac7483fd92faceda733d8872e802843217a6941e35af9",
+            "source_hash": "e55ac61666c08b74494ebbb2432faeeab1c7424badfa8165ccc5953a976a29e3",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 4,
+            "case_id": "mock_candidate_05.txt",
+            "case_rank": 5,
+            "hit_ref": "0014818af296fbc9a2c16f37526e1ed77d45237eabecc63d5fbce6b0a5c86ab9",
+            "source_hash": "c6665d5eaed465576eb711a438c8f8485a53563cd47cae583624a04bcbdc0c65",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 5,
+            "case_id": "mock_candidate_06.txt",
+            "case_rank": 6,
+            "hit_ref": "1bfe0c48689a0575035d9f85aadf15dd8fa8d12d96fcc5175e978db3c0b6ad69",
+            "source_hash": "e0aa256610064753c603a08d7facae1360be6b16556309def36c7f154ee078e3",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 6,
+            "case_id": "mock_candidate_07.txt",
+            "case_rank": 7,
+            "hit_ref": "e0292b0610b0945e88dad4bbb481a109d7bf1f0fc9db7abeafd35153b187a565",
+            "source_hash": "e0c45a993db4f47bba6ef45f8f3a8298810ab1ecbbd3b447c71c64ce7604d44b",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 7,
+            "case_id": "mock_candidate_08.txt",
+            "case_rank": 8,
+            "hit_ref": "58d214f12a6647106a9f3bf077d5edb5527057bf43467f9b888fb82c4b24b838",
+            "source_hash": "71582747b706652ebe1cace98e5eac4929e39061bdcbb99a3b1c93f6cf8ba98a",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 8,
+            "case_id": "mock_candidate_09.txt",
+            "case_rank": 9,
+            "hit_ref": "e4743fbc2cae259b0ba8a6e361186571248374f4739f82d6200a68b0934ec72a",
+            "source_hash": "ea9e6acc01449665fd088b95d502e1f247f2b72c5fd08bafe7f3faf27ef4afe8",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 9,
+            "case_id": "mock_candidate_10.txt",
+            "case_rank": 10,
+            "hit_ref": "79f2683805f1d42aeb11b206ca71d5f9d4ed6d791cfd583666ea9f002a332b61",
+            "source_hash": "f91a7c4262b071614fc6ea5001df7148ea8e8ad56e4c2280bfc683f9a4344fba",
+            "span_bytes": [
+              0,
+              28
+            ]
+          },
+          {
+            "document_index": 10,
+            "case_id": "mock_candidate_01.txt",
+            "case_rank": 1,
+            "hit_ref": "59fe81acd1f5bf735e9cc9d339a5c361a23a61b8b34e4b10630f232366540481",
+            "source_hash": "e7dfcdaf806d3382b753db51eb9117db62f388fcf92c17d2cd2fdb30595dbea4",
+            "span_bytes": [
+              16,
+              32
+            ]
+          },
+          {
+            "document_index": 11,
+            "case_id": "mock_candidate_11.txt",
+            "case_rank": 11,
+            "hit_ref": "a230c16ec22a18f5bd9cffbaeabdb38169c1e5a7201a14f5511510a1dca635cb",
+            "source_hash": "9986fce134a82e2c39b68ebf8b286a72b4dc36131f61a4b39b6139866c4ea065",
+            "span_bytes": [
+              0,
+              28
+            ]
+          }
+        ]
+      },
+      "preparation_binding": "4f5b3072ef5452a8fd33d5a2c6caf7baa06467d5d90efdd8e2ba688f99d0004f",
+      "cohort_censored": false
+    },
+    {
+      "run_id": "MOCK_R27C",
+      "query_case_id": "mock_query_01.txt",
+      "search_query_id": "mock_search_01",
+      "need_id": "mock_need_01",
+      "variant": "PROPOSITION",
+      "query": "Identify the authority.\nThe Court stated the rule.",
+      "query_sha256": "d224ed50730a3504a66b29dd49d5497f812e2d2125d55c421d71e725bbad6412",
+      "documents": [
+        "First evidence.",
+        "Same document text.",
+        "Same document text.",
+        "Fixture authority number 4.",
+        "Fixture authority number 5.",
+        "Fixture authority number 6.",
+        "Fixture authority number 7.",
+        "Fixture authority number 8.",
+        "Fixture authority number 9.",
+        "Fixture authority number 10.",
+        "Second evidence.",
+        "Fixture authority number 11."
+      ],
+      "documents_sha256": "f6373a8a0f21baad517812e5d171cffcead9061d62c3caeb11f345147d5de91d",
+      "passages": [
+        {
+          "document_index": 0,
+          "case_id": "mock_candidate_01.txt",
+          "case_rank": 1,
+          "hit_ref": "8a295379593de5a54ee7ac74f7539b03d0cf150e993d52d7317c1c077da3409f",
+          "source_hash": "e7dfcdaf806d3382b753db51eb9117db62f388fcf92c17d2cd2fdb30595dbea4",
+          "span_bytes": [
+            0,
+            15
+          ]
+        },
+        {
+          "document_index": 1,
+          "case_id": "mock_candidate_02.txt",
+          "case_rank": 2,
+          "hit_ref": "d9e2a59e5f1502cb479831cc3ecf6f602313980945f055b7d71149e0eb99d214",
+          "source_hash": "e1317ff64b655d62bb61063e7c8b8a287201166a50f850694639349f3bc61e23",
+          "span_bytes": [
+            0,
+            19
+          ]
+        },
+        {
+          "document_index": 2,
+          "case_id": "mock_candidate_03.txt",
+          "case_rank": 3,
+          "hit_ref": "8ba3838e6c90f2fd4a6c46267aa7b623170129cc5118b9dcc58310e1bc4c7fac",
+          "source_hash": "e1317ff64b655d62bb61063e7c8b8a287201166a50f850694639349f3bc61e23",
+          "span_bytes": [
+            0,
+            19
+          ]
+        },
+        {
+          "document_index": 3,
+          "case_id": "mock_candidate_04.txt",
+          "case_rank": 4,
+          "hit_ref": "a464530123bc6a4d479ac7483fd92faceda733d8872e802843217a6941e35af9",
+          "source_hash": "e55ac61666c08b74494ebbb2432faeeab1c7424badfa8165ccc5953a976a29e3",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 4,
+          "case_id": "mock_candidate_05.txt",
+          "case_rank": 5,
+          "hit_ref": "0014818af296fbc9a2c16f37526e1ed77d45237eabecc63d5fbce6b0a5c86ab9",
+          "source_hash": "c6665d5eaed465576eb711a438c8f8485a53563cd47cae583624a04bcbdc0c65",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 5,
+          "case_id": "mock_candidate_06.txt",
+          "case_rank": 6,
+          "hit_ref": "1bfe0c48689a0575035d9f85aadf15dd8fa8d12d96fcc5175e978db3c0b6ad69",
+          "source_hash": "e0aa256610064753c603a08d7facae1360be6b16556309def36c7f154ee078e3",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 6,
+          "case_id": "mock_candidate_07.txt",
+          "case_rank": 7,
+          "hit_ref": "e0292b0610b0945e88dad4bbb481a109d7bf1f0fc9db7abeafd35153b187a565",
+          "source_hash": "e0c45a993db4f47bba6ef45f8f3a8298810ab1ecbbd3b447c71c64ce7604d44b",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 7,
+          "case_id": "mock_candidate_08.txt",
+          "case_rank": 8,
+          "hit_ref": "58d214f12a6647106a9f3bf077d5edb5527057bf43467f9b888fb82c4b24b838",
+          "source_hash": "71582747b706652ebe1cace98e5eac4929e39061bdcbb99a3b1c93f6cf8ba98a",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 8,
+          "case_id": "mock_candidate_09.txt",
+          "case_rank": 9,
+          "hit_ref": "e4743fbc2cae259b0ba8a6e361186571248374f4739f82d6200a68b0934ec72a",
+          "source_hash": "ea9e6acc01449665fd088b95d502e1f247f2b72c5fd08bafe7f3faf27ef4afe8",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 9,
+          "case_id": "mock_candidate_10.txt",
+          "case_rank": 10,
+          "hit_ref": "79f2683805f1d42aeb11b206ca71d5f9d4ed6d791cfd583666ea9f002a332b61",
+          "source_hash": "f91a7c4262b071614fc6ea5001df7148ea8e8ad56e4c2280bfc683f9a4344fba",
+          "span_bytes": [
+            0,
+            28
+          ]
+        },
+        {
+          "document_index": 10,
+          "case_id": "mock_candidate_01.txt",
+          "case_rank": 1,
+          "hit_ref": "59fe81acd1f5bf735e9cc9d339a5c361a23a61b8b34e4b10630f232366540481",
+          "source_hash": "e7dfcdaf806d3382b753db51eb9117db62f388fcf92c17d2cd2fdb30595dbea4",
+          "span_bytes": [
+            16,
+            32
+          ]
+        },
+        {
+          "document_index": 11,
+          "case_id": "mock_candidate_11.txt",
+          "case_rank": 11,
+          "hit_ref": "a230c16ec22a18f5bd9cffbaeabdb38169c1e5a7201a14f5511510a1dca635cb",
+          "source_hash": "9986fce134a82e2c39b68ebf8b286a72b4dc36131f61a4b39b6139866c4ea065",
+          "span_bytes": [
+            0,
+            28
+          ]
+        }
+      ],
+      "sources": {
+        "mock_candidate_01.txt": "First evidence.\nSecond evidence.",
+        "mock_candidate_02.txt": "Same document text.",
+        "mock_candidate_03.txt": "Same document text.",
+        "mock_candidate_04.txt": "Fixture authority number 4.",
+        "mock_candidate_05.txt": "Fixture authority number 5.",
+        "mock_candidate_06.txt": "Fixture authority number 6.",
+        "mock_candidate_07.txt": "Fixture authority number 7.",
+        "mock_candidate_08.txt": "Fixture authority number 8.",
+        "mock_candidate_09.txt": "Fixture authority number 9.",
+        "mock_candidate_10.txt": "Fixture authority number 10.",
+        "mock_candidate_11.txt": "Fixture authority number 11."
+      },
+      "token_status": "MOCK",
+      "pair_tokens": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+      ],
+      "historical_mapping_status": "UNKNOWN",
+      "cohort": "MOCK_COMPLETE",
+      "preparation": {
+        "documents": [
+          "First evidence.",
+          "Same document text.",
+          "Same document text.",
+          "Fixture authority number 4.",
+          "Fixture authority number 5.",
+          "Fixture authority number 6.",
+          "Fixture authority number 7.",
+          "Fixture authority number 8.",
+          "Fixture authority number 9.",
+          "Fixture authority number 10.",
+          "Second evidence.",
+          "Fixture authority number 11."
+        ],
+        "passages": [
+          {
+            "document_index": 0,
+            "case_id": "mock_candidate_01.txt",
+            "case_rank": 1,
+            "hit_ref": "8a295379593de5a54ee7ac74f7539b03d0cf150e993d52d7317c1c077da3409f",
+            "source_hash": "e7dfcdaf806d3382b753db51eb9117db62f388fcf92c17d2cd2fdb30595dbea4",
+            "span_bytes": [
+              0,
+              15
+            ]
+          },
+          {
+            "document_index": 1,
+            "case_id": "mock_candidate_02.txt",
+            "case_rank": 2,
+            "hit_ref": "d9e2a59e5f1502cb479831cc3ecf6f602313980945f055b7d71149e0eb99d214",
+            "source_hash": "e1317ff64b655d62bb61063e7c8b8a287201166a50f850694639349f3bc61e23",
+            "span_bytes": [
+              0,
+              19
+            ]
+          },
+          {
+            "document_index": 2,
+            "case_id": "mock_candidate_03.txt",
+            "case_rank": 3,
+            "hit_ref": "8ba3838e6c90f2fd4a6c46267aa7b623170129cc5118b9dcc58310e1bc4c7fac",
+            "source_hash": "e1317ff64b655d62bb61063e7c8b8a287201166a50f850694639349f3bc61e23",
+            "span_bytes": [
+              0,
+              19
+            ]
+          },
+          {
+            "document_index": 3,
+            "case_id": "mock_candidate_04.txt",
+            "case_rank": 4,
+            "hit_ref": "a464530123bc6a4d479ac7483fd92faceda733d8872e802843217a6941e35af9",
+            "source_hash": "e55ac61666c08b74494ebbb2432faeeab1c7424badfa8165ccc5953a976a29e3",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 4,
+            "case_id": "mock_candidate_05.txt",
+            "case_rank": 5,
+            "hit_ref": "0014818af296fbc9a2c16f37526e1ed77d45237eabecc63d5fbce6b0a5c86ab9",
+            "source_hash": "c6665d5eaed465576eb711a438c8f8485a53563cd47cae583624a04bcbdc0c65",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 5,
+            "case_id": "mock_candidate_06.txt",
+            "case_rank": 6,
+            "hit_ref": "1bfe0c48689a0575035d9f85aadf15dd8fa8d12d96fcc5175e978db3c0b6ad69",
+            "source_hash": "e0aa256610064753c603a08d7facae1360be6b16556309def36c7f154ee078e3",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 6,
+            "case_id": "mock_candidate_07.txt",
+            "case_rank": 7,
+            "hit_ref": "e0292b0610b0945e88dad4bbb481a109d7bf1f0fc9db7abeafd35153b187a565",
+            "source_hash": "e0c45a993db4f47bba6ef45f8f3a8298810ab1ecbbd3b447c71c64ce7604d44b",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 7,
+            "case_id": "mock_candidate_08.txt",
+            "case_rank": 8,
+            "hit_ref": "58d214f12a6647106a9f3bf077d5edb5527057bf43467f9b888fb82c4b24b838",
+            "source_hash": "71582747b706652ebe1cace98e5eac4929e39061bdcbb99a3b1c93f6cf8ba98a",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 8,
+            "case_id": "mock_candidate_09.txt",
+            "case_rank": 9,
+            "hit_ref": "e4743fbc2cae259b0ba8a6e361186571248374f4739f82d6200a68b0934ec72a",
+            "source_hash": "ea9e6acc01449665fd088b95d502e1f247f2b72c5fd08bafe7f3faf27ef4afe8",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 9,
+            "case_id": "mock_candidate_10.txt",
+            "case_rank": 10,
+            "hit_ref": "79f2683805f1d42aeb11b206ca71d5f9d4ed6d791cfd583666ea9f002a332b61",
+            "source_hash": "f91a7c4262b071614fc6ea5001df7148ea8e8ad56e4c2280bfc683f9a4344fba",
+            "span_bytes": [
+              0,
+              28
+            ]
+          },
+          {
+            "document_index": 10,
+            "case_id": "mock_candidate_01.txt",
+            "case_rank": 1,
+            "hit_ref": "59fe81acd1f5bf735e9cc9d339a5c361a23a61b8b34e4b10630f232366540481",
+            "source_hash": "e7dfcdaf806d3382b753db51eb9117db62f388fcf92c17d2cd2fdb30595dbea4",
+            "span_bytes": [
+              16,
+              32
+            ]
+          },
+          {
+            "document_index": 11,
+            "case_id": "mock_candidate_11.txt",
+            "case_rank": 11,
+            "hit_ref": "a230c16ec22a18f5bd9cffbaeabdb38169c1e5a7201a14f5511510a1dca635cb",
+            "source_hash": "9986fce134a82e2c39b68ebf8b286a72b4dc36131f61a4b39b6139866c4ea065",
+            "span_bytes": [
+              0,
+              28
+            ]
+          }
+        ]
+      },
+      "preparation_binding": "4f5b3072ef5452a8fd33d5a2c6caf7baa06467d5d90efdd8e2ba688f99d0004f",
+      "cohort_censored": false
+    },
+    {
+      "run_id": "MOCK_R27C",
+      "query_case_id": "mock_query_02.txt",
+      "search_query_id": "mock_search_02",
+      "need_id": "mock_need_02",
+      "variant": "BASELINE",
+      "query": "The Court stated the rule.",
+      "query_sha256": "8856d212b88b6e387aff893afea1abc235197e07ddc9cfee6c1fb5de50a736ae",
+      "documents": [
+        "First evidence.",
+        "Same document text.",
+        "Same document text.",
+        "Fixture authority number 4.",
+        "Fixture authority number 5.",
+        "Fixture authority number 6.",
+        "Fixture authority number 7.",
+        "Fixture authority number 8.",
+        "Fixture authority number 9.",
+        "Fixture authority number 10.",
+        "Second evidence.",
+        "Fixture authority number 11."
+      ],
+      "documents_sha256": "f6373a8a0f21baad517812e5d171cffcead9061d62c3caeb11f345147d5de91d",
+      "passages": [
+        {
+          "document_index": 0,
+          "case_id": "mock_candidate_01.txt",
+          "case_rank": 1,
+          "hit_ref": "8a295379593de5a54ee7ac74f7539b03d0cf150e993d52d7317c1c077da3409f",
+          "source_hash": "e7dfcdaf806d3382b753db51eb9117db62f388fcf92c17d2cd2fdb30595dbea4",
+          "span_bytes": [
+            0,
+            15
+          ]
+        },
+        {
+          "document_index": 1,
+          "case_id": "mock_candidate_02.txt",
+          "case_rank": 2,
+          "hit_ref": "d9e2a59e5f1502cb479831cc3ecf6f602313980945f055b7d71149e0eb99d214",
+          "source_hash": "e1317ff64b655d62bb61063e7c8b8a287201166a50f850694639349f3bc61e23",
+          "span_bytes": [
+            0,
+            19
+          ]
+        },
+        {
+          "document_index": 2,
+          "case_id": "mock_candidate_03.txt",
+          "case_rank": 3,
+          "hit_ref": "8ba3838e6c90f2fd4a6c46267aa7b623170129cc5118b9dcc58310e1bc4c7fac",
+          "source_hash": "e1317ff64b655d62bb61063e7c8b8a287201166a50f850694639349f3bc61e23",
+          "span_bytes": [
+            0,
+            19
+          ]
+        },
+        {
+          "document_index": 3,
+          "case_id": "mock_candidate_04.txt",
+          "case_rank": 4,
+          "hit_ref": "a464530123bc6a4d479ac7483fd92faceda733d8872e802843217a6941e35af9",
+          "source_hash": "e55ac61666c08b74494ebbb2432faeeab1c7424badfa8165ccc5953a976a29e3",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 4,
+          "case_id": "mock_candidate_05.txt",
+          "case_rank": 5,
+          "hit_ref": "0014818af296fbc9a2c16f37526e1ed77d45237eabecc63d5fbce6b0a5c86ab9",
+          "source_hash": "c6665d5eaed465576eb711a438c8f8485a53563cd47cae583624a04bcbdc0c65",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 5,
+          "case_id": "mock_candidate_06.txt",
+          "case_rank": 6,
+          "hit_ref": "1bfe0c48689a0575035d9f85aadf15dd8fa8d12d96fcc5175e978db3c0b6ad69",
+          "source_hash": "e0aa256610064753c603a08d7facae1360be6b16556309def36c7f154ee078e3",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 6,
+          "case_id": "mock_candidate_07.txt",
+          "case_rank": 7,
+          "hit_ref": "e0292b0610b0945e88dad4bbb481a109d7bf1f0fc9db7abeafd35153b187a565",
+          "source_hash": "e0c45a993db4f47bba6ef45f8f3a8298810ab1ecbbd3b447c71c64ce7604d44b",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 7,
+          "case_id": "mock_candidate_08.txt",
+          "case_rank": 8,
+          "hit_ref": "58d214f12a6647106a9f3bf077d5edb5527057bf43467f9b888fb82c4b24b838",
+          "source_hash": "71582747b706652ebe1cace98e5eac4929e39061bdcbb99a3b1c93f6cf8ba98a",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 8,
+          "case_id": "mock_candidate_09.txt",
+          "case_rank": 9,
+          "hit_ref": "e4743fbc2cae259b0ba8a6e361186571248374f4739f82d6200a68b0934ec72a",
+          "source_hash": "ea9e6acc01449665fd088b95d502e1f247f2b72c5fd08bafe7f3faf27ef4afe8",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 9,
+          "case_id": "mock_candidate_10.txt",
+          "case_rank": 10,
+          "hit_ref": "79f2683805f1d42aeb11b206ca71d5f9d4ed6d791cfd583666ea9f002a332b61",
+          "source_hash": "f91a7c4262b071614fc6ea5001df7148ea8e8ad56e4c2280bfc683f9a4344fba",
+          "span_bytes": [
+            0,
+            28
+          ]
+        },
+        {
+          "document_index": 10,
+          "case_id": "mock_candidate_01.txt",
+          "case_rank": 1,
+          "hit_ref": "59fe81acd1f5bf735e9cc9d339a5c361a23a61b8b34e4b10630f232366540481",
+          "source_hash": "e7dfcdaf806d3382b753db51eb9117db62f388fcf92c17d2cd2fdb30595dbea4",
+          "span_bytes": [
+            16,
+            32
+          ]
+        },
+        {
+          "document_index": 11,
+          "case_id": "mock_candidate_11.txt",
+          "case_rank": 11,
+          "hit_ref": "a230c16ec22a18f5bd9cffbaeabdb38169c1e5a7201a14f5511510a1dca635cb",
+          "source_hash": "9986fce134a82e2c39b68ebf8b286a72b4dc36131f61a4b39b6139866c4ea065",
+          "span_bytes": [
+            0,
+            28
+          ]
+        }
+      ],
+      "sources": {
+        "mock_candidate_01.txt": "First evidence.\nSecond evidence.",
+        "mock_candidate_02.txt": "Same document text.",
+        "mock_candidate_03.txt": "Same document text.",
+        "mock_candidate_04.txt": "Fixture authority number 4.",
+        "mock_candidate_05.txt": "Fixture authority number 5.",
+        "mock_candidate_06.txt": "Fixture authority number 6.",
+        "mock_candidate_07.txt": "Fixture authority number 7.",
+        "mock_candidate_08.txt": "Fixture authority number 8.",
+        "mock_candidate_09.txt": "Fixture authority number 9.",
+        "mock_candidate_10.txt": "Fixture authority number 10.",
+        "mock_candidate_11.txt": "Fixture authority number 11."
+      },
+      "token_status": "MOCK",
+      "pair_tokens": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+      ],
+      "historical_mapping_status": "UNKNOWN",
+      "cohort": "MOCK_COMPLETE",
+      "preparation": {
+        "documents": [
+          "First evidence.",
+          "Same document text.",
+          "Same document text.",
+          "Fixture authority number 4.",
+          "Fixture authority number 5.",
+          "Fixture authority number 6.",
+          "Fixture authority number 7.",
+          "Fixture authority number 8.",
+          "Fixture authority number 9.",
+          "Fixture authority number 10.",
+          "Second evidence.",
+          "Fixture authority number 11."
+        ],
+        "passages": [
+          {
+            "document_index": 0,
+            "case_id": "mock_candidate_01.txt",
+            "case_rank": 1,
+            "hit_ref": "8a295379593de5a54ee7ac74f7539b03d0cf150e993d52d7317c1c077da3409f",
+            "source_hash": "e7dfcdaf806d3382b753db51eb9117db62f388fcf92c17d2cd2fdb30595dbea4",
+            "span_bytes": [
+              0,
+              15
+            ]
+          },
+          {
+            "document_index": 1,
+            "case_id": "mock_candidate_02.txt",
+            "case_rank": 2,
+            "hit_ref": "d9e2a59e5f1502cb479831cc3ecf6f602313980945f055b7d71149e0eb99d214",
+            "source_hash": "e1317ff64b655d62bb61063e7c8b8a287201166a50f850694639349f3bc61e23",
+            "span_bytes": [
+              0,
+              19
+            ]
+          },
+          {
+            "document_index": 2,
+            "case_id": "mock_candidate_03.txt",
+            "case_rank": 3,
+            "hit_ref": "8ba3838e6c90f2fd4a6c46267aa7b623170129cc5118b9dcc58310e1bc4c7fac",
+            "source_hash": "e1317ff64b655d62bb61063e7c8b8a287201166a50f850694639349f3bc61e23",
+            "span_bytes": [
+              0,
+              19
+            ]
+          },
+          {
+            "document_index": 3,
+            "case_id": "mock_candidate_04.txt",
+            "case_rank": 4,
+            "hit_ref": "a464530123bc6a4d479ac7483fd92faceda733d8872e802843217a6941e35af9",
+            "source_hash": "e55ac61666c08b74494ebbb2432faeeab1c7424badfa8165ccc5953a976a29e3",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 4,
+            "case_id": "mock_candidate_05.txt",
+            "case_rank": 5,
+            "hit_ref": "0014818af296fbc9a2c16f37526e1ed77d45237eabecc63d5fbce6b0a5c86ab9",
+            "source_hash": "c6665d5eaed465576eb711a438c8f8485a53563cd47cae583624a04bcbdc0c65",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 5,
+            "case_id": "mock_candidate_06.txt",
+            "case_rank": 6,
+            "hit_ref": "1bfe0c48689a0575035d9f85aadf15dd8fa8d12d96fcc5175e978db3c0b6ad69",
+            "source_hash": "e0aa256610064753c603a08d7facae1360be6b16556309def36c7f154ee078e3",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 6,
+            "case_id": "mock_candidate_07.txt",
+            "case_rank": 7,
+            "hit_ref": "e0292b0610b0945e88dad4bbb481a109d7bf1f0fc9db7abeafd35153b187a565",
+            "source_hash": "e0c45a993db4f47bba6ef45f8f3a8298810ab1ecbbd3b447c71c64ce7604d44b",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 7,
+            "case_id": "mock_candidate_08.txt",
+            "case_rank": 8,
+            "hit_ref": "58d214f12a6647106a9f3bf077d5edb5527057bf43467f9b888fb82c4b24b838",
+            "source_hash": "71582747b706652ebe1cace98e5eac4929e39061bdcbb99a3b1c93f6cf8ba98a",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 8,
+            "case_id": "mock_candidate_09.txt",
+            "case_rank": 9,
+            "hit_ref": "e4743fbc2cae259b0ba8a6e361186571248374f4739f82d6200a68b0934ec72a",
+            "source_hash": "ea9e6acc01449665fd088b95d502e1f247f2b72c5fd08bafe7f3faf27ef4afe8",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 9,
+            "case_id": "mock_candidate_10.txt",
+            "case_rank": 10,
+            "hit_ref": "79f2683805f1d42aeb11b206ca71d5f9d4ed6d791cfd583666ea9f002a332b61",
+            "source_hash": "f91a7c4262b071614fc6ea5001df7148ea8e8ad56e4c2280bfc683f9a4344fba",
+            "span_bytes": [
+              0,
+              28
+            ]
+          },
+          {
+            "document_index": 10,
+            "case_id": "mock_candidate_01.txt",
+            "case_rank": 1,
+            "hit_ref": "59fe81acd1f5bf735e9cc9d339a5c361a23a61b8b34e4b10630f232366540481",
+            "source_hash": "e7dfcdaf806d3382b753db51eb9117db62f388fcf92c17d2cd2fdb30595dbea4",
+            "span_bytes": [
+              16,
+              32
+            ]
+          },
+          {
+            "document_index": 11,
+            "case_id": "mock_candidate_11.txt",
+            "case_rank": 11,
+            "hit_ref": "a230c16ec22a18f5bd9cffbaeabdb38169c1e5a7201a14f5511510a1dca635cb",
+            "source_hash": "9986fce134a82e2c39b68ebf8b286a72b4dc36131f61a4b39b6139866c4ea065",
+            "span_bytes": [
+              0,
+              28
+            ]
+          }
+        ]
+      },
+      "preparation_binding": "4f5b3072ef5452a8fd33d5a2c6caf7baa06467d5d90efdd8e2ba688f99d0004f",
+      "cohort_censored": false
+    },
+    {
+      "run_id": "MOCK_R27C",
+      "query_case_id": "mock_query_02.txt",
+      "search_query_id": "mock_search_02",
+      "need_id": "mock_need_02",
+      "variant": "PROPOSITION",
+      "query": "Identify the authority.\nThe Court stated the rule.",
+      "query_sha256": "d224ed50730a3504a66b29dd49d5497f812e2d2125d55c421d71e725bbad6412",
+      "documents": [
+        "First evidence.",
+        "Same document text.",
+        "Same document text.",
+        "Fixture authority number 4.",
+        "Fixture authority number 5.",
+        "Fixture authority number 6.",
+        "Fixture authority number 7.",
+        "Fixture authority number 8.",
+        "Fixture authority number 9.",
+        "Fixture authority number 10.",
+        "Second evidence.",
+        "Fixture authority number 11."
+      ],
+      "documents_sha256": "f6373a8a0f21baad517812e5d171cffcead9061d62c3caeb11f345147d5de91d",
+      "passages": [
+        {
+          "document_index": 0,
+          "case_id": "mock_candidate_01.txt",
+          "case_rank": 1,
+          "hit_ref": "8a295379593de5a54ee7ac74f7539b03d0cf150e993d52d7317c1c077da3409f",
+          "source_hash": "e7dfcdaf806d3382b753db51eb9117db62f388fcf92c17d2cd2fdb30595dbea4",
+          "span_bytes": [
+            0,
+            15
+          ]
+        },
+        {
+          "document_index": 1,
+          "case_id": "mock_candidate_02.txt",
+          "case_rank": 2,
+          "hit_ref": "d9e2a59e5f1502cb479831cc3ecf6f602313980945f055b7d71149e0eb99d214",
+          "source_hash": "e1317ff64b655d62bb61063e7c8b8a287201166a50f850694639349f3bc61e23",
+          "span_bytes": [
+            0,
+            19
+          ]
+        },
+        {
+          "document_index": 2,
+          "case_id": "mock_candidate_03.txt",
+          "case_rank": 3,
+          "hit_ref": "8ba3838e6c90f2fd4a6c46267aa7b623170129cc5118b9dcc58310e1bc4c7fac",
+          "source_hash": "e1317ff64b655d62bb61063e7c8b8a287201166a50f850694639349f3bc61e23",
+          "span_bytes": [
+            0,
+            19
+          ]
+        },
+        {
+          "document_index": 3,
+          "case_id": "mock_candidate_04.txt",
+          "case_rank": 4,
+          "hit_ref": "a464530123bc6a4d479ac7483fd92faceda733d8872e802843217a6941e35af9",
+          "source_hash": "e55ac61666c08b74494ebbb2432faeeab1c7424badfa8165ccc5953a976a29e3",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 4,
+          "case_id": "mock_candidate_05.txt",
+          "case_rank": 5,
+          "hit_ref": "0014818af296fbc9a2c16f37526e1ed77d45237eabecc63d5fbce6b0a5c86ab9",
+          "source_hash": "c6665d5eaed465576eb711a438c8f8485a53563cd47cae583624a04bcbdc0c65",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 5,
+          "case_id": "mock_candidate_06.txt",
+          "case_rank": 6,
+          "hit_ref": "1bfe0c48689a0575035d9f85aadf15dd8fa8d12d96fcc5175e978db3c0b6ad69",
+          "source_hash": "e0aa256610064753c603a08d7facae1360be6b16556309def36c7f154ee078e3",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 6,
+          "case_id": "mock_candidate_07.txt",
+          "case_rank": 7,
+          "hit_ref": "e0292b0610b0945e88dad4bbb481a109d7bf1f0fc9db7abeafd35153b187a565",
+          "source_hash": "e0c45a993db4f47bba6ef45f8f3a8298810ab1ecbbd3b447c71c64ce7604d44b",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 7,
+          "case_id": "mock_candidate_08.txt",
+          "case_rank": 8,
+          "hit_ref": "58d214f12a6647106a9f3bf077d5edb5527057bf43467f9b888fb82c4b24b838",
+          "source_hash": "71582747b706652ebe1cace98e5eac4929e39061bdcbb99a3b1c93f6cf8ba98a",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 8,
+          "case_id": "mock_candidate_09.txt",
+          "case_rank": 9,
+          "hit_ref": "e4743fbc2cae259b0ba8a6e361186571248374f4739f82d6200a68b0934ec72a",
+          "source_hash": "ea9e6acc01449665fd088b95d502e1f247f2b72c5fd08bafe7f3faf27ef4afe8",
+          "span_bytes": [
+            0,
+            27
+          ]
+        },
+        {
+          "document_index": 9,
+          "case_id": "mock_candidate_10.txt",
+          "case_rank": 10,
+          "hit_ref": "79f2683805f1d42aeb11b206ca71d5f9d4ed6d791cfd583666ea9f002a332b61",
+          "source_hash": "f91a7c4262b071614fc6ea5001df7148ea8e8ad56e4c2280bfc683f9a4344fba",
+          "span_bytes": [
+            0,
+            28
+          ]
+        },
+        {
+          "document_index": 10,
+          "case_id": "mock_candidate_01.txt",
+          "case_rank": 1,
+          "hit_ref": "59fe81acd1f5bf735e9cc9d339a5c361a23a61b8b34e4b10630f232366540481",
+          "source_hash": "e7dfcdaf806d3382b753db51eb9117db62f388fcf92c17d2cd2fdb30595dbea4",
+          "span_bytes": [
+            16,
+            32
+          ]
+        },
+        {
+          "document_index": 11,
+          "case_id": "mock_candidate_11.txt",
+          "case_rank": 11,
+          "hit_ref": "a230c16ec22a18f5bd9cffbaeabdb38169c1e5a7201a14f5511510a1dca635cb",
+          "source_hash": "9986fce134a82e2c39b68ebf8b286a72b4dc36131f61a4b39b6139866c4ea065",
+          "span_bytes": [
+            0,
+            28
+          ]
+        }
+      ],
+      "sources": {
+        "mock_candidate_01.txt": "First evidence.\nSecond evidence.",
+        "mock_candidate_02.txt": "Same document text.",
+        "mock_candidate_03.txt": "Same document text.",
+        "mock_candidate_04.txt": "Fixture authority number 4.",
+        "mock_candidate_05.txt": "Fixture authority number 5.",
+        "mock_candidate_06.txt": "Fixture authority number 6.",
+        "mock_candidate_07.txt": "Fixture authority number 7.",
+        "mock_candidate_08.txt": "Fixture authority number 8.",
+        "mock_candidate_09.txt": "Fixture authority number 9.",
+        "mock_candidate_10.txt": "Fixture authority number 10.",
+        "mock_candidate_11.txt": "Fixture authority number 11."
+      },
+      "token_status": "MOCK",
+      "pair_tokens": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+      ],
+      "historical_mapping_status": "UNKNOWN",
+      "cohort": "MOCK_COMPLETE",
+      "preparation": {
+        "documents": [
+          "First evidence.",
+          "Same document text.",
+          "Same document text.",
+          "Fixture authority number 4.",
+          "Fixture authority number 5.",
+          "Fixture authority number 6.",
+          "Fixture authority number 7.",
+          "Fixture authority number 8.",
+          "Fixture authority number 9.",
+          "Fixture authority number 10.",
+          "Second evidence.",
+          "Fixture authority number 11."
+        ],
+        "passages": [
+          {
+            "document_index": 0,
+            "case_id": "mock_candidate_01.txt",
+            "case_rank": 1,
+            "hit_ref": "8a295379593de5a54ee7ac74f7539b03d0cf150e993d52d7317c1c077da3409f",
+            "source_hash": "e7dfcdaf806d3382b753db51eb9117db62f388fcf92c17d2cd2fdb30595dbea4",
+            "span_bytes": [
+              0,
+              15
+            ]
+          },
+          {
+            "document_index": 1,
+            "case_id": "mock_candidate_02.txt",
+            "case_rank": 2,
+            "hit_ref": "d9e2a59e5f1502cb479831cc3ecf6f602313980945f055b7d71149e0eb99d214",
+            "source_hash": "e1317ff64b655d62bb61063e7c8b8a287201166a50f850694639349f3bc61e23",
+            "span_bytes": [
+              0,
+              19
+            ]
+          },
+          {
+            "document_index": 2,
+            "case_id": "mock_candidate_03.txt",
+            "case_rank": 3,
+            "hit_ref": "8ba3838e6c90f2fd4a6c46267aa7b623170129cc5118b9dcc58310e1bc4c7fac",
+            "source_hash": "e1317ff64b655d62bb61063e7c8b8a287201166a50f850694639349f3bc61e23",
+            "span_bytes": [
+              0,
+              19
+            ]
+          },
+          {
+            "document_index": 3,
+            "case_id": "mock_candidate_04.txt",
+            "case_rank": 4,
+            "hit_ref": "a464530123bc6a4d479ac7483fd92faceda733d8872e802843217a6941e35af9",
+            "source_hash": "e55ac61666c08b74494ebbb2432faeeab1c7424badfa8165ccc5953a976a29e3",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 4,
+            "case_id": "mock_candidate_05.txt",
+            "case_rank": 5,
+            "hit_ref": "0014818af296fbc9a2c16f37526e1ed77d45237eabecc63d5fbce6b0a5c86ab9",
+            "source_hash": "c6665d5eaed465576eb711a438c8f8485a53563cd47cae583624a04bcbdc0c65",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 5,
+            "case_id": "mock_candidate_06.txt",
+            "case_rank": 6,
+            "hit_ref": "1bfe0c48689a0575035d9f85aadf15dd8fa8d12d96fcc5175e978db3c0b6ad69",
+            "source_hash": "e0aa256610064753c603a08d7facae1360be6b16556309def36c7f154ee078e3",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 6,
+            "case_id": "mock_candidate_07.txt",
+            "case_rank": 7,
+            "hit_ref": "e0292b0610b0945e88dad4bbb481a109d7bf1f0fc9db7abeafd35153b187a565",
+            "source_hash": "e0c45a993db4f47bba6ef45f8f3a8298810ab1ecbbd3b447c71c64ce7604d44b",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 7,
+            "case_id": "mock_candidate_08.txt",
+            "case_rank": 8,
+            "hit_ref": "58d214f12a6647106a9f3bf077d5edb5527057bf43467f9b888fb82c4b24b838",
+            "source_hash": "71582747b706652ebe1cace98e5eac4929e39061bdcbb99a3b1c93f6cf8ba98a",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 8,
+            "case_id": "mock_candidate_09.txt",
+            "case_rank": 9,
+            "hit_ref": "e4743fbc2cae259b0ba8a6e361186571248374f4739f82d6200a68b0934ec72a",
+            "source_hash": "ea9e6acc01449665fd088b95d502e1f247f2b72c5fd08bafe7f3faf27ef4afe8",
+            "span_bytes": [
+              0,
+              27
+            ]
+          },
+          {
+            "document_index": 9,
+            "case_id": "mock_candidate_10.txt",
+            "case_rank": 10,
+            "hit_ref": "79f2683805f1d42aeb11b206ca71d5f9d4ed6d791cfd583666ea9f002a332b61",
+            "source_hash": "f91a7c4262b071614fc6ea5001df7148ea8e8ad56e4c2280bfc683f9a4344fba",
+            "span_bytes": [
+              0,
+              28
+            ]
+          },
+          {
+            "document_index": 10,
+            "case_id": "mock_candidate_01.txt",
+            "case_rank": 1,
+            "hit_ref": "59fe81acd1f5bf735e9cc9d339a5c361a23a61b8b34e4b10630f232366540481",
+            "source_hash": "e7dfcdaf806d3382b753db51eb9117db62f388fcf92c17d2cd2fdb30595dbea4",
+            "span_bytes": [
+              16,
+              32
+            ]
+          },
+          {
+            "document_index": 11,
+            "case_id": "mock_candidate_11.txt",
+            "case_rank": 11,
+            "hit_ref": "a230c16ec22a18f5bd9cffbaeabdb38169c1e5a7201a14f5511510a1dca635cb",
+            "source_hash": "9986fce134a82e2c39b68ebf8b286a72b4dc36131f61a4b39b6139866c4ea065",
+            "span_bytes": [
+              0,
+              28
+            ]
+          }
+        ]
+      },
+      "preparation_binding": "4f5b3072ef5452a8fd33d5a2c6caf7baa06467d5d90efdd8e2ba688f99d0004f",
+      "cohort_censored": false
+    }
+  ],
+  "context_enabled": false,
+  "reuse_identical": false,
+  "operator_authorized": false,
+  "mock_plan": {
+    "BASELINE": {
+      "scores": [
+        0.99,
+        0.98,
+        0.97,
+        0.96,
+        0.95,
+        0.94,
+        0.9299999999999999,
+        0.9199999999999999,
+        0.91,
+        0.9,
+        0.89,
+        0.88
+      ]
+    },
+    "PROPOSITION": {
+      "scores": [
+        0.99,
+        0.98,
+        0.97,
+        0.96,
+        0.95,
+        0.94,
+        0.9299999999999999,
+        0.9199999999999999,
+        0.91,
+        0.9,
+        0.89,
+        0.999
+      ]
+    }
+  }
+}
