@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**17/12/2026 · PLAN_ONLY** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Codex Q2.3c](CM4_Q23C_OPERATIONS_CODEX.md) · [Codex R2.7c](CM4_R27C_HARNESS_CODEX.md) · [AG phần B](CM4_R27B_PART_B_AG.md)
+**17/12/2026 · B2 ĐÃ ĐƯỢC PHÊ DUYỆT** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [AG R2.7d chạy B2](CM4_R27D_B2_AG.md) · [Codex R2.7c.1](CM4_R27C1_COMPAT_CODEX.md) · [Codex Q2.3d](CM4_Q23D_TELEMETRY_CODEX.md)
 
 ## 1. Mục tiêu và ranh giới công việc
 
@@ -8,15 +8,15 @@ Tăng số candidate case gold đi đến Review và tăng tỷ lệ chọn đú
 
 | Hướng | Giả thuyết | Giữ cố định | Mốc tiếp theo |
 |---|---|---|---|
-| Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Q2.3c cấu hình vận hành và số liệu host |
-| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | R2.7c kiểm công cụ bằng mock, AG tiếp tục phần B |
+| Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Q2.3d tối ưu telemetry theo phần thay đổi |
+| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | AG chạy đối chứng B2, Codex kiểm tương thích riêng |
 
-Ba việc bắt đầu độc lập từ main. AG dùng builder cố định, không chờ R2.7c. Dữ liệu trao đổi giữa AG và R2.7c theo mục 6.2. Không merge hai nhánh. Việc chạy đối chứng reranker không phụ thuộc cấu hình Review. Không thực thi GPU hoặc campaign ở đợt này.
+**Quyền mới ngày 17/12/2026.** Người dùng chốt cả ba quyết định. AG được tải tokenizer đúng revision, cài dependency cách ly và tự chuyển sang chạy GPU B2 khi kiểm tra kỹ thuật đạt, không chờ phê duyệt lần nữa. Quyền này thay thế điểm dừng offline ở các hướng dẫn cũ cho đúng phạm vi mục 6.2. Không đặt trần USD. Codex chỉ chuẩn bị nền và kiểm local. Không merge nhánh.
 
 ## 2. Base và dữ liệu
 
 - Đọc tài liệu mới tại checkout main `E:/Git/coliee-case-retrieval`, cả khi nhánh thử chưa có tài liệu này. Kiểm tra `git rev-parse --show-toplevel`, `git worktree list`, HEAD, trạng thái, import path, AGENTS.md, CM4_CURRENT.md và CASE_TERMINOLOGY.md trước sửa.
-- Base chung cố định `f9c1ce48657b69310db10ee5475dcdac61e7fac2` trên `codex/review-efficiency-m2c2`. Tiếp tục hai worktree hiện có của `codex/review-quality` tại `5bcc30c` và `codex/retrieval-quality` tại `a5fa871`. Không merge main vào nhánh thử.
+- Base chung cố định `f9c1ce48657b69310db10ee5475dcdac61e7fac2` trên `codex/review-efficiency-m2c2`. Tiếp tục hai worktree hiện có của `codex/review-quality` tại `a667941` và `codex/retrieval-quality` tại `015320c`. Không merge main vào nhánh thử.
 - Kế thừa M1, M2a, M2b.1 và M2c.1. M2b.2 chưa đủ provenance để cắt context. Giữ M2c.2 tắt mặc định vì chỉ giảm 67 input tokens trên 704 lượt khi bật thử. Hoãn M2c.3, batching và thay đổi model/chunk/reranker. Giữ guard, coverage, receipt, manifest, resume, source hash, offsets, snapshot và pin lịch sử.
 - Đọc các audit local dưới `pipeline_v2/reviews/` tại main. `cm4_quality_funnel_audit_20261216` có GOLD_JOURNEY, QUALITY_FUNNEL, RANKING_SENSITIVITY, ORACLE_UPPER_BOUND và QUALITY_COST_FRONTIER. `cm4_citation_intelligence_audit_20261216` có NEED_TARGET_MATRIX, TOOL_CAPABILITIES và CONTEXT_RECALL_CORRECTED. `cm4_review_decision_audit_20261216` có REVIEW_DECISIONS, UNRESOLVED_BREAKDOWN, PROMPT_FINDINGS và RECHECK_BENCHMARK. Các thư mục này có thể không được theo dõi trong Git. Đối chiếu request gốc khi kết luận lỗi. Thiếu dữ liệu thì báo phần chưa xác minh.
 - Trên Production hoàn chỉnh, 12 gold trong pool → 7 vào Review → 4 TP, 7 FP, 8 FN. Trên E1 ghép cặp, 6 gold → 5 trong pool → 4 vào Review → 2 TP, 1 FP, 4 FN. Không gán nguyên nhân cho Survey chỉ từ việc án xuất hiện trong pool của search query khác. Không gộp run dở, retry hoặc query case lặp thành mẫu độc lập.
@@ -60,7 +60,7 @@ Checkpoint `56c0d8e906f92a05f77e60fc8b1dab6cd16864ae` trên `codex/review-qualit
 
 Lỗi khôi phục request_key của release trên đường legacy khi input_policy=None đã tái hiện trước/sau Q1. Nhánh compact v2 khôi phục được. Chuyển lỗi legacy, kiểm continuation và truy cập sau pending sang Q4. Q2.1 chỉ làm cho vùng nguồn tra được bằng CPU. Việc có index không chứng minh model đọc được vùng đó.
 
-## 5. Review Quality · Cấu hình và đo Compact Profile
+## 5. Review Quality · Tối ưu telemetry độc lập với B2
 
 [Q2.1](CM4_Q2_SOURCE_INDEX_CODEX.md) đã bảo toàn 96.919/96.919 byte trên 7 nguồn. Nhận diện vùng đạt 14/14 tín hiệu thường và 5/10 thử thách tiếng Pháp. Bản serialize index trên hai nguồn lịch sử lớn khoảng 7–10 lần nguồn. Dùng index để tra cứu ở host. Không suy ra trường vắng mặt chỉ vì parser bỏ sót vùng.
 
@@ -74,7 +74,8 @@ Lỗi khôi phục request_key của release trên đường legacy khi input_po
 | Q2.3a · `e21ea84` | Single-line explicit tăng 25.365 token trên 704 attempts, uncertainty tăng 35.345. Selective chỉ chạy fallback explicit trong replay này | 704/704 strict replay UNKNOWN ở `transport_fingerprint`. Không sửa frozen spec, pins hoặc verifier để ép PASS |
 | [Q2.2c](CM4_Q22C_FIX_CODEX.md) · `c8ee137` | Sửa 24/24 regression, giữ 702/702 spans. 117/118 test đạt, assertion v2 cần cập nhật | Giữ số liệu gốc cho bốn xung đột tên án và HN-027. Hai tập nay chỉ là hồi quy |
 | [Q2.3b](CM4_Q23B_INTEGRATION_CODEX.md) · `5bcc30c` | 188 PASS, 4 skip thiếu corpus pilot. OFF khớp base trên 6 tình huống. Khi có profile tăng 46–79 token trong benchmark | Engine đã nhận compact_case_profile. Chưa có CLI vận hành hoặc bằng chứng F1 |
-| [Q2.3c](CM4_Q23C_OPERATIONS_CODEX.md) | Chuyển chế độ qua CLI/config tới đúng Engine, ràng buộc version và resume, đo mức sử dụng ở host | OFF tương thích cấu hình cũ. Không đổi selector, trường, payload hoặc cấp quyền. Chỉ kiểm fixture/mock |
+| [Q2.3c](CM4_Q23C_OPERATIONS_CODEX.md) · `a667941` | CLI/config và restore đã tích hợp, OFF mặc định. Collector vẫn đọc O(N) mỗi checkpoint | Sáu test bị chặn vì tokenizer chat, hai lỗi cũ tái hiện trên base. Không dùng tokenizer reranker thay thế |
+| [Q2.3d](CM4_Q23D_TELEMETRY_CODEX.md) | Cập nhật phần thay đổi, giữ full recompute làm đối chứng và fallback | Kết quả tương đương khi retry, crash và resume. Không đổi payload hoặc chính sách |
 | Q3 · Citation target | Tạo giả thuyết sau Survey từ query case. Tách trực tiếp/lồng, liên kết nhiều need, không tự hợp nhất chỉ vì giống tên. Trong nhánh này chỉ gắn thông tin cho Review, không đổi search query hoặc mở cặp mới | Đo target bị gộp, tách sai, thiếu, trùng và chưa rõ. Selector không được xem annotation chấm điểm. Tách kết quả fixture khỏi target do model thực sự nhận diện |
 | Q4 · Context enrichment | Thử T8 giữ writer snapshot, thêm có chọn lọc câu dẫn, attribution, header và đoạn ngoài batch. Tận dụng tool sẵn có trước khi thêm action. Khi vượt cap, giữ nguồn gốc và mở rộng theo yêu cầu | Đo riêng phần giữ được trong batch, phần bổ sung ngoài batch, số đọc lại và truncation. Không đánh dấu phần chưa hiển thị là delivered. Không dùng ±300 byte làm bằng chứng loại đoạn |
 | Q5 · Đối chiếu | Đánh giá target, identity, attribution, mâu thuẫn và nguồn thứ ba trong một lượt khi đủ evidence. Giữ đường kiểm định danh và unresolved khi chưa đủ, không giả định xóa mọi release | Kiểm ref đúng án và target, không nhận shared quotation làm bằng chứng duy nhất. Báo chi phí, FP/FN mới và cũ sau đối chứng thật |
@@ -84,7 +85,7 @@ Dùng ca hồi quy `053591.txt` với `030760.txt` (nguồn 2008 và viện dẫ
 
 Audit ghi 15/21 need liên quan header và 5/21 có phụ thuộc thân văn bản xuyên batch, có thể giao nhau. T5–T7 giữ 114/123 đơn vị bắt buộc trong batch khi bổ sung 27 đơn vị ngoài batch. Vì vậy thử bổ sung trước khi cắt. Các số 14/14 target, hiệu quả R6, chi phí T7 và lợi ích recheck vẫn cần xác minh. Không coi 124/126 unresolved chưa gắn target là lý do hạ chuẩn verdict.
 
-## 6. Retrieval Quality · Công cụ đối chứng và kiểm tra khả thi
+## 6. Retrieval Quality · Controlled Rerank B2 đã được giao cho AG
 
 [R1](CM4_R1_SHORTLIST_CODEX.md) đạt 36/36 test và khớp 86/86 search query khi tái dựng preparation. Còn giới hạn asset archive và cache bridge. [AG audit passage](CM4_PASSAGE_EVIDENCE_AG.md) đã có kết quả local tại `pipeline_v2/reviews/cm4_passage_evidence_audit_20261216/`. Giữ B0 Top 10 passage, pool 50 trong runtime.
 
@@ -99,9 +100,9 @@ Audit ghi 15/21 need liên quan header và 5/21 có phụ thuộc thân văn b�
 | [R2.7a](CM4_R27A_BLIND_PASSAGE_AG.md) | 381 cặp mù. Trong các đường gold ngoài Top 10, agent chấm passage phù hợp nhưng rank thấp ở 14/24 Production và 10/10 E1 | Đây là chẩn đoán theo đường, không phải số án phục hồi. 55 mô tả do agent viết không làm đầu vào tự động |
 | [R2.7b](CM4_R27B_INPUT_CODEX.md) · `a5fa871` | BASELINE khớp 86/86, 6.354 documents đúng thứ tự. 344 dòng gồm 216 READY và 128 IDENTICAL | 25.416 lượt cặp của bốn biến thể chưa kiểm token bằng đúng tokenizer. Lỗi hồi quy do thiếu tokenizer chat là asset khác |
 | [AG phần A](CM4_R27B_PREPARATION_AG.md) | Inventory, evaluator và 8 test đã hoàn tất. 13 search query có 31 slot mơ hồ, 4 slot thuộc Top 10 | Giữ nguyên checkpoint và báo cáo cũ. Không suy ánh xạ từ text hoặc điểm trùng |
-| [Codex R2.7c](CM4_R27C_HARNESS_CODEX.md) | CLI đối chứng, lưu trạng thái, chặn gửi lại khi chưa rõ kết quả, đánh giá theo cặp | Kiểm bằng mock, không kết nối dịch vụ thật |
-| [AG phần B](CM4_R27B_PART_B_AG.md) | Kiểm CLI R2.7b, tokenizer, mapping, dự toán, điều kiện dừng | Báo sẵn sàng từng hạng mục. Không tự cấp ngân sách |
-| Đối chứng thật · Chưa giao | Ưu tiên BASELINE + PROPOSITION cho Production hoàn chỉnh. CONTEXT chỉ dự toán tùy chọn | Cần quyết định riêng sau nghiệm thu R2.7c và phần B. Không thay DualSearch hay chạy toàn pipeline |
+| [R2.7c](CM4_R27C_HARNESS_CODEX.md) · `015320c` | 26/26 test mock. Hai lỗi regression thiếu asset. Adapter thật chưa kiểm live | [R2.7c.1](CM4_R27C1_COMPAT_CODEX.md) kiểm tương thích, không thêm trần USD |
+| [AG phần B](CM4_R27B_PART_B_AG.md) | Khớp 344/344 dòng. Thiếu tokenizer và transformers ở môi trường cũ. Giữ 13 mapping lịch sử UNKNOWN | Kế thừa artifact đã kiểm, không chạy lại phần A/B từ đầu |
+| [AG R2.7d](CM4_R27D_B2_AG.md) | Chuẩn bị asset, xác minh, tự chạy ba biến thể và đánh giá theo cặp | Chỉ Production_complete. Dừng khi lỗi, unknown hoặc nguy cơ trùng. Không mở R3 hoặc pipeline pilot |
 | R4 | Phân tích trường hợp ngoài pool, cơ chế mở rộng có điều kiện | Không bịa điểm cho passage chưa chấm. Nếu cần retrieval/rerank mới, ghi yêu cầu thử nghiệm riêng cho AG |
 | R5 | Thử search query theo target sau khi Q3 có contract ổn định | Là thí nghiệm mới vì thay đổi upstream. Không gộp vào so sánh R1–R3 |
 
@@ -128,13 +129,14 @@ Các đường dẫn là placeholder. Dùng schema, adapter và sidecar ở comm
 
 Status gồm READY, IDENTICAL, UNKNOWN và INVALID. READY chỉ xác nhận dựng được chuỗi offline. IDENTICAL ghi biến thể trùng và không tính thành phép thử mới. UNKNOWN giữ phần thiếu bằng chứng, INVALID ghi sai ràng buộc. Không hợp thức hóa dữ liệu thiếu bằng baseline. Đầu vào scorer chỉ gồm query và documents. Mọi hash, refs, trạng thái và phiên bản ở host.
 
-### 6.2. Đối chứng và tiêu chí trước khi chạy
+### 6.2. B2 · Quyền vận hành và tiêu chí quyết định
 
 - Cả hai bên dùng đầu ra R2.7b mục 6.1 và admission order. Định danh logic gồm run, query case, search query, need, variant, hash query, digest documents và cấu hình scorer. Tách ID attempt vật lý, mapping theo index và kết quả. Không gửi gold, hash, metadata tổ chức thử nghiệm vào nội dung model.
-- Production 51 search query / 3.847 documents / 506 batches mỗi nhánh. E1 21 / 1.572 và partial 14 / 935 báo riêng. Production có một PROPOSITION trùng baseline với 73 documents. So sánh đề xuất chạy đủ hai nhánh và phương án dùng lại kết quả trùng khi chứng minh được tương đương. Không mặc định tái sử dụng score lịch sử. CONTEXT chỉ có 45 đầu vào mới ngoài hai biến thể đầu trên toàn inventory. ATTRIBUTION trùng CONTEXT 86/86.
-- Tách eligibility nội dung, token, mapping, chi phí và trạng thái công cụ. AG xuất bảng tương thích theo khóa mục 6.1, báo mapping EXACT/UNKNOWN và lý do. R2.7c nhận cùng contract, không phụ thuộc file chưa có của AG. Có thể kiểm bằng fixture trước. Trước chạy thật đối chiếu hai bên trên cùng input, không sửa artifacts lịch sử để khớp.
-- Chưa chạy nếu thiếu tokenizer đúng revision, có cặp vượt cap, chưa xử lý mapping ảnh hưởng đánh giá, baseline không tái hiện được, ngân sách chưa được phê duyệt hoặc chưa kiểm dừng/resume. Báo riêng phần khả thi, không âm thầm thu nhỏ mẫu. Không để thiếu dữ liệu ở partial chặn đánh giá độc lập của nhóm hoàn chỉnh đủ điều kiện.
-- Sau khi được giao riêng, AG mới chốt tập, ngân sách, pins và vận hành. Chỉ cân nhắc đưa biến thể vào pipeline nếu tăng gold duy nhất trên nhóm hoàn chỉnh, không mất gold cũ theo từng query case, không vượt ngân sách và đối chiếu được evidence. Không diễn giải Recall@10 thành F1 cuối. Nếu không đạt, giữ B0.
+- Chỉ Production_complete, giữ nguyên hai run PROD_SELECTED10_EVFIX (23 search query) và PROD_CONTINUE_C74BFD (28 search query) theo inventory, không gộp ID. Gồm 016438.txt (6), 024310.txt (4), 028250.txt (13), 038947.txt (15), 053591.txt (13). Tổng 51 search query, 3.847 documents mỗi biến thể. Chạy BASELINE mới, PROPOSITION chính và CONTEXT bổ sung, cùng pool tối đa 50, passage, model 0.6B, GPU L4, batch 8, cap 8192, Top 10. Không chạy ATTRIBUTION, E1, partial, retrieval mới, Survey hay Review.
+- 153 lượt logic, 11.541 cặp trước khử trùng. Dự kiến 51 + 50 + 23 = 124 request vật lý, 9.437 cặp khi 29 lượt trùng đủ điều kiện dùng lại. Chỉ tái sử dụng receipt SUCCESS cùng phép đo, mapping và signature. Không máy móc dùng tổng dry-run làm số gửi. Không dùng score lịch sử thay BASELINE. Tính trước counters kỹ thuật theo signature thực, gồm padded tokens và batches. Không có trần USD hay yêu cầu duyệt giá, không triển khai hard deadline mới. Theo dõi chi phí và thời gian kể cả lỗi.
+- Dùng checkout cách ly đúng commit. AG tự chạy khi xác minh đủ tokenizer, bindings trước gửi, protocol, worker, giới hạn kỹ thuật, journal và không còn lỗi chặn. Không cần chờ Q2.3d. Nếu Codex phát hiện lỗi ảnh hưởng B2, dừng phần bị ảnh hưởng. Bản sửa chỉ dùng sau nghiệm thu trước khi khóa phép đo mới, không đổi code/pins giữa run.
+- Không retry tự động, một request in-flight. Dừng khi lỗi đầu tiên, UNKNOWN, sai binding, receipt bất thường hoặc nguy cơ trùng. Giữ journal và đối soát bằng call ID. Không gửi lại, không fresh lại để vượt lỗi. Ghi riêng 13 mapping cũ chưa xác định, chỉ cần chứng minh mapping mới cho Production.
+- So baseline mới với lịch sử 7/12, báo drift. Chỉ cân nhắc áp dụng nếu tăng gold duy nhất so với baseline mới, không mất gold theo từng query case, không sai binding. Khi baseline khớp, mục tiêu ít nhất 8/12. Báo riêng cả hai so sánh. Không suy F1 cuối hoặc tự bật runtime.
 
 
 ## 7. Đối chứng, cách tính và quyết định
@@ -148,7 +150,7 @@ Dùng tên cấu hình sau để tránh nhầm với E1-Compact Survey. Cả b�
 | Chỉ shortlist | Phiên bản R đã chọn | Base | Thêm candidate case có dẫn đến TP thật hay thêm FP? |
 | Kết hợp | Phiên bản R đã chọn | Phiên bản Q đã chọn | Có lợi ích tăng thêm so với từng hướng và chi phí chấp nhận được không? |
 
-1. Chốt trước biến can thiệp, phiên bản, điều kiện dừng, tiêu chí chất lượng, ngân sách và kế hoạch phân tích. Chạy hai hướng riêng trước. Chỉ thử kết hợp khi kết quả riêng đủ căn cứ. Nếu dùng chung bằng chứng frozen thì xác minh hash, ID và điểm phân kỳ đầu tiên. Không giả định kết quả downstream cũ sau phân kỳ.
+1. Chốt trước biến can thiệp, phiên bản, điều kiện dừng, tiêu chí chất lượng, giới hạn kỹ thuật và kế hoạch phân tích. Chạy hai hướng riêng trước. Chỉ thử kết hợp khi kết quả riêng đủ căn cứ. Nếu dùng chung bằng chứng frozen thì xác minh hash, ID và điểm phân kỳ đầu tiên. Không giả định kết quả downstream cũ sau phân kỳ.
 2. Tách phát triển và đánh giá theo query case, giữ mọi run cùng ID trong cùng nhóm. Tập lịch sử đã được xem nhiều lần chỉ dùng phát triển. Dữ liệu mới độc lập do AG chọn khi được giao vận hành. Không dùng lại campaign/pins cũ để áp code mới, không fresh lại query case đã có inference chỉ để thử bản sửa. Dùng lại artifact tương thích theo quy trình được phép, nếu không tương đương ghi rõ thiếu đối chứng.
 3. Báo theo query case, tổng micro và macro, mẫu số, run dở riêng. Đếm gold duy nhất trong pool, shortlist, opened, TP cuối. Review conditional recall = TP trên gold đã mở khi cùng tập hợp chấm. F1 micro = 2TP/(2TP+FP+FN). Báo FP mới, FN mới, TP phục hồi và TP mất theo ID. Tách target coverage, attribution và context recall theo annotation khỏi gold COLIEE.
 4. Tính attempts vật lý, retry, repair, unknown, input/output, CPU, wall time, thời gian transport, cache, phí OpenRouter và Modal riêng. Không cộng latency song song thành wall time. Dùng cùng cơ sở giá cho hai vế. Phí/TP chỉ khi TP > 0. Báo chênh phí trên mỗi TP tăng thêm nếu số TP tăng. Không tính dừng sớm hay thiếu evidence là tiết kiệm.
@@ -158,4 +160,4 @@ Dùng tên cấu hình sau để tránh nhầm với E1-Compact Survey. Cả b�
 
 Mỗi mốc ghi rõ base, file thay đổi, script/lệnh chạy thực tế, kết quả, evidence theo request, lỗi còn lại và bước được phép tiếp theo. Phân loại MEASURED, REPLAYED, SIMULATED, MANUALLY_VERIFIED, INFERRED, UNKNOWN. Không gửi credential, corpus hoặc ledger lớn vào Git.
 
-Codex chỉ triển khai nền và kiểm local bằng fixture/mock. AG chịu trách nhiệm [vận hành](../CM4_AG_RUNBOOK.md) và [giám sát](../CM4_AG_MONITORING.md) khi được giao riêng. Chưa cho phép chọn tập chạy thật, prepare, khóa pins, seal, migrate/resume, inference hoặc deploy. Xem thêm [kế hoạch hiệu năng cũ](CM4_REVIEW_EFFICIENCY_CODEX.md) và [Citation Review](CM4_CITATION_REVIEW_CODEX.md) để tra cứu. Không tự nhập các thay đổi từ hai kế hoạch cũ.
+Codex chỉ triển khai nền và kiểm local bằng fixture/mock. AG chịu trách nhiệm [vận hành](../CM4_AG_RUNBOOK.md) và [giám sát](../CM4_AG_MONITORING.md) cho B2 theo mục 6.2. Các phạm vi khác chưa được giao. Xem thêm [kế hoạch hiệu năng cũ](CM4_REVIEW_EFFICIENCY_CODEX.md) và [Citation Review](CM4_CITATION_REVIEW_CODEX.md) để tra cứu. Không tự nhập các thay đổi từ hai kế hoạch cũ.

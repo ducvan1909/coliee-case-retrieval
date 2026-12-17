@@ -1,18 +1,18 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
-**Đề xuất ngày 17/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Codex Q2.3c](CM4_Q23C_OPERATIONS_CODEX.md) · [Codex R2.7c](CM4_R27C_HARNESS_CODEX.md) · [AG phần B](CM4_R27B_PART_B_AG.md)
+**Đề xuất ngày 17/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [AG R2.7d chạy B2](CM4_R27D_B2_AG.md) · [Codex R2.7c.1](CM4_R27C1_COMPAT_CODEX.md) · [Codex Q2.3d](CM4_Q23D_TELEMETRY_CODEX.md)
 
-## Ba việc chạy song song khi được giao
+## Ba việc có thể bắt đầu song song
 
 | Người thực hiện | Tiếp tục từ | Bàn giao |
 |---|---|---|
-| Codex Review Quality | `5bcc30c` | Q2.3c nối cấu hình CLI tới Engine, kiểm resume và đo số lượt thực sự có gợi ý |
-| Codex Retrieval Quality | `a5fa871` | R2.7c tạo công cụ đối chứng có thể dừng và tiếp tục an toàn, kiểm bằng helper giả |
-| AG | Checkpoint A và `a5fa871` | Tiếp tục phần B, kiểm tokenizer, ánh xạ, giới hạn đầu vào và dự toán chi phí |
+| AG | Phần B và `015320c` | Tải tokenizer, cài môi trường riêng, kiểm đầu vào rồi tự chạy B2 khi đạt điều kiện kỹ thuật |
+| Codex Retrieval Quality | `015320c` | Kiểm import, ánh xạ và chống gửi trùng bằng mock. Chỉ sửa lỗi tái hiện được |
+| Codex Review Quality | `a667941` | Q2.3d chỉ xử lý phần telemetry thay đổi, so với tính lại toàn bộ. Không chặn B2 |
 
 ## Review sẽ nhận thêm gì khi bật thử nghiệm?
 
-Q2.3b đã hỗ trợ OFF, CORE và CORE_WITH_JUDGES ở Engine. Khi có gợi ý, các tình huống kiểm thử tăng 46–79 token. Chưa biết profile có giúp giảm số lượt đọc hoặc tăng F1. Q2.3c cho phép chọn chế độ khi tạo cấu hình mới và đo chi phí thực của phần gợi ý. Mặc định vẫn OFF.
+Q2.3c đã nối CLI, Engine và checkpoint. Compact Profile vẫn OFF mặc định. Mỗi checkpoint hiện đọc lại toàn bộ lịch sử để tổng hợp telemetry. Q2.3d sẽ giảm số lần đọc lặp và kiểm kết quả sau khi tiếp tục run. B2 chỉ chạy reranker nên không dùng tính năng này.
 
 CORE chỉ xét số hiệu trung lập có căn cứ trực tiếp và ngày quyết định, ghi rõ ngày suy luận. CORE_WITH_JUDGES bổ sung thẩm phán có bằng chứng trực tiếp. Nếu thiếu chỗ hoặc làm thay đổi evidence hay menu, bỏ gợi ý. Không đổi cấu hình của run đang có.
 
@@ -56,7 +56,7 @@ R2.6 không tăng số án gold trong pool. Giữ cách hợp nhất hiện hàn
 
 Giữ nguyên các passage và chỉ thay cách diễn đạt nhu cầu gửi reranker có giúp thêm án đúng vào Top 10 không? PROPOSITION khác đầu vào cũ ở 85/86 search query. CONTEXT có thêm 45 đầu vào khác biệt. ATTRIBUTION trùng CONTEXT cả 86 lượt nên không thử riêng.
 
-Ưu tiên dự toán BASELINE + PROPOSITION. Báo riêng chi phí tăng thêm nếu thử CONTEXT. Chỉ quyết định chạy thật sau khi kiểm được tokenizer, ánh xạ document, chi phí, giới hạn dừng và công cụ chạy. Q2.3c độc lập với bước này. Chưa chạy lại Survey, retrieval hay Review.
+**Đã chốt B2.** AG chạy mới cả ba biến thể trên 51 search query thuộc 5 query case Production khi kiểm tra kỹ thuật đạt. Dự kiến 124 request vật lý cho 153 lượt so sánh, tái sử dụng các kết quả trùng đã xác minh. Không đặt trần USD. Ghi chi phí, dừng ngay khi lỗi, không rõ kết quả hoặc có nguy cơ gửi trùng. Không tự retry. Không chạy E1, partial, Survey, retrieval mới hay toàn pipeline.
 
 ## Quyết định dựa trên kết quả nào?
 
