@@ -1,0 +1,32 @@
+{
+  "independent_tester": "q22c_tester",
+  "cwd": "C:/Users/ducva/.codex/worktrees/review-quality/coliee-case-retrieval",
+  "command": "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -B -m unittest -v pipeline_v2.experiments.context_manager_v2.tests.test_case_identity_q22c pipeline_v2.experiments.context_manager_v2.tests.test_case_identity_profile pipeline_v2.experiments.context_manager_v2.tests.test_case_identity_refinement pipeline_v2.experiments.context_manager_v2.tests.test_whole_case_source_index pipeline_v2.experiments.context_manager_v2.tests.test_quality_review_routing pipeline_v2.experiments.context_manager_v2.tests.test_review_evidence_lifecycle pipeline_v2.reviews.cm4_quality_q2_3a.test_prototype",
+  "final_stage": "final2",
+  "profile_sha256": "bd179a8a1ac73775e871d2ee20843eb258853295898ebe6d603965b6fd84d17a",
+  "rules_sha256": "351ce0ed2e77f12f118ef03f08be5d5953b2acbd2866ea43c7db7f64e535d1e7",
+  "test_sha256": "d74b7dea2d2a3e68d46629adab2bf56727b057883b7e6af6e3b932306e1fbe0d",
+  "tests_run": 118,
+  "passed": 117,
+  "failed": 1,
+  "skipped": 0,
+  "known_failure": "test_version_bump_makes_pre_refinement_profile_and_ref_stale hardcodes extractor-v2; final extractor-v3 required by plan; historical test unchanged",
+  "new_tests_passed": 8,
+  "held_out_history": {
+    "first_finalfix_run": {
+      "run": 118,
+      "passed": 115,
+      "behavioral_failures": 2,
+      "version_failure": 1,
+      "test_sha256": "bb233f54ecd0698d55ec7235ea0b923d2182c174d0cb34e710a57d6075a83541"
+    },
+    "fixes": [
+      "Temp Cite label optional period; independently bracketed complete adjacent citations retained",
+      "Exact present-panel whole-line declaration in bounded first paragraph, quotation/footnote guarded"
+    ],
+    "assertion_correction": "Held-out neutral assertion now forbids non-suppressed claims only; suppressed literal host observation is valid; source literals and byte anchors unchanged"
+  },
+  "quality_status": "LOCAL_COMPLETE_WITH_FROZEN_LABEL_AND_VERSION_ASSERTION_LIMITS; not strict zero-regression PASS",
+  "initial_fixture_sha256": "5bed089005dda0532db7a7dee98e81c75e0d82dca7eb7bc87532e4236a2a640a",
+  "new_test_assertion_clarifications": "Both initial and held-out claims checks permit suppressed literal host evidence; only non-suppressed identity claims forbidden. Fixture strings/byte anchors unchanged. Historical tests/fingerprints unchanged."
+}

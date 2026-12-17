@@ -58,6 +58,13 @@ def profile_source_regions(raw, index):
         if stop:header=(0,len(raw[:header[1]].decode('utf-8')[:stop.start()].encode('utf-8')))
         if header[1]:regions.append(('header',*header))
     if paragraphs:
+        # Publisher notices describe the present unedited judgment, not its
+        # substantive summary. Only this exact preamble form is eligible.
+        preamble=bounded(0,first,HEADER_BYTE_LIMIT,HEADER_LINE_LIMIT)
+        if preamble:
+            chunk=raw[:preamble[1]].decode('utf-8')
+            for notice in re.finditer(r'(?m)^[ \t]*This case is unedited, therefore contains no summary\. This case was originally cited as [^\r\n]+\.[ \t]*\r?$',chunk):
+                regions.append(('publisher_notice',len(chunk[:notice.start()].encode('utf-8')),len(chunk[:notice.end()].encode('utf-8'))))
         span=bounded(*paragraphs[0].span_bytes,FIRST_BYTE_LIMIT,FIRST_LINE_LIMIT)
         if span:regions.append(('first_paragraph',*span))
     anchors=sorted((s for s in index.signals if s.kind in ('judgment','signature')

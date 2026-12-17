@@ -1,0 +1,38 @@
+{
+  "old120": {
+    "total_errors_logged": 146,
+    "hard_negatives_total": 45,
+    "hard_negatives_p0_supported": 28,
+    "hard_negatives_trap_hits_all": 0,
+    "hard_negatives_trap_hits_p0": 0
+  },
+  "new120": {
+    "total_transitions": 840,
+    "total_regressions": 24,
+    "hard_negatives_total": 56,
+    "q22_trap_hits_all": 0,
+    "q22b_trap_hits_all": 0,
+    "q22_trap_hits_p0": 0,
+    "q22b_trap_hits_p0": 0
+  },
+  "baseline_new_predictions_equal": true,
+  "baseline_new_tables_equal": {
+    "FIELD_METRICS.csv": true,
+    "PAIRED_FIELD_DELTA.csv": true,
+    "ERROR_TRANSITIONS.csv": true,
+    "REGRESSIONS.csv": true,
+    "HARD_NEGATIVE_RESULTS.csv": true,
+    "P1_STATUS.csv": true
+  },
+  "baseline_old_prediction_sha_equal": true,
+  "regression_24": {
+    "count": 24,
+    "fields": [
+      "reporter_citations"
+    ],
+    "date_marker_claims": 21,
+    "suppressed_hallucinations": 19,
+    "missing_to_incorrect": 2,
+    "over_suppressed": 3
+  }
+}

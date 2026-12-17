@@ -8,11 +8,12 @@ from .whole_case_source_index import build_index, WholeCaseSourceIndex, VERSION 
 from .case_identity_rules import profile_source_regions
 
 PROFILE_VERSION = 'cm4-host-case-identity-profile-v1'
-EXTRACTOR_VERSION = 'cm4-case-identity-extractor-v2'
+EXTRACTOR_VERSION = 'cm4-case-identity-extractor-v3'
 P0 = ('case_name','decision_date','decision_year','court','judges','neutral_citation','reporter_citations')
 P1 = ('docket_number','parties','case_aliases','judgment_author','language','decision_type')
 STATUSES = ('explicit','inferred','suppressed','conflicting','unknown')
 CHECK_LEVELS = ('unchecked','partially_checked','checked')
+_SUPPRESSION = r'(?:<[A-Z_]*SUPPRESSED>|\[[A-Z_]*SUPPRESSED\]|\b[A-Z_]+_SUPPRESSED\b)'
 
 
 def _date_value(text):
@@ -35,8 +36,14 @@ def _visible_field_span(field, literal):
     A complete adjacent observation does not reconstruct the masked material or
     claim that an observed judge is the complete panel.
     """
-    marker = r'<[A-Z_]*SUPPRESSED>'
+    marker = _SUPPRESSION
     start = re.match(r'(?:\s*'+marker+r'\s+)*\s*', literal).end()
+    if field=='judges':
+        # Party text may precede a redacted separator. Only a complete name
+        # separated from the final marker by whitespace is eligible below.
+        last_marker=list(re.finditer(marker,literal))
+        if last_marker and re.match(r'\s+\S',literal[last_marker[-1].end():]):
+            start=last_marker[-1].end()+len(literal[last_marker[-1].end():])-len(literal[last_marker[-1].end():].lstrip())
     end_match = re.search(r'(?:\s+'+marker+r')+\s*$', literal)
     end = end_match.start() if end_match else len(literal)
     while end > start and literal[end-1].isspace(): end -= 1
@@ -57,8 +64,6 @@ def _name_value(literal):
     value=re.sub(roles,'',literal,flags=re.I)
     value=re.sub(r'\s+', ' ',value).strip()
     if has_roles:
-        value=re.sub(r'^The\s+','',value,flags=re.I)
-        value=re.sub(r'(\s+(?:v\.|c\.)\s+|,?\s+and\s+)The\s+',r'\1',value,flags=re.I)
         value=re.sub(r',\s+and\s+',' and ',value,flags=re.I)
     return value
 
@@ -70,10 +75,26 @@ _REPORTER = re.compile(r'(?:\[\d{4}\]\s*(?:\d+\s+)?'+_REPORTER_ABBR+r'\s*(?:\([^
 
 def _citation_matches(content, field):
     matches=tuple((_NEUTRAL if field=='neutral_citation' else _REPORTER).finditer(content))
-    if field=='reporter_citations':
-        neutral=tuple(_NEUTRAL.finditer(content))
-        matches=tuple(m for m in matches if not any(n.start()<m.end() and m.start()<n.end() for n in neutral))
-    return matches
+    neutral=tuple(_NEUTRAL.finditer(content))
+    markers=tuple(re.finditer(_SUPPRESSION,content))
+    safe=[]
+    for match in matches:
+        if field=='reporter_citations' and any(n.start()<match.end() and match.start()<n.end() for n in neutral):
+            continue
+        contaminated=False
+        for marker in markers:
+            if marker.start()<match.end() and match.start()<marker.end():
+                contaminated=True
+            # A locator suffix after a hidden year is not an independent
+            # citation. A complete bracket-year begins its own observation.
+            if marker.end()<=match.start():
+                gap=content[marker.end():match.start()]
+                if not gap.strip() and not match.group().startswith('['):
+                    contaminated=True
+            if marker.start()>=match.end() and not content[match.end():marker.start()]:
+                contaminated=True
+        if not contaminated:safe.append(match)
+    return tuple(safe)
 
 
 def _neutral_value(literal):
@@ -82,11 +103,24 @@ def _neutral_value(literal):
 
 def _standalone_citation_block(content):
     """A header line wholly made of citations, docket locators and delimiters."""
-    rest=_NEUTRAL.sub('',content)
+    rest=re.sub(_SUPPRESSION,'',content)
+    rest=_NEUTRAL.sub('',rest)
     rest=_REPORTER.sub('',rest)
     rest=re.sub(r'\b[A-Z]{1,5}-\d+(?:-\d+)+\b','',rest)
     rest=re.sub(r'</?TempCite>','',rest,flags=re.I)
     return not re.sub(r'[\s;,/()\[\].–—-]+','',rest)
+
+
+def _court_value(literal):
+    value=re.sub(r'\s+',' ',literal).strip()
+    return re.sub(r'^(Federal Court of Canada)\s+(Trial Division)$',r'\1, \2',value,flags=re.I)
+
+
+def _running_caption(content):
+    # Citation-bearing abbreviated page captions are not the official style.
+    return bool(re.search(r'^RUNNING HEADER\b',content,re.I) or
+                _NEUTRAL.search(content) or _REPORTER.search(content) or
+                re.search(r'(?:\(\d{4}\)|\[DATE_SUPPRESSED\])[, ]+.*'+_REPORTER_ABBR,content,re.I))
 
 
 def _comparison(field,value):
@@ -161,6 +195,8 @@ def _field_status(name, found, raw):
                 grouped.setdefault((item.method,line_start),set()).add(_judge_key(item.value))
         panels.extend(frozenset(v) for v in grouped.values())
         if len(set(panels))>1:return 'conflicting'
+    if name=='reporter_citations' and any(v.status!='suppressed' for v in found):
+        return 'explicit'
     distinct={_comparison(name,v.value) for v in found}
     return 'conflicting' if len(distinct)>1 and name not in ('judges','reporter_citations') else (found[0].status if found else 'unknown')
 
@@ -209,13 +245,15 @@ def build_profile(case_id, source_role, source_version, expected_hash, raw, *, i
         start,end = start+offset,start+limit
         literal = text[start:end]; span=(len(text[:start].encode()),len(text[:end].encode()))
         if not literal.strip(): return
-        if re.search(r'<[A-Z_]*SUPPRESSED>',literal):
+        if re.search(_SUPPRESSION,literal):
             status='suppressed'; value=literal
         elif field=='neutral_citation':
             value=_neutral_value(literal)
             if value!=literal.strip():reason+='; equivalent French neutral court code normalized lexically'
         elif field=='case_name':
             value=_name_value(literal)
+        elif field=='court':
+            value=_court_value(literal)
         elif field=='decision_date':
             value=_date_value(literal)
             if value is None:return
@@ -224,16 +262,39 @@ def build_profile(case_id, source_role, source_version, expected_hash, raw, *, i
             _ref(case_id,source_role,source_version,expected_hash,field,span,method))
         if item not in values[field]: values[field].append(item)
     labels = {
-        'case_name':r'(?:Case name|Style of cause|Indexed as|Intitulé|Nom de l.affaire)',
+        'case_name':r'(?:Case name|Style of cause|Intitulé|Nom de l.affaire)',
         'decision_date':r'(?:Decision date|Date of decision|Date of judgment|Judgment date|Date de (?:la )?décision|Date du jugement)',
         'court':r'(?:Court|Cour|Tribunal)', 'judges':r'(?:Judges?|Before(?:\s*/\s*Devant)?|Coram|Juges?|Devant)',
         'neutral_citation':r'(?:Neutral citation(?:\s*/\s*Référence neutre)?|Référence neutre(?:\s*/\s*Neutral citation)?)',
-        'reporter_citations':r'(?:Reporter citations?|Reported citations?|Références? publiées?|Temp\.\s*Cite|Cite As)',
+        'reporter_citations':r'(?:Reporter citations?|Reported citations?|Références? publiées?|Temp\.?\s*Cite|Cite As)',
     }
-    for line in lines:
+    official_name_label=any(re.match(labels['case_name']+r'\s*:',line.group().strip(),re.I) for line in lines)
+    foreign_header=False
+    for line_number,line in enumerate(lines):
         content=line.group().strip(); leading=len(line.group())-len(line.group().lstrip()); start=line.start()+leading
         byte_start=len(text[:start].encode());byte_end=len(text[:start+len(content)].encode())
         if index.lookup(byte_start,byte_end,kinds='quotation'): continue
+        if re.fullmatch(r'(?:Decision under review|Décision attaquée|Court below|Appealed decision|Quoted decision|Cited decision)\s*:',content,re.I):
+            foreign_header=True
+            continue
+        if re.match(r'Indexed as\s*:',content,re.I):continue
+        if foreign_header:
+            if re.match(r'(?:'+ '|'.join(labels.values())+r')\s*:',content,re.I):foreign_header=False
+            else:continue
+        court_end=start+len(content)
+        court_literal=None
+        court_match=re.fullmatch(r'(?:(?:Court|Cour|Tribunal)\s*:\s*)?(Federal Court of Canada)',content,re.I)
+        if court_match and line_number+1<len(lines):
+            following=next((entry for entry in lines[line_number+1:line_number+5] if entry.group().strip()),None)
+            gap=header[line.end():following.start()] if following else ''
+            if following and len(gap)<=256 and gap.count('\n')<=4 and following.group().strip().lower()=='trial division':
+                court_end=following.end()
+                court_start=start+court_match.start(1)
+                if not index.lookup(len(text[:court_start].encode()),len(text[:court_end].encode()),kinds='quotation'):
+                    court_literal=(court_start,court_end)
+        if court_literal:
+            add('court',*court_literal,'standalone_court_header')
+            continue
         # A structured foreign/administrative header item is skipped locally;
         # it must not truncate a later explicit date of the present decision.
         if re.match(r'^(?:Decision under review|Décision attaquée|Hearing(?: date)?|Date (?:of hearing|d.audience)|Signed|Signé|Administrative date)\s*:',content,re.I):continue
@@ -245,11 +306,11 @@ def build_profile(case_id, source_role, source_version, expected_hash, raw, *, i
             match=re.fullmatch(pattern+r'\s*:\s*(.+)',content,re.I)
             if match:
                 a=start+match.start(1);b=start+match.end(1)
-                matches=_citation_matches(text[a:b],field) if field in ('neutral_citation','reporter_citations') and not re.search(r'<[A-Z_]*SUPPRESSED>',text[a:b]) else ()
+                matches=_citation_matches(text[a:b],field) if field in ('neutral_citation','reporter_citations') else ()
                 if matches:
                     for citation in matches:
                         add(field,a+citation.start(),a+citation.end(),'self_header_label:'+field)
-                elif not (field=='reporter_citations' and _NEUTRAL.search(text[a:b]) and not re.search(r'<[A-Z_]*SUPPRESSED>',text[a:b])):
+                elif not (field=='reporter_citations' and _NEUTRAL.search(text[a:b]) and not re.search(_SUPPRESSION,text[a:b])):
                     add(field,a,b,'self_header_label:'+field)
                 labeled=True
         if labeled: continue
@@ -263,13 +324,15 @@ def build_profile(case_id, source_role, source_version, expected_hash, raw, *, i
                           content[slice(*_visible_field_span('judges',content))]):
             add('judges',start,start+len(content),'standalone_judicial_header')
         elif (re.fullmatch(r'.{1,100}\s+(?:v\.|c\.)\s+.{1,100}',content)
+              and not official_name_label and not _running_caption(content)
               and not re.search(r'\b(?:Act|Loi|R\.?\s*S\.?\s*C\.?|S\.?\s*C\.?|chapter|chapitre|section|sect\.)\b|\bc\.\s+[A-Z]-\d',content,re.I)):
             add('case_name',start,start+len(content),'standalone_style_header')
         elif (re.fullmatch(r'(?:In the matter of|Dans l.affaire de)\s+.{1,250}',content,re.I)
+              and not official_name_label
               and not re.search(r'\b(?:Act|Loi|statute|section|chapitre)\b',content,re.I)
               and not re.fullmatch(r'(?:In the matter of|Dans l.affaire de)\s+(?:an?|the|une?|la)\s+(?:application|request|proceeding|petition|demande|requête)',content,re.I)):
             add('case_name',start,start+len(content),'standalone_matter_caption')
-        if not re.search(r'<[A-Z_]*SUPPRESSED>',content) and _standalone_citation_block(content):
+        if _standalone_citation_block(content):
             for field in ('neutral_citation','reporter_citations'):
                 for citation in _citation_matches(content,field):
                     add(field,start+citation.start(),start+citation.end(),'standalone_citation_header')
@@ -302,10 +365,19 @@ def build_profile(case_id, source_role, source_version, expected_hash, raw, *, i
         if kind=='header':continue
         region=raw[left:right].decode('utf-8')
         char_left=len(raw[:left].decode('utf-8'))
+        if kind=='publisher_notice':
+            notice=re.fullmatch(r'[ \t]*This case is unedited, therefore contains no summary\. This case was originally cited as (.+)\.[ \t]*\r?',region)
+            if notice and not index.lookup(left,right,kinds=('quotation','footnote')):
+                cited=notice.group(1)
+                if _standalone_citation_block(cited):
+                    for citation in _citation_matches(cited,'reporter_citations'):
+                        a=char_left+notice.start(1)+citation.start();b=char_left+notice.start(1)+citation.end()
+                        add('reporter_citations',a,b,'publisher_original_citation',reason='Exact own-case publisher notice in bounded preamble before first paragraph')
+            continue
         for line in re.finditer(r'[^\r\n]+',region):
             content=line.group()
             panel=re.match(r'\s*(?:\[\d+\]\s*)?(?:Before|Coram|Devant|Present|Présents?)\s*:\s*(.+)',content,re.I)
-            if panel:
+            if panel and (kind!='first_paragraph' or re.fullmatch(r'\s*(?:\[\d+\]\s*)?',region[:line.start()])):
                 tail=panel.group(1)
                 # Explicit title-based members; prose after the first completed
                 # sentence is excluded, rather than searched for other names.
@@ -321,13 +393,21 @@ def build_profile(case_id, source_role, source_version, expected_hash, raw, *, i
                             add('judges',a,b,kind+'_panel',reason='Explicit own-panel introduction; observed members retain separate source spans')
                 continue
             if kind!='first_paragraph':continue
-            voice=re.match(r"\s*\[\d+\]\s*(?P<name>[A-ZÀ-ÖØ-Þ][\w’'-]*(?:\s+[A-ZÀ-ÖØ-Þ][\w’'-]*){0,4},\s*(?:J\.|D\.J\.|J\.A\.|C\.J\.|A\.C\.J\.|Prothonotary|Protonotaire))\s*[:—–]",content)
+            own_panel=re.fullmatch(r'\s*The present panel is (?P<name>(?:Justice|Judge|Juge) [A-ZÀ-ÖØ-Þ][\w’\'-]*(?:[ \t]+[A-ZÀ-ÖØ-Þ][\w’\'-]*){0,4},[ \t]*(?:J\.|J\.A\.|C\.J\.|A\.C\.J\.))\s*',content)
+            if own_panel:
+                a=char_left+line.start()+own_panel.start('name');b=char_left+line.start()+own_panel.end('name')
+                if not index.lookup(len(text[:a].encode()),len(text[:b].encode()),kinds=('quotation','footnote')):
+                    add('judges',a,b,'first_paragraph_panel',reason='Explicit present-panel declaration in bounded first paragraph')
+                continue
+            voice=re.match(r"\s*\[\d+\]\s*(?P<name>[A-ZÀ-ÖØ-Þ][\w’'-]*(?:[ \t]+[A-ZÀ-ÖØ-Þ][\w’'-]*){0,4},[ \t]*(?:J\.|D\.J\.|J\.A\.|C\.J\.|A\.C\.J\.|Prothonotary|Protonotaire))[ \t]*(?:[:—–]|\r?\n|$)",region) if line.start()==0 else None
             if voice:
                 a=char_left+line.start()+voice.start('name');b=char_left+line.start()+voice.end('name')
                 if not index.lookup(len(text[:a].encode()),len(text[:b].encode()),kinds=('quotation','footnote')):
                     known={_judge_key(v.value) for v in values['judges']}
                     complete_panel=any(v.method=='self_header_label:judges' or v.method.endswith('_panel') for v in values['judges'])
-                    if not complete_panel or _judge_key(voice.group('name')) in known:
+                    explicit_known={_judge_key(v.value) for v in values['judges'] if v.status=='explicit'}
+                    voice_key=_judge_key(voice.group('name'))
+                    if voice_key not in explicit_known and (not complete_panel or voice_key in known):
                         add('judges',a,b,'first_paragraph_judicial_voice','inferred',reason='Initial own judicial voice; does not establish the complete panel')
     for item in tuple(values['decision_date']):
         year=re.search(r'\b(?:18|19|20|21)\d{2}\b',item.raw_text)
@@ -376,7 +456,7 @@ def validate_profile(profile, raw, *, expected_role=None, expected_version=None,
         for item in field.values:
             methods={'case_name':('standalone_style_header','standalone_matter_caption'),'court':('standalone_court_header',),
                      'judges':('standalone_judicial_header','first_paragraph_panel','ending_panel','first_paragraph_judicial_voice'),'neutral_citation':('standalone_neutral_header','standalone_citation_header'),
-                     'reporter_citations':('standalone_citation_header','running_caption_reporter'),
+                     'reporter_citations':('standalone_citation_header','running_caption_reporter','publisher_original_citation'),
                      'decision_date':('unlabelled_self_header_date',),'decision_year':('year_from_date',)}
             if item.method not in ('self_header_label:'+field.name,*methods.get(field.name,())):
                 raise ValueError('Unsupported extraction method for field')
@@ -398,13 +478,15 @@ def validate_profile(profile, raw, *, expected_role=None, expected_version=None,
                 if item.value!=_date_value(literal) or _date_value(literal) is None:raise ValueError('Invalid date evidence')
             elif field.name=='neutral_citation' and item.status!='suppressed':
                 if item.value!=_neutral_value(literal):raise ValueError('Invalid normalized neutral citation evidence')
+            elif field.name=='court' and item.status!='suppressed':
+                if item.value!=_court_value(literal):raise ValueError('Invalid normalized court evidence')
             elif field.name=='case_name' and item.status!='suppressed':
                 if item.value!=_name_value(literal):raise ValueError('Invalid normalized caption evidence')
             elif item.value!=literal.strip():
                 raise ValueError('Profile value differs from original evidence')
-            if item.status=='suppressed' and not re.search(r'<[A-Z_]*SUPPRESSED>',literal):
+            if item.status=='suppressed' and not re.search(_SUPPRESSION,literal):
                 raise ValueError('Suppression requires a literal source marker')
-            if item.status!='suppressed' and re.search(r'<[A-Z_]*SUPPRESSED>',literal):
+            if item.status!='suppressed' and re.search(_SUPPRESSION,literal):
                 raise ValueError('Suppressed evidence cannot be explicit')
     return True
 
