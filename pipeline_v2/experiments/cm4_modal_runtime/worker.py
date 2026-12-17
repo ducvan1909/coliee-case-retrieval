@@ -24,6 +24,8 @@ def main():
     if sha256(path.read_bytes()).hexdigest() != args.spec_sha256:
         raise RuntimeError('Cloud native spec changed')
     spec = json.loads(path.read_bytes())
+    from pipeline_v2.experiments.cm4_modal_runtime.compact_profile_telemetry import reject_unsupported
+    reject_unsupported(spec.get('options', {}))
     if spec.get('version')in ('cm4-survey-b-resume-v1','cm4-independent-fresh-case-v1','cm4-independent-fresh-case-v2','cm4-independent-fresh-case-v3','cm4-independent-fresh-case-v4','cm4-independent-fresh-case-v6','cm4-live-checkpoint-continuation-v1','cm4-v5-catalog-recovery-v1','cm4-frozen-query-replay-v1','cm4-configured-fresh-v1','cm4-configured-fresh-v2','cm4-configured-fresh-v3'):
         import signal
         signal.signal(signal.SIGINT,signal.SIG_IGN)

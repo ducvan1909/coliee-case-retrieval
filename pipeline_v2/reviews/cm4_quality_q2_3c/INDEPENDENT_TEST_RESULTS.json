@@ -1,0 +1,20 @@
+{
+  "tester": "independent Q2.3c final tester",
+  "branch": "codex/review-quality",
+  "base": "5bcc30c8adf4070f0f5e7729fdef32bb1af0dbb8",
+  "production_hashes_checked": {
+    "runner.py": "727e2f484ac297a9231e364e7b7b1e03b1a6c169ff7132f853332ffefcef4926",
+    "compact_profile_telemetry.py": "3f8d7064016a05bbb4558b43436f395b39283decd2de293a4c4b52c68650fe62",
+    "case_profile_projection.py": "6b0e3c877100ddabb0b361cdda93f7c39acf79b10a1bc9d35aebd452e0d77594",
+    "test_q23c_compact_profile_ops.py": "3baf03fa003ace516f75e0adfb77adfb65b31c37953fbd03b60c4e22e364e018"
+  },
+  "commands": [
+    {"command": "python -B -m unittest -v pipeline_v2.experiments.cm4_local_runtime.tests.test_q23c_compact_profile_ops pipeline_v2.experiments.context_manager_v2.tests.test_compact_profile_integration pipeline_v2.experiments.cm4_local_runtime.tests.test_merged_local_runtime pipeline_v2.experiments.cm4_local_runtime.tests.test_cli_status pipeline_v2.experiments.cm4_local_runtime.tests.test_span_recovery pipeline_v2.experiments.context_manager_v2.tests.test_source_gate pipeline_v2.experiments.context_manager_v2.tests.test_review_evidence_lifecycle pipeline_v2.experiments.context_manager_v2.tests.test_evidence_continuity pipeline_v2.experiments.context_manager_v2.tests.test_compact_input_integration pipeline_v2.experiments.context_manager_v2.tests.test_compact_input_v2", "result": "104 passed; test_compact_input_integration setUpClass blocked because pinned tokenizer.json is absent from worktree cache. No asset download or tokenizer/model substitution."},
+    {"command": "python -B -m unittest -v pipeline_v2.experiments.context_manager_v2.tests.test_review_evidence_dedup", "result": "9/9 passed; M2b.1 regression."},
+    {"command": "python -B pipeline_v2/reviews/cm4_quality_q2_3c/recovery_fixture_probe.py (initial harness, superseded)", "result": "DISCARDED FOR ACCEPTANCE: 18 tests, 14 passed, 4 errors; initial harness incorrectly chose the long worktree temp root. Main corrected explicit --temp-root handling. Use RECOVERY_FIXTURE_RESULTS.json and RECOVERY_BASE_COMPARISON.json for final 17 PASS + 1 BASE ERROR classification."}
+  ],
+  "q23c_new_test_detail": "The 9-test module passed independently before the combined regression command. The factory case exercised MISSING, OFF, CORE, CORE_WITH_JUDGES through real local runner Engine setup, Review, frozen mock body, 0-to-nonempty and repeated host telemetry snapshots, restore and checksum tampering.",
+  "historical_corpus": "3 underlying cases pass; Aqua-Gem raises exact KeyError('text') also reproduced against base. Hash-verified direct read only; historical test/source unmodified.",
+  "provider_calls": 0,
+  "campaigns_prepared": 0
+}

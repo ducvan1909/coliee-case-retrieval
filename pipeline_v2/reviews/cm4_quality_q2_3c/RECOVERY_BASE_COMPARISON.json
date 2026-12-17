@@ -1,0 +1,26 @@
+{
+  "base_commit": "5bcc30c",
+  "isolated_root": "E:\\Git\\coliee-case-retrieval\\.q23c-test-tmp\\baseline-5bcc",
+  "source_provenance": "Extracted from git archive 5bcc30c into the isolated root; no source checkout, pins, fixtures, or shared tests were modified.",
+  "command": "& 'E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe' -B -m unittest pipeline_v2.experiments.cm4_local_runtime.tests.test_response_schema_recovery.RecoveryTransactionTests.test_paused_fixed_host_after_prior_recovery_gets_distinct_once_authorization -v",
+  "working_directory": "E:\\Git\\coliee-case-retrieval\\.q23c-test-tmp\\baseline-5bcc",
+  "duration_seconds": 29.627,
+  "summary": {"tests_run": 1, "passed": 0, "failed": 0, "errors": 1, "skipped": 0},
+  "test": "test_paused_fixed_host_after_prior_recovery_gets_distinct_once_authorization",
+  "baseline_error": {
+    "type": "ValueError",
+    "message": "Source runtime is not a reviewed affected response parser host",
+    "path": "pipeline_v2/experiments/cm4_local_runtime/response_schema_recovery.py",
+    "line": 63,
+    "call_chain": ["migration.py:307 classify", "response_schema_recovery.py:101 inspect", "response_schema_recovery.py:63 validate_host"],
+    "wrapped_message": "Response recovery BLOCKED query_case=000431.txt request_id=c4c20d0a06d313368a1116c33adfbf6f270653c8b51d79a59b29b98f96b0917b call_id=fixture-second-call checkpoint=E:\\Git\\coliee-case-retrieval\\.q23c-test-tmp\\baseline-5bcc\\cache\\tmp7dtombac\\cache\\cm4-runs\\continue-7fd6916c22b754256fdeb368\\cases\\0001-000431\\work\\native\\session\\events.sqlite3: Source runtime is not a reviewed affected response parser host"
+  },
+  "classification": "Confirmed pre-existing in BASE 5bcc30c; same test and guard message as the current-code residual error. The baseline and current synthetic request IDs differ because their fixture/run-path fingerprints differ.",
+  "current_run_reference": {
+    "request_id": "31e87c831f03bc5ea8f9ad0be136b616ddcb2ab4397b1bef039ea826ac16c60b",
+    "call_id": "fixture-second-call",
+    "result": "1 error in the 18-test short-temp suite; same validate_host guard message"
+  },
+  "main_current_run_evidence": "RECOVERY_FIXTURE_RESULTS.json records the later Main full-suite execution, with its own synthetic path-derived request ID.",
+  "cleanup": "Tester verified the resolved isolated baseline root under the authorized checkout and removed only that extraction; reported to Main after writing this evidence."
+}

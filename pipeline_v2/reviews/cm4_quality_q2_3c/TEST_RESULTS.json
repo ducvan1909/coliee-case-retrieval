@@ -1,0 +1,30 @@
+{
+  "date_local": "2026-12-17",
+  "branch": "codex/review-quality",
+  "base": "5bcc30c8adf4070f0f5e7729fdef32bb1af0dbb8",
+  "python": "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -B",
+  "classification": "LOCAL_MOCK_VERIFIED_WITH_KNOWN_BASE_ERRORS_AND_MISSING_ASSET",
+  "independent_evidence": "INDEPENDENT_TEST_RESULTS.json",
+  "results": [
+    {"group": "combined targeted independent regression", "executions": 105, "passed": 104, "failures": 0, "errors": 1, "skips": 0, "exit_code": 1, "error_classification": "test_compact_input_integration setUpClass: missing pinned Qwen tokenizer", "blocked_test_methods": 6, "new_q23c_tests_included": 9, "q23b_tests_included": 19, "local_config_status_span_tests_included": 21},
+    {"group": "M2b.1 evidence dedup separate regression", "command": "python -B -m unittest -v pipeline_v2.experiments.context_manager_v2.tests.test_review_evidence_dedup", "executions": 9, "passed": 9, "errors": 0, "exit_code": 0},
+    {"group": "Main final exact-file rerun", "command": "python -B -m unittest -q pipeline_v2.experiments.cm4_local_runtime.tests.test_q23c_compact_profile_ops", "executions": 9, "passed": 9, "errors": 0, "exit_code": 0, "duration_seconds": 7.571, "note": "Repeated verification, not added to unique test totals"},
+    {"group": "recovery short-temp fixture", "command": "python -B pipeline_v2/reviews/cm4_quality_q2_3c/recovery_fixture_probe.py --temp-root E:/Git/coliee-case-retrieval/.q23c-tmp", "executions": 18, "passed": 17, "errors": 1, "exit_code": 1, "classification": "BASE_ERROR: reviewed parser host fixture", "evidence": "RECOVERY_FIXTURE_RESULTS.json", "baseline_comparison": "RECOVERY_BASE_COMPARISON.json"},
+    {"group": "historical corpus checks read-only hash-verified", "command": "python -B pipeline_v2/reviews/cm4_quality_q2_3c/corpus_probe.py --main-root E:/Git/coliee-case-retrieval", "per_variant_executions": 4, "per_variant_passed": 3, "per_variant_errors": 1, "exit_code": 0, "exit_meaning": "BASE/CURRENT equality, not 4 passing old tests", "classification": "BASE_ERROR: Aqua-Gem KeyError('text')", "evidence": "CORPUS_TESTS.json"},
+    {"group": "configuration schema and CLI parser", "command": "python -B pipeline_v2/reviews/cm4_quality_q2_3c/configuration_probe.py", "schema_cases": 13, "mocked_cli_dispatches": 4, "all_expected": true, "exit_code": 0},
+    {"group": "exact Q2.3b API differential and benchmark", "command": "python -B pipeline_v2/reviews/cm4_quality_q2_3c/operational_audit.py --main-root E:/Git/coliee-case-retrieval --repeats 5", "mode_pairs": 4, "all_equal": true, "extra_telemetry_tokenizations": 0, "exit_code": 0, "evidence": "OPERATIONAL_PROOF.json"},
+    {"group": "ON pending, repair feedback and M2b.1 shared blocks", "command": "python -B pipeline_v2/reviews/cm4_quality_q2_3c/projection_regression_probe.py --main-root E:/Git/coliee-case-retrieval", "recovery_frames": 8, "shared_block_cases": 2, "exit_code": 0, "note": "6 simulated feedback frames; 2 actual scripted pending/release paths; each shared case has 2 actual text blocks"},
+    {"group": "collector history scaling", "command": "python -B pipeline_v2/reviews/cm4_quality_q2_3c/scaling_probe.py --main-root E:/Git/coliee-case-retrieval", "history_sizes": [1, 10, 100], "samples_per_size": 5, "exit_code": 0, "note": "Synthetic reader history only, no added native admissions"},
+    {"group": "scope, protected modules, AST and measured-code hashes", "command": "python -B pipeline_v2/reviews/cm4_quality_q2_3c/delivery_audit.py", "exit_code": 0, "evidence": "DELIVERY_AUDIT.json"}
+  ],
+  "factory_modes": ["MISSING", "OFF", "CORE", "CORE_WITH_JUDGES"],
+  "production_hashes": {
+    "runner.py": "727e2f484ac297a9231e364e7b7b1e03b1a6c169ff7132f853332ffefcef4926",
+    "compact_profile_telemetry.py": "3f8d7064016a05bbb4558b43436f395b39283decd2de293a4c4b52c68650fe62",
+    "case_profile_projection.py": "6b0e3c877100ddabb0b361cdda93f7c39acf79b10a1bc9d35aebd452e0d77594",
+    "test_q23c_compact_profile_ops.py": "3baf03fa003ace516f75e0adfb77adfb65b31c37953fbd03b60c4e22e364e018"
+  },
+  "not_claimed": ["all historical tests green", "live F1 or savings", "operational latency SLA", "compatibility to resume old code pins", "physical submission from pre-POST attempt alone"],
+  "provider_calls": 0,
+  "real_campaigns_prepared": 0
+}

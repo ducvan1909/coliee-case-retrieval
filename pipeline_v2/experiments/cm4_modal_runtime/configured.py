@@ -157,6 +157,9 @@ def build_spec(root, manifest, manifest_sha, workdir, configuration, query_id, *
     actual = digest(contained(root, source))
     if manifest['files'].get(source, {}).get('sha256') != actual or parent['expected_sources'].get(query_id) != actual:
         raise ValueError('Configured query source differs')
+    from .compact_profile_telemetry import reject_unsupported
+    reject_unsupported(parent.get('options', {}))
+    reject_unsupported(snapshot['policy'].get('survey_options', {}))
     caps = budgets(snapshot)
     cfg = deepcopy(parent['settings'])
     cfg.update(query_id=query_id, tokenizer_dir=snapshot['models']['controller']['tokenizer_dir'],

@@ -307,6 +307,8 @@ def runtime(root, directory, plan, *, recovery_rehearsal=False, verification=Non
     from pipeline_v2.experiments.cm4_modal_runtime.configured import verify_helper_models
     from pipeline_v2.experiments.cm4_modal_runtime.cache_bridge import CloudCacheManager
     root, directory = Path(root), Path(directory)
+    if plans.profile_option(plan.get('options', {})) != plans.profile_option(plan.get('entry') or {}):
+        raise ValueError('Compact Case Profile entry/options mismatch')
     if 'compact_survey' in plan.get('options', {}):
         from pipeline_v2.experiments.context_manager_v2.compact_survey.runtime import enforce_isolation
         enforce_isolation(root, directory)
@@ -332,7 +334,16 @@ def runtime(root, directory, plan, *, recovery_rehearsal=False, verification=Non
                 _check_plan_identity(plan, named_manifest, row)
     work = directory / 'work'
     job = work / 'native'
-    checkpoint = checkpoint_writer(work)
+    base_checkpoint = checkpoint_writer(work)
+    telemetry_engine = {}
+    def checkpoint(reason):
+        base_checkpoint(reason)
+        if 'engine' in telemetry_engine:
+            from pipeline_v2.experiments.cm4_modal_runtime.compact_profile_telemetry import collect, write_snapshot
+            try:
+                write_snapshot(directory / 'COMPACT_PROFILE_TELEMETRY.json', collect(telemetry_engine['engine'], telemetry_engine['transport']))
+            except (OSError, ValueError, KeyError, RuntimeError, TypeError, AttributeError):
+                telemetry_engine['engine'].last_profile_telemetry_error = 'HOST_TELEMETRY_UNAVAILABLE'
     cfg, options = plan['settings'], plan['options']
     transport = durable_api_transport(root, job, plan, checkpoint)
     policy = InputPolicy(
@@ -414,9 +425,10 @@ def runtime(root, directory, plan, *, recovery_rehearsal=False, verification=Non
             **{key: options[key] for key in (
                 'query_source_context_policy', 'survey_batch_locality',
                 'evidence_continuity_policy', 'survey_integrity_policy',
-                'generation_recovery_policy', 'retrieval_policy',
+                'generation_recovery_policy', 'retrieval_policy', 'compact_case_profile',
             ) if key in options},
         )
+        telemetry_engine.update(engine=engine, transport=transport)
         engine.identity_check_enabled = True
         engine.survey_first = True
         from pipeline_v2.experiments.cm4_modal_runtime.controller_budget import install_controller_budget

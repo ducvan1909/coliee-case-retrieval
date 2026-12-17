@@ -1,0 +1,16 @@
+{
+  "classification": "development findings, not provider runs",
+  "findings": [
+    {"finding": "Named local run uses manual PLAN builder rather than Modal configured SPEC builder", "resolution": "Followed actual local CLI/config/factory path; bounded config plumbing there"},
+    {"finding": "Initial strict whole-entry reload rejected historical minimal OFF fixtures (11 errors, 2 failures reported during iteration)", "resolution": "Validate policy from pinned config while retaining existing baseline identity checks and legacy OFF schema compatibility"},
+    {"finding": "Inspect print allowlist initially omitted new effective-policy field", "resolution": "Added host status key to output allowlist"},
+    {"finding": "Attempt record precedes HTTP POST and cannot establish submission", "resolution": "Require matching binding and distinguish response observed, receipt reconciled, and UNKNOWN; never infer sent from folder presence"},
+    {"finding": "Main final review found write-once sealed storage inappropriate for changing telemetry snapshot", "resolution": "Dedicated mutable host snapshot persistence; repeated checkpoint regression required. Sealed artifact writer and historical artifacts remain unchanged"},
+    {"finding": "Recovery test fixture required existing empty cache directory", "resolution": "Created empty ignored cache directory in isolated worktree only; no production or historical fixture mutation"},
+    {"finding": "Windows long paths caused recovery fixture failures; first short-root harness incorrectly reused long worktree root", "resolution": "Discarded 14/18 run for acceptance, corrected explicit short temp root and left original tests unchanged; final residual reviewed-host error independently reproduced on exact BASE"},
+    {"finding": "Historical Aqua-Gem inline-text assertion is incompatible with text_block representation", "resolution": "Unchanged; reproduced same KeyError on base and final code, with 3 other corpus tests passing"},
+    {"finding": "Tool/agent quota interruptions and synthetic factory fixture setup errors", "resolution": "Continued from verified artifacts and reran final code independently; no provider retries or costs"}
+  ],
+  "provider_calls": 0,
+  "real_campaigns_prepared": 0
+}

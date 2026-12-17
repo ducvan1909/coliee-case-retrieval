@@ -58,6 +58,20 @@ DEFAULT_OPTIONS_TEMPLATE = {
 }
 
 
+def profile_option(entry):
+    """Only an explicit versioned entry object can activate compact profile."""
+    if 'compact_case_profile' not in entry:return None
+    if not isinstance(entry['compact_case_profile'],dict):
+        raise ValueError('Compact Case Profile entry must be a versioned object')
+    from pipeline_v2.experiments.context_manager_v2.case_profile_projection import validate_option
+    return validate_option(entry['compact_case_profile'])
+
+
+def profile_status(entry):
+    from pipeline_v2.experiments.context_manager_v2.case_profile_projection import VERSION
+    return profile_option(entry) or {'version':VERSION, 'mode':'OFF'}
+
+
 def _entry(root, name):
     value = read_json(contained(root, name))
     schema = value.get('schema_version')
@@ -72,6 +86,15 @@ def _entry(root, name):
         expected_fields |= {'generation_recovery_policy'}
     if compact:
         expected_fields.add('compact_survey')
+    if 'compact_case_profile' in value:
+        expected_fields.add('compact_case_profile')
+        option = profile_option(value)
+        if option is not None and value.get('acceptance_scope') != 'full_case_v1':
+            raise ValueError('Compact Case Profile requires full-case Review scope')
+        if option is None:
+            value = dict(value)
+            value.pop('compact_case_profile')
+            expected_fields.remove('compact_case_profile')
     if set(value) != expected_fields:
         raise ValueError('Unknown local entry field')
     if (schema not in ('cm4-local-runtime-entry-v1', 'cm4-local-runtime-entry-v2',
@@ -203,6 +226,8 @@ def prepare(root, directory, query_id, *, config=RECOVERY_ENTRY, bindings=None, 
     options.update(snapshot['policy']['survey_options'])
     if strict:
         options['survey_integrity_policy'] = deepcopy(entry['survey_integrity_policy'])
+    if entry.get('compact_case_profile') is not None:
+        options['compact_case_profile'] = deepcopy(entry['compact_case_profile'])
     if compact:
         options['compact_survey'] = deepcopy(entry['compact_survey'])
     if recovery:
@@ -338,6 +363,10 @@ def inspect(root, directory):
             raise ValueError('Compact survey pins/history mismatch')
     elif 'compact_survey' in value.get('options', {}) or 'compact_survey' in value.get('entry', {}):
         raise ValueError('Legacy plan cannot activate compact survey')
+    effective_profile = profile_option(value.get('options', {}))
+    entry_profile = profile_option(value.get('entry', {}))
+    if effective_profile != entry_profile:
+        raise ValueError('Compact Case Profile entry/options mismatch')
     validate_policy(value.get('local_provider_wait'))
     for name, record in value['manifest']['files'].items():
         path = contained(root, name)

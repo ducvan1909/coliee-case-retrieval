@@ -46,7 +46,8 @@ def main(argv=None):
     elif args.command == 'inspect':
         p = plan.inspect(root, directory)
         value = {'status': 'LOCAL_PLAN_VALID', 'query_id': p['query_id'], 'helpers_bound': p['helpers_bound'],
-                 'operational_limits': p['operational_limits'], 'cpu_backend': 'local'}
+                 'operational_limits': p['operational_limits'], 'cpu_backend': 'local',
+                 'compact_case_profile': plan.profile_status(p.get('entry') or {})}
         if (directory / 'RESULT.json').exists():
             value['result'] = storage.read(directory / 'RESULT.json')
         if (directory / 'STATUS.json').exists():
@@ -59,7 +60,7 @@ def main(argv=None):
             value = execute(root, directory, mode=args.command)
     print(json.dumps({k: value[k] for k in ('status', 'detail', 'runtime_status_persisted', 'query_id',
                                             'prepared_input_tokens', 'provider_calls', 'helpers_bound',
-                                            'cpu_backend', 'runtime_status') if k in value}, ensure_ascii=False))
+                                            'cpu_backend', 'runtime_status', 'compact_case_profile') if k in value}, ensure_ascii=False))
     incomplete = value.get('status') in ('PAUSED', 'WAITING_PROVIDER', 'WAITING_RECONCILIATION', 'BLOCKED')
     return 2 if incomplete or value.get('runtime_status_persisted') is False else 0
 

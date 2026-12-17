@@ -192,6 +192,20 @@ def read_run(directory, *, validate_plans=True):
             or run_path(value['root'], value['name']) != directory
             or value.get('scope') != 'full_case_v1' or not value.get('cases')):
         raise ValueError('Invalid named run identity')
+    entry_profile = plans.profile_option(value.get('entry') or {})
+    configured_path = Path(value['root']) / value.get('config_path','')
+    if configured_path.is_file():
+        try:
+            pinned_entry = json.loads(configured_path.read_bytes())
+        except (OSError, ValueError):
+            if entry_profile is not None:raise ValueError('Compact Case Profile config drift')
+            pinned_entry = {}
+        if plans.profile_option(pinned_entry) != entry_profile:
+            raise ValueError('Compact Case Profile run/config mismatch')
+    elif entry_profile is not None:
+        raise ValueError('Compact Case Profile config is unavailable')
+    if entry_profile is not None and value.get('scope') != 'full_case_v1':
+        raise ValueError('Compact Case Profile requires full-case run')
     if 'compact_survey' in (value.get('entry') or {}):
         from pipeline_v2.experiments.context_manager_v2.compact_survey.runtime import enforce_isolation
         enforce_isolation(value['root'], directory, run_name=value['name'])
@@ -331,7 +345,7 @@ def status_run(root, run):
     if (directory / 'SCHEMA_CONTINUATION_TARGET.json').exists():
         continuation = storage.read(directory / 'SCHEMA_CONTINUATION_TARGET.json')
     return {'status': runtime_status.get('status', 'PREPARING'), 'name': manifest['name'],
-            'run': str(directory), 'case_count': len(cases), 'cases': cases,
+            'run': str(directory), 'compact_case_profile':plans.profile_status(manifest.get('entry') or {}), 'case_count': len(cases), 'cases': cases,
             'runtime_status': runtime_status, 'drift': changed, 'runtime_compatible': not changed,
             'artifact_errors': errors, 'continuation_target': continuation,
             'reference_dependencies': sorted({reference['source_run'] for reference in (manifest.get('migration') or {}).get('completed_references', {}).values()}),

@@ -37,20 +37,24 @@ def _safe(text):
             not re.search(r'ignore|instruction|system|assistant|prompt|override',text,re.I))
 
 
-def project(profile, raw, *, fields, visible_lines=()):
+def project(profile, raw, *, fields, visible_lines=(), _observations=None):
     identity.validate_profile(profile,raw)
     result=[]
     for field in profile.fields:
         if field.name not in fields or field.name not in ('neutral_citation','decision_date','judges'):continue
         allowed=('explicit','inferred') if field.name=='decision_date' else ('explicit',)
-        if field.status not in allowed or not field.values or any(v.status not in allowed for v in field.values):continue
+        if field.status not in allowed or not field.values or any(v.status not in allowed for v in field.values):
+            if _observations is not None:_observations['ineligible'] += 1
+            continue
         # Dedup requires the complete original source line, not a value substring.
         lines=[]
         for v in field.values:
             a,b=v.span_bytes
             left=raw.rfind(b'\n',0,a)+1;right=raw.find(b'\n',b)
             lines.append(raw[left:right if right>=0 else len(raw)].decode('utf-8').strip())
-        if all(v.status=='explicit' for v in field.values) and all(line and line in visible_lines for line in lines):continue
+        if all(v.status=='explicit' for v in field.values) and all(line and line in visible_lines for line in lines):
+            if _observations is not None:_observations['duplicate'] += 1
+            continue
         vals=[]
         for v in field.values:
             if not _safe(v.value):break
@@ -60,6 +64,7 @@ def project(profile, raw, *, fields, visible_lines=()):
             vals.append(v.value+(' (inferred; decision versus hearing uncertain)' if v.status=='inferred' else ' (explicit observation)'))
         else:
             result.append((field.name,tuple(dict.fromkeys(vals))))
+        if _observations is not None and len(vals) < len(field.values):_observations['ineligible'] += 1
     return tuple(result)
 
 
@@ -89,7 +94,7 @@ def _request_binding(engine,state,context,review,request_id):
         state.source_hashes.get(context.get('candidate_id'))])
 
 
-def augment(engine,state,context,review,payload,schema,tokens,spec,request_id,rows,aliases=None):
+def _augment(engine,state,context,review,payload,schema,tokens,spec,request_id,rows,aliases=None):
     baseline=(payload,tokens,spec)
     option=getattr(engine,'compact_case_profile',None)
     if option is None:return (*baseline,'off')
@@ -103,6 +108,7 @@ def augment(engine,state,context,review,payload,schema,tokens,spec,request_id,ro
         fields=needed_fields(need)
         if option['mode']=='CORE':fields=tuple(f for f in fields if f!='judges')
         if not fields:return (*baseline,'no_signal')
+        engine._profile_fields_observed = set()
         query=engine.harness.identity
         bindings=[('query case',query.query_id,query.query_source_hash)]
         hashes={h.get('source_hash') for h in review.get('hits',()) if h.get('case_id')==candidate and h.get('source_hash')}
@@ -117,8 +123,9 @@ def augment(engine,state,context,review,payload,schema,tokens,spec,request_id,ro
             if sha256(raw).hexdigest()!=digest:return (*baseline,'binding')
             profile=identity.build_profile(cid,role,SOURCE_VERSION,digest,raw)
             identity.validate_profile(profile,raw,expected_role=role,expected_version=SOURCE_VERSION,expected_case_id=cid,expected_hash=digest)
-            values=project(profile,raw,fields=fields,visible_lines=_visible_lines(payload,rows,cid,digest,raw,aliases or {}))
+            values=project(profile,raw,fields=fields,visible_lines=_visible_lines(payload,rows,cid,digest,raw,aliases or {}), _observations=engine._profile_omissions)
             if values:
+                engine._profile_fields_observed.update(name for name,_ in values)
                 rendered.append(role+': '+', '.join(name+'='+', '.join(v) for name,v in values))
             validated.append((profile,raw))
         if not rendered:return (*baseline,'empty')
@@ -157,6 +164,42 @@ def augment(engine,state,context,review,payload,schema,tokens,spec,request_id,ro
         return fitted,count,frozen,'included'
     except PromptBudgetExceeded:
         return (*baseline,'budget')
+    except OSError:
+        engine._profile_failure_category = 'source_unavailable'
+        return (*baseline,'projection_unavailable')
+    except (ValueError, TypeError):
+        engine._profile_failure_category = 'verification_or_projection_error'
+        return (*baseline,'projection_unavailable')
     except Exception:
+        engine._profile_failure_category = 'projection_unavailable'
         # Never serialize host exception strings, source data or nested metadata.
         return (*baseline,'projection_unavailable')
+
+
+def augment(engine,state,context,review,payload,schema,tokens,spec,request_id,rows,aliases=None):
+    """Observe the existing projection without changing its request or decisions."""
+    from time import process_time_ns, perf_counter_ns
+    if getattr(engine,'compact_case_profile',None) is None:
+        return _augment(engine,state,context,review,payload,schema,tokens,spec,request_id,rows,aliases)
+    observed_mode = engine.compact_case_profile.get('mode') if isinstance(engine.compact_case_profile,dict) else None
+    if observed_mode not in MODES:observed_mode = 'UNKNOWN'
+    observed_revision = context.get('revision') if type(context.get('revision')) is int else None
+    cpu, wall = process_time_ns(), perf_counter_ns()
+    engine._profile_fields_observed = set()
+    engine._profile_omissions = {'duplicate':0,'ineligible':0}
+    engine._profile_failure_category = None
+    result = _augment(engine,state,context,review,payload,schema,tokens,spec,request_id,rows,aliases)
+    eligible = bool(review and context.get('mode') in ('assessment','identity_check')
+                    and context.get('need_id') and context.get('candidate_id') and engine.input_policy is not None)
+    included = result[3] == 'included'
+    engine.last_case_profile_observation = {
+        'version':'cm4-compact-profile-observation-v1', 'request_id':request_id,
+        'revision':observed_revision, 'mode':observed_mode,
+        'eligible':eligible, 'included':included,
+        'fields':sorted(engine._profile_fields_observed) if included else [],
+        'reason':result[3], 'failure_category':engine._profile_failure_category, 'omissions':dict(engine._profile_omissions), 'baseline_input_tokens':tokens, 'final_input_tokens':result[1],
+        'additional_input_tokens':result[1]-tokens,
+        'index_reuse':None,
+        'cpu_ms':(process_time_ns()-cpu)/1e6, 'wall_ms':(perf_counter_ns()-wall)/1e6,
+    }
+    return result

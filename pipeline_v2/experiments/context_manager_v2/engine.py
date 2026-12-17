@@ -3778,6 +3778,8 @@ class Engine:
                         'dispatch_m6': dispatch_m6, 'wire_aliases': aliases,
                         'excerpts': rows, 'excerpts_sha256': fingerprint(rows),
                         **({'cm_prompt_spec': prompt_spec} if prompt_spec is not None else {})}
+            if self.compact_case_profile is not None:
+                manifest['compact_case_profile_observation'] = deepcopy(self.last_case_profile_observation)
             if review_visibility is not None:
                 review_visibility.update(request_id=request_id,
                     payload_sha256=manifest['payload_sha256'], schema_sha256=manifest['schema_sha256'])

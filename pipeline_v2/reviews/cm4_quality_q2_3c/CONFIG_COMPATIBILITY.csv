@@ -1,0 +1,14 @@
+case,expected_accepted,actual_accepted,effective_mode,effective_version,canonical_option_key,error_class,helper_calls,campaign_prepares
+missing,True,True,OFF,cm4-compact-case-profile-v1,False,,0,0
+off,True,True,OFF,cm4-compact-case-profile-v1,False,,0,0
+core,True,True,CORE,cm4-compact-case-profile-v1,True,,0,0
+judges,True,True,CORE_WITH_JUDGES,cm4-compact-case-profile-v1,True,,0,0
+null,False,False,N/A,N/A,False,ValueError,0,0
+string,False,False,N/A,N/A,False,ValueError,0,0
+list,False,False,N/A,N/A,False,ValueError,0,0
+bad_mode,False,False,N/A,N/A,False,HarnessError,0,0
+bad_version,False,False,N/A,N/A,False,HarnessError,0,0
+boolean_mode,False,False,N/A,N/A,False,HarnessError,0,0
+extra_key,False,False,N/A,N/A,False,HarnessError,0,0
+missing_version,False,False,N/A,N/A,False,HarnessError,0,0
+unsupported_survey_only,False,False,N/A,N/A,False,ValueError,0,0
