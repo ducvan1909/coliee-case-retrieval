@@ -1,0 +1,9 @@
+# Fixed CPU builder rules before historical coverage
+
+Adapter may derive context only from pre-rerank query_source_context.rows whose same-source/hash spans lie wholly inside the approved a_paragraph.paragraph_span_bytes and are disjoint from anchor. Writer request provenance is required. Choose at most2 nearest whole rows by byte distance, tie source order; never scan source body or select by content. These scoped rows are context, never inferred attribution.
+
+No candidate evidence, labels, scores, ranks or cohort enters builder. BASELINE is exact actual admission query/hash independently available. PROPOSITION starts approved retrieval query and appends verified source proposition if not already included after whitespace-only comparison. CONTEXT adds at most2 pretyped citation/group_member/context/legal_context supports; ATTRIBUTION adds at most2 explicit attribution supports. Source ordering is UTF8 span, role, ref. No source-body scan or inferred speaker/date/legal text. Untyped query_source_context rows are not automatically legal context.
+
+Only exact original text is emitted, joined with newline. Duplicate or substring additions are omitted using whitespace comparison; no negation/language rewriting. Repeated refs with conflicting bytes are INVALID. Source hash/span mismatches INVALID. Missing evidence UNKNOWN. Absent additional supports gives IDENTICAL, not invented context. Query12000chars/support4000chars fixed CPU guards, not model limits; never trim. Actual pair cap8192 verified separately using exact pinned tokenizer/template only; absent asset UNKNOWN.
+
+Statuses content-only: READY newly distinct verified text, IDENTICAL equal to an earlier variant after whitespace comparison, UNKNOWN missing provenance/guard, INVALID broken binding/schema. Documents remain solely adapter/CLI data. Four rows per record including failures. No new rerank, retrieval, inference, deployment or runtime integration.

@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R2.7b immutable history JSONL record",
+  "type": "object",
+  "required": [
+    "run_id",
+    "query_case_id",
+    "search_query_id",
+    "need_id",
+    "export_status"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "query_case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "search_query_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "need_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "export_status": {
+      "enum": [
+        "READY",
+        "UNKNOWN",
+        "INVALID"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "builder_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseline_query",
+        "baseline_query_sha256",
+        "retrieval_query",
+        "source_bound",
+        "source",
+        "proposition",
+        "supports"
+      ],
+      "properties": {
+        "baseline_query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseline_query_sha256": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retrieval_query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_bound": {
+          "type": "boolean"
+        },
+        "source_query_contract": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_query_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "case_id",
+            "source_hash",
+            "text"
+          ],
+          "properties": {
+            "case_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_hash": {
+              "type": "string",
+              "minLength": 1
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "proposition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "span_bytes",
+            "ref"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "span_bytes": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_hash": {
+              "type": "string",
+              "minLength": 1
+            },
+            "case_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "role": {
+              "enum": [
+                "proposition",
+                "citation",
+                "group_member",
+                "context",
+                "legal_context",
+                "attribution"
+              ]
+            }
+          }
+        },
+        "supports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "span_bytes",
+              "ref"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "span_bytes": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_hash": {
+                "type": "string",
+                "minLength": 1
+              },
+              "case_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "enum": [
+                  "proposition",
+                  "citation",
+                  "group_member",
+                  "context",
+                  "legal_context",
+                  "attribution"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "document_mapping": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "hit_ref",
+          "case_id",
+          "span_bytes"
+        ],
+        "properties": {
+          "hit_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_hash": {
+            "type": "string",
+            "minLength": 1
+          },
+          "span_bytes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "export_status": {
+            "const": "READY"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "builder_input",
+          "documents",
+          "document_mapping"
+        ]
+      }
+    }
+  ],
+  "description": "UTF8 byte spans; hash binding checked by CPU. Host provenance fields allowed at history level; builder strict allowlist. One row input produces four variant rows; documents never enter builder."
+}
