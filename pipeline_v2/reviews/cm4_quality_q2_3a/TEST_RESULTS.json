@@ -1,0 +1,59 @@
+{
+  "scope": "OFFLINE_PROTOTYPE_ONLY",
+  "independent_tester": "q23a_tester_resume",
+  "prototype_tests": 26,
+  "regression_tests": 93,
+  "failures": 0,
+  "skips": 0,
+  "hashes": {
+    "prototype.py": "2a18bf9732e955d0b77a26fa4c202374ad441a4e17400bff3fba4cf282e14832",
+    "offline_adapter.py": "144b35e7373e3d87d81ad98b3d8e1dc3e90da4a291a933dcea0fac0b6cae90f0",
+    "test_prototype.py": "cea0c7c592df0597b256eb6c7cdab06ba1d8a1b03f04c8a5717ef03215257f9f",
+    "fixtures.py": "9ad931d9660e5f1164cfa06179584769977ada256f7cebc854aa454bc5310258",
+    "fixture_adapter.py": "2604146998cfe4a45247323cb61fe189b4bc7f6ebe34e969c864043a2f651504"
+  },
+  "prototype_command": "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -B -m unittest pipeline_v2.reviews.cm4_quality_q2_3a.test_prototype -v",
+  "regression_module_prefix": "pipeline_v2.experiments.context_manager_v2.tests.",
+  "regression_modules": [
+    "test_case_identity_refinement",
+    "test_case_identity_profile",
+    "test_whole_case_source_index",
+    "test_quality_review_routing",
+    "test_review_evidence_lifecycle",
+    "test_review_evidence_dedup"
+  ],
+  "prototype_test_names": [
+    "ProjectionTests.test_none_is_disabled",
+    "ProjectionTests.test_binding_rejects_wrong_role_source_hash_and_version",
+    "ProjectionTests.test_profile_allowlist_excludes_host_sentinels_in_keys_and_values",
+    "ProjectionTests.test_p1_policy_and_unknown_fields_cannot_enter_model",
+    "ProjectionTests.test_selective_fallback_does_not_use_gold_or_values",
+    "ProjectionTests.test_renderers_preserve_uncertainty_and_conflict",
+    "ProjectionTests.test_model_object_rejects_oversize_values_and_profiles_without_clipping",
+    "ProjectionTests.test_synthetic_utility_cases_are_not_verdicts_or_selector_inputs",
+    "ProjectionTests.test_empty_host_profile_has_no_projection_or_compact_section",
+    "AdapterTests.test_actual_formatter_selective_omits_proven_visible_fields",
+    "AdapterTests.test_actual_formatter_adds_profile_without_changing_baseline_or_envelope",
+    "AdapterTests.test_literal_source_sentinel_is_preserved_in_raw_dto_and_provider_body",
+    "AdapterTests.test_invalid_host_metadata_sentinels_force_profile_none",
+    "AdapterTests.test_wrong_candidate_binding_or_revision_falls_back_to_unmodified_wire",
+    "AdapterTests.test_budget_failure_drops_profile_before_fallback_wire",
+    "AdapterTests.test_final_fit_that_drops_required_excerpt_falls_back_to_exact_baseline_body",
+    "AdapterTests.test_host_mutation_during_final_fit_fails_postfit_revalidation",
+    "AdapterTests.test_actual_pending_engine_is_nonadmitting_and_profile_none_is_exact_baseline",
+    "AdapterTests.test_duplicate_source_observations_keep_distinct_refs_but_dedupe_model_value",
+    "AdapterTests.test_actual_suppressed_caption_is_omitted_or_kept_as_suppressed_literal",
+    "AdapterTests.test_prompt_feedback_retry_and_recovery_variants_keep_wire_contract_and_do_not_leak_host_metadata",
+    "AdapterTests.test_continuation_copy_with_new_request_revision_and_candidate_never_reuses_stale_visibility",
+    "AdapterTests.test_stale_request_revision_hash_and_schema_visibility_proofs_never_suppress_fields",
+    "AdapterTests.test_visibility_requires_explicit_matching_source_version_on_canonical_row",
+    "AdapterTests.test_visibility_binding_requires_actual_candidate_and_both_source_hashes",
+    "AdapterTests.test_candidate_change_refrozen_wire_with_old_proof_keeps_candidate_profile"
+  ],
+  "regression_note": "93 passed on identical prototype/adapter hashes before final test-only completeness additions; final prototype suite rerun afterwards.",
+  "test_authoring_corrections": [
+    "Initial dirty dict and sentinel list were not passed to projection; replaced by real object poisoning and pre-projection presence assertions.",
+    "Do not ban existing legacy span_bytes on baseline wire; scan unique injected canaries and new DTO allowlist.",
+    "Do not count terminal rendering replacement as source corruption; UTF-8 bytes/Unicode codepoints verified."
+  ]
+}
