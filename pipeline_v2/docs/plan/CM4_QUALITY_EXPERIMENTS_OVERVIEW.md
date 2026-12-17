@@ -1,20 +1,20 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
-**Đề xuất ngày 17/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Codex Q2.2b](CM4_Q22B_REFINEMENT_CODEX.md) · [Codex R2.4](CM4_R24_BUDGET_CODEX.md) · [AG tập độc lập mới](CM4_Q22B_REFERENCE_AG.md)
+**Đề xuất ngày 17/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Codex Q2.2c](CM4_Q22C_FIX_CODEX.md) · [Codex R2.6](CM4_R26_FUSION_CODEX.md) · [AG R2.7a](CM4_R27A_BLIND_PASSAGE_AG.md)
 
 ## Ba việc chạy song song khi được giao
 
 | Người thực hiện | Tiếp tục từ | Bàn giao |
 |---|---|---|
-| Codex Review Quality | `0aa5d67` | Q2.2b sửa nhận diện tên, citation, ngày và thẩm phán. Đo lại trên 120 án cũ |
-| Codex Retrieval Quality | `4e028aa` | R2.4 thử phân bổ passage giữa các search query của cùng query case |
-| AG | Corpus local, loại các nguồn đã dùng | Tạo tập tham chiếu mới, ưu tiên ca nhiều thẩm phán, citation, thông tin bị che và tiếng Pháp |
+| Codex Review Quality | `e21ea84` | Q2.2c sửa lỗi nhận diện thông tin bị che, tên án, cấp tòa và thẩm phán. Kiểm lại hai tập 120 án |
+| Codex Retrieval Quality | `1832777` | R2.6 thử cách hợp nhất thứ hạng để giữ thêm án đúng trong 50 candidate case trước reranking |
+| AG | Dữ liệu lịch sử R2.5 đã cố định | R2.7a chấm mức phù hợp của passage khi chưa biết nhãn, thứ hạng và kết quả Review |
 
 ## Khi nào đưa Case Profile vào Review?
 
-Trên 50 án đại diện, Q2.2 lấy đúng 25/33 ngày, 27/43 tòa và 27/50 nhóm thẩm phán. Trên 40 án thử thách, kết quả là 10/12, 11/32 và 11/40. Các ngày lấy được đều là suy luận. Tên và hai loại citation chưa có kết quả đúng. Trong 28 bẫy P0, bộ trích chỉ nhận đúng chủ thể ở 4 ca, từ chối đúng 13 ca và bỏ sót 11 ca.
+Trên tập mới, Q2.2b có 24 lỗi mới ở số hiệu báo cáo án. Trong đó 21 lần nhận citation chứa ngày bị che là thông tin rõ ràng và 3 lần loại nhầm citation hợp lệ. Tên án chưa khớp đầy đủ ở cả 40 án có đáp án. Ưu tiên sửa các lỗi này trước khi đưa dữ kiện vào Review.
 
-Q2.2b ưu tiên sửa lỗi có thể kiểm chứng ở header, đoạn đầu và chữ ký. Tập 120 án cũ dùng để phát triển và kiểm hồi quy. Chỉ quyết định trường nào đủ tin cậy cho Q2.3 sau khi chấm phiên bản cố định trên tập mới. Việc chấm sẽ được giao riêng.
+Chỉ xem xét thử riêng neutral citation và ngày quyết định có ghi mức chắc chắn. Tên thẩm phán có thể thử riêng khi có bằng chứng trực tiếp. Không dùng tên thiếu hoặc khác để tự động bác candidate case. Token tăng khi thêm hồ sơ. Trước khi tích hợp phải kiểm chứng model nhận đúng bằng chứng sau khi giới hạn độ dài request.
 
 ## Model cần thấy gì?
 
@@ -48,7 +48,9 @@ Audit passage cho thấy B4a làm mất một ref của `092108.txt` ở E1. P1 
 
 **Giữ mặc định B0.** R2.3 điền hết chỗ trống tăng lên 475 cặp Production và 204 cặp E1, vẫn giữ 7/12 và 4/6 gold. Chỉ nhóm dở dang `006926` tăng từ 3/7 lên 4/7. Hai đường từng phục hồi gold ở hạng 19 và 14 đều đã đủ 10 hit. Với `016438.txt`, cả sáu search query đều đầy.
 
-R2.4 thử chuyển phần ngân sách chưa dùng giữa các search query trong cùng query case. Ví dụ hai lượt có thể dùng 6 và 14 hit nếu tổng B0 là 20. Tách thử nghiệm chạy tuần tự khỏi mô phỏng biết trước toàn bộ điểm. Khi mọi lượt đều đầy, muốn thêm án phải đánh đổi bằng chứng đã chọn. Đo riêng rủi ro này. Tổng hit bằng nhau vẫn có thể phát sinh thêm lượt Review.
+R2.4 thử sáu biến thể nhưng không tăng số án gold ở hai nhóm hoàn chỉnh. R2.5 cho thấy cùng một kết quả bỏ sót có thể xuất phát từ hai bước khác nhau. Trong E1, `036378.txt` có ở kết quả ban đầu nhưng đứng thứ 61 khi hợp nhất nên bị loại khỏi 50 án. Với các án đã vào nhóm 50, cần kiểm tra đoạn được chọn có chứa lập luận cần tìm hay không.
+
+R2.6 đo từng án được thêm và bị đẩy ra. R2.7a kiểm tra riêng chất lượng đầu vào. Chỉ sau hai báo cáo mới quyết định cần thử lại bước hợp nhất, chọn đoạn hay chấm điểm. Chưa thay đổi cách chạy hiện tại.
 
 ## Quyết định dựa trên kết quả nào?
 

@@ -1,6 +1,6 @@
 # CM4 — điểm vào hiện hành
 
-**Chất lượng và tài nguyên · kế hoạch cập nhật 17/12/2026, 01:15 giờ Việt Nam.** [Tổng quan](plan/CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kế hoạch chi tiết](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md). AG đã chấm Q2.2. Audit `0aa5d67` giữ nguyên extractor. R2.3 `4e028aa` không tăng gold trên hai nhóm hoàn chỉnh. Ba việc độc lập khi được giao gồm [Codex Q2.2b](plan/CM4_Q22B_REFINEMENT_CODEX.md) · [Codex R2.4](plan/CM4_R24_BUDGET_CODEX.md) · [AG tập độc lập mới](plan/CM4_Q22B_REFERENCE_AG.md). B0 vẫn mặc định. Hồ sơ chỉ ở host. Chưa mở Q2.3, R3 hoặc vận hành.
+**Chất lượng và tài nguyên · kế hoạch cập nhật 17/12/2026, 10:39 giờ Việt Nam.** [Tổng quan](plan/CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kế hoạch chi tiết](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md). AG phát hiện 24 regression ở reporter citations. Q2.3a `e21ea84` đo token nhưng chưa xác minh replay nghiêm ngặt. R2.5 `1832777` xác định mất án ở cả bước hợp nhất và chọn passage. Ba nhiệm vụ song song khi được giao gồm [Codex Q2.2c](plan/CM4_Q22C_FIX_CODEX.md) · [Codex R2.6](plan/CM4_R26_FUSION_CODEX.md) · [AG R2.7a](plan/CM4_R27A_BLIND_PASSAGE_AG.md). Giữ B0, Case Profile chỉ ở host. Chưa giao Q2.3b, R3 hay vận hành.
 
 **Hiệu năng review · lịch sử nhánh thử.** [Bản ngắn](plan/CM4_REVIEW_EFFICIENCY_OVERVIEW.md) và [kế hoạch cũ](plan/CM4_REVIEW_EFFICIENCY_CODEX.md) dùng tra cứu. Sau M1 và M2a, M2b.1 và M2c.1 đã kiểm offline, M2b.2 còn BLOCKED_PROVENANCE. M2c.2 tại `f9c1ce4` tắt mặc định, bộ 173 tests còn 3 lỗi fixture lịch sử và 6 skip. Hoãn M2c.3. Main chỉ cập nhật tài liệu.
 
