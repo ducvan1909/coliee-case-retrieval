@@ -1,0 +1,67 @@
+scenario,mode,role,candidate_case_id,actual_need,selected_fields,outcome,inferred_warning_preserved
+all_fields,OFF,query case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,off,False
+all_fields,OFF,candidate case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,off,False
+all_fields,CORE,query case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",neutral_citation|decision_date,included,False
+all_fields,CORE,candidate case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,included,False
+all_fields,CORE_WITH_JUDGES,query case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",neutral_citation|decision_date|judges,included,False
+all_fields,CORE_WITH_JUDGES,candidate case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,included,False
+citation_only,OFF,query case,654321.txt,The Court compares the neutral citation of the cited authority.,,off,False
+citation_only,OFF,candidate case,654321.txt,The Court compares the neutral citation of the cited authority.,,off,False
+citation_only,CORE,query case,654321.txt,The Court compares the neutral citation of the cited authority.,neutral_citation,included,False
+citation_only,CORE,candidate case,654321.txt,The Court compares the neutral citation of the cited authority.,,included,False
+citation_only,CORE_WITH_JUDGES,query case,654321.txt,The Court compares the neutral citation of the cited authority.,neutral_citation,included,False
+citation_only,CORE_WITH_JUDGES,candidate case,654321.txt,The Court compares the neutral citation of the cited authority.,,included,False
+date_only,OFF,query case,654321.txt,The Court compares the decision date of the authority.,,off,False
+date_only,OFF,candidate case,654321.txt,The Court compares the decision date of the authority.,,off,False
+date_only,CORE,query case,654321.txt,The Court compares the decision date of the authority.,decision_date,included,False
+date_only,CORE,candidate case,654321.txt,The Court compares the decision date of the authority.,,included,False
+date_only,CORE_WITH_JUDGES,query case,654321.txt,The Court compares the decision date of the authority.,decision_date,included,False
+date_only,CORE_WITH_JUDGES,candidate case,654321.txt,The Court compares the decision date of the authority.,,included,False
+judges_only,OFF,query case,654321.txt,The Court compares the judges of the authority.,,off,False
+judges_only,OFF,candidate case,654321.txt,The Court compares the judges of the authority.,,off,False
+judges_only,CORE,query case,654321.txt,The Court compares the judges of the authority.,,no_signal,False
+judges_only,CORE,candidate case,654321.txt,The Court compares the judges of the authority.,,no_signal,False
+judges_only,CORE_WITH_JUDGES,query case,654321.txt,The Court compares the judges of the authority.,judges,included,False
+judges_only,CORE_WITH_JUDGES,candidate case,654321.txt,The Court compares the judges of the authority.,,included,False
+no_signal,OFF,query case,654321.txt,The Court applies the notice rule.,,off,False
+no_signal,OFF,candidate case,654321.txt,The Court applies the notice rule.,,off,False
+no_signal,CORE,query case,654321.txt,The Court applies the notice rule.,,no_signal,False
+no_signal,CORE,candidate case,654321.txt,The Court applies the notice rule.,,no_signal,False
+no_signal,CORE_WITH_JUDGES,query case,654321.txt,The Court applies the notice rule.,,no_signal,False
+no_signal,CORE_WITH_JUDGES,candidate case,654321.txt,The Court applies the notice rule.,,no_signal,False
+inferred_date,OFF,query case,654321.txt,The Court compares the decision date of the authority.,,off,False
+inferred_date,OFF,candidate case,654321.txt,The Court compares the decision date of the authority.,,off,False
+inferred_date,CORE,query case,654321.txt,The Court compares the decision date of the authority.,decision_date,included,True
+inferred_date,CORE,candidate case,654321.txt,The Court compares the decision date of the authority.,,included,False
+inferred_date,CORE_WITH_JUDGES,query case,654321.txt,The Court compares the decision date of the authority.,decision_date,included,True
+inferred_date,CORE_WITH_JUDGES,candidate case,654321.txt,The Court compares the decision date of the authority.,,included,False
+suppressed,OFF,query case,654321.txt,The Court compares the neutral citation and decision date of the authority.,,off,False
+suppressed,OFF,candidate case,654321.txt,The Court compares the neutral citation and decision date of the authority.,,off,False
+suppressed,CORE,query case,654321.txt,The Court compares the neutral citation and decision date of the authority.,,empty,False
+suppressed,CORE,candidate case,654321.txt,The Court compares the neutral citation and decision date of the authority.,,empty,False
+suppressed,CORE_WITH_JUDGES,query case,654321.txt,The Court compares the neutral citation and decision date of the authority.,,empty,False
+suppressed,CORE_WITH_JUDGES,candidate case,654321.txt,The Court compares the neutral citation and decision date of the authority.,,empty,False
+conflicting,OFF,query case,654321.txt,The Court compares the neutral citation and decision date of the authority.,,off,False
+conflicting,OFF,candidate case,654321.txt,The Court compares the neutral citation and decision date of the authority.,,off,False
+conflicting,CORE,query case,654321.txt,The Court compares the neutral citation and decision date of the authority.,,empty,False
+conflicting,CORE,candidate case,654321.txt,The Court compares the neutral citation and decision date of the authority.,,empty,False
+conflicting,CORE_WITH_JUDGES,query case,654321.txt,The Court compares the neutral citation and decision date of the authority.,,empty,False
+conflicting,CORE_WITH_JUDGES,candidate case,654321.txt,The Court compares the neutral citation and decision date of the authority.,,empty,False
+already_visible,OFF,query case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,off,False
+already_visible,OFF,candidate case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,off,False
+already_visible,CORE,query case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,empty,False
+already_visible,CORE,candidate case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,empty,False
+already_visible,CORE_WITH_JUDGES,query case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,empty,False
+already_visible,CORE_WITH_JUDGES,candidate case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,empty,False
+tight_budget,OFF,query case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,off,False
+tight_budget,OFF,candidate case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,off,False
+tight_budget,CORE,query case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",neutral_citation|decision_date,included,False
+tight_budget,CORE,candidate case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,included,False
+tight_budget,CORE_WITH_JUDGES,query case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",neutral_citation|decision_date|judges,included,False
+tight_budget,CORE_WITH_JUDGES,candidate case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,included,False
+profile_budget_reservation_mock,OFF,query case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,off,False
+profile_budget_reservation_mock,OFF,candidate case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,off,False
+profile_budget_reservation_mock,CORE,query case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,budget,False
+profile_budget_reservation_mock,CORE,candidate case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,budget,False
+profile_budget_reservation_mock,CORE_WITH_JUDGES,query case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,budget,False
+profile_budget_reservation_mock,CORE_WITH_JUDGES,candidate case,654321.txt,"The Court compares the neutral citation, decision date and judges of the cited authority.",,budget,False

@@ -67,7 +67,7 @@ def code_binding():
     files = [directory / name for name in ('engine.py', 'evidence.py', 'tool_repair.py', 'assessment_options.py',
                                            'read_options.py', 'query_options.py', 'model_view.py', 'anchor_quote.py',
                                            'citation_contract.py', 'citation_navigation.py', 'source_gate.py', 'query_review.py', 'passage_review.py', 'evidence_packet.py', 'shared_query_source_context.py', 'runtime_snapshot.py', 'payload_planning.py',
-                                           'catalog_descriptor.py', 'prompt_profiles.py', 'review_schema.py', 'candidate_navigation.py', 'survey_policy.py', 'survey_budget.py', 'source_boundaries.py', 'survey_priority.py', 'survey_need_priority.py', 'survey_packet.py', 'evidence_continuity.py', 'query_grounding.py', 'survey_completion.py', 'survey_progress.py', 'generation_recovery.py', 'action_contract.py', 'grammar_compat.py')]
+                                           'case_profile_projection.py', 'catalog_descriptor.py', 'prompt_profiles.py', 'review_schema.py', 'candidate_navigation.py', 'survey_policy.py', 'survey_budget.py', 'source_boundaries.py', 'survey_priority.py', 'survey_need_priority.py', 'survey_packet.py', 'evidence_continuity.py', 'query_grounding.py', 'survey_completion.py', 'survey_progress.py', 'generation_recovery.py', 'action_contract.py', 'grammar_compat.py')]
     files += sorted((directory / 'compact_survey').glob('*.py'))
     files += [directory.parent / 'context_manager_v1' / 'core.py', directory.parent / 'cm4_modal_runtime' / 'retrieval_policy.py']
     root = directory.parents[2]
@@ -564,11 +564,13 @@ class Engine:
                  evidence_continuity_policy='legacy_v1', survey_batch_locality='legacy_v1',
                  retrieval_policy=None, survey_integrity_policy=None,
                  generation_recovery_policy=None, action_contract_enabled=False,
-                 grammar_compat_enabled=False, compact_survey=None):
+                 grammar_compat_enabled=False, compact_survey=None, compact_case_profile=None):
         from pipeline_v2.m6 import AdaptiveConfig
         require(execution_mode in ('offline', 'live'), 'Invalid execution mode')
         from .compact_survey import runtime as compact_runtime
         self.compact_survey = compact_runtime.validate_option(compact_survey) if compact_survey is not None else None
+        from .case_profile_projection import validate_option
+        self.compact_case_profile = validate_option(compact_case_profile)
         if self.compact_survey is not None:
             self.survey_first = True
         if self.compact_survey is not None and controller_budget is not None:
@@ -667,6 +669,7 @@ class Engine:
             self.harness.config['m6'].update(model_attribution=True, model_support=True)
         self.harness.config['cm23'] = {'version': VERSION, 'code': code_binding(),
                                      'counter_binding': counter_binding, 'page_size': page_size,
+                                     **({'compact_case_profile':dict(self.compact_case_profile)} if self.compact_case_profile else {}),
                                      **({'compact_survey':deepcopy(self.compact_survey)} if self.compact_survey is not None else {}),
                                      'passage_review': dual_search is not None,
                                      'source_gate': source_gate.VERSION if gate_enabled else None,
@@ -3763,6 +3766,10 @@ class Engine:
             if getattr(self,'survey_boundary_policy','legacy_v1')=='sentence_v1':
                 require(tokens<=self._source_input_cap(),'Frozen survey request exceeds input/context reservation')
             request_id = fingerprint([self.harness.identity.run_id, 'request', state.usage()['requests'] + 1])
+            if self.compact_case_profile is not None:
+                from .case_profile_projection import augment
+                payload,tokens,prompt_spec,self.last_case_profile_outcome = augment(
+                    self,state,context,review,payload,schema,tokens,prompt_spec,request_id,rows,aliases)
             body = encode(payload)
             manifest = {'version': VERSION, 'request_id': request_id, 'context': context,
                         'schema': schema, 'schema_sha256': fingerprint(schema), 'handles': handles,

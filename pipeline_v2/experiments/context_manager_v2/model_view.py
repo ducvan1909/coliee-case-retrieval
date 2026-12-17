@@ -544,3 +544,10 @@ def deduplicate_candidate_text(wire, rows, aliases):
 
 
 _CANDIDATE_TEXT_GUIDANCE = ('Each excerpt text_block points to candidate_text_blocks. Its original span_bytes selects only that UTF-8 byte slice relative to the block span start. Preserve each excerpt ref, role and attribution separately; block keys are not action refs.')
+
+
+def compact_case_profile_line(guidance, observations):
+    """Render a bounded one-line optional observation without host metadata."""
+    line=guidance+' | '.join(observations)
+    if len(line)>1200 or any(c in line for c in '\r\n'):raise ValueError('Invalid compact observation')
+    return line

@@ -474,3 +474,7 @@ class InputPolicy:
                 except (HarnessError,ValueError,TypeError,KeyError):
                     pass  # The already fitted baseline is authoritative for fallback.
         return rendered, spec['input_tokens'], spec
+
+
+COMPACT_CASE_PROFILE_GUIDANCE = ('Observations only, not delivered evidence or verified identity; preserve uncertainty. '
+            'Read offered evidence before deciding; missing or different judges do not exclude a case. ')

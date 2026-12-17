@@ -335,15 +335,40 @@ class CaseIdentityRefinementTests(unittest.TestCase):
             assert_values_bind_to_source(self, p, raw)
 
     def test_version_bump_makes_pre_refinement_profile_and_ref_stale(self):
+        from unittest.mock import patch
         raw = b"Federal Court\nDecision date: 2024-03-14\n"
         current = make_profile(raw)
         value = values(current, "decision_date")[0]
-        self.assertEqual(cip.EXTRACTOR_VERSION, "cm4-case-identity-extractor-v2")
-        stale = replace(current, extractor_version="cm4-case-identity-extractor-v1")
-        with self.assertRaises((ValueError, TypeError)):
-            cip.validate_profile(stale, raw)
-        with self.assertRaises((ValueError, TypeError)):
-            cip.resolve_ref(stale, value.ref, raw)
+        self.assertEqual(cip.EXTRACTOR_VERSION, "cm4-case-identity-extractor-v3")
+        self.assertTrue(cip.validate_profile(current, raw, expected_version="q22b-fixture-v1"))
+        self.assertEqual(cip.resolve_ref(current, value.ref, raw), value.raw_text)
+        current_refs={f.name:[v.ref for v in f.values] for f in current.fields}
+        for stale_version in ("cm4-case-identity-extractor-v1",
+                              "cm4-case-identity-extractor-v2"):
+            with self.subTest(stale_version=stale_version):
+                with patch.object(cip,'EXTRACTOR_VERSION',stale_version):
+                    stale_fields=[]
+                    old_refs=[]
+                    for field in current.fields:
+                        stale_values=[]
+                        for current_value in field.values:
+                            old_ref=cip._ref(current.case_id,current.source_role,current.source_version,
+                                             current.source_hash,field.name,current_value.span_bytes,current_value.method)
+                            self.assertNotEqual(old_ref,current_value.ref)
+                            old_refs.append((old_ref,current_value))
+                            stale_values.append(replace(current_value,ref=old_ref))
+                        stale_fields.append(replace(field,values=tuple(stale_values)))
+                self.assertTrue(old_refs)
+                self.assertNotEqual({ref for ref,_ in old_refs},
+                                    {ref for refs in current_refs.values() for ref in refs})
+                stale=replace(current,fields=tuple(stale_fields),extractor_version=stale_version)
+                with self.assertRaises((ValueError, TypeError)):
+                    cip.validate_profile(stale, raw)
+                for old_ref,old_value in old_refs:
+                    with self.assertRaises((ValueError, TypeError)):
+                        cip.resolve_ref(stale, old_ref, raw)
+                    with self.assertRaises((ValueError, TypeError)):
+                        cip.resolve_ref(current, old_ref, raw)
 
 
 if __name__ == "__main__":
