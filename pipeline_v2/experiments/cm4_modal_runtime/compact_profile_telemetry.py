@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 import math
 import re
+import os
 from hashlib import sha256
 from pipeline_v2.agent_harness.contracts import fingerprint
 from pipeline_v2.agent_harness.modal_qwen import PAYLOAD_HEADER
@@ -12,8 +13,238 @@ from pipeline_v2.agent_harness.contracts import HarnessError
 VERSION = 'cm4-compact-profile-telemetry-v1'
 
 
+def _native_ledger(engine):
+    from pipeline_v2.agent_harness.ledger import Ledger
+    ledger = getattr(getattr(engine, '_runtime', None), 'ledger', None)
+    if ledger is None:ledger = getattr(getattr(engine,'harness',None),'ledger',None)
+    return ledger if isinstance(ledger, Ledger) else None
+
+
+def collect_full(engine, transport=None, *, _metrics=None):
+    """Uncached oracle, reading authoritative native events even after rollback."""
+    from pipeline_v2.agent_harness.ledger import RunState
+    ledger = _native_ledger(engine)
+    if ledger is not None:
+        events = ledger.read()
+        state = RunState(events)
+        if _metrics is not None:_metrics['event_rows_read'] += len(events)
+    else:
+        state = engine.state()
+    if _metrics is not None:_metrics['request_rows_recomputed'] += len(state.requests)
+    return _collect_state(engine, transport, state)
+
+
+def _stat(path):
+    try:
+        value = path.stat()
+        return (value.st_dev, value.st_ino, value.st_size, value.st_mtime_ns, value.st_ctime_ns)
+    except (FileNotFoundError,NotADirectoryError):
+        return None
+
+
+class _Cache:
+    def __init__(self, path, binding):
+        self.connection = None
+        self.binding = binding
+        self.row_prefix = fingerprint(binding).encode('ascii')
+        self.identity = _stat(path)[:2]
+        self.cursor = 0
+        self.anchor = None
+        self.version = None
+        self.schema = None
+        self.rows = {}
+        self.row_seals = {}
+        self.signatures = {}
+        self.state = None
+        self.request_guards = {}
+        self.receipt_guards = {}
+
+    def __del__(self):
+        try:self.connection.close()
+        except Exception:pass
+
+
+def _request_guard(admission):
+    context = admission.get('cm_context') or {}
+    return (admission.get('seq'),admission.get('cm_manifest_path'),
+            admission.get('cm_manifest_sha256'),bool(admission.get('cm_prompt_spec')),
+            admission.get('retry_of'),
+            tuple(context.get(k) for k in ('mode','need_id','candidate_id','revision')))
+
+
+def _receipt_guard(value):
+    return (value.get('seq'),value.get('status'),value.get('received_response'))
+
+
+def _corrupt_projection(cache):
+    state = cache.state
+    if len(state.requests)!=len(cache.request_guards) or len(state.receipts)!=len(cache.receipt_guards):return True
+    return (any(cache.request_guards.get(k)!=_request_guard(v) for k,v in state.requests.items())
+            or any(cache.receipt_guards.get(k)!=_receipt_guard(v) for k,v in state.receipts.items()))
+
+
+def _signatures(engine, transport, state, metrics):
+    """Metadata polling is O(files); contents are read only for dirty requests.
+
+    Assumes ordinary filesystem writes update inode/size/mtime/ctime. This is
+    not protection against an adversary restoring all filesystem metadata.
+    """
+    found = {}
+    folders = {}
+    if transport is not None:
+        directory = Path(transport.directory)
+        if directory.exists():
+            for folder in directory.iterdir():
+                name = folder.name
+                if len(name)>64 and os.path.normcase(name[64:]).startswith('-retry'):
+                    folders.setdefault(os.path.normcase(name[:64]),[]).append(folder)
+    for key, admission in state.requests.items():
+        paths = []
+        relative = admission.get('cm_manifest_path')
+        if isinstance(relative,str):paths.append(Path(engine.directory)/relative)
+        if transport is not None:
+            directory = Path(transport.directory)
+            for folder in [directory/key]+sorted(folders.get(key,[])):
+                paths.extend((folder, folder/'attempt.json', folder/'response.json'))
+        found[key] = tuple((str(path),_stat(path)) for path in paths)
+        metrics['metadata_stats'] += len(paths)
+    return found, folders
+
+
 def collect(engine, transport=None):
-    state = engine.state()
+    """Incrementally refresh derived rows; restart always rebuilds from source.
+
+    Full summary materialization/persistence and metadata polling remain O(N).
+    No cache cursor is persisted or used as checkpoint/resume authority.
+    """
+    from pipeline_v2.agent_harness.ledger import RunState
+    from types import SimpleNamespace
+    ledger = _native_ledger(engine)
+    metrics = {'event_rows_read':0, 'request_source_rows_read':0, 'anchor_rows_read':0, 'request_rows_recomputed':0, 'metadata_stats':0,
+               'path':'full_fallback', 'fallback_reason':None}
+    engine.last_compact_profile_telemetry_metrics = metrics
+    if ledger is None:
+        metrics['fallback_reason'] = 'unsupported_native_ledger'
+        return collect_full(engine, transport, _metrics=metrics)
+    path = ledger.path/'events.sqlite3'
+    if not path.exists():return collect_full(engine, transport, _metrics=metrics)
+    binding = (VERSION, str(path.resolve()), fingerprint(getattr(engine,'compact_case_profile',None)),
+               str(Path(transport.directory).resolve()) if transport is not None else None,
+               fingerprint(getattr(transport,'api',None)))
+    try:
+        cache = getattr(engine, '_compact_profile_telemetry_cache', None)
+        if not isinstance(cache,_Cache) or cache.binding != binding or cache.identity != _stat(path)[:2]:
+            cache = _Cache(path,binding)
+        import sqlite3
+        db = sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True)
+        cache.connection = db
+        with db:
+            db.execute('BEGIN')
+            with path.open('rb') as source:
+                header = source.read(100)
+            if len(header)!=100 or not header.startswith(b'SQLite format 3\x00') or not _stat(path)[1]:
+                raise ValueError('Unsupported native ledger file identity')
+            metrics['ledger_header_bytes_read'] = len(header)
+            version = (header,_stat(path),_stat(path.with_name(path.name+'-wal')))
+            schema = db.execute('PRAGMA schema_version').fetchone()[0]
+            head = db.execute('SELECT COALESCE(MAX(seq),0) FROM events').fetchone()[0]
+            anchor = db.execute('SELECT record FROM events WHERE seq=?',(cache.cursor,)).fetchone()
+            metrics['anchor_rows_read'] = int(anchor is not None)
+            rebuild = (cache.state is None or schema != cache.schema or head < cache.cursor
+                       or anchor != cache.anchor or (head == cache.cursor and version != cache.version))
+            if cache.state is not None and _corrupt_projection(cache):
+                rebuild = True
+            # Trigger presence is required for the append-only incremental path.
+            triggers = db.execute("SELECT name,sql FROM sqlite_master WHERE type='trigger' AND name IN ('events_no_update','events_no_delete') ORDER BY name").fetchall()
+            trigger_binding = fingerprint(triggers)
+            canonical = {
+                'events_no_update': "CREATE TRIGGER events_no_update BEFORE UPDATE ON events BEGIN SELECT RAISE(ABORT, 'M4 events are append-only'); END",
+                'events_no_delete': "CREATE TRIGGER events_no_delete BEFORE DELETE ON events BEGIN SELECT RAISE(ABORT, 'M4 events are append-only'); END"}
+            normalize = lambda value:' '.join(value.split()).rstrip(';')
+            if dict((name,normalize(sql)) for name,sql in triggers) != dict((name,normalize(sql)) for name,sql in canonical.items()):
+                raise ValueError('Unverified ledger append-only triggers')
+            if getattr(cache,'triggers',trigger_binding)!=trigger_binding:rebuild=True
+            records = db.execute('SELECT seq,record FROM events WHERE seq>? AND seq<=? ORDER BY seq',
+                                 (0 if rebuild else cache.cursor,head)).fetchall()
+            metrics['event_rows_read'] = len(records)
+            state = RunState() if rebuild else cache.state
+            dirty = set()
+            for seq,record in records:
+                event = {'seq':seq, **json.loads(record)}
+                state.apply(event)
+                if event.get('request_id'):dirty.add(event['request_id'])
+            signatures,folders = _signatures(engine,transport,state,metrics)
+            dirty.update(k for k,v in signatures.items() if cache.signatures.get(k)!=v)
+            rows = {} if rebuild else dict(cache.rows)
+            row_seals = {} if rebuild else dict(cache.row_seals)
+            if rebuild:dirty.update(state.requests)
+            for key in dirty:
+                if key not in state.requests:continue
+                admission = state.requests[key]
+                receipt = state.receipts.get(key)
+                # Re-read only changed source rows, avoiding trust in cached raw bodies.
+                values = []
+                for value in (admission,receipt):
+                    if value is None:
+                        values.append(None)
+                        continue
+                    record = db.execute('SELECT record FROM events WHERE seq=?',(value['seq'],)).fetchone()
+                    if record is None:raise ValueError('Telemetry source row disappeared')
+                    values.append({'seq':value['seq'],**json.loads(record[0])})
+                    metrics['request_source_rows_read'] += 1
+                admission,receipt = values
+                subset = SimpleNamespace(requests={key:admission}, receipts={key:receipt})
+                result = _collect_state(engine,transport,subset,folders)
+                encoded = json.dumps(result['requests'][0],ensure_ascii=False) if result['requests'] else None
+                # Seal the derived row to this request's source generation only.
+                row_seals[key] = fingerprint((_request_guard(admission),
+                    _receipt_guard(receipt) if receipt is not None else None,signatures[key])).encode('ascii')
+                rows[key] = (encoded,sha256(cache.row_prefix+row_seals[key]+key.encode('ascii')+encoded.encode('utf-8')).digest()) if encoded is not None else None
+                metrics['request_rows_recomputed'] += 1
+            materialized = []
+            for key in state.requests:
+                if rows[key] is None:
+                    if isinstance(key,str) and re.fullmatch('[a-f0-9]{64}',key):
+                        raise ValueError('Missing valid derived request row')
+                    continue
+                encoded,checksum = rows[key]
+                if sha256(cache.row_prefix+row_seals[key]+key.encode('ascii')+encoded.encode('utf-8')).digest()!=checksum:
+                    raise ValueError('Derived telemetry row checksum mismatch')
+                decoded = json.loads(encoded)
+                if decoded.get('request_id')!=key:
+                    raise ValueError('Derived telemetry request binding mismatch')
+                materialized.append(decoded)
+            metrics['derived_rows_verified'] = len(materialized)
+            result = _summary(materialized,len(state.requests),sum(rows[k] is None for k in state.requests))
+            # Publish cursor and data together only after successful validation.
+            cache.state,cache.rows,cache.signatures = state,rows,signatures
+            cache.row_seals = row_seals
+            if rebuild:
+                cache.request_guards,cache.receipt_guards = {},{}
+            for key in dirty:
+                if key in state.requests:cache.request_guards[key] = _request_guard(state.requests[key])
+                if key in state.receipts:cache.receipt_guards[key] = _receipt_guard(state.receipts[key])
+            cache.cursor,cache.version,cache.schema = head,version,schema
+            cache.anchor = db.execute('SELECT record FROM events WHERE seq=?',(head,)).fetchone()
+            metrics['anchor_rows_read'] += int(cache.anchor is not None)
+            cache.triggers = trigger_binding
+            engine._compact_profile_telemetry_cache = cache
+            metrics['path'] = 'cold_rebuild' if rebuild else 'incremental'
+            return result
+    except Exception as exc:
+        engine._compact_profile_telemetry_cache = None
+        metrics['fallback_reason'] = type(exc).__name__
+        return collect_full(engine,transport, _metrics=metrics)
+    except BaseException:
+        engine._compact_profile_telemetry_cache = None
+        raise
+    finally:
+        if 'db' in locals():
+            db.close()
+            cache.connection = None
+
+
+def _collect_state(engine, transport, state, _attempt_folders=None):
     requests = []
     invalid_requests = 0
     for request_id, admission in state.requests.items():
@@ -74,7 +305,7 @@ def collect(engine, transport=None):
         row['invalid_attempt_paths'] = 0
         if transport is not None:
             directory = Path(transport.directory)
-            candidates = [directory/request_id] + sorted(directory.glob(request_id+'-retry*'))
+            candidates = [directory/request_id] + (sorted(directory.glob(request_id+'-retry*')) if _attempt_folders is None else sorted(_attempt_folders.get(request_id,[])))
             for folder in candidates:
                 if not re.fullmatch(re.escape(request_id)+r'(?:-retry[1-9][0-9]*)?',folder.name):
                     row['invalid_attempt_paths'] += 1
@@ -129,9 +360,13 @@ def collect(engine, transport=None):
                         'attempt_recorded_submission_unknown' if row['attempts'] else 'admitted_not_observed_sent')
         if not reconciled and row['attempts']:row['outcome'] = 'unknown'
         requests.append(row)
+    return _summary(requests, len(state.requests), invalid_requests)
+
+
+def _summary(requests, admitted_count, invalid_requests):
     return {'version':VERSION, 'denominator':'unique request_admitted request_id; prepare-only excluded',
             'preview_cpu_wall_total':'NOT_ACCUMULATED',
-            'requests':requests, 'admitted_requests':len(state.requests), 'invalid_request_records':invalid_requests,
+            'requests':requests, 'admitted_requests':admitted_count, 'invalid_request_records':invalid_requests,
             'eligible_requests':sum(r['eligible'] is True for r in requests),
             'eligibility_unknown_requests':sum(r['eligible'] is None for r in requests),
             'included_requests':sum(r['included'] is True for r in requests),

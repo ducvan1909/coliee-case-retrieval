@@ -1,0 +1,21 @@
+{
+  "role": "tester_advanced independent read-only review and execution",
+  "base": "a6679419f57ec9d9f68bb8e7808c1594e885f041",
+  "production_sha256_before_and_after": "8e6252ec090cac8eec4eb634dab1d1aec35180a10a044c7f57349e7ef53bb46c",
+  "new_test_sha256_before_and_after": "08596e129ca45d481e6feb74e840df3da97f3ec947aee9fef55f8339a9b1583f",
+  "command": "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -B -m unittest -q pipeline_v2.experiments.cm4_modal_runtime.tests.test_incremental_profile_telemetry pipeline_v2.experiments.cm4_local_runtime.tests.test_q23c_compact_profile_ops pipeline_v2.experiments.context_manager_v2.tests.test_compact_profile_integration pipeline_v2.experiments.cm4_local_runtime.tests.test_merged_local_runtime pipeline_v2.experiments.cm4_local_runtime.tests.test_cli_status pipeline_v2.experiments.cm4_local_runtime.tests.test_span_recovery",
+  "execution_note": "Independent equivalent TestSuite/TextTestRunner invocation over these six modules, with SHA-256 guards before/after; Main persisted tester results without modifying historical reports.",
+  "tests_run": 64,
+  "passed": 64,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "duration_seconds": 24.088,
+  "breakdown": {"incremental_telemetry": 15, "q23c": 9, "q23b": 19, "local_config_status_span": 21},
+  "independent_probes": ["cache request membership corruption", "cache receipt status corruption", "valid-ID None sentinel", "checksummed row swap", "cross-run/mode row transplant", "same-ID old generation tuple rollback", "Windows case-insensitive retry folder"],
+  "result": "All probes equal fresh full oracle; known P1 findings fixed and rechecked",
+  "limitations": ["ordinary filesystem writes and cold restart scope", "metadata/guard scan and full snapshot remain O(N)", "preserved-stat live source rewrite unsupported"],
+  "tester_wrote_files": false,
+  "provider_calls": 0,
+  "real_campaigns_prepared": 0
+}

@@ -1,0 +1,15 @@
+{
+  "classification": "development fixtures/probes only; no provider traffic",
+  "findings": [
+    {"finding": "Engine RuntimeSnapshot may retain stale state on same-count prefix rewrite", "resolution": "Native full oracle and incremental cache use raw ledger with independent RunState; do not self-confirm through Engine.state"},
+    {"finding": "Persistent read-only SQLite handle prevented Windows fixture cleanup", "resolution": "Short-lived read connection closed finally; no Engine lifecycle hook added"},
+    {"finding": "Per-request retry glob caused quadratic directory enumeration", "resolution": "Single directory index per incremental collect; preserve Windows glob case semantics"},
+    {"finding": "Cache request membership and None sentinel corruption silently changed counts", "resolution": "Native metadata guards and valid-ID sentinel checks; independent probes and tests pass"},
+    {"finding": "Valid checksummed tuples could be swapped between IDs or rolled back to old generation", "resolution": "Bind checksum to run/mode/transport, ID and per-request generation stamp; rechecked independently"},
+    {"finding": "Cancel after native suffix mutation could leave cursor/state inconsistent if process reused", "resolution": "BaseException invalidates cache and propagates; cancellation regression checks next cold rebuild"},
+    {"finding": "Main rewrite fixture initially retained its own sqlite3 connection", "resolution": "Use explicit closing; original production not changed to hide fixture error"},
+    {"finding": "Two preliminary benchmark runs overlapped final code fixes", "resolution": "Production SHA guards rejected mixed revisions; partial samples discarded/overwritten by final frozen-code run; no preliminary performance accepted"}
+  ],
+  "provider_calls": 0,
+  "real_campaigns_prepared": 0
+}
