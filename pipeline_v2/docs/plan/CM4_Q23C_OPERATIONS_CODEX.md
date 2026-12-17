@@ -1,0 +1,20 @@
+# Prompt Codex Review Quality · Q2.3c cấu hình vận hành và thống kê host
+
+Tiếp tục C:/Users/ducva/.codex/worktrees/review-quality/coliee-case-retrieval, codex/review-quality từ `5bcc30c8adf4070f0f5e7729fdef32bb1af0dbb8`. Đọc [kế hoạch](CM4_QUALITY_EXPERIMENTS_CODEX.md) mục 2–5, 7–8 ở main E:/Git/coliee-case-retrieval, AGENTS.md, CM4_CURRENT.md, CASE_TERMINOLOGY.md và runbook. Kiểm Git root, HEAD, status và import path. Đọc REPORT.md, CONFIG_EXAMPLES.md của cm4_quality_q2_3b. Không merge main hoặc nhánh khác. Không chờ AG.
+
+## Phạm vi
+
+Lần theo CLI/config thực sự dùng cho named run, qua kiểm schema, tạo cấu hình mới, lưu/đọc lại, kiểm fingerprint, khởi tạo Engine và restore. Ghi sơ đồ file/symbol trước khi sửa. Implementer chỉ sửa các điểm truyền và kiểm compact_case_profile trong pipeline_v2/experiments/cm4_modal_runtime và factory Engine thực sự được gọi. Trong context_manager_v2 chỉ thêm quan sát host tối thiểu ở engine.py và case_profile_projection.py khi thiếu tín hiệu. Tái dùng cơ chế cấu hình, ledger và telemetry sẵn có. Không thay extractor, selector, allowlist, prompt, tool, gate, fit, admission, chi phí hay format payload của Q2.3b. Nếu cần đổi protocol khác, ghi ca tái hiện và cô lập phần bị chặn.
+
+Tester độc lập chỉ thêm test ở các package liên quan, kiểm code cuối. Main review diff, bảng benchmark, script và AG_HANDOFF.md trong pipeline_v2/reviews/cm4_quality_q2_3c cùng CM4_CURRENT.md trên nhánh. Tối đa hai subagent.
+
+## Contract và kiểm thử
+
+1. Dùng một nguồn cấu hình duy nhất cho OFF, CORE, CORE_WITH_JUDGES, version theo module Q2.3b. Đề xuất cờ --compact-case-profile nếu phù hợp CLI hiện hành. Thiếu key tương đương OFF. Không tự bật từ biến môi trường. Từ chối mode/version sai, kiểu sai, cấu hình mâu thuẫn hoặc đường chạy không hỗ trợ. Không im lặng chuyển ON sang OFF. Chỉ truyền vào đúng Engine và đúng phase.
+2. OFF tương thích cấu hình cũ, không dựng profile, không thay fingerprint request hoặc ghi đè dữ liệu cũ. ON phải có mode/version trong định danh policy và kiểm restore. Chặn đổi mode/version giữa chừng trước gọi helper. Không bỏ qua kiểm code digest, không sửa pins, seal hoặc migration để cho phép resume campaign cũ.
+3. Đo host theo request/revision và attempt bằng ID hiện hữu. Phân biệt số lượt Review đủ điều kiện, thực sự chèn vào payload cuối, có gợi ý từng trường, bỏ vì trùng/không có cue/thiếu nguồn/không đủ chỗ hoặc lỗi xác minh, số lần dùng lại index nếu quan sát được. Phân biệt prepare, đã gửi và outcome unknown. Không cộng lại prepare lặp thành request. Retry giữ chi phí vật lý và liên kết request gốc. Báo mẫu số, N/A và UNKNOWN đúng nghĩa.
+4. Đo delta token toàn payload khi có đối chứng tương đương. Tái dùng số đếm sẵn có hoặc đo bằng replay fixture riêng, không thêm lượt tokenize toàn request trong hot path để lấy thống kê. Đo CPU và wall overhead khi bật/tắt. Không lưu nguyên văn, tên người, nội dung profile, credential hoặc payload lịch sử trong telemetry. Không đưa bất kỳ key telemetry nào vào model view, tool schema, feedback hoặc retry.
+5. Dùng venv repo, fixture/mock tách biệt đi qua parser → config → khởi tạo Engine → prepare → final fit → frozen body → mock transport → restore. Kiểm đủ ba chế độ, thiếu key, cấu hình sai, đổi mode/version, request bị bỏ, retry, mất kết nối, resume, candidate case đổi, sát cap, pending/continuation, rò metadata và M2b.1. So OFF với base và hai chế độ bật với API Q2.3b. Kiểm số lần admit, evidence, menu và trạng thái không đổi.
+6. Chạy lại regression Q2.3b và các test config/recovery liên quan. Kiểm bốn skip do thiếu corpus bằng đường đọc local hợp lệ nếu có, đối chiếu hash trước khi dùng. Không copy hoặc sửa test để ép PASS. Báo rõ phần chưa có asset.
+
+Giao REPORT.md, CONFIG_FLOW.md, CONFIG_COMPATIBILITY.csv, TELEMETRY_SCHEMA.md, MOCK_RESULTS.csv, PERFORMANCE.csv, AG_HANDOFF.md và test/lệnh tái hiện. Tài liệu cho AG có ví dụ CLI/config placeholder, cách kiểm mode hiệu lực, cách đọc số liệu và điều kiện chặn resume. Main commit/push riêng nhánh. Không tạo hoặc prepare campaign thật, chọn tập chạy thật, khóa pins, seal, migrate/resume thật, inference hay deploy. **Dừng sau Q2.3c.**

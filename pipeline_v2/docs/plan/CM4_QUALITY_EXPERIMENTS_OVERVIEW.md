@@ -1,20 +1,20 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
-**Đề xuất ngày 17/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Codex Q2.3b](CM4_Q23B_INTEGRATION_CODEX.md) · [Codex R2.7b](CM4_R27B_INPUT_CODEX.md) · [AG chuẩn bị đối chứng](CM4_R27B_PREPARATION_AG.md)
+**Đề xuất ngày 17/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Codex Q2.3c](CM4_Q23C_OPERATIONS_CODEX.md) · [Codex R2.7c](CM4_R27C_HARNESS_CODEX.md) · [AG phần B](CM4_R27B_PART_B_AG.md)
 
 ## Ba việc chạy song song khi được giao
 
 | Người thực hiện | Tiếp tục từ | Bàn giao |
 |---|---|---|
-| Codex Review Quality | `c8ee137` | Q2.3b tích hợp hồ sơ gọn vào Review, tắt mặc định. Kiểm payload thật qua provider giả lập |
-| Codex Retrieval Quality | `169ecc5` | R2.7b dựng các phiên bản đầu vào reranker bằng CPU và bàn giao CLI offline |
-| AG | Lịch sử R2.5 và chấm mù R2.7a | Kiểm dữ liệu, lập phương pháp chấm và dự toán. Sau khi nhận CLI mới kiểm tương thích |
+| Codex Review Quality | `5bcc30c` | Q2.3c nối cấu hình CLI tới Engine, kiểm resume và đo số lượt thực sự có gợi ý |
+| Codex Retrieval Quality | `a5fa871` | R2.7c tạo công cụ đối chứng có thể dừng và tiếp tục an toàn, kiểm bằng helper giả |
+| AG | Checkpoint A và `a5fa871` | Tiếp tục phần B, kiểm tokenizer, ánh xạ, giới hạn đầu vào và dự toán chi phí |
 
 ## Review sẽ nhận thêm gì khi bật thử nghiệm?
 
-Q2.2c sửa đủ 24 lỗi số hiệu báo cáo án trên dữ liệu hồi quy. Cả hai tập đã dùng để sửa nên chưa chứng minh độ chính xác trên án mới. Tên án còn bốn tranh chấp nhãn. Q2.3b chỉ thử số hiệu trung lập có căn cứ trực tiếp và ngày quyết định có ghi rõ khi suy luận. Tên thẩm phán được thử riêng nếu có bằng chứng trực tiếp.
+Q2.3b đã hỗ trợ OFF, CORE và CORE_WITH_JUDGES ở Engine. Khi có gợi ý, các tình huống kiểm thử tăng 46–79 token. Chưa biết profile có giúp giảm số lượt đọc hoặc tăng F1. Q2.3c cho phép chọn chế độ khi tạo cấu hình mới và đo chi phí thực của phần gợi ý. Mặc định vẫn OFF.
 
-Chỉ thêm một dòng khi có ích cho nhu cầu hiện tại. Nếu thiếu chỗ hoặc việc chèn làm mất bằng chứng hay thay đổi thao tác được phép, bỏ cả dòng. Không thêm lượt gọi model. Khi tắt, giữ nguyên request cũ.
+CORE chỉ xét số hiệu trung lập có căn cứ trực tiếp và ngày quyết định, ghi rõ ngày suy luận. CORE_WITH_JUDGES bổ sung thẩm phán có bằng chứng trực tiếp. Nếu thiếu chỗ hoặc làm thay đổi evidence hay menu, bỏ gợi ý. Không đổi cấu hình của run đang có.
 
 ## Model cần thấy gì?
 
@@ -54,9 +54,9 @@ R2.6 không tăng số án gold trong pool. Giữ cách hợp nhất hiện hàn
 
 ## Thử nghiệm kế tiếp sẽ trả lời câu hỏi gì?
 
-Nếu giữ cùng 50 candidate case tối đa, cùng passage và cùng reranker, bổ sung ngữ cảnh từ query case có đưa thêm án đúng vào Top 10 passage hay không? Codex dựng đầu vào bằng CPU. AG kiểm dữ liệu, dự toán và chuẩn bị cách đo. Cả hai giữ nguyên search query dùng để truy hồi ban đầu.
+Giữ nguyên các passage và chỉ thay cách diễn đạt nhu cầu gửi reranker có giúp thêm án đúng vào Top 10 không? PROPOSITION khác đầu vào cũ ở 85/86 search query. CONTEXT có thêm 45 đầu vào khác biệt. ATTRIBUTION trùng CONTEXT cả 86 lượt nên không thử riêng.
 
-Khi có CLI và báo cáo khả thi, chọn tối đa một biến thể đối chiếu với đầu vào lịch sử. Chỉ sau khi được giao riêng, AG mới chạy reranker trên dữ liệu cố định. Chưa chạy lại Survey, retrieval hay Review.
+Ưu tiên dự toán BASELINE + PROPOSITION. Báo riêng chi phí tăng thêm nếu thử CONTEXT. Chỉ quyết định chạy thật sau khi kiểm được tokenizer, ánh xạ document, chi phí, giới hạn dừng và công cụ chạy. Q2.3c độc lập với bước này. Chưa chạy lại Survey, retrieval hay Review.
 
 ## Quyết định dựa trên kết quả nào?
 
