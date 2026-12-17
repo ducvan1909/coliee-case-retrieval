@@ -1,0 +1,7 @@
+# R2.6 frozen design before evaluation
+
+Baseline branch fusion is runtime `_best_cases` unique first occurrence ranks1..100, math.fsum(1/(60+rank)), tie caseID, cap50. Dual uses ordinary ordered +=1/(60+enumerated branch position), tie caseID, cap50. All variants leave branch outputs fixed. No raw cross-channel score addition.
+
+Fixed variants authorized by Main before selection: k20 emphasizes head positions without grid search; quota10 reserves up to20/50 places for two branch heads and returns duplicates/shortages to baseline order; protect5 reserves up to10/50 then orders remainder by number of index families followed by baseline position. Lexical case/passage and repeated branches collapse to one lexical family; dense is the other. Index-family agreement is not statistical independence. Protected union is ordered by baseline position. Empty/single branch uses the same formulas; unique candidates fill min(50,union size). No ID exceptions or gold/verdict/cost inputs.
+
+Inputs bind strict projected branch rows and provenance. Source bytes and exact historical preparation are validated in adapter. New candidate passages preserve recorded channel leads; absent fallback stays UNKNOWN, never fabricated. Historical scores are evaluator-only and never selection inputs. Freeze code/config/input/selection hashes before evaluator execution. No retrieval, scoring, runtime changes or operational authorization.

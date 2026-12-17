@@ -1,0 +1,113 @@
+{
+  "status": "TECHNICAL_PASS_QUALITY_GATE_NOT_MET_KEEP_B0",
+  "checked_at_utc": "2026-12-17T04:24:35.393754+00:00",
+  "base_commit": "18327772dac28fac2de27b23b2d8fc40961dd132",
+  "documentation_commit": "376df57543b5ec1f3213cf2d5eb870411d07e0f2",
+  "records": 86,
+  "unknown_records": 0,
+  "baseline_all_recorded_stages_exact": 86,
+  "baseline_downstream_exact": 86,
+  "separate_lexical_channel_projections_exact": 342,
+  "branches": 171,
+  "dense_scope": "Recorded hybrid dense channel case lists; full underlying 4096-point scan not available",
+  "selector_replays": 344,
+  "variant_document_instances": 25531,
+  "independent_document_source_hash_span_text_checks": {
+    "instances": 25531,
+    "distinct_sources": 1972,
+    "status": "PASS"
+  },
+  "tests": {
+    "r26_fixtures_passed": 16,
+    "r25_regression_passed": 11,
+    "dual_search_shortlist_regression_passed": 31,
+    "failed": 0
+  },
+  "test_source_sha256": {
+    "tests\\test_fusion.py": "ef01e45aee38d67cbb6abe0f8f5c7c350bfadc614d761c4280536e0e63f2c3ad"
+  },
+  "independent_randomized_oracle": {
+    "inputs": 300,
+    "methods_per_input": 4,
+    "status": "PASS"
+  },
+  "independent_evaluator_checks": {
+    "gold_path_rows": 1128,
+    "passage_cost_rows": 344,
+    "cohort_summaries": 12,
+    "status": "PASS"
+  },
+  "selection_sha256": "5da4687c990d4edd6d467c4fb357602f42f054c073eb88f2fbbeaa82d91cac9c",
+  "scoped_input_sha256": "d9414bc0476a5fdab840422862fde50022455c4982ad27e66886eb6b8a23fbd4",
+  "gates": {
+    "rrf_k20": {
+      "complete_cohort_unique_gold_increased": false,
+      "no_complete_query_case_gold_loss": true,
+      "eligible_to_propose_future_rerank": false,
+      "authorization_to_rerank": false
+    },
+    "quota10": {
+      "complete_cohort_unique_gold_increased": false,
+      "no_complete_query_case_gold_loss": true,
+      "eligible_to_propose_future_rerank": false,
+      "authorization_to_rerank": false
+    },
+    "protect5_agreement": {
+      "complete_cohort_unique_gold_increased": false,
+      "no_complete_query_case_gold_loss": true,
+      "eligible_to_propose_future_rerank": false,
+      "authorization_to_rerank": false
+    }
+  },
+  "retained_case_source_evidence_exact": true,
+  "historical_helper_mappings_unknown": 13,
+  "historical_retry_usage_unknown": 4,
+  "new_runtime_calls": {
+    "provider": 0,
+    "retrieval": 0,
+    "rerank": 0,
+    "deploy": 0
+  },
+  "new_runtime_tokens": 0,
+  "new_runtime_cost_usd": 0,
+  "timing": {
+    "freeze_wall_seconds": 24.648720299999695,
+    "freeze_cpu_seconds": 21.875,
+    "evaluator_wall_seconds": 6.988563900000372,
+    "evaluator_cpu_seconds": 6.90625,
+    "total_interactive_audit_latency": "UNKNOWN"
+  },
+  "limits": [
+    "No held-out sample: R2.5 history already inspected",
+    "Dense full scan/ANN not reconstructed",
+    "601 new documents lack same-query scores and token receipts",
+    "13 original helper mappings ambiguous",
+    "No new Top10/verdict/F1/latency/monetary savings claim",
+    "Partial006926 censored",
+    "No runtime promotion"
+  ],
+  "artifact_sha256": {
+    ".gitattributes": "d17e8c7aa98be8e3d55c489551e051ff6355804de7c9a2bb7fa910ecb13a9bdb",
+    ".gitignore": "ca683cfcf717f712b953cf40f2b8827bea990e0a3eb504885a12f57beecefcab",
+    "adapter.py": "58fbec58437b93c03d5c0020d954aa8de8081c7b6a8291fe1f5dfaf1f23f770c",
+    "BASELINE_DIFF.csv": "b60e50d812a367d47c33215d78898cb0186fcb5aa7ae15127f8d60ba536fd902",
+    "COHORT_SUMMARY.csv": "4d4582207ec26348bd804657e561ea65812a7d03a5cb4e4eb2a96004b7c15c61",
+    "DESIGN.md": "79d134e7791b068356dce6819b6c61e0ea57b676cc5020a72a5541958934b91d",
+    "DISPLACED_CASES.csv": "937c6d4bb11b83c9fd3520673d6498ecf5261728e5e85854f148ca7cbe287372",
+    "evaluate.py": "b72098033fe9ab8d223a6f9b551ad1726136211b065c44ff1b05356e8ee42b39",
+    "EVALUATION_PROTOCOL.md": "ec3daa7047896614e252de958f34e54f03a5438c3f0236fd5e1681dab2321684",
+    "EVALUATION_SUMMARY.json": "4486c260ef80e82825c3a0ff7264d44438045b50c28189581520c4098bc83bba",
+    "freeze_selection.py": "a1608754ba6f0b9762dab81405a9d09e2810ad1eb083b10d8eaa5a37733d10f5",
+    "fusion.py": "e10aced16d455e183f127538c5dffcac73850c559f979d9c3ea6dcfc5f7bf5ef",
+    "FUSION_CONFIG.json": "73ccaf0df042695d73c7a5bc5a9ae5021b98b984fce3c2b45b5fe48d6e394b16",
+    "GOLD_PATHS.csv": "5dddc29e06f21469da0829d319f4cc78eea1bec1ecc26e72061ec6b9654af6c0",
+    "PASSAGE_COST.csv": "132e1ead06007c4bb862e54c1cd5103abd353f9395941f577835da5a932e714b",
+    "PER_QUERY_CASE.csv": "6e2a0c3e77a280df144f7deaef6f9e21ad1f5b766f0e130f47c79654acec5cd6",
+    "POOL_DELTA.csv": "12580cc016fe26708738431b2d4d42ccf9deb06f75dba29e0c3bb00b472b3029",
+    "prepare_inputs.py": "d85e8d790d5d148b012138b655a8cb39da0eec599d2ac07b65d6766d0e2fb8fa",
+    "RAW_CHANNEL_AUDIT.csv": "5038f9da0d00d0208b1e83310ba45be719bd09a6e7c1b7aa759809eb8b1d7efd",
+    "REPORT.md": "7c844774051c6c8677522d0e4736cfed1cf9d8856758b0d0a5fe62200e400ad5",
+    "SELECTION_LOCK.json": "75150ce2b8049c472fba4582d8d3c00d1e6aae21b38db776c657b374d44a7ed6",
+    "validate.py": "b1c1de79e482d5ddc1f194fe2091dd3ec2a8ca896031b2751f504e44aad72ff6"
+  }
+}
