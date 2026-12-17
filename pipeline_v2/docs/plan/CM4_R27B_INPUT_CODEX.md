@@ -1,0 +1,23 @@
+# Prompt Codex Retrieval Quality · R2.7b dựng đầu vào reranker bằng CPU
+
+Tiếp tục C:/Users/ducva/.codex/worktrees/retrieval-quality/coliee-case-retrieval, nhánh codex/retrieval-quality tại `169ecc595f6477f6cd31195a1e4bb096776864d2`. Đọc [kế hoạch](CM4_QUALITY_EXPERIMENTS_CODEX.md) mục 2–3, 6–8, đặc biệt contract mục 6.1 tại main E:/Git/coliee-case-retrieval. Kiểm root, HEAD, status, import, AGENTS.md, CM4_CURRENT.md, CASE_TERMINOLOGY.md. Không chờ AG, không merge.
+
+## Phạm vi
+
+Implementer thêm module thuần CPU reranker_input_builder.py trong pipeline_v2/experiments/context_manager_v2 và adapter, CLI build_inputs.py dưới pipeline_v2/reviews/cm4_quality_r2_7b/. Tester độc lập thêm tests trong thư mục review, kiểm code cuối. Main giữ kiểm toán dữ liệu, báo cáo, cập nhật CM4_CURRENT.md trên nhánh. Không nối builder vào DualSearch, không sửa production hiện có. Không đổi retrieval, score, fusion, pool, passage, K, tokenizer, model, reranker hoặc protocol. Không cấp quyền chạy thật.
+
+Đọc R2.5 RETRIEVAL_ARCHITECTURE.md, audit_data.py, DATA_MANIFEST và R2.6 baseline. Lần theo source_gate.query_text, Engine tạo need, need_branches, DualSearch.prepare và _prepare_branches, helper admission, reranker_protocol và cách service render/tokenize. Xác định lúc nào từng input sẵn có. Không lấy args.text làm đại diện cho mọi nhánh. Source-bound có thể đã bao gồm proposition và supports.
+
+## Công việc
+
+1. Lập inventory trên toàn bộ 86 search query lịch sử, không chỉ 55 có gold. Dùng 51 Production, 21 E1, 14 partial tách riêng. So query và thứ tự documents với admission thật. Xác minh SHA, span, nguồn, mapping và thứ tự. Phân biệt documents trùng chữ khác ref. Giữ 13 mapping chưa biết ở UNKNOWN nếu chưa chứng minh. Không ép khớp 6.354 passage bằng cách bỏ dòng. Không dùng dữ liệu ngoài B0 của R2.6.
+2. Builder chỉ nhận dữ liệu query case được phép có trước rerank. Dùng need, search query đã duyệt, anchor, proposition và supports truy được về bytes. Không dùng nội dung candidate case để chọn context, gold, score, rank, verdict, tên cohort, ID ngoại lệ, kết quả Review hay 55 mô tả AG viết. Adapter giữ documents riêng để kiểm chứng. Không dùng LLM hoặc tạo thông tin pháp lý mới.
+3. Dựng BASELINE, PROPOSITION, CONTEXT, ATTRIBUTION đúng mục 6.1. Chốt quy tắc chọn theo loại support, thứ tự, khử trùng, giới hạn độ dài và xử lý thiếu nguồn trước khi đối chiếu outcome. Giữ nguyên ngôn ngữ, phủ định, quotation và chủ thể. Không nối body rộng. Attribution chỉ khi nguồn có căn cứ, không tự đoán ai phát ngôn. Lưu ref và lý do ở host. Nếu không bổ sung được, đánh dấu trùng hoặc thiếu đúng thực tế. Không tạo khác biệt bằng khoảng trắng.
+4. Giữ tách biệt chuỗi dùng để retrieval và chuỗi reranker. So byte với baseline từng search query. Không sửa prepared object, binding hoặc fingerprint lịch sử. Xuất JSONL và sidecar theo contract, báo đủ số dòng dự kiến 86 × 4 kể cả lỗi, không đánh đồng với số calls. Dùng CLI local, có --help, schema, adapter từ dữ liệu lịch sử, fixture nhỏ không nhãn, từ chối ghi đè đầu ra đã cố định. Không cần credential hay kết nối mạng.
+5. Kiểm độ dài từng cặp trên template thật gồm instruction, query và document. Đọc cap thực từ protocol đã xác minh. Nếu tokenizer đúng revision không có local, báo UNKNOWN và bàn giao cách kiểm cho AG. Không tải model, không dùng tokenizer chat thay thế hay ước lượng ký tự thành token. Không tự cắt passage hoặc bỏ cặp quá dài. Tách READY của nội dung khỏi khả năng chạy model. Nếu số đo vượt cap, báo rõ cặp và lý do chưa thể chạy.
+
+## Kiểm và bàn giao
+
+- Dùng venv repo. Test source-bound và legacy, supports đã lặp trong baseline, anchor bị che, attribution lồng, nhiều ngày, EN/FR, Unicode, nguồn thay hash, sai span, trùng ref, document đổi thứ tự, input rỗng, quá dài, determinism và không mutation. Thay gold, score, hậu quả Review hoặc thứ tự dữ liệu ngoài input không được đổi chuỗi dựng. Kiểm test DualSearch, shortlist, source gate và R2.5 liên quan.
+- Đo tỷ lệ khác baseline, trùng giữa variants, số nguồn hợp lệ, token đã xác minh, CPU/wall. Nếu CONTEXT và ATTRIBUTION trùng, không coi là hai thí nghiệm. Không báo rank mới, Recall@10 mới hay chi phí live. Đề xuất tối đa một biến thể chính theo độ phủ, chất lượng binding và chi phí dự kiến trước khi có score mới.
+- Giao REPORT.md, AG_HANDOFF.md, INPUT_SCHEMA.json, VARIANT_DIFF.csv, BINDING_CHECK.json, TOKEN_LIMITS.csv, CLI, fixture và tests. AG_HANDOFF ghi commit/base, lệnh có placeholder, cách xuất history.jsonl từ artifact, sidecar, checksum, exit codes và trường hợp chưa đủ asset. Giữ dữ liệu lớn ngoài Git. Main review diff, commit/push nhánh riêng. Không inference, retrieval/rerank mới, deploy, prepare campaign hoặc thay pins. **Dừng ở builder offline.**

@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**17/12/2026 · PLAN_ONLY** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Codex Q2.2c](CM4_Q22C_FIX_CODEX.md) · [Codex R2.6](CM4_R26_FUSION_CODEX.md) · [AG R2.7a](CM4_R27A_BLIND_PASSAGE_AG.md)
+**17/12/2026 · PLAN_ONLY** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Codex Q2.3b](CM4_Q23B_INTEGRATION_CODEX.md) · [Codex R2.7b](CM4_R27B_INPUT_CODEX.md) · [AG chuẩn bị đối chứng](CM4_R27B_PREPARATION_AG.md)
 
 ## 1. Mục tiêu và ranh giới công việc
 
@@ -8,10 +8,10 @@ Tăng số candidate case gold đi đến Review và tăng tỷ lệ chọn đú
 
 | Hướng | Giả thuyết | Giữ cố định | Mốc tiếp theo |
 |---|---|---|---|
-| Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Q2.2c sửa lỗi định danh tại host |
-| Retrieval Quality | Hợp nhất thứ hạng có thể giữ thêm gold. Chấm mù passage giúp xác định lỗi đầu vào | Nguồn lịch sử, pool 50, model, Top 10 và chính sách Review | R2.6 và R2.7a độc lập |
+| Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Q2.3b tích hợp có cờ, mặc định tắt |
+| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | R2.7b dựng đầu vào, AG chuẩn bị phép đo |
 
-Ba nhiệm vụ độc lập, đọc hướng dẫn từ main. Hai tập Case Profile đã lộ đáp án đều chuyển thành tập hồi quy khi sửa Q2.2c. AG dùng lịch sử cố định tại R2.5, không dùng đầu ra R2.6. Người chấm passage chỉ nhận gói ẩn nhãn. Không merge, tích hợp Q2.3b, mở R3 hoặc vận hành.
+Ba việc có thể bắt đầu song song. AG chuẩn bị inventory, scorer giả lập và dự toán trước, kiểm giao diện thật sau khi có commit CLI. Không merge nhánh. Không đưa Compact Profile vào reranker. Không có quyền chạy thật trong đợt này.
 
 ## 2. Base và dữ liệu
 
@@ -45,12 +45,12 @@ Các bảng dữ liệu trên mô tả trạng thái host. **P0 của host khôn
 | Dữ liệu | Quy tắc |
 |---|---|
 | `source_hash`, version, byte offsets, bản ghi nguyên văn, phương pháp trích, trạng thái kiểm tra, confidence kỹ thuật, cache, timestamp, mapping ID, log và điểm debug | Giữ nội bộ. Host bắt buộc kiểm hash, nguồn và span trước khi dùng lại. Không gửi các trường này qua profile, tool hoặc lỗi |
-| Tên án, citation, tòa, ngày, thẩm phán | Q2.3 chỉ chọn khi giúp phân biệt, xác nhận hoặc loại trừ một giả thuyết. Dùng năm nếu chưa có ngày đầy đủ. Không lặp dữ kiện đã thấy |
-| Alias, parties, docket, loại quyết định, tác giả, ngôn ngữ, case ID | Chỉ thêm nếu cần phân biệt nguồn hoặc giải quyết câu hỏi cụ thể. Ghi lý do trong audit host |
-| Giá trị thiếu, bị che, suy luận, xung đột | Bỏ null, danh sách trống, unknown và unchecked. Chỉ báo bị che khi có ích. Nêu rõ suy luận hoặc mâu thuẫn có liên quan, giữ cả dữ kiện bất lợi. Không biến chúng thành sự thật đã xác minh |
-| Ref | Dùng ref ngắn đã kiểm với request, revision và đúng nguồn. Chỉ dẫn tới evidence đã thấy hoặc đánh dấu rõ là gợi ý cần mở. Profile không tạo receipt, coverage hay quyền kết luận |
+| Q2.3b được phép thử | Neutral citation explicit và decision date giữ trạng thái suy luận. Judges explicit chỉ trong chế độ thử riêng. Chọn theo need, không lặp dữ kiện đã thấy |
+| Q2.3b chỉ giữ ở host | Case name, court, reporter citations, năm dẫn xuất và mọi trường P1. Không thêm ID kỹ thuật vào dòng profile |
+| Thiếu, bị che hoặc xung đột | Loại trọn trường không đáng tin. Không lược bỏ một phía xung đột để biến phía kia thành chắc chắn. Giữ thông tin bất lợi nếu đủ điều kiện |
+| Ref | Q2.3b không phát ref mới. Host xác minh binding. Profile không tạo receipt, coverage hay quyền kết luận |
 
-**Q2.3a chỉ là prototype. Quy tắc cho Q2.3b khi được giao.** Dựng object mới bằng danh sách trường cho phép theo need và mục tiêu đối chiếu hiện có, chưa phụ thuộc Q3. Không serialize object host rồi xóa vài khóa. Bỏ toàn bộ mục nếu trống hoặc không xác minh lại được sau final fitting. Giữ đường chạy không profile.
+**Q2.3a chỉ là prototype. Q2.3b tích hợp thử nghiệm mặc định tắt.** Dựng object mới bằng danh sách trường cho phép theo need và mục tiêu đối chiếu hiện có, chưa phụ thuộc Q3. Không serialize object host rồi xóa vài khóa. Bỏ toàn bộ mục nếu trống hoặc không xác minh lại được sau final fitting. Giữ đường chạy không profile.
 
 Kiểm payload thực sau serialize, kể cả instructions, tool arguments/results, schema, feedback, retry, recovery và fallback. Cài giá trị đánh dấu riêng vào cả trường lồng và trường lạ, kiểm cả khóa lẫn giá trị không lọt ra ngoài. Phân biệt với chuỗi có thật trong nguyên văn bằng fixture đối chứng. Kiểm ref sau khi fit, nguồn đổi hash, nhầm vai trò và lỗi validator. Đo tokenizer thực trên toàn request gồm schema, ref và alias so với không profile. Chỉ giữ trường có ích cho đối chiếu, báo chi phí và lỗi thêm theo từng nhóm trường.
 
@@ -60,7 +60,7 @@ Checkpoint `56c0d8e906f92a05f77e60fc8b1dab6cd16864ae` trên `codex/review-qualit
 
 Lỗi khôi phục request_key của release trên đường legacy khi input_policy=None đã tái hiện trước/sau Q1. Nhánh compact v2 khôi phục được. Chuyển lỗi legacy, kiểm continuation và truy cập sau pending sang Q4. Q2.1 chỉ làm cho vùng nguồn tra được bằng CPU. Việc có index không chứng minh model đọc được vùng đó.
 
-## 5. Review Quality · Sửa lỗi định danh trước khi tích hợp
+## 5. Review Quality · Tích hợp Compact Profile có giới hạn
 
 [Q2.1](CM4_Q2_SOURCE_INDEX_CODEX.md) đã bảo toàn 96.919/96.919 byte trên 7 nguồn. Nhận diện vùng đạt 14/14 tín hiệu thường và 5/10 thử thách tiếng Pháp. Bản serialize index trên hai nguồn lịch sử lớn khoảng 7–10 lần nguồn. Dùng index để tra cứu ở host. Không suy ra trường vắng mặt chỉ vì parser bỏ sót vùng.
 
@@ -72,8 +72,8 @@ Lỗi khôi phục request_key của release trên đường legacy khi input_po
 | [Audit `0aa5d67`](CM4_Q22_EXTENSION_AUDIT_CODEX.md) | Đoạn đầu thêm 6 span đúng chủ thể với 242 byte ở nhóm marker chuẩn. Body mở thêm 8 bẫy. Chưa chứng minh trích đúng giá trị | Giới hạn vùng, giữ footnote và suy luận court cho đợt khác |
 | [Q2.2b](CM4_Q22B_REFINEMENT_CODEX.md) · `a89a952` | 93/93 test, lỗi trường trên tập cũ giảm 175 → 146 | [Tập mới](CM4_Q22B_REFERENCE_AG.md) gồm 60 đại diện và 60 thử thách phát hiện 24 regression reporter citations. Xem `cm4_profile_eval_q22b_20261217/` ở main |
 | Q2.3a · `e21ea84` | Single-line explicit tăng 25.365 token trên 704 attempts, uncertainty tăng 35.345. Selective chỉ chạy fallback explicit trong replay này | 704/704 strict replay UNKNOWN ở `transport_fingerprint`. Không sửa frozen spec, pins hoặc verifier để ép PASS |
-| [Q2.2c](CM4_Q22C_FIX_CODEX.md) | Sửa marker, ranh giới citation, tên, tòa và judges. Bảo toàn provenance và API | Đối chiếu hai phiên bản trên từng split, kiểm lỗi cũ và mới. Không dùng hai tập này để tuyên bố precision độc lập sau sửa |
-| Q2.3b · Chưa giao | Chỉ xem xét neutral citation, ngày giữ uncertainty và thử riêng judges explicit. Các trường khác ở host | Trước tích hợp phải kiểm selector theo need thật, fixture hiện hành qua Engine.prepare, final fitting và serialization, bảo toàn evidence, không rò metadata. Báo riêng giới hạn lịch sử |
+| [Q2.2c](CM4_Q22C_FIX_CODEX.md) · `c8ee137` | Sửa 24/24 regression, giữ 702/702 spans. 117/118 test đạt, assertion v2 cần cập nhật | Giữ số liệu gốc cho bốn xung đột tên án và HN-027. Hai tập nay chỉ là hồi quy |
+| [Q2.3b](CM4_Q23B_INTEGRATION_CODEX.md) | Review opt-in, selector theo need. Sửa test stale version. Kiểm Engine.prepare → fit → freeze → serialized body trên fixture hiện hành | OFF tương đương baseline. ON không mất evidence, không rò metadata, không thêm request. Không coi 704 replay lịch sử là đã xác minh |
 | Q3 · Citation target | Tạo giả thuyết sau Survey từ query case. Tách trực tiếp/lồng, liên kết nhiều need, không tự hợp nhất chỉ vì giống tên. Trong nhánh này chỉ gắn thông tin cho Review, không đổi search query hoặc mở cặp mới | Đo target bị gộp, tách sai, thiếu, trùng và chưa rõ. Selector không được xem annotation chấm điểm. Tách kết quả fixture khỏi target do model thực sự nhận diện |
 | Q4 · Context enrichment | Thử T8 giữ writer snapshot, thêm có chọn lọc câu dẫn, attribution, header và đoạn ngoài batch. Tận dụng tool sẵn có trước khi thêm action. Khi vượt cap, giữ nguồn gốc và mở rộng theo yêu cầu | Đo riêng phần giữ được trong batch, phần bổ sung ngoài batch, số đọc lại và truncation. Không đánh dấu phần chưa hiển thị là delivered. Không dùng ±300 byte làm bằng chứng loại đoạn |
 | Q5 · Đối chiếu | Đánh giá target, identity, attribution, mâu thuẫn và nguồn thứ ba trong một lượt khi đủ evidence. Giữ đường kiểm định danh và unresolved khi chưa đủ, không giả định xóa mọi release | Kiểm ref đúng án và target, không nhận shared quotation làm bằng chứng duy nhất. Báo chi phí, FP/FN mới và cũ sau đối chứng thật |
@@ -83,7 +83,7 @@ Dùng ca hồi quy `053591.txt` với `030760.txt` (nguồn 2008 và viện dẫ
 
 Audit ghi 15/21 need liên quan header và 5/21 có phụ thuộc thân văn bản xuyên batch, có thể giao nhau. T5–T7 giữ 114/123 đơn vị bắt buộc trong batch khi bổ sung 27 đơn vị ngoài batch. Vì vậy thử bổ sung trước khi cắt. Các số 14/14 target, hiệu quả R6, chi phí T7 và lợi ích recheck vẫn cần xác minh. Không coi 124/126 unresolved chưa gắn target là lý do hạ chuẩn verdict.
 
-## 6. Retrieval Quality · Tách lỗi hợp nhất thứ hạng khỏi lỗi chọn đoạn
+## 6. Retrieval Quality · Chuẩn bị đối chứng đầu vào reranker
 
 [R1](CM4_R1_SHORTLIST_CODEX.md) đạt 36/36 test và khớp 86/86 search query khi tái dựng preparation. Còn giới hạn asset archive và cache bridge. [AG audit passage](CM4_PASSAGE_EVIDENCE_AG.md) đã có kết quả local tại `pipeline_v2/reviews/cm4_passage_evidence_audit_20261216/`. Giữ B0 Top 10 passage, pool 50 trong runtime.
 
@@ -94,15 +94,36 @@ Audit ghi 15/21 need liên quan header và 5/21 có phụ thuộc thân văn b�
 | [R2.3 · `4e028aa`](CM4_R23_EXPANSION_CODEX.md) | 9/9 test, 31/31 regression, 86/86 replay. Hai biến thể không thêm gold duy nhất trên nhóm hoàn chỉnh. Partial `006926` tăng 3/7 → 4/7 khi điền hết | Không đạt gate. Giữ B0. Một số đường đến gold bị mất dù số gold duy nhất không đổi |
 | [R2.4](CM4_R24_BUDGET_CODEX.md) · `38ea65c` | Sáu biến thể không tăng gold ở nhóm hoàn chỉnh. Thử thay nhóm làm mất `030760.txt` ở E1 | Dừng tối ưu ngân sách, giữ B0 |
 | R2.5 · `1832777` | Replay 86/86. E1 có `036378.txt` ở source hybrid hạng 37, dual union hạng 61, rớt cap 50. Còn 13 ánh xạ helper chưa rõ | Khác biệt passage, thứ hạng và quyền đọc cần kiểm riêng |
-| [R2.6](CM4_R26_FUSION_CODEX.md) | Prototype hợp nhất trước rerank trên rank đã ghi. Giữ pool 50, không thay Top 10 | Đo gold ở pool, candidate case bị thay, số passage và chi phí chưa biết. Không suy kết quả downstream |
-| [R2.7a](CM4_R27A_BLIND_PASSAGE_AG.md) | Chốt mô tả nhu cầu từ query case, chấm passage ẩn nhãn, sau đó mới nối gold/rank | Phân biệt thiếu ngữ cảnh, sai đoạn, xếp thấp và thiếu bằng chứng. Chưa chạy reranker mới |
-| Sau R2.6 và R2.7a · Chưa giao | Chọn tối đa một thay đổi để thử đối chứng, hoặc giữ baseline nếu chưa đủ chứng cứ | Chỉ cân nhắc R3 khi có phương án đạt. Mọi rerank mới, inference và thử live cần giao riêng cho AG |
+| [R2.6](CM4_R26_FUSION_CODEX.md) · `169ecc5` | 86/86 baseline khớp, ba biến thể không tăng gold. 601 document mới chưa có score | Giữ B0. Không dùng pool của các biến thể này |
+| [R2.7a](CM4_R27A_BLIND_PASSAGE_AG.md) | 381 cặp mù. Trong các đường gold ngoài Top 10, agent chấm passage phù hợp nhưng rank thấp ở 14/24 Production và 10/10 E1 | Đây là chẩn đoán theo đường, không phải số án phục hồi. 55 mô tả do agent viết không làm đầu vào tự động |
+| [Codex R2.7b](CM4_R27B_INPUT_CODEX.md) | Tạo baseline và ba biến thể bằng CPU từ dữ liệu có trước rerank | CLI offline, không sửa DualSearch hay retriever, không đổi documents |
+| [AG chuẩn bị](CM4_R27B_PREPARATION_AG.md) | Kiểm inventory, mapping, scorer giả lập và dự toán theo từng cặp query–document | Báo riêng phần chưa xác minh. Không chốt tập vận hành, không gọi helper |
+| Sau hai bàn giao · Chưa giao | Xem xét một đối chứng reranker có kiểm soát trên hồ sơ hoàn chỉnh | Cần giao riêng cho AG sau khi xác nhận khả thi, chi phí và giới hạn dừng. R3 và pilot toàn pipeline vẫn hoãn |
 | R4 | Phân tích trường hợp ngoài pool, cơ chế mở rộng có điều kiện | Không bịa điểm cho passage chưa chấm. Nếu cần retrieval/rerank mới, ghi yêu cầu thử nghiệm riêng cho AG |
 | R5 | Thử search query theo target sau khi Q3 có contract ổn định | Là thí nghiệm mới vì thay đổi upstream. Không gộp vào so sánh R1–R3 |
 
 Production hoàn chỉnh, E1 ghép cặp và partial `006926` có 473/203/124 cặp B0, còn 375/160/87 với B4a + P1. Hai nhóm hoàn chỉnh giữ 7/12 và 4/6 gold ở shortlist. P1 tăng số passage từ 405 lên 410 và 163 lên 166 so với B4a + P0. Kiểm riêng `064454.txt` và `092108.txt`. Bảo toàn passage cho cặp giữ lại chưa chứng minh model thấy cùng byte sau fit hoặc giữ nguyên kết luận.
 
 B4d + P1 đạt 9/12 gold với 440 cặp và 4/6 với 238 cặp. Vượt 10 passage ở 16/51 và 11/21 search query. Các cực đại 20 và 19 chỉ là quan sát. Ước lượng theo số cặp chưa phản ánh chi phí thực. R2.2 đã phân bổ chi phí lịch sử theo request ID, còn bốn retry thiếu usage. Chi phí cặp mới, byte thực thấy sau fit và verdict mới vẫn chưa biết.
+
+### 6.1. Giao diện chung cho Codex và AG
+
+CLI dự kiến từ root nhánh Retrieval, chạy bằng Python venv repo. Chỉ đọc dữ liệu local, không tự tải asset hoặc gọi dịch vụ.
+
+```powershell
+& $python -B -m pipeline_v2.reviews.cm4_quality_r2_7b.build_inputs --input <history.jsonl> --output <inputs.jsonl> --report <validation.json>
+```
+
+Các đường dẫn là placeholder. Codex bàn giao schema đầu vào, adapter từ R2.5 và fixture nhỏ. AG không cần tự suy đoán schema. Trước khi có CLI, chỉ chuẩn bị inventory và kiểm thử contract bằng dữ liệu giả. Mỗi dòng đầu ra ứng với một run × query case × search query × biến thể. Dùng các khóa `run_id`, `query_case_id`, `search_query_id`, `need_id`, `variant`, `status`, `reason`, `rerank_query`, `query_sha256`, `documents_sha256`, `document_count`, `source_refs`, `builder_version`. Phát hiện khóa trùng, không ghi đè. SHA-256 query tính trên UTF-8 nguyên văn. Digest danh sách documents dùng SHA-256 trên JSON array các chuỗi theo đúng thứ tự, UTF-8, ensure_ascii=False, separators=(',', ':') và không thêm newline. Giữ mapping thứ tự → hit_ref, nguồn, span ở sidecar host. Không đổi fingerprint lịch sử.
+
+| Variant | Nội dung |
+|---|---|
+| BASELINE | Chuỗi reranker thực trong admission lịch sử, phải khớp hash khi có |
+| PROPOSITION | Search query đã duyệt và proposition có căn cứ, bỏ phần lặp |
+| CONTEXT | PROPOSITION cộng ngữ cảnh pháp lý liên quan trong nguồn query case |
+| ATTRIBUTION | CONTEXT cộng căn cứ xác định chủ thể và phân biệt viện dẫn lồng khi có |
+
+Status gồm READY, IDENTICAL, UNKNOWN và INVALID. READY chỉ xác nhận dựng được chuỗi offline. IDENTICAL ghi biến thể trùng và không tính thành phép thử mới. UNKNOWN giữ phần thiếu bằng chứng, INVALID ghi sai ràng buộc. Không hợp thức hóa dữ liệu thiếu bằng baseline. Đầu vào scorer chỉ gồm query và documents. Mọi hash, refs, trạng thái và phiên bản ở host.
 
 
 ## 7. Đối chứng, cách tính và quyết định

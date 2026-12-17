@@ -1,24 +1,24 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
-**Đề xuất ngày 17/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Codex Q2.2c](CM4_Q22C_FIX_CODEX.md) · [Codex R2.6](CM4_R26_FUSION_CODEX.md) · [AG R2.7a](CM4_R27A_BLIND_PASSAGE_AG.md)
+**Đề xuất ngày 17/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Codex Q2.3b](CM4_Q23B_INTEGRATION_CODEX.md) · [Codex R2.7b](CM4_R27B_INPUT_CODEX.md) · [AG chuẩn bị đối chứng](CM4_R27B_PREPARATION_AG.md)
 
 ## Ba việc chạy song song khi được giao
 
 | Người thực hiện | Tiếp tục từ | Bàn giao |
 |---|---|---|
-| Codex Review Quality | `e21ea84` | Q2.2c sửa lỗi nhận diện thông tin bị che, tên án, cấp tòa và thẩm phán. Kiểm lại hai tập 120 án |
-| Codex Retrieval Quality | `1832777` | R2.6 thử cách hợp nhất thứ hạng để giữ thêm án đúng trong 50 candidate case trước reranking |
-| AG | Dữ liệu lịch sử R2.5 đã cố định | R2.7a chấm mức phù hợp của passage khi chưa biết nhãn, thứ hạng và kết quả Review |
+| Codex Review Quality | `c8ee137` | Q2.3b tích hợp hồ sơ gọn vào Review, tắt mặc định. Kiểm payload thật qua provider giả lập |
+| Codex Retrieval Quality | `169ecc5` | R2.7b dựng các phiên bản đầu vào reranker bằng CPU và bàn giao CLI offline |
+| AG | Lịch sử R2.5 và chấm mù R2.7a | Kiểm dữ liệu, lập phương pháp chấm và dự toán. Sau khi nhận CLI mới kiểm tương thích |
 
-## Khi nào đưa Case Profile vào Review?
+## Review sẽ nhận thêm gì khi bật thử nghiệm?
 
-Trên tập mới, Q2.2b có 24 lỗi mới ở số hiệu báo cáo án. Trong đó 21 lần nhận citation chứa ngày bị che là thông tin rõ ràng và 3 lần loại nhầm citation hợp lệ. Tên án chưa khớp đầy đủ ở cả 40 án có đáp án. Ưu tiên sửa các lỗi này trước khi đưa dữ kiện vào Review.
+Q2.2c sửa đủ 24 lỗi số hiệu báo cáo án trên dữ liệu hồi quy. Cả hai tập đã dùng để sửa nên chưa chứng minh độ chính xác trên án mới. Tên án còn bốn tranh chấp nhãn. Q2.3b chỉ thử số hiệu trung lập có căn cứ trực tiếp và ngày quyết định có ghi rõ khi suy luận. Tên thẩm phán được thử riêng nếu có bằng chứng trực tiếp.
 
-Chỉ xem xét thử riêng neutral citation và ngày quyết định có ghi mức chắc chắn. Tên thẩm phán có thể thử riêng khi có bằng chứng trực tiếp. Không dùng tên thiếu hoặc khác để tự động bác candidate case. Token tăng khi thêm hồ sơ. Trước khi tích hợp phải kiểm chứng model nhận đúng bằng chứng sau khi giới hạn độ dài request.
+Chỉ thêm một dòng khi có ích cho nhu cầu hiện tại. Nếu thiếu chỗ hoặc việc chèn làm mất bằng chứng hay thay đổi thao tác được phép, bỏ cả dòng. Không thêm lượt gọi model. Khi tắt, giữ nguyên request cũ.
 
 ## Model cần thấy gì?
 
-Host giữ `source_hash`, phiên bản, khoảng byte và cách trích để kiểm tra từng dữ kiện. Q2.2 chưa gửi hồ sơ cho model. Ở Q2.3, chỉ gửi thông tin giúp đối chiếu một viện dẫn cụ thể, kể cả chi tiết có thể bác bỏ giả thuyết. Ví dụ khi cần phân biệt hai quyết định cùng tên, có thể chỉ cần tòa, ngày quyết định và ref ngắn. Bỏ năm trùng ngày, trường trống và thông tin đã thấy. Nếu các nguồn mâu thuẫn, giữ cảnh báo. Không có dữ kiện hữu ích thì bỏ cả mục.
+Host giữ hash, phiên bản, khoảng byte và cách trích. Model chỉ thấy dữ kiện được chọn và vai trò nguồn khi cần phân biệt. Không gửi trường trống, năm lặp ngày, thông tin đã thấy hay dữ liệu vận hành. Gợi ý từ hồ sơ không cấp quyền kết luận.
 
 Q1 đã sửa routing khi còn yêu cầu đọc. Trên fixture, model nhận hướng dẫn phù hợp thay vì rơi về profile full. Lỗi release alias ở đường legacy chuyển sang Q4. Chưa đo tác động lên chất lượng live.
 
@@ -50,7 +50,13 @@ Audit passage cho thấy B4a làm mất một ref của `092108.txt` ở E1. P1 
 
 R2.4 thử sáu biến thể nhưng không tăng số án gold ở hai nhóm hoàn chỉnh. R2.5 cho thấy cùng một kết quả bỏ sót có thể xuất phát từ hai bước khác nhau. Trong E1, `036378.txt` có ở kết quả ban đầu nhưng đứng thứ 61 khi hợp nhất nên bị loại khỏi 50 án. Với các án đã vào nhóm 50, cần kiểm tra đoạn được chọn có chứa lập luận cần tìm hay không.
 
-R2.6 đo từng án được thêm và bị đẩy ra. R2.7a kiểm tra riêng chất lượng đầu vào. Chỉ sau hai báo cáo mới quyết định cần thử lại bước hợp nhất, chọn đoạn hay chấm điểm. Chưa thay đổi cách chạy hiện tại.
+R2.6 không tăng số án gold trong pool. Giữ cách hợp nhất hiện hành. R2.7a cho thấy trên 49 đường đến án gold ở Production, ngữ cảnh bổ sung giúp giảm số đường chưa thể đánh giá từ 9 xuống 2. Ở E1, cả hai điều kiện đều có 0/23 đường chưa thể đánh giá. Đây là điểm do agent chấm, chưa cho biết thứ hạng thực sẽ thay đổi thế nào.
+
+## Thử nghiệm kế tiếp sẽ trả lời câu hỏi gì?
+
+Nếu giữ cùng 50 candidate case tối đa, cùng passage và cùng reranker, bổ sung ngữ cảnh từ query case có đưa thêm án đúng vào Top 10 passage hay không? Codex dựng đầu vào bằng CPU. AG kiểm dữ liệu, dự toán và chuẩn bị cách đo. Cả hai giữ nguyên search query dùng để truy hồi ban đầu.
+
+Khi có CLI và báo cáo khả thi, chọn tối đa một biến thể đối chiếu với đầu vào lịch sử. Chỉ sau khi được giao riêng, AG mới chạy reranker trên dữ liệu cố định. Chưa chạy lại Survey, retrieval hay Review.
 
 ## Quyết định dựa trên kết quả nào?
 
