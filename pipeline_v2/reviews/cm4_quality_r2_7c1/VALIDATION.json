@@ -1,0 +1,142 @@
+{
+  "status": "R27C1_MOCK_ACCEPTED",
+  "logical_arms": 153,
+  "logical_pairs": 11541,
+  "physical_requests": 124,
+  "aliases": 29,
+  "physical_by_variant": {
+    "BASELINE": 51,
+    "PROPOSITION": 50,
+    "CONTEXT": 23
+  },
+  "reservations": {
+    "requests": 124,
+    "pairs": 9437,
+    "batches": 1240,
+    "tokens": 2415872,
+    "attempts": 124,
+    "retries": 0
+  },
+  "raw_tokens_measured": 2415872,
+  "token_counts": "SYNTHETIC_256_PER_PAIR_NOT_LIVE_FORECAST",
+  "new_calls_on_resume": 0,
+  "new_calls_on_collect": 0,
+  "provider_calls": 0,
+  "measurement_manifest": {
+    "branch": "codex/retrieval-quality",
+    "bundle": "89e4ebefc513550aafe5ea555246462fb9b6db04fb73cede88f598e97922426c",
+    "code": {
+      "__init__.py": "a4009717bda3cfed4b96dd1c9bce7e7911e459dcc7cf06778eda15ccf9379a54",
+      "__main__.py": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+      "cli.py": "973029249e4b5c6deb2da7a769ce28b8771323c9ab7ce21074e81a825304aab3",
+      "contracts.py": "ed239b4d670b834461516d334e050c3933e6f75a5fdc870cb7df8ff70bdb0c97",
+      "engine.py": "9f9f1d784640cd6787dc531f6175452cc635102912446469fa00b8df071ceee9",
+      "evaluation.py": "1755480c4f7151904d7a3f6c61547f099fe076a24fdf6a6370b1a054b46872df",
+      "importer.py": "2cc56deb913fbceff75e3212bccff91ee317d24daa460538024938f2ae8fe72a",
+      "transport.py": "cdd0126c5822c4084008226f33622dd8de3a79a112a328778f9b227832f1358a"
+    },
+    "commit": "015320c97da5db8afffd6f503ea78fed656d6b94",
+    "reused_sources": {
+      "pipeline_v2/agent_harness/contracts.py": "2d2539d6064c66097d9792a45fc7273ca4682e91b5d27768cd7d94b2df62c1a6",
+      "pipeline_v2/experiments/context_manager_v2/reranker_input_builder.py": "245767ed4c35edbbbd1877c8e77e5a8ff1881246873a5f3d79fa584b2b15687d",
+      "pipeline_v2/experiments/context_manager_v2/reranker_modal.py": "7522154b6d0e76dbcc44c726f14c1101bf32489924ce12dd0ebd468d0aebe3f7",
+      "pipeline_v2/experiments/context_manager_v2/reranker_protocol.py": "1e33a3f68ca764a2da736862ba291dede1643d5750b8103b9146e0458afa9a28",
+      "pipeline_v2/experiments/context_manager_v2/shortlist_policy.py": "767060f1b18104a46dcbe073df41bc91a500f6b5d1af711e3abd635bdbf1f209",
+      "pipeline_v2/experiments/context_manager_v2/source_gate.py": "b7b5444c44a66c018f69abd3ab8b5495b00bf76899415c299df575fb6063ca40",
+      "pipeline_v2/reviews/cm4_quality_r2_5/audit_data.py": "13c840d693689a77b152df24fea11a6c60ec27759ae5e6b005b596d786735170",
+      "pipeline_v2/reviews/cm4_quality_r2_7b/build_inputs.py": "bc6b6b05c9e08c83e95c753a4f21fffdebf7d3b418323092885261be3b017804",
+      "pipeline_v2/reviews/cm4_quality_r2_7b/inventory.py": "6a0f5ca4f46306b4df4639167b88746dfce3dc8dd2341450e67cc06000c6288f",
+      "pipeline_v2/reviews/cm4_quality_r2_7b/token_limits.py": "1b9b0614ccee06a67602cac6be54c59f4cb7b6979c0a2ee52e92f38ead7dd727"
+    },
+    "version": "cm4-controlled-rerank-v1"
+  },
+  "blueprint_sha256": "dd25c48bdad9db6f7fc086cdf39775f6b4445d1223ac8eceeb2a7d13df10278b",
+  "checked_at_utc": "2026-12-17T16:36:09.559011+00:00",
+  "base_commit": "015320c97da5db8afffd6f503ea78fed656d6b94",
+  "documentation_commit": "6ec7817",
+  "tests": {
+    "main": {
+      "run": 43,
+      "passed": 43,
+      "wall_seconds": 19.921
+    },
+    "independent_tester": {
+      "run": 43,
+      "passed": 43,
+      "wall_seconds": 20.52
+    },
+    "r27b_regression": {
+      "run": 32,
+      "passed": 32
+    },
+    "shortlist_dualsearch_regression": {
+      "run": 31,
+      "passed": 31
+    }
+  },
+  "evaluator_oracle": {
+    "fixture_only": true,
+    "physical_attempts": 4,
+    "resume_extra_calls": 0,
+    "collect_extra_calls": 0,
+    "ag_source_sha256": "e0577094d875853a0035ffaf01f280e4430fa516dfa8c0313f411e657a436ec9",
+    "ag_comparison": "PASS",
+    "micro_recall": [
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "macro_recall": [
+      0.25,
+      0.75
+    ],
+    "gold_gain_lost_case_gate": false,
+    "new_live_calls": 0
+  },
+  "AG_artifacts_access": "READ_ONLY_PART_A_AND_B_NO_CURRENT_MEASUREMENT_ACCESS",
+  "AG_current_environment_changed": false,
+  "confirmed_reproductions": {
+    "base": "015320c97da5db8afffd6f503ea78fed656d6b94",
+    "transport": "NO_TRANSPORT_MOCK_INPUTS_ONLY",
+    "provider_calls": 0,
+    "missing_context": {
+      "severity": "P1",
+      "base": "ACCEPTED",
+      "fixed": "REJECTED",
+      "reason": "Required paired arms missing: BASELINE,CONTEXT,PROPOSITION"
+    },
+    "missing_search_query": {
+      "severity": "P1",
+      "base_imported_arms": 2,
+      "fixed": "REJECTED",
+      "reason": "Imported search query coverage differs from history"
+    },
+    "lineage_alias": {
+      "severity": "P2",
+      "base_signatures_equal": true,
+      "fixed_signatures_equal": false
+    }
+  },
+  "limits": [
+    "Mock token lengths 256 per pair only",
+    "Real tokenizer/client/worker/provider not initialized or verified",
+    "Historical baseline drift UNKNOWN without equivalent reference",
+    "New code/commit cannot resume pinned old measurement; no migration performed"
+  ],
+  "read_only_AG_original_metadata": {
+    "access": "READ_ONLY_HOST_METADATA_NO_TOKENIZER_OR_SCORER",
+    "scopes": 51,
+    "passage_slots": 3847,
+    "prepared_and_admission_bindings": "PASS",
+    "ordered_query_documents": "PASS",
+    "duplicate_text_excess_slots_definition": "sum(document_count - unique_document_text_count) per search query",
+    "duplicate_text_excess_slots": 12,
+    "distinct_hit_refs_preserved": true,
+    "issues": [],
+    "canonical_ref_from_recorded_hash_span_and_case_rank": "PASS",
+    "source_corpus_bytes_rehashed": false
+  },
+  "formatting": {
+    "new_python_line_endings": "LF",
+    "AST_unchanged_after_new_test_script_normalization": true
+  }
+}

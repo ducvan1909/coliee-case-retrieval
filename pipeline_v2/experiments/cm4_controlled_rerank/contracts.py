@@ -65,6 +65,15 @@ def validate(bundle, *, real=False, check_tokens=False):
                 if (not isinstance(digest, str) or len(digest) != 64
                         or any(char not in '0123456789abcdef' for char in digest.lower())):
                     raise ValueError('Valid original lineage digest required: ' + field)
+    required = {'BASELINE', 'PROPOSITION'}
+    if bundle.get('context_enabled', False):
+        required.add('CONTEXT')
+    supplied = {}
+    for arm in bundle['arms']:
+        scope = tuple(arm[k] for k in ('run_id', 'query_case_id', 'search_query_id'))
+        supplied.setdefault(scope, set()).add(arm['variant'])
+    if any(not required <= variants for variants in supplied.values()):
+        raise ValueError('Required paired arms missing: ' + ','.join(sorted(required)))
     seen = set()
     groups = {}
     scope_variants = {}

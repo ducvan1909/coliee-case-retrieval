@@ -44,6 +44,10 @@ def load(history_path, inputs_path, sidecar_path, bindings_path, source_root, co
     bindings = index(lines(bindings_path))
     inputs = lines(inputs_path)
     index(inputs, True)
+    selected = [row for row in inputs if row['variant'] != 'ATTRIBUTION'
+                and (row['variant'] != 'CONTEXT' or config.get('context_enabled', False))]
+    if {key(row) for row in selected} != set(history):
+        raise ValueError('Imported search query coverage differs from history')
     output = {**config, 'arms': []}
     cohorts = output.pop('cohort_by_run')
     censoring = output.pop('censored_by_run')

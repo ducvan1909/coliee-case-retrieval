@@ -154,7 +154,31 @@ def check_database(db, root, bundle, existed, create):
     return db
 
 def signature(arm, bundle):
-    return fingerprint([{k: arm[k] for k in ('run_id', 'query_case_id', 'search_query_id', 'need_id', 'query_sha256', 'documents_sha256', 'passages', 'pair_tokens')}, bundle['scorer'], bundle['mode']])
+    return fingerprint([{k: arm[k] for k in ('run_id', 'query_case_id', 'search_query_id', 'need_id', 'query_sha256', 'documents_sha256', 'passages', 'pair_tokens')}, {k: arm.get(k) for k in ('preparation_binding', 'original_preparation_binding', 'admission_sha256', 'new_mapping_status')}, bundle['scorer'], bundle['mode']])
+
+
+def physical_forecast(bundle, journal=(), finished=()):
+    """Read-only admission forecast using exactly the execution cache signature."""
+    by_id = {logical_id(a, bundle['scorer']): a for a in bundle['arms']}
+    reusable = {signature(by_id[r['logical']], bundle) for r in journal if r['state'] == 'SUCCESS'}
+    totals = {key: 0 for key in COUNTERS if key != 'inflight'}
+    aliases = 0
+    for arm in bundle['arms']:
+        ident = logical_id(arm, bundle['scorer'])
+        if ident in finished:
+            continue
+        prior = any(r['logical'] == ident for r in journal)
+        sig = signature(arm, bundle)
+        if bundle.get('reuse_identical', False) and not prior and sig in reusable:
+            aliases += 1
+            continue
+        reusable.add(sig)
+        reservation = costs(arm)
+        reservation['retries'] = int(prior)
+        for field in totals:
+            totals[field] += reservation[field]
+    return {'logical_arms': len(bundle['arms']), 'expected_aliases': aliases,
+            'physical_requests': totals['requests'], 'reservations': totals}
 
 def receipt_valid(result, arm, logical, attempt, bundle, directory=None):
     if result.get('logical_id') != logical or result.get('attempt_id') != attempt or result.get('mode') != bundle['mode']:
@@ -256,20 +280,7 @@ def execute(bundle, root, *, allow_real=False, retry_safe=False, transport=None)
         journal = db.execute('SELECT * FROM attempts').fetchall()
         arms_by_id = {logical_id(a, bundle['scorer']): a for a in bundle['arms']}
         finished = {r['logical'] for r in journal if r['state'] == 'SUCCESS'} | {r['logical'] for r in db.execute('SELECT * FROM aliases')}
-        reusable = {signature(arms_by_id[r['logical']], bundle) for r in journal if r['state'] == 'SUCCESS'}
-        forecast = {k: 0 for k in COUNTERS if k != 'inflight'}
-        for arm in bundle['arms']:
-            ident = logical_id(arm, bundle['scorer'])
-            if ident in finished:
-                continue
-            sig = signature(arm, bundle)
-            if bundle.get('reuse_identical', False) and sig in reusable:
-                continue
-            reusable.add(sig)
-            reservation = costs(arm)
-            reservation['retries'] = int(any((r['logical'] == ident for r in journal)))
-            for field in forecast:
-                forecast[field] += reservation[field]
+        forecast = physical_forecast(bundle, journal, finished)['reservations']
         for field, needed in forecast.items():
             consumed = sum((json.loads(r['reservation'])[field] for r in journal if r['state'] != 'FAILED_SAFE' or field in ('attempts', 'retries')))
             if consumed + needed > bundle['budget'][field]:

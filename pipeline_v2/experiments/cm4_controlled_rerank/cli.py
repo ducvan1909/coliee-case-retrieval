@@ -2,7 +2,7 @@
 import argparse, json
 from pathlib import Path
 from .contracts import read, validate, costs, UNSUPPORTED
-from .engine import execute, collect, status
+from .engine import execute, collect, status, physical_forecast
 from .evaluation import evaluate
 from .transport import durable
 
@@ -33,7 +33,7 @@ def main(argv=None):
         else:
             validate(bundle)
             if args.operation in ('validate', 'dry-run'):
-                result = {'status': 'VALIDATED_OFFLINE', 'mode': bundle['mode'], 'arms': len(bundle['arms']), 'proposed_reservations': {k: sum((costs(a)[k] for a in bundle['arms'])) for k in ('requests', 'pairs', 'batches', 'tokens', 'attempts')}, 'unsupported_limits': list(UNSUPPORTED), 'new_calls': 0, 'real_execution_eligible': 'NOT_CHECKED'}
+                result = {'status': 'VALIDATED_OFFLINE', 'mode': bundle['mode'], 'arms': len(bundle['arms']), 'proposed_reservations': {k: sum((costs(a)[k] for a in bundle['arms'])) for k in ('requests', 'pairs', 'batches', 'tokens', 'attempts')}, 'physical_forecast': physical_forecast(bundle), 'unsupported_limits': list(UNSUPPORTED), 'new_calls': 0, 'real_execution_eligible': 'NOT_CHECKED'}
             else:
                 if not args.run_dir:
                     raise ValueError('--run-dir required')
