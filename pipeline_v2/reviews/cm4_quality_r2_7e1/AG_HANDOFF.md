@@ -1,5 +1,7 @@
 # R2.7e.1 — bàn giao AG
 
+**Đính chính 18/12/2026 sau audit 8e2eef4.** Dùng decision_commit ada4de121ace11b1b5adeb8991e060ab46b1de0d và request_id 0486319e32f70c94f05f87754a383b752b8d8c52321f51dfa0be7d01af255d49 theo bundle và timeline 101. Mốc 6e27bef bên dưới chỉ dùng tra cứu lịch sử. AG giữ gói lỗi, tạo đối soát và config mới, chạy lại audit và dry-run trước init. Chưa có request mới tại thời điểm phát hiện lỗi.
+
 Chỉ AG vận hành measurement thật. Codex kiểm synthetic/mock; không thực thi lệnh gửi dưới đây. Quyết định B: main `6e27bef41056691b3b36f9559cc7b04dd6cc82be`. Đọc [REPORT](REPORT.md), [RECONCILIATION schema](RECONCILIATION.schema.json), [LATE_ORIGINAL schema](LATE_ORIGINAL.schema.json), [monitoring](../../docs/CM4_AG_MONITORING.md). Không gọi CLI cũ trên parent.
 
 ## Đầu vào bất biến và registry

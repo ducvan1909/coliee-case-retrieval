@@ -9,6 +9,23 @@ from pipeline_v2.experiments.cm4_controlled_rerank.transport import MockTranspor
 from pipeline_v2.reviews.cm4_quality_r2_7e.make_fixture import clone_fixture,scores
 from pipeline_v2.reviews.cm4_quality_r2_7e1.fixture import configure,create_fixture
 
+
+class ApprovedBindingTests(unittest.TestCase):
+    def test_independent_timeline_and_schemas(self):
+        from pipeline_v2.experiments.cm4_controlled_rerank.replacement import APPROVED, DECISION_COMMIT
+        # Expected ID from ATTEMPT_101_TIMELINE.json, verified against the pinned bundle.
+        expected = '0486319e32f70c94f05f87754a383b752b8d8c52321f51dfa0be7d01af255d49'
+        self.assertEqual(APPROVED['request_id'], expected)
+        self.assertEqual(DECISION_COMMIT, 'ada4de121ace11b1b5adeb8991e060ab46b1de0d')
+        root = Path(__file__).resolve().parents[3] / 'reviews' / 'cm4_quality_r2_7e1'
+        for name in ('RECONCILIATION', 'LATE_ORIGINAL'):
+            props = read(root / (name + '.schema.json'))['properties']
+            for field in ('attempt_id', 'logical_id', 'request_id'):
+                self.assertEqual(props[field]['const'], APPROVED[field])
+            if name == 'RECONCILIATION':
+                self.assertEqual(props['decision_commit']['const'], DECISION_COMMIT)
+
+
 class ReplacementTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
