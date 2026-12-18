@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**18/12/2026 · B2 COMPLETE · chưa duyệt Review mới** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Codex R2.7e.1](CM4_R27E1_REPLACEMENT_CODEX.md) · [AG B2](CM4_R27E1_B2_AG.md)
+**18/12/2026 · R3.1 offline đã duyệt** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Codex R3.1](CM4_R31_SHORTLIST_CODEX.md) · [AG audit Review](CM4_R31_REVIEW_AG.md)
 
 ## 1. Mục tiêu và ranh giới công việc
 
@@ -9,14 +9,14 @@ Tăng số candidate case gold đi đến Review và tăng tỷ lệ chọn đú
 | Hướng | Giả thuyết | Giữ cố định | Mốc tiếp theo |
 |---|---|---|---|
 | Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Tạm đóng sau Q2.3d |
-| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | Đề xuất kiểm offline trước Review đối chứng |
+| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | R3.1 kiểm offline trước Review đối chứng |
 
 **B2 đóng tại 1078845.** Quyền B đã dùng. Mục 6.2–6.3 là lịch sử, không dùng lại để chạy. Chưa cấp quyền inference mới.
 
 ## 2. Base và dữ liệu
 
 - Đọc tài liệu mới tại checkout main `E:/Git/coliee-case-retrieval`, cả khi nhánh thử chưa có tài liệu này. Kiểm tra `git rev-parse --show-toplevel`, `git worktree list`, HEAD, trạng thái, import path, AGENTS.md, CM4_CURRENT.md và CASE_TERMINOLOGY.md trước sửa.
-- B2 gốc khóa tại `015320c`. Codex triển khai công cụ mới trên `codex/retrieval-quality` từ `c28e6b0`, tách khỏi checkout gốc. Review dừng tại `0fc8c7a`. Không merge hoặc thay pins.
+- R3.1 dùng `codex/retrieval-quality` tại `1078845` làm base. Parent B2 tại `015320c` chỉ để truy vết. Review dừng tại `0fc8c7a`. Không merge, đổi pins hay mở lại continuation.
 - Kế thừa M1, M2a, M2b.1 và M2c.1. M2b.2 chưa đủ provenance để cắt context. Giữ M2c.2 tắt mặc định vì chỉ giảm 67 input tokens trên 704 lượt khi bật thử. Hoãn M2c.3, batching và thay đổi model/chunk/reranker. Giữ guard, coverage, receipt, manifest, resume, source hash, offsets, snapshot và pin lịch sử.
 - Đọc các audit local dưới `pipeline_v2/reviews/` tại main. `cm4_quality_funnel_audit_20261216` có GOLD_JOURNEY, QUALITY_FUNNEL, RANKING_SENSITIVITY, ORACLE_UPPER_BOUND và QUALITY_COST_FRONTIER. `cm4_citation_intelligence_audit_20261216` có NEED_TARGET_MATRIX, TOOL_CAPABILITIES và CONTEXT_RECALL_CORRECTED. `cm4_review_decision_audit_20261216` có REVIEW_DECISIONS, UNRESOLVED_BREAKDOWN, PROMPT_FINDINGS và RECHECK_BENCHMARK. Các thư mục này có thể không được theo dõi trong Git. Đối chiếu request gốc khi kết luận lỗi. Thiếu dữ liệu thì báo phần chưa xác minh.
 - Trên Production hoàn chỉnh, 12 gold trong pool → 7 vào Review → 4 TP, 7 FP, 8 FN. Trên E1 ghép cặp, 6 gold → 5 trong pool → 4 vào Review → 2 TP, 1 FP, 4 FN. Không gán nguyên nhân cho Survey chỉ từ việc án xuất hiện trong pool của search query khác. Không gộp run dở, retry hoặc query case lặp thành mẫu độc lập.
@@ -179,7 +179,22 @@ Gói local `pipeline_v2/reviews/cm4_r27e1_b2_run_20261218/`, kiểm 17/17 checks
 
 BASELINE khớp 12 best rank lịch sử. CONTEXT đạt gate shortlist nhờ 053591.txt thêm 036378.txt (17 → 10). Bốn gold giữ Top 10 nhưng tụt hạng gồm 064454.txt, 030760.txt, 038147.txt và 033345.txt. Theo per_search_query trong evaluation_output.json, đếm từng baseline_refs vắng trong variant_refs cùng search query cho CONTEXT được 262/510, trải trên 51/51 search query. Không có identical control cho CONTEXT so với BASELINE.
 
-**Đề xuất chưa cấp quyền chạy**. Đối chiếu offline hai shortlist từ kết quả khóa, kiểm ánh xạ theo run, query case, need, candidate case và từng evidence ref. Tách cặp thêm, mất, giữ nguyên nhưng đổi evidence hoặc thứ tự. Kiểm cả phụ thuộc trạng thái vì retrieval và Review xen kẽ. Không sao chép verdict chỉ dựa vào ID trùng. Nếu tái dựng được, so sánh hai arm đầu vào BASELINE và CONTEXT cùng Review hiện hành, Case Profile OFF, giữ cố định Survey. Báo riêng replay cố định với live end-to-end. Chấm toàn bộ năm query case theo mục 7, kể cả TP mất và FP mới. Chỉ thử kết hợp sau khi tách được tác động. Đây là tập đã xem kết quả, cần kiểm độc lập trước khi khái quát.
+### 6.5. R3.1 đã duyệt ngày 18/12 · Đối chiếu shortlist và Review lịch sử
+
+Chọn CONTEXT để kiểm tiếp với BASELINE. Dừng phát triển PROPOSITION riêng, giữ dữ liệu của nó khi kiểm toàn vẹn B2. Hai nhiệm vụ dưới đây bắt đầu độc lập. Phạm vi chỉ gồm năm query case Production và hai run ở mục 6.2. Không inference, retrieval/rerank mới, chuẩn bị campaign, deploy, sửa production hoặc tiếp tục B2.
+
+| Bên | Câu hỏi | Sản phẩm |
+|---|---|---|
+| [Codex](CM4_R31_SHORTLIST_CODEX.md) | Có thể tái dựng đúng shortlist, evidence và thứ tự giao Review từ B2 tới đâu? | CLI offline, test, báo cáo và contract xuất bảng |
+| [AG](CM4_R31_REVIEW_AG.md) | Vì sao Review cũ mất TP, thêm FP, đọc lặp hoặc tốn tài nguyên? | Audit độc lập gồm hành trình 12 gold, từng FP, ledger chi phí và bản đồ evidence thực nhận |
+
+**Khóa chung.** Ghép theo run_id, query_case_id, search_query_id, need_id, candidate_case_id, giữ riêng variant. Bổ sung hit_ref, thứ tự, hash và offsets cho từng passage khi có nguồn. Giữ ánh xạ nhiều dòng tới target, request và attempt. Thiếu khóa ghi UNKNOWN, không nối theo tên án hoặc thứ hạng. Báo riêng bốn mức gồm hit, candidate case theo search query, cặp need–candidate case duy nhất và cặp query case–candidate case để chấm gold. 473 và 457 là tổng số candidate case phân biệt trong từng search query. Không dùng chúng làm số request.
+
+**Đối chiếu sau khi cả hai hoàn tất.** AG giữ bản audit độc lập kèm checksum trước khi dùng CLI Codex trên bản sao chỉ đọc. So theo từng khóa, báo cả hai chiều không ghép được. Kiểm trước BASELINE B2 với lịch sử, sau đó đo delta CONTEXT. Lần riêng 053591.txt → 036378.txt, bốn gold tụt hạng, 016438.txt → 026334.txt và mọi TP/FP lịch sử. Tách thay đổi cơ hội đọc, evidence thật và tác động chưa biết. Không chuyển verdict hoặc usage lịch sử sang CONTEXT.
+
+**Điều kiện đề xuất R3.2.** Cả 51 nhóm khớp refs theo thứ tự, không mất provenance, giải trình mọi chênh lệch với lịch sử, xác định được đầu vào và trạng thái Review chung trước điểm phân kỳ. Nếu chỉ khôi phục được shortlist, báo rõ lớp thiếu và đề xuất phép thử cô lập. Nếu thiếu bằng chứng về input hoặc state, dừng trước inference. Giữ các phần audit đã hoàn thành.
+
+**R3.2 chưa được cấp quyền.** Khi đủ bằng chứng, thiết kế hai lượt Review độc lập có cùng phiên bản, Case Profile OFF, cùng Survey và thứ tự search query cố định. Chỉ đổi đầu vào reranker qua kết quả đã khóa. Tách replay cố định khỏi chạy toàn pipeline vì Review có thể tác động search query tiếp theo. Đo theo mục 7, so từng TP, FP, FN và phí. Chỉ xét Q3 và thử kết hợp sau khi tách được tác động. Mẫu này đã dùng để chọn CONTEXT, cần xác nhận trên tập độc lập trước khi khái quát.
 
 ## 7. Đối chứng, cách tính và quyết định
 
@@ -202,4 +217,4 @@ Dùng tên cấu hình sau để tránh nhầm với E1-Compact Survey. Cả b�
 
 Mỗi mốc ghi rõ base, file thay đổi, script/lệnh chạy thực tế, kết quả, evidence theo request, lỗi còn lại và bước được phép tiếp theo. Phân loại MEASURED, REPLAYED, SIMULATED, MANUALLY_VERIFIED, INFERRED, UNKNOWN. Không gửi credential, corpus hoặc ledger lớn vào Git.
 
-Codex chỉ triển khai nền và kiểm local bằng fixture/mock. AG chịu trách nhiệm [vận hành](../CM4_AG_RUNBOOK.md) và [giám sát](../CM4_AG_MONITORING.md) cho B2 theo mục 6.2. Các phạm vi khác chưa được giao. Xem thêm [kế hoạch hiệu năng cũ](CM4_REVIEW_EFFICIENCY_CODEX.md) và [Citation Review](CM4_CITATION_REVIEW_CODEX.md) để tra cứu. Không tự nhập các thay đổi từ hai kế hoạch cũ.
+Codex chỉ triển khai nền và kiểm local bằng fixture/mock. AG chịu trách nhiệm [vận hành](../CM4_AG_RUNBOOK.md) và [giám sát](../CM4_AG_MONITORING.md) khi được giao chạy thật. Hiện chỉ giao audit offline theo mục 6.5. Xem thêm [kế hoạch hiệu năng cũ](CM4_REVIEW_EFFICIENCY_CODEX.md) và [Citation Review](CM4_CITATION_REVIEW_CODEX.md) để tra cứu. Không tự nhập các thay đổi từ hai kế hoạch cũ.

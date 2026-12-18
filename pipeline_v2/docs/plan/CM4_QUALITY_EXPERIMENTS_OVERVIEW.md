@@ -1,6 +1,6 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
-**18/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Codex R2.7e.1](CM4_R27E1_REPLACEMENT_CODEX.md) · [AG B2](CM4_R27E1_B2_AG.md)
+**18/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Codex R3.1](CM4_R31_SHORTLIST_CODEX.md) · [AG audit Review](CM4_R31_REVIEW_AG.md)
 
 ## B2 đã hoàn tất
 
@@ -8,7 +8,14 @@ Trong 5 query case, BASELINE và PROPOSITION đưa 7/12 án gold vào Top 10. CO
 
 Có 4 án gold vẫn trong Top 10 nhưng tụt hạng. Cả 51 search query đều thay đổi ít nhất một passage. Chưa xác định Review có chọn đúng án mới, giữ được các án cũ hoặc tốn ít tài nguyên hơn hay không.
 
-**Đề xuất** so sánh BASELINE và CONTEXT với cùng Review hiện hành. Trước tiên kiểm offline các cặp và evidence thay đổi. Giữ Case Profile OFF để tách tác động của reranker. Chưa duyệt chạy mới hoặc bật production.
+## R3.1 đã duyệt · Hai việc làm song song
+
+Giữ BASELINE làm đối chứng, đưa CONTEXT sang thử nghiệm và dừng phát triển PROPOSITION riêng. Tận dụng kết quả đã khóa của B2.
+
+- Codex kiểm tra candidate case nào được thêm, bị mất hoặc có đoạn trích thay đổi. Xác định có thể dựng lại đầu vào Review đến bước nào.
+- AG kiểm tra lại Review lịch sử để tìm nguyên nhân bỏ sót, chọn nhầm và đọc lặp. Đo chi phí theo request, kể cả lỗi và retry.
+
+Sau khi đối chiếu hai báo cáo, quyết định có chạy Review trên cùng năm query case với Case Profile OFF hay cần sửa phần tái dựng trước. Chưa chạy inference. Kết quả cần đo sau này là số án chọn đúng và chọn nhầm, F1, thời gian và tài nguyên.
 
 ## Review sẽ nhận thêm gì khi bật thử nghiệm?
 
@@ -54,7 +61,7 @@ R2.6 không tăng số án gold trong pool. Giữ cách hợp nhất hiện hàn
 
 ## Phạm vi đã đóng
 
-AG đã hoàn thành B2 bằng một lượt thay thế. Giữ nguyên chi phí chưa rõ của attempt 101. Không chạy lại B2. Hai hướng dẫn R2.7e.1 đầu trang dùng để tra cứu lịch sử.
+AG đã hoàn thành B2 bằng một lượt thay thế. Giữ nguyên chi phí chưa rõ của attempt 101. Không chạy lại B2.
 
 ## Quyết định dựa trên kết quả nào?
 

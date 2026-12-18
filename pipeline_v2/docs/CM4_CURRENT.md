@@ -1,6 +1,6 @@
 # CM4 — điểm vào hiện hành
 
-**18/12/2026 · 16:10 giờ Việt Nam · B2 COMPLETE tại `1078845`.** Đã khóa 153/153 lượt. Quyền thay thế 101 đã dùng, chi phí gốc UNKNOWN. Không gửi lại. CONTEXT đạt 8/12 gold Top 10 so với 7/12 của BASELINE. Chưa đo F1 cuối. [Tổng quan](plan/CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kết quả và đề xuất thử Review](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md). Giữ B0 và Review hiện hành, chưa duyệt chạy mới.
+**18/12/2026 · 21:39 giờ Việt Nam · Đã duyệt R3.1 offline.** [Tổng quan](plan/CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kế hoạch mục 6.5](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Codex R3.1](plan/CM4_R31_SHORTLIST_CODEX.md) · [AG audit Review](plan/CM4_R31_REVIEW_AG.md). Codex và AG bắt đầu song song. So BASELINE với CONTEXT, dừng phát triển PROPOSITION riêng. B2 COMPLETE tại `1078845`, quyền thay thế đã dùng. Giữ B0, chưa chạy Review mới hoặc bật Case Profile.
 
 **Hiệu năng review · lịch sử nhánh thử.** [Bản ngắn](plan/CM4_REVIEW_EFFICIENCY_OVERVIEW.md) và [kế hoạch cũ](plan/CM4_REVIEW_EFFICIENCY_CODEX.md) dùng tra cứu. Sau M1 và M2a, M2b.1 và M2c.1 đã kiểm offline, M2b.2 còn BLOCKED_PROVENANCE. M2c.2 tại `f9c1ce4` tắt mặc định, bộ 173 tests còn 3 lỗi fixture lịch sử và 6 skip. Hoãn M2c.3. Main chỉ cập nhật tài liệu.
 
