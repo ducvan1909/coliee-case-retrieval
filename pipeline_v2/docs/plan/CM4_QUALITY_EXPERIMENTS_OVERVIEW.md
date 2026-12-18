@@ -2,18 +2,13 @@
 
 **18/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Codex R2.7e.1](CM4_R27E1_REPLACEMENT_CODEX.md) · [AG B2](CM4_R27E1_B2_AG.md)
 
-## Ưu tiên khôi phục B2
+## B2 đã hoàn tất
 
-B2 bị ngắt sau khi lưu 100 kết quả GPU và 23 lượt dùng lại kết quả. Bốn query case đã đủ. `028250.txt` mới có 9/39 lượt. Lượt gửi dự kiến thứ 101 đã ghi ý định nhưng chưa tìm thấy mã cuộc gọi. Gửi lại ngay có nguy cơ tính phí hai lần và làm sai đối chứng.
+Trong 5 query case, BASELINE và PROPOSITION đưa 7/12 án gold vào Top 10. CONTEXT đưa được 8/12, thêm `036378.txt` ở query case `053591.txt` từ hạng 17 lên 10. Không mất án gold ở cấp query case. Số cặp dự kiến cho Review giảm từ 473 xuống 457.
 
-## Hai việc bắt đầu song song
+Có 4 án gold vẫn trong Top 10 nhưng tụt hạng. Cả 51 search query đều thay đổi ít nhất một passage. Chưa xác định Review có chọn đúng án mới, giữ được các án cũ hoặc tốn ít tài nguyên hơn hay không.
 
-| Người thực hiện | Tiếp tục từ | Bàn giao |
-|---|---|---|
-| Codex Retrieval Quality | `c28e6b0` | Bổ sung quyền gửi thay thế đúng một lần, kiểm bằng mock cả khi crash hoặc hai tiến trình cùng chạy |
-| AG | Bản sao đối soát phần A | Kiểm chỉ đọc ngay. Đợi CLI mới đạt nghiệm thu rồi tiếp tục phần còn thiếu |
-
-**Đã chốt B ngày 18/12.** Ưu tiên thu kết quả gốc. Nếu vẫn chỉ có ý định gửi như phần A và đạt mục 6.3, AG được gửi thay thế đúng một lần. Chấp nhận nguy cơ tính thêm tối đa 1 request cho 89 cặp, 12 batches. Giữ chi phí gốc UNKNOWN đến khi có chứng cứ. Nếu lượt mới lỗi hoặc chưa rõ kết quả, dừng. Chỉ chấm sau khi khóa đủ 153 lượt logic, mỗi lượt dùng đúng một kết quả.
+**Đề xuất** so sánh BASELINE và CONTEXT với cùng Review hiện hành. Trước tiên kiểm offline các cặp và evidence thay đổi. Giữ Case Profile OFF để tách tác động của reranker. Chưa duyệt chạy mới hoặc bật production.
 
 ## Review sẽ nhận thêm gì khi bật thử nghiệm?
 
@@ -57,14 +52,12 @@ R2.4 thử sáu biến thể nhưng không tăng số án gold ở hai nhóm ho�
 
 R2.6 không tăng số án gold trong pool. Giữ cách hợp nhất hiện hành. R2.7a cho thấy trên 49 đường đến án gold ở Production, ngữ cảnh bổ sung giúp giảm số đường chưa thể đánh giá từ 9 xuống 2. Ở E1, cả hai điều kiện đều có 0/23 đường chưa thể đánh giá. Đây là điểm do agent chấm, chưa cho biết thứ hạng thực sẽ thay đổi thế nào.
 
-## Thử nghiệm kế tiếp sẽ trả lời câu hỏi gì?
+## Phạm vi đã đóng
 
-Giữ nguyên các passage và chỉ thay cách diễn đạt nhu cầu gửi reranker có giúp thêm án đúng vào Top 10 không? PROPOSITION khác đầu vào cũ ở 85/86 search query. CONTEXT có thêm 45 đầu vào khác biệt. ATTRIBUTION trùng CONTEXT cả 86 lượt nên không thử riêng.
-
-Phạm vi B2 không đổi. Nếu dùng B hoặc xác nhận lượt 101 chưa gửi, dự kiến còn 24 request và 6 alias. Nếu thu được receipt của lượt 101 thì dự kiến còn 23 request và 6 alias. Không đặt trần USD, vẫn ghi đủ chi phí và không tự retry. Không chạy E1, partial, Survey, retrieval mới hoặc toàn pipeline.
+AG đã hoàn thành B2 bằng một lượt thay thế. Giữ nguyên chi phí chưa rõ của attempt 101. Không chạy lại B2. Hai hướng dẫn R2.7e.1 đầu trang dùng để tra cứu lịch sử.
 
 ## Quyết định dựa trên kết quả nào?
 
 Ưu tiên thêm án đúng và giảm án sai. Đo TP, FP, FN, precision, recall và F1 cùng số cặp, requests, token, chi phí và thời gian. Nếu chất lượng tương đương, ưu tiên phương án ít tốn tài nguyên hơn. Nếu chất lượng tăng kèm chi phí tăng, báo phí cho mỗi án đúng tăng thêm và các lỗi mới để quyết định.
 
-Chưa đặt mục tiêu tiết kiệm theo phần trăm. Chưa có kết luận chất lượng B2. Giữ E1, tắt codec M2c.2 mặc định, hoãn M2c.3 và việc cắt context M2b.2.
+Chưa đặt mục tiêu tiết kiệm theo phần trăm. Chưa có kết quả Review sau B2. Giữ E1, tắt codec M2c.2 mặc định, hoãn M2c.3 và việc cắt context M2b.2.

@@ -1,6 +1,6 @@
 # CM4 — điểm vào hiện hành
 
-**18/12/2026 · 15:42 giờ Việt Nam · B2 dừng trước init, 0 request mới.** AG kiểm bản `8e2eef4` và phát hiện request ID trong quyết định B bị ghi sai. Đã đối chiếu lại bundle, logical ID và timeline. [Đính chính R2.7e.1](plan/CM4_R27E1_REPLACEMENT_CODEX.md) · [AG chạy lại audit bằng bản sửa](plan/CM4_R27E1_B2_AG.md) · [Tổng quan](plan/CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kế hoạch](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md). Giữ nguyên UNKNOWN của 101 và quyền thay thế một lần. Review dừng tại Q2.3d.
+**18/12/2026 · 16:10 giờ Việt Nam · B2 COMPLETE tại `1078845`.** Đã khóa 153/153 lượt. Quyền thay thế 101 đã dùng, chi phí gốc UNKNOWN. Không gửi lại. CONTEXT đạt 8/12 gold Top 10 so với 7/12 của BASELINE. Chưa đo F1 cuối. [Tổng quan](plan/CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kết quả và đề xuất thử Review](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md). Giữ B0 và Review hiện hành, chưa duyệt chạy mới.
 
 **Hiệu năng review · lịch sử nhánh thử.** [Bản ngắn](plan/CM4_REVIEW_EFFICIENCY_OVERVIEW.md) và [kế hoạch cũ](plan/CM4_REVIEW_EFFICIENCY_CODEX.md) dùng tra cứu. Sau M1 và M2a, M2b.1 và M2c.1 đã kiểm offline, M2b.2 còn BLOCKED_PROVENANCE. M2c.2 tại `f9c1ce4` tắt mặc định, bộ 173 tests còn 3 lỗi fixture lịch sử và 6 skip. Hoãn M2c.3. Main chỉ cập nhật tài liệu.
 

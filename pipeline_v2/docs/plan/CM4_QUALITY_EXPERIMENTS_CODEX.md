@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**18/12/2026 · B2 đã duyệt B, chờ R2.7e.1** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Codex R2.7e.1](CM4_R27E1_REPLACEMENT_CODEX.md) · [AG B2](CM4_R27E1_B2_AG.md)
+**18/12/2026 · B2 COMPLETE · chưa duyệt Review mới** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Codex R2.7e.1](CM4_R27E1_REPLACEMENT_CODEX.md) · [AG B2](CM4_R27E1_B2_AG.md)
 
 ## 1. Mục tiêu và ranh giới công việc
 
@@ -9,9 +9,9 @@ Tăng số candidate case gold đi đến Review và tăng tỷ lệ chọn đú
 | Hướng | Giả thuyết | Giữ cố định | Mốc tiếp theo |
 |---|---|---|---|
 | Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Tạm đóng sau Q2.3d |
-| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | R2.7e.1 đối soát và hoàn tất B2 có điều kiện |
+| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | Đề xuất kiểm offline trước Review đối chứng |
 
-**Phạm vi B2 đã duyệt ngày 17/12/2026 tiếp tục có hiệu lực.** Codex chỉ làm công cụ và kiểm mock. AG có thể hoàn thành phần thiếu khi đạt mục 6.3, không cần chốt lại ngân sách hoặc biến thể. Không trần USD. Chỉ ngoại lệ B tại mục 6.3 được xử lý khi thiếu bằng chứng gửi. Không đổi phép đo gốc, không chạy lại từ đầu.
+**B2 đóng tại 1078845.** Quyền B đã dùng. Mục 6.2–6.3 là lịch sử, không dùng lại để chạy. Chưa cấp quyền inference mới.
 
 ## 2. Base và dữ liệu
 
@@ -105,7 +105,7 @@ Audit ghi 15/21 need liên quan header và 5/21 có phụ thuộc thân văn b�
 | [R2.7c.1](CM4_R27C1_COMPAT_CODEX.md) · `6a34239` | 43/43 test và 63/63 regression. Siết đủ nhóm, CONTEXT và lineage alias | Kiểm lại dữ liệu B2 cũ ngoại tuyến. Không mở journal cũ bằng runtime mới |
 | [R2.7d](CM4_R27D_B2_AG.md) · Đã chạy một phần | Tokenizer đúng revision, 25.416 cặp đã đo, max 1.170. Đủ 153 binding trước gửi | 100 SUCCESS, 23 alias, 1 INTENT và 29 pending. Không chạy lại hướng dẫn khởi tạo |
 | [R2.7e](CM4_R27E_CONTINUATION_CODEX.md) · `c28e6b0` | 71/71 mock và 63/63 regression đạt. Hai đường phục hồi khớp oracle. Chưa kiểm Ed25519 thật. Phần A của AG chỉ xác định PRE_SEND_EVIDENCE |
-| [Codex R2.7e.1](CM4_R27E1_REPLACEMENT_CODEX.md) và [AG B2](CM4_R27E1_B2_AG.md) | Đã duyệt B cho riêng attempt 101. Chờ CLI mới và kiểm độc lập |
+| [Codex R2.7e.1](CM4_R27E1_REPLACEMENT_CODEX.md) và [AG B2](CM4_R27E1_B2_AG.md) | COMPLETE tại `1078845`, đã dùng replacement. Xem mục 6.4 |
 | R4 | Phân tích trường hợp ngoài pool, cơ chế mở rộng có điều kiện | Không bịa điểm cho passage chưa chấm. Nếu cần retrieval/rerank mới, ghi yêu cầu thử nghiệm riêng cho AG |
 | R5 | Thử search query theo target sau khi Q3 có contract ổn định | Là thí nghiệm mới vì thay đổi upstream. Không gộp vào so sánh R1–R3 |
 
@@ -166,6 +166,20 @@ Người dùng chấp nhận nguy cơ tính trùng đúng một request. R2.7e.1
 Tiêu quyền bền vững trước network. Gửi thay thế trước, chờ receipt hợp lệ rồi mới đi tiếp. Sau khi gửi thay thế, dùng kết quả thay thế cho lượt logic này. Nếu kết quả gốc về muộn, lưu cả hai và đối soát chi phí, không chọn theo score. Khi có bất thường thì dừng. Tổng tối đa kể cả 101 có thể đã gửi là 125 request, 9.526 cặp, 1.252 batches, 3.615.247 raw và 4.936.270 padded tokens. Đây là giới hạn rủi ro, không phải usage đo được.
 
 
+
+### 6.4. Nghiệm thu B2 ngày 18/12 và đề xuất tiếp theo
+
+Gói local `pipeline_v2/reviews/cm4_r27e1_b2_run_20261218/`, kiểm 17/17 checksum. 124 receipt được chọn và 29 alias. Không còn UNKNOWN mới. Attempt 101 gốc vẫn UNKNOWN, không cộng reservation vào usage đã biết. Tổng đo theo cửa sổ Modal hai đợt là 0,31872130 USD, chưa phân bổ từng call.
+
+| Biến thể | Recall@10 micro | Macro | MRR | Cặp Review dự kiến |
+|---|---:|---:|---:|---:|
+| BASELINE | 7/12 | 0,75 | 0,252159 | 473 |
+| PROPOSITION | 7/12 | 0,75 | 0,243788 | 467 |
+| CONTEXT | 8/12 | 0,80 | 0,242008 | 457 |
+
+BASELINE khớp 12 best rank lịch sử. CONTEXT đạt gate shortlist nhờ 053591.txt thêm 036378.txt (17 → 10). Bốn gold giữ Top 10 nhưng tụt hạng gồm 064454.txt, 030760.txt, 038147.txt và 033345.txt. Theo per_search_query trong evaluation_output.json, đếm từng baseline_refs vắng trong variant_refs cùng search query cho CONTEXT được 262/510, trải trên 51/51 search query. Không có identical control cho CONTEXT so với BASELINE.
+
+**Đề xuất chưa cấp quyền chạy**. Đối chiếu offline hai shortlist từ kết quả khóa, kiểm ánh xạ theo run, query case, need, candidate case và từng evidence ref. Tách cặp thêm, mất, giữ nguyên nhưng đổi evidence hoặc thứ tự. Kiểm cả phụ thuộc trạng thái vì retrieval và Review xen kẽ. Không sao chép verdict chỉ dựa vào ID trùng. Nếu tái dựng được, so sánh hai arm đầu vào BASELINE và CONTEXT cùng Review hiện hành, Case Profile OFF, giữ cố định Survey. Báo riêng replay cố định với live end-to-end. Chấm toàn bộ năm query case theo mục 7, kể cả TP mất và FP mới. Chỉ thử kết hợp sau khi tách được tác động. Đây là tập đã xem kết quả, cần kiểm độc lập trước khi khái quát.
 
 ## 7. Đối chứng, cách tính và quyết định
 
