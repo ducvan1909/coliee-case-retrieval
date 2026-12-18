@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CM4 approved replacement B fresh reconciliation",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "CM4_REPLACEMENT_REAL_V1"
+    },
+    "mode": {
+      "const": "real"
+    },
+    "decision_commit": {
+      "const": "6e27bef41056691b3b36f9559cc7b04dd6cc82be"
+    },
+    "manifest_sha256": {
+      "const": "281ef0c42e32aefea9a063548697f4a9d9c16e15f0fa6a50737385b8ad080615"
+    },
+    "checkpoint_sha256": {
+      "const": "cf003c0ac739f20ff46a58e830c66415d7af9bc579075c597e231306b9df7553"
+    },
+    "attempt_id": {
+      "const": "4266aac9d0fc42a1aabe0a30dd512143"
+    },
+    "logical_id": {
+      "const": "c4052ebb8d6c6f6ac866233721f2afe398d1ba30287345e5df9d89fdb829467c"
+    },
+    "request_id": {
+      "const": "e16998d684c17a7a69f426f90b2fc57bf09b63f47ea8d8d0251487a1cb435b17"
+    },
+    "conclusion": {
+      "const": "INTENT_ONLY_UNKNOWN_ACCEPTED_B"
+    },
+    "parent_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "registry_root": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checked_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "evidence_refs": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "coverage_limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "writer_stopped": {
+      "type": "boolean",
+      "const": true
+    },
+    "runner_stopped": {
+      "type": "boolean",
+      "const": true
+    },
+    "registry_checked": {
+      "type": "boolean",
+      "const": true
+    },
+    "backend_checked": {
+      "type": "boolean",
+      "const": true
+    },
+    "active": {
+      "type": "boolean",
+      "const": false
+    },
+    "admission_found": {
+      "type": "boolean",
+      "const": false
+    },
+    "submission_found": {
+      "type": "boolean",
+      "const": false
+    },
+    "receipt_found": {
+      "type": "boolean",
+      "const": false
+    },
+    "call_id_found": {
+      "type": "boolean",
+      "const": false
+    }
+  },
+  "required": [
+    "schema",
+    "mode",
+    "decision_commit",
+    "manifest_sha256",
+    "checkpoint_sha256",
+    "attempt_id",
+    "logical_id",
+    "request_id",
+    "conclusion",
+    "parent_digest",
+    "registry_root",
+    "checked_utc",
+    "evidence_refs",
+    "coverage_limitations",
+    "writer_stopped",
+    "runner_stopped",
+    "registry_checked",
+    "backend_checked",
+    "active",
+    "admission_found",
+    "submission_found",
+    "receipt_found",
+    "call_id_found"
+  ]
+}

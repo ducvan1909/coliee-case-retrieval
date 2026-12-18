@@ -1,0 +1,132 @@
+{
+  "status": "ACCEPTED_SYNTHETIC_LOCAL_ONLY",
+  "checked_utc": "2026-12-18T07:38:44.212629+00:00",
+  "base_commit": "c28e6b0fe091fecb0b18bec188e2eeb48ce2cf11",
+  "decision_commit": "6e27bef41056691b3b36f9559cc7b04dd6cc82be",
+  "validated_source": {
+    "bundle": "8db673c079cebc408e92fc51bad9a49073ddf69c68b3bfd16c06c6cbabc41e74",
+    "version": "cm4-controlled-rerank-v1",
+    "branch": "codex/retrieval-quality",
+    "commit": "c28e6b0fe091fecb0b18bec188e2eeb48ce2cf11",
+    "code": {
+      "cli.py": "973029249e4b5c6deb2da7a769ce28b8771323c9ab7ce21074e81a825304aab3",
+      "continuation.py": "47140abeec1febc18ef8d84657aac0ecab39daa72387d7c6b5eaa70e5f654d46",
+      "continuation_cli.py": "6c29dd6b03ac3953542b275bdb6a2e386315e44201b6a4839021a77107e621ef",
+      "contracts.py": "ed239b4d670b834461516d334e050c3933e6f75a5fdc870cb7df8ff70bdb0c97",
+      "engine.py": "9f9f1d784640cd6787dc531f6175452cc635102912446469fa00b8df071ceee9",
+      "evaluation.py": "c344600225cbe1277bd2d37907783e845232e0c7d9267068bc3c0d93456359d4",
+      "importer.py": "2cc56deb913fbceff75e3212bccff91ee317d24daa460538024938f2ae8fe72a",
+      "legacy_snapshot.py": "1d18dbf5a2bdcf3e5178df41166456b09caaaa34c53f4a850b451f959724fd19",
+      "reconciliation_proof.py": "60104d1f2bf4fcc321ae54c805b218b27b131151e76af0dc35d2d1c2e92953c3",
+      "replacement.py": "cd891a2f02184bf1089e3f24a4e8cf4709d5b4f13e1b09097335ab907213402c",
+      "transport.py": "cdd0126c5822c4084008226f33622dd8de3a79a112a328778f9b227832f1358a",
+      "__init__.py": "a4009717bda3cfed4b96dd1c9bce7e7911e459dcc7cf06778eda15ccf9379a54",
+      "__main__.py": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4"
+    },
+    "reused_sources": {
+      "pipeline_v2/agent_harness/contracts.py": "2d2539d6064c66097d9792a45fc7273ca4682e91b5d27768cd7d94b2df62c1a6",
+      "pipeline_v2/experiments/context_manager_v2/reranker_protocol.py": "1e33a3f68ca764a2da736862ba291dede1643d5750b8103b9146e0458afa9a28",
+      "pipeline_v2/experiments/context_manager_v2/reranker_modal.py": "7522154b6d0e76dbcc44c726f14c1101bf32489924ce12dd0ebd468d0aebe3f7",
+      "pipeline_v2/experiments/context_manager_v2/shortlist_policy.py": "767060f1b18104a46dcbe073df41bc91a500f6b5d1af711e3abd635bdbf1f209",
+      "pipeline_v2/experiments/context_manager_v2/reranker_input_builder.py": "245767ed4c35edbbbd1877c8e77e5a8ff1881246873a5f3d79fa584b2b15687d",
+      "pipeline_v2/experiments/context_manager_v2/source_gate.py": "b7b5444c44a66c018f69abd3ab8b5495b00bf76899415c299df575fb6063ca40",
+      "pipeline_v2/reviews/cm4_quality_r2_7b/build_inputs.py": "bc6b6b05c9e08c83e95c753a4f21fffdebf7d3b418323092885261be3b017804",
+      "pipeline_v2/reviews/cm4_quality_r2_7b/token_limits.py": "1b9b0614ccee06a67602cac6be54c59f4cb7b6979c0a2ee52e92f38ead7dd727",
+      "pipeline_v2/reviews/cm4_quality_r2_7b/inventory.py": "6a0f5ca4f46306b4df4639167b88746dfce3dc8dd2341450e67cc06000c6288f",
+      "pipeline_v2/reviews/cm4_quality_r2_5/audit_data.py": "13c840d693689a77b152df24fea11a6c60ec27759ae5e6b005b596d786735170"
+    }
+  },
+  "tests": {
+    "implementer": {
+      "passed": 86,
+      "run": 86,
+      "seconds": 1271.295
+    },
+    "tester_advanced": {
+      "passed": 86,
+      "run": 86,
+      "seconds": 1276.504
+    },
+    "builder_regression": {
+      "passed": 32,
+      "run": 32
+    },
+    "retrieval_regression": {
+      "passed": 31,
+      "run": 31
+    }
+  },
+  "mock_oracle": {
+    "status": "B_MOCK_ORACLE_PASS",
+    "all153_ids_and_vectors_match": true,
+    "physical_receipts": 124,
+    "aliases": 29,
+    "new_requests": 24,
+    "replacement_submissions": 1,
+    "historical_intents": 125,
+    "selected_raw_tokens": 3590028,
+    "selected_padded_tokens": 4896535,
+    "original_unknown_raw_reservation": 25219,
+    "original_unknown_padded_reservation": 39735,
+    "parent_bytes_unchanged": true,
+    "provider_calls": 0,
+    "public_cli": [
+      {
+        "operation": "audit",
+        "exit_code": 0
+      },
+      {
+        "operation": "dry-run",
+        "exit_code": 0
+      },
+      {
+        "operation": "init",
+        "exit_code": 0
+      },
+      {
+        "operation": "status",
+        "exit_code": 0
+      },
+      {
+        "operation": "execute",
+        "exit_code": 0
+      },
+      {
+        "operation": "evaluate",
+        "exit_code": 0
+      }
+    ],
+    "source": "SYNTHETIC_NOT_ACTUAL_B2",
+    "vectors_binding": "df5a9dec94c84f4572fe597fe86853f468c12bb5db158375d3283e3a93e39ad2"
+  },
+  "synthetic_adapter": {
+    "status": "SYNTHETIC_ADAPTER_PASS",
+    "files": 726,
+    "total_bytes": 457368030,
+    "counts": {
+      "success": 100,
+      "aliases": 23,
+      "unresolved": 1,
+      "pending": 29
+    },
+    "parent_bytes_unchanged": true,
+    "real_transport_calls": 0,
+    "patched_synthetic_sha_and_inventory_identity_anchors": true,
+    "extra_file_rejected": true
+  },
+  "actual_metadata_access": [
+    "SNAPSHOT_MANIFEST.json",
+    "CHECKPOINT_A.json",
+    "four independent inventory identifier columns only"
+  ],
+  "actual_bundle_journal_receipts_scores_gold_credentials_read": false,
+  "real_provider_calls": 0,
+  "actual_measurement_executed_or_modified": false,
+  "limitations": [
+    "Exact real capture not run through harness by Codex",
+    "Real tokenizer/client/provider not exercised",
+    "AG fresh reconciliation report required",
+    "Full trusted authority rollback and a different OS profile/machine are outside local prevention",
+    "Mock counters are engineered, not actual B2 telemetry"
+  ]
+}

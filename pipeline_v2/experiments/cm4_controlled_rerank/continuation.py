@@ -11,9 +11,15 @@ from .reconciliation_proof import decision,request_id
 
 def load_context(config_path):
     config=read(config_path)
-    state=audit(config['snapshot'],config['capture'],config['inventory'],config['policy'])
+    if config.get('replacement_b',{}).get('mode')=='real':
+        from .replacement import real_audit
+        state=real_audit(config)
+    else:
+        state=audit(config['snapshot'],config['capture'],config['inventory'],config['policy'])
     proof=read(config['proof']) if config.get('proof') else None
-    resolution=decision(state,proof)
+    from .replacement import enforce_real_registry, decision as replacement_decision
+    enforce_real_registry(state)
+    resolution=replacement_decision(config,state) if config.get('replacement_b') else decision(state,proof)
     return config,state,resolution
 
 def known_results(state,recovered=None):
@@ -31,12 +37,15 @@ def forecast(state,resolution,recovered=None):
     known=known_results(state,recovered)
     signatures={signature(state['arms'][key],state['bundle']) for key in known}
     totals={key:0 for key in ('requests','pairs','batches','tokens','attempts','retries')}
-    aliases=0;missing=[]
+    aliases=0;missing=[];arm_forecast=[]
     for arm in state['bundle']['arms']:
         logical=logical_id(arm,state['bundle']['scorer'])
         if logical in known:continue
         missing.append(logical);sig=signature(arm,state['bundle'])
-        if sig in signatures:aliases+=1;continue
+        item={'logical_id':logical,'variant':arm['variant'],'request_id':request_id(arm,state['bundle']['scorer']),'reservation':costs(arm),'raw_tokens':sum(arm['pair_tokens'])}
+        if sig in signatures:
+            aliases+=1;arm_forecast.append(dict(item,action='ALIAS'));continue
+        arm_forecast.append(dict(item,action='REPLACEMENT' if resolution['status']=='REPLACEMENT_AUTHORIZED' and logical==state['unresolved'][0]['logical'] else 'SEND'))
         signatures.add(sig)
         for key in totals:totals[key]+=costs(arm)[key]
     parent_completed={key:sum(json.loads(row['reservation'])[key] for row in state['rows'] if row['state']=='SUCCESS') for key in totals}
@@ -45,8 +54,8 @@ def forecast(state,resolution,recovered=None):
         if parent_completed[key]+recovered_cost+totals[key]!=state['bundle']['budget'][key]:
             raise ValueError('Parent and remaining budget do not reconcile: '+key)
     return dict(status='READY',remaining_reservations=totals,remaining_logical=len(missing),
-        remaining_aliases=aliases,parent_completed=parent_completed,parent_intents=len(state['rows']),
-        resolved_parent_intent=state['unresolved'][0]['id'],parent_intent_disposition='RECEIPT_RECOVERED' if recovered else 'PROVEN_NOT_SENT',
+        remaining_aliases=aliases,per_arm=arm_forecast,raw_tokens=sum(a['raw_tokens'] for a in arm_forecast if a['action']!='ALIAS'),parent_completed=parent_completed,parent_intents=len(state['rows']),
+        resolved_parent_intent=state['unresolved'][0]['id'],parent_intent_disposition='RECEIPT_RECOVERED' if recovered else ('UNKNOWN_REPLACED' if resolution['status']=='REPLACEMENT_AUTHORIZED' else 'PROVEN_NOT_SENT'),
         total_historical_intents=len(state['rows'])+totals['attempts'],missing=missing)
 
 def child_database(child):
@@ -130,7 +139,7 @@ def resolution_record(config,state,resolution):
         original_intent=state['unresolved'][0],resolution_status=resolution['status'],
         evidence_binding=resolution.get('evidence_binding'),
         proof_sha256=digest(config['proof']) if config.get('proof') else None,
-        disposition='FIRST_DISPATCH_IN_CHILD' if resolution['status']=='PRE_SEND_PROVEN' else 'COLLECT_EXISTING_CALL_ONLY')
+        disposition='AUTHORIZED_ONE_SHOT_REPLACEMENT' if resolution['status']=='REPLACEMENT_AUTHORIZED' else ('FIRST_DISPATCH_IN_CHILD' if resolution['status']=='PRE_SEND_PROVEN' else 'COLLECT_EXISTING_CALL_ONLY'))
 
 
 @managed
@@ -231,7 +240,8 @@ def open_child(config_path,child):
         if arm is None or row['logical'] in inherited or row['state'] not in ('INTENT','UNKNOWN','SUCCESS'):
             raise ValueError('Invalid child attempt')
         directory=child/'attempts'/row['id'];reservation=costs(arm)
-        if json.loads(row['reservation'])!=reservation or read(directory/'intent.json')!={'logical_id':row['logical'],'attempt_id':row['id'],'reservation':reservation}:
+        from .replacement import intent as child_intent
+        if json.loads(row['reservation'])!=reservation or read(directory/'intent.json')!=child_intent(state,resolution,row['logical'],row['id'],reservation):
             raise ValueError('Child intent mismatch')
         if row['state']=='SUCCESS':
             receipt=read(directory/'raw_receipt.json')
@@ -247,6 +257,21 @@ def open_child(config_path,child):
         if signature(state['arms'][target],state['bundle'])!=signature(state['arms'][source],state['bundle']):
             raise ValueError('Child alias lineage mismatch')
         result[target]={**result[source],'alias_of':source}
+    late=child/'late_original.json'
+    late_meta=db.execute("SELECT value FROM meta WHERE key='late_original_sha'").fetchone()
+    if late.exists() or late_meta:
+        if not late.exists() or not late_meta or digest(late)!=late_meta['value']:
+            raise ValueError('Late original archive lost, orphaned or changed')
+        if state['bundle']['mode']=='real':
+            evidence=child/'late_original_evidence.json'
+            evidence_meta=db.execute("SELECT value FROM meta WHERE key='late_original_evidence_sha'").fetchone()
+            if not evidence.exists() or not evidence_meta or digest(evidence)!=evidence_meta['value']:
+                raise ValueError('Late original provenance lost or changed')
+            if read(evidence).get('receipt_sha256')!=digest(late):raise ValueError('Late receipt evidence checksum mismatch')
+        value=read(late);original=state['unresolved'][0]
+        validate_receipt(value,state['arms'][original['logical']],original['logical'],original['id'],state['bundle'])
+        if value['call_id'] in {v['receipt']['call_id'] for v in result.values()}:
+            raise ValueError('Late original call collides with selected result')
     return db,state,resolution,rows,result,recovered
 
 def validate_recovered(state,resolution,receipt):
@@ -277,7 +302,9 @@ def status(config_path,child):
                 child_reservations={key:sum(json.loads(r['reservation'])[key] for r in rows) for key in ('requests','pairs','batches','tokens','attempts','retries')},
                 known_raw_tokens=sum(v['receipt']['input_tokens'] for v in {v['attempt_id']:v for v in result.values()}.values()),
                 accounted_padded_tokens=sum(v['receipt'].get('padded_input_tokens',costs(state['arms'][key])['tokens']) for key,v in {v['attempt_id']:(key,v) for key,v in result.items()}.values()),
-                unknown_usage=len(unknown)+(0 if recovered or resolution['status']=='PRE_SEND_PROVEN' else 1),
+                unknown_usage=len(unknown)+(0 if recovered or resolution['status']=='PRE_SEND_PROVEN' or (child/'late_original.json').exists() else 1),
+                late_original=read(child/'late_original.json') if (child/'late_original.json').exists() else None,
+                selected_winner='replacement' if resolution['status']=='REPLACEMENT_AUTHORIZED' and rows else None,
                 cost_usd='UNKNOWN')
         finally:db.close()
 
@@ -359,23 +386,32 @@ def execute(config_path,child,*,allow_real=False,transport=None):
             totals={k:sum(json.loads(r['reservation'])[k] for r in rows) for k in plan['remaining_reservations']}
             if any(totals[k]>plan['remaining_reservations'][k] for k in totals):
                 raise ValueError('Existing child reservations exceed linked allowance')
-            for arm in state['bundle']['arms']:
+            ordered=list(state['bundle']['arms'])
+            if resolution['status']=='REPLACEMENT_AUTHORIZED':
+                original=state['unresolved'][0]['logical']
+                ordered.sort(key=lambda arm: logical_id(arm,state['bundle']['scorer'])!=original)
+            for arm in ordered:
                 logical=logical_id(arm,state['bundle']['scorer'])
                 if logical in result:continue
                 source=next((key for key in result if signature(state['arms'][key],state['bundle'])==signature(arm,state['bundle'])),None)
-                if source:
+                if source and not (resolution['status']=='REPLACEMENT_AUTHORIZED' and logical==state['unresolved'][0]['logical']):
                     db.execute('INSERT INTO aliases VALUES (?,?)',(logical,source));db.commit()
                     result[logical]={**result[source],'alias_of':source};continue
                 reservation=costs(arm)
                 if any(totals[k]+reservation[k]>plan['remaining_reservations'][k] for k in totals):
                     raise ValueError('Remaining-only budget exceeded')
+                if resolution['status']=='REPLACEMENT_AUTHORIZED':
+                    _,fresh_state,fresh_resolution=load_context(config_path)
+                    if fresh_resolution!=resolution or fresh_state['parent_digest']!=state['parent_digest']:
+                        raise ValueError('Replacement reconciliation changed before dispatch')
                 attempt=uuid.uuid4().hex
                 if attempt in {r['id'] for r in state['rows']} or attempt in {r['id'] for r in rows}:
                     raise ValueError('Child attempt ID collides with existing history')
                 dispatch_fences(state,child,binding_for(read(config_path),state,resolution,child),
                     {'attempt_id':attempt,'logical_id':logical,'reservation':reservation})
                 directory=child/'attempts'/attempt;directory.mkdir(parents=True)
-                durable(directory/'intent.json',{'logical_id':logical,'attempt_id':attempt,'reservation':reservation})
+                from .replacement import intent as child_intent
+                durable(directory/'intent.json',child_intent(state,resolution,logical,attempt,reservation))
                 db.execute('INSERT INTO attempts VALUES (?,?,?,?,NULL,NULL,NULL)',(attempt,logical,'INTENT',json.dumps(reservation)));db.commit()
                 started=time.perf_counter()
                 try:
@@ -413,3 +449,52 @@ def evaluate(config_path,child,gold_path):
     from .evaluation import evaluate_complete_receipts
     return evaluate_complete_receipts(state['bundle'],receipts,binding,status(config_path,child),gold_path)
 
+
+@managed
+def collect_late_original(config_path,child,receipt_path,*,evidence_path=None):
+    """Archive a late original separately; never promote it to selected results."""
+    child=Path(child).resolve()
+    with locked(child):
+        db,state,resolution,rows,result,_=open_child(config_path,child)
+        try:
+            if resolution['status']!='REPLACEMENT_AUTHORIZED' or not rows:
+                raise ValueError('No replacement dispatch; use ordinary recovery')
+            original=state['unresolved'][0];arm=state['arms'][original['logical']]
+            raw=Path(receipt_path).read_bytes()
+            from .contracts import no_duplicate_keys
+            receipt=json.loads(raw.decode('utf-8'),object_pairs_hook=no_duplicate_keys)
+            if state['bundle']['mode']=='real':
+                if evidence_path is None:raise ValueError('Real late original requires AG attestation')
+                evidence_raw=Path(evidence_path).read_bytes()
+                packet=json.loads(evidence_raw.decode('utf-8'),object_pairs_hook=no_duplicate_keys)
+                expected={'schema':'CM4_LATE_ORIGINAL_REAL_V1','parent_digest':state['parent_digest'],
+                    'attempt_id':original['id'],'logical_id':original['logical'],
+                    'request_id':request_id(arm,state['bundle']['scorer']),
+                    'call_id':receipt.get('call_id'),'receipt_sha256':sha256(raw).hexdigest(),
+                    'source':'AG_VERIFIED_BACKEND_EXPORT','evidence_refs':packet.get('evidence_refs')}
+                refs=packet.get('evidence_refs')
+                if packet!=expected or not isinstance(refs,dict) or not refs:
+                    raise ValueError('Late original attestation mismatch')
+                for name,checksum in refs.items():
+                    if digest(name)!=checksum:raise ValueError('Late original provenance changed')
+            validate_receipt(receipt,arm,original['logical'],original['id'],state['bundle'])
+            if receipt['call_id'] in {v['receipt']['call_id'] for v in result.values()}:
+                raise ValueError('Late original collides with selected receipt')
+            if state['bundle']['mode']=='real':
+                evidence=child/'late_original_evidence.json'
+                if evidence.exists():
+                    if evidence.read_bytes()!=evidence_raw:raise ValueError('Late provenance changed')
+                else:
+                    with evidence.open('xb') as stream:stream.write(evidence_raw);stream.flush();os.fsync(stream.fileno())
+                db.execute("INSERT OR REPLACE INTO meta VALUES ('late_original_evidence_sha',?)",(digest(evidence),));db.commit()
+            path=child/'late_original.json'
+            if path.exists():
+                if path.read_bytes()!=raw:raise ValueError('Conflicting late original')
+            else:
+                with path.open('xb') as stream:stream.write(raw);stream.flush();os.fsync(stream.fileno())
+            db.execute("INSERT OR REPLACE INTO meta VALUES ('late_original_sha',?)",(digest(path),));db.commit()
+            return {'status':'LATE_ORIGINAL_ARCHIVED','selected_winner':'replacement',
+                    'original_attempt':original['id'],'call_id':receipt['call_id'],
+                    'raw_tokens':receipt['input_tokens'],'cost_usd':receipt.get('cost_usd','UNKNOWN'),
+                    'sha256':digest(path),'new_submissions':0}
+        finally:db.close()

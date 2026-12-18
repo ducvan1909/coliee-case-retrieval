@@ -5,10 +5,11 @@ from . import continuation as c
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('operation',choices=('audit','plan','dry-run','init','status','collect','execute','evaluate'))
+    parser.add_argument('operation',choices=('audit','plan','dry-run','init','status','collect','execute','evaluate','collect-late-original'))
     parser.add_argument('--config',type=Path,required=True)
     parser.add_argument('--child',type=Path)
     parser.add_argument('--receipt',type=Path)
+    parser.add_argument('--evidence',type=Path)
     parser.add_argument('--gold',type=Path)
     parser.add_argument('--allow-real',action='store_true')
     args=parser.parse_args(argv)
@@ -22,6 +23,9 @@ def main(argv=None):
             if args.child is None:raise ValueError('--child required')
             if args.operation=='init':value=c.initialize(args.config,args.child)
             elif args.operation=='status':value=c.status(args.config,args.child)
+            elif args.operation=='collect-late-original':
+                if args.receipt is None:raise ValueError('--receipt required')
+                value=c.collect_late_original(args.config,args.child,args.receipt,evidence_path=args.evidence)
             elif args.operation=='collect':value=c.collect(args.config,args.child,receipt_path=args.receipt,allow_real=args.allow_real)
             elif args.operation=='execute':value=c.execute(args.config,args.child,allow_real=args.allow_real)
             else:
