@@ -1,6 +1,6 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
-**18/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Codex R2.7e](CM4_R27E_CONTINUATION_CODEX.md) · [AG đối soát và tiếp tục](CM4_R27E_RECONCILIATION_AG.md)
+**18/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Codex R2.7e.1](CM4_R27E1_REPLACEMENT_CODEX.md) · [AG B2](CM4_R27E1_B2_AG.md)
 
 ## Ưu tiên khôi phục B2
 
@@ -10,10 +10,10 @@ B2 bị ngắt sau khi lưu 100 kết quả GPU và 23 lượt dùng lại kết
 
 | Người thực hiện | Tiếp tục từ | Bàn giao |
 |---|---|---|
-| Codex Retrieval Quality | `6a34239` | Xây và kiểm công cụ đối soát, tiếp tục từ kết quả cũ bằng fixture, không chạm phép đo thật |
-| AG | B2 gốc `015320c` | Kiểm chỉ đọc dấu vết local và backend. Khi có công cụ đã nghiệm thu, chỉ tiếp tục phần thiếu nếu chứng minh được an toàn |
+| Codex Retrieval Quality | `c28e6b0` | Bổ sung quyền gửi thay thế đúng một lần, kiểm bằng mock cả khi crash hoặc hai tiến trình cùng chạy |
+| AG | Bản sao đối soát phần A | Kiểm chỉ đọc ngay. Đợi CLI mới đạt nghiệm thu rồi tiếp tục phần còn thiếu |
 
-Nếu tìm được kết quả hợp lệ của lượt 101, AG thu kết quả đó. Nếu chứng minh được chưa gửi, AG có thể thực hiện lần gửi đầu tiên. Nếu vẫn chưa rõ, giữ nguyên trạng thái và dừng. Không mở nhãn gold hoặc chấm kết quả trước khi đủ 153 lượt.
+**Đã chốt B ngày 18/12.** Ưu tiên thu kết quả gốc. Nếu vẫn chỉ có ý định gửi như phần A và đạt mục 6.3, AG được gửi thay thế đúng một lần. Chấp nhận nguy cơ tính thêm tối đa 1 request cho 89 cặp, 12 batches. Giữ chi phí gốc UNKNOWN đến khi có chứng cứ. Nếu lượt mới lỗi hoặc chưa rõ kết quả, dừng. Chỉ chấm sau khi khóa đủ 153 lượt logic, mỗi lượt dùng đúng một kết quả.
 
 ## Review sẽ nhận thêm gì khi bật thử nghiệm?
 
@@ -61,7 +61,7 @@ R2.6 không tăng số án gold trong pool. Giữ cách hợp nhất hiện hàn
 
 Giữ nguyên các passage và chỉ thay cách diễn đạt nhu cầu gửi reranker có giúp thêm án đúng vào Top 10 không? PROPOSITION khác đầu vào cũ ở 85/86 search query. CONTEXT có thêm 45 đầu vào khác biệt. ATTRIBUTION trùng CONTEXT cả 86 lượt nên không thử riêng.
 
-Phạm vi B2 không đổi. Nếu xác nhận lượt 101 chưa gửi, dự kiến còn 24 request và 6 alias. Nếu thu được receipt của lượt 101 thì dự kiến còn 23 request và 6 alias. Không đặt trần USD, vẫn ghi đủ chi phí và không tự retry. Không chạy E1, partial, Survey, retrieval mới hoặc toàn pipeline.
+Phạm vi B2 không đổi. Nếu dùng B hoặc xác nhận lượt 101 chưa gửi, dự kiến còn 24 request và 6 alias. Nếu thu được receipt của lượt 101 thì dự kiến còn 23 request và 6 alias. Không đặt trần USD, vẫn ghi đủ chi phí và không tự retry. Không chạy E1, partial, Survey, retrieval mới hoặc toàn pipeline.
 
 ## Quyết định dựa trên kết quả nào?
 

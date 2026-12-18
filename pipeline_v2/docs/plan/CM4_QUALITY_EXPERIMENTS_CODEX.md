@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**18/12/2026 · B2 WAITING_RECONCILIATION** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Codex R2.7e](CM4_R27E_CONTINUATION_CODEX.md) · [AG đối soát và tiếp tục](CM4_R27E_RECONCILIATION_AG.md)
+**18/12/2026 · B2 đã duyệt B, chờ R2.7e.1** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Codex R2.7e.1](CM4_R27E1_REPLACEMENT_CODEX.md) · [AG B2](CM4_R27E1_B2_AG.md)
 
 ## 1. Mục tiêu và ranh giới công việc
 
@@ -9,14 +9,14 @@ Tăng số candidate case gold đi đến Review và tăng tỷ lệ chọn đú
 | Hướng | Giả thuyết | Giữ cố định | Mốc tiếp theo |
 |---|---|---|---|
 | Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Tạm đóng sau Q2.3d |
-| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | R2.7e đối soát và hoàn tất B2 có điều kiện |
+| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | R2.7e.1 đối soát và hoàn tất B2 có điều kiện |
 
-**Phạm vi B2 đã duyệt ngày 17/12/2026 tiếp tục có hiệu lực.** Codex chỉ làm công cụ và kiểm mock. AG có thể hoàn thành phần thiếu khi đạt mục 6.3, không cần chốt lại ngân sách hoặc biến thể. Không trần USD. Chưa rõ trạng thái gửi thì dừng. Không đổi phép đo gốc, không chạy lại từ đầu.
+**Phạm vi B2 đã duyệt ngày 17/12/2026 tiếp tục có hiệu lực.** Codex chỉ làm công cụ và kiểm mock. AG có thể hoàn thành phần thiếu khi đạt mục 6.3, không cần chốt lại ngân sách hoặc biến thể. Không trần USD. Chỉ ngoại lệ B tại mục 6.3 được xử lý khi thiếu bằng chứng gửi. Không đổi phép đo gốc, không chạy lại từ đầu.
 
 ## 2. Base và dữ liệu
 
 - Đọc tài liệu mới tại checkout main `E:/Git/coliee-case-retrieval`, cả khi nhánh thử chưa có tài liệu này. Kiểm tra `git rev-parse --show-toplevel`, `git worktree list`, HEAD, trạng thái, import path, AGENTS.md, CM4_CURRENT.md và CASE_TERMINOLOGY.md trước sửa.
-- B2 gốc khóa tại `015320c`. Codex triển khai công cụ mới trên `codex/retrieval-quality` từ `6a34239`, tách khỏi checkout gốc. Review dừng tại `0fc8c7a`. Không merge hoặc thay pins.
+- B2 gốc khóa tại `015320c`. Codex triển khai công cụ mới trên `codex/retrieval-quality` từ `c28e6b0`, tách khỏi checkout gốc. Review dừng tại `0fc8c7a`. Không merge hoặc thay pins.
 - Kế thừa M1, M2a, M2b.1 và M2c.1. M2b.2 chưa đủ provenance để cắt context. Giữ M2c.2 tắt mặc định vì chỉ giảm 67 input tokens trên 704 lượt khi bật thử. Hoãn M2c.3, batching và thay đổi model/chunk/reranker. Giữ guard, coverage, receipt, manifest, resume, source hash, offsets, snapshot và pin lịch sử.
 - Đọc các audit local dưới `pipeline_v2/reviews/` tại main. `cm4_quality_funnel_audit_20261216` có GOLD_JOURNEY, QUALITY_FUNNEL, RANKING_SENSITIVITY, ORACLE_UPPER_BOUND và QUALITY_COST_FRONTIER. `cm4_citation_intelligence_audit_20261216` có NEED_TARGET_MATRIX, TOOL_CAPABILITIES và CONTEXT_RECALL_CORRECTED. `cm4_review_decision_audit_20261216` có REVIEW_DECISIONS, UNRESOLVED_BREAKDOWN, PROMPT_FINDINGS và RECHECK_BENCHMARK. Các thư mục này có thể không được theo dõi trong Git. Đối chiếu request gốc khi kết luận lỗi. Thiếu dữ liệu thì báo phần chưa xác minh.
 - Trên Production hoàn chỉnh, 12 gold trong pool → 7 vào Review → 4 TP, 7 FP, 8 FN. Trên E1 ghép cặp, 6 gold → 5 trong pool → 4 vào Review → 2 TP, 1 FP, 4 FN. Không gán nguyên nhân cho Survey chỉ từ việc án xuất hiện trong pool của search query khác. Không gộp run dở, retry hoặc query case lặp thành mẫu độc lập.
@@ -104,7 +104,8 @@ Audit ghi 15/21 need liên quan header và 5/21 có phụ thuộc thân văn b�
 | [AG phần B](CM4_R27B_PART_B_AG.md) | Khớp 344/344 dòng. Thiếu tokenizer và transformers ở môi trường cũ. Giữ 13 mapping lịch sử UNKNOWN | Kế thừa artifact đã kiểm, không chạy lại phần A/B từ đầu |
 | [R2.7c.1](CM4_R27C1_COMPAT_CODEX.md) · `6a34239` | 43/43 test và 63/63 regression. Siết đủ nhóm, CONTEXT và lineage alias | Kiểm lại dữ liệu B2 cũ ngoại tuyến. Không mở journal cũ bằng runtime mới |
 | [R2.7d](CM4_R27D_B2_AG.md) · Đã chạy một phần | Tokenizer đúng revision, 25.416 cặp đã đo, max 1.170. Đủ 153 binding trước gửi | 100 SUCCESS, 23 alias, 1 INTENT và 29 pending. Không chạy lại hướng dẫn khởi tạo |
-| [R2.7e Codex](CM4_R27E_CONTINUATION_CODEX.md) và [AG](CM4_R27E_RECONCILIATION_AG.md) | Xây công cụ song song với audit chỉ đọc, sau đó xác minh trên bản sao | Chỉ tiếp tục khi đạt toàn bộ mục 6.3 |
+| [R2.7e](CM4_R27E_CONTINUATION_CODEX.md) · `c28e6b0` | 71/71 mock và 63/63 regression đạt. Hai đường phục hồi khớp oracle. Chưa kiểm Ed25519 thật. Phần A của AG chỉ xác định PRE_SEND_EVIDENCE |
+| [Codex R2.7e.1](CM4_R27E1_REPLACEMENT_CODEX.md) và [AG B2](CM4_R27E1_B2_AG.md) | Đã duyệt B cho riêng attempt 101. Chờ CLI mới và kiểm độc lập |
 | R4 | Phân tích trường hợp ngoài pool, cơ chế mở rộng có điều kiện | Không bịa điểm cho passage chưa chấm. Nếu cần retrieval/rerank mới, ghi yêu cầu thử nghiệm riêng cho AG |
 | R5 | Thử search query theo target sau khi Q3 có contract ổn định | Là thí nghiệm mới vì thay đổi upstream. Không gộp vào so sánh R1–R3 |
 
@@ -137,7 +138,7 @@ Status gồm READY, IDENTICAL, UNKNOWN và INVALID. READY chỉ xác nhận dự
 - Chỉ Production_complete, giữ nguyên hai run PROD_SELECTED10_EVFIX (23 search query) và PROD_CONTINUE_C74BFD (28 search query) theo inventory, không gộp ID. Gồm 016438.txt (6), 024310.txt (4), 028250.txt (13), 038947.txt (15), 053591.txt (13). Tổng 51 search query, 3.847 documents mỗi biến thể. Chạy BASELINE mới, PROPOSITION chính và CONTEXT bổ sung, cùng pool tối đa 50, passage, model 0.6B, GPU L4, batch 8, cap 8192, Top 10. Không chạy ATTRIBUTION, E1, partial, retrieval mới, Survey hay Review.
 - 153 lượt logic, 11.541 cặp trước khử trùng. Dự kiến 51 + 50 + 23 = 124 request vật lý, 9.437 cặp khi 29 lượt trùng đủ điều kiện dùng lại. Chỉ tái sử dụng receipt SUCCESS cùng phép đo, mapping và signature. Không máy móc dùng tổng dry-run làm số gửi. Không dùng score lịch sử thay BASELINE. Tính trước counters kỹ thuật theo signature thực, gồm padded tokens và batches. Không có trần USD hay yêu cầu duyệt giá, không triển khai hard deadline mới. Theo dõi chi phí và thời gian kể cả lỗi.
 - Giữ nguyên checkout, môi trường, bundle, pins, journal và mọi receipt B2 tại commit gốc. Chỉ dùng code mới trong thư mục continuation được liên kết một-một với phép đo gốc.
-- Không retry tự động, một request in-flight. Dừng khi lỗi đầu tiên, UNKNOWN, sai binding, receipt bất thường hoặc nguy cơ trùng. Giữ journal và đối soát bằng call ID. Không gửi lại, không fresh lại để vượt lỗi. Ghi riêng 13 mapping cũ chưa xác định, chỉ cần chứng minh mapping mới cho Production.
+- Không retry tự động, một request in-flight. Dừng khi lỗi đầu tiên, UNKNOWN mới, sai binding, receipt bất thường hoặc nguy cơ trùng. Giữ journal và đối soát bằng call ID. Ngoài ngoại lệ B tại mục 6.3, không gửi lại, không fresh lại để vượt lỗi. Ghi riêng 13 mapping cũ chưa xác định, chỉ cần chứng minh mapping mới cho Production.
 - So baseline mới với lịch sử 7/12, báo drift. Chỉ cân nhắc áp dụng nếu tăng gold duy nhất so với baseline mới, không mất gold theo từng query case, không sai binding. Khi baseline khớp, mục tiêu ít nhất 8/12. Báo riêng cả hai so sánh. Không suy F1 cuối hoặc tự bật runtime.
 
 ### 6.3. Điều kiện phục hồi B2
@@ -153,10 +154,17 @@ Dữ liệu chuẩn tại `pipeline_v2/reviews/cm4_r27d_b2_20261217/` ở main. 
 | Receipt hợp lệ, đúng request và ánh xạ | Kế thừa vào continuation, không gửi lại |
 | Có submission hoặc call ID đã xác minh | Chỉ collect theo call ID. Chưa có kết quả hợp lệ thì dừng |
 | Chứng minh dừng trước gửi | Giữ INTENT gốc, ghi quyết định riêng, thực hiện lần gửi đầu tiên trong continuation. Không tăng retry budget |
-| Có admission thiếu call ID, chứng cứ mâu thuẫn hoặc chưa đủ | BLOCKED_UNKNOWN, không gửi bất kỳ phần còn lại nào |
+| Chỉ INTENT đúng dấu vết phần A, thiếu proof chưa gửi, đủ kiểm tra B bên dưới | Cho phép AG dùng duy nhất một lượt thay thế qua R2.7e.1 |
+| Có admission thiếu call ID, nghi còn in-flight, mâu thuẫn hoặc thiếu kiểm tra khác | BLOCKED_UNKNOWN, dừng toàn bộ |
 
-4. Chỉ AG dùng công cụ mới đã qua test trên bản sao cách ly. Phải có liên kết tới snapshot cha, khóa chống chạy hai lần, journal con bền vững và dry-run độc lập khớp. Nếu xác nhận chưa gửi, dự kiến còn 24 request, 6 alias, 1.827 cặp, 242 batches và 1.005.272 padded tokens. Nếu 101 có receipt hợp lệ, còn 23 request, 6 alias, 1.738 cặp, 230 batches và 965.537 padded tokens. Tính lại từ từng arm và signature. Không dùng con số dự kiến thay proof.
+4. Chỉ AG dùng công cụ mới đã qua test trên bản sao cách ly. Phải có liên kết tới snapshot cha, khóa chống chạy hai lần, journal con bền vững và dry-run độc lập khớp. Nếu dùng B hoặc xác nhận chưa gửi, dự kiến còn 24 request, 6 alias, 1.827 cặp, 242 batches và 1.005.272 padded tokens. Nếu 101 có receipt hợp lệ, còn 23 request, 6 alias, 1.738 cặp, 230 batches và 965.537 padded tokens. Tính lại từ từng arm và signature. Không dùng con số dự kiến thay proof.
 5. Giữ riêng số intent, số lần thực sự gửi, reservation, receipt và unknown. Không cấp lại 124 lượt cho thư mục con. Đóng băng kết quả hợp nhất đủ 153 lượt, 124 receipt vật lý và 29 alias đã xác minh trước khi evaluate và đọc gold. Mọi sai lệch phải được giải thích trước khi kết luận.
+#### Quyết định B ngày 18/12/2026
+
+Người dùng chấp nhận nguy cơ tính trùng đúng một request. R2.7e.1 phải xác minh [định danh và SHA-256 đã duyệt](CM4_R27E1_REPLACEMENT_CODEX.md), đối soát lại trạng thái và loại trừ dấu hiệu gửi mới trước khi cấp quyền. Thiếu chứng minh chưa gửi không đồng nghĩa với FAILED_SAFE. Giữ nguyên INTENT cha, hạch toán riêng UNKNOWN của 101 cùng reservation 25.219 raw và 39.735 padded. Không yêu cầu issuer xác nhận điều chưa biết. Giữ nguyên kiểm proof cho đường R2.7e.
+
+Tiêu quyền bền vững trước network. Gửi thay thế trước, chờ receipt hợp lệ rồi mới đi tiếp. Sau khi gửi thay thế, dùng kết quả thay thế cho lượt logic này. Nếu kết quả gốc về muộn, lưu cả hai và đối soát chi phí, không chọn theo score. Khi có bất thường thì dừng. Tổng tối đa kể cả 101 có thể đã gửi là 125 request, 9.526 cặp, 1.252 batches, 3.615.247 raw và 4.936.270 padded tokens. Đây là giới hạn rủi ro, không phải usage đo được.
+
 
 
 ## 7. Đối chứng, cách tính và quyết định

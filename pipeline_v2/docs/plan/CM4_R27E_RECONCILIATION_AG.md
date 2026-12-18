@@ -1,5 +1,7 @@
 # Prompt AG · R2.7e đối soát B2, sau đó chỉ hoàn thành phần thiếu đã xác minh
 
+> Lịch sử phần A. Từ 18/12/2026 dùng [hướng dẫn R2.7e.1](CM4_R27E1_B2_AG.md) cho mọi bước tiếp theo của B2.
+
 Đọc AGENTS.md, CM4_CURRENT.md, CM4_AG_RUNBOOK.md, CM4_AG_MONITORING.md và [kế hoạch mục 6.2–6.3](CM4_QUALITY_EXPERIMENTS_CODEX.md) tại E:/Git/coliee-case-retrieval. Bắt đầu A ngay. B chỉ sau khi có công cụ Codex R2.7e đã nghiệm thu. Giữ phê duyệt B2, không trần USD, một request in-flight, không retry tự động. Tuyệt đối không chạy lại R2.7d từ đầu. Không đọc gold, chấm điểm hay xem trước thứ hạng để quyết định cách phục hồi.
 
 ## A. Chỉ đọc, không gọi scorer
