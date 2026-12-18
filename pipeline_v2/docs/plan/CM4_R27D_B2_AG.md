@@ -1,5 +1,7 @@
 # Prompt AG · R2.7d chuẩn bị và tự chạy B2 trên GPU
 
+> **18/12/2026 · Đã chạy và bị gián đoạn.** Đây là hướng dẫn khởi tạo lịch sử. Không chạy lại execute, collect hoặc resume trên measurement gốc. Dùng [R2.7e](CM4_R27E_RECONCILIATION_AG.md) để đối soát và tiếp tục có điều kiện.
+
 **Quyền vận hành mới ngày 17/12/2026.** Người dùng đã chốt cả ba quyết định. AG được tải tokenizer đúng revision và cài dependency trong môi trường Python cách ly, chạy thật BASELINE + PROPOSITION + CONTEXT trên đúng 5 query case Production, tự chuyển sang GPU ngay khi đạt kiểm tra kỹ thuật. Không hỏi lại, không dừng ở readiness khi đủ điều kiện. Không đặt trần USD, vẫn ghi usage và chi phí. Quyền này thay điểm dừng offline và các đề xuất trần tiền trước đây chỉ cho đợt B2. Codex không vận hành thay AG.
 
 ## 1. Phạm vi và đầu vào cố định

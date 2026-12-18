@@ -1,18 +1,23 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
-**Đề xuất ngày 17/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [AG R2.7d chạy B2](CM4_R27D_B2_AG.md) · [Codex R2.7c.1](CM4_R27C1_COMPAT_CODEX.md) · [Codex Q2.3d](CM4_Q23D_TELEMETRY_CODEX.md)
+**18/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Codex R2.7e](CM4_R27E_CONTINUATION_CODEX.md) · [AG đối soát và tiếp tục](CM4_R27E_RECONCILIATION_AG.md)
 
-## Ba việc có thể bắt đầu song song
+## Ưu tiên khôi phục B2
+
+B2 bị ngắt sau khi lưu 100 kết quả GPU và 23 lượt dùng lại kết quả. Bốn query case đã đủ. `028250.txt` mới có 9/39 lượt. Lượt gửi dự kiến thứ 101 đã ghi ý định nhưng chưa tìm thấy mã cuộc gọi. Gửi lại ngay có nguy cơ tính phí hai lần và làm sai đối chứng.
+
+## Hai việc bắt đầu song song
 
 | Người thực hiện | Tiếp tục từ | Bàn giao |
 |---|---|---|
-| AG | Phần B và `015320c` | Tải tokenizer, cài môi trường riêng, kiểm đầu vào rồi tự chạy B2 khi đạt điều kiện kỹ thuật |
-| Codex Retrieval Quality | `015320c` | Kiểm import, ánh xạ và chống gửi trùng bằng mock. Chỉ sửa lỗi tái hiện được |
-| Codex Review Quality | `a667941` | Q2.3d chỉ xử lý phần telemetry thay đổi, so với tính lại toàn bộ. Không chặn B2 |
+| Codex Retrieval Quality | `6a34239` | Xây và kiểm công cụ đối soát, tiếp tục từ kết quả cũ bằng fixture, không chạm phép đo thật |
+| AG | B2 gốc `015320c` | Kiểm chỉ đọc dấu vết local và backend. Khi có công cụ đã nghiệm thu, chỉ tiếp tục phần thiếu nếu chứng minh được an toàn |
+
+Nếu tìm được kết quả hợp lệ của lượt 101, AG thu kết quả đó. Nếu chứng minh được chưa gửi, AG có thể thực hiện lần gửi đầu tiên. Nếu vẫn chưa rõ, giữ nguyên trạng thái và dừng. Không mở nhãn gold hoặc chấm kết quả trước khi đủ 153 lượt.
 
 ## Review sẽ nhận thêm gì khi bật thử nghiệm?
 
-Q2.3c đã nối CLI, Engine và checkpoint. Compact Profile vẫn OFF mặc định. Mỗi checkpoint hiện đọc lại toàn bộ lịch sử để tổng hợp telemetry. Q2.3d sẽ giảm số lần đọc lặp và kiểm kết quả sau khi tiếp tục run. B2 chỉ chạy reranker nên không dùng tính năng này.
+Q2.3d tại `0fc8c7a` đã qua 64/64 test. Trên fixture 5.000 sự kiện, tổng thời gian thu thập và lưu 10 checkpoint giảm từ 60,97 xuống 11,07 giây. Peak RAM tăng từ 129,7 lên 170,2 MiB. Quét metadata và lưu snapshot vẫn tăng theo lịch sử. Tạm đóng nhánh Review, giữ Compact Profile OFF mặc định.
 
 CORE chỉ xét số hiệu trung lập có căn cứ trực tiếp và ngày quyết định, ghi rõ ngày suy luận. CORE_WITH_JUDGES bổ sung thẩm phán có bằng chứng trực tiếp. Nếu thiếu chỗ hoặc làm thay đổi evidence hay menu, bỏ gợi ý. Không đổi cấu hình của run đang có.
 
@@ -56,10 +61,10 @@ R2.6 không tăng số án gold trong pool. Giữ cách hợp nhất hiện hàn
 
 Giữ nguyên các passage và chỉ thay cách diễn đạt nhu cầu gửi reranker có giúp thêm án đúng vào Top 10 không? PROPOSITION khác đầu vào cũ ở 85/86 search query. CONTEXT có thêm 45 đầu vào khác biệt. ATTRIBUTION trùng CONTEXT cả 86 lượt nên không thử riêng.
 
-**Đã chốt B2.** AG chạy mới cả ba biến thể trên 51 search query thuộc 5 query case Production khi kiểm tra kỹ thuật đạt. Dự kiến 124 request vật lý cho 153 lượt so sánh, tái sử dụng các kết quả trùng đã xác minh. Không đặt trần USD. Ghi chi phí, dừng ngay khi lỗi, không rõ kết quả hoặc có nguy cơ gửi trùng. Không tự retry. Không chạy E1, partial, Survey, retrieval mới hay toàn pipeline.
+Phạm vi B2 không đổi. Nếu xác nhận lượt 101 chưa gửi, dự kiến còn 24 request và 6 alias. Nếu thu được receipt của lượt 101 thì dự kiến còn 23 request và 6 alias. Không đặt trần USD, vẫn ghi đủ chi phí và không tự retry. Không chạy E1, partial, Survey, retrieval mới hoặc toàn pipeline.
 
 ## Quyết định dựa trên kết quả nào?
 
 Ưu tiên thêm án đúng và giảm án sai. Đo TP, FP, FN, precision, recall và F1 cùng số cặp, requests, token, chi phí và thời gian. Nếu chất lượng tương đương, ưu tiên phương án ít tốn tài nguyên hơn. Nếu chất lượng tăng kèm chi phí tăng, báo phí cho mỗi án đúng tăng thêm và các lỗi mới để quyết định.
 
-Chưa đặt mục tiêu tiết kiệm theo phần trăm. Chưa có kết quả inference cho thiết kế mới. Giữ E1, tắt codec M2c.2 mặc định, hoãn M2c.3 và việc cắt context M2b.2.
+Chưa đặt mục tiêu tiết kiệm theo phần trăm. Chưa có kết luận chất lượng B2. Giữ E1, tắt codec M2c.2 mặc định, hoãn M2c.3 và việc cắt context M2b.2.
