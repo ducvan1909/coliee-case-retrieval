@@ -1,5 +1,7 @@
 # Prompt AG · R2.7e.1 · Hoàn tất B2 theo phương án B
 
+**Sau blocker 8e2eef4** dùng checkout bản sửa kế tiếp. Giữ gói lỗi và phần A nguyên vẹn. Kiểm lại chưa có claim, child hoặc in-flight. Tạo gói đối soát mới theo schema đã sửa, dùng decision_commit và request_id mới. Không tái sử dụng timestamp hay config lỗi. Chạy lại audit và dry-run nguyên bản trước init. Không patch trong bộ nhớ để chạy thật. Nếu còn sai lệch thì dừng và bàn giao.
+
 Đọc AGENTS.md, CM4_CURRENT.md, [kế hoạch mục 6.2–7](CM4_QUALITY_EXPERIMENTS_CODEX.md), [định danh và SHA-256](CM4_R27E1_REPLACEMENT_CODEX.md), [runbook](../CM4_AG_RUNBOOK.md) và [monitoring](../CM4_AG_MONITORING.md) trên main. Quyết định B ngày 18/12/2026 cho phép AG hoàn tất phần thiếu sau các kiểm tra dưới đây. Không cần xin lại trần USD hoặc quyền gửi thay thế trong phạm vi này.
 
 ## Có thể làm ngay, chỉ đọc

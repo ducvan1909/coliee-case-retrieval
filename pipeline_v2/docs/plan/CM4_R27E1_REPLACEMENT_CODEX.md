@@ -10,7 +10,10 @@ Main giao implementer sửa trong pipeline_v2/experiments/cm4_controlled_rerank/
 - search query aeb75026889a1d6d75c788b09a098269aa71995e70d6378765725768057b3cf2
 - logical ID c4052ebb8d6c6f6ac866233721f2afe398d1ba30287345e5df9d89fdb829467c
 - attempt 4266aac9d0fc42a1aabe0a30dd512143
-- request ID gốc dự kiến e16998d684c17a7a69f426f90b2fc57bf09b63f47ea8d8d0251487a1cb435b17
+- request ID gốc dự kiến 0486319e32f70c94f05f87754a383b752b8d8c52321f51dfa0be7d01af255d49
+
+Đính chính 18/12 sau audit tại 8e2eef4. ID trong REPORT_A.md sai. Tính lại bằng reconciliation_proof.request_id trên đúng arm theo contracts.logical_id của bundle đã ghim, khớp ATTEMPT_101_TIMELINE.json và RECEIPT_AUDIT.csv. Commit đính chính này thay mốc decision_commit 6e27bef trong code và schema mới. Giữ nguyên mọi ràng buộc khác và quyền B đã duyệt.
+
 - SHA-256 SNAPSHOT_MANIFEST.json 281ef0c42e32aefea9a063548697f4a9d9c16e15f0fa6a50737385b8ad080615
 - SHA-256 CHECKPOINT_A.json cf003c0ac739f20ff46a58e830c66415d7af9bc579075c597e231306b9df7553
 - SHA-256 snapshot/b2_bundle.json 72ef6d3cf55eabb6d25f9ee88fd9360d6c34f08e902744ce7a2939830ed58ec6
