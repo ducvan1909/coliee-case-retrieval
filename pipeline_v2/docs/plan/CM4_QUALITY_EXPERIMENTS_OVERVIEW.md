@@ -1,6 +1,6 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
-**18/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Codex R3.1](CM4_R31_SHORTLIST_CODEX.md) · [AG audit Review](CM4_R31_REVIEW_AG.md)
+**19/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Retrieval](CM4_R31_FOLLOWUP_RETRIEVAL.md) · [Review](CM4_Q31_REVIEW_OFFLINE.md) · [AG](CM4_R31_FOLLOWUP_AG.md)
 
 ## B2 đã hoàn tất
 
@@ -8,14 +8,18 @@ Trong 5 query case, BASELINE và PROPOSITION đưa 7/12 án gold vào Top 10. CO
 
 Có 4 án gold vẫn trong Top 10 nhưng tụt hạng. Cả 51 search query đều thay đổi ít nhất một passage. Chưa xác định Review có chọn đúng án mới, giữ được các án cũ hoặc tốn ít tài nguyên hơn hay không.
 
-## R3.1 đã duyệt · Hai việc làm song song
+## R3.1 đã đối chiếu · Còn thiếu đầu vào Review
 
-Giữ BASELINE làm đối chứng, đưa CONTEXT sang thử nghiệm và dừng phát triển PROPOSITION riêng. Tận dụng kết quả đã khóa của B2.
+Cả 102 shortlist khớp. Trong 237 cặp chung chỉ một cặp giữ nguyên refs, thứ tự và điểm. Chưa thể lấy kết luận Review cũ để chấm CONTEXT.
 
-- Codex kiểm tra candidate case nào được thêm, bị mất hoặc có đoạn trích thay đổi. Xác định có thể dựng lại đầu vào Review đến bước nào.
-- AG kiểm tra lại Review lịch sử để tìm nguyên nhân bỏ sót, chọn nhầm và đọc lặp. Đo chi phí theo request, kể cả lỗi và retry.
+Ba trong bốn án từng được chọn đúng chỉ được nhận ra ở lần đánh giá sau, khi nhu cầu đã đổi. Giữ từng lần đánh giá theo need. Kiểm khả năng dùng lại đoạn đã đọc và chi phí từng thao tác riêng.
 
-Sau khi đối chiếu hai báo cáo, quyết định có chạy Review trên cùng năm query case với Case Profile OFF hay cần sửa phần tái dựng trước. Chưa chạy inference. Kết quả cần đo sau này là số án chọn đúng và chọn nhầm, F1, thời gian và tài nguyên.
+## Hai hướng đề xuất làm song song, chỉ offline
+
+- Retrieval sửa lỗi đọc JSON có BOM, sau đó kiểm khả năng dựng observation và quyền mở passage từ nguồn gốc.
+- Review kiểm xác minh định danh, trích dẫn lồng và đọc đúng đoạn được viện dẫn. Kiểm riêng 72 lượt có thể tối ưu trước khi đề xuất bỏ lượt nào.
+
+Giữ BASELINE, CONTEXT và cách chấm theo ID chính thức. Dừng PROPOSITION riêng. Nếu đủ đầu vào, ưu tiên đo tác động CONTEXT với Review hiện hành trước khi kết hợp các sửa đổi. Chưa có quyết định chạy inference.
 
 ## Review sẽ nhận thêm gì khi bật thử nghiệm?
 

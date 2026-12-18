@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**18/12/2026 · R3.1 offline đã duyệt** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Codex R3.1](CM4_R31_SHORTLIST_CODEX.md) · [AG audit Review](CM4_R31_REVIEW_AG.md)
+**19/12/2026 · R3.1 đã đối chiếu, R3.2 chưa sẵn sàng** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Retrieval](CM4_R31_FOLLOWUP_RETRIEVAL.md) · [Review](CM4_Q31_REVIEW_OFFLINE.md) · [AG](CM4_R31_FOLLOWUP_AG.md)
 
 ## 1. Mục tiêu và ranh giới công việc
 
@@ -9,7 +9,7 @@ Tăng số candidate case gold đi đến Review và tăng tỷ lệ chọn đú
 | Hướng | Giả thuyết | Giữ cố định | Mốc tiếp theo |
 |---|---|---|---|
 | Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Tạm đóng sau Q2.3d |
-| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | R3.1 kiểm offline trước Review đối chứng |
+| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | Đề xuất R3.1.1 và R3.1.2 theo mục 6.6 |
 
 **B2 đóng tại 1078845.** Quyền B đã dùng. Mục 6.2–6.3 là lịch sử, không dùng lại để chạy. Chưa cấp quyền inference mới.
 
@@ -196,6 +196,24 @@ Chọn CONTEXT để kiểm tiếp với BASELINE. Dừng phát triển PROPOSIT
 
 **R3.2 chưa được cấp quyền.** Khi đủ bằng chứng, thiết kế hai lượt Review độc lập có cùng phiên bản, Case Profile OFF, cùng Survey và thứ tự search query cố định. Chỉ đổi đầu vào reranker qua kết quả đã khóa. Tách replay cố định khỏi chạy toàn pipeline vì Review có thể tác động search query tiếp theo. Đo theo mục 7, so từng TP, FP, FN và phí. Chỉ xét Q3 và thử kết hợp sau khi tách được tác động. Mẫu này đã dùng để chọn CONTEXT, cần xác nhận trên tập độc lập trước khi khái quát.
 
+### 6.6. Kết quả Phần B và kế hoạch đề xuất ngày 19/12
+
+Nguồn local tại pipeline_v2/reviews/cm4_r31_reconciliation_20261219/ gồm REPORT_FINAL.md, RECONCILIATION.csv và 19 checksum đã kiểm. CLI b52f366 tái dựng 153 lượt, 124 receipt và 29 alias khi bỏ đầu vào evaluation tùy chọn. So độc lập khớp 102/102 shortlist, BASELINE khớp 510/510 hit lịch sử. Bản chẩn đoán bỏ BOM cho hai CSV giống từng byte. Lệnh đầy đủ trên file gốc vẫn INVALID. Sáu mapping lịch sử UNKNOWN do trùng văn bản và điểm giữ nguyên nhãn lịch sử.
+
+- 693 dòng delta gồm 236 mất, 220 thêm và 237 chung. RECONCILIATION.csv thêm 4 dòng ngoài Top 10 cả hai phía. Không dùng 697 làm mẫu số delta. Cả 693 dòng thiếu metadata evidence đầy đủ. Không lấy hit_ref làm quyền đọc.
+- CONTEXT còn đủ 4 TP và 7 FP lịch sử trong shortlist. 053591.txt → 038147.txt mất search query từng dẫn tới TP. 036378.txt mới có cơ hội vào Review. F1 mới UNKNOWN.
+- 125/125 episode lặp đổi need, 89 đổi span và 3/4 TP chỉ xuất hiện ở lượt sau. Không cache verdict theo cặp query case và candidate case. 52 lượt sau một kết luận dương và 20 lượt không thêm byte là nhóm cần kiểm, tổng phí quan sát 0,023922 USD. Chưa gọi đây là mức tiết kiệm.
+- Giữ gold theo ID chính thức. Ba FP nghi trùng bản thể 050745.txt, 003821.txt, 004608.txt vẫn là FP khi chấm chính. Báo riêng phân tích độ nhạy sau kiểm độc lập, không đổi nhãn, gộp ID hoặc dùng kết quả phụ để chọn policy.
+
+| Mốc đề xuất | Phụ thuộc | Điều kiện bàn giao |
+|---|---|---|
+| [R3.1.1](CM4_R31_FOLLOWUP_RETRIEVAL.md) | b52f366 | Chỉ sửa reader evaluation, AG kiểm file nguyên byte |
+| R3.1.2 | Sau commit R3.1.1 | Kiểm nguồn để dựng phiên Review, báo rõ lớp nào còn thiếu |
+| [Q3.1 offline](CM4_Q31_REVIEW_OFFLINE.md) | 0fc8c7a, độc lập Retrieval | Prototype kiểm evidence và kiểm tác động 72 lượt, không chỉnh runtime |
+| [AG](CM4_R31_FOLLOWUP_AG.md) | Audit độc lập bắt đầu trước, xác minh CLI sau bàn giao | Đối chiếu đúng nguồn, lỗi và chi phí. Không tự mở R3.2 |
+
+**Thứ tự đo đề xuất.** Giữ năm query case để so trong mẫu. Nếu tái dựng được cùng đầu vào trước phân kỳ, chạy mới cả BASELINE và CONTEXT với cùng Review gốc và Case Profile OFF sau khi được giao. So riêng Review cải tiến trên BASELINE trước khi kết hợp. Không thay hai biến cùng lúc hoặc tăng Top 10. Nếu không tái dựng được, trình phương án đo cô lập cùng giới hạn trước khi xin chạy. Không dùng lịch sử thay đối chứng mới. Không đặt trần USD. Chưa cấp quyền vận hành.
+
 ## 7. Đối chứng, cách tính và quyết định
 
 Dùng tên cấu hình sau để tránh nhầm với E1-Compact Survey. Cả bốn cấu hình giữ cùng Survey, model, corpus, chunk, reranker và giới hạn vận hành trừ biến đang thử.
@@ -217,4 +235,4 @@ Dùng tên cấu hình sau để tránh nhầm với E1-Compact Survey. Cả b�
 
 Mỗi mốc ghi rõ base, file thay đổi, script/lệnh chạy thực tế, kết quả, evidence theo request, lỗi còn lại và bước được phép tiếp theo. Phân loại MEASURED, REPLAYED, SIMULATED, MANUALLY_VERIFIED, INFERRED, UNKNOWN. Không gửi credential, corpus hoặc ledger lớn vào Git.
 
-Codex chỉ triển khai nền và kiểm local bằng fixture/mock. AG chịu trách nhiệm [vận hành](../CM4_AG_RUNBOOK.md) và [giám sát](../CM4_AG_MONITORING.md) khi được giao chạy thật. Hiện chỉ giao audit offline theo mục 6.5. Xem thêm [kế hoạch hiệu năng cũ](CM4_REVIEW_EFFICIENCY_CODEX.md) và [Citation Review](CM4_CITATION_REVIEW_CODEX.md) để tra cứu. Không tự nhập các thay đổi từ hai kế hoạch cũ.
+Codex chỉ triển khai nền và kiểm local bằng fixture/mock. AG chịu trách nhiệm [vận hành](../CM4_AG_RUNBOOK.md) và [giám sát](../CM4_AG_MONITORING.md) khi được giao chạy thật. Mục 6.5 đã đối chiếu. Mục 6.6 là đề xuất. Xem thêm [kế hoạch hiệu năng cũ](CM4_REVIEW_EFFICIENCY_CODEX.md) và [Citation Review](CM4_CITATION_REVIEW_CODEX.md) để tra cứu. Không tự nhập các thay đổi từ hai kế hoạch cũ.
