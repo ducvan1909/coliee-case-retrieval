@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Optional bound source metadata, never selection labels",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "rows"
+  ],
+  "properties": {
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "logical_id",
+          "hit_ref",
+          "candidate_case_id",
+          "source_hash",
+          "span_bytes"
+        ],
+        "properties": {
+          "logical_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "hit_ref": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "candidate_case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "span_bytes": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "attribution": {},
+          "origins": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "open_ref": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  },
+  "$comment": "Runtime checks identity/source/span equality, duplicate logical/ref, source refs in origins/open_ref, and recursively rejects gold/verdict/audit/label keys. Provided attribution is structurally bound, not semantically verified."
+}

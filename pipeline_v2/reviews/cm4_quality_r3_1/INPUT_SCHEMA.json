@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R3.1 explicit immutable JSON input manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "profile",
+    "source_root",
+    "files",
+    "bundle",
+    "results_lock",
+    "parent_digest",
+    "selections"
+  ],
+  "properties": {
+    "schema": {
+      "const": "cm4-r31-v1"
+    },
+    "profile": {
+      "enum": [
+        "b2",
+        "synthetic"
+      ]
+    },
+    "source_root": {
+      "type": "string",
+      "minLength": 1
+    },
+    "files": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "bundle": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Relative to source_root, no absolute/traversal/link escape; files keys use forward slashes."
+    },
+    "results_lock": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Relative to source_root, no absolute/traversal/link escape; files keys use forward slashes."
+    },
+    "parent_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "selections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "logical_id",
+          "receipt",
+          "origin",
+          "attempt_id"
+        ],
+        "properties": {
+          "logical_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "receipt": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Relative to source_root, no absolute/traversal/link escape; files keys use forward slashes."
+          },
+          "origin": {
+            "enum": [
+              "parent",
+              "child",
+              "recovered_parent"
+            ]
+          },
+          "attempt_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "alias_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "replacement_intent": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Relative to source_root, no absolute/traversal/link escape; files keys use forward slashes."
+          }
+        }
+      }
+    },
+    "evaluation": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Relative to source_root, no absolute/traversal/link escape; files keys use forward slashes."
+    },
+    "passage_metadata": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Relative to source_root, no absolute/traversal/link escape; files keys use forward slashes."
+    },
+    "expected_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scopes",
+        "receipts",
+        "aliases"
+      ],
+      "properties": {
+        "scopes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "receipts": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "aliases": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "synthetic"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "expected_counts"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "b2"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "selections": {
+            "minItems": 153,
+            "maxItems": 153
+          }
+        }
+      }
+    }
+  ],
+  "$comment": "Runtime also enforces bundle mode/profile, source inventory, caps/scorer/lineage, canonical result/evaluation bindings, alias and replacement winner conditions. Synthetic is only mock; b2 is only real-shaped locked artifacts, no execution."
+}
