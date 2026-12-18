@@ -13,6 +13,10 @@ Bắt đầu ngay từ main. Đọc AGENTS.md, CM4_CURRENT.md, [kế hoạch m�
 
 ## Phần B · Sau khi nhận commit R3.1
 
+Đã có CLI tại codex/retrieval-quality `b52f366faf98f9da71712e12339766d13f087d60`, xem pipeline_v2/reviews/cm4_quality_r3_1/AG_HANDOFF.md trên nhánh đó. Giữ nguyên cm4_r31_review_audit_20261218/ và 8 checksum. Xuất phần B sang thư mục mới. Không thực hiện lại phần A.
+
+Đối chiếu riêng 45 EXACT và 6 UNKNOWN của mapping lịch sử với 51 VERIFIED_PRE_SEND của B2. Từ KEY_MAPPING.csv, kiểm lại 236 cặp rời, 220 cặp vào và 237 cặp chung theo search query. Tách refs, thứ tự và evidence đổi trong nhóm chung. Đối chiếu 348 → 291 cặp duy nhất theo query case. Lần riêng hai HTTP 502 tới verdict thành công, giữ usage thiếu là UNKNOWN. Kiểm TP lịch sử có phụ thuộc lượt đọc lặp hoặc quyết định sau không. Không tính chi phí các lượt nghi dư thành khoản tiết kiệm đã xác nhận.
+
 Đọc AG_HANDOFF.md của Codex. Dùng checkout cách ly, CLI offline và output mới. Không ghi đè phần A. Đối chiếu HITS và PAIR_DELTA từng khóa theo cả hai chiều. Giải trình lệch giữa lịch sử, BASELINE B2 và CONTEXT. Báo riêng lớp được tái dựng, lớp chỉ quan sát từ log và lớp UNKNOWN. Nếu binding sai, dừng nhánh phụ thuộc, gửi bằng chứng và lệnh tái hiện.
 
 Xuất RECONCILIATION.csv và REPORT_FINAL.md. Kết luận có đủ điều kiện đề xuất Review đối chứng cố định hay chỉ phân tích shortlist, kèm phần còn thiếu, mức tin cậy, rủi ro chất lượng và chi phí. Không tự chạy R3.2. Kết thúc nêu rõ quyết định còn cần người dùng chốt.
