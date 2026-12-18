@@ -1,0 +1,110 @@
+{
+  "classification": "SIMULATED_MOCK_ONLY",
+  "examples": {
+    "insufficient_evidence": {
+      "status": "BLOCKED_UNKNOWN",
+      "new_calls": 0
+    },
+    "proven_before_spawn": {
+      "status": "READY",
+      "remaining_reservations": {
+        "requests": 24,
+        "pairs": 1827,
+        "batches": 242,
+        "tokens": 1005272,
+        "attempts": 24,
+        "retries": 0
+      },
+      "remaining_logical": 30,
+      "remaining_aliases": 6,
+      "parent_completed": {
+        "requests": 100,
+        "pairs": 7610,
+        "batches": 998,
+        "tokens": 3891263,
+        "attempts": 100,
+        "retries": 0
+      },
+      "parent_intents": 101,
+      "resolved_parent_intent": "4266aac9d0fc42a1aabe0a30dd512143",
+      "parent_intent_disposition": "PROVEN_NOT_SENT",
+      "total_historical_intents": 125
+    },
+    "complete_backend_negative": {
+      "status": "READY",
+      "remaining_reservations": {
+        "requests": 24,
+        "pairs": 1827,
+        "batches": 242,
+        "tokens": 1005272,
+        "attempts": 24,
+        "retries": 0
+      },
+      "remaining_logical": 30,
+      "remaining_aliases": 6,
+      "parent_completed": {
+        "requests": 100,
+        "pairs": 7610,
+        "batches": 998,
+        "tokens": 3891263,
+        "attempts": 100,
+        "retries": 0
+      },
+      "parent_intents": 101,
+      "resolved_parent_intent": "4266aac9d0fc42a1aabe0a30dd512143",
+      "parent_intent_disposition": "PROVEN_NOT_SENT",
+      "total_historical_intents": 125
+    },
+    "verified_call_before_collect": {
+      "status": "COLLECT_ONLY",
+      "new_calls": 0,
+      "call_id": "mock-call-4266aac9d0fc42a1aabe0a30dd512143"
+    },
+    "receipt_recovered": {
+      "status": "READY",
+      "remaining_reservations": {
+        "requests": 23,
+        "pairs": 1738,
+        "batches": 230,
+        "tokens": 965537,
+        "attempts": 23,
+        "retries": 0
+      },
+      "remaining_logical": 29,
+      "remaining_aliases": 6,
+      "parent_completed": {
+        "requests": 100,
+        "pairs": 7610,
+        "batches": 998,
+        "tokens": 3891263,
+        "attempts": 100,
+        "retries": 0
+      },
+      "parent_intents": 101,
+      "resolved_parent_intent": "4266aac9d0fc42a1aabe0a30dd512143",
+      "parent_intent_disposition": "RECEIPT_RECOVERED",
+      "total_historical_intents": 124
+    },
+    "uninterrupted_oracle": {
+      "logical_arms": 153,
+      "physical_receipts": 124,
+      "aliases": 29,
+      "score_vectors_binding": "df5a9dec94c84f4572fe597fe86853f468c12bb5db158375d3283e3a93e39ad2"
+    }
+  },
+  "additional_phases": {
+    "after_admission_actual_exit92": {
+      "status": "PRE_SEND_PROVEN_WITH_INDEPENDENT_MOCK_WITNESS",
+      "without_proof": "BLOCKED_UNKNOWN",
+      "remaining_requests": 24,
+      "new_submissions": 0
+    },
+    "after_submission_actual_exit95": {
+      "without_proof": "BLOCKED_UNKNOWN",
+      "before_spawn_claim": "REJECTED",
+      "negative_export_contains_request": "REJECTED",
+      "verified_call": "COLLECT_ONLY",
+      "new_submissions": 0
+    }
+  }
+}

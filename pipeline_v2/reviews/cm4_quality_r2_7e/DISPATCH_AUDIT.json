@@ -1,0 +1,152 @@
+{
+  "commit": "015320c97da5db8afffd6f503ea78fed656d6b94",
+  "source": "GIT_OBJECTS_ONLY_NO_OPERATIONAL_MEASUREMENT",
+  "files": {
+    "pipeline_v2/experiments/cm4_controlled_rerank/__init__.py": {
+      "git_blob_sha256": "a4009717bda3cfed4b96dd1c9bce7e7911e459dcc7cf06778eda15ccf9379a54",
+      "crlf_variant_sha256": "b5b6fc81de45b49edd79f50aa89b77bbca19f83c676da84fc0ca057a8996ccdb",
+      "milestones": {}
+    },
+    "pipeline_v2/experiments/cm4_controlled_rerank/__main__.py": {
+      "git_blob_sha256": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+      "crlf_variant_sha256": "8134dc71036ab6fef7cb605ec59b400b2864890fc00526f9763c447e2937e295",
+      "milestones": {}
+    },
+    "pipeline_v2/experiments/cm4_controlled_rerank/cli.py": {
+      "git_blob_sha256": "5dfce0902f318f146d2b1f7afc1b639fc664ec055a6c202afb99fc7110871d79",
+      "crlf_variant_sha256": "c05576746b2aecc0692b2c2c62461b74c800c1ca673340dde352dbba7033f54c",
+      "milestones": {}
+    },
+    "pipeline_v2/experiments/cm4_controlled_rerank/contracts.py": {
+      "git_blob_sha256": "9443266eecd71fb91d4479091a44ab8affd291e11cf191abf96088b7cdbd0e35",
+      "crlf_variant_sha256": "c5ba71258a68a705b54b90c3077e2bf2b205b7d3d51199f3595813636ab70e57",
+      "milestones": {}
+    },
+    "pipeline_v2/experiments/cm4_controlled_rerank/engine.py": {
+      "git_blob_sha256": "3825b75c5dc54c808a3adc80847a59b5f649f1792beccb430238027bcd5b9eff",
+      "crlf_variant_sha256": "e24d4cf6173b7aef3ab1a43d8a880a444cacd7af9c3e30c0b1851eb6eb839c64",
+      "milestones": {
+        "PRAGMA synchronous=FULL": [
+          112
+        ],
+        "durable(directory / 'intent.json'": [
+          304
+        ],
+        "INSERT INTO attempts VALUES": [
+          305
+        ],
+        "result = client.submit": [
+          313
+        ],
+        "accept(db, root, row": [
+          188,
+          317,
+          355
+        ],
+        "UPDATE attempts SET state='SUCCESS'": [
+          197
+        ]
+      }
+    },
+    "pipeline_v2/experiments/cm4_controlled_rerank/evaluation.py": {
+      "git_blob_sha256": "1755480c4f7151904d7a3f6c61547f099fe076a24fdf6a6370b1a054b46872df",
+      "crlf_variant_sha256": "bd9cb03e278dadd4775025dabfa523922efbd2ba96120d98f027ca8c74534bd5",
+      "milestones": {}
+    },
+    "pipeline_v2/experiments/cm4_controlled_rerank/importer.py": {
+      "git_blob_sha256": "da5987e7fa114c0b38610691902a0e3078d07747c763e524219aca8f7b0dd5de",
+      "crlf_variant_sha256": "366e1ee86cb8c3c9361d33f7f0d00dfdd469d34dc2cd970c6f7ae501b0ca9eae",
+      "milestones": {}
+    },
+    "pipeline_v2/experiments/cm4_controlled_rerank/transport.py": {
+      "git_blob_sha256": "cdd0126c5822c4084008226f33622dd8de3a79a112a328778f9b227832f1358a",
+      "crlf_variant_sha256": "e2ed2844e7743102e61889e7c15a10d59d04cad2e5180e2e7f37a236648f2fc3",
+      "milestones": {
+        "os.fsync(stream.fileno())": [
+          16
+        ],
+        "client = CapturingClient": [
+          55
+        ],
+        "client(arm[": [
+          57
+        ],
+        "durable(directory / 'raw_receipt.json'": [
+          35,
+          67,
+          96
+        ]
+      }
+    },
+    "pipeline_v2/experiments/context_manager_v2/reranker_modal.py": {
+      "git_blob_sha256": "7522154b6d0e76dbcc44c726f14c1101bf32489924ce12dd0ebd468d0aebe3f7",
+      "crlf_variant_sha256": "1108ce54943f1a53e784e544c4907877c459dc344041248149bf2e8fe67a680c",
+      "milestones": {
+        "request = fingerprint": [
+          23
+        ],
+        "score.hydrate()": [
+          34
+        ],
+        "write_once(root / 'admission.json'": [
+          38
+        ],
+        "self.method.spawn": [
+          43
+        ],
+        "write_once(root / 'submission.json'": [
+          45
+        ],
+        "self._validate(result": [
+          29,
+          47
+        ],
+        "write_once(result_path": [
+          48
+        ]
+      }
+    },
+    "pipeline_v2/experiments/context_manager_v2/reranker_protocol.py": {
+      "git_blob_sha256": "1e33a3f68ca764a2da736862ba291dede1643d5750b8103b9146e0458afa9a28",
+      "crlf_variant_sha256": "794011fa5adf1021b40758b61c2b74b73543ffd3ce99013fb7b58c4e3c8649d7",
+      "milestones": {}
+    },
+    "pipeline_v2/experiments/context_manager_v1/core.py": {
+      "git_blob_sha256": "31a591b1f5ec5b11d14ac1d5c80d1ad1a4444b620c5a6db51b8bd7125fc930db",
+      "crlf_variant_sha256": "4139912c1fcd9766acdb434f861934259a22db37e925188835e7148d2d5edbe5",
+      "milestones": {
+        "with path.open('xb')": [
+          29
+        ],
+        "stream.flush()": [
+          31
+        ],
+        "fsync(stream.fileno())": [
+          32
+        ],
+        "file_written(path)": [
+          33
+        ]
+      }
+    },
+    "pipeline_v2/checkpoint_tracking.py": {
+      "git_blob_sha256": "0f8b7afb867709172043733ab971f7341ab401732e795efeb58afd15a9e6f922",
+      "crlf_variant_sha256": "0f8b7afb867709172043733ab971f7341ab401732e795efeb58afd15a9e6f922",
+      "milestones": {
+        "def mutation": [
+          16
+        ],
+        "with _lock:": [
+          19,
+          62,
+          77,
+          129
+        ],
+        "return function(*args,**kwargs)": [
+          20
+        ]
+      }
+    }
+  },
+  "conclusion": "Admission write_once returns after file fsync before the sole scoring spawn path; metadata hydrate occurs before admission; directory and multi-file durability/rollback not proven by absence."
+}

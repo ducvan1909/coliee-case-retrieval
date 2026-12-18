@@ -45,6 +45,10 @@ def evaluate(bundle, root, gold_path):
         elif read(path) != snapshot:
             raise ValueError('Result snapshot corruption')
         db.close()
+    return _evaluate_available(bundle, available, seal, gold_path, status(bundle, root))
+
+
+def _evaluate_available(bundle, available, seal, gold_path, accounting):
     gold = read(gold_path) if not isinstance(gold_path, dict) else gold_path
     gold_binding = fingerprint(gold)
     gold_source_sha256 = None if isinstance(gold_path, dict) else sha256(gold_path.read_bytes()).hexdigest()
@@ -121,4 +125,80 @@ def evaluate(bundle, root, gold_path):
             summaries.append(summary)
             all_search.extend(search_rows)
             all_cases.extend(case_rows)
-    return {'results_binding': seal, 'gold_binding': gold_binding, 'gold_source_sha256': gold_source_sha256, 'cohorts': summaries, 'cohort_summary': summaries, 'per_search_query': all_search, 'per_query_case': all_cases, 'accounting': status(bundle, root), 'new_final_f1': 'UNKNOWN'}
+    return {'results_binding': seal, 'gold_binding': gold_binding, 'gold_source_sha256': gold_source_sha256, 'cohorts': summaries, 'cohort_summary': summaries, 'per_search_query': all_search, 'per_query_case': all_cases, 'accounting': accounting, 'new_final_f1': 'UNKNOWN'}
+
+def evaluate_complete_receipts(bundle, receipt_by_logical, result_binding, accounting, gold_path):
+    """Evaluate an already sealed complete merge without writing parent state.
+
+    Alias targets reference the unchanged raw receipt of their validated source.
+    The continuation caller verifies file hashes and source journals/proofs first.
+    This boundary independently enforces coverage, source identity and equivalence
+    before the first gold read.
+    """
+    from .contracts import scores_valid
+    from .engine import receipt_valid, signature
+
+    validate(bundle)
+    by_id = {logical_id(arm, bundle['scorer']): arm for arm in bundle['arms']}
+    if set(receipt_by_logical) != set(by_id):
+        raise ValueError('Complete merged logical coverage required before gold')
+    if (not isinstance(result_binding, str) or len(result_binding) != 64
+            or any(c not in '0123456789abcdef' for c in result_binding.lower())):
+        raise ValueError('Frozen merge result binding required before gold')
+    available = {}
+    attempts, calls = {}, {}
+    for target_id, raw in receipt_by_logical.items():
+        if not isinstance(raw, dict):
+            raise ValueError('Merged receipt must be an unchanged raw object')
+        source_id = raw.get('logical_id')
+        if source_id not in by_id:
+            raise ValueError('Merged receipt references unknown source arm')
+        target, source = by_id[target_id], by_id[source_id]
+        for arm in (target, source):
+            if arm.get('new_mapping_status') != 'VERIFIED_PRE_SEND':
+                raise ValueError('Verified merged source lineage required')
+            for key in ('original_preparation_binding', 'admission_sha256'):
+                digest = arm.get(key)
+                if (not isinstance(digest, str) or len(digest) != 64
+                        or any(c not in '0123456789abcdef' for c in digest.lower())):
+                    raise ValueError('Non-null merged source lineage required')
+        if signature(target, bundle) != signature(source, bundle):
+            raise ValueError('Merged alias input or lineage differs from source')
+        attempt, call = raw.get('attempt_id'), raw.get('call_id')
+        if (not isinstance(attempt, str) or len(attempt) != 32
+                or any(c not in '0123456789abcdef' for c in attempt)
+                or not isinstance(call, str) or not call):
+            raise ValueError('Merged receipt attempt/call identity required')
+        receipt_valid(raw, source, source_id, attempt, bundle)
+        expected_request = fingerprint([
+            bundle['scorer'][key] for key in (
+                'app_name', 'model', 'revision', 'instruction', 'max_tokens',
+                'batch_size', 'function_id'
+            )
+        ] + [source['query'], source['documents']])
+        if ('request_id' in raw or bundle['mode'] == 'real') and raw.get('request_id') != expected_request:
+            raise ValueError('Merged receipt request fingerprint mismatch')
+        binding = fingerprint(raw)
+        if attempt in attempts and attempts[attempt] != (source_id, binding):
+            raise ValueError('Conflicting merged source attempt')
+        if call in calls and calls[call] != attempt:
+            raise ValueError('Call reused by different source attempts')
+        attempts[attempt], calls[call] = (source_id, binding), attempt
+        scores_valid(raw['scores'], len(target['passages']))
+        ranking = select_baseline_shortlist(
+            [dict(passage, score=score) for passage, score in
+             zip(target['passages'], raw['scores'], strict=True)],
+            review_limit=10,
+        )
+        available[(target['run_id'], target['query_case_id'],
+                   target['search_query_id'], target['variant'])] = (target, ranking)
+    # This independent binding includes complete raw result vectors and all aliases.
+    sealed = fingerprint({
+        'continuation_result_binding': result_binding,
+        'bundle': fingerprint(bundle),
+        'receipts': receipt_by_logical,
+    })
+    result = _evaluate_available(bundle, available, sealed, gold_path, accounting)
+    result['continuation_result_binding'] = result_binding
+    result['merged_complete'] = True
+    return result
