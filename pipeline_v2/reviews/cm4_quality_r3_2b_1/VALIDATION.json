@@ -1,0 +1,30 @@
+{
+  "schema": "cm4-r32b1-validation-v1",
+  "base": "95c91411fbae9a5c9c079f54c5bd0f62019b3ec5",
+  "plan": "56235d56ca5daa155442191b9fcdc4094668d242",
+  "independent_tests": 15,
+  "seconds": 9.99,
+  "cli_rehearsal": "BOTH_FORMATS_PASS",
+  "profile": "MOCK_ONLY",
+  "runtime_ready": false,
+  "real_provider_calls": 0,
+  "real_prepare_calls": 0,
+  "source_sha256": {
+    "pipeline_v2/experiments/cm4_r32_pilot/cli.py": "1699c3d3f4595a944eab9a2735f626781f32d614cd14d50a0324cfc2eab20509",
+    "pipeline_v2/experiments/cm4_r32_pilot/core.py": "ded3b700012ad4461b96c7fe96dffc148d2ef71be5edf1c72b5c33dfdffa5927",
+    "pipeline_v2/experiments/cm4_r32_pilot/__init__.py": "f78ee946db87f8f98d07b8bfff32ee561d9a505aece256093e5cd7d670aa92d9",
+    "pipeline_v2/experiments/cm4_r32_pilot/__main__.py": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+    "pipeline_v2/experiments/cm4_r32_pilot/tests/test_runner.py": "9b8510c247e81fb8b023214f9f72389876c7e87402c9346ebd352fdaf24bfe17",
+    "pipeline_v2/experiments/cm4_r32_pilot/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "logs_sha256": {
+    "cli_rehearsal.txt": "2600ea25a38d82fb476aa8950d806f2994f270b47c2bc5f96ee39ef20d411699",
+    "independent_tests.txt": "c2a99b113fe6ef11f1a40b32af8b46e6b2a711d2cee48b422c100a3ae8205d38"
+  },
+  "limits": [
+    "5 separate synthetic fixture roots x 2 variants; not one 5-scope production bundle.",
+    "Caller-declared mock token counts/request key, no native fit or evidence delivery.",
+    "Custom mock publication is not a native search queue event.",
+    "Registry excludes copied roots, not independent registrations on other roots/machines."
+  ]
+}
