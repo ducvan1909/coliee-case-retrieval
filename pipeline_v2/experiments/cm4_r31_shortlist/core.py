@@ -3,7 +3,7 @@ import csv,json,sys
 from pathlib import Path
 from hashlib import sha256
 from pipeline_v2.agent_harness.contracts import fingerprint
-from pipeline_v2.experiments.cm4_controlled_rerank.contracts import read,validate,logical_id,scores_valid
+from pipeline_v2.experiments.cm4_controlled_rerank.contracts import read,validate,logical_id,scores_valid,no_duplicate_keys
 from pipeline_v2.experiments.cm4_controlled_rerank.engine import signature
 from pipeline_v2.experiments.cm4_controlled_rerank.replacement import APPROVED,DECISION_COMMIT
 from pipeline_v2.experiments.cm4_controlled_rerank.legacy_snapshot import validate_receipt
@@ -12,6 +12,15 @@ ORIGINAL='4266aac9d0fc42a1aabe0a30dd512143'
 SCOPE=('run_id','query_case_id','search_query_id','need_id')
 
 def digest(path):return sha256(Path(path).read_bytes()).hexdigest()
+def read_evaluation(path,expected_sha256=None):
+    """Decode one optional leading BOM after checking the original byte digest."""
+    raw=Path(path).read_bytes()
+    raw_sha256=sha256(raw).hexdigest()
+    if expected_sha256 is not None and raw_sha256!=expected_sha256:
+        raise ValueError('Evaluation byte digest mismatch')
+    value=json.loads(raw.decode('utf-8-sig'),object_pairs_hook=no_duplicate_keys)
+    return value,raw_sha256
+
 def scope(arm):return tuple(arm[k] for k in SCOPE)
 def safe(root,name):
     p=Path(name)
@@ -154,9 +163,10 @@ def emit(output,hits,deltas,summary,ready):
 def reconstruct(manifest_path,output_path):
     manifest_sha=digest(manifest_path)
     manifest,root,bundle,groups,results=load(manifest_path);output=output_new(output_path,root)
-    expected=None
+    expected=None;evaluation_sha='UNKNOWN'
     if manifest.get('evaluation'):
-        evaluation=read(bound(root,manifest['evaluation'],manifest['files']))
+        evaluation_path=bound(root,manifest['evaluation'],manifest['files'])
+        evaluation,evaluation_sha=read_evaluation(evaluation_path,manifest['files'][evaluation_path.relative_to(root).as_posix()])
         if evaluation.get('merged_complete') is not True:raise ValueError('Evaluation must be complete')
         if evaluation.get('continuation_result_binding')!=fingerprint(results):raise ValueError('Evaluation result binding mismatch')
         seal=fingerprint({'continuation_result_binding':fingerprint(results),'bundle':fingerprint(bundle),'receipts':{k:v['receipt'] for k,v in results.items()}})
@@ -194,7 +204,7 @@ def reconstruct(manifest_path,output_path):
         rows=[h for h in hits if h['variant']==variant]
         totals[variant]={'hits':len(rows),'candidate_cases_per_search_query':len({tuple(h[k] for k in SCOPE)+ (h['candidate_case_id'],) for h in rows}),'unique_need_candidate_pairs':len({(h['run_id'],h['query_case_id'],h['need_id'],h['candidate_case_id']) for h in rows}),'unique_query_case_candidate_pairs':len({(h['run_id'],h['query_case_id'],h['candidate_case_id']) for h in rows})}
     summary={'identity_scope':'ranked_refs_and_scores; evidence metadata reported separately','mode':'SCORE_RECONSTRUCTION','profile':manifest['profile'],'groups':len(groups),'totals':totals,'baseline_refs_removed':removed,'ordered_refs_status':'UNKNOWN_NO_EVALUATION' if expected is None else 'MISMATCH' if mismatches else 'MATCH','mismatches':mismatches,'gold_used':False,'classification':'REPLAYED','by_query_case':{q:{v:len([h for h in hits if h['query_case_id']==q and h['variant']==v]) for v in totals} for q in sorted({h['query_case_id'] for h in hits})}}
-    summary['provenance']={'manifest_sha256':manifest_sha,'source_inventory_fingerprint':fingerprint(manifest['files']),'bundle_sha256':digest(bound(root,manifest['bundle'],manifest['files'])),'results_lock_sha256':digest(bound(root,manifest['results_lock'],manifest['files'])),'results_binding':fingerprint(results),'parent_digest':manifest['parent_digest'],'evaluation_sha256':digest(bound(root,manifest['evaluation'],manifest['files'])) if manifest.get('evaluation') else 'UNKNOWN','passage_metadata_sha256':digest(bound(root,manifest['passage_metadata'],manifest['files'])) if manifest.get('passage_metadata') else 'UNKNOWN','policy_sha256':digest(sys.modules[select_baseline_shortlist.__module__].__file__),'review_limit':10,'scorer_binding':fingerprint(bundle['scorer'])}
+    summary['provenance']={'manifest_sha256':manifest_sha,'source_inventory_fingerprint':fingerprint(manifest['files']),'bundle_sha256':digest(bound(root,manifest['bundle'],manifest['files'])),'results_lock_sha256':digest(bound(root,manifest['results_lock'],manifest['files'])),'results_binding':fingerprint(results),'parent_digest':manifest['parent_digest'],'evaluation_sha256':evaluation_sha,'passage_metadata_sha256':digest(bound(root,manifest['passage_metadata'],manifest['files'])) if manifest.get('passage_metadata') else 'UNKNOWN','policy_sha256':digest(sys.modules[select_baseline_shortlist.__module__].__file__),'review_limit':10,'scorer_binding':fingerprint(bundle['scorer'])}
     summary['integrity']={'logical_arms':len(results),'selected_receipts':len({v['attempt_id'] for v in results.values()}),'aliases':sum(v['receipt']['logical_id']!=k for k,v in results.items())}
     summary['by_query_case']=[dict(run_id=run,query_case_id=query,variants={variant:{'hits':len([h for h in hits if h['run_id']==run and h['query_case_id']==query and h['variant']==variant]),'candidate_cases_per_search_query':len({(h['search_query_id'],h['need_id'],h['candidate_case_id']) for h in hits if h['run_id']==run and h['query_case_id']==query and h['variant']==variant}),'unique_need_candidate_pairs':len({(h['need_id'],h['candidate_case_id']) for h in hits if h['run_id']==run and h['query_case_id']==query and h['variant']==variant}),'unique_query_case_candidate_pairs':len({h['candidate_case_id'] for h in hits if h['run_id']==run and h['query_case_id']==query and h['variant']==variant})} for variant in totals}) for run,query in sorted({(h['run_id'],h['query_case_id']) for h in hits})]
     if inventory(root)!=manifest['files'] or digest(manifest_path)!=manifest_sha:raise ValueError('Source or manifest changed during reconstruction')
@@ -203,7 +213,7 @@ def reconstruct(manifest_path,output_path):
     return summary
 
 def audit_refs(evaluation_path,output_path):
-    path=Path(evaluation_path).resolve();before=digest(path);rows=evaluation_rows(read(path));output=output_new(output_path,path.parent)
+    path=Path(evaluation_path).resolve();evaluation,before=read_evaluation(path);rows=evaluation_rows(evaluation);output=output_new(output_path,path.parent)
     hits=[];removed=0
     for key,row in sorted(rows.items()):
         for variant,column in [('BASELINE','baseline_refs'),('CONTEXT','variant_refs')]:
