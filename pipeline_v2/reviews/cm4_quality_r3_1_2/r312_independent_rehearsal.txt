@@ -1,0 +1,9 @@
+CLI_EXIT 0
+{"status": "CAPTURED_INPUTS_REPLAYED", "observations_built": 2, "expected_observations": 2, "missing_rows": 0, "classification": "REPLAYED_CAPTURED_INPUTS_ONLY", "permission_grants": [], "review_ready": false, "manifest_sha256": "0c0dbd05676be0fd4d8f5d4a9016e1592d4d50e32fcf4e58fb3ac95b04f50dbf", "input_inventory_binding": "311ffee960a272d9053c98d7dcd5ae0f9b774e3f9a47f67c6f9f23181ecbe2a4"}
+
+PASS full inspect subprocess; 1 scope,3 arms,2 physical mock receipts,1 alias; 2 observations; immutable inputs
+PASS rejected Divergent BASELINE/CONTEXT history or retrieval inputs
+PASS rejected Alias signature/lineage differs
+PASS BASELINE gate blocks CONTEXT replay entirely
+PASS 3 Main integration negatives; no output on invalid; immutable sources; zero network/DB/provider
+ELAPSED_SECONDS=1.1791195

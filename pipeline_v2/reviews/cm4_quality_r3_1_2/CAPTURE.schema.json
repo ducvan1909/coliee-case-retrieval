@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cm4:r312:CAPTURE",
+  "title": "Frozen original producer capture; structural schema, runtime relations validated by CLI",
+  "type": "object",
+  "required": [
+    "schema",
+    "scope",
+    "variant",
+    "session",
+    "history_prefix",
+    "sources",
+    "decision_ref",
+    "decision",
+    "action",
+    "prepared",
+    "branch_producers",
+    "m3_index"
+  ],
+  "properties": {
+    "schema": {
+      "const": "cm4-r312-capture-v1"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "query_case_id",
+        "search_query_id",
+        "need_id"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "query_case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "search_query_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "need_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "variant": {
+      "enum": [
+        "BASELINE",
+        "CONTEXT"
+      ]
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "session_id",
+        "query_action_id",
+        "history_prefix_sha256"
+      ],
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "query_action_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "history_prefix_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "history_prefix": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Relative inventoried file; CLI rejects traversal, ADS and symlink/junction escapes."
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Relative inventoried file; CLI rejects traversal, ADS and symlink/junction escapes."
+      }
+    },
+    "decision_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "type": "object"
+    },
+    "action": {
+      "type": "object"
+    },
+    "prepared": {
+      "type": "object"
+    },
+    "branch_producers": {
+      "type": "object",
+      "required": [
+        "schema",
+        "scope",
+        "session_binding",
+        "action_binding",
+        "branches"
+      ],
+      "properties": {
+        "schema": {
+          "const": "cm4-r312-branches-v1"
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "run_id",
+            "query_case_id",
+            "search_query_id",
+            "need_id"
+          ],
+          "properties": {
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "query_case_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "search_query_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "need_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "session_binding": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "action_binding": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "branches": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "text",
+              "action_binding",
+              "observation"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "action_binding": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "observation": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "m3_index": {
+      "type": "object",
+      "required": [
+        "schema",
+        "sources"
+      ],
+      "properties": {
+        "schema": {
+          "const": "cm4-r312-m3-v1"
+        },
+        "sources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "source_hash"
+            ],
+            "properties": {
+              "source_hash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "hit_spans": {
+                "type": "array"
+              },
+              "passages": {
+                "type": "object"
+              },
+              "handles": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "passage_session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "session_binding",
+        "query_id",
+        "candidate_id",
+        "hit_refs",
+        "history_prefix_sha256"
+      ],
+      "properties": {
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "run_id",
+            "query_case_id",
+            "search_query_id",
+            "need_id"
+          ],
+          "properties": {
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "query_case_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "search_query_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "need_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "session_binding": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "query_id": {
+          "type": "string"
+        },
+        "candidate_id": {
+          "type": "string"
+        },
+        "hit_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "history_prefix_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}
