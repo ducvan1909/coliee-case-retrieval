@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**19/12/2026 · Đã duyệt offline theo mục 6.7** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Prompt Retrieval, Review và AG](CM4_R32_OFFLINE_PROPOSAL.md)
+**19/12/2026 · Đã kiểm mục 6.7, pilot đang bị chặn** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Đề xuất tiếp theo](CM4_R32A1_Q312_FOLLOWUP.md)
 
 ## 1. Mục tiêu và ranh giới công việc
 
@@ -234,6 +234,15 @@ Gói local `pipeline_v2/reviews/cm4_r31_ag_checkpoint_verification_20261219/` đ
 2. Pilot kỹ thuật 5 search query đầu, mỗi query case một nhóm, rồi mở rộng tới tổng 51 nhóm nếu đủ điều kiện. Chỉ chốt thứ tự. Cả hai lượt chạy thật đều chưa được cấp quyền.
 3. Q3.1.1 chạy song song R3.2a, giữ ADVISORY_ONLY. Đối chứng Retrieval sau này giữ advisory OFF và Case Profile OFF.
 4. Chỉ kiểm 12 thao tác bằng replay offline. Hoãn 60 lượt cần đổi contract và 303 lượt cần thiết kế lại. Không xóa request hoặc ghi nhận tiết kiệm khi thiếu bằng chứng.
+
+### 6.8. Kết quả AG và đề xuất trước pilot
+
+Kiểm 7 checksum tại cm4_r32a_ag_verification_20261219/ và 15 tại cm4_q311_ag_verification_20261219/ trong pipeline_v2/reviews/. [Phạm vi đề xuất R3.2a.1, Q3.1.2 và kiểm chứng AG](CM4_R32A1_Q312_FOLLOWUP.md).
+
+- Retrieval chính thức INCOMPLETE, 0/51 nhóm. State CLI trả DIAGNOSTIC_ONLY, 5 UNKNOWN do bước tĩnh bị chặn. Kết quả chẩn đoán bỏ kiểm ID khớp 51 BASELINE, không dùng để duyệt pilot.
+- Review trên 473 episode có 2.911 evidence rows, 925 grant, 0 candidate bounded grant, 1.041 tín hiệu và 978 trường hợp thiếu target. 52 episode có đề xuất đọc, nhưng 0/3 FN đã vào Review có đề xuất. Không suy rằng không có quyền đọc trong runtime chỉ từ dữ liệu export. Không đổi nhãn FP hoặc tích hợp advisory.
+- 12 lượt lịch sử thiếu đối chứng, fixture bỏ trực tiếp khác state cả 12. Đóng hướng bỏ thẳng thao tác. Giữ hoãn 60 và 303 lượt. Chưa chứng minh khoản tiết kiệm nào.
+- Hai nhánh có thể kiểm độc lập. Chỉ xét pilot kỹ thuật sau nghiệm thu Retrieval và kiểm điều kiện runtime riêng. Q3.1.2 không phải điều kiện của pilot khi advisory OFF. Chưa cấp quyền chạy thật.
 
 ## 7. Đối chứng, cách tính và quyết định
 

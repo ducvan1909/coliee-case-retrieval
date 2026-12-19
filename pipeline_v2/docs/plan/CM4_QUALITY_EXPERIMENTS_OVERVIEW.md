@@ -14,10 +14,10 @@ Cả 102 shortlist khớp. Trong 237 cặp chung chỉ một cặp giữ nguyên
 
 Ba trong bốn án từng được chọn đúng chỉ được nhận ra ở lần đánh giá sau, khi nhu cầu đã đổi. Giữ từng lần đánh giá theo need. Kiểm khả năng dùng lại đoạn đã đọc và chi phí từng thao tác riêng.
 
-## Đã duyệt R3.2a và Q3.1.1 song song, chỉ offline
+## Kết quả kiểm offline · Chưa sẵn sàng cho pilot
 
-- Retrieval đã đọc đúng JSON có BOM. Dữ liệu cũ thiếu hai đầu vào để chạy lại quá trình tạo observation. [Dùng adapter B2](CM4_R32_OFFLINE_PROPOSAL.md) dựng đầu vào Review từ pool đã khóa, kiểm cả 51 nhóm offline và kiểm khởi tạo riêng trên 5 nhóm đầu.
-- Review kiểm gợi ý ở chế độ ADVISORY_ONLY trên 473 episode lịch sử. Chỉ đối chiếu 12 thao tác, hoãn 60 lượt cần đổi contract và 303 lượt cần thiết kế lại. Không bỏ lượt nào.
+- Retrieval bị chặn vì dữ liệu lịch sử không ghi ID thao tác của từng nhánh. Khi AG bỏ riêng kiểm tra này để chẩn đoán, cả 51 observation BASELINE khớp. [Đề xuất sửa tương thích và kiểm lại](CM4_R32A1_Q312_FOLLOWUP.md).
+- Review đã kiểm 473 episode. Chưa có quyền đọc theo khoảng byte của candidate case được xác minh trong dữ liệu xuất. Không có gợi ý đọc thêm cho ba FN đã vào Review. Giữ advisory OFF trong pilot. Không bỏ lượt nào.
 
 Giữ cách chấm theo ID chính thức. Dừng PROPOSITION riêng. Khi đủ điều kiện và được phép chạy, so BASELINE với CONTEXT trên Review gốc trước, sau đó thử Review cải tiến. Đã chọn pilot 5 nhóm đầu rồi mở rộng tới tổng 51 nhóm nếu đủ điều kiện. Chưa duyệt inference.
 
