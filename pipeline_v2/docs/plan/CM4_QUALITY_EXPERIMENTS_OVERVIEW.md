@@ -14,10 +14,10 @@ Cả 102 shortlist khớp. Trong 237 cặp chung chỉ một cặp giữ nguyên
 
 Ba trong bốn án từng được chọn đúng chỉ được nhận ra ở lần đánh giá sau, khi nhu cầu đã đổi. Giữ từng lần đánh giá theo need. Kiểm khả năng dùng lại đoạn đã đọc và chi phí từng thao tác riêng.
 
-## Pilot còn bị chặn sau kiểm chứng ngày 19/12
+## Đã duyệt hai nhánh triển khai song song ngày 19/12
 
-- Retrieval đã tìm ra lỗi chọn bảng hash mã nguồn. Kết quả khớp khi chẩn đoán vẫn cần xác minh lại bằng CLI chính thức. [Đề xuất sửa lỗi và xây runner riêng cho pilot](CM4_R32A2_RUNNER_Q313.md).
-- Review đã có 442 quyền đọc giới hạn trên candidate case. Chưa định vị được đoạn viện dẫn nào trong lịch sử. Cả ba FN đã vào Review đều không nhận được đề xuất đọc. Giữ advisory OFF, không bỏ thao tác.
+- Retrieval [sửa lỗi chọn hash và xây runner pilot](CM4_R32A2_RUNNER_Q313.md) qua ba checkpoint. Sau mỗi lần kiểm thử và push, bàn giao AG rồi tiếp tục mốc kế tiếp, không cần xin lại xác nhận.
+- Review thực hiện Q3.1.3 offline để tìm nguyên nhân cả ba FN đã vào Review đều chưa được gợi ý đọc thêm. Không tích hợp vào pilot hoặc bỏ thao tác.
 
 Giữ cách chấm theo ID chính thức. [AG được chuẩn bị và chạy pilot](CM4_R32B_PILOT_AG.md) sau khi kiểm đủ điều kiện kỹ thuật và runtime. So BASELINE với CONTEXT trên Review gốc, Case Profile OFF và advisory OFF. Chỉ chạy search query đầu của mỗi trong 5 query case. Dừng sau pilot, chưa duyệt mở rộng hoặc tích hợp Review cải tiến.
 

@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**19/12/2026 · Mục 6.8 vẫn có hiệu lực, xem kết quả mục 6.9** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Đề xuất triển khai](CM4_R32A2_RUNNER_Q313.md) · [Phạm vi pilot](CM4_R32B_PILOT_AG.md)
+**19/12/2026 · Đã duyệt mục 6.9** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Hướng dẫn triển khai](CM4_R32A2_RUNNER_Q313.md) · [Phạm vi pilot](CM4_R32B_PILOT_AG.md)
 
 ## 1. Mục tiêu và ranh giới công việc
 
@@ -8,8 +8,8 @@ Tăng số candidate case gold đi đến Review và tăng tỷ lệ chọn đú
 
 | Hướng | Giả thuyết | Giữ cố định | Mốc tiếp theo |
 |---|---|---|---|
-| Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Q3.1.2 offline theo mục 6.8 |
-| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | R3.2a.1 offline và pilot có điều kiện theo mục 6.8 |
+| Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Q3.1.3 offline theo mục 6.9 |
+| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | R3.2a.2 → R3.2b.1 → R3.2b.2 theo mục 6.9 |
 
 **B2 đóng tại 1078845.** Quyền B đã dùng. Mục 6.2–6.3 là lịch sử, không dùng lại để chạy. Chưa cấp quyền inference mới.
 
@@ -252,7 +252,12 @@ Quyền này thay trạng thái chưa duyệt trong tài liệu trước chỉ c
 
 ### 6.9. Đối chiếu R3.2a.1 và Q3.1.2 ngày 19/12
 
-Đã kiểm 6/6 checksum của cm4_r32a1_ag_verification_20261219 và 11/11 của cm4_q312_ag_verification_20261219 dưới pipeline_v2/reviews/. [Phân công đề xuất](CM4_R32A2_RUNNER_Q313.md). Quyền AG ở mục 6.8 giữ nguyên.
+Đã kiểm 6/6 checksum của cm4_r32a1_ag_verification_20261219 và 11/11 của cm4_q312_ag_verification_20261219 dưới pipeline_v2/reviews/. [Phân công đã duyệt](CM4_R32A2_RUNNER_Q313.md). Quyền AG ở mục 6.8 giữ nguyên.
+
+1. Codex Retrieval triển khai liên tục R3.2a.2, R3.2b.1 và R3.2b.2 theo thứ tự. Kiểm độc lập, commit, push và bàn giao riêng từng mốc. Không chờ người dùng xác nhận giữa các mốc. Nếu có lỗi ảnh hưởng mốc sau, xử lý lỗi trước khi tiếp tục phần phụ thuộc.
+2. Codex Review triển khai Q3.1.3 offline song song. Không dùng kết quả nhánh này để thay đổi pilot. Giữ Review gốc, Case Profile OFF và advisory OFF.
+
+AG kiểm từng checkpoint khi nhận được. Chỉ AG được prepare và chạy sau khi đủ điều kiện mục 6.8. Giới hạn 5 nhóm đầu × 2 biến thể. Không tự mở rộng 46 nhóm sau.
 
 - Retrieval còn lỗi chọn bảng code pin ở cả hai đường compat.py. Kết quả 51 nhóm và 10 phiên mô phỏng trong chẩn đoán chưa đủ để nghiệm thu CLI. Còn thiếu runner, import prefix bền vững, kiểm phạm vi trước network, admission, quyền đọc và receipt theo payload cuối. Chưa prepare hoặc inference.
 - Q3.1.2 đã kiểm 473 episode. 442 grant read_passage_attribution trên 327 candidate case không suy ra quyền đọc paragraph tùy ý. Trong 149 gợi ý có 104 ở query case và 45 ở candidate case. Không định vị được pinpoint lịch sử, không đề xuất đọc cho 3 FN đã vào Review. Tiếp tục tách kiểm chất lượng khỏi pilot. Không bỏ 12 thao tác. Hoãn 60 và 303 lượt.
