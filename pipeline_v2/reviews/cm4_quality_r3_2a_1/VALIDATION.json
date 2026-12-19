@@ -1,0 +1,80 @@
+{
+  "schema": "cm4-r32a1-validation-v1",
+  "checked_utc": "2026-12-19T09:52:55.869791+00:00",
+  "base_commit": "4420be20f681fe87cdf7155ce6acfb8d06c10cad",
+  "plan_commit": "787116c9e6d4be86664d82e573d384377c03c1cd",
+  "classification": "OFFLINE_FIXTURE_VERIFIED",
+  "runtime": "BLOCKED_RUNTIME",
+  "review_ready": false,
+  "source_sha256": {
+    "pipeline_v2/experiments/cm4_r32_pool/compat.py": "602ab4cf4ff30b5779d9c2e69d5b2f041ffc7c4b58ec91882db90abf9e713742",
+    "pipeline_v2/experiments/cm4_r32_pool/core.py": "ce3d236857b9f4a722e7bb56ea41bae5a0bda514f2cd23f70a2645bb61fa45ba",
+    "pipeline_v2/experiments/cm4_r32_pool/state.py": "8b2e98f3598010389c1bc2d083ae8487c288e13f8bb141b650905042152191e7",
+    "pipeline_v2/experiments/cm4_r32_pool/tests/compat_fixture.py": "fd660cabafc6fbbb5311c08774ac02a38a3adce93d375cf651676d60f1927667",
+    "pipeline_v2/experiments/cm4_r32_pool/tests/full_compat_fixture.py": "7a30508870a1098372d1f921ff76267dd0c3652aae7b0c019d7fa05ed36407d0",
+    "pipeline_v2/experiments/cm4_r32_pool/tests/test_compat_provenance.py": "b7f7c19a076f766f8367d2f180a0ba4a69977e08c1e3460ef645b59f0f096b12",
+    "pipeline_v2/reviews/cm4_quality_r3_2a_1/rehearsal.py": "ac87f0a573eaacf3e0aa41f7ce2087d10720a2a47b79005049a9909a94c05113"
+  },
+  "tests": {
+    "independent": {
+      "passed": 28,
+      "seconds": 10.647
+    },
+    "implementer": {
+      "passed": 28,
+      "seconds": 10.454
+    },
+    "regression": {
+      "passed": 52,
+      "seconds": 15.986,
+      "modules": [
+        "pipeline_v2.experiments.cm4_controlled_rerank.tests.test_merged_evaluation",
+        "pipeline_v2.experiments.cm4_r31_observation.tests.test_history_lineage",
+        "pipeline_v2.experiments.cm4_r31_observation.tests.test_missing_capture",
+        "pipeline_v2.experiments.cm4_r31_observation.tests.test_replay_packet",
+        "pipeline_v2.experiments.cm4_r31_shortlist.tests.test_evaluation_bom",
+        "pipeline_v2.experiments.context_manager_v2.tests.test_dual_search",
+        "pipeline_v2.experiments.context_manager_v2.tests.test_shortlist_evidence",
+        "pipeline_v2.experiments.context_manager_v2.tests.test_shortlist_policy"
+      ]
+    },
+    "recovery": {
+      "passed": 2,
+      "seconds": 9.19
+    },
+    "rehearsal": {
+      "passed": true,
+      "synthetic_scopes_per_mode": 1,
+      "modes": [
+        "dual-search-branch-action-null-v1",
+        "compute-cache-null-v1"
+      ],
+      "cli_processes": 4
+    }
+  },
+  "logs_sha256": {
+    "independent_tests.txt": "b9a9e4a9ca70195c17d8eccd608819e4c670e5bdaaec5c837e65ff738a1576dc",
+    "implementer_tests.txt": "d4c7a876034198e71c5db327e82f063964adb1738aecb818e5ab430867b6a368",
+    "independent_rehearsal.txt": "1066f92c790147605b6182645dcf4d24ab1cbf5883052cc88a79aabff690a835",
+    "regression_tests.txt": "cc43af7eda7bec0cfe3ddbc0b0a1f1037f273b6de1a50a8f1d1fe055acaa301b",
+    "recovery_tests.txt": "53493538e03bf9130158114725e13fca2a0a41fb3c19ab22cfe176ce00de294e"
+  },
+  "original_local_logs_sha256": {
+    "independent_tests.txt": "37ba0e14886ed489157ab7ff89eb984904a28f5f42e00baa36eb73060a3ecb3b",
+    "implementer_tests.txt": "5a1446e279c3c6734d2d6ca443632bd56bc61d4bb9a25a14fe829c063864e8f1",
+    "independent_rehearsal.txt": "99254dfbf7854177c938ed98cca5995da97cfe0bd0aa16578f449d3f727b93e6",
+    "regression_tests.txt": "1c9a612d0a499cba3bbd97a6538b0b6341d16c5442833158745ef2100e4ceaee",
+    "recovery_tests.txt": "b5b7e530f2cf887ed1b1bde850ccef275578ec9cfca94c3940991f0bd35a6d55"
+  },
+  "log_export": "CRLF normalized to LF only; original local log digests retained separately.",
+  "real_artifacts_replayed": false,
+  "real_provider_calls": 0,
+  "real_retrieval_calls": 0,
+  "real_prepare_calls": 0,
+  "limitations": [
+    "No real 51-scope static reconstruction or 5-prefix state run by Codex.",
+    "Native recovery suffix hashing and isolation are exercised; full recovery transaction validation is covered by the separate existing two-test regression.",
+    "Source export authenticity remains an AG trust boundary; inventory hashes prove consistency, not independent authenticity.",
+    "Windows long path prevented the first recovery regression attempt from the C worktree; successful rerun used shorter E working directory with C source inserted first in sys.path."
+  ]
+}

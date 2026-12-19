@@ -84,6 +84,8 @@ class Branch:
     events:list
     query:dict
     host:MemoryHost
+    initial_binding:str | None = None
+    initial_recovery:dict | None = None
 
 def _source_records(state,sources):
     for case,digest in state.source_hashes.items():
@@ -119,7 +121,17 @@ def _decision_origin(events,decision_ref,decision):
                 origin=origin or any(all(row.get(k)==snapshot.get(k) for k in candidate_fields) for row in candidates(action.get('args',{})))
     check(origin,'Approved source decision has no matching successful origin')
 
-def fork_states(prefix_bytes,expected_sha256,scope,observations,sources):
+def initial_state_binding(state):
+    def project(value):
+        if isinstance(value,dict):return {'mapping':sorted([[repr(k),project(v)] for k,v in value.items()],key=lambda row:row[0])}
+        if isinstance(value,(list,tuple)):return [project(v) for v in value]
+        if isinstance(value,set):return {'set':sorted(repr(v) for v in value)}
+        if hasattr(value,'copy') and hasattr(value,'hexdigest'):return {'hash_digest':value.copy().hexdigest()}
+        return value
+    return fingerprint(project(vars(state)))
+
+
+def fork_states(prefix_bytes,expected_sha256,scope,observations,sources,mapping=None):
     """Preserve the full valid common prefix; reject later state instead of clearing it."""
     check(sha256(prefix_bytes).hexdigest()==expected_sha256,'State prefix digest differs')
     check(set(observations)=={'BASELINE','CONTEXT'},'Both reconstructed variants required')
@@ -129,7 +141,7 @@ def fork_states(prefix_bytes,expected_sha256,scope,observations,sources):
     forbidden={'search_corpus','search_identity',*passage_review.ACTIONS,'read_case_passages','read_query_citation_context','request_identity_check','conclude_search_query'}
     check(not any(e.get('action',{}).get('action') in forbidden for e in events if e['kind']=='action_started'),'Prefix is after first search or Review; static input only')
     state=RunState(deepcopy(events));identity=state.config['identity']
-    check(identity['run_id']==scope['run_id'] and identity['query_id']==scope['query_case_id'],'Initial state run/query scope differs')
+    check(identity['run_id']==(mapping['ledger_run_id'] if mapping else scope['run_id']) and identity['query_id']==scope['query_case_id'],'Initial state run/query scope differs')
     check(state.in_flight is None and state.pending_action is None and state.active_action is None,'Initial prefix has unfinished request or action')
     contexts=[e['cm_context'] for e in events if isinstance(e.get('cm_context'),dict)]
     check(bool(contexts),'Initial Survey context missing');context=deepcopy(contexts[-1])
@@ -152,7 +164,8 @@ def fork_states(prefix_bytes,expected_sha256,scope,observations,sources):
     check(observations['BASELINE']['m6_source_need']==observations['CONTEXT']['m6_source_need'],'Variants have divergent source need histories')
     result={}
     for variant,observation in observations.items():
-        branch_state=deepcopy(state);branch_context=deepcopy(context);branch_events=deepcopy(events)
+        branch_events=deepcopy(events);branch_state=RunState(branch_events);branch_context=deepcopy(context)
+        check(initial_state_binding(branch_state)==initial_state_binding(state),'Independent initial RunState replay differs')
         query=query_from_observation(scope,observation)
         branch_state.add_result(normalize_result(ToolResult(deepcopy(observation),candidates=tuple(query['candidate_ids'])),branch_state,search=True))
         host=MemoryHost(scope,deepcopy(sources),branch_state,branch_events)
@@ -160,7 +173,7 @@ def fork_states(prefix_bytes,expected_sha256,scope,observations,sources):
         # It establishes results state; no original event or provider receipt is invented.
         host._transition_result(branch_context,{'action':'search_corpus','args':{'text':query['issue'],'_m6_need':query['source_need']}},
             {'status':'success','action_id':scope['search_query_id'],'result':{'observation':observation}})
-        result[variant]=Branch(branch_state,branch_context,branch_events,query,host)
+        result[variant]=Branch(branch_state,branch_context,branch_events,query,host,initial_state_binding(state),{'suffix_count':state._response_recovery_suffix_count,'suffix_digest':state._response_recovery_suffix.copy().hexdigest() if state._response_recovery_suffix is not None else None})
     check(fingerprint(context)==before,'Initial context mutated')
     return result
 
@@ -176,8 +189,8 @@ def open_session(branch,candidate_ref):
         fingerprint(['offline-host-probe',branch.query['query_id'],candidate_ref]))
     return deepcopy(branch.context['passage_session'])
 
-def probe_pair(prefix_bytes,expected_sha256,scope,observations,sources):
-    branches=fork_states(prefix_bytes,expected_sha256,scope,observations,sources)
+def probe_pair(prefix_bytes,expected_sha256,scope,observations,sources,mapping=None):
+    branches=fork_states(prefix_bytes,expected_sha256,scope,observations,sources,mapping)
     report={}
     for variant,branch in branches.items():
         before=deepcopy(branch.state.catalog);delivered=deepcopy(branch.state.delivered);receipts=deepcopy(branch.state.receipts)
@@ -188,7 +201,7 @@ def probe_pair(prefix_bytes,expected_sha256,scope,observations,sources):
         session=open_session(branch,refs[0])
         check(branch.state.catalog==before and branch.state.delivered==delivered and branch.state.receipts==receipts,'Host probe changed prior evidence/receipts')
         check(branch.context.get('survey')==original_survey and branch.context['source_gate']==source_gate,'Host probe changed Survey or source gate')
-        report[variant]={'status':'SIMULATED_HOST_SESSION_CREATED','candidate_id':session['candidate_id'],
+        report[variant]={'initial_state_binding':branch.initial_binding,'initial_recovery':branch.initial_recovery,'status':'SIMULATED_HOST_SESSION_CREATED','candidate_id':session['candidate_id'],
             'initial_evidence_preserved':True,'survey_preserved':True,'receipts_created':0,'permission_grants':[]}
     check(branches['BASELINE'].context is not branches['CONTEXT'].context and branches['BASELINE'].state is not branches['CONTEXT'].state,'Branch state aliases')
     return {'classification':'SIMULATED','profile':PROFILE,'branches':report,'independent_initial_state':'SIMULATED',
@@ -204,7 +217,7 @@ def main(argv=None):
         from . import core
         probe_sha=r31.digest(args.state_manifest);adapter_sha=r31.digest(args.manifest)
         adapter=core.read(args.manifest);probe=core.read(args.state_manifest)
-        check(set(probe)=={'schema','adapter_manifest_sha256','prefixes'} and probe['schema']=='cm4-b2-pool-state-probe-v1','Invalid state probe manifest')
+        check(set(probe)=={'schema','adapter_manifest_sha256','prefixes'} and probe['schema'] in ('cm4-b2-pool-state-probe-v1','cm4-b2-pool-state-probe-v2'),'Invalid state probe manifest')
         check(probe['adapter_manifest_sha256']==adapter_sha,'State/adapter manifest binding differs')
         original=Path(adapter['original_inventory']['root']).resolve();capture=Path(adapter['capture_inventory']['root']).resolve();files=adapter['capture_inventory']['files']
         output=r31.output_new(args.output,original);r31.output_new(args.output,capture)
@@ -214,7 +227,7 @@ def main(argv=None):
         packets={core.scope(e['scope']):core.read(r31.bound(capture,e['packet'],files)) for e in adapter['captures']}
         seen=set();rows=[]
         for entry in probe['prefixes']:
-            check(set(entry)=={'scope','path','sha256'},'Unknown state prefix selector fields');key=core.scope(entry['scope'])
+            check(set(entry)==({'scope','provenance_path'} if probe['schema'].endswith('v2') else {'scope','path','sha256'}),'Unknown state prefix selector fields');key=core.scope(entry['scope'])
             check(key not in seen and key in packets,'Duplicate/foreign state prefix scope');seen.add(key)
             row={'scope':entry['scope'],'review_ready':False,'permission_grants':[]}
             try:
@@ -222,9 +235,20 @@ def main(argv=None):
                 bound={r['variant']:r['observation'] for r in observations if tuple(r[k] for k in SCOPE)==key}
                 check(set(bound)=={'BASELINE','CONTEXT'},'Static adapter did not reconstruct both variants')
                 source={case:r31.bound(capture,name,files).read_bytes() for case,name in packet['sources'].items()}
-                prefix=r31.bound(capture,entry['path'],files).read_bytes()
-                row.update(probe_pair(prefix,entry['sha256'],entry['scope'],bound,source))
-            except (ValueError,KeyError,HarnessError) as error:row.update(status='UNKNOWN',reason=str(error))
+                if probe['schema'].endswith('v2'):
+                    from .compat import boundary,load,search_link
+                    if 'provenance_path' in packet:check(packet['provenance_path']==entry['provenance_path'],'State/static provenance selectors differ')
+                    proof,history,_=load(capture,files,entry['provenance_path'],entry['scope'])
+                    _,_,returned=search_link(history,entry['scope'])
+                    check(returned['result']['observation']==packet['baseline_observation'],'State/static original observation differs')
+                    prefix,mapping,boundary_info=boundary(capture,files,entry['provenance_path'],entry['scope'])
+                    row['boundary']=boundary_info;row['identity_mapping']=mapping
+                    row.update(probe_pair(prefix,sha256(prefix).hexdigest(),entry['scope'],bound,source,mapping))
+                else:
+                    prefix=r31.bound(capture,entry['path'],files).read_bytes()
+                    row['boundary']={'classification':'OBSERVED_PREFIX_ONLY'}
+                    row.update(probe_pair(prefix,entry['sha256'],entry['scope'],bound,source))
+            except (ValueError,KeyError,TypeError,HarnessError) as error:row.update(status='UNKNOWN',reason=str(error),error_type=type(error).__name__)
             rows.append(row)
         core.verified_inventory(original,adapter['original_inventory']['files']);core.verified_inventory(capture,files)
         check(adapter_sha==r31.digest(args.manifest),'Adapter changed during state probe')

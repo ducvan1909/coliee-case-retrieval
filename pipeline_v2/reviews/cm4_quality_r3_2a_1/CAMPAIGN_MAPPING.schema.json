@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Filtered mapping projection referencing original RUN/PLAN authorities",
+  "type": "object",
+  "required": [
+    "campaign_id",
+    "source_run_name",
+    "case_run_relative",
+    "source_case_record",
+    "cases"
+  ],
+  "properties": {
+    "campaign_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_run_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_run_relative": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_case_record": {
+      "type": "object"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "campaign_id",
+          "query_case_id",
+          "ledger_run_id",
+          "per_case_id",
+          "query_source_hash",
+          "ledger_sha256",
+          "continuation_lineage"
+        ],
+        "properties": {
+          "campaign_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "query_case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ledger_run_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "per_case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "query_source_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "ledger_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "continuation_lineage": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

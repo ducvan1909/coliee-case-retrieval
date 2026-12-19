@@ -1,0 +1,34 @@
+{
+  "classification": "AG_REPORTED_NOT_RERUN_BY_CODEX",
+  "source_hashes": {
+    "VERIFICATION_SUMMARY.json": "3b50b446458433243af7acdd566c4adae9e9adb116c68dd6b6484a213723df52",
+    "SPLIT_5_VS_46_AUDIT.json": "773bba98b8523cdfe5957f35d09213cc333e0b68f67bb8344fe6d0358f0720f2"
+  },
+  "official_cli_results": {
+    "inspect_exit_code": 3,
+    "inspect_status": "INCOMPLETE",
+    "scopes": 51,
+    "observations": 0,
+    "blocked_scopes": 51,
+    "block_reason": "Captured branch search/action binding differs (51/51 real scopes have dual_retrieval.branches[*].action_id == None in historical SQLite)",
+    "state_exit_code": 0,
+    "state_status": "DIAGNOSTIC_ONLY",
+    "state_rows_unknown": 5,
+    "state_block_reason": "Static adapter did not reconstruct both variants"
+  },
+  "split": {
+    "first_groups": 5,
+    "later_groups": 46,
+    "first_group_prior_conclusions": 0,
+    "later_prior_conclusions_min": 9,
+    "totals": {
+      "groups": 51,
+      "baseline_hits": 510,
+      "context_hits": 510,
+      "baseline_unique_cands_per_sq": 473,
+      "context_unique_cands_per_sq": 457,
+      "baseline_refs_removed_in_context": 262
+    }
+  },
+  "codex_read_scope": "Two requested JSON reports only, no original SQLite/B2 scores/gold"
+}

@@ -79,9 +79,12 @@ def synthesize(packet,arm,scores,root,files):
         check(isinstance(branches,dict) and bool(branches) and set(records)==set(branches),'Captured branch keys differ')
         for name,text in branches.items():
             record=records[name]
-            check(isinstance(text,str) and bool(text) and record.get('action_id')==fingerprint([arm['search_query_id'],'cm4-hybrid-branch',text]),'Captured branch search/action binding differs')
+            check(isinstance(text,str) and bool(text) and ('action_id' in record and (record['action_id']==fingerprint([arm['search_query_id'],'cm4-hybrid-branch',text]) or (record['action_id'] is None and 'provenance_path' in packet))),'Captured branch search/action binding differs')
             check(record.get('query_sha256')==r31.sha256(text.encode('utf-8')).hexdigest() and record.get('source_span_bytes')==anchor['span_bytes'],'Captured branch query/span binding differs')
             check(isinstance(record.get('request_id'),str) and bool(record['request_id']),'Missing original branch request identity')
+    if any(record.get('action_id') is None for record in old['dual_retrieval']['branches'].values()):
+        from .compat import null_branches
+        null_branches(packet,root,files)
     union=old['dual_retrieval']['case_union']
     check(isinstance(union,list) and len(union)==len(set(union)) and old['dual_retrieval']['rerank_pool']==union[:50],'Static candidate pool order differs')
     stored=old['dual_retrieval']['scored_passages'];by_ref={row['hit_ref']:row for row in stored}
@@ -162,12 +165,15 @@ def inspect(manifest_path,output_path):
         try:
             check(key in packets,'Missing pool capture')
             packet=read(r31.bound(capture_root,packets[key],capture['files']))
-            check(set(packet)=={'scope','baseline_observation','sources','query_order','session_id'},'Unknown capture packet fields')
+            check(set(packet)-{'provenance_path'}=={'scope','baseline_observation','sources','query_order','session_id'},'Unknown capture packet fields')
             check(type(packet['query_order']) is int and packet['query_order']>0 and isinstance(packet['session_id'],str) and packet['session_id'],'Invalid query order/session')
             base=variants['BASELINE'];logical=logical_id(base,bundle['scorer'])
             result=synthesize(packet,base,results[logical]['receipt']['scores'],capture_root,capture['files'])
             changes=diff(packet['baseline_observation'],result.observation)
             comparisons.append(dict(zip(SCOPE,key),raw_differences=changes,allowed_dynamic_fields=list(ALLOWED_DYNAMIC_FIELDS)))
+            if 'provenance_path' in packet:
+                from .compat import null_branches
+                comparisons[-1]['branch_provenance']=null_branches(packet,capture_root,capture['files'])
             check(all(allowed_score_difference(change) for change in changes),'Baseline non-score input drift')
             check([hit['hit_ref'] for hit in result.observation['hits']]==expected[key[:3]]['baseline_refs'],'Independent B2 baseline ordered refs differ')
             from .state import compare_consumer
@@ -181,7 +187,7 @@ def inspect(manifest_path,output_path):
             check([hit['hit_ref'] for hit in result.observation['hits']]==expected[key[:3]]['variant_refs'],'Independent B2 CONTEXT ordered refs differ')
             built.append(dict(zip(SCOPE,key),variant='CONTEXT',observation=result.observation,candidates=list(result.candidates),classification=CLASSIFICATION))
             outputs.extend(built);row.update(status='RECONSTRUCTED',baseline_comparison=baseline_status,query_order=packet['query_order'],session_id=packet['session_id'],origins='STATIC_CAPTURE_ONLY',open_ref_permissions='UNKNOWN')
-        except (KeyError,ValueError,HarnessError) as error:row.update(status='BLOCKED',reason=str(error))
+        except (KeyError,ValueError,TypeError,HarnessError) as error:row.update(status='BLOCKED',reason=str(error),error_type=type(error).__name__)
         readiness.append(row)
     for inventory in (original,capture):check(verified_inventory(inventory['root'],inventory['files'])==inventory['files'],'Source changed during inspection')
     check(r31.digest(original_path)==original_sha and r31.digest(manifest_path)==start,'Manifest changed during inspection')
