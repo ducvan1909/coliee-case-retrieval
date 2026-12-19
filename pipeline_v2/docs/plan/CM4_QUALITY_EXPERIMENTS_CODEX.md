@@ -216,6 +216,14 @@ Nguồn local tại pipeline_v2/reviews/cm4_r31_reconciliation_20261219/ gồm R
 
 **Đã chốt thứ tự đo, chưa duyệt inference.** Giữ năm query case để so trong mẫu. Nếu tái dựng được cùng đầu vào trước phân kỳ, chạy mới cả BASELINE và CONTEXT với cùng Review gốc và Case Profile OFF sau khi được giao. So riêng Review cải tiến trên BASELINE trước khi kết hợp. Không thay hai biến cùng lúc hoặc tăng Top 10. Nếu không tái dựng được, trình phương án đo cô lập cùng giới hạn trước khi xin chạy. Không dùng lịch sử thay đối chứng mới. Không đặt trần USD. Chưa cấp quyền vận hành.
 
+#### Cập nhật sau bàn giao ngày 19/12 · Chờ kiểm dữ liệu thật
+
+[AG kiểm ba CLI](CM4_R31_FOLLOWUP_AG.md). R3.1.1 đã sửa BOM trong nhánh Retrieval, R3.1.2 kiểm replay observation bằng fixture, Q3.1 đã kiểm trace lịch sử và prototype. Không coi test mock là kiểm chứng B2 thật.
+
+- Nguồn scored_passages trong events.sqlite3 có open_ref và origins cho 3.847/3.847 passage. Đây là phát hiện bổ sung cho bảng delta cũ. Chưa chứng minh đủ producer hoặc quyền mở. Năm nhóm đầu có snapshot sạch, 46 nhóm sau chịu ảnh hưởng Review trước. Tách kiểm observation từng nhóm khỏi khả năng tái hiện chuỗi state.
+- 72 lượt đều đổi context, 32 đổi vòng đời yêu cầu đọc. Bỏ thẳng 52 lượt sau kết luận dương vi phạm contract kết thúc search query. Tác động khi thiết kế lại vẫn UNKNOWN. Không cắt lượt hoặc ghi tiết kiệm. Phân biệt 110 episode khác span trong pool với số 89 từng báo trước đó.
+- Đính chính kết luận trùng bản thể theo audit độc lập. 050745.txt có bằng chứng mạnh cùng quyết định với 030760.txt. 003821.txt và 004608.txt trùng nhau, khác 063754.txt. Cả ba vẫn là FP theo ID chính thức. Không dùng nhãn này làm đầu vào prototype.
+
 ## 7. Đối chứng, cách tính và quyết định
 
 Dùng tên cấu hình sau để tránh nhầm với E1-Compact Survey. Cả bốn cấu hình giữ cùng Survey, model, corpus, chunk, reranker và giới hạn vận hành trừ biến đang thử.

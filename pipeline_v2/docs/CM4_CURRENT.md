@@ -1,6 +1,6 @@
 # CM4 — điểm vào hiện hành
 
-**19/12/2026 · 08:50 giờ Việt Nam · Đã duyệt R3.1.1, R3.1.2 và Q3.1 offline.** [Kế hoạch mục 6.6](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Tổng quan](plan/CM4_QUALITY_EXPERIMENTS_OVERVIEW.md). Shortlist khớp 102/102 qua đối chiếu độc lập. CLI tại `b52f366` còn lỗi đọc evaluation có BOM. Bắt đầu song song · [Retrieval](plan/CM4_R31_FOLLOWUP_RETRIEVAL.md) · [Review](plan/CM4_Q31_REVIEW_OFFLINE.md) · [AG](plan/CM4_R31_FOLLOWUP_AG.md). Retrieval làm hai mốc tuần tự. Chưa duyệt inference. B2 đã đóng.
+**19/12/2026 · 10:09 giờ Việt Nam · Chờ AG kiểm ba CLI offline.** [Bàn giao AG](plan/CM4_R31_FOLLOWUP_AG.md) · [Kế hoạch mục 6.6](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Tổng quan](plan/CM4_QUALITY_EXPERIMENTS_OVERVIEW.md). Đã có R3.1.1 `fdf67e3`, R3.1.2 `69b83f7` và Q3.1 `8c23ea3`. Audit độc lập đã khóa trước bàn giao. Không bỏ 72 lượt, không dùng lại verdict. B2 đóng, chưa duyệt R3.2 hoặc inference.
 
 **Hiệu năng review · lịch sử nhánh thử.** [Bản ngắn](plan/CM4_REVIEW_EFFICIENCY_OVERVIEW.md) và [kế hoạch cũ](plan/CM4_REVIEW_EFFICIENCY_CODEX.md) dùng tra cứu. Sau M1 và M2a, M2b.1 và M2c.1 đã kiểm offline, M2b.2 còn BLOCKED_PROVENANCE. M2c.2 tại `f9c1ce4` tắt mặc định, bộ 173 tests còn 3 lỗi fixture lịch sử và 6 skip. Hoãn M2c.3. Main chỉ cập nhật tài liệu.
 

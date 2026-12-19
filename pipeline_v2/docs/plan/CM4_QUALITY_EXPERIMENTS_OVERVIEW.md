@@ -14,10 +14,10 @@ Cả 102 shortlist khớp. Trong 237 cặp chung chỉ một cặp giữ nguyên
 
 Ba trong bốn án từng được chọn đúng chỉ được nhận ra ở lần đánh giá sau, khi nhu cầu đã đổi. Giữ từng lần đánh giá theo need. Kiểm khả năng dùng lại đoạn đã đọc và chi phí từng thao tác riêng.
 
-## Đã duyệt hai hướng làm song song, chỉ offline
+## Đã có ba CLI · Chờ AG kiểm offline
 
-- Retrieval sửa lỗi đọc JSON có BOM, sau đó kiểm khả năng dựng observation và quyền mở passage từ nguồn gốc.
-- Review kiểm xác minh định danh, trích dẫn lồng và đọc đúng đoạn được viện dẫn. Kiểm riêng 72 lượt có thể tối ưu trước khi đề xuất bỏ lượt nào.
+- Retrieval đã sửa lỗi đọc JSON có BOM và bàn giao công cụ dựng observation. AG kiểm riêng 5 nhóm đầu và 46 nhóm đã chịu tác động của Review trước đó.
+- Review đã bàn giao gợi ý đọc theo bằng chứng. Cả 72 lượt từng nghi dư đều đổi context. Chưa có lượt nào được duyệt bỏ.
 
 AG kiểm độc lập song song. Ba FP nghi trùng bản thể giữ nguyên điểm theo ID chính thức và được phân tích riêng. Dừng PROPOSITION riêng. Khi đủ điều kiện và được phép chạy, so BASELINE với CONTEXT trên Review gốc trước, sau đó thử Review cải tiến. Chưa duyệt inference.
 
