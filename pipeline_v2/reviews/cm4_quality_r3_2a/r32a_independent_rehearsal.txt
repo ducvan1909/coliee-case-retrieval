@@ -1,0 +1,7 @@
+PASS three JSON Schemas and synthetic input instances
+{"schema": "cm4-b2-pool-scored-v1", "classification": "SYNTHESIZED_FROM_LOCKED_B2_POOL", "status": "RECONSTRUCTED", "scopes": 1, "observations": 2, "blocked_scopes": 0, "permission_grants": [], "review_ready": false, "original_manifest_sha256": "4b47f47e8af111432d9a7c10bd47eacbb873fba3ef67d8ee8d7f715dd4076b06", "adapter_manifest_sha256": "c9c6fc69c6a54e722568d5fdd9711312b8d7dbf30944d77cd3f784fdb92d90e8"}
+PASS full static CLI; 1 scope,3 arms,2 mock receipts,1 alias,2 observations; all ordered refs match independent evaluation
+{"status": "DIAGNOSTIC_ONLY", "scopes": 1, "review_ready": false, "permission_grants": []}
+PASS state CLI; independent host sessions preserve initial Survey/evidence; no Review receipts or grants
+PASS actual host consumes each independent Survey permit; closure/planning retained; no state leak; modern receipt guard blocks
+PASS all source bytes/manifest immutable; provider/retrieval/rerank/real DB calls=0; ReviewREADY=false

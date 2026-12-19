@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cm4-b2-pool-scored-v1 adapter manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "original_manifest",
+    "original_inventory",
+    "capture_inventory",
+    "captures",
+    "evaluation"
+  ],
+  "properties": {
+    "schema": {
+      "const": "cm4-b2-pool-scored-v1"
+    },
+    "original_manifest": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "original_inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "root",
+        "files"
+      ],
+      "properties": {
+        "root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "files": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "capture_inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "root",
+        "files"
+      ],
+      "properties": {
+        "root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "files": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "captures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scope",
+          "packet"
+        ],
+        "properties": {
+          "scope": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "run_id",
+              "query_case_id",
+              "search_query_id",
+              "need_id"
+            ],
+            "properties": {
+              "run_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "query_case_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "search_query_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "need_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "packet": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

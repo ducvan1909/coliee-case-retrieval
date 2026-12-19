@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Original baseline observation and original static pool metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scope",
+    "baseline_observation",
+    "sources",
+    "query_order",
+    "session_id"
+  ],
+  "properties": {
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "query_case_id",
+        "search_query_id",
+        "need_id"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "query_case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "search_query_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "need_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "query_order": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "baseline_observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cm4_passage_review",
+        "m6_source_need",
+        "query_case",
+        "hits",
+        "dual_retrieval"
+      ],
+      "properties": {
+        "cm4_passage_review": {
+          "const": true
+        },
+        "m6_source_need": {
+          "type": "object"
+        },
+        "query_case": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hits": {
+          "type": "array"
+        },
+        "dual_retrieval": {
+          "type": "object",
+          "required": [
+            "branches",
+            "case_union",
+            "case_rrf",
+            "rerank_pool",
+            "missing_passage",
+            "scored_passages"
+          ],
+          "properties": {
+            "scored_passages": {
+              "type": "array"
+            },
+            "branches": {
+              "type": "object"
+            },
+            "case_union": {
+              "type": "array"
+            },
+            "case_rrf": {
+              "type": "object"
+            },
+            "rerank_pool": {
+              "type": "array"
+            },
+            "missing_passage": {
+              "type": "array"
+            }
+          }
+        }
+      }
+    }
+  }
+}
