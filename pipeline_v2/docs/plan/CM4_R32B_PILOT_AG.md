@@ -18,7 +18,7 @@ Mỗi nhóm so BASELINE và CONTEXT, tổng 10 phiên Review logic. Một phiên
 
 ## Trước prepare
 
-1. Sau bàn giao R3.2a.1, chạy CLI chính thức trên nguồn chỉ đọc, không vá code hoặc bỏ guard. Đối chiếu 51 BASELINE, 510 refs mỗi phía, provenance, consumer và 5 prefix đầu cho cả hai biến thể. Giải trình mọi sai lệch. Chặn khi sai binding, thiếu quyền hoặc không chứng minh được trạng thái độc lập. Ghi riêng quyền nào chỉ phát sinh khi thực thi.
+1. Sau khi sửa và nghiệm thu lỗi code pin còn lại của R3.2a.1, chạy CLI chính thức trên nguồn chỉ đọc, không vá code hoặc bỏ guard. Đối chiếu 51 BASELINE, 510 refs mỗi phía, provenance, consumer và 5 prefix đầu cho cả hai biến thể. Giải trình mọi sai lệch. Chặn khi sai binding, thiếu quyền hoặc không chứng minh được trạng thái độc lập. Ghi riêng quyền nào chỉ phát sinh khi thực thi.
 2. Xác minh có đường chạy Review thật đã kiểm thử cho adapter này. Phải khởi tạo từ đúng prefix sau Survey trước request_admitted đầu tiên thuộc search, giữ source gate approved và dữ liệu Survey. Mỗi phía có state, session, ledger và đầu ra riêng. Host phải kiểm quyền, fitting, receipt và commit theo runtime gốc. Phải có cơ chế giới hạn một search query theo ID, dừng trước khi gửi cho nhóm khác và chống gửi trùng. Không đưa gold, nhãn lịch sử, verdict cũ hoặc state Review của phía kia vào model.
 3. CLI inspect hay state probe trả exit 0 không tự chứng minh được các điều kiện trên. Nếu chỉ có mô phỏng, báo BLOCKED_RUNTIME với bằng chứng đường gọi và chức năng thiếu cho Codex. Không tự viết runner, sửa pins, giả grant hoặc dùng lệnh campaign toàn pipeline để thay thế. Q3.1.2 kiểm độc lập, không cần chờ.
 

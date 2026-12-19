@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**19/12/2026 · Đã duyệt mục 6.8** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Hai prompt Codex](CM4_R32A1_Q312_FOLLOWUP.md) · [Quyền chạy và prompt AG](CM4_R32B_PILOT_AG.md)
+**19/12/2026 · Mục 6.8 vẫn có hiệu lực, xem kết quả mục 6.9** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Đề xuất triển khai](CM4_R32A2_RUNNER_Q313.md) · [Phạm vi pilot](CM4_R32B_PILOT_AG.md)
 
 ## 1. Mục tiêu và ranh giới công việc
 
@@ -249,6 +249,13 @@ Kiểm 7 checksum tại cm4_r32a_ag_verification_20261219/ và 15 tại cm4_q311
 4. Người dùng cấp riêng cho AG quyền prepare và chạy inference [pilot kỹ thuật R3.2b](CM4_R32B_PILOT_AG.md) khi đạt điều kiện kỹ thuật và runtime. Không cần xin lại quyền trong phạm vi này. Không trần USD, giữ model và production. Chỉ 5 nhóm đầu × 2 biến thể. Dừng trước nhóm thứ hai của mọi query case. Mở rộng đủ 51 nhóm cần quyết định riêng.
 
 Quyền này thay trạng thái chưa duyệt trong tài liệu trước chỉ cho pilot trên. B2 đã đóng. Quyền chạy không xác nhận công cụ đã sẵn sàng.
+
+### 6.9. Đối chiếu R3.2a.1 và Q3.1.2 ngày 19/12
+
+Đã kiểm 6/6 checksum của cm4_r32a1_ag_verification_20261219 và 11/11 của cm4_q312_ag_verification_20261219 dưới pipeline_v2/reviews/. [Phân công đề xuất](CM4_R32A2_RUNNER_Q313.md). Quyền AG ở mục 6.8 giữ nguyên.
+
+- Retrieval còn lỗi chọn bảng code pin ở cả hai đường compat.py. Kết quả 51 nhóm và 10 phiên mô phỏng trong chẩn đoán chưa đủ để nghiệm thu CLI. Còn thiếu runner, import prefix bền vững, kiểm phạm vi trước network, admission, quyền đọc và receipt theo payload cuối. Chưa prepare hoặc inference.
+- Q3.1.2 đã kiểm 473 episode. 442 grant read_passage_attribution trên 327 candidate case không suy ra quyền đọc paragraph tùy ý. Trong 149 gợi ý có 104 ở query case và 45 ở candidate case. Không định vị được pinpoint lịch sử, không đề xuất đọc cho 3 FN đã vào Review. Tiếp tục tách kiểm chất lượng khỏi pilot. Không bỏ 12 thao tác. Hoãn 60 và 303 lượt.
 
 ## 7. Đối chứng, cách tính và quyết định
 

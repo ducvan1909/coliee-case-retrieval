@@ -1,6 +1,6 @@
 # CM4 — điểm vào hiện hành
 
-**19/12/2026 · 12:42 giờ Việt Nam · Đã duyệt bốn quyết định tại [mục 6.8](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md).** [Codex Retrieval và Review](plan/CM4_R32A1_Q312_FOLLOWUP.md) làm R3.2a.1 và Q3.1.2 song song, chỉ offline. Dừng bỏ trực tiếp 12 thao tác. [AG được prepare và chạy pilot R3.2b có điều kiện](plan/CM4_R32B_PILOT_AG.md). Hiện chưa đạt điều kiện kỹ thuật. Chỉ 5 search query đầu, mỗi query case một nhóm, BASELINE và CONTEXT. Không mở rộng 46 nhóm sau.
+**19/12/2026 · 22:06 giờ Việt Nam · R3.2b BLOCKED_RUNTIME.** CLI `8f6de42` còn lỗi đối chiếu hash mã nguồn, đường chạy Review thật chưa có. Q3.1.2 `a6235f4` có 149 gợi ý nhưng chưa có gợi ý cho ba FN đã vào Review. [Kết quả mục 6.9](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Đề xuất và prompt](plan/CM4_R32A2_RUNNER_Q313.md). [Quyền AG cho pilot](plan/CM4_R32B_PILOT_AG.md) giữ nguyên, chưa đạt điều kiện prepare. Chưa tạo campaign hoặc gọi provider.
 
 **Hiệu năng review · lịch sử nhánh thử.** [Bản ngắn](plan/CM4_REVIEW_EFFICIENCY_OVERVIEW.md) và [kế hoạch cũ](plan/CM4_REVIEW_EFFICIENCY_CODEX.md) dùng tra cứu. Sau M1 và M2a, M2b.1 và M2c.1 đã kiểm offline, M2b.2 còn BLOCKED_PROVENANCE. M2c.2 tại `f9c1ce4` tắt mặc định, bộ 173 tests còn 3 lỗi fixture lịch sử và 6 skip. Hoãn M2c.3. Main chỉ cập nhật tài liệu.
 
