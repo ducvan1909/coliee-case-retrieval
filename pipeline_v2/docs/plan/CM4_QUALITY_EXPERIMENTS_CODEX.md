@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**19/12/2026 · Đã kiểm mục 6.7, pilot đang bị chặn** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Đề xuất tiếp theo](CM4_R32A1_Q312_FOLLOWUP.md)
+**19/12/2026 · Đã duyệt mục 6.8** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Hai prompt Codex](CM4_R32A1_Q312_FOLLOWUP.md) · [Quyền chạy và prompt AG](CM4_R32B_PILOT_AG.md)
 
 ## 1. Mục tiêu và ranh giới công việc
 
@@ -8,8 +8,8 @@ Tăng số candidate case gold đi đến Review và tăng tỷ lệ chọn đú
 
 | Hướng | Giả thuyết | Giữ cố định | Mốc tiếp theo |
 |---|---|---|---|
-| Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Q3.1.1 offline theo mục 6.7 |
-| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | R3.2a offline theo mục 6.7 |
+| Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Q3.1.2 offline theo mục 6.8 |
+| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | R3.2a.1 offline và pilot có điều kiện theo mục 6.8 |
 
 **B2 đóng tại 1078845.** Quyền B đã dùng. Mục 6.2–6.3 là lịch sử, không dùng lại để chạy. Chưa cấp quyền inference mới.
 
@@ -235,14 +235,20 @@ Gói local `pipeline_v2/reviews/cm4_r31_ag_checkpoint_verification_20261219/` đ
 3. Q3.1.1 chạy song song R3.2a, giữ ADVISORY_ONLY. Đối chứng Retrieval sau này giữ advisory OFF và Case Profile OFF.
 4. Chỉ kiểm 12 thao tác bằng replay offline. Hoãn 60 lượt cần đổi contract và 303 lượt cần thiết kế lại. Không xóa request hoặc ghi nhận tiết kiệm khi thiếu bằng chứng.
 
-### 6.8. Kết quả AG và đề xuất trước pilot
+### 6.8. Kết quả AG và bốn quyết định đã duyệt ngày 19/12
 
-Kiểm 7 checksum tại cm4_r32a_ag_verification_20261219/ và 15 tại cm4_q311_ag_verification_20261219/ trong pipeline_v2/reviews/. [Phạm vi đề xuất R3.2a.1, Q3.1.2 và kiểm chứng AG](CM4_R32A1_Q312_FOLLOWUP.md).
+Kiểm 7 checksum tại cm4_r32a_ag_verification_20261219/ và 15 tại cm4_q311_ag_verification_20261219/ trong pipeline_v2/reviews/. [Phạm vi đã duyệt R3.2a.1, Q3.1.2 và kiểm chứng AG](CM4_R32A1_Q312_FOLLOWUP.md).
 
 - Retrieval chính thức INCOMPLETE, 0/51 nhóm. State CLI trả DIAGNOSTIC_ONLY, 5 UNKNOWN do bước tĩnh bị chặn. Kết quả chẩn đoán bỏ kiểm ID khớp 51 BASELINE, không dùng để duyệt pilot.
 - Review trên 473 episode có 2.911 evidence rows, 925 grant, 0 candidate bounded grant, 1.041 tín hiệu và 978 trường hợp thiếu target. 52 episode có đề xuất đọc, nhưng 0/3 FN đã vào Review có đề xuất. Không suy rằng không có quyền đọc trong runtime chỉ từ dữ liệu export. Không đổi nhãn FP hoặc tích hợp advisory.
 - 12 lượt lịch sử thiếu đối chứng, fixture bỏ trực tiếp khác state cả 12. Đóng hướng bỏ thẳng thao tác. Giữ hoãn 60 và 303 lượt. Chưa chứng minh khoản tiết kiệm nào.
-- Hai nhánh có thể kiểm độc lập. Chỉ xét pilot kỹ thuật sau nghiệm thu Retrieval và kiểm điều kiện runtime riêng. Q3.1.2 không phải điều kiện của pilot khi advisory OFF. Chưa cấp quyền chạy thật.
+
+1. Codex Retrieval sửa bốn vấn đề tương thích R3.2a.1, kiểm độc lập bằng fixture, không hạ guard.
+2. Codex Review triển khai Q3.1.2 song song, chỉ offline và ADVISORY_ONLY. Không tích hợp vào pilot, không chặn pilot.
+3. Dừng hướng bỏ trực tiếp 12 thao tác, giữ hoãn 60 và 303 lượt.
+4. Người dùng cấp riêng cho AG quyền prepare và chạy inference [pilot kỹ thuật R3.2b](CM4_R32B_PILOT_AG.md) khi đạt điều kiện kỹ thuật và runtime. Không cần xin lại quyền trong phạm vi này. Không trần USD, giữ model và production. Chỉ 5 nhóm đầu × 2 biến thể. Dừng trước nhóm thứ hai của mọi query case. Mở rộng đủ 51 nhóm cần quyết định riêng.
+
+Quyền này thay trạng thái chưa duyệt trong tài liệu trước chỉ cho pilot trên. B2 đã đóng. Quyền chạy không xác nhận công cụ đã sẵn sàng.
 
 ## 7. Đối chứng, cách tính và quyết định
 
@@ -265,4 +271,4 @@ Dùng tên cấu hình sau để tránh nhầm với E1-Compact Survey. Cả b�
 
 Mỗi mốc ghi rõ base, file thay đổi, script/lệnh chạy thực tế, kết quả, evidence theo request, lỗi còn lại và bước được phép tiếp theo. Phân loại MEASURED, REPLAYED, SIMULATED, MANUALLY_VERIFIED, INFERRED, UNKNOWN. Không gửi credential, corpus hoặc ledger lớn vào Git.
 
-Codex chỉ triển khai nền và kiểm local bằng fixture/mock. AG chịu trách nhiệm [vận hành](../CM4_AG_RUNBOOK.md) và [giám sát](../CM4_AG_MONITORING.md) khi được giao chạy thật. Mục 6.5 đã đối chiếu. Mục 6.7 chỉ cho phép triển khai offline. Xem thêm [kế hoạch hiệu năng cũ](CM4_REVIEW_EFFICIENCY_CODEX.md) và [Citation Review](CM4_CITATION_REVIEW_CODEX.md) để tra cứu. Không tự nhập các thay đổi từ hai kế hoạch cũ.
+Codex chỉ triển khai nền và kiểm local bằng fixture/mock. AG chịu trách nhiệm [vận hành](../CM4_AG_RUNBOOK.md) và [giám sát](../CM4_AG_MONITORING.md) khi được giao chạy thật. Quyền pilot hiện hành theo mục 6.8. Xem thêm [kế hoạch hiệu năng cũ](CM4_REVIEW_EFFICIENCY_CODEX.md) và [Citation Review](CM4_CITATION_REVIEW_CODEX.md) để tra cứu. Không tự nhập các thay đổi từ hai kế hoạch cũ.

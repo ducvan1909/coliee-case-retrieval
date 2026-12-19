@@ -1,6 +1,6 @@
-# Đề xuất sau R3.2a và Q3.1.1 · Chỉ offline
+# R3.2a.1 và Q3.1.2 · Hai nhánh Codex triển khai offline
 
-Chờ chốt. Đọc AGENTS.md, CM4_CURRENT.md, [mục 6.8](CM4_QUALITY_EXPERIMENTS_CODEX.md) và [kế hoạch gốc](CM4_R32_OFFLINE_PROPOSAL.md) từ main. Không gọi provider, chạy retrieval, prepare, deploy, sửa runtime, pins, nguồn hoặc nhãn. Mỗi nhánh dùng fixture với .venv/Scripts/python.exe, Main giao implementer và tester độc lập theo AGENTS.md. Bàn giao REPORT.md, AG_HANDOFF.md, CLI, test và giới hạn. Commit và push nhánh riêng.
+Đã duyệt ngày 19/12/2026. Hai nhánh bắt đầu song song. Đọc AGENTS.md, CM4_CURRENT.md, [mục 6.8](CM4_QUALITY_EXPERIMENTS_CODEX.md) và [kế hoạch gốc](CM4_R32_OFFLINE_PROPOSAL.md) từ main. Trong phần offline, không gọi provider, chạy retrieval, prepare, deploy, sửa runtime, pins, nguồn hoặc nhãn. Mỗi nhánh dùng fixture với .venv/Scripts/python.exe, Main giao implementer và tester độc lập theo AGENTS.md. Bàn giao REPORT.md, AG_HANDOFF.md, CLI, test và giới hạn. Commit và push nhánh riêng.
 
 ## Prompt Codex Retrieval · R3.2a.1
 
@@ -27,4 +27,4 @@ Giữ nguyên hai gói kiểm cũ và checksum. Dùng checkout cách ly, output 
 
 - Retrieval dùng CLI chính thức kiểm 51/51 nhóm, 51 BASELINE so observation gốc, 510 refs mỗi phía, consumer diff và toàn bộ binding lịch sử. Kiểm 5 prefix đầu bằng bảng mapping có provenance, ghi seq và ID biên, trạng thái sạch, recovery và isolation từng phía. Không dùng state lịch sử của 46 nhóm sau cho CONTEXT. Phân biệt exit code với trạng thái từng hàng. Báo thiếu runtime theo quyền, fitting, receipt và khả năng chạy hai nhánh độc lập.
 - Review tái hiện mốc cũ 473 episode. Khóa output trước khi nối nhãn. Đo có bao nhiêu candidate case grant được chứng minh, bao nhiêu pinpoint định vị đúng và gợi ý thực sự hợp lệ. Phân tích 3 FN đã vào Review, 7 FP, 4 TP. Kiểm 034675 và 064698 có đúng chủ thể, 040685 và 063754 có cảnh báo dư hay không. Báo 5 FN ngoài shortlist riêng. Không suy TP mới từ advisory.
-- Không mở pilot. Nếu được duyệt sau này, pilot chỉ gồm 5 nhóm đầu, cùng Review gốc, Case Profile OFF, advisory OFF. Pilot không chứng minh F1 toàn mẫu. Nếu lịch search query phân kỳ, dừng tại điểm không còn ghép cặp được và báo, không ép state hoặc tự mở rộng 51 nhóm.
+- Sau kiểm Retrieval, AG chuyển sang [hướng dẫn pilot R3.2b](CM4_R32B_PILOT_AG.md). Không cần đợi kết quả Q3.1.2. Nếu thiếu công cụ chạy thật, gửi bằng chứng cho Codex. Không coi kết quả mô phỏng là bằng chứng đủ để gửi request.

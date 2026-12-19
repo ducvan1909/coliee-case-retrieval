@@ -14,12 +14,12 @@ Cả 102 shortlist khớp. Trong 237 cặp chung chỉ một cặp giữ nguyên
 
 Ba trong bốn án từng được chọn đúng chỉ được nhận ra ở lần đánh giá sau, khi nhu cầu đã đổi. Giữ từng lần đánh giá theo need. Kiểm khả năng dùng lại đoạn đã đọc và chi phí từng thao tác riêng.
 
-## Kết quả kiểm offline · Chưa sẵn sàng cho pilot
+## Đã duyệt sửa offline và pilot có điều kiện
 
-- Retrieval bị chặn vì dữ liệu lịch sử không ghi ID thao tác của từng nhánh. Khi AG bỏ riêng kiểm tra này để chẩn đoán, cả 51 observation BASELINE khớp. [Đề xuất sửa tương thích và kiểm lại](CM4_R32A1_Q312_FOLLOWUP.md).
-- Review đã kiểm 473 episode. Chưa có quyền đọc theo khoảng byte của candidate case được xác minh trong dữ liệu xuất. Không có gợi ý đọc thêm cho ba FN đã vào Review. Giữ advisory OFF trong pilot. Không bỏ lượt nào.
+- Retrieval bị chặn vì dữ liệu lịch sử không ghi ID thao tác của từng nhánh. Khi AG bỏ riêng kiểm tra này để chẩn đoán, cả 51 observation BASELINE khớp. [R3.2a.1 sửa tương thích và kiểm lại](CM4_R32A1_Q312_FOLLOWUP.md).
+- Review đã kiểm 473 episode. Chưa có quyền đọc theo khoảng byte của candidate case được xác minh trong dữ liệu xuất. Không có gợi ý đọc thêm cho ba FN đã vào Review. Giữ advisory OFF trong pilot. Không bỏ lượt nào. Q3.1.2 kiểm riêng việc định vị đoạn và xác minh quyền đọc.
 
-Giữ cách chấm theo ID chính thức. Dừng PROPOSITION riêng. Khi đủ điều kiện và được phép chạy, so BASELINE với CONTEXT trên Review gốc trước, sau đó thử Review cải tiến. Đã chọn pilot 5 nhóm đầu rồi mở rộng tới tổng 51 nhóm nếu đủ điều kiện. Chưa duyệt inference.
+Giữ cách chấm theo ID chính thức. [AG được chuẩn bị và chạy pilot](CM4_R32B_PILOT_AG.md) sau khi kiểm đủ điều kiện kỹ thuật và runtime. So BASELINE với CONTEXT trên Review gốc, Case Profile OFF và advisory OFF. Chỉ chạy search query đầu của mỗi trong 5 query case. Dừng sau pilot, chưa duyệt mở rộng hoặc tích hợp Review cải tiến.
 
 ## Review sẽ nhận thêm gì khi bật thử nghiệm?
 
