@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**19/12/2026 · Đã duyệt offline theo mục 6.6** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Retrieval](CM4_R31_FOLLOWUP_RETRIEVAL.md) · [Review](CM4_Q31_REVIEW_OFFLINE.md) · [AG](CM4_R31_FOLLOWUP_AG.md)
+**19/12/2026 · Đã duyệt offline theo mục 6.7** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Prompt Retrieval, Review và AG](CM4_R32_OFFLINE_PROPOSAL.md)
 
 ## 1. Mục tiêu và ranh giới công việc
 
@@ -8,8 +8,8 @@ Tăng số candidate case gold đi đến Review và tăng tỷ lệ chọn đú
 
 | Hướng | Giả thuyết | Giữ cố định | Mốc tiếp theo |
 |---|---|---|---|
-| Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Q3.1 offline theo mục 6.6 |
-| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | Đã duyệt R3.1.1 và R3.1.2 theo mục 6.6 |
+| Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Q3.1.1 offline theo mục 6.7 |
+| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | R3.2a offline theo mục 6.7 |
 
 **B2 đóng tại 1078845.** Quyền B đã dùng. Mục 6.2–6.3 là lịch sử, không dùng lại để chạy. Chưa cấp quyền inference mới.
 
@@ -226,7 +226,14 @@ Nguồn local tại pipeline_v2/reviews/cm4_r31_reconciliation_20261219/ gồm R
 
 ### 6.7. Nghiệm thu kiểm chứng AG ngày 19/12
 
-Gói local `pipeline_v2/reviews/cm4_r31_ag_checkpoint_verification_20261219/` đã kiểm 30/30 checksum. R3.1.1 đạt. R3.1.2 chưa có capture đủ điều kiện. Q3.1 khớp fixture và 72 trace hiệu suất, chưa đo gợi ý trên 473 episode thật. [Phương án trình chốt và phân công offline](CM4_R32_OFFLINE_PROPOSAL.md). Chưa giao chạy mới. Các dòng chờ kiểm trong mục 6.6 ghi trạng thái trước đợt này.
+Gói local `pipeline_v2/reviews/cm4_r31_ag_checkpoint_verification_20261219/` đã kiểm 30/30 checksum. R3.1.1 đạt. R3.1.2 chưa có capture đủ điều kiện. Q3.1 khớp fixture và 72 trace hiệu suất, chưa đo gợi ý trên 473 episode thật. [Phân công offline đã duyệt](CM4_R32_OFFLINE_PROPOSAL.md). Chưa giao chạy mới. Các dòng chờ kiểm trong mục 6.6 ghi trạng thái trước đợt này.
+
+**Bốn quyết định đã chốt ngày 19/12**
+
+1. R3.2a dùng cm4-b2-pool-scored-v1 với pool và điểm B2 đã khóa. Không chạy lại Retrieval.
+2. Pilot kỹ thuật 5 search query đầu, mỗi query case một nhóm, rồi mở rộng tới tổng 51 nhóm nếu đủ điều kiện. Chỉ chốt thứ tự. Cả hai lượt chạy thật đều chưa được cấp quyền.
+3. Q3.1.1 chạy song song R3.2a, giữ ADVISORY_ONLY. Đối chứng Retrieval sau này giữ advisory OFF và Case Profile OFF.
+4. Chỉ kiểm 12 thao tác bằng replay offline. Hoãn 60 lượt cần đổi contract và 303 lượt cần thiết kế lại. Không xóa request hoặc ghi nhận tiết kiệm khi thiếu bằng chứng.
 
 ## 7. Đối chứng, cách tính và quyết định
 
@@ -249,4 +256,4 @@ Dùng tên cấu hình sau để tránh nhầm với E1-Compact Survey. Cả b�
 
 Mỗi mốc ghi rõ base, file thay đổi, script/lệnh chạy thực tế, kết quả, evidence theo request, lỗi còn lại và bước được phép tiếp theo. Phân loại MEASURED, REPLAYED, SIMULATED, MANUALLY_VERIFIED, INFERRED, UNKNOWN. Không gửi credential, corpus hoặc ledger lớn vào Git.
 
-Codex chỉ triển khai nền và kiểm local bằng fixture/mock. AG chịu trách nhiệm [vận hành](../CM4_AG_RUNBOOK.md) và [giám sát](../CM4_AG_MONITORING.md) khi được giao chạy thật. Mục 6.5 đã đối chiếu. Mục 6.6 chỉ cho phép triển khai offline. Xem thêm [kế hoạch hiệu năng cũ](CM4_REVIEW_EFFICIENCY_CODEX.md) và [Citation Review](CM4_CITATION_REVIEW_CODEX.md) để tra cứu. Không tự nhập các thay đổi từ hai kế hoạch cũ.
+Codex chỉ triển khai nền và kiểm local bằng fixture/mock. AG chịu trách nhiệm [vận hành](../CM4_AG_RUNBOOK.md) và [giám sát](../CM4_AG_MONITORING.md) khi được giao chạy thật. Mục 6.5 đã đối chiếu. Mục 6.7 chỉ cho phép triển khai offline. Xem thêm [kế hoạch hiệu năng cũ](CM4_REVIEW_EFFICIENCY_CODEX.md) và [Citation Review](CM4_CITATION_REVIEW_CODEX.md) để tra cứu. Không tự nhập các thay đổi từ hai kế hoạch cũ.
