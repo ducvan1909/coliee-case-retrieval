@@ -1,0 +1,25 @@
+{
+  "base": "0fc8c7a87b1c0a49b0d8d9bce036d44351542e21",
+  "independent_tester": "tester role, exclusive tests ownership",
+  "new_suite": {
+    "command": "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -B -m unittest pipeline_v2.experiments.cm4_q31_review.tests.test_offline_review -v",
+    "tests_run": 24, "passed": 24, "errors": 0, "failures": 0, "skips": 0, "duration_seconds": 0.021
+  },
+  "related_regression": {
+    "command": "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -B -m unittest pipeline_v2.experiments.context_manager_v2.tests.test_source_gate pipeline_v2.experiments.context_manager_v2.tests.test_passage_review pipeline_v2.experiments.context_manager_v2.tests.test_citation_contract pipeline_v2.experiments.context_manager_v2.tests.test_review_evidence_dedup pipeline_v2.experiments.context_manager_v2.tests.test_case_identity_profile -v",
+    "tests_run": 76, "passed": 71, "skips": 5, "errors": 0, "failures": 0,
+    "skip_reason": "existing pilot corpus or preserved terminal artifacts absent in implementation worktree",
+    "note": "Ran before final comparison-only JSON type fix in isolated new module; existing runtime dependencies unchanged, new suite independently rerun afterward"
+  },
+  "final_sha256": {
+    "contracts.py": "f6f9747a3e7e64aebb98527d12deab62d011f414d04477900618f10174f94bbc",
+    "efficiency.py": "ae670581237899881823b3bac609891947935dc1837daf2c546c29063ec788a6",
+    "quality.py": "1736929eba988c828bfa23e72618a223e03e2bd7733f812000c24522a4e2779c",
+    "__main__.py": "16fa81353da7eb863793abfd2c8ef043df8654bfde82d6b3c8219e598b879951",
+    "tests/test_offline_review.py": "d770b4b3f8bbaf4ff77b0d760ca4a2ab196457e36aa1325366700524945a74fe"
+  },
+  "fixture_audit": {"quality_episodes": 21, "efficiency_pairs": 12, "expected_action_misses": 0, "negative_controls": 9},
+  "historical_audit": {"unique_suspect_requests": 72, "post_positive": 52, "zero_new_bytes": 20, "intersection": 0, "omitted_trace_unknown": 72, "source_databases_read_only_unchanged": 5},
+  "provider_calls": 0,
+  "real_campaigns_prepared": 0
+}
