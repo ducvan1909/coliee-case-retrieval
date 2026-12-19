@@ -14,12 +14,12 @@ Cả 102 shortlist khớp. Trong 237 cặp chung chỉ một cặp giữ nguyên
 
 Ba trong bốn án từng được chọn đúng chỉ được nhận ra ở lần đánh giá sau, khi nhu cầu đã đổi. Giữ từng lần đánh giá theo need. Kiểm khả năng dùng lại đoạn đã đọc và chi phí từng thao tác riêng.
 
-## Hai hướng đề xuất làm song song, chỉ offline
+## Đã duyệt hai hướng làm song song, chỉ offline
 
 - Retrieval sửa lỗi đọc JSON có BOM, sau đó kiểm khả năng dựng observation và quyền mở passage từ nguồn gốc.
 - Review kiểm xác minh định danh, trích dẫn lồng và đọc đúng đoạn được viện dẫn. Kiểm riêng 72 lượt có thể tối ưu trước khi đề xuất bỏ lượt nào.
 
-Giữ BASELINE, CONTEXT và cách chấm theo ID chính thức. Dừng PROPOSITION riêng. Nếu đủ đầu vào, ưu tiên đo tác động CONTEXT với Review hiện hành trước khi kết hợp các sửa đổi. Chưa có quyết định chạy inference.
+AG kiểm độc lập song song. Ba FP nghi trùng bản thể giữ nguyên điểm theo ID chính thức và được phân tích riêng. Dừng PROPOSITION riêng. Khi đủ điều kiện và được phép chạy, so BASELINE với CONTEXT trên Review gốc trước, sau đó thử Review cải tiến. Chưa duyệt inference.
 
 ## Review sẽ nhận thêm gì khi bật thử nghiệm?
 
