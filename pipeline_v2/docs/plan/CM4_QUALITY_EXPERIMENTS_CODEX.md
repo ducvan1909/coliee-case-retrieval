@@ -224,6 +224,10 @@ Nguồn local tại pipeline_v2/reviews/cm4_r31_reconciliation_20261219/ gồm R
 - 72 lượt đều đổi context, 32 đổi vòng đời yêu cầu đọc. Bỏ thẳng 52 lượt sau kết luận dương vi phạm contract kết thúc search query. Tác động khi thiết kế lại vẫn UNKNOWN. Không cắt lượt hoặc ghi tiết kiệm. Phân biệt 110 episode khác span trong pool với số 89 từng báo trước đó.
 - Đính chính kết luận trùng bản thể theo audit độc lập. 050745.txt có bằng chứng mạnh cùng quyết định với 030760.txt. 003821.txt và 004608.txt trùng nhau, khác 063754.txt. Cả ba vẫn là FP theo ID chính thức. Không dùng nhãn này làm đầu vào prototype.
 
+### 6.7. Nghiệm thu kiểm chứng AG ngày 19/12
+
+Gói local `pipeline_v2/reviews/cm4_r31_ag_checkpoint_verification_20261219/` đã kiểm 30/30 checksum. R3.1.1 đạt. R3.1.2 chưa có capture đủ điều kiện. Q3.1 khớp fixture và 72 trace hiệu suất, chưa đo gợi ý trên 473 episode thật. [Phương án trình chốt và phân công offline](CM4_R32_OFFLINE_PROPOSAL.md). Chưa giao chạy mới. Các dòng chờ kiểm trong mục 6.6 ghi trạng thái trước đợt này.
+
 ## 7. Đối chứng, cách tính và quyết định
 
 Dùng tên cấu hình sau để tránh nhầm với E1-Compact Survey. Cả bốn cấu hình giữ cùng Survey, model, corpus, chunk, reranker và giới hạn vận hành trừ biến đang thử.

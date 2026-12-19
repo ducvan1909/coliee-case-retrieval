@@ -14,12 +14,12 @@ Cả 102 shortlist khớp. Trong 237 cặp chung chỉ một cặp giữ nguyên
 
 Ba trong bốn án từng được chọn đúng chỉ được nhận ra ở lần đánh giá sau, khi nhu cầu đã đổi. Giữ từng lần đánh giá theo need. Kiểm khả năng dùng lại đoạn đã đọc và chi phí từng thao tác riêng.
 
-## Đã có ba CLI · Chờ AG kiểm offline
+## Đã kiểm ba CLI · Chờ chọn kiến trúc R3.2
 
-- Retrieval đã sửa lỗi đọc JSON có BOM và bàn giao công cụ dựng observation. AG kiểm riêng 5 nhóm đầu và 46 nhóm đã chịu tác động của Review trước đó.
-- Review đã bàn giao gợi ý đọc theo bằng chứng. Cả 72 lượt từng nghi dư đều đổi context. Chưa có lượt nào được duyệt bỏ.
+- Retrieval đã đọc đúng JSON có BOM. Dữ liệu cũ thiếu hai đầu vào để chạy lại quá trình tạo observation. [Đề xuất](CM4_R32_OFFLINE_PROPOSAL.md) dựng đầu vào Review từ pool đã khóa, kiểm cả 51 nhóm offline và kiểm khởi tạo riêng trên 5 nhóm đầu.
+- Review mới thử gợi ý đọc trên 21 fixture. Đề xuất kiểm trên 473 episode lịch sử và đo riêng 12 thao tác có khả năng tối ưu. Chưa duyệt bỏ lượt nào.
 
-AG kiểm độc lập song song. Ba FP nghi trùng bản thể giữ nguyên điểm theo ID chính thức và được phân tích riêng. Dừng PROPOSITION riêng. Khi đủ điều kiện và được phép chạy, so BASELINE với CONTEXT trên Review gốc trước, sau đó thử Review cải tiến. Chưa duyệt inference.
+Giữ cách chấm theo ID chính thức. Dừng PROPOSITION riêng. Khi đủ điều kiện và được phép chạy, so BASELINE với CONTEXT trên Review gốc trước, sau đó thử Review cải tiến. Chưa duyệt inference.
 
 ## Review sẽ nhận thêm gì khi bật thử nghiệm?
 
