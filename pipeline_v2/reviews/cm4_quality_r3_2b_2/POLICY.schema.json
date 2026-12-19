@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R3.2b.2 native pilot policy (technical caps must also match frozen PLAN)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "model",
+    "max_requests",
+    "input_token_cap",
+    "output_token_cap"
+  ],
+  "properties": {
+    "profile": {
+      "const": "NATIVE"
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "max_requests": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "input_token_cap": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "output_token_cap": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

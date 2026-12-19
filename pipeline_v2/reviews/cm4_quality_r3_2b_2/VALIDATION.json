@@ -1,0 +1,74 @@
+{
+  "schema": "cm4-r32b2-validation-v1",
+  "checked_utc": "2026-12-19T16:38:36.240446+00:00",
+  "base_commit": "b108ce42fc6313fb985f5245735edb13c03a17ff",
+  "plan_commit": "56235d56ca5daa155442191b9fcdc4094668d242",
+  "classification": "LOCAL_PROTOCOL_VERIFIED_AG_PREFLIGHT_REQUIRED",
+  "independent": {
+    "passed": 33,
+    "skipped": 0,
+    "seconds": 17.482,
+    "command": "<repo-venv>/Scripts/python.exe -X utf8 -B -m unittest discover -s pipeline_v2/experiments/cm4_r32_pilot/tests -v"
+  },
+  "pool_regression": {
+    "passed": 37,
+    "seconds": 10.914
+  },
+  "native_regression": {
+    "run": 75,
+    "passed": 71,
+    "skipped": 4,
+    "seconds": 33.044,
+    "modules": [
+      "pipeline_v2.experiments.context_manager_v2.tests.test_review_evidence_lifecycle",
+      "pipeline_v2.experiments.context_manager_v2.tests.test_engine",
+      "pipeline_v2.experiments.context_manager_v2.tests.test_passage_review"
+    ]
+  },
+  "cli_backward_compatibility": "BOTH_PROVENANCE_FORMATS_PASS",
+  "real_provider_calls": 0,
+  "real_retrieval_calls": 0,
+  "real_prepare_calls": 0,
+  "real_asset_native_preflight_verified": false,
+  "real_51_groups_verified": false,
+  "source_sha256": {
+    "pipeline_v2/experiments/cm4_r32_pilot/native.py": "761a256f5e652a61e67be272eb7569051043b4d831ee1f08fcd42171f090d78b",
+    "pipeline_v2/experiments/cm4_r32_pilot/native_factory.py": "130825a321b369e37846911b52c645b0dcd581f9d8e6bb9d3ff2b4ff0be1be0a",
+    "pipeline_v2/experiments/cm4_r32_pilot/cli.py": "66f388ed0b412d65a3e14fd78f37e0865c95a45bf852e09be4aa44837aa56311",
+    "pipeline_v2/experiments/cm4_r32_pilot/tests/test_native_execute.py": "2a5bb272d2fa42461fecdd4fcacd163f07690f08f91924e268bf398be54f27c0",
+    "pipeline_v2/experiments/cm4_r32_pilot/tests/test_native_review.py": "50dfadf053eb48d46c8580ae7baef48392b82fb43f0657b58b5bd53dddf6f8b7",
+    "pipeline_v2/experiments/cm4_r32_pilot/tests/test_runner.py": "abcb4d314b52ced791ccf37080f26ad469f8e8fe0cb5b030638fa062be663058"
+  },
+  "logs_sha256": {
+    "independent_tests.txt": "5331ec5a93ef2eea062f2f2c909e4eaf4665f7f8628d86a6d4c68b153b386897",
+    "pool_regression.txt": "3e7008b2f76baeb74e8a917df852fbbccdc9cd5800f19bd778b1226e31d81d90",
+    "native_regression.txt": "a27485e0a92748cfaefeb68d284a5773abcab036df5912a6d5e017cc0f7b08e7",
+    "cli_compatibility.txt": "2600ea25a38d82fb476aa8950d806f2994f270b47c2bc5f96ee39ef20d411699",
+    "cli_help.txt": "5edc1bfb03c4dbb6180d81553d149495d842710729332b3a4e97b571151e7e5e",
+    "raw_string_probe.txt": "861d97264d797237b918290a833f48a0f3c4819e9c1f59b3451806dfe142b879"
+  },
+  "local_original_logs_sha256": {
+    "independent_tests.txt": "ec9d5d23df11217b1cef0fab4422f676c1ee4b45954393df7b4666eccb2d6f07",
+    "pool_regression.txt": "822be95e2523f8e84fcb79a7409315b4b83a045cf93af096d8c0567ce64bd28c",
+    "native_regression.txt": "43a1b606f382fba9a929b962d421f52303538cc471a48fc3e977beb7c692b1b0",
+    "cli_compatibility.txt": "bf0f7eb2487e7eae0688332db828abdb34f3df4685a15379a5b167f256430f7e",
+    "cli_help.txt": "7f61b0b4c20bdd1f98a9261a1cf33704ff17ecc367801286764e3ecfb7d915b6",
+    "raw_string_probe.txt": "0a999820867ed1ca296e5ce1ff2b6105e5c423a0c2b3432f601ccadb05f13f2d"
+  },
+  "log_export": "CRLF normalized to LF only; original local hashes retained.",
+  "http_fixture": {
+    "real_network_calls": 0,
+    "reported_known_cost_usd": "0.0002",
+    "unknown_reported_cost_requests": 1,
+    "tokenizer_assets": "FIXTURE_CONSTRUCTOR_ONLY",
+    "frozen_request_and_spec_tamper": "TESTED",
+    "retry_on_503": false
+  },
+  "limitations": [
+    "Synthetic TEST_NATIVE registry fixtures plus real native Engine methods; not an official full five-group real-asset prepare run.",
+    "HTTP session.post is mocked and tokenizer constructor/render counter is a fixture, so no remote model/tokenizer attestation.",
+    "Source-permit/publication fixture uses legacy source-bound native configuration; real v5 closure/recovery/assets must pass AG preflight.",
+    "Fault after transport without wrapper receipt stays UNKNOWN; no automatic recovery from raw backend files alone.",
+    "Known native-journal costs are separate subtotals; shared-prefix/global totals remain UNKNOWN unless independently reconciled."
+  ]
+}
