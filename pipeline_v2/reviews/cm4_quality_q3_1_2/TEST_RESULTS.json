@@ -1,0 +1,44 @@
+{
+  "runs": [
+    {
+      "command": [
+        "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "pipeline_v2/experiments/cm4_q312_review/tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_grant_wrong_tool_role_hash_or_cutoff_is_rejected (test_adapter.StagedGrantTests.test_grant_wrong_tool_role_hash_or_cutoff_is_rejected) ... ok\ntest_only_matching_current_source_grant_produces_bounded_read_intent (test_adapter.StagedGrantTests.test_only_matching_current_source_grant_produces_bounded_read_intent) ... ok\ntest_taxonomy_proof_cannot_smuggle_future_verdict_fields (test_adapter.StagedGrantTests.test_taxonomy_proof_cannot_smuggle_future_verdict_fields) ... ok\ntest_taxonomy_status_alone_never_creates_a_grant (test_adapter.StagedGrantTests.test_taxonomy_status_alone_never_creates_a_grant) ... ok\ntest_unexported_source_and_unbounded_or_out_of_scope_grant_never_read (test_adapter.StagedGrantTests.test_unexported_source_and_unbounded_or_out_of_scope_grant_never_read) ... ok\ntest_wrong_source_binding_fails_closed_and_does_not_cross_candidate_ids (test_adapter.StagedGrantTests.test_wrong_source_binding_fails_closed_and_does_not_cross_candidate_ids) ... ok\ntest_caller_cannot_label_target_as_automatic_or_gold_derived (test_adapter.SubjectAndSignalTests.test_caller_cannot_label_target_as_automatic_or_gold_derived) ... ok\ntest_candidate_target_cue_explicitly_about_third_case_stays_unknown (test_adapter.SubjectAndSignalTests.test_candidate_target_cue_explicitly_about_third_case_stays_unknown) ... ok\ntest_cue_in_candidate_case_cannot_resolve_query_case_or_third_case_subject (test_adapter.SubjectAndSignalTests.test_cue_in_candidate_case_cannot_resolve_query_case_or_third_case_subject) ... ok\ntest_duplicate_source_target_warnings_keep_all_reasons_in_one_advisory (test_adapter.SubjectAndSignalTests.test_duplicate_source_target_warnings_keep_all_reasons_in_one_advisory) ... ok\ntest_duplicate_target_is_not_multiplied_into_duplicate_read_intents (test_adapter.SubjectAndSignalTests.test_duplicate_target_is_not_multiplied_into_duplicate_read_intents) ... ok\ntest_french_present_judgment_and_en_dash_range_resolve_both_marked_paragraphs (test_adapter.SubjectAndSignalTests.test_french_present_judgment_and_en_dash_range_resolve_both_marked_paragraphs) ... ok\ntest_labelled_neutral_citation_bridges_to_candidate_header_but_quoted_other_does_not (test_adapter.SubjectAndSignalTests.test_labelled_neutral_citation_bridges_to_candidate_header_but_quoted_other_does_not) ... ok\ntest_reporter_year_and_judge_cues_remain_advisory_and_tp_safe (test_adapter.SubjectAndSignalTests.test_reporter_year_and_judge_cues_remain_advisory_and_tp_safe) ... ok\ntest_target_refs_must_bind_visible_evidence_and_cannot_name_hidden_future_rows (test_adapter.SubjectAndSignalTests.test_target_refs_must_bind_visible_evidence_and_cannot_name_hidden_future_rows) ... ok\ntest_year_reporter_signer_quoted_judge_and_adoption_are_distinct_nonblocking_cues (test_adapter.SubjectAndSignalTests.test_year_reporter_signer_quoted_judge_and_adoption_are_distinct_nonblocking_cues) ... ok\ntest_exact_case_hash_subject_and_unique_marker_locate_metadata_only (test_resolver.TargetResolutionTests.test_exact_case_hash_subject_and_unique_marker_locate_metadata_only) ... ok\ntest_french_paragraph_marker_keeps_original_utf8_byte_offsets (test_resolver.TargetResolutionTests.test_french_paragraph_marker_keeps_original_utf8_byte_offsets) ... ok\ntest_invalid_or_duplicate_requested_markers_fail_closed (test_resolver.TargetResolutionTests.test_invalid_or_duplicate_requested_markers_fail_closed) ... ok\ntest_missing_marker_unmarked_source_and_heading_are_not_resolved_as_paragraph (test_resolver.TargetResolutionTests.test_missing_marker_unmarked_source_and_heading_are_not_resolved_as_paragraph) ... ok\ntest_paragraph_inside_quote_has_unresolved_ownership (test_resolver.TargetResolutionTests.test_paragraph_inside_quote_has_unresolved_ownership) ... ok\ntest_repeated_paragraph_number_is_ambiguous_without_occurrence_binding (test_resolver.TargetResolutionTests.test_repeated_paragraph_number_is_ambiguous_without_occurrence_binding) ... ok\ntest_wrong_case_hash_or_subject_is_unknown (test_resolver.TargetResolutionTests.test_wrong_case_hash_or_subject_is_unknown) ... ok\n\n----------------------------------------------------------------------\nRan 23 tests in 0.019s\n\nOK\n"
+    },
+    {
+      "command": [
+        "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "pipeline_v2.experiments.cm4_q311_history.tests.test_offline_history",
+        "pipeline_v2.experiments.cm4_q31_review.tests.test_offline_review",
+        "pipeline_v2.experiments.context_manager_v2.tests.test_whole_case_source_index"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "...........................................................\n----------------------------------------------------------------------\nRan 59 tests in 0.110s\n\nOK\n"
+    }
+  ],
+  "code_sha256": {
+    "pipeline_v2/experiments/cm4_q312_review/__init__.py": "2ed6ea1966c9cc4a5cad3a800d4410a777d1a9ddcb79bdedb7893db18e5b1e9d",
+    "pipeline_v2/experiments/cm4_q312_review/__main__.py": "8d82eb05424a20d24a1799fcdf4c9c9b8dc610241159adb5f1677b6978c2a986",
+    "pipeline_v2/experiments/cm4_q312_review/adapter.py": "1fc80a82d0f273597a83bf3f2e1069ee597bd6fac66c11ce85eac97dcaa087b9",
+    "pipeline_v2/experiments/cm4_q312_review/features.py": "b2a6110cd86f0a7ddb03578f0a85f7da375784bcdebeabf64fe8b36711ab0e28",
+    "pipeline_v2/experiments/cm4_q312_review/resolver.py": "941e0bf5d09920d18c4c6ea1f2676ac4c3115e5facc0c3a5506d7fa412517ad3",
+    "pipeline_v2/experiments/cm4_q312_review/SCHEMA.md": "263602bcf1485f9308a30e892a3afa08129aa70b0331dd39ed957874c5126d60",
+    "pipeline_v2/experiments/cm4_q312_review/tests/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "pipeline_v2/experiments/cm4_q312_review/tests/test_adapter.py": "6c2cbd47fda758cf338f10af210de6f401df55581df817e9971729a24e7c605b",
+    "pipeline_v2/experiments/cm4_q312_review/tests/test_resolver.py": "f70835cfe124d386821baca2fd33e577b9605041e0900fbab70eb31d10614bfa"
+  }
+}
