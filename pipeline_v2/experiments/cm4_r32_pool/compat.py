@@ -2,6 +2,98 @@
 from hashlib import sha256
 from copy import deepcopy
 import json
+import re
+from contextvars import ContextVar
+from contextlib import contextmanager
+
+_session = ContextVar("cm4_ledger_session", default=None)
+
+def resolve_code_pin(config,path):
+    """Resolve a key independently in both historical code tables."""
+    check(isinstance(config,dict),"Invalid cm23 config")
+    binding=config.get("run_binding",{})
+    check(isinstance(binding,dict),"Invalid run_binding")
+    plan=binding.get("local_plan",{})
+    check(isinstance(plan,dict),"Invalid local_plan")
+    manifest=plan.get("manifest",{})
+    check(isinstance(manifest,dict),"Invalid plan manifest")
+    found=[]
+    for source,table in (("config.cm23.code",config.get("code",{})),("config.cm23.run_binding.local_plan.manifest.code",manifest.get("code",{}))):
+        check(isinstance(table,dict),"Invalid code pin table: "+source)
+        if path in table:
+            value=table[path]
+            check(isinstance(value,str) and re.fullmatch("[0-9a-f]{64}",value) is not None,"Invalid code pin: "+source+"/"+path)
+            found.append((source,value))
+    check(bool(found),"Missing code pin: "+path)
+    check(len({v for _,v in found})==1,"Conflicting code pins: "+path)
+    result={"path":path,"sha256":found[0][1],"sources":[source for source,_ in found]}
+    session=_session.get()
+    if session is not None:session.pins[fingerprint(result)]=result
+    return result
+
+
+def peak_rss_bytes():
+    """Process lifetime peak working set, not a per-scope allocation estimate."""
+    try:
+        import os
+        if os.name=='nt':
+            import ctypes
+            from ctypes import wintypes
+            class Counters(ctypes.Structure):
+                _fields_=[('cb',wintypes.DWORD),('PageFaultCount',wintypes.DWORD),('PeakWorkingSetSize',ctypes.c_size_t),('WorkingSetSize',ctypes.c_size_t),('QuotaPeakPagedPoolUsage',ctypes.c_size_t),('QuotaPagedPoolUsage',ctypes.c_size_t),('QuotaPeakNonPagedPoolUsage',ctypes.c_size_t),('QuotaNonPagedPoolUsage',ctypes.c_size_t),('PagefileUsage',ctypes.c_size_t),('PeakPagefileUsage',ctypes.c_size_t)]
+            counters=Counters();counters.cb=ctypes.sizeof(counters)
+            kernel=ctypes.WinDLL('kernel32');kernel.GetCurrentProcess.restype=wintypes.HANDLE
+            psapi=ctypes.WinDLL('psapi');psapi.GetProcessMemoryInfo.argtypes=[wintypes.HANDLE,ctypes.POINTER(Counters),wintypes.DWORD]
+            if not psapi.GetProcessMemoryInfo(kernel.GetCurrentProcess(),ctypes.byref(counters),counters.cb):return None
+            return counters.PeakWorkingSetSize
+        import resource,sys
+        value=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        return value if sys.platform=='darwin' else value*1024
+    except (ImportError,AttributeError,OSError):return None
+
+class LedgerSession:
+    """One-ledger bounded cache, private to a single inspection context."""
+    def __init__(self,enabled=True):
+        self.enabled=enabled;self.cached=None;self.pins={}
+        self.metrics={"ledger_reads":0,"ledger_read_bytes":0,"ledger_parses":0,"ledger_parse_bytes":0,"ledger_cache_hits":0,"cache_enabled":enabled,"max_cached_ledgers":1}
+    def ledger(self,root,files,ref,selection=None):
+        path=r31.bound(root,ref["path"],files)
+        check(set(ref)=={"path","sha256"},"Invalid provenance artifact reference")
+        check(files[ref["path"]]==ref["sha256"],"Ledger inventory digest differs")
+        stat=path.stat();signature=(stat.st_size,stat.st_mtime_ns,stat.st_ctime_ns)
+        key=(str(root.resolve()),str(path.resolve()),ref["sha256"])
+        if self.enabled and self.cached is not None and self.cached[0]==key:
+            check(signature==self.cached[1],"Ledger changed after first read")
+            self.metrics["ledger_cache_hits"]+=1
+            return self.cached[2],self.select(self.cached[3],selection)
+        raw=artifact(root,files,ref);rows=events(raw)
+        check(signature==(path.stat().st_size,path.stat().st_mtime_ns,path.stat().st_ctime_ns),"Ledger changed while reading")
+        self.metrics["ledger_reads"]+=1;self.metrics["ledger_read_bytes"]+=len(raw)
+        self.metrics["ledger_parses"]+=1;self.metrics["ledger_parse_bytes"]+=len(raw)
+        if self.enabled:self.cached=(key,signature,raw,rows)
+        return raw,self.select(rows,selection)
+
+
+    @staticmethod
+    def select(rows,selection):
+        if selection=='header':return deepcopy(rows[:1])
+        if isinstance(selection,dict):
+            action_id=selection['search_query_id']
+            starts=[e for e in rows if e.get('kind')=='action_started' and e.get('action_id')==action_id]
+            requests={e.get('request_id') for e in starts}
+            selected=[e for e in rows if e is rows[0] or e.get('action_id')==action_id or e.get('request_id') in requests]
+            return deepcopy(selected)
+        return deepcopy(rows)
+
+@contextmanager
+def ledger_session(enabled=True):
+    session=LedgerSession(enabled);token=_session.set(session)
+    try:yield session
+    finally:_session.reset(token)
+
+def ledger(root,files,ref,selection=None):
+    session=_session.get()
+    return (session or LedgerSession(False)).ledger(root,files,ref,selection)
 from pipeline_v2.agent_harness.contracts import fingerprint
 from pipeline_v2.experiments.cm4_r31_shortlist import core as r31
 
@@ -23,18 +115,18 @@ def events(raw):
     check(all(type(row.get('seq')) is int for row in rows) and all(a['seq']<b['seq'] for a,b in zip(rows,rows[1:])),'Invalid original event sequence')
     return rows
 
-def load(root,files,path,scope):
+def load(root,files,path,scope,*,selected=False):
     proof=json.loads(r31.bound(root,path,files).read_text(encoding='utf-8'),object_pairs_hook=r31.no_duplicate_keys,parse_constant=invalid_constant)
     check(proof.get('schema')=='cm4-b2-history-provenance-v1' and proof['scope']==scope,'Provenance scope/version differs')
     check(proof.get('format') in ('dual-search-branch-action-null-v1','compute-cache-null-v1'),'Unrecognized historical null format')
     common={'schema','format','scope','ledger','producer','campaign_manifest','mapping','source_run','source_case_plan'}
     extra={'branch_journal'} if proof['format']=='dual-search-branch-action-null-v1' else {'wave_plan','cache_result','code_producers','hybrids'}
     check(set(proof)==common|extra,'Unsupported provenance fields')
-    raw=artifact(root,files,proof['ledger']);rows=events(raw)
+    raw,rows=ledger(root,files,proof['ledger'],scope if selected else None)
     producer=artifact(root,files,proof['producer'])
     config=rows[0]['config'].get('cm23') or {}
-    code=config.get('code') or (((config.get('run_binding') or {}).get('local_plan') or {}).get('manifest') or {}).get('code') or {}
-    check(code.get('pipeline_v2/experiments/context_manager_v2/dual_search.py')==sha256(producer).hexdigest(),'Producer source is not bound to ledger code pin')
+    pin=resolve_code_pin(config,'pipeline_v2/experiments/context_manager_v2/dual_search.py')
+    check(pin['sha256']==sha256(producer).hexdigest(),'Producer source is not bound to ledger code pin')
     check(b"observation.get('cm4_branch_action_id')" in producer and b'cm4-dual-prepared-v1' in producer,'Unrecognized historical producer bytes')
     manifest=json.loads(artifact(root,files,proof['campaign_manifest']),object_pairs_hook=r31.no_duplicate_keys,parse_constant=invalid_constant)
     mapping=proof['mapping'];identity=rows[0]['config']['identity']
@@ -75,7 +167,7 @@ def search_link(rows,scope):
     return start,admitted[0],returned[0]
 
 def null_branches(packet,root,files):
-    proof,rows,mapping=load(root,files,packet['provenance_path'],packet['scope'])
+    proof,rows,mapping=load(root,files,packet['provenance_path'],packet['scope'],selected=True)
     start,admission,returned=search_link(rows,packet['scope'])
     check(returned['result']['observation']==packet['baseline_observation'],'Original observation export differs')
     need=packet['baseline_observation']['m6_source_need'];check(need['a_sources'][0]['source_hash']==mapping['query_source_hash'],'Mapped source hash differs from need');check(start['action']['args']['_m6_need']==need,'Original parent need differs')
@@ -103,7 +195,7 @@ def boundary(root,files,path,scope):
     prefix=[e for e in rows if e['seq']<admission['seq']]
     closes={e['action_id'] for e in prefix if e.get('kind')=='action_started' and e.get('action',{}).get('action')=='complete_source_survey'}
     check(any(e.get('kind')=='action_result' and e.get('action_id') in closes and e.get('status')=='success' for e in prefix),'Survey completion is not committed before search request')
-    ledger_raw=artifact(root,files,proof['ledger']);lines=ledger_raw.splitlines(keepends=True);kept=[]
+    ledger_raw,_=ledger(root,files,proof['ledger']);lines=ledger_raw.splitlines(keepends=True);kept=[]
     for line in lines:
         if not line.strip():kept.append(line);continue
         event=json.loads(line.decode('utf-8'),object_pairs_hook=r31.no_duplicate_keys,parse_constant=invalid_constant)
@@ -127,10 +219,10 @@ def cache_branches(proof,packet,root,files,start):
     observation=deepcopy(cached['observation']);observation['m6_source_need']=deepcopy(need)
     check(observation==packet['baseline_observation'],'Hidden cache observation differs after native need replacement')
     pins=plan['bindings']['code']
-    ledger=events(artifact(root,files,proof['ledger']));config=ledger[0]['config'].get('cm23') or {}
-    ledger_pins=config.get('code') or (((config.get('run_binding') or {}).get('local_plan') or {}).get('manifest') or {}).get('code') or {}
+    _,ledger_rows=ledger(root,files,proof['ledger'],'header');config=ledger_rows[0]['config'].get('cm23') or {}
     for name,ref in proof['code_producers'].items():
-        check(pins.get(name)==ledger_pins.get(name)==sha256(artifact(root,files,ref)).hexdigest(),'Compute producer code pin differs from wave or ledger')
+        pin=resolve_code_pin(config,name)
+        check(pins.get(name)==pin['sha256']==sha256(artifact(root,files,ref)).hexdigest(),'Compute producer code pin differs from wave or ledger')
     required={'pipeline_v2/experiments/cm4_modal_runtime/cloud_wave.py','pipeline_v2/experiments/cm4_modal_runtime/compute/cache.py','pipeline_v2/experiments/cm4_modal_runtime/compute/core.py'}
     check(required<=set(proof['code_producers']),'Compute cache producer pin missing')
     result={}

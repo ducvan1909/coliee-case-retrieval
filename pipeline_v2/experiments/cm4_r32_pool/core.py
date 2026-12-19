@@ -122,7 +122,19 @@ def allowed_score_difference(row):
     known=(len(pieces)==4 and pieces[1]=='hits' and pieces[2].isdigit() and pieces[3]=='score') or (len(pieces)==5 and pieces[1:3]==['dual_retrieval','scored_passages'] and pieces[3].isdigit() and pieces[4]=='score')
     return known and 'missing' not in row and all(type(row.get(k)) in (float,int) and (type(row[k]) is int or isfinite(row[k])) for k in ('before','after'))
 
-def inspect(manifest_path,output_path):
+def inspect(manifest_path,output_path,*,ledger_cache=True):
+    from .compat import ledger_session,peak_rss_bytes
+    import time
+    cpu=time.process_time();wall=time.perf_counter()
+    with ledger_session(ledger_cache) as session:
+        result=_inspect(manifest_path,output_path)
+        metrics=dict(session.metrics,cpu_seconds=time.process_time()-cpu,wall_seconds=time.perf_counter()-wall,peak_process_rss_bytes=peak_rss_bytes(),memory_measurement='Process RSS lifetime high-water mark, not per-inspection delta; null means unavailable')
+        for name,value in [('PERFORMANCE.json',metrics),('PIN_SOURCES.json',list(session.pins.values()))]:
+            with (Path(output_path)/name).open('x',encoding='utf-8',newline='\n') as stream:json.dump(value,stream,sort_keys=True,indent=2)
+        return result
+
+
+def _inspect(manifest_path,output_path):
     start=r31.digest(manifest_path);manifest=read(manifest_path)
     check(set(manifest)=={'schema','original_manifest','original_inventory','capture_inventory','captures','evaluation'},'Unknown manifest fields')
     check(manifest['schema']=='cm4-b2-pool-scored-v1','Unsupported adapter schema')
