@@ -1,3 +1,9 @@
+# R3.2b.3a · Gate offline ngày 20/12/2026
+
+Nhánh `codex/r32b-runtime-compat` từ `56235d5`, theo kế hoạch main `e60e81a`: [báo cáo R3.2b.3a](../reviews/cm4_quality_r3_2b_3a/REPORT.md), [CLI cho AG](../reviews/cm4_quality_r3_2b_3a/AG_HANDOFF.md). 1.047/1.047 pin khớp, nhưng cả ba native fixture probes ghi thêm 4 delivered refs khi wire sau fit không còn excerpt. Gate `BLOCKED_MISSING_MANDATORY_GUARD`; 5/5 tests công cụ PASS không phải compatibility PASS. Không triển khai R3.2b.3b, không prepare/seal/inference hoặc đổi runtime/pins. Các guard khác chưa được chứng nhận đầy đủ sau blocker quyết định. Đây là checkpoint local synthetic; phần lịch sử bên dưới giữ nguyên, không dùng làm trạng thái đã vận hành mới.
+
+---
+
 # CM4 — điểm vào hiện hành
 
 **19/12/2026 · 22:30 giờ Việt Nam · Đã duyệt triển khai hai nhánh theo [mục 6.9](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md).** [Prompt Codex và AG](plan/CM4_R32A2_RUNNER_Q313.md). Retrieval làm liên tục R3.2a.2 → R3.2b.1 → R3.2b.2, bàn giao từng mốc. Review làm Q3.1.3 offline song song. [Pilot R3.2b của AG](plan/CM4_R32B_PILOT_AG.md) vẫn BLOCKED_RUNTIME cho đến khi đạt điều kiện kỹ thuật. Chưa prepare hoặc inference.

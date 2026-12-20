@@ -1,0 +1,105 @@
+{
+  "schema": "cm4-r32b3a-validation-v1",
+  "checked_utc": "2026-12-20T11:08:00.357886+00:00",
+  "base_commit": "56235d56ca5daa155442191b9fcdc4094668d242",
+  "plan_commit": "e60e81a3777f5a2eda7d5a1f0082d06b8434f3a6",
+  "prior_runner_commit": "2e852b48914f03f213d6a91f0f5b0da7e833cde7",
+  "status": "BLOCKED_MISSING_MANDATORY_GUARD",
+  "r32b3b_implemented": false,
+  "tests": {
+    "passed": 5,
+    "skipped": 0,
+    "seconds": 16.828,
+    "command": "CM4_R32_METADATA_ROOT=<metadata-repo> <repo-venv>/Scripts/python.exe -X utf8 -B -m unittest pipeline_v2.experiments.cm4_r32_runtime_compat.tests.test_exact_pins pipeline_v2.experiments.cm4_r32_runtime_compat.tests.test_historical_matrix -v"
+  },
+  "official_cli_exit": 2,
+  "source_sha256": {
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/core.py": "67fdbff68fa9e4312caf5e7b7d3f64f1956f91e3e1ad8b27e636e7f7ddbc8169",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/probe.py": "73c46a370dc16d7357ca68a798e7541c6f5f298c894e3e10b4556fbf14dbe13c",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/__init__.py": "f8a88be23221bbdab307545a303fed14f5a1fbafb1c26221e58dbeb060f5103c",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/__main__.py": "c2b300cabbb0b46b4109c9c9da80d629d5518457105ecfebe8c83738d5c81311",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/tests/test_exact_pins.py": "82b1c6d1fe84d34bff7ba14b1d2353043ff5afc0a93179f53c1299a680aa0b11",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/tests/test_historical_matrix.py": "7160c49ae5939d4f4ce519792dcb67d6b11fc8dcd485b036e11623e05cdc4975"
+  },
+  "evidence_sha256": {
+    "MATRIX.json": "a0226abe37fd5d9f0b23d6ba2ba95f8e95a9ef790aedca7b6bb0f2d886df23f5",
+    "SUMMARY.json": "fed7bea5679712bf4f8ef59b694823beac22379fd150c2de7eea801442d29fd2",
+    "validation_logs/independent_tests.txt": "0f4a33112d3ae3a25cfaacb6c03ff960bf13154ceab877c2599e7049f9a7e193",
+    "validation_logs/official_cli.txt": "4fb4550ba6078769580c34ebb2ecc10842a02838718ed6d6bc4c2c6f8c87d1d4"
+  },
+  "input_audit_sha256": "0cf7f3531e3885676871211f24830fe7209f314d4ca3e97240378c033f0ad065",
+  "plans": [
+    {
+      "run_id": "PROD_SELECTED10_EVFIX",
+      "query_case_id": "024310.txt",
+      "plan_path": "cache/cm4-runs/selected10-evidencefix-20261213/cases/0001-024310/PLAN.json",
+      "plan_sha256": "24461db6a4cab110c249b3b6b079f10a14d313b5c0b7c46f3482d4e82f891b21",
+      "code_pin_count": 206,
+      "history_source_version": "cm4-inline-release-schema-recovery-v1",
+      "response_schema_recovery_present": false,
+      "inherited_recovery_authorities_present": false
+    },
+    {
+      "run_id": "PROD_SELECTED10_EVFIX",
+      "query_case_id": "053591.txt",
+      "plan_path": "cache/cm4-runs/selected10-evidencefix-20261213/cases/0002-053591/PLAN.json",
+      "plan_sha256": "cdf4fcfbcee99dbe3a8d939943040e2e4cd11226ff4b7c44ddbefb5c274c1fec",
+      "code_pin_count": 206,
+      "history_source_version": null,
+      "response_schema_recovery_present": false,
+      "inherited_recovery_authorities_present": false
+    },
+    {
+      "run_id": "PROD_SELECTED10_EVFIX",
+      "query_case_id": "016438.txt",
+      "plan_path": "cache/cm4-runs/selected10-evidencefix-20261213/cases/0003-016438/PLAN.json",
+      "plan_sha256": "7b69c955384abed49f976c521a973e71b1b031fad5334de938f218a55ec8f493",
+      "code_pin_count": 209,
+      "history_source_version": "cm4-source-context-recovery-v1",
+      "response_schema_recovery_present": false,
+      "inherited_recovery_authorities_present": false
+    },
+    {
+      "run_id": "PROD_CONTINUE_C74BFD",
+      "query_case_id": "038947.txt",
+      "plan_path": "cache/cm4-runs/continue-c74bfd5566f396690c56a784/cases/0004-038947/PLAN.json",
+      "plan_sha256": "2ebb426fb4db767ae53b39f3d3687c117c4ff6e9865093fd763840b1d08e8463",
+      "code_pin_count": 213,
+      "history_source_version": "cm4-generic-continuation-v1",
+      "response_schema_recovery_present": true,
+      "inherited_recovery_authorities_present": false
+    },
+    {
+      "run_id": "PROD_CONTINUE_C74BFD",
+      "query_case_id": "028250.txt",
+      "plan_path": "cache/cm4-runs/continue-c74bfd5566f396690c56a784/cases/0005-028250/PLAN.json",
+      "plan_sha256": "af40262ed0f3e2db9d19e099c19e53001cb64f732aa291f875793b49b661a57c",
+      "code_pin_count": 213,
+      "history_source_version": null,
+      "response_schema_recovery_present": false,
+      "inherited_recovery_authorities_present": false
+    }
+  ],
+  "environment": {
+    "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+    "executable": "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+    "platform": "win32",
+    "git": "git version 2.45.1.windows.1",
+    "packages": {
+      "jsonschema": "4.26.0",
+      "requests": "2.33.1",
+      "tokenizers": "0.22.2",
+      "pydantic": "NOT_INSTALLED",
+      "qdrant-client": "NOT_INSTALLED",
+      "jinja2": "3.1.6"
+    }
+  },
+  "limits": [
+    "Matching commit content is not evidence of historical running HEAD.",
+    "Synthetic fitter/tokenizer/Hybrid backend only; no semantic quality or actual-asset attestation.",
+    "Receipt binding/no-resend/source permit guard behaviors not certified after decisive failure.",
+    "3b controller/registry/three-worker integration not implemented because all three runtimes failed gate."
+  ],
+  "source_format_note": "Final Python sources normalized to LF/single EOF newline; AST before/after identical; independent suite rerun on final bytes.",
+  "matrix_format": "Compact JSON; full evidence preserved, SUMMARY.json is human-readable projection."
+}
