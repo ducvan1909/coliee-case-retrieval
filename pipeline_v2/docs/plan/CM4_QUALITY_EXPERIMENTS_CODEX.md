@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**19/12/2026 · Đã duyệt mục 6.9** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Hướng dẫn triển khai](CM4_R32A2_RUNNER_Q313.md) · [Phạm vi pilot](CM4_R32B_PILOT_AG.md)
+**20/12/2026 · Xem mục 6.10** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Đề xuất R3.2b.3](CM4_R32B3_RUNTIME_PINS.md) · [Pilot AG](CM4_R32B_PILOT_AG.md)
 
 ## 1. Mục tiêu và ranh giới công việc
 
@@ -261,6 +261,12 @@ AG kiểm từng checkpoint khi nhận được. Chỉ AG được prepare và c
 
 - Retrieval còn lỗi chọn bảng code pin ở cả hai đường compat.py. Kết quả 51 nhóm và 10 phiên mô phỏng trong chẩn đoán chưa đủ để nghiệm thu CLI. Còn thiếu runner, import prefix bền vững, kiểm phạm vi trước network, admission, quyền đọc và receipt theo payload cuối. Chưa prepare hoặc inference.
 - Q3.1.2 đã kiểm 473 episode. 442 grant read_passage_attribution trên 327 candidate case không suy ra quyền đọc paragraph tùy ý. Trong 149 gợi ý có 104 ở query case và 45 ở candidate case. Không định vị được pinpoint lịch sử, không đề xuất đọc cho 3 FN đã vào Review. Tiếp tục tách kiểm chất lượng khỏi pilot. Không bỏ 12 thao tác. Hoãn 60 và 303 lượt.
+
+### 6.10. Kiểm chứng 20/12 · Pilot chưa qua prepare
+
+Đã đối chiếu 18 checksum thuộc bốn gói AG ngày 20261220. R3.2a.2 tại 95c9141 khớp 51/51 nhóm, 510 refs mỗi phía và 5 prefix cho 10 phiên mô phỏng. R3.2b.1 tại b108ce4 đạt kiểm mock. R3.2b.2 tại 2e852b4 bị chặn do code pin, chưa preflight thành công, chưa seal, chưa gọi provider. [Điều tra và phạm vi đề xuất tiếp theo](CM4_R32B3_RUNTIME_PINS.md). Quyền AG tại mục 6.8 giữ nguyên.
+
+Q3.1.3 tại c039e3c kiểm 473 episode. 033345 và 064454 dừng ở NO_SIGNAL. 030760 có tham chiếu đoạn nhưng thiếu liên kết chủ thể và quyền tương ứng. Trong 104 gợi ý phía query case, 61 từng được giao, chưa chứng minh còn hiển thị hoặc có thể bỏ. Cả 45 gợi ý phía candidate case thiếu nhãn usefulness độc lập. Không dùng nhãn suy luận làm gold, giữ đóng hướng cắt 12 lượt và hoãn 60/303.
 
 ## 7. Đối chứng, cách tính và quyết định
 

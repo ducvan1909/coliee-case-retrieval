@@ -1,6 +1,6 @@
 # CM4 — điểm vào hiện hành
 
-**19/12/2026 · 22:30 giờ Việt Nam · Đã duyệt triển khai hai nhánh theo [mục 6.9](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md).** [Prompt Codex và AG](plan/CM4_R32A2_RUNNER_Q313.md). Retrieval làm liên tục R3.2a.2 → R3.2b.1 → R3.2b.2, bàn giao từng mốc. Review làm Q3.1.3 offline song song. [Pilot R3.2b của AG](plan/CM4_R32B_PILOT_AG.md) vẫn BLOCKED_RUNTIME cho đến khi đạt điều kiện kỹ thuật. Chưa prepare hoặc inference.
+**20/12/2026 · 09:25 giờ Việt Nam · R3.2b BLOCKED_RUNTIME tại prepare.** R3.2a.2, R3.2b.1 và Q3.1.3 đã kiểm offline. Runner `2e852b4` chưa khớp pin lịch sử. Chưa seal, 0 provider call. [Ba bộ pin đã xác minh và đề xuất R3.2b.3](plan/CM4_R32B3_RUNTIME_PINS.md) · [Kết quả mục 6.10](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Quyền pilot AG](plan/CM4_R32B_PILOT_AG.md). Chưa mở rộng phạm vi.
 
 **Hiệu năng review · lịch sử nhánh thử.** [Bản ngắn](plan/CM4_REVIEW_EFFICIENCY_OVERVIEW.md) và [kế hoạch cũ](plan/CM4_REVIEW_EFFICIENCY_CODEX.md) dùng tra cứu. Sau M1 và M2a, M2b.1 và M2c.1 đã kiểm offline, M2b.2 còn BLOCKED_PROVENANCE. M2c.2 tại `f9c1ce4` tắt mặc định, bộ 173 tests còn 3 lỗi fixture lịch sử và 6 skip. Hoãn M2c.3. Main chỉ cập nhật tài liệu.
 
