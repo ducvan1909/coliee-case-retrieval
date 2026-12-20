@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**21/12/2026 · Đã duyệt kiểm offline theo mục 6.11** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Hướng dẫn Codex và AG](CM4_R32B4_DELIVERY_GATE.md)
+**21/12/2026 · Kết quả mục 6.12** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Đề xuất kiểm guard OpenRouter](CM4_R32B5_OPENROUTER_GUARD.md)
 
 ## 1. Mục tiêu và ranh giới công việc
 
@@ -285,6 +285,12 @@ Q3.1.3 tại c039e3c kiểm 473 episode. 033345 và 064454 dừng ở NO_SIGNAL.
 AG chấm mù 2 hữu ích (1 TP, 1 TN hoặc ngoài danh sách), 43 dư, 0 chưa rõ. Không có gợi ý cho ba FN đã vào Review. 31/45 đoạn bắt đầu và 30/45 kết thúc giữa từ. 43 mảnh query case chưa xác định trước đó chỉ gồm 308 byte định dạng hoặc tiêu đề. 61 đoạn được host ghi từng giao chưa chứng minh đã xuất hiện trên wire. Không tự xóa request. Giữ advisory OFF.
 
 Đính chính 030760.txt theo AUDIT_SUMMARY.json. Khoảng [21620,22059) thuộc đoạn [43]. Đoạn [23] là [9686,10139), đoạn [24] là [10139,10853) trên nguồn đã kiểm. Cả hai vẫn ngoài grant [1874,2346). Không sửa artifact đã khóa.
+
+### 6.12. Kết quả R3.2b.4 và audit delivery ngày 21/12
+
+Đối chiếu 6/6 checksum của cm4_r32b4_ag_delivery_audit_20261221. Hai CSV thô chứa cả 366 request cha của 038947.txt. Sau loại trùng theo query case và request ID, còn 1.733 request logic, 1.735 attempt và 5.650 lượt ref. Không phát hiện ref thiếu hoặc thay đổi so với body lưu trong attempt.json. 224 request và 340 ref trong năm prefix đều khớp. Sáu response malformed vẫn có evidence trên body khớp theo audit, trong đó một request không ghi ref. Phân biệt nhận response với chấp nhận action. 61/61 đoạn query case từng giao có trong lịch sử nhưng không còn hiển thị tại cutoff. Không dùng kết quả này để cắt đọc lại hoặc khẳng định model sử dụng đoạn đó.
+
+Guard b7305b0 đạt 66/66 probe và 9/9 regression trên ba runtime trong fixture. Đường ModalQwenTransport khác durable_api_transport của runner 2e852b4. [Đề xuất R3.2b.5](CM4_R32B5_OPENROUTER_GUARD.md) chỉ kiểm offline, chưa duyệt. Chưa mở lại 3b, chưa migration. Quyền pilot có điều kiện theo mục 6.8 không thay đổi, chưa đủ điều kiện thực thi.
 
 ## 7. Đối chứng, cách tính và quyết định
 

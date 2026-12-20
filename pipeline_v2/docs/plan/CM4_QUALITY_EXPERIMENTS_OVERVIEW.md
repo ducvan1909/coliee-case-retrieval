@@ -14,9 +14,9 @@ Cả 102 shortlist khớp. Trong 237 cặp chung chỉ một cặp giữ nguyên
 
 Ba trong bốn án từng được chọn đúng chỉ được nhận ra ở lần đánh giá sau, khi nhu cầu đã đổi. Giữ từng lần đánh giá theo need. Kiểm khả năng dùng lại đoạn đã đọc và chi phí từng thao tác riêng.
 
-## Pilot dừng vì ghi nhận sai bằng chứng trong kiểm thử
+## Lịch sử khớp nội dung gửi, pilot còn thiếu kiểm chứng OpenRouter
 
-- Cả ba runtime ghi thêm bốn ref dù payload thử nghiệm không còn đoạn nào sau fit. Chưa xác định tần suất trên dữ liệu thật. [Đã duyệt Codex thử guard và AG kiểm năm ledger](CM4_R32B4_DELIVERY_GATE.md). Chưa triển khai ba worker.
+- Sau loại trùng, 5.650/5.650 lượt ghi ref khớp nội dung đã lưu. Cả 5 prefix đạt kiểm delivery. [Đề xuất kiểm guard trên đường OpenRouter](CM4_R32B5_OPENROUTER_GUARD.md) bằng mô phỏng HTTP trước khi quyết định mở lại ba worker.
 - AG chấm mù 2/45 gợi ý candidate case hữu ích và 43/45 dư. Đây là nhận định của AG, chưa đo tác động lên verdict. Giữ advisory OFF.
 
 Giữ cách chấm theo ID chính thức. [AG được chuẩn bị và chạy pilot](CM4_R32B_PILOT_AG.md) sau khi kiểm đủ điều kiện kỹ thuật và runtime. So BASELINE với CONTEXT trên Review gốc, Case Profile OFF và advisory OFF. Chỉ chạy search query đầu của mỗi trong 5 query case. Dừng sau pilot, chưa duyệt mở rộng hoặc tích hợp Review cải tiến.
