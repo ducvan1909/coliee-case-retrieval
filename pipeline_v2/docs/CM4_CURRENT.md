@@ -1,3 +1,11 @@
+# R3.2b.3b · Nhánh runtime compatibility · 21/12/2026
+
+Tiếp tục từ `4d29e09` theo quyết định main `4d3860d`, sau khi AG nghiệm thu R3.2b.5. Controller mới dùng ba worker process theo đúng các runtime `638ebda`, `a250c88`, `fcd2e0f`, một registry và guard R3.2b.5 trên native OpenRouter transport. [Báo cáo](../reviews/cm4_quality_r3_2b_3b/REPORT.md), [CLI cho AG](../reviews/cm4_quality_r3_2b_3b/AG_HANDOFF.md), [ma trận](../reviews/cm4_quality_r3_2b_3b/WORKER_MATRIX.json).
+
+Trạng thái đợt này là **kiểm offline bằng fixture/mock**, chưa phải campaign đã prepare hoặc operational readiness. Giữ runtime/pins/oracle/snapshot lịch sử; không merge toàn nhánh Retrieval, không inference, deploy, migration hoặc production change. AG kiểm độc lập cùng commit và tài sản/prefix/PLAN trên máy vận hành trước bước vận hành. Windows cần root pilot ngắn; unresolved UNKNOWN/RECEIVED/SENDING phải dừng, không gửi lại hoặc cấp lại ngân sách. Dừng phạm vi Codex sau R3.2b.3b; các gate lịch sử bên dưới giữ nguyên theo thời điểm ghi.
+
+---
+
 # R3.2b.5 · Native OpenRouter offline · 21/12/2026
 
 Theo main `290e81e`, [kiểm guard trên durable_api_transport/OpenRouter](../reviews/cm4_quality_r3_2b_5/REPORT.md) đạt 30 ca × 3 runtime với effective profile của năm PLAN và tokenizer đã pin; source/metadata trước/sau khớp. Có đối chứng native không guard tái hiện false delivery và các ca recovery, UNKNOWN, mất proof, khác session, đổi receipt metadata. **Gate tiếp R3.2b.3b vẫn BLOCKED_WAITING_AG**: cần báo cáo AG cùng commit, đủ ba runtime và mục 6.13. Authorization tiếp 3b đã có khi đủ điều kiện; chưa mở worker/campaign, prepare, inference, migration hoặc Advisory. [CLI bàn giao](../reviews/cm4_quality_r3_2b_5/AG_HANDOFF.md). Đây là fixture HTTP, không phải kiểm xong lịch sử hoặc nghiệm thu vận hành.

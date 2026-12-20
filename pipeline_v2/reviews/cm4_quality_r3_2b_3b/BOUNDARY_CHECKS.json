@@ -1,0 +1,68 @@
+{
+  "static_adapter": {
+    "status": "PASS",
+    "profile": "SYNTHETIC_FULL_STATIC_ADAPTER_STATE_SETUP",
+    "donor_commit": "2e852b48914f03f213d6a91f0f5b0da7e833cde7",
+    "scopes": 1,
+    "observations": 2,
+    "sessions": 2,
+    "prefixes": 1,
+    "new_attempts": 0,
+    "permission_grants": []
+  },
+  "prepare_assembly": {
+    "status": "PASS",
+    "profile": "SYNTHETIC_PREPARE_NATIVE_ASSEMBLY",
+    "sessions": 10,
+    "prefixes": 5,
+    "new_attempts": 0,
+    "actual_pool_state_compat_imports": true,
+    "limitation": "core.setup static adapter validation replaced by preverified synthetic staging; not an end-to-end real adapter acceptance"
+  },
+  "prepare_scope_gate": {
+    "status": "PASS_EXPECTED_REJECTION",
+    "profile": "SYNTHETIC_NATIVE_PREPARE_SCOPE_GATE",
+    "expected": "Native pilot requires exact five approved scopes",
+    "exit_code": 1,
+    "pilot_created": false,
+    "command": [
+      "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "-m",
+      "pipeline_v2.experiments.cm4_r32_multiworker",
+      "prepare",
+      "--adapter",
+      "E:\\Git\\coliee-case-retrieval\\cache\\r32b3b-fullstatic-rehearsal-02\\input\\input\\adapter.json",
+      "--selectors",
+      "E:\\Git\\coliee-case-retrieval\\cache\\r32b3b-fullstatic-rehearsal-02\\input\\input\\state-v2.json",
+      "--policy",
+      "E:\\Git\\coliee-case-retrieval\\cache\\r32pg7\\policy.json",
+      "--runtime-spec",
+      "E:\\Git\\coliee-case-retrieval\\cache\\r32pg7\\runtime-spec.json",
+      "--data-assets-root",
+      "E:\\Git\\coliee-case-retrieval",
+      "--output",
+      "E:\\Git\\coliee-case-retrieval\\cache\\r32pg7\\pilot"
+    ]
+  },
+  "external_import_origin": {
+    "runtime": "638ebda3692a0a97057db63a38004526883d7a71",
+    "unrelated_runtime_root_requests_not_imported": true,
+    "metrics": [
+      {
+        "operation": "initialize",
+        "pid": 1172,
+        "wall_seconds": 1.920818300000974,
+        "cpu_seconds": 1.953125,
+        "operation_wall_seconds": 1.920823600001313,
+        "operation_cpu_seconds": 1.953125,
+        "working_set_bytes": 84779008,
+        "peak_working_set_bytes": 100667392,
+        "rpc_wall_seconds": 1.9909864999972342,
+        "initialization_wall_seconds": 2.6789286999992328
+      }
+    ]
+  }
+}

@@ -1,0 +1,220 @@
+[
+  {
+    "name": "missing_registry",
+    "result": {
+      "ok": false,
+      "error": "RuntimeError: ValueError: Missing durable pilot registry"
+    },
+    "http_calls": 0
+  },
+  {
+    "name": "plan",
+    "result": {
+      "ok": false,
+      "error": "RuntimeError: ValueError: Native immutable input changed"
+    },
+    "http_calls": 0
+  },
+  {
+    "name": "scope",
+    "result": {
+      "ok": false,
+      "error": "RuntimeError: ValueError: Native manifest changed"
+    },
+    "http_calls": 0
+  },
+  {
+    "name": "session",
+    "result": {
+      "ok": false,
+      "error": "ValueError: Session outside worker runtime"
+    },
+    "http_calls": 0
+  },
+  {
+    "name": "timeout",
+    "runtime": "638ebda3692a0a97057db63a38004526883d7a71",
+    "results": [
+      {
+        "ok": false,
+        "error": "RuntimeError: OpenRouterTransportError: openrouter_response_unknown"
+      },
+      {
+        "ok": false,
+        "error": "RuntimeError: ValueError: Unresolved request blocks all egress"
+      },
+      {
+        "ok": false,
+        "error": "RuntimeError: ValueError: Unresolved request blocks all egress"
+      }
+    ],
+    "counts": {
+      "states": {
+        "UNKNOWN": 1
+      },
+      "requests": 1,
+      "native_ids": [
+        "b176a1639c476359b340e6b64eafd3c59720aa4421206c69b80a3bfa6e0f2a9f"
+      ]
+    },
+    "http_calls": 1
+  },
+  {
+    "name": "timeout",
+    "runtime": "a250c887cd636630c6b33bcf67c2e17d1c06d528",
+    "results": [
+      {
+        "ok": false,
+        "error": "RuntimeError: OpenRouterTransportError: openrouter_response_unknown"
+      },
+      {
+        "ok": false,
+        "error": "RuntimeError: ValueError: Unresolved request blocks all egress"
+      },
+      {
+        "ok": false,
+        "error": "RuntimeError: ValueError: Unresolved request blocks all egress"
+      }
+    ],
+    "counts": {
+      "states": {
+        "UNKNOWN": 1
+      },
+      "requests": 1,
+      "native_ids": [
+        "547293f5e4fa4766a71068d3b44d8ebe9256acd1f04df836237a0c349c962e2e"
+      ]
+    },
+    "http_calls": 1
+  },
+  {
+    "name": "timeout",
+    "runtime": "fcd2e0ffeab91742978bb5a20b3db72934b0a77c",
+    "results": [
+      {
+        "ok": false,
+        "error": "RuntimeError: OpenRouterTransportError: openrouter_response_unknown"
+      },
+      {
+        "ok": false,
+        "error": "RuntimeError: ValueError: Unresolved request blocks all egress"
+      },
+      {
+        "ok": false,
+        "error": "RuntimeError: ValueError: Unresolved request blocks all egress"
+      }
+    ],
+    "counts": {
+      "states": {
+        "UNKNOWN": 1
+      },
+      "requests": 1,
+      "native_ids": [
+        "8a119bdfbd434556327e6127adca15e13a218aa0c8d189cd8242c3d651f74744"
+      ]
+    },
+    "http_calls": 1
+  },
+  {
+    "name": "wrong_receipt_binding",
+    "result": {
+      "ok": false,
+      "error": "RuntimeError: ValueError: Recovered receipt binding differs"
+    },
+    "egress": {
+      "ok": false,
+      "error": "RuntimeError: ValueError: Unresolved request blocks all egress"
+    },
+    "counts": {
+      "states": {
+        "RECEIVED": 1
+      },
+      "requests": 1,
+      "native_ids": [
+        "b176a1639c476359b340e6b64eafd3c59720aa4421206c69b80a3bfa6e0f2a9f"
+      ]
+    },
+    "http_calls": 1
+  },
+  {
+    "name": "missing_wire",
+    "result": {
+      "ok": false,
+      "error": "RuntimeError: FileNotFoundError: [Errno 2] No such file or directory: 'E:\\\\Git\\\\coliee-case-retrieval\\\\cache\\\\r32rf6\\\\9\\\\attempts\\\\guard-855663d9ea377f96e1ba948ca1c57f94bc9a846e6456815136a0b42eab73296e-0.wire'"
+    },
+    "egress": {
+      "ok": false,
+      "error": "RuntimeError: ValueError: Unresolved request blocks all egress"
+    },
+    "counts": {
+      "states": {
+        "RECEIVED": 1
+      },
+      "requests": 1,
+      "native_ids": [
+        "b176a1639c476359b340e6b64eafd3c59720aa4421206c69b80a3bfa6e0f2a9f"
+      ]
+    },
+    "http_calls": 1
+  },
+  {
+    "name": "cross_session_receipt",
+    "result": {
+      "ok": false,
+      "error": "RuntimeError: ValueError: Recovered receipt binding differs"
+    },
+    "egress": {
+      "ok": false,
+      "error": "RuntimeError: ValueError: Unresolved request blocks all egress"
+    },
+    "counts": {
+      "states": {
+        "RECEIVED": 1,
+        "SUCCESS": 1
+      },
+      "requests": 2,
+      "native_ids": [
+        "b176a1639c476359b340e6b64eafd3c59720aa4421206c69b80a3bfa6e0f2a9f",
+        "b176a1639c476359b340e6b64eafd3c59720aa4421206c69b80a3bfa6e0f2a9f"
+      ]
+    },
+    "by_session": {
+      "855663d9ea377f96e1ba948ca1c57f94bc9a846e6456815136a0b42eab73296e": "SUCCESS",
+      "d1b981a2584faadd5edd9e631c9024bbc76f414c5b6d6c1f525b0e5942eef3a2": "RECEIVED"
+    },
+    "http_calls": 2
+  },
+  {
+    "name": "concurrent_cold_accounting",
+    "results": [
+      {
+        "ok": true
+      },
+      {
+        "ok": false,
+        "error": "RuntimeError: HarnessError: Another writer owns this run"
+      }
+    ],
+    "counts": {
+      "states": {
+        "SUCCESS": 1
+      },
+      "requests": 1,
+      "native_ids": [
+        "b176a1639c476359b340e6b64eafd3c59720aa4421206c69b80a3bfa6e0f2a9f"
+      ]
+    },
+    "accounting": {
+      "new_attempts": 1,
+      "unresolved_attempts": 0,
+      "reserved_input_tokens": 974,
+      "reserved_output_tokens": 1024,
+      "cost_usd": "UNKNOWN",
+      "cost_evidence": "Per-attempt raw transport metadata retained; no absent fees converted to zero",
+      "prefix_ownership": "Shared prefix charged once by prefix_id; never sum the two child ledgers"
+    },
+    "prefix_refs": 5,
+    "prefix_requests": 10,
+    "http_calls": 1
+  }
+]
