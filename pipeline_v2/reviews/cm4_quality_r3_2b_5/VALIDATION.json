@@ -1,0 +1,77 @@
+{
+  "schema_version": "cm4-r32b5-validation-v1",
+  "checked_utc": "2026-12-20T18:25:56.433075+00:00",
+  "base": "b7305b04d4e69f8657db637bc25d66c0efefa2ef",
+  "plan_main_commit": "290e81e",
+  "raw_matrix_path": "E:\\Git\\coliee-case-retrieval\\cache\\r32b5-main-accepted-profile.json",
+  "raw_matrix_sha256": "ad082ab8416ffd8d38b889b00564015cf67b9106e1f75ece3f509e353077d3e5",
+  "raw_matrix_bytes": 4770406,
+  "raw_matrix_committed": false,
+  "source_sha256": {
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/openrouter_cli.py": "b27cd3774fd7604103c1858156d3eaa47e269310fae26bd40b9e95251481b732",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/openrouter_guard.py": "b0ad5b38330d2dec18cbe5683ddcab0b9e6ec6a51901df49308f4205cd553f16",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/openrouter_probe.py": "51c62edea918d0a84a7e251c5febbd7057fd5e22709b6f64dea7bd82220af013",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/tests/test_openrouter_native.py": "ce1daf175ec1186007eff12beaaaa46ff1a5fce2eb998645283e0ab20c09cb8e"
+  },
+  "immutable_base_files": {
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/core.py": "67fdbff68fa9e4312caf5e7b7d3f64f1956f91e3e1ad8b27e636e7f7ddbc8169",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/probe.py": "73c46a370dc16d7357ca68a798e7541c6f5f298c894e3e10b4556fbf14dbe13c",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/delivery_guard.py": "4e51234bfe7341d4734df80db06d083fcb28c2e185d7c42e9da4c3f0c0f0190b",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/delivery_probe.py": "bab99af5ca515f909bd805c1dc289d75f7d8e4a4137047e8e6557dfaa1e79137",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/delivery_cli.py": "9bc58eb3d1a20e4ae2cd6969cc21fa6c584bf39d14b4a1d140f526e85d2dfeab",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/tests/test_exact_pins.py": "82b1c6d1fe84d34bff7ba14b1d2353043ff5afc0a93179f53c1299a680aa0b11",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/tests/test_historical_matrix.py": "7160c49ae5939d4f4ce519792dcb67d6b11fc8dcd485b036e11623e05cdc4975",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/tests/test_delivery_guard.py": "b7773db0d28ceca7eebfc25fe59b5f3d2de9b4cbe3a2a19ca87cae2c47cb8985",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/tests/test_delivery_matrix.py": "7a6506969812bb4a84b7e02107bf452314ed11bc8099f23169b6d0402efd829b"
+  },
+  "versions": {
+    "requests": "2.33.1",
+    "urllib3": "2.8.0",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6"
+  },
+  "embedding_lock_sha256": "2ce6b78aefd3415e1a06ab1fc5fe3e88b3a565e175227b7ee055054db3382dd8",
+  "embedding_tokenizer_fingerprint": "1588b3e70f144e9ced344f840fdd68ab75034ecb8f8bb573a74dcd0bcaa29885",
+  "unittest": {
+    "status": "PASS",
+    "independent_agent": "r32b5_test_resume",
+    "tests_run": 20,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "environment": {
+      "CM4_R32_METADATA_ROOT": "E:/Git/coliee-case-retrieval"
+    },
+    "python": "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe",
+    "runs": [
+      {
+        "module": "pipeline_v2.experiments.cm4_r32_runtime_compat.tests.test_openrouter_native",
+        "tests_run": 5,
+        "elapsed_seconds": 97.529,
+        "flags": "-X utf8 -B -m unittest -v"
+      },
+      {
+        "modules": [
+          "pipeline_v2.experiments.cm4_r32_runtime_compat.tests.test_exact_pins",
+          "pipeline_v2.experiments.cm4_r32_runtime_compat.tests.test_historical_matrix",
+          "pipeline_v2.experiments.cm4_r32_runtime_compat.tests.test_delivery_guard",
+          "pipeline_v2.experiments.cm4_r32_runtime_compat.tests.test_delivery_matrix"
+        ],
+        "tests_run": 15,
+        "elapsed_seconds": 41.994,
+        "flags": "-X utf8 -B -m unittest -v"
+      }
+    ]
+  },
+  "ag_same_commit_report": null,
+  "next_checkpoint": "R3.2b.3b",
+  "continuation_gate": "BLOCKED_WAITING_AG",
+  "real_provider_requests": 0,
+  "real_provider_tokens": 0,
+  "real_retrieval_calls": 0,
+  "campaign_prepare": 0,
+  "migration": 0,
+  "inference": 0,
+  "python_version": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+  "code_commit_binding": "Commit containing this file; AG source_commit must match the release commit, and source_sha256 must match exact files."
+}

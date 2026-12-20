@@ -1,3 +1,9 @@
+# R3.2b.5 · Native OpenRouter offline · 21/12/2026
+
+Theo main `290e81e`, [kiểm guard trên durable_api_transport/OpenRouter](../reviews/cm4_quality_r3_2b_5/REPORT.md) đạt 30 ca × 3 runtime với effective profile của năm PLAN và tokenizer đã pin; source/metadata trước/sau khớp. Có đối chứng native không guard tái hiện false delivery và các ca recovery, UNKNOWN, mất proof, khác session, đổi receipt metadata. **Gate tiếp R3.2b.3b vẫn BLOCKED_WAITING_AG**: cần báo cáo AG cùng commit, đủ ba runtime và mục 6.13. Authorization tiếp 3b đã có khi đủ điều kiện; chưa mở worker/campaign, prepare, inference, migration hoặc Advisory. [CLI bàn giao](../reviews/cm4_quality_r3_2b_5/AG_HANDOFF.md). Đây là fixture HTTP, không phải kiểm xong lịch sử hoặc nghiệm thu vận hành.
+
+---
+
 # R3.2b.4 · Kiểm offline ngày 21/12/2026
 
 Theo kế hoạch main `2534edf`, [guard delivery ngoài runtime](../reviews/cm4_quality_r3_2b_4/REPORT.md) đạt 66/66 guard probes và 9/9 native fixture regressions trên ba snapshot; 628/628 pin hợp nhất khớp Git/filesystem trước/sau. Oracle R3.2b.3a giữ nguyên và vẫn phát hiện false delivery khi không có guard ngoài. Đây là rehearsal fixture/mock, **pilot vẫn BLOCKED_NOT_CERTIFIED**: chưa chứng nhận worker thật, asset-backed tokenizer/workload hoặc trusted prefix của AG. Không triển khai 3b, migration, prepare hay inference. [CLI bàn giao](../reviews/cm4_quality_r3_2b_4/AG_HANDOFF.md). Phần lịch sử bên dưới được giữ nguyên.
