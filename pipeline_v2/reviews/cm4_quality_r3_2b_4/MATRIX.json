@@ -1,0 +1,3216 @@
+{
+  "status": "PROTOTYPE_GUARD_VERIFIED",
+  "operational_status": "BLOCKED_NOT_CERTIFIED",
+  "runtime_results": [
+    {
+      "revision": "638ebda3692a0a97057db63a38004526883d7a71",
+      "historical_plan_pins": true,
+      "git": {
+        "total": 206,
+        "matched": 206,
+        "missing": 0,
+        "mismatched": 0
+      },
+      "filesystem_before": {
+        "total": 206,
+        "matched": 206,
+        "missing": 0,
+        "mismatched": 0
+      },
+      "filesystem_after": {
+        "total": 206,
+        "matched": 206,
+        "missing": 0,
+        "mismatched": 0
+      },
+      "probe": {
+        "native_guard_regressions": [
+          {
+            "name": "test_search_cannot_change_anchor_or_use_an_unissued_permit",
+            "status": "PASS",
+            "tests_run": 1,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0,
+            "diagnostic": null
+          },
+          {
+            "name": "test_positive_requires_identity_and_wrong_side_refs_rejected",
+            "status": "PASS",
+            "tests_run": 1,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0,
+            "diagnostic": null
+          },
+          {
+            "name": "test_passage_aliases_bind_wire_schema_and_restore_canonical_evidence",
+            "status": "PASS",
+            "tests_run": 1,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0,
+            "diagnostic": null
+          }
+        ],
+        "status": "PROTOTYPE_GUARD_VERIFIED",
+        "probes": [
+          {
+            "mode": "original_fitter",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "restored_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_visible_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": [
+                [
+                  0,
+                  1024
+                ],
+                [
+                  2320,
+                  3180
+                ],
+                [
+                  4000,
+                  4900
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "context_restored_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": null,
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "original_input_policy_frozen",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "restored_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_visible_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": [
+                [
+                  0,
+                  1024
+                ],
+                [
+                  2320,
+                  3180
+                ],
+                [
+                  4000,
+                  4900
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "context_restored_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": null,
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "original_structured",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "restored_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_visible_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": [
+                [
+                  0,
+                  1024
+                ],
+                [
+                  2320,
+                  3180
+                ],
+                [
+                  4000,
+                  4900
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "context_restored_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": null,
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "success_restore",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "restored_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_visible_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": [
+                [
+                  0,
+                  1024
+                ],
+                [
+                  2320,
+                  3180
+                ],
+                [
+                  4000,
+                  4900
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "context_restored_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": null,
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "frozen_structured_mismatch",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: transport spec changed",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "drop_all",
+            "canonical_count": 4,
+            "literal_record_count": 0,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: literal record count",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "drop_one",
+            "canonical_count": 4,
+            "literal_record_count": 3,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: literal record count",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "wrong_source",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: structured literal case_id",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "wrong_alias",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: 'unissued-ref'",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "span_truncation",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: structured literal span_bytes",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "payload_mutation",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: payload changed after admission",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "stale_receipt",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": null,
+            "provider_usage_status": "UNKNOWN_AFTER_SUBMISSION",
+            "error": "GuardBlocked: UNKNOWN: unmatched receipt",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "provider_error",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": null,
+            "provider_usage_status": "UNKNOWN_AFTER_SUBMISSION",
+            "error": "RuntimeError: fixture provider error",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "timeout",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": null,
+            "provider_usage_status": "UNKNOWN_AFTER_SUBMISSION",
+            "error": "TimeoutError: fixture outcome unknown",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "crash_resume",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": null,
+            "provider_usage_status": "UNKNOWN_AFTER_SUBMISSION",
+            "error": "TimeoutError: fixture outcome unknown",
+            "retry_error": "GuardBlocked: UNKNOWN: no resend; journal already exists",
+            "status": "PASS"
+          },
+          {
+            "mode": "direct_reply",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: unattested native received response",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "recovery_reply",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: unattested native received response",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "direct_transport",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: transport outside guarded gateway",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "direct_fallback",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: transport outside guarded gateway",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "schema_mutation",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: native request changed",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "receipt_action_mutation",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": "GuardBlocked: UNKNOWN: response action changed",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "receipt_usage_mutation",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": "GuardBlocked: UNKNOWN: native response usage changed",
+            "retry_error": null,
+            "status": "PASS"
+          }
+        ],
+        "limitation": "Synthetic native Engine original fitter with input_policy=None and original InputPolicy full profile; tokenizer/counter and remote.generate.spawn leaves mocked. Asset-backed tokenizer and campaign prefix certification UNVERIFIED. Normal fitting shown on one positive fixture/profile, not workload prevalence. No operational certification."
+      }
+    },
+    {
+      "revision": "a250c887cd636630c6b33bcf67c2e17d1c06d528",
+      "historical_plan_pins": true,
+      "git": {
+        "total": 209,
+        "matched": 209,
+        "missing": 0,
+        "mismatched": 0
+      },
+      "filesystem_before": {
+        "total": 209,
+        "matched": 209,
+        "missing": 0,
+        "mismatched": 0
+      },
+      "filesystem_after": {
+        "total": 209,
+        "matched": 209,
+        "missing": 0,
+        "mismatched": 0
+      },
+      "probe": {
+        "native_guard_regressions": [
+          {
+            "name": "test_search_cannot_change_anchor_or_use_an_unissued_permit",
+            "status": "PASS",
+            "tests_run": 1,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0,
+            "diagnostic": null
+          },
+          {
+            "name": "test_positive_requires_identity_and_wrong_side_refs_rejected",
+            "status": "PASS",
+            "tests_run": 1,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0,
+            "diagnostic": null
+          },
+          {
+            "name": "test_passage_aliases_bind_wire_schema_and_restore_canonical_evidence",
+            "status": "PASS",
+            "tests_run": 1,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0,
+            "diagnostic": null
+          }
+        ],
+        "status": "PROTOTYPE_GUARD_VERIFIED",
+        "probes": [
+          {
+            "mode": "original_fitter",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "restored_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_visible_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": [
+                [
+                  0,
+                  1024
+                ],
+                [
+                  2320,
+                  3180
+                ],
+                [
+                  4000,
+                  4900
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "context_restored_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": null,
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "original_input_policy_frozen",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "restored_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_visible_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": [
+                [
+                  0,
+                  1024
+                ],
+                [
+                  2320,
+                  3180
+                ],
+                [
+                  4000,
+                  4900
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "context_restored_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": null,
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "original_structured",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "restored_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_visible_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": [
+                [
+                  0,
+                  1024
+                ],
+                [
+                  2320,
+                  3180
+                ],
+                [
+                  4000,
+                  4900
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "context_restored_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": null,
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "success_restore",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "restored_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_visible_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": [
+                [
+                  0,
+                  1024
+                ],
+                [
+                  2320,
+                  3180
+                ],
+                [
+                  4000,
+                  4900
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "context_restored_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": null,
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "frozen_structured_mismatch",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: transport spec changed",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "drop_all",
+            "canonical_count": 4,
+            "literal_record_count": 0,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: literal record count",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "drop_one",
+            "canonical_count": 4,
+            "literal_record_count": 3,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: literal record count",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "wrong_source",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: structured literal case_id",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "wrong_alias",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: 'unissued-ref'",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "span_truncation",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: structured literal span_bytes",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "payload_mutation",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: payload changed after admission",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "stale_receipt",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": null,
+            "provider_usage_status": "UNKNOWN_AFTER_SUBMISSION",
+            "error": "GuardBlocked: UNKNOWN: unmatched receipt",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "provider_error",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": null,
+            "provider_usage_status": "UNKNOWN_AFTER_SUBMISSION",
+            "error": "RuntimeError: fixture provider error",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "timeout",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": null,
+            "provider_usage_status": "UNKNOWN_AFTER_SUBMISSION",
+            "error": "TimeoutError: fixture outcome unknown",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "crash_resume",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": null,
+            "provider_usage_status": "UNKNOWN_AFTER_SUBMISSION",
+            "error": "TimeoutError: fixture outcome unknown",
+            "retry_error": "GuardBlocked: UNKNOWN: no resend; journal already exists",
+            "status": "PASS"
+          },
+          {
+            "mode": "direct_reply",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: unattested native received response",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "recovery_reply",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: unattested native received response",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "direct_transport",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: transport outside guarded gateway",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "direct_fallback",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: transport outside guarded gateway",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "schema_mutation",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: native request changed",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "receipt_action_mutation",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": "GuardBlocked: UNKNOWN: response action changed",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "receipt_usage_mutation",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "cite_coverage_after_restore": {
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ],
+              "B_A": []
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": "GuardBlocked: UNKNOWN: native response usage changed",
+            "retry_error": null,
+            "status": "PASS"
+          }
+        ],
+        "limitation": "Synthetic native Engine original fitter with input_policy=None and original InputPolicy full profile; tokenizer/counter and remote.generate.spawn leaves mocked. Asset-backed tokenizer and campaign prefix certification UNVERIFIED. Normal fitting shown on one positive fixture/profile, not workload prevalence. No operational certification."
+      }
+    },
+    {
+      "revision": "fcd2e0ffeab91742978bb5a20b3db72934b0a77c",
+      "historical_plan_pins": true,
+      "git": {
+        "total": 213,
+        "matched": 213,
+        "missing": 0,
+        "mismatched": 0
+      },
+      "filesystem_before": {
+        "total": 213,
+        "matched": 213,
+        "missing": 0,
+        "mismatched": 0
+      },
+      "filesystem_after": {
+        "total": 213,
+        "matched": 213,
+        "missing": 0,
+        "mismatched": 0
+      },
+      "probe": {
+        "native_guard_regressions": [
+          {
+            "name": "test_search_cannot_change_anchor_or_use_an_unissued_permit",
+            "status": "PASS",
+            "tests_run": 1,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0,
+            "diagnostic": null
+          },
+          {
+            "name": "test_positive_requires_identity_and_wrong_side_refs_rejected",
+            "status": "PASS",
+            "tests_run": 1,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0,
+            "diagnostic": null
+          },
+          {
+            "name": "test_passage_aliases_bind_wire_schema_and_restore_canonical_evidence",
+            "status": "PASS",
+            "tests_run": 1,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0,
+            "diagnostic": null
+          }
+        ],
+        "status": "PROTOTYPE_GUARD_VERIFIED",
+        "probes": [
+          {
+            "mode": "original_fitter",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "restored_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_visible_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [
+                [
+                  0,
+                  1024
+                ],
+                [
+                  2320,
+                  3180
+                ],
+                [
+                  4000,
+                  4900
+                ]
+              ],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "context_restored_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": null,
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "original_input_policy_frozen",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "restored_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_visible_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [
+                [
+                  0,
+                  1024
+                ],
+                [
+                  2320,
+                  3180
+                ],
+                [
+                  4000,
+                  4900
+                ]
+              ],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "context_restored_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": null,
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "original_structured",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "restored_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_visible_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [
+                [
+                  0,
+                  1024
+                ],
+                [
+                  2320,
+                  3180
+                ],
+                [
+                  4000,
+                  4900
+                ]
+              ],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "context_restored_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": null,
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "success_restore",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "restored_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_visible_delivered_refs": [
+              "745fd5d4f8360c336b122eab419b9351cb134d0f34fdd0bad2d7770484dd7d6d",
+              "936abeac8404740547949cfbef6a1fa31a6c45a69b4d3aa508d53467fdb3bf2f",
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0",
+              "cc791f128b6cc3dcdd819c0c55ebdca13c1d286ea3efbdf4b223f1a6082c2272",
+              "f33a9176500cabbb3e11440d6fe4ca25d05b15ccd896c45a99edb298fa799c42"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [
+                [
+                  0,
+                  1024
+                ],
+                [
+                  2320,
+                  3180
+                ],
+                [
+                  4000,
+                  4900
+                ]
+              ],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "context_restored_sha256": "0d44e8fe076c90605e4fbb2c8c8a7d7af86992c11480562a49e920e3b226ab62",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": null,
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "frozen_structured_mismatch",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: transport spec changed",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "drop_all",
+            "canonical_count": 4,
+            "literal_record_count": 0,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: literal record count",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "drop_one",
+            "canonical_count": 4,
+            "literal_record_count": 3,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: literal record count",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "wrong_source",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: structured literal case_id",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "wrong_alias",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: 'unissued-ref'",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "span_truncation",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: structured literal span_bytes",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "payload_mutation",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: payload changed after admission",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "stale_receipt",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": null,
+            "provider_usage_status": "UNKNOWN_AFTER_SUBMISSION",
+            "error": "GuardBlocked: UNKNOWN: unmatched receipt",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "provider_error",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": null,
+            "provider_usage_status": "UNKNOWN_AFTER_SUBMISSION",
+            "error": "RuntimeError: fixture provider error",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "timeout",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": null,
+            "provider_usage_status": "UNKNOWN_AFTER_SUBMISSION",
+            "error": "TimeoutError: fixture outcome unknown",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "crash_resume",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": null,
+            "provider_usage_status": "UNKNOWN_AFTER_SUBMISSION",
+            "error": "TimeoutError: fixture outcome unknown",
+            "retry_error": "GuardBlocked: UNKNOWN: no resend; journal already exists",
+            "status": "PASS"
+          },
+          {
+            "mode": "direct_reply",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: unattested native received response",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "recovery_reply",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: unattested native received response",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "direct_transport",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: transport outside guarded gateway",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "direct_fallback",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: transport outside guarded gateway",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "schema_mutation",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 0,
+            "fixture_usage": null,
+            "provider_usage_status": "NOT_SUBMITTED",
+            "error": "GuardBlocked: UNKNOWN: native request changed",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "receipt_action_mutation",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": "GuardBlocked: UNKNOWN: response action changed",
+            "retry_error": null,
+            "status": "PASS"
+          },
+          {
+            "mode": "receipt_usage_mutation",
+            "canonical_count": 4,
+            "literal_record_count": 4,
+            "new_delivered_refs": [],
+            "restored_delivered_refs": [],
+            "cite_visible_delivered_refs": [
+              "9972a433d796a2e0b42e91d3b9bc0b22c1ad9a1dc78f6244943d0984151fe6a0"
+            ],
+            "cite_coverage_before": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "cite_coverage_after_restore": {
+              "B_A": [],
+              "A": [
+                [
+                  0,
+                  59
+                ]
+              ]
+            },
+            "context_before_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_after_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "context_restored_sha256": "1c61b1c99eba55f78c4be6e5c61d305ebb4de11af299a9b89cc1d89684cb215a",
+            "coverage_verified": true,
+            "progress_verified": true,
+            "receipt_status": "success",
+            "mock_network_calls": 1,
+            "fixture_usage": {
+              "input_tokens": 10,
+              "output_tokens": 2,
+              "latency_ms": 1
+            },
+            "provider_usage_status": "KNOWN_FIXTURE",
+            "error": "GuardBlocked: UNKNOWN: native response usage changed",
+            "retry_error": null,
+            "status": "PASS"
+          }
+        ],
+        "limitation": "Synthetic native Engine original fitter with input_policy=None and original InputPolicy full profile; tokenizer/counter and remote.generate.spawn leaves mocked. Asset-backed tokenizer and campaign prefix certification UNVERIFIED. Normal fitting shown on one positive fixture/profile, not workload prevalence. No operational certification."
+      }
+    }
+  ],
+  "real_provider_requests": 0,
+  "real_provider_tokens": 0,
+  "real_retrieval_calls": 0
+}

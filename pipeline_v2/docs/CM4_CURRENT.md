@@ -1,3 +1,9 @@
+# R3.2b.4 · Kiểm offline ngày 21/12/2026
+
+Theo kế hoạch main `2534edf`, [guard delivery ngoài runtime](../reviews/cm4_quality_r3_2b_4/REPORT.md) đạt 66/66 guard probes và 9/9 native fixture regressions trên ba snapshot; 628/628 pin hợp nhất khớp Git/filesystem trước/sau. Oracle R3.2b.3a giữ nguyên và vẫn phát hiện false delivery khi không có guard ngoài. Đây là rehearsal fixture/mock, **pilot vẫn BLOCKED_NOT_CERTIFIED**: chưa chứng nhận worker thật, asset-backed tokenizer/workload hoặc trusted prefix của AG. Không triển khai 3b, migration, prepare hay inference. [CLI bàn giao](../reviews/cm4_quality_r3_2b_4/AG_HANDOFF.md). Phần lịch sử bên dưới được giữ nguyên.
+
+---
+
 # R3.2b.3a · Gate offline ngày 20/12/2026
 
 Nhánh `codex/r32b-runtime-compat` từ `56235d5`, theo kế hoạch main `e60e81a`: [báo cáo R3.2b.3a](../reviews/cm4_quality_r3_2b_3a/REPORT.md), [CLI cho AG](../reviews/cm4_quality_r3_2b_3a/AG_HANDOFF.md). 1.047/1.047 pin khớp, nhưng cả ba native fixture probes ghi thêm 4 delivered refs khi wire sau fit không còn excerpt. Gate `BLOCKED_MISSING_MANDATORY_GUARD`; 5/5 tests công cụ PASS không phải compatibility PASS. Không triển khai R3.2b.3b, không prepare/seal/inference hoặc đổi runtime/pins. Các guard khác chưa được chứng nhận đầy đủ sau blocker quyết định. Đây là checkpoint local synthetic; phần lịch sử bên dưới giữ nguyên, không dùng làm trạng thái đã vận hành mới.

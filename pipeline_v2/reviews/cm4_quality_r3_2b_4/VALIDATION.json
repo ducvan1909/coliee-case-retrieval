@@ -1,0 +1,41 @@
+{
+  "schema_version": "cm4-r32b4-validation-v1",
+  "checked_utc": "2026-12-20T17:36:21.863515+00:00",
+  "base": "21be012cf541cb323a247ce68c4c13a5881802a6",
+  "plan_main_commit": "2534edf",
+  "raw_matrix_path": "E:\\Git\\coliee-case-retrieval\\cache\\r32b4-main-metadata-accepted.json",
+  "raw_matrix_sha256": "06b49c2a4b6fd7ca263ff935f7c23c849c132c692e0488be0a2a6aa6dcff7f20",
+  "raw_matrix_committed": false,
+  "compact_matrix_omits": "Only successful per-file comparison rows; all probes, native regressions and comparison totals retained.",
+  "source_sha256": {
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/delivery_cli.py": "9bc58eb3d1a20e4ae2cd6969cc21fa6c584bf39d14b4a1d140f526e85d2dfeab",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/delivery_guard.py": "4e51234bfe7341d4734df80db06d083fcb28c2e185d7c42e9da4c3f0c0f0190b",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/delivery_probe.py": "bab99af5ca515f909bd805c1dc289d75f7d8e4a4137047e8e6557dfaa1e79137",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/tests/test_delivery_guard.py": "b7773db0d28ceca7eebfc25fe59b5f3d2de9b4cbe3a2a19ca87cae2c47cb8985",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/tests/test_delivery_matrix.py": "7a6506969812bb4a84b7e02107bf452314ed11bc8099f23169b6d0402efd829b"
+  },
+  "oracle_unchanged": {
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/core.py": "67fdbff68fa9e4312caf5e7b7d3f64f1956f91e3e1ad8b27e636e7f7ddbc8169",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/probe.py": "73c46a370dc16d7357ca68a798e7541c6f5f298c894e3e10b4556fbf14dbe13c",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/tests/test_exact_pins.py": "82b1c6d1fe84d34bff7ba14b1d2353043ff5afc0a93179f53c1299a680aa0b11",
+    "pipeline_v2/experiments/cm4_r32_runtime_compat/tests/test_historical_matrix.py": "7160c49ae5939d4f4ce519792dcb67d6b11fc8dcd485b036e11623e05cdc4975"
+  },
+  "unittest": {
+    "status": "PASS",
+    "independent_agent": "r32b4_test_resume",
+    "tests_run": 15,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0,
+    "elapsed_seconds": 42.889,
+    "environment": {
+      "CM4_R32_METADATA_ROOT": "E:/Git/coliee-case-retrieval"
+    },
+    "command": "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -X utf8 -B -m unittest discover -s pipeline_v2/experiments/cm4_r32_runtime_compat/tests -p test*.py -v"
+  },
+  "real_provider_requests": 0,
+  "real_provider_tokens": 0,
+  "real_retrieval_calls": 0,
+  "prepare": 0,
+  "deploy": 0
+}
