@@ -1,5 +1,9 @@
 # R3.2b.3 · Xử lý ba bộ pin cho pilot Review
 
+**21/12/2026 · Mở R3.2b.3b offline theo mục 6.13.** Tiếp tục trên `codex/r32b-runtime-compat` từ `4d29e0978d182faca05ad2e196c653efadf1b48b`. Codex và AG đạt 90/90 ca trên ba runtime, gồm ba đối chứng không cài guard. AG xác nhận 20/20 test, không có kiểm tra bắt buộc nào UNKNOWN. Trạng thái BLOCKED_WAITING_AG cố định trong openrouter_cli.py trước khi có đối chiếu độc lập. Giữ nguyên CLI và báo cáo cũ.
+
+Bằng chứng AG tại `pipeline_v2/reviews/cm4_r32b5_ag_verification_20261221/AG_R32B5_VERIFICATION_SUMMARY.json` trên máy kiểm, SHA-256 `abf82637d61f97fa3c747a64029beac459e4cb964371920e4a3a30105eee26db`. Đối chiếu 4/4 checksum đạt. Body đã lưu và refit khớp 1.735/1.735 attempt, gồm 5 prefix với 224 request và 340 lượt ref. Raw HTTP, proof B2 thiếu và pool trước khi cắt vẫn UNKNOWN trong lịch sử. Không suy ra quyền delivery từ refit. Kiểm trực tiếp đường gửi, fitting và recovery bằng HTTP giả trong từng worker, chặn khi thiếu proof bắt buộc. Chưa cấp chứng nhận vận hành.
+
 Đã duyệt ngày 20/12/2026. [Phạm vi pilot hiện hành](CM4_R32B_PILOT_AG.md) giữ nguyên. Gói bằng chứng local tại pipeline_v2/reviews/cm4_r32b2_ag_verification_20261220/ gồm CODE_PIN_AUDIT.json, RUNTIME_READINESS_BLOCKER.json và PROBE_STATUS.json. Cập nhật ngày 21/12 theo [điều kiện mở lại 3b](CM4_R32B5_OPENROUTER_GUARD.md).
 
 ## Kết quả kiểm độc lập
