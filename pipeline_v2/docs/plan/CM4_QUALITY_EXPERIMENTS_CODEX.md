@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**20/12/2026 · Đã duyệt mục 6.10** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Hướng dẫn R3.2b.3](CM4_R32B3_RUNTIME_PINS.md) · [Pilot AG](CM4_R32B_PILOT_AG.md)
+**21/12/2026 · Mục 6.11 thay trạng thái mục 6.10** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Đề xuất kiểm delivery](CM4_R32B4_DELIVERY_GATE.md)
 
 ## 1. Mục tiêu và ranh giới công việc
 
@@ -273,6 +273,14 @@ AG kiểm từng checkpoint khi nhận được. Chỉ AG được prepare và c
 3. Tạm dừng phát triển advisory. AG kiểm độc lập reference offsets và đánh giá mù 45 gợi ý song song. Không dùng kết quả audit làm điều kiện chạy pilot khi advisory OFF.
 
 Q3.1.3 tại c039e3c kiểm 473 episode. 033345 và 064454 dừng ở NO_SIGNAL. 030760 có tham chiếu đoạn nhưng thiếu liên kết chủ thể và quyền tương ứng. Trong 104 gợi ý phía query case, 61 từng được giao, chưa chứng minh còn hiển thị hoặc có thể bỏ. Cả 45 gợi ý phía candidate case thiếu nhãn usefulness độc lập. Không dùng nhãn suy luận làm gold, giữ đóng hướng cắt 12 lượt và hoãn 60/303.
+
+### 6.11. R3.2b.3a dừng tại POST_FIT_LITERAL_DELIVERY
+
+Đã kiểm 2 checksum của cm4_r32b3a_ag_verification_20261220 và 7 của cm4_q313_ag_blind_audit_20261220. CLI tại 21be012 trả exit 2. Cả ba phiên bản khớp pin nhưng lỗi khi fitter thử nghiệm loại cả bốn excerpt và nhận receipt thành công. state.delivered từ 1 lên 5. Đây là phản ví dụ tổng hợp. Chưa kết luận run thật có lỗi tương tự. Điều kiện 3b thất bại, không prepare hoặc gọi provider. [Đề xuất bước offline tiếp theo](CM4_R32B4_DELIVERY_GATE.md).
+
+AG chấm mù 2 hữu ích (1 TP, 1 TN hoặc ngoài danh sách), 43 dư, 0 chưa rõ. Không có gợi ý cho ba FN đã vào Review. 31/45 đoạn bắt đầu và 30/45 kết thúc giữa từ. 43 mảnh query case chưa xác định trước đó chỉ gồm 308 byte định dạng hoặc tiêu đề. 61 đoạn được host ghi từng giao chưa chứng minh đã xuất hiện trên wire. Không tự xóa request. Giữ advisory OFF.
+
+Đính chính 030760.txt theo AUDIT_SUMMARY.json. Khoảng [21620,22059) thuộc đoạn [43]. Đoạn [23] là [9686,10139), đoạn [24] là [10139,10853) trên nguồn đã kiểm. Cả hai vẫn ngoài grant [1874,2346). Không sửa artifact đã khóa.
 
 ## 7. Đối chứng, cách tính và quyết định
 
