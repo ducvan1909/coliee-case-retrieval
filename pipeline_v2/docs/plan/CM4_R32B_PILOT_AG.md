@@ -18,7 +18,7 @@ Mỗi nhóm so BASELINE và CONTEXT, tổng 10 phiên Review logic. Một phiên
 
 ## Trước prepare
 
-**BLOCKED_NOT_CERTIFIED sau R3.2b.4.** Lịch sử đã qua kiểm delivery. Guard trên fixture Modal chưa chứng minh bao phủ OpenRouter. [Đề xuất kiểm offline](CM4_R32B5_OPENROUTER_GUARD.md). Không mở lại 3b hoặc prepare khi chưa đạt điều kiện và chưa có quyết định mở lại.
+**21/12 · BLOCKED_NOT_CERTIFIED.** Chỉ chuyển sang prepare sau khi Codex và AG xác nhận [điều kiện R3.2b.5](CM4_R32B5_OPENROUTER_GUARD.md) và AG nghiệm thu tích hợp R3.2b.3b. Quyền chạy có điều kiện vẫn có hiệu lực, không cần xin lại khi đạt. Chỉ execute sau khi hoàn tất kiểm tra bên dưới.
 
 **Cập nhật 20/12.** Prepare tại 2e852b4 đã dừng vì lệch mã nguồn. Giữ nguyên gói lỗi. [Đối chiếu pin](CM4_R32B3_RUNTIME_PINS.md) mới chứng minh có mã nguồn khớp. Chỉ thử lại bằng CLI chính thức sau khi có bản tương thích đã kiểm, dùng output mới và kiểm toàn bộ điều kiện bên dưới. Không sửa PLAN.json, đổi pin tại chỗ hoặc bỏ verify_runtime_code. Đã duyệt kiến trúc ba worker cách ly. Kiểm đủ ba bộ pin trước khi prepare mới. Giữ một registry chung và cùng phiên bản cho hai biến thể trong từng query case. Không chạy riêng nhóm dễ tương thích.
 

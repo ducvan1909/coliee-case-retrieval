@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**21/12/2026 · Kết quả mục 6.12** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Đề xuất kiểm guard OpenRouter](CM4_R32B5_OPENROUTER_GUARD.md)
+**21/12/2026 · Đã duyệt mục 6.13** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kiểm OpenRouter và điều kiện chuyển mốc](CM4_R32B5_OPENROUTER_GUARD.md)
 
 ## 1. Mục tiêu và ranh giới công việc
 
@@ -9,7 +9,7 @@ Tăng số candidate case gold đi đến Review và tăng tỷ lệ chọn đú
 | Hướng | Giả thuyết | Giữ cố định | Mốc tiếp theo |
 |---|---|---|---|
 | Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Đã chấm mù, tiếp tục dừng advisory |
-| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | R3.2b.4 offline theo mục 6.11 |
+| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | R3.2b.5 → R3.2b.3b có điều kiện theo mục 6.13 |
 
 **B2 đóng tại 1078845.** Quyền B đã dùng. Mục 6.2–6.3 là lịch sử, không dùng lại để chạy. Chưa cấp quyền inference mới.
 
@@ -290,7 +290,14 @@ AG chấm mù 2 hữu ích (1 TP, 1 TN hoặc ngoài danh sách), 43 dư, 0 chư
 
 Đối chiếu 6/6 checksum của cm4_r32b4_ag_delivery_audit_20261221. Hai CSV thô chứa cả 366 request cha của 038947.txt. Sau loại trùng theo query case và request ID, còn 1.733 request logic, 1.735 attempt và 5.650 lượt ref. Không phát hiện ref thiếu hoặc thay đổi so với body lưu trong attempt.json. 224 request và 340 ref trong năm prefix đều khớp. Sáu response malformed vẫn có evidence trên body khớp theo audit, trong đó một request không ghi ref. Phân biệt nhận response với chấp nhận action. 61/61 đoạn query case từng giao có trong lịch sử nhưng không còn hiển thị tại cutoff. Không dùng kết quả này để cắt đọc lại hoặc khẳng định model sử dụng đoạn đó.
 
-Guard b7305b0 đạt 66/66 probe và 9/9 regression trên ba runtime trong fixture. Đường ModalQwenTransport khác durable_api_transport của runner 2e852b4. [Đề xuất R3.2b.5](CM4_R32B5_OPENROUTER_GUARD.md) chỉ kiểm offline, chưa duyệt. Chưa mở lại 3b, chưa migration. Quyền pilot có điều kiện theo mục 6.8 không thay đổi, chưa đủ điều kiện thực thi.
+Guard b7305b0 đạt 66/66 probe và 9/9 regression trên ba runtime trong fixture. Đường ModalQwenTransport khác durable_api_transport của runner 2e852b4.
+
+### 6.13. Quyết định ngày 21/12 sau audit
+
+1. Bắt đầu [R3.2b.5](CM4_R32B5_OPENROUTER_GUARD.md) offline. Codex kiểm bằng mock tại biên HTTP. AG đối chiếu trên dữ liệu đã khóa và tokenizer đã pin.
+2. Khi hai báo cáo cùng xác nhận đủ điều kiện trên cả ba runtime cho cùng bản code, Codex tiếp tục R3.2b.3b, giữ guard trong từng worker. Không cần xin lại quyền giữa các mốc. Thiếu bằng chứng hoặc kiểm tra thất bại thì dừng phần phụ thuộc.
+3. Sau nghiệm thu runner tích hợp, AG được prepare gói mới và chỉ execute khi preflight, verify và seal đạt theo [phạm vi đã duyệt](CM4_R32B_PILOT_AG.md). Giới hạn 5 nhóm đầu × 2 biến thể, không tự mở rộng 46 nhóm sau.
+4. Giữ advisory OFF và không migration. Trả bằng chứng để sửa lỗi trong phạm vi đã duyệt. Nếu có blocker kiến trúc cần đổi phương án, trình quyết định trước khi đổi. Các điều kiện dừng khi vận hành vẫn có hiệu lực.
 
 ## 7. Đối chứng, cách tính và quyết định
 

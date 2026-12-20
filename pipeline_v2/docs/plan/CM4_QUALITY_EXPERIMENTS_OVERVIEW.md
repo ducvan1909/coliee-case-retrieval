@@ -1,6 +1,6 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
-**21/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Hai nhiệm vụ R3.2b.4](CM4_R32B4_DELIVERY_GATE.md)
+**21/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Hướng dẫn Codex và AG](CM4_R32B5_OPENROUTER_GUARD.md)
 
 ## B2 đã hoàn tất
 
@@ -16,7 +16,7 @@ Ba trong bốn án từng được chọn đúng chỉ được nhận ra ở l�
 
 ## Lịch sử khớp nội dung gửi, pilot còn thiếu kiểm chứng OpenRouter
 
-- Sau loại trùng, 5.650/5.650 lượt ghi ref khớp nội dung đã lưu. Cả 5 prefix đạt kiểm delivery. [Đề xuất kiểm guard trên đường OpenRouter](CM4_R32B5_OPENROUTER_GUARD.md) bằng mô phỏng HTTP trước khi quyết định mở lại ba worker.
+- Cả 5 prefix đạt kiểm delivery lịch sử. [Đã duyệt kiểm OpenRouter offline](CM4_R32B5_OPENROUTER_GUARD.md). Khi Codex và AG cùng xác nhận đạt trên ba phiên bản, Codex tiếp tục tích hợp ba worker, không cần xin lại xác nhận.
 - AG chấm mù 2/45 gợi ý candidate case hữu ích và 43/45 dư. Đây là nhận định của AG, chưa đo tác động lên verdict. Giữ advisory OFF.
 
 Giữ cách chấm theo ID chính thức. [AG được chuẩn bị và chạy pilot](CM4_R32B_PILOT_AG.md) sau khi kiểm đủ điều kiện kỹ thuật và runtime. So BASELINE với CONTEXT trên Review gốc, Case Profile OFF và advisory OFF. Chỉ chạy search query đầu của mỗi trong 5 query case. Dừng sau pilot, chưa duyệt mở rộng hoặc tích hợp Review cải tiến.
