@@ -1,6 +1,6 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
-**19/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Retrieval](CM4_R31_FOLLOWUP_RETRIEVAL.md) · [Review](CM4_Q31_REVIEW_OFFLINE.md) · [AG](CM4_R31_FOLLOWUP_AG.md)
+**21/12/2026** · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Hai nhiệm vụ R3.2b.4](CM4_R32B4_DELIVERY_GATE.md)
 
 ## B2 đã hoàn tất
 
@@ -16,7 +16,7 @@ Ba trong bốn án từng được chọn đúng chỉ được nhận ra ở l�
 
 ## Pilot dừng vì ghi nhận sai bằng chứng trong kiểm thử
 
-- Cả ba runtime ghi thêm bốn ref dù payload thử nghiệm không còn đoạn nào sau fit. Chưa xác định tần suất trên dữ liệu thật. [Đề xuất kiểm trước khi chọn cách xử lý](CM4_R32B4_DELIVERY_GATE.md). Chưa triển khai ba worker.
+- Cả ba runtime ghi thêm bốn ref dù payload thử nghiệm không còn đoạn nào sau fit. Chưa xác định tần suất trên dữ liệu thật. [Đã duyệt Codex thử guard và AG kiểm năm ledger](CM4_R32B4_DELIVERY_GATE.md). Chưa triển khai ba worker.
 - AG chấm mù 2/45 gợi ý candidate case hữu ích và 43/45 dư. Đây là nhận định của AG, chưa đo tác động lên verdict. Giữ advisory OFF.
 
 Giữ cách chấm theo ID chính thức. [AG được chuẩn bị và chạy pilot](CM4_R32B_PILOT_AG.md) sau khi kiểm đủ điều kiện kỹ thuật và runtime. So BASELINE với CONTEXT trên Review gốc, Case Profile OFF và advisory OFF. Chỉ chạy search query đầu của mỗi trong 5 query case. Dừng sau pilot, chưa duyệt mở rộng hoặc tích hợp Review cải tiến.

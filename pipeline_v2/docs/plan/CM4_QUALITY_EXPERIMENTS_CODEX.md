@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**21/12/2026 · Mục 6.11 thay trạng thái mục 6.10** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Đề xuất kiểm delivery](CM4_R32B4_DELIVERY_GATE.md)
+**21/12/2026 · Đã duyệt kiểm offline theo mục 6.11** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Hướng dẫn Codex và AG](CM4_R32B4_DELIVERY_GATE.md)
 
 ## 1. Mục tiêu và ranh giới công việc
 
@@ -8,8 +8,8 @@ Tăng số candidate case gold đi đến Review và tăng tỷ lệ chọn đú
 
 | Hướng | Giả thuyết | Giữ cố định | Mốc tiếp theo |
 |---|---|---|---|
-| Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | AG audit mù, tạm dừng advisory |
-| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | R3.2b.3a → R3.2b.3b theo mục 6.10 |
+| Review Quality | Prompt phù hợp, phân biệt nguồn và lấy đúng đoạn còn thiếu giúp giảm nhầm nguồn và bác sai | Đầu ra Survey, search query, passage, điểm, shortlist và cặp được giao Review | Đã chấm mù, tiếp tục dừng advisory |
+| Retrieval Quality | Ngữ cảnh gắn đúng chủ thể có thể giúp reranker phân biệt passage | Retrieval, fusion, pool, thứ tự documents, model và quy tắc Top 10 | R3.2b.4 offline theo mục 6.11 |
 
 **B2 đóng tại 1078845.** Quyền B đã dùng. Mục 6.2–6.3 là lịch sử, không dùng lại để chạy. Chưa cấp quyền inference mới.
 
@@ -276,7 +276,11 @@ Q3.1.3 tại c039e3c kiểm 473 episode. 033345 và 064454 dừng ở NO_SIGNAL.
 
 ### 6.11. R3.2b.3a dừng tại POST_FIT_LITERAL_DELIVERY
 
-Đã kiểm 2 checksum của cm4_r32b3a_ag_verification_20261220 và 7 của cm4_q313_ag_blind_audit_20261220. CLI tại 21be012 trả exit 2. Cả ba phiên bản khớp pin nhưng lỗi khi fitter thử nghiệm loại cả bốn excerpt và nhận receipt thành công. state.delivered từ 1 lên 5. Đây là phản ví dụ tổng hợp. Chưa kết luận run thật có lỗi tương tự. Điều kiện 3b thất bại, không prepare hoặc gọi provider. [Đề xuất bước offline tiếp theo](CM4_R32B4_DELIVERY_GATE.md).
+Đã kiểm 2 checksum của cm4_r32b3a_ag_verification_20261220 và 7 của cm4_q313_ag_blind_audit_20261220. CLI tại 21be012 trả exit 2. Cả ba phiên bản khớp pin nhưng lỗi khi fitter thử nghiệm loại cả bốn excerpt và nhận receipt thành công. state.delivered từ 1 lên 5. Đây là phản ví dụ tổng hợp. Chưa kết luận run thật có lỗi tương tự. Điều kiện 3b thất bại, không prepare hoặc gọi provider. [Phân công đã duyệt](CM4_R32B4_DELIVERY_GATE.md).
+
+1. Codex thử guard bên ngoài ba runtime, chỉ fixture/mock, giữ nguyên mã nguồn và pin lịch sử.
+2. AG đồng thời kiểm toàn bộ lịch sử delivery trên năm ledger, gồm prefix Survey, Review, TP/FP/FN và 61 đoạn từng được host ghi đã giao. Không đợi CLI mới để lập kết quả độc lập.
+3. Tiếp tục dừng advisory và R3.2b.3b. Quyền pilot có điều kiện vẫn giữ nguyên nhưng chưa đủ điều kiện prepare. Không tự chuyển sang migration hoặc mở pilot sau khi riêng một bên kiểm đạt.
 
 AG chấm mù 2 hữu ích (1 TP, 1 TN hoặc ngoài danh sách), 43 dư, 0 chưa rõ. Không có gợi ý cho ba FN đã vào Review. 31/45 đoạn bắt đầu và 30/45 kết thúc giữa từ. 43 mảnh query case chưa xác định trước đó chỉ gồm 308 byte định dạng hoặc tiêu đề. 61 đoạn được host ghi từng giao chưa chứng minh đã xuất hiện trên wire. Không tự xóa request. Giữ advisory OFF.
 

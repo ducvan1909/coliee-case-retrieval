@@ -1,6 +1,6 @@
 # CM4 — điểm vào hiện hành
 
-**21/12/2026 · 00:01 giờ Việt Nam · BLOCKED_MISSING_MANDATORY_GUARD.** R3.2b.3a tại `21be012` khớp 1.047/1.047 pin nhưng cả ba runtime ghi thừa ref trong fixture sau fit. Điều kiện R3.2b.3b không đạt. Dừng trước prepare và inference. [Kết quả mục 6.11](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md) · [Đề xuất kiểm delivery offline](plan/CM4_R32B4_DELIVERY_GATE.md). AG đã chấm mù 45 gợi ý, giữ advisory OFF.
+**21/12/2026 · 00:04 giờ Việt Nam · Đã duyệt R3.2b.4 offline.** [Codex thử guard và AG kiểm năm ledger song song](plan/CM4_R32B4_DELIVERY_GATE.md) · [Phạm vi mục 6.11](plan/CM4_QUALITY_EXPERIMENTS_CODEX.md). Pilot vẫn BLOCKED_MISSING_MANDATORY_GUARD. Dừng R3.2b.3b và advisory. Chưa duyệt migration, không prepare hoặc inference.
 
 **Hiệu năng review · lịch sử nhánh thử.** [Bản ngắn](plan/CM4_REVIEW_EFFICIENCY_OVERVIEW.md) và [kế hoạch cũ](plan/CM4_REVIEW_EFFICIENCY_CODEX.md) dùng tra cứu. Sau M1 và M2a, M2b.1 và M2c.1 đã kiểm offline, M2b.2 còn BLOCKED_PROVENANCE. M2c.2 tại `f9c1ce4` tắt mặc định, bộ 173 tests còn 3 lỗi fixture lịch sử và 6 skip. Hoãn M2c.3. Main chỉ cập nhật tài liệu.
 
