@@ -1,6 +1,6 @@
-# R3.2b.3 · Đề xuất xử lý ba bộ pin cho pilot Review
+# R3.2b.3 · Xử lý ba bộ pin cho pilot Review
 
-Chờ chốt kiến trúc. [Phạm vi pilot hiện hành](CM4_R32B_PILOT_AG.md) giữ nguyên. Gói bằng chứng local tại pipeline_v2/reviews/cm4_r32b2_ag_verification_20261220/ gồm CODE_PIN_AUDIT.json, RUNTIME_READINESS_BLOCKER.json và PROBE_STATUS.json.
+Đã duyệt ngày 20/12/2026. [Phạm vi pilot hiện hành](CM4_R32B_PILOT_AG.md) giữ nguyên. Gói bằng chứng local tại pipeline_v2/reviews/cm4_r32b2_ag_verification_20261220/ gồm CODE_PIN_AUDIT.json, RUNTIME_READINESS_BLOCKER.json và PROBE_STATUS.json.
 
 ## Kết quả kiểm độc lập
 
@@ -14,13 +14,13 @@ Main đọc các PLAN.json theo plan_path từ CODE_PIN_AUDIT.json. Với mỗi 
 
 Tổng 1.047 đối chiếu theo từng plan, có lặp file giữa các plan. Một checkout main không giải quyết ba nhóm đầu. verify_runtime_code kiểm cả assets_root và executing_root. Không chỉ trỏ assets_root sang checkout cũ trong khi process tiếp tục import mã từ nhánh khác.
 
-## Hướng ưu tiên
+## Kiến trúc đã duyệt
 
 Giữ một pilot, một registry, một phạm vi 5 nhóm và 10 phiên. Điều phối riêng, dùng process cách ly cho từng bộ pin. Mỗi cặp BASELINE và CONTEXT phải dùng cùng code, model, tokenizer và guard. Báo kết quả theo nhóm phiên bản. Không coi đây là thử nghiệm một phiên bản Review chung trên cả năm query case. Nếu cần runtime đồng nhất, phải thiết kế migration riêng và đánh giá lại đối chứng trước khi thay.
 
-## Prompt Codex Retrieval · Hai checkpoint đề xuất
+## Prompt Codex Retrieval · Hai checkpoint liên tiếp
 
-Đọc AGENTS.md, CM4_CURRENT.md, báo cáo R3.2b.2 tại 2e852b48914f03f213d6a91f0f5b0da7e833cde7 và các tài liệu liên kết. Dùng nhánh mới codex/r32b-runtime-compat từ 56235d56ca5daa155442191b9fcdc4094668d242. Đọc kế hoạch từ main mới nhất. Không merge cả nhánh thử. Chỉ mang sang các module pilot, pool và dependency cần thiết đã rà soát. Không ghi đè file runtime đã pin. Codex dùng fixture/mock, không tạo campaign, prepare hoặc inference thật. Main phân công implementer và tester độc lập. Kiểm cuối, commit, push và bàn giao từng mốc.
+Đọc AGENTS.md, CM4_CURRENT.md, báo cáo R3.2b.2 tại 2e852b48914f03f213d6a91f0f5b0da7e833cde7 và các tài liệu liên kết. Dùng nhánh mới codex/r32b-runtime-compat từ 56235d56ca5daa155442191b9fcdc4094668d242. Đọc kế hoạch từ main mới nhất. Không merge cả nhánh thử. Chỉ mang sang các module pilot, pool và dependency cần thiết đã rà soát. Không ghi đè file runtime đã pin. Codex dùng fixture/mock, không tạo campaign, prepare hoặc inference thật. Main phân công implementer và tester độc lập. Kiểm cuối, commit, push và bàn giao từng mốc. Worktree có sẵn tại C:/Users/ducva/.codex/worktrees/r32b-runtime-compat/coliee-case-retrieval. Đọc mục 6.10 và hướng dẫn này từ checkout main vì base cũ chưa chứa quyết định mới. Sau khi kiểm độc lập mốc a đạt đủ ba bộ pin, tiếp tục mốc b ngay, không chờ người dùng xác nhận. Nếu phát hiện sai lệch từ AG, xử lý trước bước phụ thuộc.
 
 1. R3.2b.3a kiểm tương thích trước mạng. Tạo công cụ kiểm ma trận đường dẫn, hash, import thực tế và API trên ba phiên bản. Dùng git blob để phát hiện thiếu nguồn và kiểm lại byte trên filesystem khi checkout. Kiểm nhanh trước bước dựng pool tốn RAM, vẫn kiểm lại tại preflight và execute. Tách chi tiết mã điều phối khỏi mã thực thi. Kiểm các import bắc cầu, Engine, Ledger, RunIdentity, transport, tokenizer, InputPolicy, recovery và profile. Liệt kê thay đổi về hành vi và guard của các bản vá sau từng phiên bản, nhất là fcd2e0f. Nếu thiếu bảo vệ bắt buộc hoặc API không tương thích, dừng phần phụ thuộc và báo bằng chứng. Không tự hạ guard hay chuyển sang runtime mới.
 2. R3.2b.3b chỉ khi mốc a chứng minh khả thi. Tách worker process theo bộ pin, không dùng đổi sys.path trong process đã import. Gắn binding cho source, môi trường, runner bổ sung, assets, plan, prefix và session. Tái dùng tài sản kiểm đúng digest mà không sao chép credential. Giữ kiểm đầy đủ cả hai root. Một registry điều phối duy nhất, chống gửi trùng sau crash hoặc thay worker. Không cấp lại ngân sách, tính prefix một lần, không dùng lẫn state hoặc receipt. Thử cả ba bộ pin qua đường native với transport giả và 5 × 2 phiên. Test sai phiên bản, pin xung đột, sai import, worker đã dừng, in-flight, timeout, đổi plan sau seal, scope thứ hai và mất registry. Không chạy lại lịch sử.
@@ -31,6 +31,8 @@ Mỗi mốc lưu CLI, báo cáo, ma trận, giới hạn và lệnh tái hiện 
 
 Kiểm độc lập ma trận trên cả 5 plan và checkout thực. Giữ nguồn chỉ đọc. Sau mốc a báo kết quả offline, chưa chạy thật. Sau mốc b chỉ prepare mới trong phạm vi đã duyệt nếu mọi điều kiện runtime và guard đạt. Dùng nguyên CLI, không vá config lịch sử hoặc bổ sung pin bằng tay. Thiếu bất kỳ phiên bản nào thì dừng trước network, không chạy riêng một phần. Theo runbook và monitoring. Không mở rộng 46 nhóm sau.
 
-## Review · Công việc độc lập đề xuất
+## Prompt AG · Bắt đầu kiểm Review ngay, độc lập với Retrieval
 
 Giữ advisory OFF. Đầu tiên kiểm reference offsets theo đúng source hash, byte UTF-8 và trích đoạn được phép. Ghi riêng lỗi nguồn và lỗi diễn giải. Đánh giá mù 45 gợi ý candidate case theo need, ngữ cảnh đã thấy và nội dung bổ sung. Phân biệt hữu ích, dư và không đủ căn cứ. Không xem verdict, gold hoặc lý do do prototype tự chấm trước khi khóa nhãn. Nhãn do agent suy luận ghi riêng, không gọi là gold hoặc nhãn người chấm. Báo 61 đoạn từng được giao riêng với các đoạn thực sự còn hiển thị. Không tích hợp runtime hoặc tự loại request.
+
+Dùng gói cm4_q313_ag_verification_20261220/ trong pipeline_v2/reviews/ và nguồn tương ứng đã khóa. Xuất sang thư mục mới, giữ nguyên checksum cũ. Tách bảng ánh xạ khỏi dữ liệu chấm mù, ghi từng ID gợi ý, kiểm offsets và lý do đánh giá. Khóa kết quả trước khi nối nhãn. Báo đủ 45 mục, kể cả mục thiếu bằng chứng. Không gọi provider cho audit hoặc phát triển thêm advisory.

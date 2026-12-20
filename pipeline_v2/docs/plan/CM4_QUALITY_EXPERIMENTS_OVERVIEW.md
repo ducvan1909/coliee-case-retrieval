@@ -14,10 +14,10 @@ Cả 102 shortlist khớp. Trong 237 cặp chung chỉ một cặp giữ nguyên
 
 Ba trong bốn án từng được chọn đúng chỉ được nhận ra ở lần đánh giá sau, khi nhu cầu đã đổi. Giữ từng lần đánh giá theo need. Kiểm khả năng dùng lại đoạn đã đọc và chi phí từng thao tác riêng.
 
-## Pilot đang dừng ở bước kiểm mã nguồn
+## Đã duyệt kiểm tương thích ba phiên bản và audit Review song song
 
-- Đã dựng đủ 102 observation và kiểm 10 phiên mô phỏng. [Ba phiên bản mã nguồn](CM4_R32B3_RUNTIME_PINS.md) khớp lần lượt với ba bộ pin. Cần kiểm khả năng chạy runner trong môi trường tương ứng trước khi AG gửi request.
-- Q3.1.3 tìm thấy 61 gợi ý đọc lại đoạn query case từng được giao. Chưa có nhãn độc lập đánh giá 45 gợi ý phía candidate case. Giữ advisory OFF và không bỏ thao tác.
+- Đã dựng đủ 102 observation và kiểm 10 phiên mô phỏng. [Ba phiên bản mã nguồn](CM4_R32B3_RUNTIME_PINS.md) khớp lần lượt với ba bộ pin. Cần kiểm khả năng chạy runner trong môi trường tương ứng trước khi AG gửi request. Codex làm R3.2b.3a rồi tiếp tục R3.2b.3b nếu cả ba phiên bản đạt.
+- Tạm dừng phát triển advisory. AG kiểm offsets và đánh giá mù 45 gợi ý phía candidate case. Báo riêng 61 đoạn query case từng được giao. Không tích hợp hoặc bỏ thao tác.
 
 Giữ cách chấm theo ID chính thức. [AG được chuẩn bị và chạy pilot](CM4_R32B_PILOT_AG.md) sau khi kiểm đủ điều kiện kỹ thuật và runtime. So BASELINE với CONTEXT trên Review gốc, Case Profile OFF và advisory OFF. Chỉ chạy search query đầu của mỗi trong 5 query case. Dừng sau pilot, chưa duyệt mở rộng hoặc tích hợp Review cải tiến.
 
