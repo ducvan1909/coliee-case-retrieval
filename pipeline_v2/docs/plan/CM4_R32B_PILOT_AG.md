@@ -1,5 +1,7 @@
 # Prompt AG · R3.2b · Pilot kỹ thuật có điều kiện
 
+**21/12 · Pilot đã dừng sau 270 attempt.** Hướng dẫn vận hành dưới đây chỉ để đối chiếu lịch sử. Quyết định hiện hành là [R3.3 offline](CM4_POST_PILOT_AUDITS.md). Không prepare, resume, chạy lại hoặc mở rộng pilot.
+
 Ngày 19/12/2026 người dùng đã duyệt AG chuẩn bị và chạy inference cho pilot này sau khi đạt điều kiện kỹ thuật và runtime. Không cần xin xác nhận lại khi đạt. Đọc AGENTS.md, [CM4_CURRENT](../CM4_CURRENT.md), [mục 6.8](CM4_QUALITY_EXPERIMENTS_CODEX.md), [runbook](../CM4_AG_RUNBOOK.md), [giám sát](../CM4_AG_MONITORING.md) và [kiểm từng CLI](CM4_R32A1_Q312_FOLLOWUP.md). Quyền mới chỉ áp dụng cho AG. Codex không vận hành thật.
 
 ## Phạm vi cố định

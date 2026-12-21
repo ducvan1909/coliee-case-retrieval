@@ -1,6 +1,8 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**21/12/2026 · Đã duyệt mục 6.13** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kiểm OpenRouter và điều kiện chuyển mốc](CM4_R32B5_OPENROUTER_GUARD.md)
+**21/12/2026 · Sau mục 6.13** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Phạm vi và prompt Q4.1, Q4.2, R3.3](CM4_POST_PILOT_AUDITS.md)
+
+Chỉ mở ba audit offline. Q4.1 và Q4.2 chưa cho phép triển khai context enrichment, sửa release legacy hoặc thay đổi runtime. Pilot đã dừng. Hoãn mọi mở rộng và chạy lại.
 
 ## 1. Mục tiêu và ranh giới công việc
 
