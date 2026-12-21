@@ -6,6 +6,14 @@
 
 **Citation Review · PLAN_ONLY · 15/12/2026.** [Bản ngắn](plan/CM4_CITATION_REVIEW_OVERVIEW.md) và [kế hoạch cho Codex](plan/CM4_CITATION_REVIEW_CODEX.md) tách hồ sơ bản án dùng lại khỏi bằng chứng đối chiếu từng viện dẫn. Đề xuất độc lập với E1-Compact. Chưa đổi runtime, campaign hay phân công vận hành.
 
+## R3.2b.3b — kiểm lại pilot ngày 21/12/2026
+
+Kiểm artifact thật lúc 19:46 giờ Việt Nam: root `E:/r3b/p`, runner cô lập `E:/r3b/wt` tại `a4544ef5b8314b5069b623ff9ea1743557b41bef`. Theo yêu cầu tiếp tục và bàn giao người dùng đính kèm, đợt này chỉ đọc campaign để khóa lại output và đánh giá offline; không prepare/seal/resume hay gửi inference mới. Trạng thái BLOCKED_NOT_CERTIFIED ở đầu trang là checkpoint trước pilot, không còn mô tả đủ trạng thái vận hành hiện có.
+
+Registry ghi 270 attempts SUCCESS, 7 session COMPLETE và 3 ACTIVE nhưng đã dừng: `024310.txt` BASELINE 50 requests, CONTEXT 17; `016438.txt` CONTEXT 33. Hai cặp cuối `038947.txt` và `028250.txt` đều COMPLETE. Không còn tiến trình pilot quan sát được. Kiểm đủ 810 file proof wire/HTTP/success; đây là kiểm hiện diện, không thay chứng nhận ngữ nghĩa hay audit toàn guard. Không chạy lại session dừng hoặc mở 46 nhóm còn lại.
+
+Bản `E:/r3b/p4_locked_final.json` có lỗi ánh xạ ID khi trích xuất, không dùng chấm điểm. Kết luận chuẩn lấy từ `cm_context.candidate_conclusions[search_query_id]` với candidate case ID và source binding rõ ràng. [Gói đánh giá offline](../reviews/cm4_r32b3b_pilot_evaluation_20261221/REPORT.md) giữ output đã khóa, hash, bảng điểm ID gold, phân rã thiếu shortlist/chưa review/từ chối và giới hạn. Usage mới từ receipt: 1.086.810 input, 18.224 output, 121.600 cached tokens; $0,10330083, 0 retry và 0 unknown cost. Prefix lịch sử tính riêng một lần, không coi session dừng sớm là savings.
+
 ## Phân công cho lần giao việc tiếp theo — 14/12/2026
 
 Người dùng giao **Codex chuẩn bị code nền/phần cơ bản và kiểm local; AG phụ trách toàn bộ chuẩn bị và vận hành run thật**. Codex bàn giao commit, kiểm fixture/mock, cách dùng CLI và hạn chế; không chọn query case, tạo/prepare campaign thật, khóa cấu hình/pins hay seal READY, kể cả offline. AG chọn query case trong phạm vi được giao, chốt campaign/continuation, kiểm tài sản/trạng thái, khóa pins, prepare/preflight/verify/seal và deploy/chạy/giám sát/đánh giá. Xem [phân công chi tiết](../../AGENTS.md), [runbook](CM4_AG_RUNBOOK.md) và [giám sát AG](CM4_AG_MONITORING.md).
