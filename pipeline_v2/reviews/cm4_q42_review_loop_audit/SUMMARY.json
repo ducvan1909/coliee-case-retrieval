@@ -1,0 +1,41 @@
+{
+  "totals": {
+    "requests": 270,
+    "input_tokens": 1086810,
+    "output_tokens": 18224,
+    "cached_tokens": 121600,
+    "cost_usd": 0.10330083,
+    "http_elapsed_ms": 1081399.0277999875
+  },
+  "completed": 7,
+  "paired_complete_query_cases": [
+    "053591.txt",
+    "038947.txt",
+    "028250.txt"
+  ],
+  "observational_only": true,
+  "proven_savings_usd": 0,
+  "field_definitions": {
+    "visible_proven_intervals": "Exact UTF-8 source slice proof only; a conservative lower bound, not all displayed text. Key: case_id, source_hash, display kind and offered conclusion schema roles. Attribution/speaker remains unverified.",
+    "new_visible_proven_bytes": "New under the current source/subject/permission-display key. A permission or display-kind transition can count as new here without globally new content.",
+    "repeated_visible_proven_bytes": "Current proven union minus new bytes under the same display/permission key; repeated host content is not itself a model reread.",
+    "content_new_bytes_ignoring_rights": "New exact source bytes against validated historical and previous deliveries, keyed only by case_id/source_hash; ignores read/cite permission and display kind.",
+    "content_repeated_bytes_ignoring_rights": "Current proven exact source union overlapping validated earlier deliveries irrespective of rights.",
+    "content_previously_delivered_absent_bytes": "Validated delivered source union absent from the current proven exact-text union; not proof of context-fitting eviction.",
+    "prior_delivered_not_visible_proven_bytes": "Rights/display-key history absent from current exact interval set; historical rights are unknown and kept separate.",
+    "reading_options": "Host menu flags and canonical alias binding at this request, not independently proven visibility or delivery.",
+    "cite_permissions": "Offered conclude_candidate schema enum authorities, with canonical alias mapping. Paths may retain legacy protocol keys solely for compatibility.",
+    "fit_comparison": "Fingerprints of saved admission and prepared representations. Admission can already be fitted; differences do not prove a particular eviction.",
+    "state_progress": "Mechanical selected state-field change; canonical_progress and passage_progress_delta retain actual before/after changes. No semantic progress guarantee.",
+    "missing_proof_records": "Text+span_bytes records failing exact source proof; unproven_display_records inventories other previews/source_span/spans representations.",
+    "cost_usd": "Observed provider receipt cost, including unsuccessful/retry receipts when present; no counterfactual avoided cost is established.",
+    "historical_prefix": "Each prefix_id counted once across its two variants, separately from all new request usage.",
+    "permission_transition_examples": "024310 CONTEXT request10=147 and 016438 CONTEXT request27=106 newly represented bytes under display/permission key; both have zero globally new source content."
+  },
+  "limitations": [
+    "Missing proof does not mean missing evidence. Overlay excerpts are excluded from exact-byte totals.",
+    "Historical rights keyed separately; no unsupported proof of historical cite permission.",
+    "No causal attribution from mechanical no-new-byte flag alone.",
+    "Provider latency, CPU and RAM unknown; HTTP elapsed is not total wall time."
+  ]
+}
