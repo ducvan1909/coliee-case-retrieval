@@ -1,0 +1,40 @@
+{
+  "joined_at_utc": "2026-12-21T13:47:18.912294+00:00",
+  "independent_lock_sha256": "16cf2deaeb88b0d0a9c49c8d83fa858ec8e1e4807af6fc57fbbfccb4cc337d9a",
+  "evaluation_source": "0d1d5b4:pipeline_v2/reviews/cm4_r32b3b_pilot_evaluation_20261221/EVALUATION.json",
+  "evaluation_sha256": "f657fe67a9ca19bec9f5f2fdaba8094e27f071c02a784202a2c603051801d310",
+  "official_labels_sha256": "4051ea64cc65153237fc7837329b994b12ba2e4ad8bf197eb8c4f166dbd914e3",
+  "pair_rows": 94,
+  "unchanged_independent_findings": true,
+  "observed_partial_pilot_aggregates": {
+    "BASELINE": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 12,
+      "completed": 4,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "CONTEXT": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 12,
+      "completed": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "limitations": [
+    "Gold scoring uses official IDs only; no duplicate-ID normalization.",
+    "Scores are observed partial pilot outputs, not full-dataset F1.",
+    "Shortlist miss includes retrieval/rerank/selection; does not isolate those stages.",
+    "Read/evidence semantic quality is not established by protocol success.",
+    "Original p4_locked_final.json alias mapping is invalid and was not scored."
+  ],
+  "need_scoped_semantic_identity_gold": "UNKNOWN;R33_NOT_READ",
+  "Q42_R33_results_read": false,
+  "verdict_changed": false,
+  "provider_calls": 0
+}

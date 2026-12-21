@@ -1,0 +1,31 @@
+{
+  "command": [
+    "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "pipeline_v2/reviews/cm4_q41_citation_audit",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "test_cross_need_conclusion_rejected (test_audit.AuditTests.test_cross_need_conclusion_rejected) ... ok\ntest_forged_digest_cannot_attest_mutated_object (test_audit.AuditTests.test_forged_digest_cannot_attest_mutated_object) ... ok\ntest_full_tuple_retains_variants (test_audit.AuditTests.test_full_tuple_retains_variants) ... ok\ntest_path_escape_and_forbidden_alias_rejected (test_audit.AuditTests.test_path_escape_and_forbidden_alias_rejected) ... ok\ntest_pending_is_separate (test_audit.AuditTests.test_pending_is_separate) ... ok\ntest_manifest_schema_excerpts_hash_mutations_are_unknown (test_audit.HostProofTests.test_manifest_schema_excerpts_hash_mutations_are_unknown) ... ok\ntest_payload_mutation_cannot_claim_host_proof (test_audit.HostProofTests.test_payload_mutation_cannot_claim_host_proof) ... ok\ntest_same_text_wrong_case_span_or_source_cannot_map_wire_alias (test_audit.HostProofTests.test_same_text_wrong_case_span_or_source_cannot_map_wire_alias) ... ok\ntest_schema_wrong_alias_or_unresolved_spec_never_validated (test_audit.HostProofTests.test_schema_wrong_alias_or_unresolved_spec_never_validated) ... ok\ntest_valid_host_and_schema_are_bounded_proofs (test_audit.HostProofTests.test_valid_host_and_schema_are_bounded_proofs) ... ok\ntest_wrong_receipt_binding_or_rid_cannot_claim_host_proof (test_audit.HostProofTests.test_wrong_receipt_binding_or_rid_cannot_claim_host_proof) ... ok\ntest_packet_role_subset_never_claims_gate_authority (test_audit.PacketProofTests.test_packet_role_subset_never_claims_gate_authority) ... ok\ntest_disjoint_visible_spans_do_not_invent_gap_coverage (test_profile_compare.ProfileInterpretationTests.test_disjoint_visible_spans_do_not_invent_gap_coverage) ... ok\ntest_inferred_judge_is_not_projected_as_explicit (test_profile_compare.ProfileInterpretationTests.test_inferred_judge_is_not_projected_as_explicit) ... ok\ntest_raw_storage_name_is_not_used_as_source_hash (test_profile_compare.ProfileInterpretationTests.test_raw_storage_name_is_not_used_as_source_hash) ... ok\ntest_same_width_source_mutation_does_not_validate (test_profile_compare.ProfileInterpretationTests.test_same_width_source_mutation_does_not_validate) ... ok\ntest_serialized_profile_keeps_hash_and_raw_offsets (test_profile_compare.ProfileInterpretationTests.test_serialized_profile_keeps_hash_and_raw_offsets) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.018s\n\nOK\n",
+  "code_sha256": {
+    "artifact_inventory.py": "1ca43cc1336065e568a96ffa86a9e9b14f2242a3703004e26a37d22c02d137b2",
+    "audit.py": "878ec0badf7ed1b7ee1b6834edbba46fa07e0d66556a451a5adcb54614b4a90a",
+    "authority_audit.py": "10a2749e66425a8c9cd7451581890e1b1a7df47f5bd0ad95040f63173ff33906",
+    "decision_history.py": "a67c488c00f64884eb1a00142fff19c69e5022f01486563a5a54267a385659b4",
+    "delivery_audit.py": "3620cbd9067f96ee752b1d0409d5bccfbb2aadb8709569de5d6b894e732da085",
+    "join_evaluation.py": "a818b0e2f68209cd1fbe725a5d4d45e4fac40f1db60ae4c3815d9109ecbebaa6",
+    "profile_audit.py": "c0c0c3c4a0962db586a62f3423256c7b5c862fd91477c13f4f01813c22caf5a9",
+    "profile_compare.py": "1f29e6b3ee109c270ddaffbac03a021fc6a1944e19c5f54f687b9cb2eea9910a",
+    "publish_findings.py": "8cd8e9a1183fbcb7da3d4dc1766645d39a2d474454ef14cddd832cd4c58ea92a",
+    "test_audit.py": "bd9c11c6035094c1ade05e312824b67ada8876fe53078742939f1a06c70ed651",
+    "test_profile_compare.py": "d4d113cba803686150a422c3fed4ab914beaa33eda7633324418b9445f686ad8",
+    "verify_source_bytes.py": "1472d5e286a47a23f8b169a1ab86e5485f7273a9ac3e113d41b3aa56cb72d47d"
+  }
+}
