@@ -18,7 +18,11 @@ Mỗi nhóm so BASELINE và CONTEXT, tổng 10 phiên Review logic. Một phiên
 
 ## Trước prepare
 
-**21/12 · BLOCKED_NOT_CERTIFIED.** Chỉ chuyển sang prepare sau khi Codex và AG xác nhận [điều kiện R3.2b.5](CM4_R32B5_OPENROUTER_GUARD.md) và AG nghiệm thu tích hợp R3.2b.3b. Quyền chạy có điều kiện vẫn có hiệu lực, không cần xin lại khi đạt. Chỉ execute sau khi hoàn tất kiểm tra bên dưới.
+**21/12 · BLOCKED_NOT_CERTIFIED.** R3.2b.5 đã đạt. AG kiểm độc lập R3.2b.3b tại `a4544ef5b8314b5069b623ff9ea1743557b41bef` trên `codex/r32b-runtime-compat`. Dùng REPORT.md và AG_HANDOFF.md trong `pipeline_v2/reviews/cm4_quality_r3_2b_3b/` tại commit đó. Quyền chạy có điều kiện vẫn có hiệu lực, không cần xin lại khi đạt.
+
+- Dùng `pipeline_v2.experiments.cm4_r32_multiworker`. Kiểm lại fixture HTTP giả, 20 request, 18 ca crash/recovery, 11 ca độc lập và regression theo báo cáo. Kiểm ba runtime và cả hai root mỗi runtime, guard, cách ly 10 phiên, chống gửi trùng và accounting một registry. Chọn đường dẫn ngắn ngoài source, thử độ dài journal trên Windows trước vận hành. Không di chuyển root đã bind.
+- Sau khi nghiệm thu runner mới dùng NATIVE prepare trên root mới chưa tồn tại. Đường thành công với nguồn thật chưa được kiểm trọn vẹn. Đối chiếu MANIFEST với PLAN, runtime spec, inventory, 5 prefix, 10 session và policy đã duyệt. Ở commit này preflight và verify cùng gọi Pilot.preflight(). Chạy đủ cả hai và ghi riêng bằng chứng đối chiếu độc lập trước seal.
+- Mỗi execute xử lý tối đa một request của một session. Gửi tuần tự, kiểm status và tiến triển sau từng lượt. max_requests áp dụng từng session, giữ giới hạn đã duyệt, không nhân ngân sách chung. Phân biệt request theo session_id và native request ID. Tính prefix một lần, giữ phí thiếu là UNKNOWN. STOP không hủy HTTP đã gửi. Khi lỗi giữ registry, WAL/SHM, journal và proof để đối soát, không tự gửi lại.
 
 **Cập nhật 20/12.** Prepare tại 2e852b4 đã dừng vì lệch mã nguồn. Giữ nguyên gói lỗi. [Đối chiếu pin](CM4_R32B3_RUNTIME_PINS.md) mới chứng minh có mã nguồn khớp. Chỉ thử lại bằng CLI chính thức sau khi có bản tương thích đã kiểm, dùng output mới và kiểm toàn bộ điều kiện bên dưới. Không sửa PLAN.json, đổi pin tại chỗ hoặc bỏ verify_runtime_code. Đã duyệt kiến trúc ba worker cách ly. Kiểm đủ ba bộ pin trước khi prepare mới. Giữ một registry chung và cùng phiên bản cho hai biến thể trong từng query case. Không chạy riêng nhóm dễ tương thích.
 
