@@ -1,5 +1,9 @@
 # CM4 — điểm vào hiện hành
 
+**21/12/2026 · 19:50 giờ Việt Nam · Pilot đã dừng, 7/10 phiên hoàn tất.** [Đánh giá offline](../reviews/cm4_r32b3b_pilot_evaluation_20261221/REPORT.md) tại `0d1d5b4`. 270 attempt SUCCESS. Chỉ 053591, 038947 và 028250 hoàn tất cả hai phía. Trên ba nhóm đó, BASELINE dùng 71 request, 251.420 input token, 0,027530100 USD. CONTEXT dùng 72 request, 272.009 input token, 0,028951035 USD. Chỉ tính receipt mới. Không mở rộng 46 nhóm, không tự resume.
+
+Gold toàn query case gồm 12 ID mỗi phía. Theo EVALUATION.json, số ngoài shortlist / đã bị loại / chưa kết luận lần lượt là 10/2/0 cho BASELINE và 9/1/2 cho CONTEXT. Hai ID chưa kết luận thuộc 024310. Chưa có gold theo search query. Ưu tiên đối chiếu đúng need và chủ thể viện dẫn ở 028250, kiểm đọc lặp ở 024310 và 016438 trước khi đề xuất thay đổi.
+
 **21/12/2026 · 10:30 giờ Việt Nam · R3.2b.3b đã bàn giao offline tại `a4544ef`.** [AG kiểm độc lập runner và pilot](plan/CM4_R32B_PILOT_AG.md) trên đúng commit. Pilot vẫn BLOCKED_NOT_CERTIFIED. Chờ AG nghiệm thu runner trước prepare, kiểm manifest với nguồn gốc trước seal. Dừng sau 5 nhóm. Giữ advisory OFF, chưa duyệt migration.
 
 **Hiệu năng review · lịch sử nhánh thử.** [Bản ngắn](plan/CM4_REVIEW_EFFICIENCY_OVERVIEW.md) và [kế hoạch cũ](plan/CM4_REVIEW_EFFICIENCY_CODEX.md) dùng tra cứu. Sau M1 và M2a, M2b.1 và M2c.1 đã kiểm offline, M2b.2 còn BLOCKED_PROVENANCE. M2c.2 tại `f9c1ce4` tắt mặc định, bộ 173 tests còn 3 lỗi fixture lịch sử và 6 skip. Hoãn M2c.3. Main chỉ cập nhật tài liệu.
