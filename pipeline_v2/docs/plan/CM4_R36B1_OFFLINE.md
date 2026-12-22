@@ -1,5 +1,15 @@
 # R3.6b.1 · Vòng đời runner và hai lượt kiểm độc lập
 
+## Cập nhật 23/12 · AG tiếp tục lượt 2 theo quyền đã duyệt
+
+Lượt 1 tại d329af7 đã bàn giao trong pipeline_v2/reviews/cm4_r36b_ag_verification_20261222/, 11/11 checksum khớp. SQ8 BASELINE gặp timeout ở lần thử 12 bước, không dùng lại root đó. Lượt 2 dùng riêng `b49f4c1f1fb50a397bdc5b01eb0ecf74bf73e245`. Đọc REPORT.md, AG_HANDOFF.md, BLOCKERS_AND_LIMITS.json và CODE_FREEZE.json tại pipeline_v2/reviews/cm4_r36b_1_runner/ trên bản mới.
+
+Main kiểm 105/105 checksum Git blob và đếm lại 58 dòng INDEPENDENT_NATIVE_AUDIT.csv. Codex kiểm ba vòng với 18 execute thành công, 6 CONCLUDED dạng unresolved và 52 PENDING, sáu phiên còn ACTIVE. Hai runtime đạt terminal trên fixture bổ sung riêng. Giới hạn ba vòng không chứng minh lỗi kết thúc. Chưa dùng kết quả này để suy chất lượng citation hoặc sẵn sàng vận hành.
+
+AG tái hiện ba vòng trên root thử mới. Sau khi đối soát, nếu state còn hợp lệ và sạch, tiếp tục bằng execute từng bước theo CLI đã duyệt để kiểm đường kết thúc. Không dùng resume để tạo tiến triển. Theo dõi bằng chứng từng bước, dừng khi terminal, blocker, lỗi, UNKNOWN, lặp vô ích hoặc hết giới hạn thử. Không chạy lại prepare trên root đã dùng. Không coi BOUNDED_LIFECYCLE_VERIFIED là COMPLETE. Tách thử STOP và fault trên fixture khác. Giữ nguyên mọi root đã cách ly.
+
+Theo RESOURCE_SUMMARY.json, trên 18 execute mock, trung vị startup_seconds 102,02 giây và total_worker_wall_seconds 134,65 giây. Đo riêng thời gian khởi tạo native, execute và status theo prefix. Không quy sang độ trễ provider. Báo riêng mức độ tái hiện timeout SQ8, lặp đọc và coverage terminal. Dừng trước R3.6c.
+
 ## Quyết định đã duyệt ngày 22/12/2026
 
 1. AG kiểm độc lập R3.6b trên worker cuối tại `d329af7c91b71fcbec852eb47ca71a9938a5b97d`.

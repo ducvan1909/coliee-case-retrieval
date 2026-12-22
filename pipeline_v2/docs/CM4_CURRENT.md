@@ -1,6 +1,6 @@
 # CM4 — điểm vào hiện hành
 
-**22/12/2026 · 20:25 giờ Việt Nam · Đã duyệt [R3.6b.1 và hai lượt kiểm AG](plan/CM4_R36B1_OFFLINE.md).** Codex Runtime phát triển CLI offline song song với AG kiểm worker cuối tại d329af7. AG tự tiếp tục kiểm đúng commit R3.6b.1 khi bàn giao. Giữ Review gốc, ba search query, sáu phiên. Chưa duyệt R3.6c, prepare campaign thật, seal vận hành hoặc inference.
+**23/12/2026 · 01:28 giờ Việt Nam · [R3.6b.1 đã bàn giao, chuyển AG lượt 2](plan/CM4_R36B1_OFFLINE.md).** AG đã kiểm d329af7. Tiếp tục kiểm offline trên b49f4c1, chưa chứng nhận sáu phiên hoàn tất. Giữ Review gốc. Chưa duyệt R3.6c, prepare campaign thật, seal vận hành hoặc inference.
 
 **22/12/2026 · 16:13 giờ Việt Nam · Đã nghiệm thu [R3.6a và mở R3.6b offline](plan/CM4_R36AB_OFFLINE.md).** Codex và AG xác minh cùng commit `d46ad3d`. Triển khai runner thử nghiệm sáu phiên và dừng sau bàn giao. Giữ Review gốc, Case Profile và Advisory OFF. Tạm dừng Q4.3c và Q4.4b. Chưa duyệt R3.6c, prepare, mở rộng pilot hay inference.
 
