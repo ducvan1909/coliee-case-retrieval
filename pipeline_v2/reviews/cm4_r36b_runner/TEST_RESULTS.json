@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "new_test_count": 74,
+  "unchanged_old_runner_regression_count": 17,
+  "total_test_count": 91,
+  "commands": [
+    {
+      "command": [
+        "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe",
+        "-B",
+        "pipeline_v2\\reviews\\cm4_r36b_runner\\test_independent.py"
+      ],
+      "test_count": 32,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_all_six_reordered_coordinator_projection_equal (__main__.RegistryTests.test_all_six_reordered_coordinator_projection_equal) ... ok\ntest_boolean_usage_rejected (__main__.RegistryTests.test_boolean_usage_rejected) ... ok\ntest_cleanup_after_explicit_connection_close (__main__.RegistryTests.test_cleanup_after_explicit_connection_close) ... ok\ntest_concurrent_reservations_only_one_wins (__main__.RegistryTests.test_concurrent_reservations_only_one_wins) ... ok\ntest_duplicate_commit_cannot_double_count (__main__.RegistryTests.test_duplicate_commit_cannot_double_count) ... ok\ntest_intent_and_sending_restart_do_not_resend (__main__.RegistryTests.test_intent_and_sending_restart_do_not_resend) ... ok\ntest_intent_only_restart_unknown (__main__.RegistryTests.test_intent_only_restart_unknown) ... ok\ntest_invalid_receipt_usage_not_attributed_as_valid (__main__.RegistryTests.test_invalid_receipt_usage_not_attributed_as_valid) ... ok\ntest_known_native_rejection_never_erases_committed_receipt (__main__.RegistryTests.test_known_native_rejection_never_erases_committed_receipt) ... ok\ntest_missing_registry_after_open_never_recreated (__main__.RegistryTests.test_missing_registry_after_open_never_recreated) ... ok\ntest_missing_registry_never_recreated (__main__.RegistryTests.test_missing_registry_never_recreated) ... ok\ntest_native_action_proof_requires_result_and_success (__main__.RegistryTests.test_native_action_proof_requires_result_and_success) ... ok\ntest_native_head_drift_blocks_next_attempt (__main__.RegistryTests.test_native_head_drift_blocks_next_attempt) ... ok\ntest_native_request_id_namespaced_by_session (__main__.RegistryTests.test_native_request_id_namespaced_by_session) ... ok\ntest_native_terminal_proof_required (__main__.RegistryTests.test_native_terminal_proof_required) ... ok\ntest_negative_and_boolean_reservations_rejected (__main__.RegistryTests.test_negative_and_boolean_reservations_rejected) ... ok\ntest_next_search_fence (__main__.RegistryTests.test_next_search_fence) ... ok\ntest_no_reset_existing_root (__main__.RegistryTests.test_no_reset_existing_root) ... ok\ntest_over_reservation_never_durable_received (__main__.RegistryTests.test_over_reservation_never_durable_received) ... ok\ntest_received_restart_requires_commit_without_resend (__main__.RegistryTests.test_received_restart_requires_commit_without_resend) ... ok\ntest_reservation_and_usage_survive_restart (__main__.RegistryTests.test_reservation_and_usage_survive_restart) ... ok\ntest_stop_before_dispatch_retains_intent (__main__.RegistryTests.test_stop_before_dispatch_retains_intent) ... ok\ntest_stop_before_intent (__main__.RegistryTests.test_stop_before_intent) ... ok\ntest_tampered_session_id_rejected (__main__.RegistryTests.test_tampered_session_id_rejected) ... ok\ntest_unknown_response_cannot_commit (__main__.RegistryTests.test_unknown_response_cannot_commit) ... ok\ntest_unresolved_blocks_other_variant (__main__.RegistryTests.test_unresolved_blocks_other_variant) ... ok\ntest_wrong_session_receipt_unknown (__main__.RegistryTests.test_wrong_session_receipt_unknown) ... ok\ntest_every_scope_field_bound (__main__.ScopeTests.test_every_scope_field_bound) ... ok\ntest_exact_six_and_candidate_counts (__main__.ScopeTests.test_exact_six_and_candidate_counts) ... ok\ntest_missing_extra_duplicate_rejected (__main__.ScopeTests.test_missing_extra_duplicate_rejected) ... ok\ntest_sq3_sq8_are_separate_and_variants_share_prefix (__main__.ScopeTests.test_sq3_sq8_are_separate_and_variants_share_prefix) ... ok\ntest_variant_runtime_prefix_observation_bound (__main__.ScopeTests.test_variant_runtime_prefix_observation_bound) ... ok\n\n----------------------------------------------------------------------\nRan 32 tests in 1.068s\n\nOK\n"
+    },
+    {
+      "command": [
+        "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "pipeline_v2.experiments.cm4_r36_runner.test_registry",
+        "-v"
+      ],
+      "test_count": 18,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_boolean_optional_cost_not_charged (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_boolean_optional_cost_not_charged) ... ok\ntest_boolean_usage_not_integer (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_boolean_usage_not_integer) ... ok\ntest_crash_blocks_resend (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_crash_blocks_resend) ... ok\ntest_duplicate_native_id_rejected (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_duplicate_native_id_rejected) ... ok\ntest_historical_nested_dedup (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_historical_nested_dedup) ... ok\ntest_known_receipt_recovery (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_known_receipt_recovery) ... ok\ntest_marker_identity_rechecked (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_marker_identity_rechecked) ... ok\ntest_missing_registry_never_recreated (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_missing_registry_never_recreated) ... ok\ntest_nan_optional_cost_not_charged (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_nan_optional_cost_not_charged) ... ok\ntest_negative_optional_cost_not_charged (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_negative_optional_cost_not_charged) ... ok\ntest_never_run_cannot_finish (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_never_run_cannot_finish) ... ok\ntest_oversized_receipt_atomic_unknown (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_oversized_receipt_atomic_unknown) ... ok\ntest_scope_fence (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_scope_fence) ... ok\ntest_stop_blocks_dispatch (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_stop_blocks_dispatch) ... ok\ntest_unknown_outcome_not_success (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_unknown_outcome_not_success) ... ok\ntest_unknown_preserves_validated_usage (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_unknown_preserves_validated_usage) ... ok\ntest_unknown_retains_unattributed_raw_usage (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_unknown_retains_unattributed_raw_usage) ... ok\ntest_wrong_primary_key_rejected (pipeline_v2.experiments.cm4_r36_runner.test_registry.RegistryTests.test_wrong_primary_key_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.593s\n\nOK\n"
+    },
+    {
+      "command": [
+        "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "pipeline_v2.experiments.cm4_r36_runner.test_cli",
+        "-v"
+      ],
+      "test_count": 4,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_cleanup_failure_nonzero (pipeline_v2.experiments.cm4_r36_runner.test_cli.CliTests.test_cleanup_failure_nonzero) ... ok\ntest_partial_not_complete (pipeline_v2.experiments.cm4_r36_runner.test_cli.CliTests.test_partial_not_complete) ... ok\ntest_smoke_success_distinct (pipeline_v2.experiments.cm4_r36_runner.test_cli.CliTests.test_smoke_success_distinct) ... ok\ntest_unknown_nonzero (pipeline_v2.experiments.cm4_r36_runner.test_cli.CliTests.test_unknown_nonzero) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.003s\n\nOK\n"
+    },
+    {
+      "command": [
+        "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe",
+        "-B",
+        "-O",
+        "-m",
+        "unittest",
+        "pipeline_v2.experiments.cm4_r36_runner.test_continue",
+        "-v"
+      ],
+      "test_count": 8,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_missing_and_extra_attempt (pipeline_v2.experiments.cm4_r36_runner.test_continue.ContinuationTests.test_missing_and_extra_attempt) ... ok\ntest_missing_receipt_proof (pipeline_v2.experiments.cm4_r36_runner.test_continue.ContinuationTests.test_missing_receipt_proof) ... ok\ntest_require_not_optimization_dependent (pipeline_v2.experiments.cm4_r36_runner.test_continue.ContinuationTests.test_require_not_optimization_dependent) ... ok\ntest_unknown_attempt (pipeline_v2.experiments.cm4_r36_runner.test_continue.ContinuationTests.test_unknown_attempt) ... ok\ntest_unrecorded_native_state_not_replayed (pipeline_v2.experiments.cm4_r36_runner.test_continue.ContinuationTests.test_unrecorded_native_state_not_replayed) ... ok\ntest_valid_completed_mapping (pipeline_v2.experiments.cm4_r36_runner.test_continue.ContinuationTests.test_valid_completed_mapping) ... ok\ntest_wrong_native_head (pipeline_v2.experiments.cm4_r36_runner.test_continue.ContinuationTests.test_wrong_native_head) ... ok\ntest_wrong_worker_sha (pipeline_v2.experiments.cm4_r36_runner.test_continue.ContinuationTests.test_wrong_worker_sha) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.003s\n\nOK\n"
+    },
+    {
+      "command": [
+        "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "pipeline_v2.experiments.cm4_r36_runner.test_recovery",
+        "-v"
+      ],
+      "test_count": 12,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_common_telemetry (pipeline_v2.experiments.cm4_r36_runner.test_recovery.RecoveryTests.test_common_telemetry) ... ok\ntest_error (pipeline_v2.experiments.cm4_r36_runner.test_recovery.RecoveryTests.test_error) ... ok\ntest_marker (pipeline_v2.experiments.cm4_r36_runner.test_recovery.RecoveryTests.test_marker) ... ok\ntest_raw_reply (pipeline_v2.experiments.cm4_r36_runner.test_recovery.RecoveryTests.test_raw_reply) ... ok\ntest_retry (pipeline_v2.experiments.cm4_r36_runner.test_recovery.RecoveryTests.test_retry) ... ok\ntest_status (pipeline_v2.experiments.cm4_r36_runner.test_recovery.RecoveryTests.test_status) ... ok\ntest_unrecognized_extra_key (pipeline_v2.experiments.cm4_r36_runner.test_recovery.RecoveryTests.test_unrecognized_extra_key) ... ok\ntest_unrecognized_missing_key (pipeline_v2.experiments.cm4_r36_runner.test_recovery.RecoveryTests.test_unrecognized_missing_key) ... ok\ntest_valid_immutable (pipeline_v2.experiments.cm4_r36_runner.test_recovery.RecoveryTests.test_valid_immutable) ... ok\ntest_wrong_attempt_cap (pipeline_v2.experiments.cm4_r36_runner.test_recovery.RecoveryTests.test_wrong_attempt_cap) ... ok\ntest_wrong_cap (pipeline_v2.experiments.cm4_r36_runner.test_recovery.RecoveryTests.test_wrong_cap) ... ok\ntest_wrong_fingerprint (pipeline_v2.experiments.cm4_r36_runner.test_recovery.RecoveryTests.test_wrong_fingerprint) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.001s\n\nOK\n"
+    }
+  ],
+  "old_regression_artifact": "OLD_RUNNER_REGRESSION.json",
+  "checked_at_utc": "2026-12-22T11:24:12.429276+00:00",
+  "production_code_sha256": {
+    "pipeline_v2/experiments/cm4_r36_runner/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline_v2/experiments/cm4_r36_runner/__main__.py": "f55f3fc2d86b47769e14b629a5d196bf5b0912bc708e5c614bef2184d22604e0",
+    "pipeline_v2/experiments/cm4_r36_runner/continue_fixture.py": "cabb1594ad3b374d06ac2881aa41ebe0f73d04c107fe59c509fff8a12174a5d5",
+    "pipeline_v2/experiments/cm4_r36_runner/core.py": "0154790c1a440ee6dbb165bb67e86aa6a4e972b04d556927febb3a14246dfce5",
+    "pipeline_v2/experiments/cm4_r36_runner/crash_probe.py": "8e0c130ab2de716baefd8afe89cf5789a19d879fb31148c862c841cf221f23c5",
+    "pipeline_v2/experiments/cm4_r36_runner/native_worker.py": "481f0555273e19d121c6e7588574b570805f7641fb87e30a1207b445c0259991",
+    "pipeline_v2/experiments/cm4_r36_runner/recovery.py": "93f06c653ce563490949d89ffed483cc32336d7e27e3362d272ab5fcc60676ad",
+    "pipeline_v2/experiments/cm4_r36_runner/registry_probe.py": "dc2c0c75384e423e2ab624d33cb98dc8e69f87861747ab4ff5f80ad194601ec3",
+    "pipeline_v2/experiments/cm4_r36_runner/test_cli.py": "0594187f0ad4b27e8bdb39fab4504e17991a0d099b5ce94cfbf209571ba7f788",
+    "pipeline_v2/experiments/cm4_r36_runner/test_continue.py": "f057b8540ac880d0ffbce26bc1e8af5a64b9dff3e6b1ea27c5da1b25420e63c3",
+    "pipeline_v2/experiments/cm4_r36_runner/test_recovery.py": "346d2c7fe3f94c0de002986b007deb5414fa3ffc37247752324f5ac06281bc8e",
+    "pipeline_v2/experiments/cm4_r36_runner/test_registry.py": "9b3efea144ca1c88079303bd6713d40a33dbe507315d8fc31b05daaf21b3bc2d"
+  },
+  "note": "Native integration, synthetic fault scenarios and crash probes are separate artifacts, not included as unit-test counts"
+}

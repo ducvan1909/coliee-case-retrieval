@@ -1,0 +1,84 @@
+{
+  "profile": "EXPLORATORY_NATIVE_FAILURES_NOT_ACCEPTANCE",
+  "fixtures": [
+    {
+      "root": "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b-native-_j2po__i",
+      "http_mock_calls": 0,
+      "failures": [
+        {
+          "file": "SMOKE_RESULT.json",
+          "status": "UNKNOWN",
+          "error": "HarnessError: Runtime read view crossed a committed boundary",
+          "wall_seconds": 127.47619050000503,
+          "cpu_seconds": 67.34375,
+          "startup_seconds": 111.47110919999977,
+          "http_mock_calls": 0,
+          "committed_steps": 0
+        },
+        {
+          "file": "SMOKE_RESULT_2.json",
+          "status": "UNKNOWN",
+          "error": "ValueError: Existing fixture native head/state differs",
+          "wall_seconds": 53.89707539999654,
+          "cpu_seconds": 49.328125,
+          "startup_seconds": 51.64885299999878,
+          "http_mock_calls": 0,
+          "committed_steps": 0
+        }
+      ],
+      "durable_response_usage": [],
+      "new_provider_requests": 0,
+      "excluded_from_final_acceptance": true,
+      "policy": "Retain UNKNOWN reservations and original evidence; never resend or reset"
+    },
+    {
+      "root": "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b-native-i5d6geic",
+      "http_mock_calls": 2,
+      "failures": [
+        {
+          "file": "RUNNER_RESULT.json",
+          "status": "UNKNOWN",
+          "error": "GuardBlocked: UNKNOWN: missing HTTP/native receipt proof",
+          "wall_seconds": 113.42708039999707,
+          "cpu_seconds": 80.359375,
+          "startup_seconds": 81.54228460000013,
+          "http_mock_calls": 2,
+          "committed_steps": 1
+        }
+      ],
+      "durable_response_usage": [
+        {
+          "native_request_id": "70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d",
+          "usage": {
+            "prompt_tokens": 5563,
+            "completion_tokens": 10,
+            "cost": 0
+          },
+          "attribution": "UNCOMMITTED_OR_EXPLORATORY_HTTP_MOCK_ONLY"
+        },
+        {
+          "native_request_id": "90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73",
+          "usage": {
+            "prompt_tokens": 1680,
+            "completion_tokens": 10,
+            "cost": 0
+          },
+          "attribution": "UNCOMMITTED_OR_EXPLORATORY_HTTP_MOCK_ONLY"
+        }
+      ],
+      "new_provider_requests": 0,
+      "excluded_from_final_acceptance": true,
+      "policy": "Retain UNKNOWN reservations and original evidence; never resend or reset"
+    }
+  ],
+  "interpretation": "Mock HTTP response usage is retained separately from validated registry usage; no provider charge or savings claim",
+  "additional_non_acceptance_outputs": [
+    "smoke_fresh/RUNNER_MATRIX.json",
+    "smoke_frames/RUNNER_MATRIX.json",
+    "native_reverse/RUNNER_MATRIX.json",
+    "native_reverse_final/FIXTURE_LOCATION.json",
+    "NATIVE_CRASH_BEFORE_RECOVERY_FIX.json"
+  ],
+  "positive_acceptance_only": "VALIDATION_MATRIX.json with native_reverse_frozen + independent witness + final affected-branch proofs",
+  "historical_usage_across_test_groups": "Count approved original history421 once; never sum it over diagnostic fixture groups"
+}

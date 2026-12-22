@@ -1,0 +1,304 @@
+{
+  "profile": "SOURCE_BACKED_NATIVE_HTTP_MOCK",
+  "sessions": [
+    {
+      "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+      "scope": {
+        "run_id": "PROD_SELECTED10_EVFIX",
+        "query_case_id": "016438.txt",
+        "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+        "need_id": "need-815bebc7cf7c513f5efae606"
+      },
+      "variant": "BASELINE",
+      "result": {
+        "profile": "R36B_PINNED_NATIVE_HTTP_MOCK",
+        "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+        "scope": {
+          "run_id": "PROD_SELECTED10_EVFIX",
+          "query_case_id": "016438.txt",
+          "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+          "need_id": "need-815bebc7cf7c513f5efae606"
+        },
+        "variant": "BASELINE",
+        "new_provider_requests": 0,
+        "new_retrieval_calls": 0,
+        "network_denied": true,
+        "rows": [
+          {
+            "attempt_id": "8b2b1d4fdeda6be8be79ab20cf30aa136715143b0f59c8067802213fc61f1df9",
+            "native_request_id": "90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73",
+            "action": "open_candidate_passages",
+            "input_tokens": 1680,
+            "output_tokens": 10,
+            "excerpts": 0,
+            "native_head": "4a8a3fb57ac75438e2bdeb9f124859052982610cfba4107fc68f2d28f6580e79",
+            "delivery_guard_proof": true,
+            "ungranted_cite_ref_schema_rejected": null,
+            "offered_actions": [
+              "open_candidate_passages",
+              "show_context_page"
+            ],
+            "delivery_added_refs": 0,
+            "committed": true
+          }
+        ],
+        "startup_seconds": 81.54228460000013,
+        "initial_head": "a6621d064383b2dac8c97e04b235dad0151afeb2014c3bc601180b3f69ee1a2c",
+        "initial_context_sha256": "b65af31e92e9b19f417df265f7738a4040d82107fdd299c754eceac3e53f5c2e",
+        "historical_verdicts_preserved_at_publication": true,
+        "status": "UNKNOWN",
+        "error": "GuardBlocked: UNKNOWN: missing HTTP/native receipt proof",
+        "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\native_worker.py\", line 147, in main\n    m=current['manifest'];guarded=guard.send(payload_bytes=encode(current['payload']),request_id=current['request_id'],schema=m['schema'],spec=spec,admission=dict(engine.state().in_flight,payload_sha256=m['payload_sha256']),source_revision=m['source_revision'],canonical=m['excerpts'],aliases=m['wire_aliases'],sources=engine.store.raw_reader,transport=send_native)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r32_runtime_compat\\openrouter_guard.py\", line 170, in authorize_native\n    raise GuardBlocked('UNKNOWN: missing HTTP/native receipt proof')\npipeline_v2.experiments.cm4_r32_runtime_compat.delivery_guard.GuardBlocked: UNKNOWN: missing HTTP/native receipt proof\n",
+        "http_mock_calls": 2,
+        "cpu_seconds": 80.359375,
+        "wall_seconds": 113.42708039999707,
+        "total_worker_cpu_seconds": 87.03125,
+        "total_worker_wall_seconds": 121.08968199999799,
+        "peak_working_set_bytes": 2846441472
+      }
+    }
+  ],
+  "source_sessions_expected": 6,
+  "candidate_inventory_visits": 58,
+  "bounded_mock_steps": 6,
+  "semantic_verdicts_proven": false,
+  "registry": {
+    "identity": "cdaa8b67f63192e5d4df68a9d722cb3d9bddbe5ab8527194fc01d1c6bfd070c6",
+    "sessions": [
+      {
+        "id": "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7",
+        "state": "ACTIVE",
+        "head": null
+      },
+      {
+        "id": "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f",
+        "state": "ACTIVE",
+        "head": null
+      },
+      {
+        "id": "ab34ab7a0b8802926eadf0a795952c3b801649372fbf7f40df62829020aa08a0",
+        "state": "ACTIVE",
+        "head": null
+      },
+      {
+        "id": "b55400c901e2a8bef8f4efad362acce54639e286c29ccb08ccd517dd85523d0e",
+        "state": "ACTIVE",
+        "head": null
+      },
+      {
+        "id": "bed245e91f785e0f8ac04568f00bfb795c398be4f42f7824a27a136580146607",
+        "state": "ACTIVE",
+        "head": null
+      },
+      {
+        "id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+        "state": "ACTIVE",
+        "head": "4a8a3fb57ac75438e2bdeb9f124859052982610cfba4107fc68f2d28f6580e79"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "8b2b1d4fdeda6be8be79ab20cf30aa136715143b0f59c8067802213fc61f1df9",
+        "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+        "native_id": "90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73",
+        "payload_binding": "1e7dcd8a8f428a6c8ded66bf8503874ffb225672ca45d91d74aea27e9ae316cd",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1680,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"8b2b1d4fdeda6be8be79ab20cf30aa136715143b0f59c8067802213fc61f1df9\",\"input_tokens\":1680,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1680},\"backend\":\"openrouter\",\"call_id\":\"fixture-90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"http_elapsed_ms\":60.538700003235135,\"http_status\":200,\"input_tokens\":1680,\"latency_ms\":null,\"local_estimated_input_tokens\":1680,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"output_tokens\":10,\"payload_binding\":\"1e7dcd8a8f428a6c8ded66bf8503874ffb225672ca45d91d74aea27e9ae316cd\",\"received_response\":true,\"request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"session_id\":\"c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "4a8a3fb57ac75438e2bdeb9f124859052982610cfba4107fc68f2d28f6580e79"
+      },
+      {
+        "id": "36b8b7d8248bb9e0411813a60f468b41b57c87e11190fbe9919a562e255c9c98",
+        "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+        "native_id": "70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d",
+        "payload_binding": "4ca86c77e6df0d02ea9d3f797ecc35ac163d16899eba7d5cb4352f14a2bb2656",
+        "state": "UNKNOWN",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":5563,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_outcome_uncertain_reason\":\"GuardBlocked: UNKNOWN: missing HTTP/native receipt proof\"}",
+        "native_head": null
+      }
+    ],
+    "stop": false
+  },
+  "accounting": {
+    "inherited_deduplicated": {
+      "requests": 421,
+      "retries": 3,
+      "charged_input_tokens": 1787459,
+      "charged_output_tokens": 45129
+    },
+    "inherited_scope": "Maximal verified original prefixes per ledger; SQ3 subset of SQ8 and variants counted once",
+    "per_session_inherited": {
+      "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318": {
+        "requests": 182,
+        "retries": 3,
+        "actions": 179,
+        "tool_calls": 4,
+        "observed_transport_elapsed_ms": 2249411.5635999404,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 3032.4510999926133,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 182,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 785741,
+        "reported_input_tokens": 785741,
+        "reported_output_tokens": 20975,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 785741,
+        "charged_output_tokens": 20975,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 332
+      },
+      "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7": {
+        "requests": 182,
+        "retries": 3,
+        "actions": 179,
+        "tool_calls": 4,
+        "observed_transport_elapsed_ms": 2249411.5635999404,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 3032.4510999926133,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 182,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 785741,
+        "reported_input_tokens": 785741,
+        "reported_output_tokens": 20975,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 785741,
+        "charged_output_tokens": 20975,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 332
+      },
+      "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f": {
+        "requests": 96,
+        "retries": 0,
+        "actions": 96,
+        "tool_calls": 2,
+        "observed_transport_elapsed_ms": 748319.2118000225,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 218.53630000259727,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 96,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 459592,
+        "reported_input_tokens": 459592,
+        "reported_output_tokens": 13058,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 459592,
+        "charged_output_tokens": 13058,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 116
+      },
+      "b55400c901e2a8bef8f4efad362acce54639e286c29ccb08ccd517dd85523d0e": {
+        "requests": 96,
+        "retries": 0,
+        "actions": 96,
+        "tool_calls": 2,
+        "observed_transport_elapsed_ms": 748319.2118000225,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 218.53630000259727,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 96,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 459592,
+        "reported_input_tokens": 459592,
+        "reported_output_tokens": 13058,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 459592,
+        "charged_output_tokens": 13058,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 116
+      },
+      "bed245e91f785e0f8ac04568f00bfb795c398be4f42f7824a27a136580146607": {
+        "requests": 239,
+        "retries": 0,
+        "actions": 239,
+        "tool_calls": 7,
+        "observed_transport_elapsed_ms": 1647413.8441999676,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 3937.9564999981085,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 239,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 1001718,
+        "reported_input_tokens": 1001718,
+        "reported_output_tokens": 24154,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 1001718,
+        "charged_output_tokens": 24154,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 477
+      },
+      "ab34ab7a0b8802926eadf0a795952c3b801649372fbf7f40df62829020aa08a0": {
+        "requests": 239,
+        "retries": 0,
+        "actions": 239,
+        "tool_calls": 7,
+        "observed_transport_elapsed_ms": 1647413.8441999676,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 3937.9564999981085,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 239,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 1001718,
+        "reported_input_tokens": 1001718,
+        "reported_output_tokens": 24154,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 1001718,
+        "charged_output_tokens": 24154,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 477
+      }
+    },
+    "new_attempts": 2,
+    "new_usage": {
+      "input_tokens": {
+        "known_subtotal": 1680,
+        "unknown_receipts": 1
+      },
+      "output_tokens": {
+        "known_subtotal": 10,
+        "unknown_receipts": 1
+      },
+      "cost_usd": {
+        "known_subtotal": 0,
+        "unknown_receipts": 2
+      }
+    },
+    "new_unknown_attempts": 1,
+    "new_in_flight_attempts": 0,
+    "new_retries": 0,
+    "historical_scope_count": 2,
+    "unattributed_invalid_receipts": [
+      {
+        "attempt_id": "36b8b7d8248bb9e0411813a60f468b41b57c87e11190fbe9919a562e255c9c98",
+        "raw_receipt": {
+          "_outcome_uncertain_reason": "GuardBlocked: UNKNOWN: missing HTTP/native receipt proof"
+        }
+      }
+    ],
+    "outstanding_reservations": [
+      {
+        "attempt_id": "36b8b7d8248bb9e0411813a60f468b41b57c87e11190fbe9919a562e255c9c98",
+        "state": "UNKNOWN",
+        "reservation": {
+          "cumulative_limits": "INHERITED_NATIVE_UNLIMITED_NOT_ZERO",
+          "input_tokens": 5563,
+          "max_output_tokens": 1024,
+          "max_payload_tokens": 8500,
+          "no_retry": true,
+          "output_tokens": 1024
+        }
+      }
+    ]
+  },
+  "fixture_root": "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b-native-i5d6geic",
+  "wall_seconds": 138.51753299999837,
+  "operational_ready": false
+}

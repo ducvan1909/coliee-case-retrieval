@@ -1,0 +1,64 @@
+{
+  "profile": "SOURCE_BACKED_NATIVE_CRASH_FIXTURE",
+  "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+  "phases": [
+    {
+      "phase": "after_receipt",
+      "fault_exit": 86,
+      "http_before": 6,
+      "http_after_fault": 7,
+      "pending_states": [
+        "RECEIVED"
+      ],
+      "elapsed_fault_seconds": 112.72249520000332,
+      "reconcile_result": {
+        "profile": "R36B_PINNED_NATIVE_HTTP_MOCK",
+        "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+        "scope": {
+          "run_id": "PROD_SELECTED10_EVFIX",
+          "query_case_id": "016438.txt",
+          "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+          "need_id": "need-815bebc7cf7c513f5efae606"
+        },
+        "variant": "BASELINE",
+        "new_provider_requests": 0,
+        "new_retrieval_calls": 0,
+        "network_denied": true,
+        "executed_worker_sha256": "4f1e9f3f81279c29a5968bef2f08fe553c1398114d2b0c4a31afbf6284ac818d",
+        "status": "UNKNOWN",
+        "rows": [],
+        "startup_seconds": 88.76622870000574,
+        "initial_head": "bddd832e852fd89f4072fd6b72a1de12aea2d856f212346080f19bda9e5e0b11",
+        "initial_context_sha256": "5a0e87602dabda646587d50586eef8012007a28257141bb9222cc57f43fa3a6e",
+        "historical_verdicts_preserved_at_publication": true,
+        "error": "ValueError: Guard receipt differs",
+        "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\native_worker.py\", line 123, in main\n    require(marker is True and guarded['raw_model_reply']==stored['action'] and recovered_metadata==stored['metadata'] and guarded['input_tokens']==stored['input_tokens'] and guarded['output_tokens']==stored['output_tokens'],'Guard receipt differs');guard.authorize_native(guarded,engine,row['native_id'])\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\native_worker.py\", line 14, in require\n    if not value:raise ValueError(reason)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Guard receipt differs\n",
+        "http_mock_calls": 0,
+        "cpu_seconds": 58.453125,
+        "wall_seconds": 96.89999849999731,
+        "total_worker_cpu_seconds": 64.046875,
+        "total_worker_wall_seconds": 103.54482429999916,
+        "peak_working_set_bytes": 2586710016
+      },
+      "http_after_reconcile": 7,
+      "counts_after_fault": {
+        "events": 750,
+        "request_results": 188,
+        "action_started": 186,
+        "action_results": 186,
+        "action_errors": 1
+      },
+      "counts_after_reconcile": {
+        "events": 750,
+        "request_results": 188,
+        "action_started": 186,
+        "action_results": 186,
+        "action_errors": 1
+      },
+      "elapsed_reconcile_seconds": 106.41177820000303,
+      "status": "FAIL"
+    }
+  ],
+  "operational_ready": false,
+  "active_phase": "after_receipt"
+}

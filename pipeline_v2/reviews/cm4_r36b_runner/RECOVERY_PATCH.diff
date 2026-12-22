@@ -1,0 +1,15 @@
+--- native_worker_positive_matrix_4f1e.py
++++ native_worker_final.py
+@@ -119,8 +119,10 @@
+     require([e['kind'] for e in suffix] in (['request_admitted'],['request_admitted','request_result'],['request_admitted','request_result','action_started'],['request_admitted','request_result','action_started','action_result']),'Recovery suffix differs')
+     require(suffix[0]['request_id']==row['native_id'] and suffix[0]['payload']==encode(prepared_saved['payload']).decode('utf8') and engine._manifest(suffix[0])==prepared_saved['manifest'],'Recovery admission differs')
+     if engine.state().in_flight:
+-     guarded=guard.recover_native(row['native_id']);recovered_metadata=deepcopy(guarded['native_receipt']);marker=recovered_metadata.pop('recovered_without_post',None)
+-     require(marker is True and guarded['raw_model_reply']==stored['action'] and recovered_metadata==stored['metadata'] and guarded['input_tokens']==stored['input_tokens'] and guarded['output_tokens']==stored['output_tokens'],'Guard receipt differs');guard.authorize_native(guarded,engine,row['native_id'])
++     guarded=guard.recover_native(row['native_id'])
++     from pipeline_v2.experiments.cm4_r36_runner.recovery import verify_recovered_receipt
++     verify_recovered_receipt(guarded,stored,suffix[0],load(transport.directory/row['native_id']/'attempt.json'),transport.api,engine.harness.budget.max_output_tokens)
++     guard.authorize_native(guarded,engine,row['native_id'])
+     else:
+      success=load(Path(str(guard.journal)+'.success'));guarded=guard.restore_success(success['binding'])
+      require(guarded['binding']['request_id']==row['native_id'] and guarded['raw_model_reply']==stored['action'] and guarded['native_receipt']==stored['metadata'],'Committed guard receipt differs')

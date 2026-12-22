@@ -1,0 +1,264 @@
+{
+  "profile": "ACTUAL_NATIVE_HTTP_TIMEOUT_FIXTURE",
+  "status": "PASS",
+  "http_before": 10,
+  "http_after": 11,
+  "http_after_blocked_attempts": 11,
+  "unknown_reservations": [
+    {
+      "id": "43565c8ab7aca5fe2b43da3484467dbce8ea6117f77174f08c9e19ed77800753",
+      "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+      "native_id": "8f9d92a0b78121bc3c5aa3ed8c7c376a0830c966346d463aef06b069fda455ae",
+      "payload_binding": "93ea23f1f8f084ef9b5f8353ad8d6e6cf1a7b42ad2601671dec8dcf9951aa546",
+      "state": "UNKNOWN",
+      "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":6081,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+      "receipt": "{\"_outcome_uncertain_reason\":\"OpenRouterTransportError: openrouter_response_unknown\",\"_registry_validated\":false,\"backend\":\"openrouter\",\"call_id\":null,\"error_code\":\"openrouter_response_unknown\",\"exception_type\":\"Timeout\",\"local_estimated_input_tokens\":6081,\"output_token_cap\":1024,\"request_id\":\"8f9d92a0b78121bc3c5aa3ed8c7c376a0830c966346d463aef06b069fda455ae\",\"retry_count\":0,\"status\":\"unknown\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"}",
+      "native_head": null
+    }
+  ],
+  "dispatch_attempts_blocked": [
+    true,
+    true
+  ],
+  "result": {
+    "profile": "R36B_PINNED_NATIVE_HTTP_MOCK",
+    "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+    "scope": {
+      "run_id": "PROD_SELECTED10_EVFIX",
+      "query_case_id": "016438.txt",
+      "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+      "need_id": "need-815bebc7cf7c513f5efae606"
+    },
+    "variant": "BASELINE",
+    "new_provider_requests": 0,
+    "new_retrieval_calls": 0,
+    "network_denied": true,
+    "executed_worker_sha256": "481f0555273e19d121c6e7588574b570805f7641fb87e30a1207b445c0259991",
+    "status": "UNKNOWN",
+    "rows": [],
+    "startup_seconds": 51.53330119999737,
+    "initial_head": "8f315d790e26e1813e36b07cff0d462fe3ba34cdc234bd45b2f26b1e81c5d02e",
+    "initial_context_sha256": "e3afe5bea5a484a3d7c00ef7c280bc8e8d48b1574746d984d1025a325d5bd80d",
+    "historical_verdicts_preserved_at_publication": true,
+    "error": "OpenRouterTransportError: openrouter_response_unknown",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\native_worker.py\", line 163, in main\n    m=current['manifest'];guarded=guard.send(payload_bytes=encode(current['payload']),request_id=current['request_id'],schema=m['schema'],spec=spec,admission=dict(engine.state().in_flight,payload_sha256=m['payload_sha256']),source_revision=m['source_revision'],canonical=m['excerpts'],aliases=m['wire_aliases'],sources=engine.store.raw_reader,transport=send_native)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r32_runtime_compat\\openrouter_guard.py\", line 166, in send\n    return super().send(**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r32_runtime_compat\\delivery_guard.py\", line 107, in send\n    receipt = transport(payload_bytes, json.loads(encode(binding)))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r32_runtime_compat\\openrouter_guard.py\", line 162, in checked\n    receipt = original(payload,binding)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\native_worker.py\", line 161, in send_native\n    reply=transport.send_frozen(payload,current['request_id'],current['manifest']['schema'],spec) if spec is not None else transport.send_structured(payload,current['request_id'],current['manifest']['schema'])\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r32_runtime_compat\\delivery_guard.py\", line 140, in send\n    return original(payload, request_id, schema, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\r3b\\exa25\\pipeline_v2\\agent_harness\\modal_qwen.py\", line 267, in send_frozen\n    reply = self._send(payload, request_id, schema, receipt, frozen_spec=spec)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npipeline_v2.agent_harness.openrouter_qwen.OpenRouterTransportError: openrouter_response_unknown\n",
+    "http_mock_calls": 1,
+    "cpu_seconds": 65.359375,
+    "wall_seconds": 69.6362711000038,
+    "total_worker_cpu_seconds": 70.375,
+    "total_worker_wall_seconds": 75.69644839999819,
+    "peak_working_set_bytes": 2979454976
+  },
+  "accounting": {
+    "inherited_deduplicated": {
+      "requests": 421,
+      "retries": 3,
+      "charged_input_tokens": 1787459,
+      "charged_output_tokens": 45129
+    },
+    "inherited_scope": "Maximal verified original prefixes per ledger; SQ3 subset of SQ8 and variants counted once",
+    "per_session_inherited": {
+      "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318": {
+        "requests": 182,
+        "retries": 3,
+        "actions": 179,
+        "tool_calls": 4,
+        "observed_transport_elapsed_ms": 2249411.5635999404,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 3032.4510999926133,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 182,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 785741,
+        "reported_input_tokens": 785741,
+        "reported_output_tokens": 20975,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 785741,
+        "charged_output_tokens": 20975,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 332
+      },
+      "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7": {
+        "requests": 182,
+        "retries": 3,
+        "actions": 179,
+        "tool_calls": 4,
+        "observed_transport_elapsed_ms": 2249411.5635999404,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 3032.4510999926133,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 182,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 785741,
+        "reported_input_tokens": 785741,
+        "reported_output_tokens": 20975,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 785741,
+        "charged_output_tokens": 20975,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 332
+      },
+      "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f": {
+        "requests": 96,
+        "retries": 0,
+        "actions": 96,
+        "tool_calls": 2,
+        "observed_transport_elapsed_ms": 748319.2118000225,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 218.53630000259727,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 96,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 459592,
+        "reported_input_tokens": 459592,
+        "reported_output_tokens": 13058,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 459592,
+        "charged_output_tokens": 13058,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 116
+      },
+      "b55400c901e2a8bef8f4efad362acce54639e286c29ccb08ccd517dd85523d0e": {
+        "requests": 96,
+        "retries": 0,
+        "actions": 96,
+        "tool_calls": 2,
+        "observed_transport_elapsed_ms": 748319.2118000225,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 218.53630000259727,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 96,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 459592,
+        "reported_input_tokens": 459592,
+        "reported_output_tokens": 13058,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 459592,
+        "charged_output_tokens": 13058,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 116
+      },
+      "bed245e91f785e0f8ac04568f00bfb795c398be4f42f7824a27a136580146607": {
+        "requests": 239,
+        "retries": 0,
+        "actions": 239,
+        "tool_calls": 7,
+        "observed_transport_elapsed_ms": 1647413.8441999676,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 3937.9564999981085,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 239,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 1001718,
+        "reported_input_tokens": 1001718,
+        "reported_output_tokens": 24154,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 1001718,
+        "charged_output_tokens": 24154,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 477
+      },
+      "ab34ab7a0b8802926eadf0a795952c3b801649372fbf7f40df62829020aa08a0": {
+        "requests": 239,
+        "retries": 0,
+        "actions": 239,
+        "tool_calls": 7,
+        "observed_transport_elapsed_ms": 1647413.8441999676,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 3937.9564999981085,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 239,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 1001718,
+        "reported_input_tokens": 1001718,
+        "reported_output_tokens": 24154,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 1001718,
+        "charged_output_tokens": 24154,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 477
+      }
+    },
+    "new_attempts": 11,
+    "new_usage": {
+      "input_tokens": {
+        "known_subtotal": 42422,
+        "unknown_receipts": 1
+      },
+      "output_tokens": {
+        "known_subtotal": 100,
+        "unknown_receipts": 1
+      },
+      "cost_usd": {
+        "known_subtotal": 0,
+        "unknown_receipts": 11
+      }
+    },
+    "new_unknown_attempts": 1,
+    "new_in_flight_attempts": 0,
+    "new_retries": 0,
+    "historical_scope_count": 2,
+    "invalid_cost_receipts": [],
+    "unattributed_invalid_receipts": [
+      {
+        "attempt_id": "43565c8ab7aca5fe2b43da3484467dbce8ea6117f77174f08c9e19ed77800753",
+        "raw_receipt": {
+          "_outcome_uncertain_reason": "OpenRouterTransportError: openrouter_response_unknown",
+          "_registry_validated": false,
+          "backend": "openrouter",
+          "call_id": null,
+          "error_code": "openrouter_response_unknown",
+          "exception_type": "Timeout",
+          "local_estimated_input_tokens": 6081,
+          "output_token_cap": 1024,
+          "request_id": "8f9d92a0b78121bc3c5aa3ed8c7c376a0830c966346d463aef06b069fda455ae",
+          "retry_count": 0,
+          "status": "unknown",
+          "submission_attempted": true,
+          "transport_fingerprint": "da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1"
+        }
+      }
+    ],
+    "outstanding_reservations": [
+      {
+        "attempt_id": "43565c8ab7aca5fe2b43da3484467dbce8ea6117f77174f08c9e19ed77800753",
+        "state": "UNKNOWN",
+        "reservation": {
+          "cumulative_limits": "INHERITED_NATIVE_UNLIMITED_NOT_ZERO",
+          "input_tokens": 6081,
+          "max_output_tokens": 1024,
+          "max_payload_tokens": 8500,
+          "no_retry": true,
+          "output_tokens": 1024
+        }
+      }
+    ]
+  },
+  "wall_seconds": 76.70972799999436,
+  "fixture_root": "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b-native-k6szfwm8",
+  "evidence_retained": true,
+  "command": [
+    "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+    "-I",
+    "-B",
+    "C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\native_worker.py",
+    "--request",
+    "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b-native-k6szfwm8\\0\\request.json",
+    "--registry",
+    "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b-native-k6szfwm8\\registry",
+    "--session-id",
+    "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+    "--output",
+    "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b-native-k6szfwm8\\0\\timeout-result.json",
+    "--steps",
+    "1",
+    "--fault",
+    "timeout"
+  ]
+}
