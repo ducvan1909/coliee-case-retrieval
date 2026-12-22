@@ -1,5 +1,31 @@
 # Q4.3c và R3.5.1 · Hai nhiệm vụ song song đã duyệt ngày 22/12/2026
 
+## Tổng hợp sau bàn giao ngày 22/12
+
+**Q4.3c · 6a4cea5.** Đoạn [1053,1490) chứa p.299 còn trong comparison context nhưng bị bỏ ở passage_review._comparison_rows khi cửa sổ đang đọc cùng phía và include_active=False. Adapter C giữ các khoảng nguồn cũ trong hai ca bằng retention có chọn lọc trước fit. Chi phí input tăng 103 và 38 token so với B, vẫn thêm một request mỗi ca so với A. D không khả dụng vì quyền revisit không cho tự thêm text chưa hiển thị. Chưa có bằng chứng tăng TP. Lỗi Windows 3221225477 sau commit mock, trước NEXT_PREPARED ở ca 064454 chưa rõ nguyên nhân dù retry cùng mã thành công. Full Source Gate, quyền cite và adaptive cut chưa đủ bằng chứng. Giữ prototype, không đưa vào phép đo retrieval.
+
+**R3.5.1 · Gói AG tại pipeline_v2/reviews/cm4_r351_prefix_reconciliation_20261222/.** Main kiểm 6/6 checksum. AG xác nhận 8/9 search query có trùng candidate case từng kết luận và 7/9 trùng mục tiêu, tương ứng 7/10 cặp mục tiêu. Cả chín biên có dữ liệu để nghiên cứu so sánh cục bộ. cond_grants_evidence_recorded được gán PASS trong script với số đếm excerpt và ref. Đây chưa phải xác minh quyền. Chi phí lịch sử đã biết cũng chưa xác minh ngân sách còn lại. Hai đối chứng xác nhận liên kết byte và sự kiện, chưa thay thế chạy native.
+
+### Đối chiếu bổ sung của Main trên capture R3.2a.1
+
+Nguồn ngoài thư mục pilot mà AG đã kiểm là `cache/ag_r32a1_20261219/adapter_manifest.json` (SHA-256 `b4ff09521af9dc5c17a29f3abd3620b1eb7459cb4a8e75f5cff41583e5fb592e`). Cả 5 ledger trong `capture_root/ledgers/*.txt.jsonl` khớp hash toàn tệp ở capture_inventory.files. Đọc tuần tự, đối chiếu từng JSON object tới và gồm request_admitted với seq và record tương ứng từ SQLite chỉ đọc theo đường dẫn R3.5.1. Không thấy chênh lệch. Kiểm kind và request ID ở 9 biên mới và 2 đối chứng. Hash byte trước biên của 024310 SQ1 và 028250 SQ1 khớp MANIFEST.json tại E:/r3b/p. Không ghi prefix hay manifest mới.
+
+| Query case | SQ | Seq cuối / admission | SHA-256 byte JSONL trước admission |
+|---|---:|---|---|
+| 016438 | 5 | 723 / 724 | `9c2bfca1a66c655be33b528136effe17738dcec0df484dc9fcf0b8af912c1ab6` |
+| 053591 | 3 | 385 / 386 | `32d2cd7cad0cc0b2d228d70d3b3cc3fb8cccfdcceecdb827b8adea796b8fcdf5` |
+| 053591 | 8 | 957 / 958 | `e7cd20a8193e5cb42309fbadbe8d589cdbd966c03371bffbd8a3bcbd014e523a` |
+
+Đã xác định được nguồn byte để thử replay. Chưa có manifest vận hành mới. Native fork, quyền, điều kiện runner và readiness vẫn chưa đạt nghiệm thu.
+
+## Hướng tiếp theo chờ duyệt
+
+1. R3.6a chỉ kiểm offline trên nhánh codex/r32b-runtime-compat, tham chiếu runner a4544ef. Kiểm binding bằng compat.boundary và thử state.fork_states cách ly, đối chiếu observation gốc, state, grant, ngân sách và recovery trên fixture/mock. Thiết kế scope theo query case và search query, tách hai phiên theo variant, chống dùng lẫn state hoặc receipt. Giữ nguyên giới hạn của runner cũ. Trả CLI kiểm riêng, không prepare campaign. Không mở R3.6b khi thiếu bằng chứng.
+2. AG kiểm độc lập nguồn JSONL, manifest, lineage và prefix, sau đó đối chiếu CLI cùng commit. Ưu tiên 016438 SQ5, 053591 SQ3 và SQ8. Mỗi search query dùng prefix lịch sử riêng. Không truyền kết quả SQ3 mới sang SQ8. Chỉ đo tác động cục bộ trên lịch sử cố định. Không suy ra F1 toàn hệ thống.
+3. Giữ Review gốc. Dừng phát triển Targeted Read ở Q4.3c và detector ở Q4.4b trong lúc kiểm R3.6a. Hoãn integration, prepare, inference và mở rộng pilot. Chứng nhận chạy thật cần quyết định riêng.
+
+Các hướng dẫn sau ghi lại phạm vi hai nhiệm vụ đã bàn giao.
+
 ## Phạm vi chung
 
 Đọc AGENTS.md, CM4_CURRENT.md và [kết quả vòng trước](CM4_Q43B_Q44B_R35_OFFLINE.md) từ main. Không merge nhánh khác. Hai bên bắt đầu độc lập. Giữ nguyên Q4.4b tại e690cb8 để quan sát offline, không phát triển thêm hoặc dùng cảnh báo để thay hành động. Hoãn R3.6, tích hợp runtime và inference. Case Profile và Advisory OFF.
