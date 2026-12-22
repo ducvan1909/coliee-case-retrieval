@@ -1,0 +1,155 @@
+{
+  "trials": [
+    {
+      "trial": "18e2cd26",
+      "status": "UNKNOWN_WORKER_FAILED",
+      "returncode": 3221225477,
+      "known_http_mock_response_artifacts": 1,
+      "last_progress": {
+        "elapsed_wall": 29.84205479999946,
+        "stage": "HTTP_MOCK_MODELED_READ"
+      },
+      "local_wall_seconds": "UNKNOWN_PARTIAL_ONLY",
+      "local_cpu_seconds": "UNKNOWN"
+    },
+    {
+      "trial": "3b024c8e",
+      "status": "NATIVE_HTTP_MOCK_COMMITTED",
+      "http_mock_calls": 2,
+      "local_wall_seconds": 91.41035490000104,
+      "local_cpu_seconds": 38.203125,
+      "error": null,
+      "artifact_sha256": "cd5d83457e4e6c899c39b0fee531ad47303a679a9135cc6fddb9681979caa034"
+    },
+    {
+      "trial": "5e1570ce",
+      "status": "A_ORIGINAL_NATIVE_BASELINE_PARITY_NO_EXTRA_HTTP",
+      "http_mock_calls": 0,
+      "local_wall_seconds": 105.92138009999871,
+      "local_cpu_seconds": 34.671875,
+      "error": null,
+      "artifact_sha256": "32bf62ef5a5b04128e5373bd1f440d33e6c5180b65f38b4b5673f831af748c3c"
+    },
+    {
+      "trial": "a83f56fb",
+      "status": "UNKNOWN",
+      "http_mock_calls": 1,
+      "local_wall_seconds": 129.13496260000102,
+      "local_cpu_seconds": 35.21875,
+      "error": "'<' not supported between instances of 'tuple' and 'list'",
+      "artifact_sha256": "0c31270fc394ccbc641e8d5864d8ca2a7f884055607b87762b95f580ba23af51"
+    },
+    {
+      "trial": "c1",
+      "status": "NATIVE_HTTP_MOCK_COMMITTED",
+      "http_mock_calls": 2,
+      "local_wall_seconds": 150.30966389999958,
+      "local_cpu_seconds": 38.171875,
+      "error": null,
+      "artifact_sha256": "5058c84de6c615dc1b335a038714a34ffc9d3348ee5b1ec5905d4863ed4d2c82"
+    },
+    {
+      "trial": "v1_D_REUSE_INTERRUPTED_AT_SETUP",
+      "status": "OWN_OFFLINE_BENCHMARK_TREE_TERMINATED_AFTER_CONFIRMED_COVERAGE_BUG",
+      "local_wall_seconds": "UNKNOWN",
+      "local_cpu_seconds": "UNKNOWN",
+      "http_mock_calls": 0,
+      "evidence": "No HTTP response artifact; stopped own process tree before continuing matrix"
+    }
+  ],
+  "unknown_times_not_zero": true,
+  "provider_inference_calls": 0,
+  "failed_matrix_parent_timings": [
+    {
+      "case": "024310-064454-BASELINE",
+      "arm": "A_ORIGINAL",
+      "native_status": "A_ORIGINAL_NATIVE_BASELINE_PARITY_NO_EXTRA_HTTP",
+      "original_input_tokens": 4489,
+      "next_input_tokens": "NOT_ATTEMPTED",
+      "total_read_plus_next_tokens": "NOT_ATTEMPTED",
+      "http_mock_calls": 0,
+      "old_source_bytes_lost": "UNKNOWN",
+      "protected_evidence_status": "NOT_APPLICABLE",
+      "delivery": "UNKNOWN",
+      "cite_authority": "UNKNOWN",
+      "parent_wall_seconds": 119.98728289999963,
+      "parent_cpu_excludes_child": 1.859375,
+      "child_wall_seconds": 105.92138009999871,
+      "child_cpu_seconds": 34.671875,
+      "child_rss_bytes": 326262784,
+      "child_peak_bytes": 716791808,
+      "provider_calls": 0,
+      "blocker": "[]"
+    },
+    {
+      "case": "024310-064454-BASELINE",
+      "arm": "B_Q43B",
+      "native_status": "NATIVE_HTTP_MOCK_COMMITTED",
+      "original_input_tokens": 4489,
+      "next_input_tokens": 4474,
+      "total_read_plus_next_tokens": 8963,
+      "http_mock_calls": 2,
+      "old_source_bytes_lost": 437,
+      "protected_evidence_status": "NOT_APPLICABLE",
+      "delivery": "VERIFIED_ISOLATED_NATIVE_RECEIVED_RESPONSE_AND_BOUND_COVERAGE",
+      "cite_authority": "FROZEN_RESPONSE_SCHEMA_QUERY_REF_ELIGIBLE_NOT_GATE_OR_VERDICT",
+      "parent_wall_seconds": 104.61583699999937,
+      "parent_cpu_excludes_child": 2.59375,
+      "child_wall_seconds": 91.41035490000104,
+      "child_cpu_seconds": 38.203125,
+      "child_rss_bytes": 333324288,
+      "child_peak_bytes": 731488256,
+      "provider_calls": 0,
+      "blocker": "[]"
+    },
+    {
+      "case": "024310-064454-BASELINE",
+      "arm": "C_RETAIN",
+      "native_status": "UNKNOWN",
+      "original_input_tokens": 4489,
+      "next_input_tokens": "NOT_ATTEMPTED",
+      "total_read_plus_next_tokens": "NOT_ATTEMPTED",
+      "http_mock_calls": 1,
+      "old_source_bytes_lost": "UNKNOWN",
+      "protected_evidence_status": "EXPLICIT_CONFLICT_OR_UNPROVEN_REQUIRED_EVIDENCE",
+      "delivery": "UNKNOWN",
+      "cite_authority": "UNKNOWN",
+      "parent_wall_seconds": 142.35585859999992,
+      "parent_cpu_excludes_child": 2.140625,
+      "child_wall_seconds": 129.13496260000102,
+      "child_cpu_seconds": 35.21875,
+      "child_rss_bytes": 328790016,
+      "child_peak_bytes": 719392768,
+      "provider_calls": 0,
+      "blocker": "{\"detail\": \"'<' not supported between instances of 'tuple' and 'list'\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"C:\\\\Users\\\\ducva\\\\.codex\\\\worktrees\\\\review-quality\\\\coliee-case-retrieval\\\\pipeline_v2\\\\experiments\\\\cm4_q43b_native_read\\\\worker.py\\\", line 89, in <module>\\n    next_request=measured('next_native_prepare',lambda:engine.prepare(admit=False));write(directory/'NEXT_PREPARED.json',next_request)\\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"C:\\\\Users\\\\ducva\\\\.codex\\\\worktrees\\\\review-quality\\\\coliee-case-retrieval\\\\pipeline_v2\\\\experiments\\\\cm4_q43b_native_read\\\\worker.py\\\", line 16, in measured\\n    try:return callback()\\n               ^^^^^^^^^^\\n  File \\\"C:\\\\Users\\\\ducva\\\\.codex\\\\worktrees\\\\review-quality\\\\coliee-case-retrieval\\\\pipeline_v2\\\\experiments\\\\cm4_q43b_native_read\\\\worker.py\\\", line 89, in <lambda>\\n    next_request=measured('next_native_prepare',lambda:engine.prepare(admit=False));write(directory/'NEXT_PREPARED.json',next_request)\\n                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"C:\\\\Users\\\\ducva\\\\.codex\\\\worktrees\\\\review-quality\\\\coliee-case-retrieval\\\\pipeline_v2\\\\experiments\\\\cm4_q43c_evidence_retention\\\\local\\\\a83f56fb\\\\code\\\\pipeline_v2\\\\experiments\\\\cm4_modal_runtime\\\\controller_budget.py\\\", line 82, in prepare\\n    try: return original_prepare(*args,**kwargs)\\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"C:\\\\Users\\\\ducva\\\\.codex\\\\worktrees\\\\review-quality\\\\coliee-case-retrieval\\\\pipeline_v2\\\\experiments\\\\cm4_q43c_evidence_retention\\\\worker.py\\\", line 124, in prepare\\n    check=coverage.compare(required,value['manifest']['excerpts']);record('required_coverage_guard',[],coverage=check)\\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"C:\\\\Users\\\\ducva\\\\.codex\\\\worktrees\\\\review-quality\\\\coliee-case-retrieval\\\\pipeline_v2\\\\experiments\\\\cm4_q43c_evidence_retention\\\\coverage.py\\\", line 41, in compare\\n    missing = gaps(row['span_bytes'], actual.get(key, []))\\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"C:\\\\Users\\\\ducva\\\\.codex\\\\worktrees\\\\review-quality\\\\coliee-case-retrieval\\\\pipeline_v2\\\\experiments\\\\cm4_q43c_evidence_retention\\\\coverage.py\\\", line 9, in gaps\\n    for lo, hi in sorted(coverage):\\n                  ^^^^^^^^^^^^^^^^\\nTypeError: '<' not supported between instances of 'tuple' and 'list'\\n\", \"type\": \"TypeError\"}"
+    }
+  ],
+  "final_first_pass_summary": {
+    "rows": 26,
+    "cases": 20,
+    "statuses": {
+      "A_ORIGINAL_OBSERVED_FROZEN_REQUEST": 2,
+      "NATIVE_HTTP_MOCK_COMMITTED": 3,
+      "UNKNOWN_WORKER_FAILED": 1,
+      "D_REUSE_NOT_AVAILABLE_NO_EXTRA_HTTP": 2,
+      "NOT_ATTEMPTED_NO_AUTHORIZED_OFFER": 3,
+      "NOT_APPLICABLE_SYNTHETIC_FIXTURE": 15
+    },
+    "source_unchanged": true,
+    "input_hashes_checked": 727,
+    "provider_calls": 0,
+    "final_matrix_wall_seconds": 242.06269359999897
+  },
+  "one_retry_rule": {
+    "rule": "ONE_IDENTICAL_CODE_RETRY_AFTER_PROCESS_CRASH;ORIGINAL_FAILURE_PRESERVED",
+    "case": "024310-064454-BASELINE",
+    "arm": "C_RETAIN",
+    "original_result": "C:\\Users\\ducva\\.codex\\worktrees\\review-quality\\coliee-case-retrieval\\pipeline_v2\\reviews\\cm4_q43c_evidence_retention\\local\\final_benchmark\\024310-064454-BASELINE__C_RETAIN.json",
+    "original_sha256": "94f3e030db53cb0c9eff9c1c2c8c759d7f7ea9166442c84a65f11182b939393a",
+    "accepted_result": "C:\\Users\\ducva\\.codex\\worktrees\\review-quality\\coliee-case-retrieval\\pipeline_v2\\reviews\\cm4_q43c_evidence_retention\\local\\C_RETRY1_RESULT.json",
+    "stability_blocker": "WINDOWS_ACCESS_VIOLATION_ROOT_CAUSE_UNKNOWN"
+  },
+  "known_development_http_mock_calls": 6,
+  "accepted_counterfactual_http_mock_calls": 8,
+  "total_known_http_mock_calls": 14
+}

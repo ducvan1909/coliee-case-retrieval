@@ -1,0 +1,432 @@
+[
+  {
+    "case": "024310-064454-BASELINE",
+    "arm": "A_ORIGINAL",
+    "status": "A_ORIGINAL_OBSERVED_FROZEN_REQUEST",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": 1,
+    "total_tokens": 4489,
+    "original_tokens": 4489,
+    "baseline_payload_parity": true,
+    "request_scope": "OBSERVED_ORIGINAL_REQUEST_NOT_NEW_INFERENCE",
+    "local_http_mock_calls": 0
+  },
+  {
+    "case": "024310-064454-BASELINE",
+    "arm": "B_Q43B",
+    "status": "NATIVE_HTTP_MOCK_COMMITTED",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": 2,
+    "total_tokens": 8963,
+    "original_tokens": 4489,
+    "baseline_payload_parity": true,
+    "next_tokens": 4474,
+    "delta_vs_original_one_request": 4474,
+    "local_http_mock_calls": 2,
+    "old_source_loss": {
+      "preserved": false,
+      "missing_unique_bytes": 437,
+      "missing_ref_ids": [
+        "407323d5be13c4a0731da582b6a674c9a3efa95298e02b3c59a228b948b6c17c"
+      ],
+      "losses": [
+        {
+          "case_id": "024310.txt",
+          "source_hash": "3b86d1f7b2da73d9e7156fbdbeed3805b19b66df1007289a4b362cc9b5d3faed",
+          "ref": "407323d5be13c4a0731da582b6a674c9a3efa95298e02b3c59a228b948b6c17c",
+          "spans": [
+            [
+              1053,
+              1490
+            ]
+          ]
+        }
+      ],
+      "scope": "LITERAL_COVERAGE_ONLY_NOT_READ_OR_CITE_AUTHORITY"
+    },
+    "newly_visible_source_bytes": 213,
+    "new_unique_source_bytes": 0,
+    "source_novelty_proof": "Q43B_FROZEN_OFFER_PREVIOUSLY_DELIVERED",
+    "query_refs_no_longer_schema_eligible": [
+      "407323d5be13c4a0731da582b6a674c9a3efa95298e02b3c59a228b948b6c17c"
+    ],
+    "query_refs_newly_schema_eligible": [
+      "5d4802a4a8f41f8b0ccf3e4c6dea4b98b15658bd369bfeb91c8ac904bd22bb17"
+    ],
+    "query_role_source_coverage_lost": {
+      "preserved": false,
+      "missing_unique_bytes": 437,
+      "missing_ref_ids": [
+        "407323d5be13c4a0731da582b6a674c9a3efa95298e02b3c59a228b948b6c17c"
+      ],
+      "losses": [
+        {
+          "case_id": "024310.txt",
+          "source_hash": "3b86d1f7b2da73d9e7156fbdbeed3805b19b66df1007289a4b362cc9b5d3faed",
+          "ref": "407323d5be13c4a0731da582b6a674c9a3efa95298e02b3c59a228b948b6c17c",
+          "spans": [
+            [
+              1053,
+              1490
+            ]
+          ]
+        }
+      ],
+      "scope": "LITERAL_COVERAGE_ONLY_NOT_READ_OR_CITE_AUTHORITY"
+    },
+    "cite_scope": "QUERY_ROLE_ENUM_ONLY_NOT_FULL_SOURCE_GATE_OR_VERDICT",
+    "p299_before": true,
+    "p299_after": false,
+    "p229_before": false,
+    "p229_after": true,
+    "four_principles_before": true,
+    "four_principles_after": true,
+    "delivery": "VERIFIED_ISOLATED_NATIVE_RECEIVED_RESPONSE_AND_BOUND_COVERAGE",
+    "protected_evidence_status": null
+  },
+  {
+    "case": "024310-064454-BASELINE",
+    "arm": "C_RETAIN",
+    "status": "NATIVE_HTTP_MOCK_COMMITTED",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": 2,
+    "total_tokens": 9066,
+    "original_tokens": 4489,
+    "baseline_payload_parity": true,
+    "next_tokens": 4577,
+    "delta_vs_original_one_request": 4577,
+    "local_http_mock_calls": 2,
+    "old_source_loss": {
+      "preserved": true,
+      "missing_unique_bytes": 0,
+      "missing_ref_ids": [],
+      "losses": [],
+      "scope": "LITERAL_COVERAGE_ONLY_NOT_READ_OR_CITE_AUTHORITY"
+    },
+    "newly_visible_source_bytes": 213,
+    "new_unique_source_bytes": 0,
+    "source_novelty_proof": "Q43B_FROZEN_OFFER_PREVIOUSLY_DELIVERED",
+    "query_refs_no_longer_schema_eligible": [],
+    "query_refs_newly_schema_eligible": [
+      "5d4802a4a8f41f8b0ccf3e4c6dea4b98b15658bd369bfeb91c8ac904bd22bb17"
+    ],
+    "query_role_source_coverage_lost": {
+      "preserved": true,
+      "missing_unique_bytes": 0,
+      "missing_ref_ids": [],
+      "losses": [],
+      "scope": "LITERAL_COVERAGE_ONLY_NOT_READ_OR_CITE_AUTHORITY"
+    },
+    "cite_scope": "QUERY_ROLE_ENUM_ONLY_NOT_FULL_SOURCE_GATE_OR_VERDICT",
+    "p299_before": true,
+    "p299_after": true,
+    "p229_before": false,
+    "p229_after": true,
+    "four_principles_before": true,
+    "four_principles_after": true,
+    "delivery": "VERIFIED_ISOLATED_NATIVE_RECEIVED_RESPONSE_AND_BOUND_COVERAGE",
+    "protected_evidence_status": "ALL_REQUIRED_SOURCE_BYTES_PRESERVED"
+  },
+  {
+    "case": "024310-064454-BASELINE",
+    "arm": "D_REUSE",
+    "status": "D_REUSE_NOT_AVAILABLE_NO_EXTRA_HTTP",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_AVAILABLE",
+    "total_tokens": "NOT_AVAILABLE",
+    "original_tokens": 4489,
+    "baseline_payload_parity": true,
+    "reason": {
+      "available": false,
+      "currently_visible": false,
+      "query_ref_schema_eligible": false,
+      "final_gate_readiness": "UNKNOWN",
+      "reason": "TARGET_NOT_VISIBLE_OR_NOT_QUERY_ROLE_ELIGIBLE_READ_REQUIRED"
+    }
+  },
+  {
+    "case": "024310-092108-BASELINE",
+    "arm": "A_ORIGINAL",
+    "status": "A_ORIGINAL_OBSERVED_FROZEN_REQUEST",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": 1,
+    "total_tokens": 4891,
+    "original_tokens": 4891,
+    "baseline_payload_parity": true,
+    "request_scope": "OBSERVED_ORIGINAL_REQUEST_NOT_NEW_INFERENCE",
+    "local_http_mock_calls": 0
+  },
+  {
+    "case": "024310-092108-BASELINE",
+    "arm": "B_Q43B",
+    "status": "NATIVE_HTTP_MOCK_COMMITTED",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": 2,
+    "total_tokens": 9761,
+    "original_tokens": 4891,
+    "baseline_payload_parity": true,
+    "next_tokens": 4870,
+    "delta_vs_original_one_request": 4870,
+    "local_http_mock_calls": 2,
+    "old_source_loss": {
+      "preserved": true,
+      "missing_unique_bytes": 0,
+      "missing_ref_ids": [],
+      "losses": [],
+      "scope": "LITERAL_COVERAGE_ONLY_NOT_READ_OR_CITE_AUTHORITY"
+    },
+    "newly_visible_source_bytes": 213,
+    "new_unique_source_bytes": 0,
+    "source_novelty_proof": "Q43B_FROZEN_OFFER_PREVIOUSLY_DELIVERED",
+    "query_refs_no_longer_schema_eligible": [],
+    "query_refs_newly_schema_eligible": [
+      "5d4802a4a8f41f8b0ccf3e4c6dea4b98b15658bd369bfeb91c8ac904bd22bb17"
+    ],
+    "query_role_source_coverage_lost": {
+      "preserved": true,
+      "missing_unique_bytes": 0,
+      "missing_ref_ids": [],
+      "losses": [],
+      "scope": "LITERAL_COVERAGE_ONLY_NOT_READ_OR_CITE_AUTHORITY"
+    },
+    "cite_scope": "QUERY_ROLE_ENUM_ONLY_NOT_FULL_SOURCE_GATE_OR_VERDICT",
+    "p299_before": false,
+    "p299_after": false,
+    "p229_before": false,
+    "p229_after": true,
+    "four_principles_before": true,
+    "four_principles_after": true,
+    "delivery": "VERIFIED_ISOLATED_NATIVE_RECEIVED_RESPONSE_AND_BOUND_COVERAGE",
+    "protected_evidence_status": null
+  },
+  {
+    "case": "024310-092108-BASELINE",
+    "arm": "C_RETAIN",
+    "status": "NATIVE_HTTP_MOCK_COMMITTED",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": 2,
+    "total_tokens": 9799,
+    "original_tokens": 4891,
+    "baseline_payload_parity": true,
+    "next_tokens": 4908,
+    "delta_vs_original_one_request": 4908,
+    "local_http_mock_calls": 2,
+    "old_source_loss": {
+      "preserved": true,
+      "missing_unique_bytes": 0,
+      "missing_ref_ids": [],
+      "losses": [],
+      "scope": "LITERAL_COVERAGE_ONLY_NOT_READ_OR_CITE_AUTHORITY"
+    },
+    "newly_visible_source_bytes": 213,
+    "new_unique_source_bytes": 0,
+    "source_novelty_proof": "Q43B_FROZEN_OFFER_PREVIOUSLY_DELIVERED",
+    "query_refs_no_longer_schema_eligible": [],
+    "query_refs_newly_schema_eligible": [
+      "5d4802a4a8f41f8b0ccf3e4c6dea4b98b15658bd369bfeb91c8ac904bd22bb17"
+    ],
+    "query_role_source_coverage_lost": {
+      "preserved": true,
+      "missing_unique_bytes": 0,
+      "missing_ref_ids": [],
+      "losses": [],
+      "scope": "LITERAL_COVERAGE_ONLY_NOT_READ_OR_CITE_AUTHORITY"
+    },
+    "cite_scope": "QUERY_ROLE_ENUM_ONLY_NOT_FULL_SOURCE_GATE_OR_VERDICT",
+    "p299_before": false,
+    "p299_after": false,
+    "p229_before": false,
+    "p229_after": true,
+    "four_principles_before": true,
+    "four_principles_after": true,
+    "delivery": "VERIFIED_ISOLATED_NATIVE_RECEIVED_RESPONSE_AND_BOUND_COVERAGE",
+    "protected_evidence_status": "ALL_REQUIRED_SOURCE_BYTES_PRESERVED"
+  },
+  {
+    "case": "024310-092108-BASELINE",
+    "arm": "D_REUSE",
+    "status": "D_REUSE_NOT_AVAILABLE_NO_EXTRA_HTTP",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_AVAILABLE",
+    "total_tokens": "NOT_AVAILABLE",
+    "original_tokens": 4891,
+    "baseline_payload_parity": true,
+    "reason": {
+      "available": false,
+      "currently_visible": false,
+      "query_ref_schema_eligible": false,
+      "final_gate_readiness": "UNKNOWN",
+      "reason": "TARGET_NOT_VISIBLE_OR_NOT_QUERY_ROLE_ELIGIBLE_READ_REQUIRED"
+    }
+  },
+  {
+    "case": "028250-003821-CONTEXT",
+    "arm": "C_RETAIN",
+    "status": "NOT_ATTEMPTED_NO_AUTHORIZED_OFFER",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  },
+  {
+    "case": "028250-004608-CONTEXT",
+    "arm": "C_RETAIN",
+    "status": "NOT_ATTEMPTED_NO_AUTHORIZED_OFFER",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  },
+  {
+    "case": "028250-063754-CONTEXT",
+    "arm": "C_RETAIN",
+    "status": "NOT_ATTEMPTED_NO_AUTHORIZED_OFFER",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  },
+  {
+    "case": "fixture-antecedent",
+    "arm": "C_RETAIN",
+    "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  },
+  {
+    "case": "fixture-budget-short",
+    "arm": "C_RETAIN",
+    "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  },
+  {
+    "case": "fixture-drop-after-fit",
+    "arm": "C_RETAIN",
+    "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  },
+  {
+    "case": "fixture-duplicate",
+    "arm": "C_RETAIN",
+    "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  },
+  {
+    "case": "fixture-heading-only",
+    "arm": "C_RETAIN",
+    "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  },
+  {
+    "case": "fixture-indirect-citation-context",
+    "arm": "C_RETAIN",
+    "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  },
+  {
+    "case": "fixture-inferred-need",
+    "arm": "C_RETAIN",
+    "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  },
+  {
+    "case": "fixture-no-permission",
+    "arm": "C_RETAIN",
+    "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  },
+  {
+    "case": "fixture-own-note-with-quote",
+    "arm": "C_RETAIN",
+    "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  },
+  {
+    "case": "fixture-positive",
+    "arm": "C_RETAIN",
+    "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  },
+  {
+    "case": "fixture-quoted-marker",
+    "arm": "C_RETAIN",
+    "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  },
+  {
+    "case": "fixture-quoted-other-target",
+    "arm": "C_RETAIN",
+    "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  },
+  {
+    "case": "fixture-same-quote-other-case-no-right-transfer",
+    "arm": "C_RETAIN",
+    "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  },
+  {
+    "case": "fixture-utf8",
+    "arm": "C_RETAIN",
+    "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  },
+  {
+    "case": "fixture-wrapped-introduction",
+    "arm": "C_RETAIN",
+    "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE",
+    "no_inference": true,
+    "semantic_identity": "UNKNOWN",
+    "requests": "NOT_APPLICABLE",
+    "total_tokens": "NOT_APPLICABLE"
+  }
+]
