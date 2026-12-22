@@ -1,0 +1,131 @@
+{
+  "methods": {
+    "q44b": {
+      "per_step": {
+        "adapter_wall_ns": {
+          "samples": 270,
+          "unknown": 0,
+          "minimum": 15600,
+          "median": 119850.0,
+          "p95_nearest_rank": 171600,
+          "maximum": 261300
+        },
+        "detector_wall_ns": {
+          "samples": 270,
+          "unknown": 0,
+          "minimum": 12400,
+          "median": 25300.0,
+          "p95_nearest_rank": 37700,
+          "maximum": 55000
+        },
+        "detector_cpu_ns": {
+          "samples": 270,
+          "unknown": 0,
+          "minimum": 0,
+          "median": 0.0,
+          "p95_nearest_rank": 0,
+          "maximum": 0
+        },
+        "process_working_set_bytes": {
+          "samples": 270,
+          "unknown": 0,
+          "minimum": 43511808,
+          "median": 44036096.0,
+          "p95_nearest_rank": 44425216,
+          "maximum": 44482560
+        }
+      },
+      "batch_cpu_ns": 375000000,
+      "batch_wall_ns": 363361100,
+      "batch_updates": 27000,
+      "amortized_batch_cpu_ns": 13888.888888888889
+    },
+    "q44": {
+      "per_step": {
+        "adapter_wall_ns": {
+          "samples": 270,
+          "unknown": 0,
+          "minimum": 18200,
+          "median": 106700.0,
+          "p95_nearest_rank": 167600,
+          "maximum": 237300
+        },
+        "detector_wall_ns": {
+          "samples": 270,
+          "unknown": 0,
+          "minimum": 9300,
+          "median": 15800.0,
+          "p95_nearest_rank": 22800,
+          "maximum": 149100
+        },
+        "detector_cpu_ns": {
+          "samples": 270,
+          "unknown": 0,
+          "minimum": 0,
+          "median": 0.0,
+          "p95_nearest_rank": 0,
+          "maximum": 15625000
+        },
+        "process_working_set_bytes": {
+          "samples": 270,
+          "unknown": 0,
+          "minimum": 45518848,
+          "median": 45787136.0,
+          "p95_nearest_rank": 46419968,
+          "maximum": 46452736
+        }
+      },
+      "batch_cpu_ns": 218750000,
+      "batch_wall_ns": 211837800,
+      "batch_updates": 27000,
+      "amortized_batch_cpu_ns": 8101.851851851852
+    },
+    "baseline": {
+      "per_step": {
+        "adapter_wall_ns": {
+          "samples": 270,
+          "unknown": 0,
+          "minimum": 17700,
+          "median": 102750.0,
+          "p95_nearest_rank": 160800,
+          "maximum": 379000
+        },
+        "detector_wall_ns": {
+          "samples": 270,
+          "unknown": 0,
+          "minimum": 2100,
+          "median": 2500.0,
+          "p95_nearest_rank": 2900,
+          "maximum": 6500
+        },
+        "detector_cpu_ns": {
+          "samples": 270,
+          "unknown": 0,
+          "minimum": 0,
+          "median": 0.0,
+          "p95_nearest_rank": 0,
+          "maximum": 0
+        },
+        "process_working_set_bytes": {
+          "samples": 270,
+          "unknown": 0,
+          "minimum": 47239168,
+          "median": 47271936.0,
+          "p95_nearest_rank": 47292416,
+          "maximum": 47292416
+        }
+      },
+      "batch_cpu_ns": 15625000,
+      "batch_wall_ns": 9807400,
+      "batch_updates": 27000,
+      "amortized_batch_cpu_ns": 578.7037037037037
+    }
+  },
+  "scope": "Post-score descriptive same-input measurement; outputs verified against locked predictions. Batch uses preadapted observations and includes detector construction each repeat; excludes input/adapter/output/validation.",
+  "limitations": [
+    "Per-step CPU can quantize to zero; zero is not no work.",
+    "RAM is entire process with input rows, observations and outputs loaded; not isolated per-detector allocation.",
+    "Timing/RSS vary by host/cache/scheduler and are not historical pilot metrics.",
+    "Diagnostic instrumentation only; no algorithm or thresholds changed after scoring."
+  ]
+}

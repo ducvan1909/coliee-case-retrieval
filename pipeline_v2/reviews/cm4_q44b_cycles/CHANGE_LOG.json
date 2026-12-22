@@ -1,0 +1,15 @@
+{
+  "base_commit": "a407fd91ea81ec4fa8443c384e0c5946436db359",
+  "code_freeze": "CODE_FREEZE.json",
+  "pre_freeze_changes": [
+    "Synthetic review found final-step-only proof upgrade; corrected to require complete proof across matched window.",
+    "Source-hash/UNKNOWN target binding, menu flag correctness and protected output paths checked before freeze.",
+    "Complete-proof fixture explicitly supplies channels_complete; mixed and partial proof cannot upgrade."
+  ],
+  "post_scoring_algorithm_or_config_changes": [],
+  "post_scoring_reporting_additions": [
+    "summarize.py: descriptive three-method resources and early-alert review; outputs verified against frozen predictions.",
+    "REPORT.md, INDEPENDENT_REVIEW.md, TEST_RESULTS.json, GRANT_REVIEW.json and output checksums/lock."
+  ],
+  "threshold_or_case_id_tuning": false
+}
