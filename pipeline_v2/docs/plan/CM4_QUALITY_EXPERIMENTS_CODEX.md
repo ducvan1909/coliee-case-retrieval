@@ -1,8 +1,8 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**22/12/2026 · Đã duyệt [Q4.3b, Q4.4b và R3.5](CM4_Q43B_Q44B_R35_OFFLINE.md)** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kết quả vòng trước](CM4_Q43_Q44_R34_OFFLINE.md)
+**22/12/2026 · Đã duyệt [Q4.3c và R3.5.1](CM4_Q43C_R351_OFFLINE.md)** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kết quả vòng trước](CM4_Q43B_Q44B_R35_OFFLINE.md)
 
-Hai prototype chạy cách ly. AG dùng lại capture B2. Chưa tích hợp runtime hoặc sửa release legacy. Pilot đã dừng. Hoãn mọi mở rộng và chạy lại.
+Codex Review kiểm khả năng giữ evidence bằng fixture cách ly. AG đối soát prefix chỉ đọc. Dừng phát triển Q4.4b. Hoãn R3.6, tích hợp runtime và inference.
 
 ## 1. Mục tiêu và ranh giới công việc
 
