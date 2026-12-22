@@ -1,8 +1,8 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**21/12/2026 · Sau mục 6.13** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Phạm vi và prompt Q4.1, Q4.2, R3.3](CM4_POST_PILOT_AUDITS.md)
+**22/12/2026 · Đã duyệt [Q4.3, Q4.4 và R3.4](CM4_Q43_Q44_R34_OFFLINE.md)** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Tổng hợp Q4.1, Q4.2, R3.3](CM4_POST_PILOT_AUDITS.md)
 
-Chỉ mở ba audit offline. Q4.1 và Q4.2 chưa cho phép triển khai context enrichment, sửa release legacy hoặc thay đổi runtime. Pilot đã dừng. Hoãn mọi mở rộng và chạy lại.
+Hai prototype chạy cách ly. AG dùng lại capture B2. Chưa tích hợp runtime hoặc sửa release legacy. Pilot đã dừng. Hoãn mọi mở rộng và chạy lại.
 
 ## 1. Mục tiêu và ranh giới công việc
 

@@ -1,12 +1,12 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
-**21/12/2026** · [Ba audit sau pilot](CM4_POST_PILOT_AUDITS.md) · [Kế hoạch chi tiết](CM4_QUALITY_EXPERIMENTS_CODEX.md)
+**22/12/2026** · [Ba thử nghiệm offline đã duyệt](CM4_Q43_Q44_R34_OFFLINE.md) · [Kết quả audit](CM4_POST_PILOT_AUDITS.md)
 
 ## Sau pilot 5 nhóm
 
-Pilot chỉ chạy search query đầu của mỗi query case. Cả hai biến thể đều chưa chọn trúng gold. CONTEXT chọn thêm hai ID ngoài gold. Trong ba nhóm hoàn tất cả hai phía, CONTEXT dùng 72 request so với 71 và tốn thêm khoảng 5,2% phí mới. Mẫu nhỏ và chưa có nhãn theo nhu cầu.
+Pilot chạy 5/51 search query. Theo phân tích bổ sung của AG, chỉ 2/12 quan hệ gold có căn cứ thuộc nhu cầu đầu. Cả hai biến thể đưa được 1/2 vào shortlist. Trong ba nhóm hoàn tất cả hai phía, CONTEXT dùng 72 request so với 71 và tốn thêm khoảng 5,2% phí mới. Cả ba nhóm này đều thiếu gold gắn với nhu cầu đầu theo bảng phân tích. Giữ nguyên nhãn chính thức.
 
-Codex kiểm lý do chọn án và những lần đọc lặp. AG xác định từng gold liên quan đến nhu cầu nào. Chờ cả ba báo cáo trước khi quyết định thay đổi Review hoặc chạy tiếp. Các số B2 dưới đây tính trên 51 search query.
+Codex thử tìm nội dung chú thích khi model mới thấy dấu dẫn và phát hiện những lần đọc lặp mà không hạn chế quyền đọc. AG kiểm tra candidate case có vào shortlist đúng nhu cầu hay không trên 51 search query đã lưu. Chưa chạy thêm Review. Các số B2 dưới đây tính trên 51 search query.
 
 ## B2 đã hoàn tất
 

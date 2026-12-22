@@ -17,7 +17,7 @@ Pilot chạy 5/51 search query, mỗi query case một search query. R3.3 gán 1
 
 Ba đoạn lặp gồm 13 + 7 + 6 request, chi phí quan sát 0,00608634 USD. Không có bằng chứng bỏ được toàn bộ. 33 unresolved khác 17 chưa kết luận. Chấm kết quả quan sát theo ID bằng 2TP/(2TP+FP+FN) khi mẫu số dương. F1 quan sát bằng 0 dù precision có thể không xác định. Báo riêng số chưa kết luận và không suy điểm cuối của phiên dở.
 
-## Đề xuất chờ duyệt · chỉ offline
+## Đã duyệt ngày 22/12 · [Hướng dẫn triển khai offline](CM4_Q43_Q44_R34_OFFLINE.md)
 
 1. **Q4.3 · Codex Review.** Thử tra đúng nội dung chú thích và câu dẫn theo need trước kết luận âm. Đối chiếu chỉ dẫn, đích, quyền, source hash, offsets, payload sau fit và receipt mô phỏng. So với hiện trạng trên 024310, thêm đối chứng chú thích sai, án cùng trích, dẫn gián tiếp, thiếu quyền và chú thích bị cắt. Báo evidence mới, token, khả năng chặn nhầm và phần UNKNOWN. Không bắt buộc số hiệu, không tự cấp quyền, không bật profile toàn cục.
 2. **Q4.4 · Codex Runtime.** Chạy lại timeline bằng bộ phát hiện chỉ ghi nhận, dùng thông tin đến từng bước. Theo dõi vùng hiển thị, quyền, chủ thể, mục tiêu và kết luận kể cả khi xoay ref. Đo vị trí cảnh báo trên ba đoạn lặp và cảnh báo dư trên bảy phiên hoàn tất. Không cấm đọc, tự kết luận hay tính savings giả định. Tách trường hợp cần đổi nguồn đọc khỏi trường hợp chỉ thiếu bằng chứng định danh.
