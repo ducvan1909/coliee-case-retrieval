@@ -1,6 +1,6 @@
 # CM4 — điểm vào hiện hành
 
-**22/12/2026 · 07:47 giờ Việt Nam · Đã duyệt [Q4.3, Q4.4 và R3.4 offline](plan/CM4_Q43_Q44_R34_OFFLINE.md).** Chạy song song từ [kết quả ba audit](plan/CM4_POST_PILOT_AUDITS.md). Hoãn inference, mở rộng 46 nhóm và chạy lại hoặc resume ba phiên dở. Giữ Case Profile và Advisory OFF. Các hướng dẫn vận hành cũ chỉ dùng để đối chiếu.
+**22/12/2026 · 08:28 giờ Việt Nam · Đã tổng hợp [Q4.3, Q4.4 và R3.4](plan/CM4_Q43_Q44_R34_OFFLINE.md).** Ba mốc offline đã dừng. Chờ duyệt Q4.3b, Q4.4b và R3.5. Giữ Case Profile và Advisory OFF. Chưa mở inference, tích hợp runtime, mở rộng 46 nhóm hoặc resume ba phiên dở.
 
 **21/12/2026 · 20:05 giờ Việt Nam · Pilot đã dừng. Chỉ thực hiện [ba audit offline song song](plan/CM4_POST_PILOT_AUDITS.md).** Kết quả đã khóa tại `0d1d5b4`, tổng hợp tại `c9bbb0f` trên `codex/r32b3b-pilot-evaluation`. 270 attempt SUCCESS, 7/10 phiên hoàn tất. Hoãn 46 nhóm còn lại và mọi chạy lại hoặc resume ba phiên dở. Giữ Case Profile và Advisory OFF. Các chỉ dẫn vận hành bên dưới là lịch sử.
 

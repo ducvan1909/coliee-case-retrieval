@@ -1,5 +1,21 @@
 # Q4.3, Q4.4 và R3.4 · Ba nhiệm vụ song song đã duyệt ngày 22/12/2026
 
+## Tổng hợp sau nghiệm thu offline ngày 22/12
+
+Main đối chiếu BENCHMARK.csv của Q4.3 tại `3f42806`, PREDICTIONS.jsonl của Q4.4 tại `a407fd9` và bảng R3.4 trong pipeline_v2/reviews/cm4_r34_need_coverage_20261222/ trên máy AG. Chưa có bằng chứng thay đổi verdict hoặc tiết kiệm live.
+
+- Q4.3 tìm đúng cùng một thân Footnote 1 dài 64 byte ở hai snapshot BASELINE của 024310. Offer 213 byte, 149 byte ngoài đích, mỗi DTO tăng 92 token. Đây là nội dung từng giao nhưng vắng trong payload hiện tại. Ba snapshot 028250 không có offer bao trùm. Fitter vận hành, delivery và quyền cite chưa được xác nhận. Một fixture có trích dẫn trong chú thích bị bỏ sót.
+- Q4.4 có 10 dòng cảnh báo trong một đoạn, phát hiện sau request 41. Hai đoạn còn lại luân phiên quyền cite hiện trên menu. Đếm action có 31 dòng, bắt 3/3 đoạn nhưng cảnh báo cả ở bước 10 và 27 khi coverage còn đổi. Cả hai không cảnh báo trong 170 request của bảy phiên hoàn tất. Không coi từng cảnh báo là một lần lặp độc lập hay request bỏ được.
+- R3.4 có 24 liên kết. CONTEXT giữ 8, thêm 3, mất 1 so với BASELINE. Coverage đúng need theo quan hệ duy nhất tăng 5/12 lên 6/12 nhờ 016438 → 033345 ở search query thứ 5. Nhóm HIGH cùng đạt 5/7. Hai ID 003821 và 004608 vẫn là FP chính thức, chưa đủ căn cứ làm đối chứng âm ngữ nghĩa. Giữ nguyên bảng khóa gốc.
+
+## Đề xuất chờ duyệt · chỉ offline
+
+1. **Q4.3b · Codex Review.** Dùng fitter và schema native đúng revision trong môi trường cách ly, HTTP giả. Đo chênh lệch token toàn request, quyền đọc và cite, evidence mất sau fit, receipt mô phỏng và chi phí lượt đọc bổ sung nếu có. So đường cũ với offer hợp lệ. Không thu hẹp window vượt contract. Bổ sung đối chứng phân biệt chú thích của query case có chứa trích dẫn với chú thích thuộc văn bản được trích. Không đổi runtime hoặc tự cấp quyền.
+2. **Q4.4b · Codex Runtime.** Tách cảnh báo quay lại các trạng thái từng thấy khỏi xác nhận có quyền mới. Đối soát sự kiện grant bền vững với menu, bằng chứng mới và chủ thể. Thiếu proof giữ UNKNOWN. So với cả hai đường cũ trên 270 attempt, giữ kiểm prefix và phản ví dụ bước 10/27, thêm fixture cấp lại quyền hợp lệ. Chỉ quan sát, không đổi menu hoặc dừng request.
+3. **R3.5 · AG.** Kiểm khả thi bằng nguồn chỉ đọc cho 10 cặp ngoài pilot cũ thuộc 9 search query, tối đa 18 phiên logic nếu chạy cả hai phía. Đếm toàn shortlist thực tế. Xác minh prefix trước từng search query, ảnh hưởng Review trước đó, quyền, lineage và mức so sánh được khi cố định lịch sử. Controller tại a4544ef, controller.py dòng 138, ràng buộc 10 phiên cho 5 query case, mỗi query case một cặp. Báo khoảng cách hợp đồng và phạm vi nhỏ nhất hữu ích. Không sửa allowlist, tạo campaign, prepare, seal hoặc chạy thật. Tạo bảng phụ phân biệt âm theo ID và mơ hồ ngữ nghĩa, không sửa khóa cũ.
+
+Các lệnh giao việc phía dưới ghi lại phạm vi ba mốc đã hoàn tất.
+
 ## Quy tắc chung
 
 Đọc AGENTS.md, CM4_CURRENT.md trên main và [kết quả ba audit](CM4_POST_PILOT_AUDITS.md). Dùng đúng base riêng, không merge nhánh khác. Ba bên bắt đầu độc lập. Không dùng kết quả mới của bên khác để chỉnh trước khi khóa đầu ra riêng.
