@@ -1,0 +1,238 @@
+{
+  "status": "PASS",
+  "worker_sha256": "bc4acc1a04f6f649416c56ff06febc7deb0c224889591ab3ad91b357b00bbaa0",
+  "root": "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-fault-a947d5",
+  "quarantined": true,
+  "root_reuse_forbidden": true,
+  "phases": [
+    {
+      "phase": "after_send",
+      "status": "PASS",
+      "http_after_fault": 1,
+      "http_after_resume": 1,
+      "repeat_resume_no_http": true
+    },
+    {
+      "phase": "after_receipt",
+      "status": "PASS",
+      "http_after_fault": 2,
+      "http_after_resume": 2,
+      "repeat_resume_no_http": true
+    },
+    {
+      "phase": "after_native_commit",
+      "status": "PASS",
+      "http_after_fault": 3,
+      "http_after_resume": 3,
+      "repeat_resume_no_http": true
+    },
+    {
+      "phase": "after_registry_commit",
+      "status": "PASS",
+      "http_after_fault": 4,
+      "http_after_resume": 4,
+      "repeat_resume_no_http": true
+    },
+    {
+      "phase": "timeout",
+      "status": "PASS",
+      "http_after_fault": 5,
+      "http_after_resume": null,
+      "repeat_resume_no_http": true
+    }
+  ],
+  "final_accounting": {
+    "inherited_deduplicated": {
+      "requests": 421,
+      "retries": 3,
+      "charged_input_tokens": 1787459,
+      "charged_output_tokens": 45129
+    },
+    "inherited_scope": "Maximal verified original prefixes per ledger; SQ3 subset of SQ8 and variants counted once",
+    "per_session_inherited": {
+      "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318": {
+        "requests": 182,
+        "retries": 3,
+        "actions": 179,
+        "tool_calls": 4,
+        "observed_transport_elapsed_ms": 2249411.5635999404,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 3032.4510999926133,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 182,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 785741,
+        "reported_input_tokens": 785741,
+        "reported_output_tokens": 20975,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 785741,
+        "charged_output_tokens": 20975,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 332
+      },
+      "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7": {
+        "requests": 182,
+        "retries": 3,
+        "actions": 179,
+        "tool_calls": 4,
+        "observed_transport_elapsed_ms": 2249411.5635999404,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 3032.4510999926133,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 182,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 785741,
+        "reported_input_tokens": 785741,
+        "reported_output_tokens": 20975,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 785741,
+        "charged_output_tokens": 20975,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 332
+      },
+      "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f": {
+        "requests": 96,
+        "retries": 0,
+        "actions": 96,
+        "tool_calls": 2,
+        "observed_transport_elapsed_ms": 748319.2118000225,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 218.53630000259727,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 96,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 459592,
+        "reported_input_tokens": 459592,
+        "reported_output_tokens": 13058,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 459592,
+        "charged_output_tokens": 13058,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 116
+      },
+      "b55400c901e2a8bef8f4efad362acce54639e286c29ccb08ccd517dd85523d0e": {
+        "requests": 96,
+        "retries": 0,
+        "actions": 96,
+        "tool_calls": 2,
+        "observed_transport_elapsed_ms": 748319.2118000225,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 218.53630000259727,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 96,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 459592,
+        "reported_input_tokens": 459592,
+        "reported_output_tokens": 13058,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 459592,
+        "charged_output_tokens": 13058,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 116
+      },
+      "bed245e91f785e0f8ac04568f00bfb795c398be4f42f7824a27a136580146607": {
+        "requests": 239,
+        "retries": 0,
+        "actions": 239,
+        "tool_calls": 7,
+        "observed_transport_elapsed_ms": 1647413.8441999676,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 3937.9564999981085,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 239,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 1001718,
+        "reported_input_tokens": 1001718,
+        "reported_output_tokens": 24154,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 1001718,
+        "charged_output_tokens": 24154,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 477
+      },
+      "ab34ab7a0b8802926eadf0a795952c3b801649372fbf7f40df62829020aa08a0": {
+        "requests": 239,
+        "retries": 0,
+        "actions": 239,
+        "tool_calls": 7,
+        "observed_transport_elapsed_ms": 1647413.8441999676,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 3937.9564999981085,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 239,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 1001718,
+        "reported_input_tokens": 1001718,
+        "reported_output_tokens": 24154,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 1001718,
+        "charged_output_tokens": 24154,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 477
+      }
+    },
+    "new_attempts": 5,
+    "new_usage": {
+      "input_tokens": {
+        "known_subtotal": 14696,
+        "unknown_receipts": 1
+      },
+      "output_tokens": {
+        "known_subtotal": 40,
+        "unknown_receipts": 1
+      },
+      "cost_usd": {
+        "known_subtotal": 0,
+        "unknown_receipts": 5
+      }
+    },
+    "new_unknown_attempts": 1,
+    "new_in_flight_attempts": 0,
+    "new_retries": 0,
+    "historical_scope_count": 2,
+    "invalid_cost_receipts": [],
+    "unattributed_invalid_receipts": [
+      {
+        "attempt_id": "c886717a58d08e87e9fde210a50f1a0b3db8c78feb12ae68f8683e6fa6e6e87c",
+        "raw_receipt": {
+          "_outcome_uncertain_reason": "OpenRouterTransportError: openrouter_response_unknown",
+          "_registry_validated": false,
+          "backend": "openrouter",
+          "call_id": null,
+          "error_code": "openrouter_response_unknown",
+          "exception_type": "Timeout",
+          "local_estimated_input_tokens": 1492,
+          "output_token_cap": 1024,
+          "request_id": "01a2e624573504e38cde38b7ed06e78c15832a6a05f9f9ef328602f9c3797eb3",
+          "retry_count": 0,
+          "status": "unknown",
+          "submission_attempted": true,
+          "transport_fingerprint": "da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1"
+        }
+      }
+    ],
+    "outstanding_reservations": [
+      {
+        "attempt_id": "c886717a58d08e87e9fde210a50f1a0b3db8c78feb12ae68f8683e6fa6e6e87c",
+        "state": "UNKNOWN",
+        "reservation": {
+          "cumulative_limits": "INHERITED_NATIVE_UNLIMITED_NOT_ZERO",
+          "input_tokens": 1492,
+          "max_output_tokens": 1024,
+          "max_payload_tokens": 8500,
+          "no_retry": true,
+          "output_tokens": 1024
+        }
+      }
+    ]
+  },
+  "final_public_execute_exit": 1,
+  "final_execute_note": "Fail closed before worker dispatch; NO_JSON is original public command traceback, not a new request. HTTP remains5 and attempt count5.",
+  "fixture_limit": "This source-backed group covers four known-response boundaries and one timeout; other early failures use separate synthetic tests. No source cleanup attempted on quarantined UNKNOWN root."
+}

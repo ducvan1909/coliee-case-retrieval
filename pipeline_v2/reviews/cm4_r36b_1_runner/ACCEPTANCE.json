@@ -1,0 +1,57 @@
+{
+  "status": "PASS_OFFLINE_BOUNDED_WITH_LIMITS",
+  "checked_at_utc": "2026-12-22T18:07:46.779958+00:00",
+  "base_commit": "d329af7c91b71fcbec852eb47ca71a9938a5b97d",
+  "plan_commit": "beb0949c59cf0615b0ea8da6c4aab4179c7c158c",
+  "worker_sha256": "bc4acc1a04f6f649416c56ff06febc7deb0c224889591ab3ad91b357b00bbaa0",
+  "operational_ready": false,
+  "tests_unique": 89,
+  "independently_rerun_current_tests": 72,
+  "primary_sessions": 6,
+  "primary_native_requests": 18,
+  "primary_committed": 18,
+  "primary_unknown": 0,
+  "candidate_rows": 58,
+  "candidate_status_counts": {
+    "PENDING": 52,
+    "CONCLUDED": 6
+  },
+  "historical_workflow_terminal_count": 0,
+  "read_only_sql_audit": "PASS",
+  "fault_scenarios": 5,
+  "fault_result": "PASS",
+  "fault_expected_unknown": 1,
+  "fault_unknown_reservation": {
+    "input_tokens": 1492,
+    "output_tokens": 1024
+  },
+  "inherited_deduplicated": {
+    "requests": 421,
+    "retries": 3,
+    "charged_input_tokens": 1787459,
+    "charged_output_tokens": 45129
+  },
+  "primary_mock_usage": {
+    "input_tokens": {
+      "known_subtotal": 54728,
+      "unknown_receipts": 0
+    },
+    "output_tokens": {
+      "known_subtotal": 180,
+      "unknown_receipts": 0
+    },
+    "cost_usd": {
+      "known_subtotal": 0,
+      "unknown_receipts": 18
+    }
+  },
+  "limits": [
+    "Six historical workflows remain ACTIVE after the explicit three-round validation allowance: 6 unresolved fixture conclusions and52 pending candidate-session rows. No historical workflow terminal claim.",
+    "Positive/negative citation and conclude_search_query terminal paths are established by separate synthetic fixtures on both runtimes, not by all58 historical rows.",
+    "Early pre-send fault boundaries are unit/synthetic checks; actual source-backed fault group covers four known-response boundaries and one timeout.",
+    "Real network is denied; operational_ready=false. Real campaign lifecycle, provider behavior/billing, semantic quality and operational concurrency remain unvalidated.",
+    "Public precondition exceptions may return stderr without JSON; never interpret this as permission to resend.",
+    "Observed startup/CPU/RAM include overlap/cache effects; no production throughput or savings claim.",
+    "Independent AG verification on the containing full commit remains the next handoff step; no R3.6c work is authorized."
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "profile": "R36B1_PERSISTENT_NATIVE_HTTP_MOCK",
+  "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+  "scope": {
+    "run_id": "PROD_SELECTED10_EVFIX",
+    "query_case_id": "016438.txt",
+    "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+    "need_id": "need-815bebc7cf7c513f5efae606"
+  },
+  "variant": "BASELINE",
+  "new_provider_requests": 0,
+  "new_retrieval_calls": 0,
+  "network_denied": true,
+  "executed_worker_sha256": "bc4acc1a04f6f649416c56ff06febc7deb0c224889591ab3ad91b357b00bbaa0",
+  "worker_pid": 26824,
+  "status": "UNKNOWN",
+  "rows": [],
+  "executed_policy_sha256": "9a9ab550b9af3703e51338b55ade9e7164d136eadaf043283710239bb1d5117f",
+  "startup_seconds": 87.07523159999982,
+  "initial_head": "33fb452c82724ea622ca2b01a61c57b7942cdd8c75a0f666b0ff93b403a942da",
+  "initial_context_sha256": "45833bf26b294f8ba424d84ec60b1be77eb953b712809d27bf726163128a4bdb",
+  "historical_verdicts_preserved_at_publication": true,
+  "error": "OpenRouterTransportError: openrouter_response_unknown",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\native_worker.py\", line 234, in main\n    m=current['manifest'];guarded=guard.send(payload_bytes=encode(current['payload']),request_id=current['request_id'],schema=m['schema'],spec=spec,admission=dict(engine.state().in_flight,payload_sha256=m['payload_sha256']),source_revision=m['source_revision'],canonical=m['excerpts'],aliases=m['wire_aliases'],sources=engine.store.raw_reader,transport=send_native)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r32_runtime_compat\\openrouter_guard.py\", line 166, in send\n    return super().send(**kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r32_runtime_compat\\delivery_guard.py\", line 107, in send\n    receipt = transport(payload_bytes, json.loads(encode(binding)))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r32_runtime_compat\\openrouter_guard.py\", line 162, in checked\n    receipt = original(payload,binding)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\native_worker.py\", line 232, in send_native\n    reply=transport.send_frozen(payload,current['request_id'],current['manifest']['schema'],spec) if spec is not None else transport.send_structured(payload,current['request_id'],current['manifest']['schema'])\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r32_runtime_compat\\delivery_guard.py\", line 140, in send\n    return original(payload, request_id, schema, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"E:\\r3b\\exa25\\pipeline_v2\\agent_harness\\modal_qwen.py\", line 267, in send_frozen\n    reply = self._send(payload, request_id, schema, receipt, frozen_spec=spec)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npipeline_v2.agent_harness.openrouter_qwen.OpenRouterTransportError: openrouter_response_unknown\n",
+  "candidate_rows": [
+    {
+      "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+      "query_case_id": "016438.txt",
+      "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+      "need_id": "need-815bebc7cf7c513f5efae606",
+      "candidate_case_id": "037435.txt",
+      "variant": "BASELINE",
+      "status": "PENDING",
+      "reason": "Not yet reviewed",
+      "citation_relation": null,
+      "native_case_done": false,
+      "proof": {
+        "native_head": "c7efcac0e4330e923b96f26f0b726ee39b30c4b647cc971805fe116e5902c21a",
+        "action_id": null
+      }
+    },
+    {
+      "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+      "query_case_id": "016438.txt",
+      "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+      "need_id": "need-815bebc7cf7c513f5efae606",
+      "candidate_case_id": "024374.txt",
+      "variant": "BASELINE",
+      "status": "PENDING",
+      "reason": "Not yet reviewed",
+      "citation_relation": null,
+      "native_case_done": false,
+      "proof": {
+        "native_head": "c7efcac0e4330e923b96f26f0b726ee39b30c4b647cc971805fe116e5902c21a",
+        "action_id": null
+      }
+    },
+    {
+      "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+      "query_case_id": "016438.txt",
+      "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+      "need_id": "need-815bebc7cf7c513f5efae606",
+      "candidate_case_id": "000866.txt",
+      "variant": "BASELINE",
+      "status": "CONCLUDED",
+      "reason": "Native accepted final conclusion",
+      "citation_relation": "unresolved",
+      "native_case_done": true,
+      "proof": {
+        "native_head": "c7efcac0e4330e923b96f26f0b726ee39b30c4b647cc971805fe116e5902c21a",
+        "action_id": "9318fa830b02d49dd519d8b0e7d1d3c7332401066442ec1da5722421e2cc86c7"
+      }
+    },
+    {
+      "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+      "query_case_id": "016438.txt",
+      "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+      "need_id": "need-815bebc7cf7c513f5efae606",
+      "candidate_case_id": "081825.txt",
+      "variant": "BASELINE",
+      "status": "PENDING",
+      "reason": "Not yet reviewed",
+      "citation_relation": null,
+      "native_case_done": false,
+      "proof": {
+        "native_head": "c7efcac0e4330e923b96f26f0b726ee39b30c4b647cc971805fe116e5902c21a",
+        "action_id": null
+      }
+    },
+    {
+      "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+      "query_case_id": "016438.txt",
+      "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+      "need_id": "need-815bebc7cf7c513f5efae606",
+      "candidate_case_id": "009042.txt",
+      "variant": "BASELINE",
+      "status": "CONCLUDED",
+      "reason": "Native accepted final conclusion",
+      "citation_relation": "unresolved",
+      "native_case_done": true,
+      "proof": {
+        "native_head": "c7efcac0e4330e923b96f26f0b726ee39b30c4b647cc971805fe116e5902c21a",
+        "action_id": "cb154f3b6c66ba89518c268fe13db38e2f337b2b1711fbb73d6e43731957018b"
+      }
+    },
+    {
+      "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+      "query_case_id": "016438.txt",
+      "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+      "need_id": "need-815bebc7cf7c513f5efae606",
+      "candidate_case_id": "016651.txt",
+      "variant": "BASELINE",
+      "status": "PENDING",
+      "reason": "Not yet reviewed",
+      "citation_relation": null,
+      "native_case_done": false,
+      "proof": {
+        "native_head": "c7efcac0e4330e923b96f26f0b726ee39b30c4b647cc971805fe116e5902c21a",
+        "action_id": null
+      }
+    },
+    {
+      "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+      "query_case_id": "016438.txt",
+      "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+      "need_id": "need-815bebc7cf7c513f5efae606",
+      "candidate_case_id": "015134.txt",
+      "variant": "BASELINE",
+      "status": "PENDING",
+      "reason": "Not yet reviewed",
+      "citation_relation": null,
+      "native_case_done": false,
+      "proof": {
+        "native_head": "c7efcac0e4330e923b96f26f0b726ee39b30c4b647cc971805fe116e5902c21a",
+        "action_id": null
+      }
+    },
+    {
+      "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+      "query_case_id": "016438.txt",
+      "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+      "need_id": "need-815bebc7cf7c513f5efae606",
+      "candidate_case_id": "045167.txt",
+      "variant": "BASELINE",
+      "status": "PENDING",
+      "reason": "Not yet reviewed",
+      "citation_relation": null,
+      "native_case_done": false,
+      "proof": {
+        "native_head": "c7efcac0e4330e923b96f26f0b726ee39b30c4b647cc971805fe116e5902c21a",
+        "action_id": null
+      }
+    },
+    {
+      "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+      "query_case_id": "016438.txt",
+      "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+      "need_id": "need-815bebc7cf7c513f5efae606",
+      "candidate_case_id": "013611.txt",
+      "variant": "BASELINE",
+      "status": "PENDING",
+      "reason": "Not yet reviewed",
+      "citation_relation": null,
+      "native_case_done": false,
+      "proof": {
+        "native_head": "c7efcac0e4330e923b96f26f0b726ee39b30c4b647cc971805fe116e5902c21a",
+        "action_id": null
+      }
+    },
+    {
+      "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+      "query_case_id": "016438.txt",
+      "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+      "need_id": "need-815bebc7cf7c513f5efae606",
+      "candidate_case_id": "080776.txt",
+      "variant": "BASELINE",
+      "status": "PENDING",
+      "reason": "Not yet reviewed",
+      "citation_relation": null,
+      "native_case_done": false,
+      "proof": {
+        "native_head": "c7efcac0e4330e923b96f26f0b726ee39b30c4b647cc971805fe116e5902c21a",
+        "action_id": null
+      }
+    }
+  ],
+  "native_initialized": true,
+  "query_concluded": false,
+  "native_pending": true,
+  "final_head": "c7efcac0e4330e923b96f26f0b726ee39b30c4b647cc971805fe116e5902c21a",
+  "final_usage": {
+    "requests": 187,
+    "retries": 3,
+    "actions": 184,
+    "tool_calls": 4,
+    "observed_transport_elapsed_ms": 2249411.5635999404,
+    "reported_provider_latency_ms": 0,
+    "observed_tool_elapsed_ms": 3032.4510999926133,
+    "unknown_transport_elapsed_requests": 5,
+    "unknown_provider_latency_requests": 187,
+    "unknown_tool_elapsed_calls": 0,
+    "admitted_input_tokens": 801929,
+    "reported_input_tokens": 800437,
+    "reported_output_tokens": 21015,
+    "unknown_input_token_requests": 1,
+    "unknown_output_token_requests": 1,
+    "charged_input_tokens": 801929,
+    "charged_output_tokens": 22039,
+    "unknown_receipts": 0,
+    "repeated_source_refs": 335
+  },
+  "native_terminal_proof": {
+    "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+    "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+    "native_head": "c7efcac0e4330e923b96f26f0b726ee39b30c4b647cc971805fe116e5902c21a",
+    "query_concluded": false,
+    "native_pending": true,
+    "next_search_admitted": false
+  },
+  "active_candidate_case_id": null,
+  "operational_ready": false,
+  "http_mock_calls": 1,
+  "cpu_seconds": 75.921875,
+  "wall_seconds": 101.11175930000172,
+  "total_worker_cpu_seconds": 88.046875,
+  "total_worker_wall_seconds": 113.64695529999881,
+  "peak_working_set_bytes": 2330976256,
+  "child_exit_code": 0,
+  "expected_worker_sha256": "bc4acc1a04f6f649416c56ff06febc7deb0c224889591ab3ad91b357b00bbaa0",
+  "parent_worker_wall_seconds": 115.01587379999546
+}

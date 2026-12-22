@@ -51,6 +51,13 @@ class Registry:
    if any(r['id']!=session_key(json.loads(r['descriptor'])) for r in rows) or binding(validate_sessions([json.loads(r['descriptor']) for r in rows]))!=self.identity:raise ValueError('Registry session catalog changed')
    yield db
   finally:db.close()
+ def bind_initial_head(self,session_id,head):
+  if not isinstance(head,str) or not head:raise ValueError('Initial native head required')
+  with self.connection() as db:
+   db.execute('BEGIN IMMEDIATE');row=db.execute('SELECT state,head FROM sessions WHERE id=?',(session_id,)).fetchone()
+   if row is None or row['state']!='ACTIVE' or db.execute('SELECT 1 FROM attempts WHERE session_id=?',(session_id,)).fetchone():raise ValueError('Initial binding only before attempts')
+   if row['head'] not in (None,head):raise ValueError('Initial head cannot reset state')
+   db.execute('UPDATE sessions SET head=? WHERE id=?',(head,session_id));db.commit()
  def stopped(self):return (self.root/'STOP').exists()
  def reserve(self,session_id,native_id,payload_binding,*,search_query_id,prior_head=None,input_tokens=None,output_tokens=None):
   if self.stopped():raise ValueError('STOP set; no new request')
@@ -144,6 +151,6 @@ def accounting(registry):
 
 
 def report_path(path):
- value=Path(path).resolve();allowed=(Path(tempfile.gettempdir()).resolve(),Path(__file__).resolve().parents[3]/'pipeline_v2/reviews/cm4_r36b_runner')
+ value=Path(path).resolve();allowed=(Path(tempfile.gettempdir()).resolve(),Path(__file__).resolve().parents[3]/'pipeline_v2/reviews/cm4_r36b_1_runner')
  if not any(value.is_relative_to(root) for root in allowed):raise ValueError('Fixture report must stay in OS temp or the new R3.6b review directory')
  return value

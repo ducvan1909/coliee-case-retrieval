@@ -1,0 +1,191 @@
+{
+  "profile": "INDEPENDENT_SYNTHETIC_PUBLIC_CLI_SAFETY",
+  "status": "PASS",
+  "checks": [
+    {
+      "case": "valid",
+      "status": "PASS"
+    },
+    {
+      "case": "owner",
+      "status": "PASS"
+    },
+    {
+      "case": "input",
+      "status": "PASS"
+    },
+    {
+      "case": "code",
+      "status": "PASS"
+    },
+    {
+      "case": "seal",
+      "status": "PASS"
+    },
+    {
+      "case": "registry",
+      "status": "PASS"
+    },
+    {
+      "case": "stop",
+      "status": "PASS"
+    },
+    {
+      "case": "operational_root",
+      "status": "PASS"
+    },
+    {
+      "case": "two_process_lease_crash_release",
+      "status": "PASS",
+      "pid": 28328
+    },
+    {
+      "case": "public_cli_network_deny",
+      "status": "PASS"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pipeline_v2.experiments.cm4_r36_runner",
+        "verify",
+        "--root",
+        "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-icd7tq03"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"VERIFIED_FIXTURE\",\n  \"operational_ready\": false,\n  \"manifest_sha256\": \"61123ca57b5592c8c0160e1cbef48489dd3e67d6106d8033a58fb35b6f1b765f\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pipeline_v2.experiments.cm4_r36_runner",
+        "verify",
+        "--root",
+        "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-pdq9o9lg"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\__main__.py\", line 67, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\__main__.py\", line 57, in main\n    result=cli(sys.argv[1:])\n           ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 157, in cli\n    else:value=globals()[args.command](args.root)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 86, in verify\n    root,m,reg=package(root)\n               ^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 33, in package\n    root=safe_root(root);require((root/'FIXTURE.json').is_file(),'Missing fixture ownership marker');marker=read(root/'FIXTURE.json');require(marker==dict(profile=PROFILE,root=str(root),owner=owner(),operational_ready=False),'Wrong fixture owner/root/profile')\n                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 8, in require\n    if not ok:raise ValueError(why)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: Wrong fixture owner/root/profile\n"
+    },
+    {
+      "argv": [
+        "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pipeline_v2.experiments.cm4_r36_runner",
+        "verify",
+        "--root",
+        "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-igb1vg8d"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\__main__.py\", line 67, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\__main__.py\", line 57, in main\n    result=cli(sys.argv[1:])\n           ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 157, in cli\n    else:value=globals()[args.command](args.root)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 86, in verify\n    root,m,reg=package(root)\n               ^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 39, in package\n    path=(root/relative).resolve();require(path.is_relative_to(root) and path.is_file() and sha(path)==expected,'Immutable fixture input changed: '+relative)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 8, in require\n    if not ok:raise ValueError(why)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: Immutable fixture input changed: immutable.json\n"
+    },
+    {
+      "argv": [
+        "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pipeline_v2.experiments.cm4_r36_runner",
+        "verify",
+        "--root",
+        "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-95pbgulc"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\__main__.py\", line 67, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\__main__.py\", line 57, in main\n    result=cli(sys.argv[1:])\n           ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 157, in cli\n    else:value=globals()[args.command](args.root)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 86, in verify\n    root,m,reg=package(root)\n               ^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 36, in package\n    manifest=read(root/'FIXTURE_MANIFEST.json');require(manifest['profile']==PROFILE and manifest['root']==str(root) and manifest['owner']==owner() and manifest['operational_ready'] is False,'Wrong manifest binding');require(manifest['code']==code_pins(),'Runner changed after fixture preparation')\n                                                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 8, in require\n    if not ok:raise ValueError(why)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: Runner changed after fixture preparation\n"
+    },
+    {
+      "argv": [
+        "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pipeline_v2.experiments.cm4_r36_runner",
+        "verify",
+        "--root",
+        "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-5iycrdpi"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\__main__.py\", line 67, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\__main__.py\", line 57, in main\n    result=cli(sys.argv[1:])\n           ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 157, in cli\n    else:value=globals()[args.command](args.root)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 87, in verify\n    if (root/'FIXTURE_SEAL.json').exists():require(read(root/'FIXTURE_SEAL.json')==dict(profile=PROFILE,manifest_sha256=sha(root/'FIXTURE_MANIFEST.json'),preflight_sha256=sha(root/'FIXTURE_PREFLIGHT.json'),operational_ready=False),'Fixture seal differs')\n                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 8, in require\n    if not ok:raise ValueError(why)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: Fixture seal differs\n"
+    },
+    {
+      "argv": [
+        "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pipeline_v2.experiments.cm4_r36_runner",
+        "verify",
+        "--root",
+        "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-5e_dibdr"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\__main__.py\", line 67, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\__main__.py\", line 57, in main\n    result=cli(sys.argv[1:])\n           ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 157, in cli\n    else:value=globals()[args.command](args.root)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 86, in verify\n    root,m,reg=package(root)\n               ^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 40, in package\n    registry=Registry(root/'registry');require(registry.identity==manifest['registry_identity'],'Registry identity differs');return root,manifest,registry\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\core.py\", line 22, in __init__\n    if not self.path.is_file() or not self.marker.is_file():raise ValueError('Registry missing; recreation or fresh reset forbidden')\n                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Registry missing; recreation or fresh reset forbidden\n"
+    },
+    {
+      "argv": [
+        "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pipeline_v2.experiments.cm4_r36_runner",
+        "stop",
+        "--root",
+        "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-ese1sc83"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"STOP_REQUESTED\",\n  \"operational_ready\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pipeline_v2.experiments.cm4_r36_runner",
+        "execute",
+        "--root",
+        "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-ese1sc83",
+        "--session",
+        "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\__main__.py\", line 67, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\__main__.py\", line 57, in main\n    result=cli(sys.argv[1:])\n           ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 155, in cli\n    elif args.command=='execute':require(args.session,'--session required');value=execute(args.root,args.session,args.fault)\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 111, in execute\n    verify(root);require((root/'FIXTURE_SEAL.json').is_file(),'Fixture seal required');require(not reg.stopped(),'STOP requested');state=reg.status();require(all(a['state']=='COMMITTED' for a in state['attempts']),'Unreconciled attempt blocks execute');session=next((s for s in state['sessions'] if s['id']==sid),None);require(session and session['state']=='ACTIVE','Unknown or terminal session');desc=next(d for d in m['sessions'] if session_key(d)==sid)\n                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 8, in require\n    if not ok:raise ValueError(why)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: STOP requested\n"
+    },
+    {
+      "argv": [
+        "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pipeline_v2.experiments.cm4_r36_runner",
+        "verify",
+        "--root",
+        "E:\\r3b\\p"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\__main__.py\", line 67, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\__main__.py\", line 57, in main\n    result=cli(sys.argv[1:])\n           ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 157, in cli\n    else:value=globals()[args.command](args.root)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 86, in verify\n    root,m,reg=package(root)\n               ^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 33, in package\n    root=safe_root(root);require((root/'FIXTURE.json').is_file(),'Missing fixture ownership marker');marker=read(root/'FIXTURE.json');require(marker==dict(profile=PROFILE,root=str(root),owner=owner(),operational_ready=False),'Wrong fixture owner/root/profile')\n         ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 30, in safe_root\n    original=Path(root);require(not original.is_symlink() and not (hasattr(original,'is_junction') and original.is_junction()),'Fixture root link forbidden');root=original.resolve();require(root.parent==Path(tempfile.gettempdir()).resolve() and root.name.startswith('r36b1-'),'Only new short r36b1 OS-temp fixture roots');return root\n                                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\lifecycle.py\", line 8, in require\n    if not ok:raise ValueError(why)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: Only new short r36b1 OS-temp fixture roots\n"
+    }
+  ],
+  "removed_roots": [
+    "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-icd7tq03",
+    "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-pdq9o9lg",
+    "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-igb1vg8d",
+    "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-95pbgulc",
+    "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-5iycrdpi",
+    "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-5e_dibdr",
+    "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-ese1sc83",
+    "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-2hj73p79",
+    "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-o7irb8po"
+  ],
+  "windows_cleanup": "PASS",
+  "code_freeze_match": true,
+  "historical_native_runs": 0
+}

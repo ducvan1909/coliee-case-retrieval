@@ -52,7 +52,12 @@ def native_fixture(args):
   write(output/'RUNNER_FAILURE.json',dict(error=type(exc).__name__+': '+str(exc),fixture_root=str(root),registry=registry.status(),profile='OFFLINE_FIXTURE_ERROR_PRESERVED'));raise
 
 def main():
- ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('command',choices=('registry-smoke','native-fixture'));ap.add_argument('--assets-root',type=Path,default=Path('E:/Git/coliee-case-retrieval'));ap.add_argument('--output',type=Path,default=Path('pipeline_v2/reviews/cm4_r36b_runner'));ap.add_argument('--steps',type=int,default=6);ap.add_argument('--reverse',action='store_true');ap.add_argument('--retain',action='store_true');ap.add_argument('--smoke-only',action='store_true',help='Run first approved session as a diagnostic; cannot establish six-session PASS');args=ap.parse_args()
+ if len(sys.argv)>1 and sys.argv[1] in ('prepare','preflight','verify','seal','status','execute','stop','resume'):
+  from .lifecycle import cli
+  result=cli(sys.argv[1:])
+  if result.get('status') in ('UNKNOWN','FAIL','BLOCKED_UNKNOWN'):raise SystemExit(1)
+  return
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('command',choices=('registry-smoke','native-fixture'));ap.add_argument('--assets-root',type=Path,default=Path('E:/Git/coliee-case-retrieval'));ap.add_argument('--output',type=Path,default=Path('pipeline_v2/reviews/cm4_r36b_1_runner'));ap.add_argument('--steps',type=int,default=6);ap.add_argument('--reverse',action='store_true');ap.add_argument('--retain',action='store_true');ap.add_argument('--smoke-only',action='store_true',help='Run first approved session as a diagnostic; cannot establish six-session PASS');args=ap.parse_args()
  if not 1<=args.steps<=12:raise ValueError('Local fixture step allowance 1..12; not a runtime/provider cap')
  if args.command=='registry-smoke':print(json.dumps(registry_smoke(),indent=2))
  else:
