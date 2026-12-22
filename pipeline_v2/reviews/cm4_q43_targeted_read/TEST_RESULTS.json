@@ -1,0 +1,48 @@
+{
+  "checked_utc": "2026-12-22T01:17:48.017270+00:00",
+  "checks": [
+    {
+      "name": "Q43_TESTS",
+      "command": [
+        "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "pipeline_v2/experiments/cm4_q43_targeted_read/tests",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 22,
+      "wall_seconds": 0.19509449999986828,
+      "log_sha256": "d9cd922dd60805abbee7bbe172c640d08541dfae42ad3966f6559a13f180e901"
+    },
+    {
+      "name": "SOURCE_INDEX_TESTS",
+      "command": [
+        "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "pipeline_v2.experiments.context_manager_v2.tests.test_whole_case_source_index",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 13,
+      "wall_seconds": 0.18423120000034032,
+      "log_sha256": "7d1e9067993a8bf512f131d33496b09ab2babc0afbee6b75cdb69a300b8c973c"
+    }
+  ],
+  "independent_tester": {
+    "role": "tester_advanced",
+    "q43_tests": 22,
+    "source_index_tests": 13,
+    "replay_exact_cases": 20,
+    "cli_snapshot": "024310-064454-BASELINE",
+    "confirmed_defects_remaining": 0
+  },
+  "core_sha256": "9e88e40aa23e6a60ed5b66a4f7655757c50529db53ba3fa29ce4c8c93bb3af22"
+}
