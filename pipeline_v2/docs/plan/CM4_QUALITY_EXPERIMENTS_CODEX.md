@@ -1,6 +1,6 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**22/12/2026 · Đã duyệt [Q4.3, Q4.4 và R3.4](CM4_Q43_Q44_R34_OFFLINE.md)** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Tổng hợp Q4.1, Q4.2, R3.3](CM4_POST_PILOT_AUDITS.md)
+**22/12/2026 · Đã duyệt [Q4.3b, Q4.4b và R3.5](CM4_Q43B_Q44B_R35_OFFLINE.md)** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kết quả vòng trước](CM4_Q43_Q44_R34_OFFLINE.md)
 
 Hai prototype chạy cách ly. AG dùng lại capture B2. Chưa tích hợp runtime hoặc sửa release legacy. Pilot đã dừng. Hoãn mọi mở rộng và chạy lại.
 
