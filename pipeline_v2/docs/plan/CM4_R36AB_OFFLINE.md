@@ -1,5 +1,17 @@
 # R3.6a và R3.6b · So sánh retrieval trên lịch sử cố định
 
+## Kết quả R3.6b ngày 22/12 · Dừng trước vận hành
+
+Main đối chiếu commit `d329af7c91b71fcbec852eb47ca71a9938a5b97d` trên origin/codex/r32b-runtime-compat. SHA-256 trên Git blob khớp 54/54 mục. Theo VALIDATION_MATRIX.json và SESSION_MATRIX.csv, 91 test đạt, sáu phiên thực hiện sáu action mỗi phiên qua HTTP giả, không phiên nào COMPLETE. 29 + 29 là lượt candidate case trong shortlist. Hai phiên 016438 ghi kết luận unresolved. Chưa có bằng chứng về quyết định chọn án đúng.
+
+CLI chính chỉ nhận registry-smoke và native-fixture, operational_ready=false. Đường thành công đã chạy worker 4f1e trước bản sửa recovery 481f. Báo cáo so AST phần giữ nguyên, chưa chạy mới toàn bộ đường thành công trên 481f. Bảo toàn root timeout UNKNOWN cùng reservation 6.081 input và 1.024 output. Không dùng lại root đó hoặc gửi lại.
+
+## Đề xuất chờ duyệt
+
+1. AG kiểm riêng commit trên bằng fixture mới, root ngắn. Chạy lại sáu phiên trên worker cuối, đối chiếu registry, isolation, receipt, recovery, chống gửi trùng, accounting và cleanup. Thử đi đến terminal với giới hạn fixture hiện có. Ghi bước cuối và blocker từng phiên, không ép verdict để đạt chỉ tiêu.
+2. Codex Runtime chuẩn bị R3.6b.1 offline. Kiểm đường hoàn tất phiên và kết luận ở cả hai runtime bằng HTTP giả. Đối chiếu đủ từng lượt candidate case với trạng thái đã kết luận, chưa kết luận hoặc bỏ qua hợp lệ có lý do. Kiểm không vượt scope sau conclude_search_query. Tách policy tạo action giả khỏi đường vận hành dự kiến. Bổ sung CLI cho vòng đời gói bền vững cách ly, kiểm preflight, verify, seal, execute từng bước bằng transport giả, status, stop và đối soát sau gián đoạn. Giữ đường mạng thật tắt và từ chối root thật. Kiểm độc lập trên đúng commit cuối.
+3. Giữ ba scope, sáu phiên và Review gốc. Chỉ đề xuất R3.6c sau khi có bằng chứng cho vòng đời đầy đủ và xác định đường transport thật cần nghiệm thu. Không cấp quyền prepare campaign, seal vận hành, inference hoặc deploy trong đợt này.
+
 ## Nghiệm thu R3.6a ngày 22/12/2026 · Mở R3.6b offline
 
 Tiếp tục trên codex/r32b-runtime-compat từ `d46ad3d227a23abd6561cd5b3b7eefcac8c0ed31`. Đã đủ điều kiện chuyển mốc theo quyết định bên dưới. Không cần lặp R3.6a. Giữ nguyên các báo cáo gốc. Trạng thái CODEX_CHECKS_PASS_AWAITING_AG trong ACCEPTANCE.json là trạng thái của công cụ trước đối chiếu độc lập.

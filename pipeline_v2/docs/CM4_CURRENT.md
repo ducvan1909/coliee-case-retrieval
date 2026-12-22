@@ -1,5 +1,7 @@
 # CM4 — điểm vào hiện hành
 
+**22/12/2026 · 20:19 giờ Việt Nam · [R3.6b đạt kiểm offline giới hạn](plan/CM4_R36AB_OFFLINE.md).** Commit `d329af7` có 36 action thành công trên sáu phiên HTTP giả, cả sáu còn ACTIVE. CLI chỉ chạy fixture. Đề xuất R3.6b.1 và kiểm độc lập AG chờ duyệt. Giữ Review gốc, Case Profile và Advisory OFF. Chưa duyệt R3.6c, prepare, chạy lại, mở rộng pilot hoặc inference.
+
 **22/12/2026 · 16:13 giờ Việt Nam · Đã nghiệm thu [R3.6a và mở R3.6b offline](plan/CM4_R36AB_OFFLINE.md).** Codex và AG xác minh cùng commit `d46ad3d`. Triển khai runner thử nghiệm sáu phiên và dừng sau bàn giao. Giữ Review gốc, Case Profile và Advisory OFF. Tạm dừng Q4.3c và Q4.4b. Chưa duyệt R3.6c, prepare, mở rộng pilot hay inference.
 
 **21/12/2026 · 20:05 giờ Việt Nam · Pilot đã dừng. Chỉ thực hiện [ba audit offline song song](plan/CM4_POST_PILOT_AUDITS.md).** Kết quả đã khóa tại `0d1d5b4`, tổng hợp tại `c9bbb0f` trên `codex/r32b3b-pilot-evaluation`. 270 attempt SUCCESS, 7/10 phiên hoàn tất. Hoãn 46 nhóm còn lại và mọi chạy lại hoặc resume ba phiên dở. Giữ Case Profile và Advisory OFF. Các chỉ dẫn vận hành bên dưới là lịch sử.
