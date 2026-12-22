@@ -1,0 +1,1127 @@
+[
+  {
+    "case": "024310-064454-BASELINE",
+    "scope": {
+      "query_case_id": "024310.txt",
+      "need_id": "need-c0176ba84d3d020620bb6d2a",
+      "search_query_id": "1817549ab2003a96c8aa1b4a2fab81476ed02aef6a56d9462d3825f195b129fd",
+      "candidate_case_id": "064454.txt",
+      "variant": "BASELINE",
+      "session_id": "deb908ce9ff0a3d0cf4874099bc74eee1016710cbed17b1a9160d3f281f5c50e",
+      "cutoff_seq": 68
+    },
+    "native": {
+      "actual_native_fitter_cut_edge": "UNKNOWN_NOT_EXERCISED_AT_HISTORICAL_CAP;POST_FREEZE_MUTATION_IS_NOT_FITTER_TRUNCATION",
+      "additional_requests": 1,
+      "baseline_expected_payload_sha256": "e7ce021f5ee04d4e8c4a4860bc29e4ca26687000c05300ac4871e645ac9601b9",
+      "baseline_input_tokens": 4489,
+      "baseline_payload_sha256": "e7ce021f5ee04d4e8c4a4860bc29e4ca26687000c05300ac4871e645ac9601b9",
+      "blocked_attempt_kinds": [],
+      "blocked_network_attempts": 0,
+      "child_peak_working_set_bytes": 723566592,
+      "child_rss_bytes": 328859648,
+      "cite_authority": "FROZEN_RESPONSE_SCHEMA_QUERY_REF_ELIGIBLE_NOT_GATE_OR_VERDICT",
+      "cite_schema_relations": [
+        "cites_other",
+        "unresolved"
+      ],
+      "delivery": "VERIFIED_ISOLATED_NATIVE_RECEIVED_RESPONSE_AND_BOUND_COVERAGE",
+      "exact_fitter": "VERIFIED_NATIVE_ENGINE_PREPARE",
+      "http_mock_calls": 2,
+      "input_token_delta_vs_original_one_request": 4474,
+      "input_token_scope": "FULL_NATIVE_SERIALIZED_REQUEST_PINNED_RENDERER",
+      "input_token_total_read_plus_next": 8963,
+      "layers": {
+        "baseline_payload": "VERIFIED",
+        "native_commit": "VERIFIED_ISOLATED_MOCK",
+        "next_request_commit": "VERIFIED_ISOLATED_MOCK"
+      },
+      "local_cpu_seconds": 29.5625,
+      "local_wall_seconds": 29.789881100000457,
+      "memory_method": "WINDOWS_GET_PROCESS_MEMORY_INFO",
+      "native_event_kinds": [
+        "request_admitted",
+        "request_result",
+        "action_started",
+        "action_result",
+        "request_admitted",
+        "request_result",
+        "action_started",
+        "action_result"
+      ],
+      "native_low_cap_edge": "VERIFIED_NATIVE_PROMPT_BUDGET_EXCEEDED_SEPARATE_CAP_FIXTURE",
+      "native_receipt_status": "success",
+      "negative_checks": {
+        "full_excerpt_drop": "REJECTED_BEFORE_HTTP",
+        "missing_schema_proof": "REJECTED_BEFORE_HTTP",
+        "partial_excerpt_cut": "REJECTED_BEFORE_HTTP",
+        "payload_tamper": "REJECTED_BEFORE_HTTP",
+        "stale_receipt": "REJECTED_BEFORE_COMMIT",
+        "stale_transport_receipt": "REJECTED_NATIVE_RECEIPT_VALIDATOR",
+        "wrong_source_case": "REJECTED_BEFORE_HTTP"
+      },
+      "next_delivery_request_id": "eca023e82b5261da6f5abc5f008e17cdb03974986113e3fe58ff26e1591a9e88",
+      "next_input_tokens": 4474,
+      "old_refs_lost": [
+        "407323d5be13c4a0731da582b6a674c9a3efa95298e02b3c59a228b948b6c17c"
+      ],
+      "old_source_bytes_lost": 437,
+      "old_source_spans_lost": [
+        {
+          "case_id": "024310.txt",
+          "lost_bytes": 437,
+          "lost_spans": [
+            [
+              1053,
+              1490
+            ]
+          ],
+          "old_ref": "407323d5be13c4a0731da582b6a674c9a3efa95298e02b3c59a228b948b6c17c",
+          "source_hash": "3b86d1f7b2da73d9e7156fbdbeed3805b19b66df1007289a4b362cc9b5d3faed"
+        }
+      ],
+      "pre_next_packet_readiness": {
+        "binding": {
+          "candidate_id": "064454.txt",
+          "candidate_source_hash": "aadb5974786a4ca68d9864564b7ab5aaaf5e1b8622f1c012a2f0d8a4065bf10c",
+          "need_id": "need-c0176ba84d3d020620bb6d2a",
+          "query_case_id": "024310.txt",
+          "query_id": "1817549ab2003a96c8aa1b4a2fab81476ed02aef6a56d9462d3825f195b129fd",
+          "query_source_hash": "3b86d1f7b2da73d9e7156fbdbeed3805b19b66df1007289a4b362cc9b5d3faed"
+        },
+        "read_requests": [
+          {
+            "case_id": "024310.txt",
+            "request_key": "aedde25e1791f4a1f573",
+            "requested_span": [
+              1641,
+              1854
+            ],
+            "role": "a_refs",
+            "source_hash": "3b86d1f7b2da73d9e7156fbdbeed3805b19b66df1007289a4b362cc9b5d3faed",
+            "status": "pending"
+          }
+        ],
+        "revision": 2,
+        "roles": {
+          "a_refs": [],
+          "b_identity_refs": [],
+          "b_rule_refs": []
+        },
+        "version": "cm4-evidence-packet-v1"
+      },
+      "provider_usage_classification": "SIMULATED_LOCAL_USAGE_NOT_PROVIDER",
+      "real_network_calls": 0,
+      "stage_timings": [
+        {
+          "cpu_seconds": 0.1875,
+          "stage": "baseline_native_prepare",
+          "wall_seconds": 0.1901004000001194
+        },
+        {
+          "cpu_seconds": 0.265625,
+          "stage": "modeled_read_native_admit",
+          "wall_seconds": 0.26266839999971126
+        },
+        {
+          "cpu_seconds": 0.015625,
+          "stage": "MODELED_READ_native_transport_http_mock",
+          "wall_seconds": 0.017888500000481145
+        },
+        {
+          "cpu_seconds": 0.0,
+          "stage": "MODELED_READ_native_receipt_validate",
+          "wall_seconds": 3.240000023652101e-05
+        },
+        {
+          "cpu_seconds": 0.09375,
+          "stage": "MODELED_READ_native_commit",
+          "wall_seconds": 0.0956744000004619
+        },
+        {
+          "cpu_seconds": 0.1875,
+          "stage": "next_native_prepare",
+          "wall_seconds": 0.1876693999993222
+        },
+        {
+          "cpu_seconds": 0.0,
+          "stage": "native_input_policy_low_cap_fixture",
+          "wall_seconds": 0.01098580000052607
+        },
+        {
+          "cpu_seconds": 0.234375,
+          "stage": "next_native_admit",
+          "wall_seconds": 0.22614159999920957
+        },
+        {
+          "cpu_seconds": 0.015625,
+          "stage": "NEXT_REQUEST_native_transport_http_mock",
+          "wall_seconds": 0.0164334000000963
+        },
+        {
+          "cpu_seconds": 0.0,
+          "stage": "NEXT_REQUEST_native_receipt_validate",
+          "wall_seconds": 3.319999996165279e-05
+        },
+        {
+          "cpu_seconds": 0.09375,
+          "stage": "NEXT_REQUEST_native_commit",
+          "wall_seconds": 0.09975349999967875
+        }
+      ],
+      "status": "NATIVE_HTTP_MOCK_COMMITTED",
+      "target_wire_refs": [
+        "r2"
+      ],
+      "tokenizer_fingerprint": "a5172a8241c13aaa08c02be47ac9a74706e980ef66ef65c67a7c6778ea6e9343"
+    },
+    "q43_locator": {
+      "status": "FOUND",
+      "reason": "EXPLICIT_FOOTNOTE_BODY_GRAMMAR",
+      "targets": [
+        [
+          1771,
+          1835
+        ]
+      ]
+    },
+    "q43b_locator": {
+      "status": "FOUND",
+      "targets": [
+        [
+          1771,
+          1835
+        ]
+      ],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "EXPLICIT_FOOTNOTE_BODY_GRAMMAR"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "024310-092108-BASELINE",
+    "scope": {
+      "query_case_id": "024310.txt",
+      "need_id": "need-c0176ba84d3d020620bb6d2a",
+      "search_query_id": "1817549ab2003a96c8aa1b4a2fab81476ed02aef6a56d9462d3825f195b129fd",
+      "candidate_case_id": "092108.txt",
+      "variant": "BASELINE",
+      "session_id": "deb908ce9ff0a3d0cf4874099bc74eee1016710cbed17b1a9160d3f281f5c50e",
+      "cutoff_seq": 164
+    },
+    "native": {
+      "actual_native_fitter_cut_edge": "UNKNOWN_NOT_EXERCISED_AT_HISTORICAL_CAP;POST_FREEZE_MUTATION_IS_NOT_FITTER_TRUNCATION",
+      "additional_requests": 1,
+      "baseline_expected_payload_sha256": "6bf14cc67c7f65262db27bcb0eb404ffa22252af6cc35fb8285d19e240e85726",
+      "baseline_input_tokens": 4891,
+      "baseline_payload_sha256": "6bf14cc67c7f65262db27bcb0eb404ffa22252af6cc35fb8285d19e240e85726",
+      "blocked_attempt_kinds": [],
+      "blocked_network_attempts": 0,
+      "child_peak_working_set_bytes": 793350144,
+      "child_rss_bytes": 381001728,
+      "cite_authority": "FROZEN_RESPONSE_SCHEMA_QUERY_REF_ELIGIBLE_NOT_GATE_OR_VERDICT",
+      "cite_schema_relations": [
+        "cites_other",
+        "unresolved"
+      ],
+      "delivery": "VERIFIED_ISOLATED_NATIVE_RECEIVED_RESPONSE_AND_BOUND_COVERAGE",
+      "exact_fitter": "VERIFIED_NATIVE_ENGINE_PREPARE",
+      "http_mock_calls": 2,
+      "input_token_delta_vs_original_one_request": 4870,
+      "input_token_scope": "FULL_NATIVE_SERIALIZED_REQUEST_PINNED_RENDERER",
+      "input_token_total_read_plus_next": 9761,
+      "layers": {
+        "baseline_payload": "VERIFIED",
+        "native_commit": "VERIFIED_ISOLATED_MOCK",
+        "next_request_commit": "VERIFIED_ISOLATED_MOCK"
+      },
+      "local_cpu_seconds": 31.046875,
+      "local_wall_seconds": 31.234874700000546,
+      "memory_method": "WINDOWS_GET_PROCESS_MEMORY_INFO",
+      "native_event_kinds": [
+        "request_admitted",
+        "request_result",
+        "action_started",
+        "action_result",
+        "request_admitted",
+        "request_result",
+        "action_started",
+        "action_result"
+      ],
+      "native_low_cap_edge": "VERIFIED_NATIVE_PROMPT_BUDGET_EXCEEDED_SEPARATE_CAP_FIXTURE",
+      "native_receipt_status": "success",
+      "negative_checks": {
+        "full_excerpt_drop": "REJECTED_BEFORE_HTTP",
+        "missing_schema_proof": "REJECTED_BEFORE_HTTP",
+        "partial_excerpt_cut": "REJECTED_BEFORE_HTTP",
+        "payload_tamper": "REJECTED_BEFORE_HTTP",
+        "stale_receipt": "REJECTED_BEFORE_COMMIT",
+        "stale_transport_receipt": "REJECTED_NATIVE_RECEIPT_VALIDATOR",
+        "wrong_source_case": "REJECTED_BEFORE_HTTP"
+      },
+      "next_delivery_request_id": "0c788a480f0c3b8c8bddbe8ac78fb72218bd81fa3c1851e661780e33a4bff2fb",
+      "next_input_tokens": 4870,
+      "old_refs_lost": [],
+      "old_source_bytes_lost": 0,
+      "old_source_spans_lost": [],
+      "pre_next_packet_readiness": {
+        "binding": {
+          "candidate_id": "092108.txt",
+          "candidate_source_hash": "fe4721a53c6c73ff212ba83e2578bbc5e3a3129fd7e8cfdaddbe660b22af1969",
+          "need_id": "need-c0176ba84d3d020620bb6d2a",
+          "query_case_id": "024310.txt",
+          "query_id": "1817549ab2003a96c8aa1b4a2fab81476ed02aef6a56d9462d3825f195b129fd",
+          "query_source_hash": "3b86d1f7b2da73d9e7156fbdbeed3805b19b66df1007289a4b362cc9b5d3faed"
+        },
+        "read_requests": [
+          {
+            "case_id": "024310.txt",
+            "request_key": "aedde25e1791f4a1f573",
+            "requested_span": [
+              1641,
+              1854
+            ],
+            "role": "a_refs",
+            "source_hash": "3b86d1f7b2da73d9e7156fbdbeed3805b19b66df1007289a4b362cc9b5d3faed",
+            "status": "pending"
+          }
+        ],
+        "revision": 1,
+        "roles": {
+          "a_refs": [],
+          "b_identity_refs": [],
+          "b_rule_refs": []
+        },
+        "version": "cm4-evidence-packet-v1"
+      },
+      "provider_usage_classification": "SIMULATED_LOCAL_USAGE_NOT_PROVIDER",
+      "real_network_calls": 0,
+      "stage_timings": [
+        {
+          "cpu_seconds": 0.203125,
+          "stage": "baseline_native_prepare",
+          "wall_seconds": 0.20571930000005523
+        },
+        {
+          "cpu_seconds": 0.3125,
+          "stage": "modeled_read_native_admit",
+          "wall_seconds": 0.31051730000035604
+        },
+        {
+          "cpu_seconds": 0.0,
+          "stage": "MODELED_READ_native_transport_http_mock",
+          "wall_seconds": 0.019119300000056683
+        },
+        {
+          "cpu_seconds": 0.0,
+          "stage": "MODELED_READ_native_receipt_validate",
+          "wall_seconds": 3.329999981360743e-05
+        },
+        {
+          "cpu_seconds": 0.171875,
+          "stage": "MODELED_READ_native_commit",
+          "wall_seconds": 0.1774342999997316
+        },
+        {
+          "cpu_seconds": 0.1875,
+          "stage": "next_native_prepare",
+          "wall_seconds": 0.1811164999999164
+        },
+        {
+          "cpu_seconds": 0.0,
+          "stage": "native_input_policy_low_cap_fixture",
+          "wall_seconds": 0.011818599999969592
+        },
+        {
+          "cpu_seconds": 0.359375,
+          "stage": "next_native_admit",
+          "wall_seconds": 0.37583489999997255
+        },
+        {
+          "cpu_seconds": 0.015625,
+          "stage": "NEXT_REQUEST_native_transport_http_mock",
+          "wall_seconds": 0.01929810000001453
+        },
+        {
+          "cpu_seconds": 0.0,
+          "stage": "NEXT_REQUEST_native_receipt_validate",
+          "wall_seconds": 3.5600000046542846e-05
+        },
+        {
+          "cpu_seconds": 0.171875,
+          "stage": "NEXT_REQUEST_native_commit",
+          "wall_seconds": 0.18582300000070973
+        }
+      ],
+      "status": "NATIVE_HTTP_MOCK_COMMITTED",
+      "target_wire_refs": [
+        "r2"
+      ],
+      "tokenizer_fingerprint": "a5172a8241c13aaa08c02be47ac9a74706e980ef66ef65c67a7c6778ea6e9343"
+    },
+    "q43_locator": {
+      "status": "FOUND",
+      "reason": "EXPLICIT_FOOTNOTE_BODY_GRAMMAR",
+      "targets": [
+        [
+          1771,
+          1835
+        ]
+      ]
+    },
+    "q43b_locator": {
+      "status": "FOUND",
+      "targets": [
+        [
+          1771,
+          1835
+        ]
+      ],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "EXPLICIT_FOOTNOTE_BODY_GRAMMAR"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "028250-003821-CONTEXT",
+    "scope": {
+      "query_case_id": "028250.txt",
+      "need_id": "need-56213750b531574746d8401e",
+      "search_query_id": "93fa25daad49ad8819d67e8bc36dec7186d07e216df96d95e1f9d258e4a1e058",
+      "candidate_case_id": "003821.txt",
+      "variant": "CONTEXT",
+      "session_id": "02f944dc4b6d677351776fc8608e8a1656ccaf59ceaa5a56621d125e035841c0",
+      "cutoff_seq": 256
+    },
+    "native": {
+      "status": "NOT_ATTEMPTED_NO_AUTHORIZED_OFFER",
+      "observed_input_tokens": 3469,
+      "token_scope": "OBSERVED_FROZEN_ADMISSION_NOT_NATIVE_RECOMPUTE",
+      "http_mock_calls": 0,
+      "extra_text_bytes": 0,
+      "delivery": "NOT_ATTEMPTED",
+      "cite_authority": "UNKNOWN"
+    },
+    "q43_locator": {
+      "status": "FOUND",
+      "reason": "PARAGRAPH_PREFIX_CONTEXT_NOT_SEMANTIC_ATTRIBUTION",
+      "targets": [
+        [
+          15693,
+          15814
+        ]
+      ]
+    },
+    "q43b_locator": {
+      "status": "FOUND",
+      "targets": [
+        [
+          15693,
+          15814
+        ]
+      ],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "PARAGRAPH_PREFIX_CONTEXT_NOT_SEMANTIC_ATTRIBUTION"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "028250-004608-CONTEXT",
+    "scope": {
+      "query_case_id": "028250.txt",
+      "need_id": "need-56213750b531574746d8401e",
+      "search_query_id": "93fa25daad49ad8819d67e8bc36dec7186d07e216df96d95e1f9d258e4a1e058",
+      "candidate_case_id": "004608.txt",
+      "variant": "CONTEXT",
+      "session_id": "02f944dc4b6d677351776fc8608e8a1656ccaf59ceaa5a56621d125e035841c0",
+      "cutoff_seq": 276
+    },
+    "native": {
+      "status": "NOT_ATTEMPTED_NO_AUTHORIZED_OFFER",
+      "observed_input_tokens": 4947,
+      "token_scope": "OBSERVED_FROZEN_ADMISSION_NOT_NATIVE_RECOMPUTE",
+      "http_mock_calls": 0,
+      "extra_text_bytes": 0,
+      "delivery": "NOT_ATTEMPTED",
+      "cite_authority": "UNKNOWN"
+    },
+    "q43_locator": {
+      "status": "FOUND",
+      "reason": "PARAGRAPH_PREFIX_CONTEXT_NOT_SEMANTIC_ATTRIBUTION",
+      "targets": [
+        [
+          15693,
+          15814
+        ]
+      ]
+    },
+    "q43b_locator": {
+      "status": "FOUND",
+      "targets": [
+        [
+          15693,
+          15814
+        ]
+      ],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "PARAGRAPH_PREFIX_CONTEXT_NOT_SEMANTIC_ATTRIBUTION"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "028250-063754-CONTEXT",
+    "scope": {
+      "query_case_id": "028250.txt",
+      "need_id": "need-56213750b531574746d8401e",
+      "search_query_id": "93fa25daad49ad8819d67e8bc36dec7186d07e216df96d95e1f9d258e4a1e058",
+      "candidate_case_id": "063754.txt",
+      "variant": "CONTEXT",
+      "session_id": "02f944dc4b6d677351776fc8608e8a1656ccaf59ceaa5a56621d125e035841c0",
+      "cutoff_seq": 308
+    },
+    "native": {
+      "status": "NOT_ATTEMPTED_NO_AUTHORIZED_OFFER",
+      "observed_input_tokens": 7582,
+      "token_scope": "OBSERVED_FROZEN_ADMISSION_NOT_NATIVE_RECOMPUTE",
+      "http_mock_calls": 0,
+      "extra_text_bytes": 0,
+      "delivery": "NOT_ATTEMPTED",
+      "cite_authority": "UNKNOWN"
+    },
+    "q43_locator": {
+      "status": "FOUND",
+      "reason": "PARAGRAPH_PREFIX_CONTEXT_NOT_SEMANTIC_ATTRIBUTION",
+      "targets": [
+        [
+          15693,
+          15814
+        ]
+      ]
+    },
+    "q43b_locator": {
+      "status": "FOUND",
+      "targets": [
+        [
+          15693,
+          15814
+        ]
+      ],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "PARAGRAPH_PREFIX_CONTEXT_NOT_SEMANTIC_ATTRIBUTION"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "fixture-antecedent",
+    "scope": {
+      "query_case_id": "001001.txt",
+      "need_id": "need-one",
+      "search_query_id": "query-one",
+      "candidate_case_id": "001002.txt",
+      "variant": "FIXTURE",
+      "session_id": "isolated",
+      "cutoff_seq": 3
+    },
+    "native": {
+      "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE"
+    },
+    "q43_locator": {
+      "status": "FOUND",
+      "reason": "PARAGRAPH_PREFIX_NOT_PROVEN_SUBJECT_IDENTITY",
+      "targets": [
+        [
+          4,
+          25
+        ]
+      ]
+    },
+    "q43b_locator": {
+      "status": "FOUND",
+      "targets": [
+        [
+          4,
+          25
+        ]
+      ],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "PARAGRAPH_PREFIX_NOT_PROVEN_SUBJECT_IDENTITY"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "fixture-budget-short",
+    "scope": {
+      "query_case_id": "001001.txt",
+      "need_id": "need-one",
+      "search_query_id": "query-one",
+      "candidate_case_id": "001002.txt",
+      "variant": "FIXTURE",
+      "session_id": "isolated",
+      "cutoff_seq": 3
+    },
+    "native": {
+      "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE"
+    },
+    "q43_locator": {
+      "status": "FOUND",
+      "reason": "EXPLICIT_FOOTNOTE_BODY_GRAMMAR",
+      "targets": [
+        [
+          56,
+          81
+        ]
+      ]
+    },
+    "q43b_locator": {
+      "status": "FOUND",
+      "targets": [
+        [
+          56,
+          81
+        ]
+      ],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "EXPLICIT_FOOTNOTE_BODY_GRAMMAR"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "fixture-drop-after-fit",
+    "scope": {
+      "query_case_id": "001001.txt",
+      "need_id": "need-one",
+      "search_query_id": "query-one",
+      "candidate_case_id": "001002.txt",
+      "variant": "FIXTURE",
+      "session_id": "isolated",
+      "cutoff_seq": 3
+    },
+    "native": {
+      "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE"
+    },
+    "q43_locator": {
+      "status": "FOUND",
+      "reason": "EXPLICIT_FOOTNOTE_BODY_GRAMMAR",
+      "targets": [
+        [
+          56,
+          81
+        ]
+      ]
+    },
+    "q43b_locator": {
+      "status": "FOUND",
+      "targets": [
+        [
+          56,
+          81
+        ]
+      ],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "EXPLICIT_FOOTNOTE_BODY_GRAMMAR"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "fixture-duplicate",
+    "scope": {
+      "query_case_id": "001001.txt",
+      "need_id": "need-one",
+      "search_query_id": "query-one",
+      "candidate_case_id": "001002.txt",
+      "variant": "FIXTURE",
+      "session_id": "isolated",
+      "cutoff_seq": 3
+    },
+    "native": {
+      "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE"
+    },
+    "q43_locator": {
+      "status": "UNKNOWN",
+      "reason": "AMBIGUOUS_DUPLICATE_FOOTNOTE_BODIES",
+      "targets": [
+        [
+          38,
+          44
+        ],
+        [
+          57,
+          64
+        ]
+      ]
+    },
+    "q43b_locator": {
+      "status": "UNKNOWN",
+      "targets": [
+        [
+          38,
+          44
+        ],
+        [
+          57,
+          64
+        ]
+      ],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "AMBIGUOUS_DUPLICATE_FOOTNOTE_BODIES"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "fixture-heading-only",
+    "scope": {
+      "query_case_id": "001001.txt",
+      "need_id": "need-one",
+      "search_query_id": "query-one",
+      "candidate_case_id": "001002.txt",
+      "variant": "FIXTURE",
+      "session_id": "isolated",
+      "cutoff_seq": 3
+    },
+    "native": {
+      "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE"
+    },
+    "q43_locator": {
+      "status": "UNKNOWN",
+      "reason": "NO_BODY_OR_UNSUPPORTED_GRAMMAR",
+      "targets": []
+    },
+    "q43b_locator": {
+      "status": "UNKNOWN",
+      "targets": [],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "NO_BODY_OR_UNSUPPORTED_GRAMMAR"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "fixture-indirect-citation-context",
+    "scope": {
+      "query_case_id": "001001.txt",
+      "need_id": "need-one",
+      "search_query_id": "query-one",
+      "candidate_case_id": "001002.txt",
+      "variant": "FIXTURE",
+      "session_id": "isolated",
+      "cutoff_seq": 3
+    },
+    "native": {
+      "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE"
+    },
+    "q43_locator": {
+      "status": "FOUND",
+      "reason": "PARAGRAPH_PREFIX_CONTEXT_NOT_SEMANTIC_ATTRIBUTION",
+      "targets": [
+        [
+          4,
+          24
+        ]
+      ]
+    },
+    "q43b_locator": {
+      "status": "FOUND",
+      "targets": [
+        [
+          4,
+          24
+        ]
+      ],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "PARAGRAPH_PREFIX_CONTEXT_NOT_SEMANTIC_ATTRIBUTION"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "fixture-inferred-need",
+    "scope": {
+      "query_case_id": "001001.txt",
+      "need_id": "need-one",
+      "search_query_id": "query-one",
+      "candidate_case_id": "001002.txt",
+      "variant": "FIXTURE",
+      "session_id": "isolated",
+      "cutoff_seq": 3
+    },
+    "native": {
+      "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE"
+    },
+    "q43_locator": {
+      "status": "UNKNOWN",
+      "reason": "INFERRED_NEED_ASSOCIATION_NOT_TARGET_PROOF",
+      "targets": []
+    },
+    "q43b_locator": {
+      "status": "UNKNOWN",
+      "targets": [],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "INFERRED_NEED_ASSOCIATION_NOT_TARGET_PROOF"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "fixture-no-permission",
+    "scope": {
+      "query_case_id": "001001.txt",
+      "need_id": "need-one",
+      "search_query_id": "query-one",
+      "candidate_case_id": "001002.txt",
+      "variant": "FIXTURE",
+      "session_id": "isolated",
+      "cutoff_seq": 3
+    },
+    "native": {
+      "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE"
+    },
+    "q43_locator": {
+      "status": "FOUND",
+      "reason": "EXPLICIT_FOOTNOTE_BODY_GRAMMAR",
+      "targets": [
+        [
+          56,
+          81
+        ]
+      ]
+    },
+    "q43b_locator": {
+      "status": "FOUND",
+      "targets": [
+        [
+          56,
+          81
+        ]
+      ],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "EXPLICIT_FOOTNOTE_BODY_GRAMMAR"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "fixture-own-note-with-quote",
+    "scope": {
+      "query_case_id": "001001.txt",
+      "need_id": "need-one",
+      "search_query_id": "query-one",
+      "candidate_case_id": "001002.txt",
+      "variant": "FIXTURE",
+      "session_id": "isolated",
+      "cutoff_seq": 3
+    },
+    "native": {
+      "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE"
+    },
+    "q43_locator": {
+      "status": "UNKNOWN",
+      "reason": "TARGET_QUOTATION_CONTAINER_OWNERSHIP_UNKNOWN",
+      "targets": []
+    },
+    "q43b_locator": {
+      "status": "FOUND",
+      "targets": [
+        [
+          38,
+          77
+        ]
+      ],
+      "proof": {
+        "kind": "TOP_LEVEL_NUMBERED_FOOTNOTE_WITH_CLOSED_CHILD_QUOTES",
+        "heading_span_bytes": [
+          26,
+          34
+        ],
+        "entry_label_span_bytes": [
+          35,
+          38
+        ],
+        "child_quote_spans": [
+          [
+            55,
+            76
+          ]
+        ],
+        "source_hash": "f2d97ce121276b46befcdd3cd50bcdaa81c321578c2bc3a70e156ea72685bf0f",
+        "scope": "STRUCTURAL_SOURCE_CONTAINER_NOT_SEMANTIC_AUTHOR"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "fixture-positive",
+    "scope": {
+      "query_case_id": "001001.txt",
+      "need_id": "need-one",
+      "search_query_id": "query-one",
+      "candidate_case_id": "001002.txt",
+      "variant": "FIXTURE",
+      "session_id": "isolated",
+      "cutoff_seq": 3
+    },
+    "native": {
+      "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE"
+    },
+    "q43_locator": {
+      "status": "FOUND",
+      "reason": "EXPLICIT_FOOTNOTE_BODY_GRAMMAR",
+      "targets": [
+        [
+          56,
+          81
+        ]
+      ]
+    },
+    "q43b_locator": {
+      "status": "FOUND",
+      "targets": [
+        [
+          56,
+          81
+        ]
+      ],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "EXPLICIT_FOOTNOTE_BODY_GRAMMAR"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "fixture-quoted-marker",
+    "scope": {
+      "query_case_id": "001001.txt",
+      "need_id": "need-one",
+      "search_query_id": "query-one",
+      "candidate_case_id": "001002.txt",
+      "variant": "FIXTURE",
+      "session_id": "isolated",
+      "cutoff_seq": 3
+    },
+    "native": {
+      "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE"
+    },
+    "q43_locator": {
+      "status": "UNKNOWN",
+      "reason": "QUOTED_MARKER_CONTAINER_OWNERSHIP_UNKNOWN",
+      "targets": []
+    },
+    "q43b_locator": {
+      "status": "UNKNOWN",
+      "targets": [],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "QUOTED_MARKER_CONTAINER_OWNERSHIP_UNKNOWN"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "fixture-quoted-other-target",
+    "scope": {
+      "query_case_id": "001001.txt",
+      "need_id": "need-one",
+      "search_query_id": "query-one",
+      "candidate_case_id": "001002.txt",
+      "variant": "FIXTURE",
+      "session_id": "isolated",
+      "cutoff_seq": 3
+    },
+    "native": {
+      "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE"
+    },
+    "q43_locator": {
+      "status": "UNKNOWN",
+      "reason": "TARGET_QUOTATION_CONTAINER_OWNERSHIP_UNKNOWN",
+      "targets": []
+    },
+    "q43b_locator": {
+      "status": "UNKNOWN",
+      "targets": [],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "TARGET_QUOTATION_CONTAINER_OWNERSHIP_UNKNOWN"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "fixture-same-quote-other-case-no-right-transfer",
+    "scope": {
+      "query_case_id": "001001.txt",
+      "need_id": "need-one",
+      "search_query_id": "query-one",
+      "candidate_case_id": "001003.txt",
+      "variant": "FIXTURE",
+      "session_id": "isolated",
+      "cutoff_seq": 3
+    },
+    "native": {
+      "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE"
+    },
+    "q43_locator": {
+      "status": "FOUND",
+      "reason": "PARAGRAPH_PREFIX_CONTEXT_NOT_SEMANTIC_ATTRIBUTION",
+      "targets": [
+        [
+          4,
+          24
+        ]
+      ]
+    },
+    "q43b_locator": {
+      "status": "FOUND",
+      "targets": [
+        [
+          4,
+          24
+        ]
+      ],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "PARAGRAPH_PREFIX_CONTEXT_NOT_SEMANTIC_ATTRIBUTION"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "fixture-utf8",
+    "scope": {
+      "query_case_id": "001001.txt",
+      "need_id": "need-one",
+      "search_query_id": "query-one",
+      "candidate_case_id": "001002.txt",
+      "variant": "FIXTURE",
+      "session_id": "isolated",
+      "cutoff_seq": 3
+    },
+    "native": {
+      "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE"
+    },
+    "q43_locator": {
+      "status": "FOUND",
+      "reason": "EXPLICIT_FOOTNOTE_BODY_GRAMMAR",
+      "targets": [
+        [
+          42,
+          65
+        ]
+      ]
+    },
+    "q43b_locator": {
+      "status": "FOUND",
+      "targets": [
+        [
+          42,
+          65
+        ]
+      ],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "EXPLICIT_FOOTNOTE_BODY_GRAMMAR"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  },
+  {
+    "case": "fixture-wrapped-introduction",
+    "scope": {
+      "query_case_id": "001001.txt",
+      "need_id": "need-one",
+      "search_query_id": "query-one",
+      "candidate_case_id": "001002.txt",
+      "variant": "FIXTURE",
+      "session_id": "isolated",
+      "cutoff_seq": 3
+    },
+    "native": {
+      "status": "NOT_APPLICABLE_SYNTHETIC_FIXTURE"
+    },
+    "q43_locator": {
+      "status": "FOUND",
+      "reason": "PARAGRAPH_PREFIX_CONTEXT_NOT_SEMANTIC_ATTRIBUTION",
+      "targets": [
+        [
+          5,
+          69
+        ]
+      ]
+    },
+    "q43b_locator": {
+      "status": "FOUND",
+      "targets": [
+        [
+          5,
+          69
+        ]
+      ],
+      "proof": {
+        "kind": "UNCHANGED_Q43_LOCATOR",
+        "reason": "PARAGRAPH_PREFIX_CONTEXT_NOT_SEMANTIC_ATTRIBUTION"
+      },
+      "semantic_author": "UNKNOWN",
+      "read_authority": false,
+      "cite_authority": false
+    }
+  }
+]

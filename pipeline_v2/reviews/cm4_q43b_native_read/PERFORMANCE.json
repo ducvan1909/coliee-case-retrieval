@@ -1,0 +1,134 @@
+[
+  {
+    "case": "024310-064454-BASELINE",
+    "child_peak_working_set_bytes": 723566592,
+    "child_rss_bytes": 328859648,
+    "local_cpu_seconds": 29.5625,
+    "local_wall_seconds": 29.789881100000457,
+    "memory_method": "WINDOWS_GET_PROCESS_MEMORY_INFO",
+    "provider_usage_classification": "SIMULATED_LOCAL_USAGE_NOT_PROVIDER",
+    "stage_timings": [
+      {
+        "cpu_seconds": 0.1875,
+        "stage": "baseline_native_prepare",
+        "wall_seconds": 0.1901004000001194
+      },
+      {
+        "cpu_seconds": 0.265625,
+        "stage": "modeled_read_native_admit",
+        "wall_seconds": 0.26266839999971126
+      },
+      {
+        "cpu_seconds": 0.015625,
+        "stage": "MODELED_READ_native_transport_http_mock",
+        "wall_seconds": 0.017888500000481145
+      },
+      {
+        "cpu_seconds": 0.0,
+        "stage": "MODELED_READ_native_receipt_validate",
+        "wall_seconds": 3.240000023652101e-05
+      },
+      {
+        "cpu_seconds": 0.09375,
+        "stage": "MODELED_READ_native_commit",
+        "wall_seconds": 0.0956744000004619
+      },
+      {
+        "cpu_seconds": 0.1875,
+        "stage": "next_native_prepare",
+        "wall_seconds": 0.1876693999993222
+      },
+      {
+        "cpu_seconds": 0.0,
+        "stage": "native_input_policy_low_cap_fixture",
+        "wall_seconds": 0.01098580000052607
+      },
+      {
+        "cpu_seconds": 0.234375,
+        "stage": "next_native_admit",
+        "wall_seconds": 0.22614159999920957
+      },
+      {
+        "cpu_seconds": 0.015625,
+        "stage": "NEXT_REQUEST_native_transport_http_mock",
+        "wall_seconds": 0.0164334000000963
+      },
+      {
+        "cpu_seconds": 0.0,
+        "stage": "NEXT_REQUEST_native_receipt_validate",
+        "wall_seconds": 3.319999996165279e-05
+      },
+      {
+        "cpu_seconds": 0.09375,
+        "stage": "NEXT_REQUEST_native_commit",
+        "wall_seconds": 0.09975349999967875
+      }
+    ]
+  },
+  {
+    "case": "024310-092108-BASELINE",
+    "child_peak_working_set_bytes": 793350144,
+    "child_rss_bytes": 381001728,
+    "local_cpu_seconds": 31.046875,
+    "local_wall_seconds": 31.234874700000546,
+    "memory_method": "WINDOWS_GET_PROCESS_MEMORY_INFO",
+    "provider_usage_classification": "SIMULATED_LOCAL_USAGE_NOT_PROVIDER",
+    "stage_timings": [
+      {
+        "cpu_seconds": 0.203125,
+        "stage": "baseline_native_prepare",
+        "wall_seconds": 0.20571930000005523
+      },
+      {
+        "cpu_seconds": 0.3125,
+        "stage": "modeled_read_native_admit",
+        "wall_seconds": 0.31051730000035604
+      },
+      {
+        "cpu_seconds": 0.0,
+        "stage": "MODELED_READ_native_transport_http_mock",
+        "wall_seconds": 0.019119300000056683
+      },
+      {
+        "cpu_seconds": 0.0,
+        "stage": "MODELED_READ_native_receipt_validate",
+        "wall_seconds": 3.329999981360743e-05
+      },
+      {
+        "cpu_seconds": 0.171875,
+        "stage": "MODELED_READ_native_commit",
+        "wall_seconds": 0.1774342999997316
+      },
+      {
+        "cpu_seconds": 0.1875,
+        "stage": "next_native_prepare",
+        "wall_seconds": 0.1811164999999164
+      },
+      {
+        "cpu_seconds": 0.0,
+        "stage": "native_input_policy_low_cap_fixture",
+        "wall_seconds": 0.011818599999969592
+      },
+      {
+        "cpu_seconds": 0.359375,
+        "stage": "next_native_admit",
+        "wall_seconds": 0.37583489999997255
+      },
+      {
+        "cpu_seconds": 0.015625,
+        "stage": "NEXT_REQUEST_native_transport_http_mock",
+        "wall_seconds": 0.01929810000001453
+      },
+      {
+        "cpu_seconds": 0.0,
+        "stage": "NEXT_REQUEST_native_receipt_validate",
+        "wall_seconds": 3.5600000046542846e-05
+      },
+      {
+        "cpu_seconds": 0.171875,
+        "stage": "NEXT_REQUEST_native_commit",
+        "wall_seconds": 0.18582300000070973
+      }
+    ]
+  }
+]

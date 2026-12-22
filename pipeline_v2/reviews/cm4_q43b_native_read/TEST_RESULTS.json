@@ -1,0 +1,58 @@
+{
+  "checked_utc": "2026-12-22T02:46:26.913554+00:00",
+  "checks": [
+    {
+      "name": "Q43B",
+      "command": [
+        "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "pipeline_v2/experiments/cm4_q43b_native_read/tests",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 22,
+      "local_wall_seconds": 0.2636363000001438
+    },
+    {
+      "name": "Q43_CONTROL",
+      "command": [
+        "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "pipeline_v2/experiments/cm4_q43_targeted_read/tests",
+        "-t",
+        ".",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 22,
+      "local_wall_seconds": 0.18929660000048898
+    },
+    {
+      "name": "SOURCE_INDEX",
+      "command": [
+        "E:\\Git\\coliee-case-retrieval\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "pipeline_v2.experiments.context_manager_v2.tests.test_whole_case_source_index",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 13,
+      "local_wall_seconds": 0.18678300000010495
+    }
+  ],
+  "total_tests": 57,
+  "independent_tester": "tester_advanced:57_PASS;20_MATRIX_VERIFIED;2_NATIVE_HTTP_RECEIPT_COMMIT_ARTIFACTS_VERIFIED",
+  "integration_ready": false
+}
