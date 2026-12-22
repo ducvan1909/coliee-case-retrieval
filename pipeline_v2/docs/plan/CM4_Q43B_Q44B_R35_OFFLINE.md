@@ -1,5 +1,21 @@
 # Q4.3b, Q4.4b và R3.5 · Ba nhiệm vụ offline đã duyệt ngày 22/12/2026
 
+## Kết quả và quyết định còn mở ngày 22/12
+
+- Q4.3b tại `3960204`. Hai đường đọc mô phỏng thêm một request mỗi đường, tăng 4.474 và 4.870 input token. Với 024310 → 064454, window chứa p.229 đi vào payload kế tiếp nhưng 437 byte [1053,1490) chứa p.299 biến mất. 092108 giữ ref cũ nhưng vốn không có p.299 trong query evidence. Chưa xác định tầng gây mất. Kiểm mutation sau freeze chưa chứng minh native partial cut hoặc đầy đủ quyền cite và Source Gate.
+- Q4.4b tại `e690cb8`. Phát hiện nghi vấn sau bước 39, 16 và 31 trên ba đoạn đã biết. 17 dòng cảnh báo, không cảnh báo trên 170 request thuộc các phiên hoàn tất. Quyền bền vững UNKNOWN. Chỉ 14 bước còn lại sau cảnh báo đầu tiên trong ba đoạn, phí quan sát 0,002953560 USD. Không coi là tiết kiệm. Giữ prototype để đo offline.
+- R3.5 tại pipeline_v2/reviews/cm4_r35_prefix_feasibility_20261222/. Main kiểm 7/7 checksum. Lọc 9 dòng UNEXPOSED_DIAGNOSTIC trong STAGE2_PREFIX_DEPENDENCIES.csv. Có 8 dòng current_top10_overlap_concluded khác rỗng và 7 dòng có ít nhất một danh sách khác rỗng trong target_prior_conclusions, khác số 7 và 6 trong REPORT.md. Đây là trùng ID qua nhu cầu, chưa chứng minh tái sử dụng verdict sai.
+- Biên sự kiện có ở 9/9 dòng. run_r35_analysis.py gán cố định local_prefix_comparable=True, verify_r35.py kiểm giá trị này. manifest_boundary_check là N/A cho cả chín. Khả năng so sánh từ cùng state vẫn cần bằng chứng riêng. Chưa phê duyệt runner hoặc pilot.
+- Phương án AG có 6 phiên, 58 lượt candidate case. 053591 SQ3 chưa trùng kết luận. 016438 SQ5 đã có not_select cho 033345 ở nhu cầu khác. 053591 SQ8 đã có select cho 038147, còn 036378 chưa có. SQ8 phải dùng prefix lịch sử độc lập nếu đo cục bộ. Không chuyển state mới từ SQ3 vào SQ8. Hai ID 003821 và 004608 vẫn là FP theo nhãn chính thức, không lấy làm đối chứng âm ngữ nghĩa.
+
+## Đề xuất chờ duyệt
+
+1. **Q4.3c offline.** Xác định tầng đầu làm mất context từ chọn đoạn, dựng packet đến fitter và serialization. Trên fixture cách ly so đường cũ với giữ đồng thời dấu dẫn, thân chú thích và đoạn đối chiếu theo quyền. Kiểm cả trường hợp thiếu chỗ, native partial cut, Source Gate và quyền cite sau receipt giả. Nếu không giữ được, báo xung đột thay vì âm thầm thay evidence. Đếm đầy đủ request và token. Không thay runtime.
+2. **R3.5.1 offline.** AG đối soát bằng gói bổ sung, giữ nguyên gói gốc. Tính lại overlap từ sự kiện và shortlist từng phía. Kiểm prefix gốc, hash theo định dạng, trạng thái trước admission, nguồn quyền, tác động kết luận cũ, ngân sách và khả năng tách hai phía. Tách dữ liệu sẵn có, khả năng replay và hỗ trợ runner. Thiếu proof giữ UNKNOWN. Ưu tiên ba nhóm đề xuất, đối chiếu cả chín. Không prepare hoặc chạy lại.
+3. **Giữ Q4.4b ở chế độ quan sát offline.** Chưa đổi hành động model hoặc chính sách dừng. Hoãn R3.6 và inference đến khi đối soát xong và có quyết định mới.
+
+Phần dưới ghi phạm vi đã giao của ba nhiệm vụ trước.
+
 ## Phạm vi chung
 
 Đọc AGENTS.md, CM4_CURRENT.md và [kết quả vòng trước](CM4_Q43_Q44_R34_OFFLINE.md) từ main. Đọc kế hoạch bằng git show nếu nhánh riêng chưa có. Chạy độc lập, không merge các nhánh. Không dùng kết quả mới của bên khác để chỉnh trước khi khóa đầu ra.
