@@ -1,0 +1,62 @@
+{
+  "per_step": {
+    "detector_cpu_ns": {
+      "samples": 270,
+      "unknown": 0,
+      "minimum": 0,
+      "median": 0.0,
+      "p95_nearest_rank": 0,
+      "maximum": 0
+    },
+    "detector_wall_ns": {
+      "samples": 270,
+      "unknown": 0,
+      "minimum": 9200,
+      "median": 16700.0,
+      "p95_nearest_rank": 24400,
+      "maximum": 139700
+    },
+    "adapter_wall_ns": {
+      "samples": 270,
+      "unknown": 0,
+      "minimum": 19000,
+      "median": 107850.0,
+      "p95_nearest_rank": 174400,
+      "maximum": 293600
+    },
+    "baseline_wall_ns": {
+      "samples": 270,
+      "unknown": 0,
+      "minimum": 900,
+      "median": 1100.0,
+      "p95_nearest_rank": 1700,
+      "maximum": 2800
+    },
+    "process_working_set_bytes": {
+      "samples": 270,
+      "unknown": 0,
+      "minimum": 41054208,
+      "median": 41994240.0,
+      "p95_nearest_rank": 42733568,
+      "maximum": 42782720
+    }
+  },
+  "batch_cpu_check": {
+    "repetitions": 100,
+    "updates": 27000,
+    "cpu_ns": 296875000,
+    "wall_ns": 299647000,
+    "amortized_cpu_ns": 10995.37037037037,
+    "scope": "Synthetic repeated replay CPU measurement, preadapted observations; includes Detector construction each repeat, excludes input load/adapter/metrics/output. Not historical per-request CPU."
+  },
+  "clock": {
+    "implementation": "GetProcessTimes()",
+    "reported_resolution_seconds": 1e-07
+  },
+  "limitations": [
+    "Per-step CPU samples may all quantize to zero; zero is not proof of zero CPU work.",
+    "Working set is for whole CLI process, including preloaded future input rows and accumulated outputs, not isolated detector RAM.",
+    "Timing/working set vary by host, scheduler, cache and instrumentation; one descriptive run."
+  ],
+  "detector_sha256": "f0caba4d0de8aa6052967dc6fa3522247fe2b10c6964bb6a8114400ead4118c5"
+}
