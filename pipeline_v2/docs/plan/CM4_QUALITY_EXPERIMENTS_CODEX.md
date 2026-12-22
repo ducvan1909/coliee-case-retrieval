@@ -1,8 +1,8 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**22/12/2026 · Đã duyệt [R3.6a và R3.6b có điều kiện](CM4_R36AB_OFFLINE.md)** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kết quả vòng trước](CM4_Q43C_R351_OFFLINE.md)
+**22/12/2026 · Đã duyệt [R3.6b.1 offline](CM4_R36B1_OFFLINE.md)** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kết quả vòng trước](CM4_R36AB_OFFLINE.md)
 
-Codex Runtime dựng công cụ kiểm offline. AG đối chiếu nguồn và kiểm độc lập đúng commit. Khi cả hai đạt, Codex triển khai runner mới trong phạm vi thử nghiệm. Giữ Review gốc. Dừng trước vận hành thật.
+Codex Runtime hoàn thiện vòng đời CLI trên fixture với HTTP giả. AG kiểm riêng d329af7 và bản R3.6b.1 cuối. Giữ Review gốc. Dừng trước vận hành thật.
 
 ## 1. Mục tiêu và ranh giới công việc
 

@@ -6,7 +6,7 @@ Main đối chiếu commit `d329af7c91b71fcbec852eb47ca71a9938a5b97d` trên orig
 
 CLI chính chỉ nhận registry-smoke và native-fixture, operational_ready=false. Đường thành công đã chạy worker 4f1e trước bản sửa recovery 481f. Báo cáo so AST phần giữ nguyên, chưa chạy mới toàn bộ đường thành công trên 481f. Bảo toàn root timeout UNKNOWN cùng reservation 6.081 input và 1.024 output. Không dùng lại root đó hoặc gửi lại.
 
-## Đề xuất chờ duyệt
+## Đã duyệt ngày 22/12 · [Triển khai và kiểm độc lập R3.6b.1](CM4_R36B1_OFFLINE.md)
 
 1. AG kiểm riêng commit trên bằng fixture mới, root ngắn. Chạy lại sáu phiên trên worker cuối, đối chiếu registry, isolation, receipt, recovery, chống gửi trùng, accounting và cleanup. Thử đi đến terminal với giới hạn fixture hiện có. Ghi bước cuối và blocker từng phiên, không ép verdict để đạt chỉ tiêu.
 2. Codex Runtime chuẩn bị R3.6b.1 offline. Kiểm đường hoàn tất phiên và kết luận ở cả hai runtime bằng HTTP giả. Đối chiếu đủ từng lượt candidate case với trạng thái đã kết luận, chưa kết luận hoặc bỏ qua hợp lệ có lý do. Kiểm không vượt scope sau conclude_search_query. Tách policy tạo action giả khỏi đường vận hành dự kiến. Bổ sung CLI cho vòng đời gói bền vững cách ly, kiểm preflight, verify, seal, execute từng bước bằng transport giả, status, stop và đối soát sau gián đoạn. Giữ đường mạng thật tắt và từ chối root thật. Kiểm độc lập trên đúng commit cuối.

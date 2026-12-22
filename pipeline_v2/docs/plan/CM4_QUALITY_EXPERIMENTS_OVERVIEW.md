@@ -1,12 +1,12 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
-**22/12/2026** · [Kế hoạch R3.6a và R3.6b](CM4_R36AB_OFFLINE.md) · [Kết quả vòng trước](CM4_Q43C_R351_OFFLINE.md)
+**22/12/2026** · [Kế hoạch R3.6b.1](CM4_R36B1_OFFLINE.md) · [Kết quả R3.6a và R3.6b](CM4_R36AB_OFFLINE.md)
 
 ## Sau pilot 5 nhóm
 
 Pilot chạy 5/51 search query. Theo phân tích bổ sung của AG, chỉ 2/12 quan hệ gold có căn cứ thuộc nhu cầu đầu. Cả hai biến thể đưa được 1/2 vào shortlist. Trong ba nhóm hoàn tất cả hai phía, CONTEXT dùng 72 request so với 71 và tốn thêm khoảng 5,2% phí mới. Cả ba nhóm này đều thiếu gold gắn với nhu cầu đầu theo bảng phân tích. Giữ nguyên nhãn chính thức.
 
-Vòng tiếp theo kiểm xem có thể so sánh BASELINE và CONTEXT trên cùng lịch sử ở ba search query hay không. Codex và AG kiểm độc lập trước khi triển khai runner sáu phiên. Giữ Review gốc để đo riêng tác động của retrieval. Tạm dừng Targeted Read và detector, chưa chạy pilot thật. Các số B2 dưới đây tính trên 51 search query.
+R3.6b chạy được 36 hành động mô phỏng nhưng cả sáu phiên còn ACTIVE. R3.6b.1 sẽ kiểm từ khởi tạo đến kết thúc, kể cả khi bị gián đoạn, và đối soát trạng thái của 58 lượt candidate case. Giữ Review gốc để đo riêng tác động của retrieval. Chưa chạy pilot thật. Các số B2 dưới đây tính trên 51 search query.
 
 ## B2 đã hoàn tất
 
