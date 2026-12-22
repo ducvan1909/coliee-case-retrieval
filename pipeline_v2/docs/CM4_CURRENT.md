@@ -1,5 +1,7 @@
 # CM4 — điểm vào hiện hành
 
+**22/12/2026 · 07:43 giờ Việt Nam · [Tổng hợp ba audit và đề xuất tiếp theo](plan/CM4_POST_PILOT_AUDITS.md).** Đã đối chiếu 94 cặp và 77 kết luận. Hai trong 12 gold có căn cứ liên quan nhu cầu đầu theo phân tích AG. Giữ nhãn chính thức. Chờ quyết định về ba thử nghiệm offline. Không mở rộng, resume, chạy lại hoặc bật Case Profile/Advisory.
+
 **21/12/2026 · 20:05 giờ Việt Nam · Pilot đã dừng. Chỉ thực hiện [ba audit offline song song](plan/CM4_POST_PILOT_AUDITS.md).** Kết quả đã khóa tại `0d1d5b4`, tổng hợp tại `c9bbb0f` trên `codex/r32b3b-pilot-evaluation`. 270 attempt SUCCESS, 7/10 phiên hoàn tất. Hoãn 46 nhóm còn lại và mọi chạy lại hoặc resume ba phiên dở. Giữ Case Profile và Advisory OFF. Các chỉ dẫn vận hành bên dưới là lịch sử.
 
 **21/12/2026 · 10:30 giờ Việt Nam · R3.2b.3b đã bàn giao offline tại `a4544ef`.** [AG kiểm độc lập runner và pilot](plan/CM4_R32B_PILOT_AG.md) trên đúng commit. Pilot vẫn BLOCKED_NOT_CERTIFIED. Chờ AG nghiệm thu runner trước prepare, kiểm manifest với nguồn gốc trước seal. Dừng sau 5 nhóm. Giữ advisory OFF, chưa duyệt migration.

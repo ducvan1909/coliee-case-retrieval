@@ -1,5 +1,30 @@
 # Ba audit offline sau pilot Review
 
+## Tổng hợp ngày 22/12/2026
+
+Q4.1 tại `93fe56c`, Q4.2 tại `508b26d`, R3.3 tại `pipeline_v2/reviews/cm4_r33_gold_need_alignment_20261222/` trên máy AG. SHA-256 của STAGE1_LOCK.sha256 là `196a453fba227b214e762c1761f332ef330bd99af7344c8eeb60852c9e0ff244`. Main kiểm 4/4 tệp khóa và 11/11 checksum. Khóa bảo toàn dữ liệu, không xác nhận mọi suy luận về án.
+
+Đối chiếu PAIR_ROWS.csv với STAGE2_PILOT_94_PAIRS.csv bằng query case, need, search query, candidate case, variant và session. Đủ 94 khóa riêng, 2 select, 75 not_select, 17 chưa kết luận. Nối thêm native request ID với TIMELINE.jsonl khớp 77/77 kết luận trong 270 attempt.
+
+Pilot chạy 5/51 search query, mỗi query case một search query. R3.3 gán 10/12 gold cho nhu cầu khác. Đây là đánh giá bổ sung theo need. Ở cả hai biến thể, shortlist có 1/2 gold theo need đầu, hoặc 1/1 nếu chỉ lấy HIGH. Không lấy tỷ lệ này làm ước lượng toàn hệ thống. Cả ba nhóm hoàn tất đôi đều không có gold gắn need đầu trong bảng này.
+
+| Quan hệ | Kết quả và giới hạn |
+|---|---|
+| 024310 → 064454, HIGH | Footnote 1 có căn cứ định danh. BASELINE loại khi chỉ thấy dấu dẫn ở ngữ cảnh liên quan. CONTEXT chưa kết luận, đoạn lặp cuối ở 044929. Không khẳng định hết lặp sẽ tạo TP. |
+| 016438 → 026334, MEDIUM_HIGH | Ngoài cả hai shortlist. Chưa xác lập tầng mất. Đoạn lặp CONTEXT ở 016657 không giải thích việc thiếu 026334. |
+| 028250 → 063754 | AG gắn với nhu cầu khác. Việc loại ở nhu cầu đầu phù hợp với bằng chứng án cùng trích nguồn khác. |
+| 028250 → 003821 và 004608 | Vẫn 2 FP chính thức. Hai bản gần trùng và phù hợp nguồn được trích. Bỏ marker che và chuẩn hóa khoảng trắng chỉ để so văn bản cho thấy chuỗi 3.198 từ giữ nguyên thứ tự trong chuỗi 3.201 từ. Cả hai tệp thiếu chuỗi 1387. Không xác nhận số hiệu từ tương đồng, gộp ID hoặc sửa nhãn. |
+
+Ba đoạn lặp gồm 13 + 7 + 6 request, chi phí quan sát 0,00608634 USD. Không có bằng chứng bỏ được toàn bộ. 33 unresolved khác 17 chưa kết luận. Chấm kết quả quan sát theo ID bằng 2TP/(2TP+FP+FN) khi mẫu số dương. F1 quan sát bằng 0 dù precision có thể không xác định. Báo riêng số chưa kết luận và không suy điểm cuối của phiên dở.
+
+## Đề xuất chờ duyệt · chỉ offline
+
+1. **Q4.3 · Codex Review.** Thử tra đúng nội dung chú thích và câu dẫn theo need trước kết luận âm. Đối chiếu chỉ dẫn, đích, quyền, source hash, offsets, payload sau fit và receipt mô phỏng. So với hiện trạng trên 024310, thêm đối chứng chú thích sai, án cùng trích, dẫn gián tiếp, thiếu quyền và chú thích bị cắt. Báo evidence mới, token, khả năng chặn nhầm và phần UNKNOWN. Không bắt buộc số hiệu, không tự cấp quyền, không bật profile toàn cục.
+2. **Q4.4 · Codex Runtime.** Chạy lại timeline bằng bộ phát hiện chỉ ghi nhận, dùng thông tin đến từng bước. Theo dõi vùng hiển thị, quyền, chủ thể, mục tiêu và kết luận kể cả khi xoay ref. Đo vị trí cảnh báo trên ba đoạn lặp và cảnh báo dư trên bảy phiên hoàn tất. Không cấm đọc, tự kết luận hay tính savings giả định. Tách trường hợp cần đổi nguồn đọc khỏi trường hợp chỉ thiếu bằng chứng định danh.
+3. **R3.4 · AG.** Dùng bảng khóa và capture B2 cũ để truy 026334 từ raw đến shortlist, ghi tầng cuối có bằng chứng và UNKNOWN nếu thiếu. Đối chiếu coverage đúng need cho 12 gold trên 51 search query đã có, tách mức tin cậy và đếm một lần mỗi quan hệ query case–gold. Đề xuất mẫu đánh giá có dương tính và đối chứng dựa trên need, khóa trước verdict. Không chạy thêm Review, retrieval hoặc rerank. Nếu chọn theo nhãn thì chỉ dùng làm tập chẩn đoán.
+
+Các prompt bên dưới là lịch sử của ba audit đã hoàn tất.
+
 Đã duyệt 21/12/2026. Chạy song song, độc lập. Hoãn mở rộng 46 nhóm và hoãn cả resume lẫn chạy lại ba phiên dở. Case Profile và Advisory giữ OFF. Không sửa prompt, runtime, pins, nhãn hoặc gói vận hành. Không prepare, inference, retrieval, rerank hay deploy. Không tự chuyển sang triển khai sau audit.
 
 ## Đầu vào và quy tắc chung cho ba prompt
