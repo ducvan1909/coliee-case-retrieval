@@ -1,0 +1,1286 @@
+{
+  "status": "BLOCKED_MANDATORY_UNKNOWN",
+  "scopes": [
+    {
+      "scope": {
+        "query_case_id": "016438.txt",
+        "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+        "need_id": "need-815bebc7cf7c513f5efae606",
+        "run_id": "PROD_SELECTED10_EVFIX",
+        "request_id": "90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73"
+      },
+      "sq_order": 5,
+      "runtime": "a250c887cd636630c6b33bcf67c2e17d1c06d528",
+      "prefix_sha256": "9c2bfca1a66c655be33b528136effe17738dcec0df484dc9fcf0b8af912c1ab6",
+      "layers": {
+        "runtime_pins": {
+          "status": "PASS",
+          "reason": "Pinned executing runtime checkout and original PLAN code pins",
+          "runtime_head": "a250c887cd636630c6b33bcf67c2e17d1c06d528",
+          "pins_checked": 209,
+          "mismatches": []
+        },
+        "original_prefix": {
+          "status": "PASS",
+          "reason": "Approved original byte-prefix digest",
+          "sha256": "9c2bfca1a66c655be33b528136effe17738dcec0df484dc9fcf0b8af912c1ab6",
+          "last_seq": 723
+        },
+        "sqlite_lineage": {
+          "status": "PASS",
+          "reason": "All original objects through admission equal read-only SQLite; original PLAN equals lineage"
+        },
+        "compat_boundary": {
+          "status": "FAIL",
+          "reason": "Old compat.boundary first-search-only constraint retained"
+        },
+        "native_ledger_state": {
+          "status": "PASS",
+          "reason": "Pinned runtime native RunState.apply only",
+          "worker": {
+            "status": "PASS",
+            "profile": "NATIVE_RUNSTATE_APPLY_ONLY",
+            "runtime_header_pin_mismatches": [],
+            "runtime_header_pins_checked": 53,
+            "runtime_pin_status": "PASS",
+            "events": 723,
+            "runtime_module": "E:\\r3b\\exa25\\pipeline_v2\\agent_harness\\ledger.py",
+            "state_sha256": "6268f651e65f9ef2f186773283edc60b83f056ea4926c38153c16f221c70bdd0",
+            "fields": [
+              "abandoned_controller_generations",
+              "action_request_ids",
+              "actions",
+              "active_action",
+              "active_assessments",
+              "assessment_outcomes",
+              "assessments",
+              "candidates",
+              "catalog",
+              "config",
+              "current",
+              "current_records",
+              "delivered",
+              "final",
+              "final_event",
+              "full_query",
+              "full_query_considered",
+              "in_flight",
+              "initial_result",
+              "last_event_seq",
+              "last_receipt",
+              "needs",
+              "observation",
+              "pending",
+              "pending_action",
+              "pending_assessments",
+              "receipts",
+              "reconciliations",
+              "requests",
+              "retries",
+              "source_hashes",
+              "source_requests",
+              "survey_packet_repairs",
+              "tool_actions",
+              "tool_attempts",
+              "verified_pre_provider_aborts"
+            ],
+            "summary": {
+              "config": {
+                "type": "dict",
+                "count": 14,
+                "sha256": "4553cc9d7255969d020061832ebd18c7897bc8867a933951f088aa0c2d4c4b76"
+              },
+              "initial_result": {
+                "type": "dict",
+                "count": 5,
+                "sha256": "15c310a20e0c211b6e0c9828027d660003ea1af2a734822c93703d4148ba56f1"
+              },
+              "catalog": {
+                "type": "dict",
+                "count": 192,
+                "sha256": "0a18ca4dd67e282f5c1e9433d7bc18b77f47f67f98bfc95948f93d34d441fe69"
+              },
+              "source_hashes": {
+                "type": "dict",
+                "count": 36,
+                "sha256": "5d01e395d2b17347d8a410e6f9d04d0a938f305f2aa7bf293a2b084d335feaf6"
+              },
+              "source_requests": {
+                "type": "list",
+                "count": 1200,
+                "sha256": "55717dfe7812c5594e788ab1f43e570e4a1d1cc02a4c72ab3f24c6768f883f82"
+              },
+              "pending": {
+                "type": "list",
+                "count": 0,
+                "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "delivered": {
+                "type": "set",
+                "count": 192,
+                "sha256": "c64bc6c57a32ff6e9c03051760228ff1494a3b71db9fdd52b421b6fb8b599f06"
+              },
+              "current": {
+                "type": "list",
+                "count": 0,
+                "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "current_records": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "observation": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "full_query": {
+                "type": "dict",
+                "count": 7,
+                "sha256": "c0dfabef9cc932eacbaa778a92717b37a6472b91c934a355c908f96cf7f94314"
+              },
+              "full_query_considered": {
+                "type": "bool",
+                "count": null,
+                "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+              },
+              "candidates": {
+                "type": "dict",
+                "count": 35,
+                "sha256": "35c8d7614695553c4ec58f1a087ae00354e4f92a0aad10d2db6b8ade8763b83b"
+              },
+              "assessments": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "active_assessments": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "pending_assessments": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "assessment_outcomes": {
+                "type": "dict",
+                "count": 5,
+                "sha256": "f4557f165e25fdb5ec4b4d26550e5c0af7c9dcca6ecca924a3e95175354f5314"
+              },
+              "needs": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "tool_actions": {
+                "type": "set",
+                "count": 4,
+                "sha256": "58dd81856cfad3df3b427a8df033839cc0ed3ea9513267fece208e94fa57c9f0"
+              },
+              "requests": {
+                "type": "dict",
+                "count": 182,
+                "sha256": "3d08cbfbb668e8ff4747b86e907d336120973b7cead1c4804fb27ea5ebfc6a2b"
+              },
+              "receipts": {
+                "type": "dict",
+                "count": 182,
+                "sha256": "9a72d4a1bc4671a7a6186473bbe82c2f75b30f86fe224c4a2c9ef67fb51fd0f0"
+              },
+              "in_flight": {
+                "type": "NoneType",
+                "count": null,
+                "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+              },
+              "last_receipt": {
+                "type": "dict",
+                "count": 18,
+                "sha256": "94b0bf7f07717a697c222710179babf9704c2fc885c35d6cf9d09de1d7f04d8f"
+              },
+              "pending_action": {
+                "type": "NoneType",
+                "count": null,
+                "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+              },
+              "active_action": {
+                "type": "NoneType",
+                "count": null,
+                "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+              },
+              "actions": {
+                "type": "int",
+                "count": null,
+                "sha256": "3068430da9e4b7a674184035643d9e19af3dc7483e31cc03b35f75268401df77"
+              },
+              "tool_attempts": {
+                "type": "dict",
+                "count": 4,
+                "sha256": "e2dd49f232075a2e15c2749a582d922b588b69427135148562b517d1f37300d8"
+              },
+              "retries": {
+                "type": "int",
+                "count": null,
+                "sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+              },
+              "final": {
+                "type": "NoneType",
+                "count": null,
+                "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+              },
+              "final_event": {
+                "type": "NoneType",
+                "count": null,
+                "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+              },
+              "action_request_ids": {
+                "type": "set",
+                "count": 179,
+                "sha256": "1ce7e6c3be518bdeab715c70add3927b2bab51374f87a4eff7349861a2efb99b"
+              },
+              "reconciliations": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "verified_pre_provider_aborts": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "abandoned_controller_generations": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "survey_packet_repairs": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "last_event_seq": {
+                "type": "int",
+                "count": null,
+                "sha256": "07e46896ba89f88776fed50a1b7895129f9b9af7d3b8b33ca23af478bb818d6c"
+              }
+            },
+            "engine_reconstruction": "UNKNOWN_NOT_ENGINE_FACTORY",
+            "native_observation_application": "UNKNOWN_NOT_EXECUTED",
+            "rights_proof": "UNKNOWN_NOT_INFERRED_FROM_EXCERPT_COUNTS"
+          },
+          "error": null
+        },
+        "simulated_isolation": {
+          "status": "PASS",
+          "profile": "SIMULATED_DEEPCOPY_ONLY",
+          "native": false
+        },
+        "native_engine": {
+          "status": "UNKNOWN",
+          "reason": "Full Engine reconstruction/application requires separate native engine fixture"
+        },
+        "authority": {
+          "status": "UNKNOWN",
+          "reason": "Source Gate/read/cite authority not inferred from excerpt counts"
+        },
+        "accounting": {
+          "status": "UNKNOWN",
+          "reason": "Observed historical usage; remaining budget enforcement unproven",
+          "usage": {
+            "input_tokens": 785741,
+            "output_tokens": 20975,
+            "requests": 182,
+            "request_in_flight": [
+              "02d8e1682ce77fbbc0a5035ba821f1111b602e0c066835320d8b7c4f8c449005",
+              "9249ed699e2f7fab1254f4c73648a997ae611fea816bc8e585941aad91cd5295",
+              "b0b1be2fe37dde5ec435a09f8388e1d0a72d33fe0c424b2c35413b7dee18514b"
+            ],
+            "action_in_flight": [],
+            "remaining": "UNKNOWN",
+            "usage_unknown_fields": []
+          }
+        },
+        "native_isolation": {
+          "status": "UNKNOWN",
+          "reason": "Native two-variant/cross-SQ mutation proof required"
+        }
+      }
+    },
+    {
+      "scope": {
+        "query_case_id": "053591.txt",
+        "search_query_id": "10aaf15ba7c2f7c204f47e9b7351d300a3deba2e85fdd51842ce77a32854c75b",
+        "need_id": "need-40a98ddb764504ddd463d379",
+        "run_id": "PROD_SELECTED10_EVFIX",
+        "request_id": "a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549"
+      },
+      "sq_order": 3,
+      "runtime": "638ebda3692a0a97057db63a38004526883d7a71",
+      "prefix_sha256": "32d2cd7cad0cc0b2d228d70d3b3cc3fb8cccfdcceecdb827b8adea796b8fcdf5",
+      "layers": {
+        "runtime_pins": {
+          "status": "PASS",
+          "reason": "Pinned executing runtime checkout and original PLAN code pins",
+          "runtime_head": "638ebda3692a0a97057db63a38004526883d7a71",
+          "pins_checked": 206,
+          "mismatches": []
+        },
+        "original_prefix": {
+          "status": "PASS",
+          "reason": "Approved original byte-prefix digest",
+          "sha256": "32d2cd7cad0cc0b2d228d70d3b3cc3fb8cccfdcceecdb827b8adea796b8fcdf5",
+          "last_seq": 385
+        },
+        "sqlite_lineage": {
+          "status": "PASS",
+          "reason": "All original objects through admission equal read-only SQLite; original PLAN equals lineage"
+        },
+        "compat_boundary": {
+          "status": "FAIL",
+          "reason": "Old compat.boundary first-search-only constraint retained"
+        },
+        "native_ledger_state": {
+          "status": "PASS",
+          "reason": "Pinned runtime native RunState.apply only",
+          "worker": {
+            "status": "PASS",
+            "profile": "NATIVE_RUNSTATE_APPLY_ONLY",
+            "runtime_header_pin_mismatches": [],
+            "runtime_header_pins_checked": 53,
+            "runtime_pin_status": "PASS",
+            "events": 385,
+            "runtime_module": "E:\\r3b\\ex638\\pipeline_v2\\agent_harness\\ledger.py",
+            "state_sha256": "88615e4aff918c7787f084488e1e6315a90cb53ff0b275f0c0ba0223dd2de98c",
+            "fields": [
+              "abandoned_controller_generations",
+              "action_request_ids",
+              "actions",
+              "active_action",
+              "active_assessments",
+              "assessment_outcomes",
+              "assessments",
+              "candidates",
+              "catalog",
+              "config",
+              "current",
+              "current_records",
+              "delivered",
+              "final",
+              "final_event",
+              "full_query",
+              "full_query_considered",
+              "in_flight",
+              "initial_result",
+              "last_event_seq",
+              "last_receipt",
+              "needs",
+              "observation",
+              "pending",
+              "pending_action",
+              "pending_assessments",
+              "receipts",
+              "reconciliations",
+              "requests",
+              "retries",
+              "source_hashes",
+              "source_requests",
+              "survey_packet_repairs",
+              "tool_actions",
+              "tool_attempts",
+              "verified_pre_provider_aborts"
+            ],
+            "summary": {
+              "config": {
+                "type": "dict",
+                "count": 14,
+                "sha256": "193bd762c15958a7dff03043124ea0424df6a317b89570a7902e0c3286a695f9"
+              },
+              "initial_result": {
+                "type": "dict",
+                "count": 5,
+                "sha256": "323290520970b986994afc234193e49be52b8fe4b4f471e847778928b2ff10a1"
+              },
+              "catalog": {
+                "type": "dict",
+                "count": 123,
+                "sha256": "d51132cb923c36492a70848d17552ce1249e95e19341f41c792e060d799bef73"
+              },
+              "source_hashes": {
+                "type": "dict",
+                "count": 19,
+                "sha256": "06a7419b1ad36c2fd423d333375f3a35b19610f1b4320a5ec69ec4ae3e0e5af3"
+              },
+              "source_requests": {
+                "type": "list",
+                "count": 520,
+                "sha256": "04ffc8ffa79d52e53ad1fafbdea469674c6692308b06e80db81c94116ff0ca0c"
+              },
+              "pending": {
+                "type": "list",
+                "count": 0,
+                "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "delivered": {
+                "type": "set",
+                "count": 123,
+                "sha256": "ab563163a73b20e89cae31c252131cdd4cb74edfeead8c4a468e0a7d93b2bb9a"
+              },
+              "current": {
+                "type": "list",
+                "count": 0,
+                "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "current_records": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "observation": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "full_query": {
+                "type": "dict",
+                "count": 7,
+                "sha256": "b6ee3609b1bd9d1084d49493928693ce47035bdf3f52fbb165570dafc4f88aee"
+              },
+              "full_query_considered": {
+                "type": "bool",
+                "count": null,
+                "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+              },
+              "candidates": {
+                "type": "dict",
+                "count": 18,
+                "sha256": "8b99a7086ddfcc2752be0add88509ab7afefe285961cde30fcfc784772295849"
+              },
+              "assessments": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "active_assessments": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "pending_assessments": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "assessment_outcomes": {
+                "type": "dict",
+                "count": 5,
+                "sha256": "f4557f165e25fdb5ec4b4d26550e5c0af7c9dcca6ecca924a3e95175354f5314"
+              },
+              "needs": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "tool_actions": {
+                "type": "set",
+                "count": 2,
+                "sha256": "ff975276c48b42147255bc5cc61bdc88918108215eb5a8400c0ae682b14143ab"
+              },
+              "requests": {
+                "type": "dict",
+                "count": 96,
+                "sha256": "303b26dc2c5874fec1ad97217d7b56f142325624bd6dfec171ac898325ba0b93"
+              },
+              "receipts": {
+                "type": "dict",
+                "count": 96,
+                "sha256": "7e9cd406851d6f0047610ff7ad8be728621f5aa4919367b89c527b60c51691e8"
+              },
+              "in_flight": {
+                "type": "NoneType",
+                "count": null,
+                "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+              },
+              "last_receipt": {
+                "type": "dict",
+                "count": 18,
+                "sha256": "cfdb45906e07c2fa1d968414a1c3ed09435f65a53892a8017b9ed9514f5a7d18"
+              },
+              "pending_action": {
+                "type": "NoneType",
+                "count": null,
+                "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+              },
+              "active_action": {
+                "type": "NoneType",
+                "count": null,
+                "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+              },
+              "actions": {
+                "type": "int",
+                "count": null,
+                "sha256": "7b1a278f5abe8e9da907fc9c29dfd432d60dc76e17b0fabab659d2a508bc65c4"
+              },
+              "tool_attempts": {
+                "type": "dict",
+                "count": 2,
+                "sha256": "99ea96df2b880b055bde6aa2c7c051f653dfe481e9a989c477693e3be7da916b"
+              },
+              "retries": {
+                "type": "int",
+                "count": null,
+                "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+              },
+              "final": {
+                "type": "NoneType",
+                "count": null,
+                "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+              },
+              "final_event": {
+                "type": "NoneType",
+                "count": null,
+                "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+              },
+              "action_request_ids": {
+                "type": "set",
+                "count": 96,
+                "sha256": "2a67f4228b4d00c5f602e43d6cc005768b8f63c9a5f98d12b5ae161b97985d64"
+              },
+              "reconciliations": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "verified_pre_provider_aborts": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "abandoned_controller_generations": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "survey_packet_repairs": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "last_event_seq": {
+                "type": "int",
+                "count": null,
+                "sha256": "131b0c35e2d7edef9dd63f48eff39341ef0a5f770538aa4e0017f41b9cdb135d"
+              }
+            },
+            "engine_reconstruction": "UNKNOWN_NOT_ENGINE_FACTORY",
+            "native_observation_application": "UNKNOWN_NOT_EXECUTED",
+            "rights_proof": "UNKNOWN_NOT_INFERRED_FROM_EXCERPT_COUNTS"
+          },
+          "error": null
+        },
+        "simulated_isolation": {
+          "status": "PASS",
+          "profile": "SIMULATED_DEEPCOPY_ONLY",
+          "native": false
+        },
+        "native_engine": {
+          "status": "UNKNOWN",
+          "reason": "Full Engine reconstruction/application requires separate native engine fixture"
+        },
+        "authority": {
+          "status": "UNKNOWN",
+          "reason": "Source Gate/read/cite authority not inferred from excerpt counts"
+        },
+        "accounting": {
+          "status": "UNKNOWN",
+          "reason": "Observed historical usage; remaining budget enforcement unproven",
+          "usage": {
+            "input_tokens": 459592,
+            "output_tokens": 13058,
+            "requests": 96,
+            "request_in_flight": [],
+            "action_in_flight": [],
+            "remaining": "UNKNOWN",
+            "usage_unknown_fields": []
+          }
+        },
+        "native_isolation": {
+          "status": "UNKNOWN",
+          "reason": "Native two-variant/cross-SQ mutation proof required"
+        }
+      }
+    },
+    {
+      "scope": {
+        "query_case_id": "053591.txt",
+        "search_query_id": "a9f0b3e1afcf24b99ac55dffb9d01941f3524e91773296e6d9bcf6240b85f21e",
+        "need_id": "need-aeb3e6e1f36f870f7804f39d",
+        "run_id": "PROD_SELECTED10_EVFIX",
+        "request_id": "bbb5b8a4a10b7a10090de360b3fcae3b20718c31526a290b346d3791f402e00e"
+      },
+      "sq_order": 8,
+      "runtime": "638ebda3692a0a97057db63a38004526883d7a71",
+      "prefix_sha256": "e7cd20a8193e5cb42309fbadbe8d589cdbd966c03371bffbd8a3bcbd014e523a",
+      "layers": {
+        "runtime_pins": {
+          "status": "PASS",
+          "reason": "Pinned executing runtime checkout and original PLAN code pins",
+          "runtime_head": "638ebda3692a0a97057db63a38004526883d7a71",
+          "pins_checked": 206,
+          "mismatches": []
+        },
+        "original_prefix": {
+          "status": "PASS",
+          "reason": "Approved original byte-prefix digest",
+          "sha256": "e7cd20a8193e5cb42309fbadbe8d589cdbd966c03371bffbd8a3bcbd014e523a",
+          "last_seq": 957
+        },
+        "sqlite_lineage": {
+          "status": "PASS",
+          "reason": "All original objects through admission equal read-only SQLite; original PLAN equals lineage"
+        },
+        "compat_boundary": {
+          "status": "FAIL",
+          "reason": "Old compat.boundary first-search-only constraint retained"
+        },
+        "native_ledger_state": {
+          "status": "PASS",
+          "reason": "Pinned runtime native RunState.apply only",
+          "worker": {
+            "status": "PASS",
+            "profile": "NATIVE_RUNSTATE_APPLY_ONLY",
+            "runtime_header_pin_mismatches": [],
+            "runtime_header_pins_checked": 53,
+            "runtime_pin_status": "PASS",
+            "events": 957,
+            "runtime_module": "E:\\r3b\\ex638\\pipeline_v2\\agent_harness\\ledger.py",
+            "state_sha256": "d3d8c08d763e1bf67abea8065b09eada184d613e010a1013e4afdb2e8c0d3e20",
+            "fields": [
+              "abandoned_controller_generations",
+              "action_request_ids",
+              "actions",
+              "active_action",
+              "active_assessments",
+              "assessment_outcomes",
+              "assessments",
+              "candidates",
+              "catalog",
+              "config",
+              "current",
+              "current_records",
+              "delivered",
+              "final",
+              "final_event",
+              "full_query",
+              "full_query_considered",
+              "in_flight",
+              "initial_result",
+              "last_event_seq",
+              "last_receipt",
+              "needs",
+              "observation",
+              "pending",
+              "pending_action",
+              "pending_assessments",
+              "receipts",
+              "reconciliations",
+              "requests",
+              "retries",
+              "source_hashes",
+              "source_requests",
+              "survey_packet_repairs",
+              "tool_actions",
+              "tool_attempts",
+              "verified_pre_provider_aborts"
+            ],
+            "summary": {
+              "config": {
+                "type": "dict",
+                "count": 14,
+                "sha256": "193bd762c15958a7dff03043124ea0424df6a317b89570a7902e0c3286a695f9"
+              },
+              "initial_result": {
+                "type": "dict",
+                "count": 5,
+                "sha256": "323290520970b986994afc234193e49be52b8fe4b4f471e847778928b2ff10a1"
+              },
+              "catalog": {
+                "type": "dict",
+                "count": 297,
+                "sha256": "74bfd3069d39c080b72bd6eea41b4d471d5ab4aa1b857a2f46b734f742a5ae81"
+              },
+              "source_hashes": {
+                "type": "dict",
+                "count": 58,
+                "sha256": "74365865ab9f656d6d7bbdbe918f1bc18f03796303efc07b19c4417f418dee1a"
+              },
+              "source_requests": {
+                "type": "list",
+                "count": 1900,
+                "sha256": "1ecaa3ffd6c1e40546e989e057671048ac1570beaa4d0e3b94e84ed1481e32f7"
+              },
+              "pending": {
+                "type": "list",
+                "count": 0,
+                "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "delivered": {
+                "type": "set",
+                "count": 297,
+                "sha256": "edc8e70239641179c41124f91f666bd7708b3e9ad8ad09e14164bf93a8eb3004"
+              },
+              "current": {
+                "type": "list",
+                "count": 0,
+                "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              },
+              "current_records": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "observation": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "full_query": {
+                "type": "dict",
+                "count": 7,
+                "sha256": "b6ee3609b1bd9d1084d49493928693ce47035bdf3f52fbb165570dafc4f88aee"
+              },
+              "full_query_considered": {
+                "type": "bool",
+                "count": null,
+                "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+              },
+              "candidates": {
+                "type": "dict",
+                "count": 57,
+                "sha256": "7101be047ac84245d3018924b11ebc832d477a5d3f95c3be1c88ce8ace5d911d"
+              },
+              "assessments": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "active_assessments": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "pending_assessments": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "assessment_outcomes": {
+                "type": "dict",
+                "count": 5,
+                "sha256": "f4557f165e25fdb5ec4b4d26550e5c0af7c9dcca6ecca924a3e95175354f5314"
+              },
+              "needs": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "tool_actions": {
+                "type": "set",
+                "count": 7,
+                "sha256": "87e99e393401a49a6c41d51660e0b20ff596a7e29f0fb38a0a4ee067aed5a6e5"
+              },
+              "requests": {
+                "type": "dict",
+                "count": 239,
+                "sha256": "839660687640033f08169f7488acba00a4834784522e74afd7fbf9377e7c80b1"
+              },
+              "receipts": {
+                "type": "dict",
+                "count": 239,
+                "sha256": "4929cc107d605424f90e0760e2eb0dc922af504e0c9bd5bd5275235f1a53b696"
+              },
+              "in_flight": {
+                "type": "NoneType",
+                "count": null,
+                "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+              },
+              "last_receipt": {
+                "type": "dict",
+                "count": 18,
+                "sha256": "2e8aafef7764f1800a5ea0f06d20b363c9770e48ede10e2f2a82e8dca14caff9"
+              },
+              "pending_action": {
+                "type": "NoneType",
+                "count": null,
+                "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+              },
+              "active_action": {
+                "type": "NoneType",
+                "count": null,
+                "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+              },
+              "actions": {
+                "type": "int",
+                "count": null,
+                "sha256": "79bf08685d3138f9b109c3546780f056bc954fd69377b84a2cf23622e464897b"
+              },
+              "tool_attempts": {
+                "type": "dict",
+                "count": 7,
+                "sha256": "5fbe435535199a64ee9b0344557dcadff1e9d28b1d5438b911743f92ea6b03c8"
+              },
+              "retries": {
+                "type": "int",
+                "count": null,
+                "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+              },
+              "final": {
+                "type": "NoneType",
+                "count": null,
+                "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+              },
+              "final_event": {
+                "type": "NoneType",
+                "count": null,
+                "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+              },
+              "action_request_ids": {
+                "type": "set",
+                "count": 239,
+                "sha256": "5476b014bd1bafbefb94ade07988948b24b83734de18589b20c16cd3a222a9b9"
+              },
+              "reconciliations": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "verified_pre_provider_aborts": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "abandoned_controller_generations": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "survey_packet_repairs": {
+                "type": "dict",
+                "count": 0,
+                "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              },
+              "last_event_seq": {
+                "type": "int",
+                "count": null,
+                "sha256": "46d4c7c3285e2d04cbf9d55aa79142a277c48372a71c1455971363f2b8f8ed67"
+              }
+            },
+            "engine_reconstruction": "UNKNOWN_NOT_ENGINE_FACTORY",
+            "native_observation_application": "UNKNOWN_NOT_EXECUTED",
+            "rights_proof": "UNKNOWN_NOT_INFERRED_FROM_EXCERPT_COUNTS"
+          },
+          "error": null
+        },
+        "simulated_isolation": {
+          "status": "PASS",
+          "profile": "SIMULATED_DEEPCOPY_ONLY",
+          "native": false
+        },
+        "native_engine": {
+          "status": "UNKNOWN",
+          "reason": "Full Engine reconstruction/application requires separate native engine fixture"
+        },
+        "authority": {
+          "status": "UNKNOWN",
+          "reason": "Source Gate/read/cite authority not inferred from excerpt counts"
+        },
+        "accounting": {
+          "status": "UNKNOWN",
+          "reason": "Observed historical usage; remaining budget enforcement unproven",
+          "usage": {
+            "input_tokens": 1001718,
+            "output_tokens": 24154,
+            "requests": 239,
+            "request_in_flight": [],
+            "action_in_flight": [],
+            "remaining": "UNKNOWN",
+            "usage_unknown_fields": []
+          }
+        },
+        "native_isolation": {
+          "status": "UNKNOWN",
+          "reason": "Native two-variant/cross-SQ mutation proof required"
+        }
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "query_case_id": "016438.txt",
+      "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+      "need_id": "need-815bebc7cf7c513f5efae606",
+      "run_id": "PROD_SELECTED10_EVFIX",
+      "request_id": "90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73",
+      "variant": "BASELINE",
+      "sq_order": 5,
+      "prefix_sha256": "9c2bfca1a66c655be33b528136effe17738dcec0df484dc9fcf0b8af912c1ab6",
+      "hits": [
+        {
+          "ref": "bfa1697cb67f89641c8b88e34a50d2eaf56f8a764102613b3ac6139a0d9b65e6",
+          "candidate_case_id": "037435.txt"
+        },
+        {
+          "ref": "c4284f6805de9f3e173cc7226e13a2aea0c6f114cab5ad54a2477c41429c8aa1",
+          "candidate_case_id": "024374.txt"
+        },
+        {
+          "ref": "c9d83e32eaa8419724205eda53605a0d6c0d6ac019167822b87201666272d64a",
+          "candidate_case_id": "000866.txt"
+        },
+        {
+          "ref": "6e576db628989ba1cd40afbeff40c5e5cc1a3d2fe8cc16a417097db89d6ed061",
+          "candidate_case_id": "081825.txt"
+        },
+        {
+          "ref": "65ba5e0c6970b09168e6adb8dfeab5f0b1dd180fb57e33e342b902ce5873c6cc",
+          "candidate_case_id": "009042.txt"
+        },
+        {
+          "ref": "9058b620f6cc61ae12188c5f0d3cc6142450fe5f255e42a0707506c8700d96b2",
+          "candidate_case_id": "016651.txt"
+        },
+        {
+          "ref": "d601d7f96e95bf7b3b72df14a16d06d42a4c0ec93daba86b067055cf257a0936",
+          "candidate_case_id": "015134.txt"
+        },
+        {
+          "ref": "84ae3fc4af4533498741be22f8e873a9f0343a2880d18147b96d4d9b24e81db2",
+          "candidate_case_id": "045167.txt"
+        },
+        {
+          "ref": "a41c7318917df400ff6645eb2c3d1126f6cfd15954645031942ab301c96b82fe",
+          "candidate_case_id": "013611.txt"
+        },
+        {
+          "ref": "d896c79454f61d3e3204f2544a903fa2a5160f301b9aecda804d4ba27ca1449b",
+          "candidate_case_id": "080776.txt"
+        }
+      ],
+      "candidate_visits": 10,
+      "native_observation_application": "UNKNOWN"
+    },
+    {
+      "query_case_id": "016438.txt",
+      "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+      "need_id": "need-815bebc7cf7c513f5efae606",
+      "run_id": "PROD_SELECTED10_EVFIX",
+      "request_id": "90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73",
+      "variant": "CONTEXT",
+      "sq_order": 5,
+      "prefix_sha256": "9c2bfca1a66c655be33b528136effe17738dcec0df484dc9fcf0b8af912c1ab6",
+      "hits": [
+        {
+          "ref": "9058b620f6cc61ae12188c5f0d3cc6142450fe5f255e42a0707506c8700d96b2",
+          "candidate_case_id": "016651.txt"
+        },
+        {
+          "ref": "c9d83e32eaa8419724205eda53605a0d6c0d6ac019167822b87201666272d64a",
+          "candidate_case_id": "000866.txt"
+        },
+        {
+          "ref": "358dfc5c66ba98be937954ee8344603ebf324140018e7427c515691bca87fa75",
+          "candidate_case_id": "033345.txt"
+        },
+        {
+          "ref": "6e576db628989ba1cd40afbeff40c5e5cc1a3d2fe8cc16a417097db89d6ed061",
+          "candidate_case_id": "081825.txt"
+        },
+        {
+          "ref": "a41c7318917df400ff6645eb2c3d1126f6cfd15954645031942ab301c96b82fe",
+          "candidate_case_id": "013611.txt"
+        },
+        {
+          "ref": "84ae3fc4af4533498741be22f8e873a9f0343a2880d18147b96d4d9b24e81db2",
+          "candidate_case_id": "045167.txt"
+        },
+        {
+          "ref": "285543ef436eb9e48d553b104144abd29d445a87856515edd16defcdcb1c1265",
+          "candidate_case_id": "054271.txt"
+        },
+        {
+          "ref": "65ba5e0c6970b09168e6adb8dfeab5f0b1dd180fb57e33e342b902ce5873c6cc",
+          "candidate_case_id": "009042.txt"
+        },
+        {
+          "ref": "bfa1697cb67f89641c8b88e34a50d2eaf56f8a764102613b3ac6139a0d9b65e6",
+          "candidate_case_id": "037435.txt"
+        },
+        {
+          "ref": "c4284f6805de9f3e173cc7226e13a2aea0c6f114cab5ad54a2477c41429c8aa1",
+          "candidate_case_id": "024374.txt"
+        }
+      ],
+      "candidate_visits": 10,
+      "native_observation_application": "UNKNOWN"
+    },
+    {
+      "query_case_id": "053591.txt",
+      "search_query_id": "10aaf15ba7c2f7c204f47e9b7351d300a3deba2e85fdd51842ce77a32854c75b",
+      "need_id": "need-40a98ddb764504ddd463d379",
+      "run_id": "PROD_SELECTED10_EVFIX",
+      "request_id": "a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549",
+      "variant": "BASELINE",
+      "sq_order": 3,
+      "prefix_sha256": "32d2cd7cad0cc0b2d228d70d3b3cc3fb8cccfdcceecdb827b8adea796b8fcdf5",
+      "hits": [
+        {
+          "ref": "2ef6aa17ffa1a166ae3ecdb4f885e58226618b95c8d4929a3aa9a3826d719a04",
+          "candidate_case_id": "038147.txt"
+        },
+        {
+          "ref": "390cd560c5dc36c30302c2e021570721600092aa3e50b3aa4df40127fe6397c7",
+          "candidate_case_id": "018856.txt"
+        },
+        {
+          "ref": "a9d64c1ad16b7df5f3282988180c967af10c72e5fd328249944d3d25d2911271",
+          "candidate_case_id": "080686.txt"
+        },
+        {
+          "ref": "2fd2d814bfa520c5fb591ed1e122df58e47f50ee1b8a84d7ca148545496a5325",
+          "candidate_case_id": "064698.txt"
+        },
+        {
+          "ref": "cad774690024bba15e303a9e9efded23b8c3ad91ec4efa1adacf4aee63ba74c2",
+          "candidate_case_id": "091997.txt"
+        },
+        {
+          "ref": "604c65ff9163ac470193cf3c5e94855d75f52ffba65e6af5e1efa1f43b667b38",
+          "candidate_case_id": "088460.txt"
+        },
+        {
+          "ref": "901f5748b1dfbd643b558276e061ace66f726a450e428721c34b5c20b21f1f54",
+          "candidate_case_id": "076758.txt"
+        },
+        {
+          "ref": "694819a2abbd45e8a80eaade40b52018bb96c2df21b2388a884ce0b5c2589308",
+          "candidate_case_id": "005464.txt"
+        },
+        {
+          "ref": "cb322af1a3954892f9dfec87e78a53008208904b2cb52794bcd367c2a2de0a01",
+          "candidate_case_id": "036328.txt"
+        },
+        {
+          "ref": "5ae1f5b26b36f0fb63a950e44fc759258644bfb06fdf0ad94060a708dabef65b",
+          "candidate_case_id": "079006.txt"
+        }
+      ],
+      "candidate_visits": 10,
+      "native_observation_application": "UNKNOWN"
+    },
+    {
+      "query_case_id": "053591.txt",
+      "search_query_id": "10aaf15ba7c2f7c204f47e9b7351d300a3deba2e85fdd51842ce77a32854c75b",
+      "need_id": "need-40a98ddb764504ddd463d379",
+      "run_id": "PROD_SELECTED10_EVFIX",
+      "request_id": "a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549",
+      "variant": "CONTEXT",
+      "sq_order": 3,
+      "prefix_sha256": "32d2cd7cad0cc0b2d228d70d3b3cc3fb8cccfdcceecdb827b8adea796b8fcdf5",
+      "hits": [
+        {
+          "ref": "390cd560c5dc36c30302c2e021570721600092aa3e50b3aa4df40127fe6397c7",
+          "candidate_case_id": "018856.txt"
+        },
+        {
+          "ref": "901f5748b1dfbd643b558276e061ace66f726a450e428721c34b5c20b21f1f54",
+          "candidate_case_id": "076758.txt"
+        },
+        {
+          "ref": "2ef6aa17ffa1a166ae3ecdb4f885e58226618b95c8d4929a3aa9a3826d719a04",
+          "candidate_case_id": "038147.txt"
+        },
+        {
+          "ref": "a9d64c1ad16b7df5f3282988180c967af10c72e5fd328249944d3d25d2911271",
+          "candidate_case_id": "080686.txt"
+        },
+        {
+          "ref": "5ae1f5b26b36f0fb63a950e44fc759258644bfb06fdf0ad94060a708dabef65b",
+          "candidate_case_id": "079006.txt"
+        },
+        {
+          "ref": "d2f3583856bfb5631b065982a9f13a9b2ced0ea3712b0d8cc5a89ea768b193aa",
+          "candidate_case_id": "060474.txt"
+        },
+        {
+          "ref": "9abd3e8484af6dfa543dbdf2750a9894d22891e6b723eb76f0d88991350e3e21",
+          "candidate_case_id": "086147.txt"
+        },
+        {
+          "ref": "2fd2d814bfa520c5fb591ed1e122df58e47f50ee1b8a84d7ca148545496a5325",
+          "candidate_case_id": "064698.txt"
+        },
+        {
+          "ref": "b40b783872885731fc1765838c8916994f7f6c864dae6cb93114fb2ef4ba94c5",
+          "candidate_case_id": "016278.txt"
+        },
+        {
+          "ref": "cb322af1a3954892f9dfec87e78a53008208904b2cb52794bcd367c2a2de0a01",
+          "candidate_case_id": "036328.txt"
+        }
+      ],
+      "candidate_visits": 10,
+      "native_observation_application": "UNKNOWN"
+    },
+    {
+      "query_case_id": "053591.txt",
+      "search_query_id": "a9f0b3e1afcf24b99ac55dffb9d01941f3524e91773296e6d9bcf6240b85f21e",
+      "need_id": "need-aeb3e6e1f36f870f7804f39d",
+      "run_id": "PROD_SELECTED10_EVFIX",
+      "request_id": "bbb5b8a4a10b7a10090de360b3fcae3b20718c31526a290b346d3791f402e00e",
+      "variant": "BASELINE",
+      "sq_order": 8,
+      "prefix_sha256": "e7cd20a8193e5cb42309fbadbe8d589cdbd966c03371bffbd8a3bcbd014e523a",
+      "hits": [
+        {
+          "ref": "7fc3c90ef85f4c27ab7280d677a4c382b49e4840f9b5419a8cf8f6769df70eeb",
+          "candidate_case_id": "064829.txt"
+        },
+        {
+          "ref": "164790acb21aa362c22b7e934194c6d9dd9fb24db52af0a571caff6fb56a2628",
+          "candidate_case_id": "037809.txt"
+        },
+        {
+          "ref": "9cb65258a11fad5f6e37bcbb9d52c27220fe6829db77b854c0d3d52fd67ce7ad",
+          "candidate_case_id": "016278.txt"
+        },
+        {
+          "ref": "901f5748b1dfbd643b558276e061ace66f726a450e428721c34b5c20b21f1f54",
+          "candidate_case_id": "076758.txt"
+        },
+        {
+          "ref": "3a0acfa0688699625354460f3fb67e17537785b16dea9d8b38a155ad9bdac0da",
+          "candidate_case_id": "076758.txt"
+        },
+        {
+          "ref": "db6a7cee29234ac36ed4d6dfa0dba10120a0227e639c15a42bb8ddbc495e05eb",
+          "candidate_case_id": "075395.txt"
+        },
+        {
+          "ref": "1f0c8312f124dfae4da146497951e2603cace2fe1a845caf2bf95151e9230832",
+          "candidate_case_id": "069225.txt"
+        },
+        {
+          "ref": "29b3a44926c55b598b465a99d81a5a7c5571317554d66103c369582c33b4ef04",
+          "candidate_case_id": "010089.txt"
+        },
+        {
+          "ref": "fe754adb624744904f1b456de27e4306d005a897c7ac5d8f6800c0032b4af5ca",
+          "candidate_case_id": "089265.txt"
+        },
+        {
+          "ref": "d9e10bfdcc31b5a6cf85e8b81e468c0b72142418da92d24f96c8e2ba512886ca",
+          "candidate_case_id": "008459.txt"
+        }
+      ],
+      "candidate_visits": 9,
+      "native_observation_application": "UNKNOWN"
+    },
+    {
+      "query_case_id": "053591.txt",
+      "search_query_id": "a9f0b3e1afcf24b99ac55dffb9d01941f3524e91773296e6d9bcf6240b85f21e",
+      "need_id": "need-aeb3e6e1f36f870f7804f39d",
+      "run_id": "PROD_SELECTED10_EVFIX",
+      "request_id": "bbb5b8a4a10b7a10090de360b3fcae3b20718c31526a290b346d3791f402e00e",
+      "variant": "CONTEXT",
+      "sq_order": 8,
+      "prefix_sha256": "e7cd20a8193e5cb42309fbadbe8d589cdbd966c03371bffbd8a3bcbd014e523a",
+      "hits": [
+        {
+          "ref": "901f5748b1dfbd643b558276e061ace66f726a450e428721c34b5c20b21f1f54",
+          "candidate_case_id": "076758.txt"
+        },
+        {
+          "ref": "3e08668ad63599a03d1014674e121d2a46895ad2152beacfb9a71aea44674670",
+          "candidate_case_id": "034675.txt"
+        },
+        {
+          "ref": "2611c00ee2222afa8af1b7a0d4e22a5fbbee93b8c52ca46b902b1507ecec248b",
+          "candidate_case_id": "065916.txt"
+        },
+        {
+          "ref": "164790acb21aa362c22b7e934194c6d9dd9fb24db52af0a571caff6fb56a2628",
+          "candidate_case_id": "037809.txt"
+        },
+        {
+          "ref": "2ef6aa17ffa1a166ae3ecdb4f885e58226618b95c8d4929a3aa9a3826d719a04",
+          "candidate_case_id": "038147.txt"
+        },
+        {
+          "ref": "3a0acfa0688699625354460f3fb67e17537785b16dea9d8b38a155ad9bdac0da",
+          "candidate_case_id": "076758.txt"
+        },
+        {
+          "ref": "1f77a60230eab446309cf8b95570a4ccd210232d1beaa5ebb548e29cd8c4ed54",
+          "candidate_case_id": "011512.txt"
+        },
+        {
+          "ref": "a020b90d0ce4ec0275643d28fca96d34e7d8c277d228cf01fb494fd07a51e4ef",
+          "candidate_case_id": "004078.txt"
+        },
+        {
+          "ref": "fe754adb624744904f1b456de27e4306d005a897c7ac5d8f6800c0032b4af5ca",
+          "candidate_case_id": "089265.txt"
+        },
+        {
+          "ref": "fda16593df26cd56b29a8bddf9c6c5e258465ea33ff21371656135f83e518691",
+          "candidate_case_id": "036378.txt"
+        }
+      ],
+      "candidate_visits": 9,
+      "native_observation_application": "UNKNOWN"
+    }
+  ],
+  "ledger_checks": [
+    {
+      "path": "E:\\Git\\coliee-case-retrieval\\cache\\ag_r32a1_20261219\\capture_root\\ledgers\\016438.txt.jsonl",
+      "sha256": "b9ab338e3d099aa59ed99fab658c65e64a768e78f6ff0e3cb510ee5d2b7067fb",
+      "status": "PASS"
+    },
+    {
+      "path": "E:\\Git\\coliee-case-retrieval\\cache\\ag_r32a1_20261219\\capture_root\\ledgers\\024310.txt.jsonl",
+      "sha256": "48887937dfb0920902513ba583e26a2fac40039632541d1e80a8a61ba93c0084",
+      "status": "PASS"
+    },
+    {
+      "path": "E:\\Git\\coliee-case-retrieval\\cache\\ag_r32a1_20261219\\capture_root\\ledgers\\028250.txt.jsonl",
+      "sha256": "4188747dd0015a8346ba34fe9381a1a6c46843115228342c90a6996812bc84e3",
+      "status": "PASS"
+    },
+    {
+      "path": "E:\\Git\\coliee-case-retrieval\\cache\\ag_r32a1_20261219\\capture_root\\ledgers\\038947.txt.jsonl",
+      "sha256": "d3b566320b63fda28fdad7e007dfdd990b8f0b42e2d5f414ed46a2cdcaf312b0",
+      "status": "PASS"
+    },
+    {
+      "path": "E:\\Git\\coliee-case-retrieval\\cache\\ag_r32a1_20261219\\capture_root\\ledgers\\053591.txt.jsonl",
+      "sha256": "a91e92c0a7db029d558d87c069fd94320f3afd31d81737dd04b073b7ed453640",
+      "status": "PASS"
+    }
+  ],
+  "total_candidate_visits": 58,
+  "nested_prefix": {
+    "status": "PASS",
+    "ledger": "053591.txt",
+    "earlier_last_seq": 385,
+    "later_last_seq": 957,
+    "scope": "Historical original SQ8, never new SQ3 results"
+  },
+  "resources": {
+    "wall_seconds": 67.93660810000074,
+    "cpu_seconds": 48.21875,
+    "ram_bytes": null
+  },
+  "r36b_allowed": false,
+  "external_ag_same_commit": "NOT_RECEIVED"
+}

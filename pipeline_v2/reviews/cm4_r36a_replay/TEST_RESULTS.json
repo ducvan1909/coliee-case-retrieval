@@ -1,0 +1,62 @@
+{
+  "checked_at_utc": "2026-12-22T08:16:43.259711+00:00",
+  "status": "PASS",
+  "test_count": 56,
+  "commands": [
+    {
+      "command": [
+        "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe",
+        "-B",
+        "pipeline_v2\\reviews\\cm4_r36a_replay\\test_independent.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_isolation_global_flags_cannot_replace_mutation_proof (__main__.AcceptanceTests.test_isolation_global_flags_cannot_replace_mutation_proof) ... ok\ntest_isolation_missing_comparison_cannot_pass (__main__.AcceptanceTests.test_isolation_missing_comparison_cannot_pass) ... ok\ntest_missing_budget_cap_not_assumed_unlimited (__main__.AcceptanceTests.test_missing_budget_cap_not_assumed_unlimited) ... ok\ntest_partial_isolation_not_complete (__main__.AcceptanceTests.test_partial_isolation_not_complete) ... ok\ntest_wrong_negative_names_cannot_promote_authority (__main__.AcceptanceTests.test_wrong_negative_names_cannot_promote_authority) ... ok\ntest_cross_sq_selected_action_rejected (__main__.BindingTests.test_cross_sq_selected_action_rejected) ... ok\ntest_missing_need_proof_not_fallback (__main__.BindingTests.test_missing_need_proof_not_fallback) ... ok\ntest_missing_selected_action_proof (__main__.BindingTests.test_missing_selected_action_proof) ... ok\ntest_no_identity_proof_rejected (__main__.BindingTests.test_no_identity_proof_rejected) ... ok\ntest_selected_need_not_stale_context_need (__main__.BindingTests.test_selected_need_not_stale_context_need) ... ok\ntest_selected_search_must_not_be_in_prefix (__main__.BindingTests.test_selected_search_must_not_be_in_prefix) ... ok\ntest_wrong_need_request_query_case_and_scope (__main__.BindingTests.test_wrong_need_request_query_case_and_scope) ... ok\ntest_wrong_selected_action_name_rejected (__main__.BindingTests.test_wrong_selected_action_name_rejected) ... ok\ntest_budget_exceeded (__main__.BudgetAndGateTests.test_budget_exceeded) ... ok\ntest_gate_requires_same_full_commit_and_all_layers (__main__.BudgetAndGateTests.test_gate_requires_same_full_commit_and_all_layers) ... ok\ntest_inflight_unknown_preserved (__main__.BudgetAndGateTests.test_inflight_unknown_preserved) ... ok\ntest_malformed_received_response_completes_attempt (__main__.BudgetAndGateTests.test_malformed_received_response_completes_attempt) ... ok\ntest_missing_native_charged_proof_unknown (__main__.BudgetAndGateTests.test_missing_native_charged_proof_unknown) ... ok\ntest_missing_usage_unknown (__main__.BudgetAndGateTests.test_missing_usage_unknown) ... ok\ntest_output_cannot_overlap_source (__main__.BudgetAndGateTests.test_output_cannot_overlap_source) ... ok\ntest_pending_request_and_action_detected (__main__.BudgetAndGateTests.test_pending_request_and_action_detected) ... ok\ntest_per_request_output_cap_not_cumulative (__main__.BudgetAndGateTests.test_per_request_output_cap_not_cumulative) ... ok\ntest_simulated_isolation_never_native (__main__.BudgetAndGateTests.test_simulated_isolation_never_native) ... ok\ntest_spent_request_budget_subtracted (__main__.BudgetAndGateTests.test_spent_request_budget_subtracted) ... ok\ntest_transition_gate_absent_ag_or_partial_matrix (__main__.BudgetAndGateTests.test_transition_gate_absent_ag_or_partial_matrix) ... ok\ntest_boolean_seq_not_integer (__main__.PrefixTests.test_boolean_seq_not_integer) ... ok\ntest_duplicate_or_reordered_event (__main__.PrefixTests.test_duplicate_or_reordered_event) ... ok\ntest_future_suffix_not_state (__main__.PrefixTests.test_future_suffix_not_state) ... ok\ntest_missing_event (__main__.PrefixTests.test_missing_event) ... ok\ntest_original_bytes_and_admission (__main__.PrefixTests.test_original_bytes_and_admission) ... ok\ntest_reserialization_is_not_original_hash (__main__.PrefixTests.test_reserialization_is_not_original_hash) ... ok\ntest_wrong_boundary_kind (__main__.PrefixTests.test_wrong_boundary_kind) ... ok\ntest_wrong_digest (__main__.PrefixTests.test_wrong_digest) ... ok\n\n----------------------------------------------------------------------\nRan 33 tests in 0.019s\n\nOK\n"
+    },
+    {
+      "command": [
+        "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "pipeline_v2.experiments.cm4_r36_replay.test_preflight",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_missing_packet_proof (pipeline_v2.experiments.cm4_r36_replay.test_preflight.Tests.test_missing_packet_proof) ... ok\ntest_missing_pin_proof (pipeline_v2.experiments.cm4_r36_replay.test_preflight.Tests.test_missing_pin_proof) ... ok\ntest_missing_receipt_proof (pipeline_v2.experiments.cm4_r36_replay.test_preflight.Tests.test_missing_receipt_proof) ... ok\ntest_missing_selected_need_proof (pipeline_v2.experiments.cm4_r36_replay.test_preflight.Tests.test_missing_selected_need_proof) ... ok\ntest_mixed_observation (pipeline_v2.experiments.cm4_r36_replay.test_preflight.Tests.test_mixed_observation) ... ok\ntest_mutated_observation_bytes (pipeline_v2.experiments.cm4_r36_replay.test_preflight.Tests.test_mutated_observation_bytes) ... ok\ntest_valid_preflight_is_not_native_pass (pipeline_v2.experiments.cm4_r36_replay.test_preflight.Tests.test_valid_preflight_is_not_native_pass) ... ok\ntest_variant_receipt_mix (pipeline_v2.experiments.cm4_r36_replay.test_preflight.Tests.test_variant_receipt_mix) ... ok\ntest_wrong_admission (pipeline_v2.experiments.cm4_r36_replay.test_preflight.Tests.test_wrong_admission) ... ok\ntest_wrong_pin (pipeline_v2.experiments.cm4_r36_replay.test_preflight.Tests.test_wrong_pin) ... ok\ntest_wrong_plan (pipeline_v2.experiments.cm4_r36_replay.test_preflight.Tests.test_wrong_plan) ... ok\ntest_wrong_prefix_hash (pipeline_v2.experiments.cm4_r36_replay.test_preflight.Tests.test_wrong_prefix_hash) ... ok\ntest_wrong_runtime (pipeline_v2.experiments.cm4_r36_replay.test_preflight.Tests.test_wrong_runtime) ... ok\ntest_wrong_selected_search (pipeline_v2.experiments.cm4_r36_replay.test_preflight.Tests.test_wrong_selected_search) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.002s\n\nOK\n"
+    },
+    {
+      "command": [
+        "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "pipeline_v2.experiments.cm4_r36_replay.test_recovery",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_complete_recovered_state (pipeline_v2.experiments.cm4_r36_replay.test_recovery.Tests.test_complete_recovered_state) ... ok\ntest_incomplete_roots (pipeline_v2.experiments.cm4_r36_replay.test_recovery.Tests.test_incomplete_roots) ... ok\ntest_missing_state_hash (pipeline_v2.experiments.cm4_r36_replay.test_recovery.Tests.test_missing_state_hash) ... ok\ntest_missing_suffix (pipeline_v2.experiments.cm4_r36_replay.test_recovery.Tests.test_missing_suffix) ... ok\ntest_tampered_context (pipeline_v2.experiments.cm4_r36_replay.test_recovery.Tests.test_tampered_context) ... ok\ntest_tampered_db (pipeline_v2.experiments.cm4_r36_replay.test_recovery.Tests.test_tampered_db) ... ok\ntest_wrong_prefix (pipeline_v2.experiments.cm4_r36_replay.test_recovery.Tests.test_wrong_prefix) ... ok\ntest_wrong_scope (pipeline_v2.experiments.cm4_r36_replay.test_recovery.Tests.test_wrong_scope) ... ok\ntest_wrong_variant (pipeline_v2.experiments.cm4_r36_replay.test_recovery.Tests.test_wrong_variant) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.003s\n\nOK\n"
+    }
+  ],
+  "final_recovery_validator_saved_states": 6,
+  "source_recheck": "SOURCE_RECHECK.json",
+  "code_sha256": {
+    "pipeline_v2/experiments/cm4_r36_replay/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline_v2/experiments/cm4_r36_replay/__main__.py": "73ce020e90a2d0b3269fbc7f6233223bef120ccfe2f58e3a290c93dab7289073",
+    "pipeline_v2/experiments/cm4_r36_replay/acceptance.py": "a30462ae8996bbc6098768a01c685684f3bd7f6e2ec3ddfe5477ca5a1f7f3f11",
+    "pipeline_v2/experiments/cm4_r36_replay/accounting.py": "e542d092f732d224eb55b593ce0dfc87a4a6e13b923398a7e2fe87ac4f97a458",
+    "pipeline_v2/experiments/cm4_r36_replay/checks.py": "4189f178963cc6be85528648674d4be3d3cd1c5a387113a239ae08029929fcfa",
+    "pipeline_v2/experiments/cm4_r36_replay/engine_probe.py": "1657b98660ed20a96bc50ab7dbb8063bb94b899190d361360f394c38ac815972",
+    "pipeline_v2/experiments/cm4_r36_replay/isolation_probe.py": "1953ecffbf73e97e2fd01e9242b199319efb12b04d01e0f563088a069e165bdf",
+    "pipeline_v2/experiments/cm4_r36_replay/native_engine_worker.py": "cd1153ab86e65aa38063231c1300a720dd257c120939f42dde383a05a5e8151c",
+    "pipeline_v2/experiments/cm4_r36_replay/native_worker.py": "984d040563b5fd3d6f637535bd946f1dd8ce1ffb2f8ca1a01602924c92786f44",
+    "pipeline_v2/experiments/cm4_r36_replay/observations.py": "1791c1e1f8d1b96819c5ec83f7e32433c96282812501b3ec6d4940f2b0a980b6",
+    "pipeline_v2/experiments/cm4_r36_replay/preflight.py": "a1f549f88b0ae28edf7164c203d6ee7344c64d09c0f3c93e0232ef1e289d6745",
+    "pipeline_v2/experiments/cm4_r36_replay/recover_isolation.py": "37a16b7bcb81ff2a4f0f150acaace99ab3979d784a5835c593bdd7348e39b365",
+    "pipeline_v2/experiments/cm4_r36_replay/recovery_worker.py": "4d937ae853a7b07b02bf82eac28d132602e7d24abb340ea2063dc942084765f1",
+    "pipeline_v2/experiments/cm4_r36_replay/test_preflight.py": "6a7d6fc8338ad4ef99d5de9bc8bcfe60bb5c51fc3f7695f39850dd49df6f6c2b",
+    "pipeline_v2/experiments/cm4_r36_replay/test_recovery.py": "ea1fc23d37b3a1aeedff1af5a6b99303435b287f4484c77e05023feabddfd698"
+  }
+}

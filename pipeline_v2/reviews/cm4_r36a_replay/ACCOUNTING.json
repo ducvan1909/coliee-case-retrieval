@@ -1,0 +1,99 @@
+{
+  "prefixes": [
+    {
+      "query_case_id": "016438.txt",
+      "sq_order": 5,
+      "last_seq": 723,
+      "prefix_sha256": "9c2bfca1a66c655be33b528136effe17738dcec0df484dc9fcf0b8af912c1ab6",
+      "prefix_bytes": 149471072,
+      "usage": {
+        "requests": 182,
+        "results": 182,
+        "retries": 3,
+        "input_tokens": 785741,
+        "output_tokens": 20975,
+        "cached_tokens": 31872,
+        "cost_usd": 0.07197104104,
+        "http_ms": 2189930.042599909
+      },
+      "unknown_receipts_by_metric": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_tokens": 0,
+        "cost_usd": 0,
+        "http_ms": 0
+      }
+    },
+    {
+      "query_case_id": "053591.txt",
+      "sq_order": 3,
+      "last_seq": 385,
+      "prefix_sha256": "32d2cd7cad0cc0b2d228d70d3b3cc3fb8cccfdcceecdb827b8adea796b8fcdf5",
+      "prefix_bytes": 79993515,
+      "usage": {
+        "requests": 96,
+        "results": 96,
+        "retries": 0,
+        "input_tokens": 459592,
+        "output_tokens": 13058,
+        "cached_tokens": 17152,
+        "cost_usd": 0.043148820639999995,
+        "http_ms": 725216.1587000012
+      },
+      "unknown_receipts_by_metric": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_tokens": 0,
+        "cost_usd": 0,
+        "http_ms": 0
+      }
+    },
+    {
+      "query_case_id": "053591.txt",
+      "sq_order": 8,
+      "last_seq": 957,
+      "prefix_sha256": "e7cd20a8193e5cb42309fbadbe8d589cdbd966c03371bffbd8a3bcbd014e523a",
+      "prefix_bytes": 312779201,
+      "usage": {
+        "requests": 239,
+        "results": 239,
+        "retries": 0,
+        "input_tokens": 1001718,
+        "output_tokens": 24154,
+        "cached_tokens": 53760,
+        "cost_usd": 0.08794734320000001,
+        "http_ms": 1588757.2986000236
+      },
+      "unknown_receipts_by_metric": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_tokens": 0,
+        "cost_usd": 0,
+        "http_ms": 0
+      }
+    }
+  ],
+  "nested_proofs": {
+    "053591.txt": {
+      "status": "PASS",
+      "method": "Same ordered original byte stream, SHA-256 and length checkpoint at each approved boundary",
+      "smaller_sha256": "32d2cd7cad0cc0b2d228d70d3b3cc3fb8cccfdcceecdb827b8adea796b8fcdf5",
+      "larger_sha256": "e7cd20a8193e5cb42309fbadbe8d589cdbd966c03371bffbd8a3bcbd014e523a",
+      "smaller_bytes": 79993515,
+      "larger_bytes": 312779201
+    }
+  },
+  "deduplicated_historical_usage": {
+    "requests": 421,
+    "results": 421,
+    "retries": 3,
+    "input_tokens": 1787459,
+    "output_tokens": 45129,
+    "cached_tokens": 85632,
+    "cost_usd": 0.15991838424000002,
+    "http_ms": 3778687.3411999326
+  },
+  "deduplication": "Keep longest verified nested prefix per original case ledger, count shared BASELINE/CONTEXT once; no new SQ3 events added to historical SQ8.",
+  "new_provider_requests": 0,
+  "unknown": 0
+}
