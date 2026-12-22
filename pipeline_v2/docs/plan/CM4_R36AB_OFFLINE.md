@@ -1,5 +1,15 @@
 # R3.6a và R3.6b · So sánh retrieval trên lịch sử cố định
 
+## Nghiệm thu R3.6a ngày 22/12/2026 · Mở R3.6b offline
+
+Tiếp tục trên codex/r32b-runtime-compat từ `d46ad3d227a23abd6561cd5b3b7eefcac8c0ed31`. Đã đủ điều kiện chuyển mốc theo quyết định bên dưới. Không cần lặp R3.6a. Giữ nguyên các báo cáo gốc. Trạng thái CODEX_CHECKS_PASS_AWAITING_AG trong ACCEPTANCE.json là trạng thái của công cụ trước đối chiếu độc lập.
+
+- Nguồn Codex tại pipeline_v2/reviews/cm4_r36a_replay/ trên commit trên. Gói AG tại pipeline_v2/reviews/cm4_r36a_ag_verification_20261222/ trong checkout E:/Git/coliee-case-retrieval. Main kiểm 10/10 checksum, HEAD của worktree AG, PHASE2_VERIFICATION.json và cả hai ACCEPTANCE.json. Kiểm lại transition_gate riêng cho từng scope trên cả hai bộ kết quả, đủ chín lớp PASS mỗi scope. Scope và usage khớp. Sáu phiên, 60 hit refs, 58 lượt candidate case, 0 request provider mới.
+- Accounting lịch sử khử trùng SQ3 nằm trong SQ8 cho kết quả 421 request gồm 3 retry, 1.787.459 input và 45.129 output token. Không dùng tổng này làm ngân sách mới. Recovery ở đây kiểm prefix sạch và trạng thái kế thừa. Quyền được kiểm tại bước results. R3.6b vẫn phải kiểm quá trình đọc, fitting, delivery, cite, commit và crash/restart qua HTTP giả.
+- FAIL của compat.boundary cũ phản ánh giới hạn chỉ nhận search query đầu. Giữ nguyên phép kiểm cũ. AG đã kiểm isolation tươi theo thứ tự đảo và mutation thành công trước khi Windows báo lỗi dọn thư mục tạm. Trong runner và test mới, đóng tường minh mọi kết nối SQLite trước cleanup, kiểm dọn được root mới trên Windows và giữ bằng chứng khi lỗi. Không sửa artifact R3.6a.
+
+Áp dụng phần phạm vi chung và Prompt Codex Runtime R3.6b dưới đây. Không ghi vào thư mục R3.6a. Dừng trước R3.6c và mọi thao tác trên campaign thật.
+
 ## Quyết định ngày 22/12/2026
 
 1. Codex Runtime triển khai R3.6a offline.
