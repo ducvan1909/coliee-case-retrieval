@@ -1,8 +1,8 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
-**22/12/2026 · Đã duyệt [Q4.3c và R3.5.1](CM4_Q43C_R351_OFFLINE.md)** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kết quả vòng trước](CM4_Q43B_Q44B_R35_OFFLINE.md)
+**22/12/2026 · Đã duyệt [R3.6a và R3.6b có điều kiện](CM4_R36AB_OFFLINE.md)** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kết quả vòng trước](CM4_Q43C_R351_OFFLINE.md)
 
-Codex Review kiểm khả năng giữ evidence bằng fixture cách ly. AG đối soát prefix chỉ đọc. Dừng phát triển Q4.4b. Hoãn R3.6, tích hợp runtime và inference.
+Codex Runtime dựng công cụ kiểm offline. AG đối chiếu nguồn và kiểm độc lập đúng commit. Khi cả hai đạt, Codex triển khai runner mới trong phạm vi thử nghiệm. Giữ Review gốc. Dừng trước vận hành thật.
 
 ## 1. Mục tiêu và ranh giới công việc
 

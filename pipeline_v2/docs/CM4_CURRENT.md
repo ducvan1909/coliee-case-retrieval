@@ -1,6 +1,6 @@
 # CM4 — điểm vào hiện hành
 
-**22/12/2026 · 11:24 giờ Việt Nam · [Kết quả Q4.3c, R3.5.1 và đối chiếu JSONL](plan/CM4_Q43C_R351_OFFLINE.md).** Năm ledger capture khớp inventory. Chín biên đề xuất và hai đối chứng khớp SQLite. Chưa kiểm native fork và quyền. R3.6a offline chờ duyệt. Giữ Review gốc, Case Profile và Advisory OFF. Không tích hợp, chạy lại, mở rộng pilot hoặc inference.
+**22/12/2026 · 13:30 giờ Việt Nam · Đã duyệt [R3.6a và R3.6b có điều kiện](plan/CM4_R36AB_OFFLINE.md).** Codex Runtime và AG kiểm offline độc lập. Chỉ chuyển sang R3.6b khi hai báo cáo cùng đạt trên một commit R3.6a. Tạm dừng Q4.3c và Q4.4b. Giữ Review gốc, Case Profile và Advisory OFF. Chưa duyệt R3.6c, prepare, chạy lại, mở rộng pilot hay inference.
 
 **21/12/2026 · 20:05 giờ Việt Nam · Pilot đã dừng. Chỉ thực hiện [ba audit offline song song](plan/CM4_POST_PILOT_AUDITS.md).** Kết quả đã khóa tại `0d1d5b4`, tổng hợp tại `c9bbb0f` trên `codex/r32b3b-pilot-evaluation`. 270 attempt SUCCESS, 7/10 phiên hoàn tất. Hoãn 46 nhóm còn lại và mọi chạy lại hoặc resume ba phiên dở. Giữ Case Profile và Advisory OFF. Các chỉ dẫn vận hành bên dưới là lịch sử.
 

@@ -18,7 +18,7 @@ Nguồn ngoài thư mục pilot mà AG đã kiểm là `cache/ag_r32a1_20261219/
 
 Đã xác định được nguồn byte để thử replay. Chưa có manifest vận hành mới. Native fork, quyền, điều kiện runner và readiness vẫn chưa đạt nghiệm thu.
 
-## Hướng tiếp theo chờ duyệt
+## Đã duyệt ngày 22/12 · [Điều kiện chuyển R3.6a sang R3.6b](CM4_R36AB_OFFLINE.md)
 
 1. R3.6a chỉ kiểm offline trên nhánh codex/r32b-runtime-compat, tham chiếu runner a4544ef. Kiểm binding bằng compat.boundary và thử state.fork_states cách ly, đối chiếu observation gốc, state, grant, ngân sách và recovery trên fixture/mock. Thiết kế scope theo query case và search query, tách hai phiên theo variant, chống dùng lẫn state hoặc receipt. Giữ nguyên giới hạn của runner cũ. Trả CLI kiểm riêng, không prepare campaign. Không mở R3.6b khi thiếu bằng chứng.
 2. AG kiểm độc lập nguồn JSONL, manifest, lineage và prefix, sau đó đối chiếu CLI cùng commit. Ưu tiên 016438 SQ5, 053591 SQ3 và SQ8. Mỗi search query dùng prefix lịch sử riêng. Không truyền kết quả SQ3 mới sang SQ8. Chỉ đo tác động cục bộ trên lịch sử cố định. Không suy ra F1 toàn hệ thống.
@@ -54,4 +54,4 @@ Chỉ tạo gói bổ sung pipeline_v2/reviews/cm4_r351_prefix_reconciliation_<d
 
 ## Điểm quyết định
 
-Sau đối soát, Main xem xét R3.6 riêng cho phép đo CONTEXT với Review gốc. Kết quả Q4.3c quyết định riêng việc xem xét Targeted Read. Không tự mở runner, pilot hoặc tích hợp dù kiểm offline đạt.
+Quyết định mới trong [kế hoạch R3.6](CM4_R36AB_OFFLINE.md) thay thế điểm dừng R3.6 trong các hướng dẫn lịch sử ở trên. Tiếp tục hoãn Targeted Read và pilot thật.
