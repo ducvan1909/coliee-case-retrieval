@@ -26,6 +26,12 @@
         "samples": 18,
         "median": 1475268608.0,
         "max": 2557861888
+      },
+      "worker_generations": 18,
+      "worker_rss_after_main_gc_bytes": {
+        "samples": 18,
+        "median": 331061248.0,
+        "max": 442470400
       }
     },
     "warm_contiguous": {
@@ -112,7 +118,24 @@
         "samples": 18,
         "median": 2151055360.0,
         "max": 3581915136
+      },
+      "worker_generations": 6,
+      "worker_rss_after_main_gc_bytes": {
+        "samples": 18,
+        "median": 1545039872.0,
+        "max": 2253283328
       }
     }
+  },
+  "metric_scope": {
+    "peak_working_set_bytes": "Process lifetime peak at sample time; correlated samples within generation, not independent per-request peaks.",
+    "retained_working_set_bytes": "Legacy raw field: end_main_pre_gc_working_set_bytes; sampled before _main returns, server profiler cleanup and GC.",
+    "worker_rss_after_main_gc_bytes": "idle_memory_after_main_gc.current_working_set_bytes, before reply persistence and before cold process exit.",
+    "command_cpu_seconds_and_wall_seconds": "Each invocation: _main + result load + GC + memory sample; excludes generation startup, reply persistence and controller.",
+    "causality": "Observed validation/sealing costs do not isolate their causal contribution to the entire 55.07% slowdown."
+  },
+  "independent_metric_scope_review": {
+    "reviewer": "/root/r36b1_final_review",
+    "result": "Scope clarified from code and raw outputs; no workload executed."
   }
 }
