@@ -1,6 +1,8 @@
 # Bàn giao Pipeline V2 cho Codex trên máy khác
 
-## Phân công hiện hành — 14/12/2026
+## Phân công hiện hành — 23/12/2026
+
+Theo [quy tắc điều phối](AGENTS.md#điều-phối), AG chạy audit và đối soát độc lập, kể cả offline. Codex phụ trách mọi thay đổi code, gồm script audit, công cụ đo và test. Khi thiếu công cụ, AG chuyển yêu cầu cho Codex. Codex kiểm local rồi bàn giao commit và lệnh để AG chạy.
 
 Theo yêu cầu mới của người dùng, Codex chỉ chuẩn bị code nền/phần chức năng cơ bản, kiểm local bằng fixture/mock và bàn giao commit, cách dùng CLI, giới hạn cùng lỗi còn lại. AG chọn tập query case trong phạm vi được giao, chuẩn bị campaign/continuation, khóa cấu hình/pins, prepare/preflight/verify/seal rồi deploy, chạy, giám sát và báo cáo. Codex không chuẩn bị hay khóa run thật kể cả offline; không cần đợi AG chọn query case để hoàn tất code.
 

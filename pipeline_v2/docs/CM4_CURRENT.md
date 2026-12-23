@@ -1,5 +1,7 @@
 # CM4 — điểm vào hiện hành
 
+**23/12/2026 · 21:58 giờ Việt Nam · [Phân công mặc định](../../AGENTS.md#điều-phối)**. AG chạy audit, profiling và đối soát độc lập. Codex viết, sửa và kiểm thử code, gồm cả công cụ audit. Với [R3.6b.2](plan/CM4_R36B2_OFFLINE.md), AG có thể đọc bằng chứng sẵn có trong khi Codex hoàn tất suite local. Chưa nghiệm thu hoặc mở chạy thật.
+
 **23/12/2026 · 10:25 giờ Việt Nam · Đã duyệt [R3.6b.2 offline](plan/CM4_R36B2_OFFLINE.md).** Codex Runtime đo và tối ưu worker, state và status từ b49f4c1. AG kiểm độc lập bản cuối đến terminal hoặc blocker có bằng chứng. Giữ Review gốc. Hoãn R3.6c, prepare campaign thật, seal vận hành và inference.
 
 **22/12/2026 · 16:13 giờ Việt Nam · Đã nghiệm thu [R3.6a và mở R3.6b offline](plan/CM4_R36AB_OFFLINE.md).** Codex và AG xác minh cùng commit `d46ad3d`. Triển khai runner thử nghiệm sáu phiên và dừng sau bàn giao. Giữ Review gốc, Case Profile và Advisory OFF. Tạm dừng Q4.3c và Q4.4b. Chưa duyệt R3.6c, prepare, mở rộng pilot hay inference.

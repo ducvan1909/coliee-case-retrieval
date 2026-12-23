@@ -1,6 +1,10 @@
 # CM4 — một lệnh bàn giao AG
 
-## Phân công hiện hành — 14/12/2026
+## Phân công hiện hành — 23/12/2026
+
+**AG chạy audit, Codex làm code.** Với audit offline, AG dùng công cụ sẵn có, ghi commit, đầu vào, lệnh, số đo, bằng chứng và giới hạn vào báo cáo riêng. Nếu cần script mới, sửa code hoặc thêm instrumentation, AG chuyển yêu cầu kèm cách tái hiện cho Codex và tiếp tục phần độc lập. Codex kiểm local và bàn giao CLI để AG chạy trên đúng commit. Xem [quy tắc điều phối](../../AGENTS.md#điều-phối).
+
+Audit offline không yêu cầu chuẩn bị campaign và không cấp quyền chạy thật. Phần vận hành dưới đây chỉ áp dụng khi được giao riêng.
 
 Codex bàn giao code nền/phần cơ bản đã kiểm local, commit, cách dùng CLI và hạn chế. **AG tự chuẩn bị gói vận hành và chạy**: đọc [CM4 hiện hành](CM4_CURRENT.md), chọn tập query case theo mục tiêu được giao, xác định campaign/continuation, kiểm commit/tài sản/trạng thái và request còn in-flight, chốt cấu hình, khóa pins, prepare/preflight/verify/seal bằng CLI hiện có. Codex không làm các bước này trên run thật, kể cả offline. Các chỉ dẫn cũ bên dưới yêu cầu Codex chuẩn bị/khóa run thật được thay bằng phân công này; snapshot và lệnh lịch sử không phải quyền chạy lại.
 

@@ -1,8 +1,10 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
+**Phân công từ 23/12/2026.** Khi soạn nhiệm vụ mới, giao AG chạy audit và benchmark độc lập. Giao Codex triển khai công cụ, sửa code, kiểm thử local và bàn giao CLI. Áp dụng [quy tắc điều phối](../../../AGENTS.md#điều-phối) khi tham khảo các mốc cũ.
+
 **23/12/2026 · Đã duyệt [R3.6b.2 offline](CM4_R36B2_OFFLINE.md)** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kết quả vòng trước](CM4_R36B1_OFFLINE.md)
 
-Codex Runtime đo riêng chi phí khởi tạo, xử lý và giám sát. Thử giữ worker theo phiên, cập nhật state theo event mới và đọc status nhanh. AG kiểm bản cuối sau bàn giao, chỉ dùng fixture HTTP giả. Dừng trước vận hành thật.
+AG đo riêng chi phí khởi tạo, xử lý và giám sát. Codex Runtime thử giữ worker theo phiên, cập nhật state theo event mới và đọc status nhanh. AG kiểm bản cuối sau bàn giao, chỉ dùng fixture HTTP giả. Dừng trước vận hành thật.
 
 ## 1. Mục tiêu và ranh giới công việc
 

@@ -2,7 +2,7 @@
 
 ## Bốn quyết định ngày 23/12/2026
 
-1. Codex Runtime bắt đầu profiling và ưu tiên thử persistent worker theo phiên.
+1. Codex Runtime triển khai công cụ đo và thử persistent worker theo phiên. AG chạy profiling và audit nguyên nhân chậm.
 2. Cho phép thử incremental state và lightweight status trong runner offline. Giữ nguyên điều kiện an toàn.
 3. AG tự tiếp tục kiểm độc lập đúng commit cuối sau bàn giao, theo dõi sáu phiên đến terminal hoặc blocker có bằng chứng.
 4. Hoãn R3.6c và inference. Không tự chuyển sang vận hành thật dù đạt mục tiêu tốc độ.
@@ -19,7 +19,7 @@ Chỉ dùng root fixture OS-temp ngắn, mới, cách ly, HTTP giả và chặn 
 
 Chỉ sửa pipeline_v2/experiments/cm4_r36_runner/ và thêm pipeline_v2/reviews/cm4_r36b_2_runner/. Giữ đường cold làm đối chứng và phục hồi. Main giao implementer và tester_advanced độc lập. Dùng .venv/Scripts/python.exe. Tester kiểm bản cuối.
 
-1. Đo trước khi tối ưu. Phân tách parent, process startup, kiểm pins và assets, đọc ledger, RunState, native_factory.build, Engine, tokenizer, fitting, hành động, commit, persist, status và cleanup. Nếu không tách được thành phần thì ghi UNKNOWN. Không cộng thời gian lồng nhau. Đo CPU, wall, peak RAM và RAM còn giữ giữa các lượt.
+1. Cung cấp và kiểm thử local công cụ đo cho AG. Phân tách parent, process startup, kiểm pins và assets, đọc ledger, RunState, native_factory.build, Engine, tokenizer, fitting, hành động, commit, persist, status và cleanup. Nếu không tách được thành phần thì ghi UNKNOWN. Không cộng thời gian lồng nhau. Đo CPU, wall, peak RAM và RAM còn giữ giữa các lượt.
 2. Thử giữ một worker hoạt động tại một thời điểm, ràng buộc với một root, session, worker revision, runtime, observation và prefix. Controller vẫn phát lệnh từng bước, mỗi execute tối đa một request giả. Không có vòng gửi ngầm. Chỉ nhận lệnh từ chủ fixture đã xác minh. Kiểm STOP, lease, binding, head, reservation và quyền trước từng lượt. Khi đổi phiên hoặc worker chết, đóng tài nguyên và khôi phục từ registry cùng ledger. Không dùng lại Engine giữa hai phiên. Không tự gửi lại khi mất phản hồi, timeout hoặc UNKNOWN.
 3. Chỉ cập nhật phần đuôi khi chứng minh được prefix cũ bất biến và event mới liên tục. So với dựng lại đầy đủ tại các checkpoint. Thử rút ngắn, sửa giữa ledger kể cả giữ metadata, đổi hash, lệch head, event trùng, thiếu hoặc sai phiên. Cache hết hiệu lực thì loại bỏ và kiểm lại từ nguồn bền vững. Nguồn không đáng tin hoặc còn in-flight thì chặn gửi. Cache không cấp quyền hoặc chứng minh delivery.
 4. Thêm status nhanh chỉ đọc có phiên bản, head, nguồn và độ mới. Giữ đường kiểm đầy đủ tương đương status cũ. Khi lệch, thiếu hoặc ghi dở, báo STALE/UNKNOWN và yêu cầu đối soát. Không dùng status nhanh làm căn cứ cấp quyền execute. Giữ tương thích schema cũ hoặc tách command riêng. Lỗi tiền điều kiện trả JSON có mã lỗi và exit code khác 0, không lộ bí mật.
@@ -31,6 +31,12 @@ Chỉ sửa pipeline_v2/experiments/cm4_r36_runner/ và thêm pipeline_v2/review
 - So cold và warm ở cùng bước, prefix và action, ghi số mẫu, trung vị, p95 khi đủ mẫu, thời gian lần đầu, sau restart và tổng cả giám sát. Không loại lỗi, retry hay lần cache miss. Mục tiêu trung vị warm execute giảm ít nhất 70% và status nhanh dưới 2 giây nếu khả thi. Báo cả kết quả không đạt và chi phí RAM. Không coi dừng sớm là tiết kiệm.
 - Điều kiện bắt buộc là không sai lệch ngữ nghĩa, không gửi trùng, không rò state, không mất usage hoặc quyền, recovery đúng. Tốc độ không bù được lỗi an toàn. Nếu chưa đạt, giữ đường cold, báo nguyên nhân và phạm vi đã kiểm.
 - Commit và push bản cuối. Bàn giao REPORT.md, AG_HANDOFF.md, CLI, schema, digest code/config, bảng parity, benchmark, ma trận lỗi và giới hạn. Dừng sau R3.6b.2.
+
+## Prompt AG · Audit hiệu năng song song
+
+Đối chiếu bản trung gian `144dbb7` với `b49f4c1`. Dùng code và artifact sẵn có để xác định vì sao warm chậm hơn cold. So cùng phiên, prefix, action, thứ tự và lịch chạy. Tách chi phí replay lịch sử, cách ly pilot và Review dùng chung. Ghi rõ phần đã đo, giả thuyết và phần UNKNOWN. Lưu báo cáo riêng tại `pipeline_v2/reviews/cm4_r36b_2_performance_ag_<date>/`.
+
+Để Codex hoàn tất suite local, kiểm tương đương và recovery đang chạy. AG không gắn profiler vào tiến trình đó hoặc chạy tải nặng cạnh tranh. Nếu cần thêm script hoặc instrumentation, gửi yêu cầu cho Codex theo [quy tắc điều phối](../../../AGENTS.md#điều-phối). Kết quả trung gian không thay kiểm độc lập bản cuối.
 
 ## Prompt AG · Sau bàn giao
 

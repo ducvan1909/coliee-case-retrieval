@@ -22,6 +22,11 @@ Hãy đánh giá vấn đề độc lập. Không mặc định quan điểm ho�
 
 ## Điều phối
 
+- Từ 23/12/2026, khi lập kế hoạch hoặc viết prompt, giao **AG (Antigravity) chạy audit** và **Codex làm code**. Áp dụng cả offline. Phân công này thay các chỉ dẫn cũ giao Codex chạy audit, trừ khi người dùng giao khác.
+- AG đọc code và artifact, chạy công cụ sẵn có để audit, profiling, benchmark độc lập, đối soát và báo cáo bằng chứng. Nếu thiếu công cụ, AG gửi Codex đầu vào, phép đo cần có và cách tái hiện. AG không tự viết hoặc sửa script, test, instrumentation hay runtime.
+- Codex viết và sửa code, kể cả công cụ audit, bổ sung test, kiểm local bằng fixture/mock và bàn giao commit, CLI cùng giới hạn cho AG chạy. Giữ review code và kiểm thử độc lập của tester trong quy trình triển khai. Main tổng hợp bằng chứng và nghiệm thu.
+- Nếu nhiệm vụ gồm cả hai phần, tách rõ đầu ra và thứ tự bàn giao. AG có thể phân tích dữ liệu sẵn có song song với Codex khi không ảnh hưởng phép đo. Quyền audit không cấp thêm quyền vận hành.
+
 - Tối đa hai subagent đang mở, không tính Main; đóng agent đã xong trước khi thay bằng vai trò khác.
 - Dùng subagent của chat này cho nhiệm vụ con. Không tự tạo chat riêng hoặc gửi sang chat khác nếu người dùng chưa yêu cầu.
 - Không dùng model thay thế âm thầm nếu model được chỉ định không khả dụng; báo Main để quyết định.
