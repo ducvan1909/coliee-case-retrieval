@@ -1,0 +1,118 @@
+{
+  "profile": "R36B2_CONTIGUOUS_INTERIM_COMPONENT_DIAGNOSTIC",
+  "created_utc": "2026-12-23T14:47:26.136298+00:00",
+  "warning": "Observational inclusive timings; do not sum nested components. No causal isolation or final parity claimed.",
+  "groups": {
+    "cold_contiguous": {
+      "requests": 18,
+      "cache_hits": 0,
+      "inclusive_components": {},
+      "command_cpu_seconds": {
+        "samples": 18,
+        "median": 113.734375,
+        "max": 187.578125
+      },
+      "command_wall_seconds": {
+        "samples": 18,
+        "median": 153.68554649998987,
+        "max": 245.9600860000064
+      },
+      "peak_working_set_bytes": {
+        "samples": 18,
+        "median": 2313961472.0,
+        "max": 3957800960
+      },
+      "retained_working_set_bytes": {
+        "samples": 18,
+        "median": 1475268608.0,
+        "max": 2557861888
+      }
+    },
+    "warm_contiguous": {
+      "requests": 18,
+      "cache_hits": 12,
+      "inclusive_components": {
+        "retained_backing_identity": {
+          "samples": 18,
+          "median_wall_seconds": 0.024147299998730887,
+          "sum_wall_seconds": 0.42446940003719646
+        },
+        "memory_seal.after": {
+          "samples": 18,
+          "median_wall_seconds": 54.947669699999096,
+          "sum_wall_seconds": 1292.3391449000483
+        },
+        "ledger_hash.after": {
+          "samples": 18,
+          "median_wall_seconds": 0.5213168499976746,
+          "sum_wall_seconds": 18.15258520001953
+        },
+        "cache_seal_persist.total": {
+          "samples": 18,
+          "median_wall_seconds": 77.24534914999822,
+          "sum_wall_seconds": 1844.307429699984
+        },
+        "memory_seal.before": {
+          "samples": 12,
+          "median_wall_seconds": 54.294724700004735,
+          "sum_wall_seconds": 836.2284475999768
+        },
+        "ledger_hash.before": {
+          "samples": 12,
+          "median_wall_seconds": 1.175570699997479,
+          "sum_wall_seconds": 17.484731999982614
+        },
+        "asset_full_revalidation": {
+          "samples": 12,
+          "median_wall_seconds": 76.52397584999562,
+          "sum_wall_seconds": 1060.0997624999873
+        },
+        "source_full_validation": {
+          "samples": 12,
+          "median_wall_seconds": 0.42151995000313036,
+          "sum_wall_seconds": 5.18025459999626
+        },
+        "query_tools_reconstruction": {
+          "samples": 12,
+          "median_wall_seconds": 0.0448366999917198,
+          "sum_wall_seconds": 0.7019870999938576
+        },
+        "query_source_validation": {
+          "samples": 12,
+          "median_wall_seconds": 0.010513900000660215,
+          "sum_wall_seconds": 0.17113840002275538
+        },
+        "warm_validation.total": {
+          "samples": 12,
+          "median_wall_seconds": 136.64505004999955,
+          "sum_wall_seconds": 1920.2991614000057
+        },
+        "full_replay_oracle": {
+          "samples": 6,
+          "median_wall_seconds": 60.45478595000168,
+          "sum_wall_seconds": 488.1423977000086
+        }
+      },
+      "command_cpu_seconds": {
+        "samples": 18,
+        "median": 187.6171875,
+        "max": 522.078125
+      },
+      "command_wall_seconds": {
+        "samples": 18,
+        "median": 251.54805784999917,
+        "max": 775.7876986000047
+      },
+      "peak_working_set_bytes": {
+        "samples": 18,
+        "median": 2712854528.0,
+        "max": 4549218304
+      },
+      "retained_working_set_bytes": {
+        "samples": 18,
+        "median": 2151055360.0,
+        "max": 3581915136
+      }
+    }
+  }
+}

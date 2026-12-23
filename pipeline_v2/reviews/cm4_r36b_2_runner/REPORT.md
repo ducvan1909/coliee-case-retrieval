@@ -1,6 +1,6 @@
 # R3.6b.2 — work in progress
 
-Status: privacy fixed, 124/124 independent unit/regression tests PASS; fresh final native suite pending launch. No final performance, semantic parity, native fault acceptance or operational readiness is claimed.
+Status: IN PROGRESS. Privacy fixed; 124/124 independent unit/regression tests PASS. Final suite v5 has completed both contiguous groups and is running cold alternating. Full native semantic parity, native fault acceptance and operational readiness remain unproven.
 
 FINAL_CODE_FREEZE.json pins the repaired configuration (40 entries). Only cli_errors.py and test_cli_errors.py differ from the prior BENCH_CODE_FREEZE.json. Worker SHA remains c0bbddbd261a956d90d1023021cee49581adaeb620cec76c894bf49c66593382; the approved catalog, historical runtimes, guards, model/budgets and action policy remain unchanged. Policy SHA is 9a9ab550b9af3703e51338b55ade9e7164d136eadaf043283710239bb1d5117f.
 
@@ -21,3 +21,9 @@ The first attempt to launch the repaired suite failed at prepare because the sel
 Host interruption recovery: final_suite_v2 was interrupted after nine COMMITTED mock attempts. Public fixture resume reconciled the lost reply/ACK with exactly nine HTTP calls before and after, unchanged registry/accounting and no pending command. End-to-end timing of the interrupted command remains UNKNOWN. That partial trial is retained in HOST_INTERRUPTED_TRIAL_ACCOUNTING.json and is not a complete benchmark. No committed request was resent.
 
 The current complete measurement replicate is final_suite_v5 under the unchanged FINAL_CODE_FREEZE.json. A standard-library supervisor is independent of the tool process lifetime; all actual suites, tests and native workers still use the project venv. No-op and process ownership checks are recorded in DETACHED_LIFETIME_PROBE.json and FINAL_SUITE_V5_PROCESS_LAUNCH.json. Prior launch/setup failures admitted zero requests and remain retained. TRIAL_INDEX.json is the central trial provenance map; previous partial usage/setup time must be included in the cost of verification.
+
+## Interim contiguous results (independently reviewed)
+
+Both groups completed 18 baseline execute, three full status, 27 fast-status samples and six restart execute, then retired workers. Cold median parent execute is 173.43 s; warm is 268.93 s (55.07% slower). The 70% reduction target is NOT_MET for this schedule. Totals for 18 execute plus three full status are 3,927.88 s cold and 6,907.47 s warm. Restart medians are 200.05 s and 283.79 s respectively. All 18 matched action/payload/usage samples and 27/27 fast/full status comparisons per group PASS. Full native semantic parity remains pending; these results do not establish it. See CONTIGUOUS_INTERIM_REVIEW.json.
+
+Each group ends with 24 COMMITTED mock requests, 12 CONCLUDED / 46 PENDING candidate-session rows, six ACTIVE sessions and zero UNKNOWN or outstanding reservations. This bounded workload is not a completion claim. Final mock usage is 90,424 input / 240 output tokens per group; price receipts remain UNKNOWN. Historical deduplicated accounting remains 421 requests including three retries, 1,787,459 input / 45,129 output tokens. Groups are independent test replicates; historical usage is not added again across them.
