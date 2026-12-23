@@ -98,7 +98,12 @@ def dispatch(root,desc,mode='execute',fault=None,backend='cold',command_id=None,
     if not free(root/'worker_operation.sqlite3') or (backend=='cold' and not free(root/'worker_owner.sqlite3')):
      time.sleep(.05);continue
     return _ack(box,pending,checked_reply(reply,pending))
-   if free(root/'worker_owner.sqlite3'):return error('WORKER_DIED_OUTCOME_UNKNOWN_NO_RESEND',command_id=cid)
+   if free(root/'worker_owner.sqlite3'):
+    # The worker can persist its reply and exit between the first exists()
+    # probe and this lease observation. Recheck only after owner exit; never send.
+    if not free(root/'worker_operation.sqlite3'):return error('REPLY_WORKER_STILL_BUSY_NO_RESEND',command_id=cid)
+    if reply.exists():return _ack(box,pending,checked_reply(reply,pending))
+    return error('WORKER_DIED_OUTCOME_UNKNOWN_NO_RESEND',command_id=cid)
    time.sleep(.05)
   return error('COMMAND_WAIT_TIMEOUT_NO_RESEND',command_id=cid)
 def reconcile_pending(root,verified_reconcile_results):

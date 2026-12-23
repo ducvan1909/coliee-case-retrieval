@@ -1,0 +1,56 @@
+{
+  "profile": "R36B3_PLAN_AND_AG_INPUT_RECEIPT",
+  "created_utc": "2026-12-23T16:11:48.246713+00:00",
+  "approved_plan_commit": "7464f84324622f53f08f4a68248ea32ab07a205c",
+  "ag_input_root": "E:\\Git\\coliee-case-retrieval\\pipeline_v2\\reviews\\cm4_r36b_2_performance_ag_20261223",
+  "ag_checksums": [
+    {
+      "path": "ARCHITECTURE_COMPARISON.md",
+      "expected_sha256": "b75a571de11d95813d20776ef56ff8c2a3223646917eb78b513300d4902f38c4",
+      "actual_sha256": "b75a571de11d95813d20776ef56ff8c2a3223646917eb78b513300d4902f38c4",
+      "pass": true
+    },
+    {
+      "path": "BOTTLENECKS.csv",
+      "expected_sha256": "3f9f279ea388274f87d6e00190e7c543b1fb118d4ebb7696e487b56598ee4362",
+      "actual_sha256": "3f9f279ea388274f87d6e00190e7c543b1fb118d4ebb7696e487b56598ee4362",
+      "pass": true
+    },
+    {
+      "path": "CALL_GRAPH.md",
+      "expected_sha256": "cf9bc91ecb734f32bb962cf836f9a5f6dbbb4b97a574eb5cc6d01640e04adadc",
+      "actual_sha256": "cf9bc91ecb734f32bb962cf836f9a5f6dbbb4b97a574eb5cc6d01640e04adadc",
+      "pass": true
+    },
+    {
+      "path": "PROFILE_RESULTS.json",
+      "expected_sha256": "ac140e0d4c301e167822cfee67e529c9bbfd4794f7e8627a4940e81ebf8b907c",
+      "actual_sha256": "ac140e0d4c301e167822cfee67e529c9bbfd4794f7e8627a4940e81ebf8b907c",
+      "pass": true
+    },
+    {
+      "path": "RECOMMENDATION.md",
+      "expected_sha256": "4744b9618512ff7f7d5f10b55b65dfe454a60cc0ca4a696c1e8f82d5f57179ba",
+      "actual_sha256": "4744b9618512ff7f7d5f10b55b65dfe454a60cc0ca4a696c1e8f82d5f57179ba",
+      "pass": true
+    },
+    {
+      "path": "REPORT.md",
+      "expected_sha256": "5e38a9dfc9a68f2e2a4a748295b2b5f5bbe49b07901c77144923152f61090dc4",
+      "actual_sha256": "5e38a9dfc9a68f2e2a4a748295b2b5f5bbe49b07901c77144923152f61090dc4",
+      "pass": true
+    },
+    {
+      "path": "reproduce_audit.py",
+      "expected_sha256": "62892f9f9cc128dd61ad037e0f5ded33f63375cab7d4df20ad24d9e114194ee9",
+      "actual_sha256": "62892f9f9cc128dd61ad037e0f5ded33f63375cab7d4df20ad24d9e114194ee9",
+      "pass": true
+    }
+  ],
+  "assessment": [
+    "Component observations inform prioritization; nested timings and medians must not be added to establish per-request causal savings.",
+    "Recommendations to replace full content proof with metadata or remove memory seal/oracle are not authorized by approved plan; no such change implemented.",
+    "B3 is gated on B2 correctness. Current suite stopped fail-closed at false UNKNOWN; original results retained."
+  ],
+  "operational_ready": false
+}

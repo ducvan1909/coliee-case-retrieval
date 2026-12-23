@@ -1,0 +1,36 @@
+{
+  "profile": "R36B2_DISPATCH_CORRECTION_INDEPENDENT_TEST_ATTESTATION",
+  "reviewer": "/root/r36b1_final_review",
+  "finished_utc": "2026-12-23T16:14:02.612887Z",
+  "code_sha256": {
+    "persistent.py": "c0e615df95a2252e9d57539222453fa522ea7092082fd1f9c8c996eaf4ea15df",
+    "test_persistent.py": "955df273055a6acd366a635ce2019fc9021073ba34ea1923e88ad1dbae32c1aa"
+  },
+  "source_before_after": "UNCHANGED",
+  "deterministic_regressions": 4,
+  "independent_mock_cases": 8,
+  "independent_mock_scope": [
+    "Reply arrives between initial existence and owner-free probe",
+    "No reply keeps UNKNOWN and pending",
+    "Busy operation gate blocks ACK",
+    "Reject wrong command/generation/session/backend/worker hash; preserve bytes and pending; zero Popen/send"
+  ],
+  "regression_tests": 63,
+  "regression_wall_seconds": 19.882,
+  "regression_exit_code": 0,
+  "command": "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -B -m unittest pipeline_v2.experiments.cm4_r36_runner.test_persistent pipeline_v2.experiments.cm4_r36_runner.test_lifecycle pipeline_v2.experiments.cm4_r36_runner.test_recovery pipeline_v2.experiments.cm4_r36_runner.test_status_cache pipeline_v2.experiments.cm4_r36_runner.test_cli_errors -q",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "ec89b6c0042fd6edbc24dc75da993cf24a5b81374c75d8232e51480fd213cbf0",
+  "raw_output_retention": "Agent read-only role returned digests and result; standalone raw output file not retained.",
+  "implementer_tests": {
+    "persistent": 12,
+    "persistent_and_cli": 21,
+    "combined_seconds": 8.332,
+    "old_branch_in_memory": "NEW_REGRESSION_FAILS_1_NO_ERRORS"
+  },
+  "limitations": [
+    "Local mock correctness only; final native alternating/parity/recovery still pending.",
+    "Original root, pins and output bytes untouched; no resume or send.",
+    "No B3 transition."
+  ]
+}

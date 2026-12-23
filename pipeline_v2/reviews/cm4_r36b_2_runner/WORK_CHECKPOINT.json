@@ -1,7 +1,7 @@
 {
   "task": "R3.6b.2 Runner Performance Optimization",
-  "phase": "FINAL_SUITE_V5_CONTIGUOUS_BOTH_PASS_ALTERNATING_RUNNING",
-  "updated_at_utc": "2026-12-23T14:45:22.792414+00:00",
+  "phase": "B2_DISPATCH_CORRECTION_TESTED_VALIDATION_PLANNED",
+  "updated_at_utc": "2026-12-23T16:16:47.476715+00:00",
   "task_worktree": "C:/Users/ducva/.codex/worktrees/r32b-runtime-compat/coliee-case-retrieval",
   "base_commit": "b49f4c1f1fb50a397bdc5b01eb0ecf74bf73e245",
   "approved_main": "a4239964391b3343808a0be06c5d620d05e46253",
@@ -37,10 +37,10 @@
     "Source smoke SQ3 read-only4step10row audit PASS; final collector hardened with3leases/provenance"
   ],
   "remaining": [
-    "Final4benchmark conditions and matched cold/warm/restart parity",
-    "Final recovery/negative matrix on frozen worker",
-    "Independent final review against final evidence",
-    "REPORT/AG_HANDOFF/checksums/scope review/commit/push"
+    "Finish and independently verify minimal B2 dispatch race correction.",
+    "Preserve V5 partial alternating timing and four committed mock requests; no resend.",
+    "Final alternating/native semantic parity/recovery remain incomplete; no B3 gate bypass.",
+    "Handoff correction commit, checksum, tests and explicit pending acceptance to AG."
   ],
   "safety": [
     "No oldSTOP/UNKNOWN root reuse",
@@ -67,7 +67,7 @@
   "production_paused": true,
   "implementation_checkpoint_commit": "ce20a3d620bff2583ce3aae2abeaa6a22b27b000",
   "implementation_checkpoint_push": "SUCCESS_ORIGIN_CODEX_BRANCH",
-  "native_acceptance": "PENDING_ALL4GROUPS_PARITY_RECOVERY_REVIEW",
+  "native_acceptance": "BLOCKED_PENDING_ALTERNATING_SEMANTIC_PARITY_RECOVERY",
   "benchmark_queue_tool_session": 18331,
   "post_benchmark_queue": "SUPERSEDED_BY run_final_suite.py UNDER_IMPLEMENTATION",
   "review_helpers_paused": true,
@@ -91,22 +91,22 @@
   "source_worker_sha256": "c0bbddbd261a956d90d1023021cee49581adaeb620cec76c894bf49c66593382",
   "implementer_credit_failure": "Reported; Main completed only small review-helper storage adaptation; no silent model substitution",
   "all_old_controllers_and_worker": "EXIT_PROVEN",
-  "final_suite_status": "RUNNING_benchmark_cold_alternating",
+  "final_suite_status": "BLOCKED_EVIDENCE_RETAINED",
   "latest_privacy_code_commit": "f465e8fd40657615db076a7faddc2f0e5bec70f7",
   "final_suite_output": "final_suite_v5",
   "failed_final_suite": "final_suite: prepare source-overlap rejection,0attempts0HTTP; retained/no reuse",
   "active_tool_session": null,
-  "active_suite_pid": 20484,
+  "active_suite_pid": null,
   "active_benchmark_root": "E:/r36t-52b13f10/r36b1-61c8e425",
-  "active_bootstrap_pid": 27612,
+  "active_bootstrap_pid": null,
   "active_suite_output": "final_suite_v5",
   "latest_host_interruption": "HOST_INTERRUPTION_V2_RECONCILIATION.json PASS9COMMITTED9HTTPnoSend",
   "trial_provenance": "TRIAL_INDEX.json",
   "supervisor_lifetime": "BasePython stdlib supervisor outside tool job verified; suite/worker/tests projectvenv unchanged",
   "production_source40": "UNCHANGED_FROM124TESTS",
   "supervisor_independent_after_launcher_exit": true,
-  "active_benchmark_completed_executes": "READ_LIVE_BENCHMARK_MATRIX",
-  "active_benchmark_command": "READ_LIVE_BENCHMARK_MATRIX",
+  "active_benchmark_completed_executes": 3,
+  "active_benchmark_command": "execute007_FALSE_UNKNOWN_DURABLE_COMMIT",
   "code40_unchanged": true,
   "warm_contiguous_baseline_executes": "18PASS",
   "final_code40_unchanged": true,
@@ -133,5 +133,16 @@
       "restart_requests": 6,
       "cleanup": "WORKERS_RETIRED_ROOT_RETAINED"
     }
-  }
+  },
+  "approved_followup_main": "7464f84324622f53f08f4a68248ea32ab07a205c",
+  "b3_transition": "NOT_OPENED",
+  "b3_rounds_implemented": 0,
+  "forensic_evidence": "FALSE_UNKNOWN_FORENSIC_CHECKPOINT.json",
+  "original_suite_restarted": false,
+  "original_root_modified": false,
+  "correction_freeze": "B2_DISPATCH_CORRECTION_CODE_FREEZE.json",
+  "correction_tests": "B2_DISPATCH_CORRECTION_TEST_REVIEW.json",
+  "correction_validation_launch": "B2_DISPATCH_CORRECTION_VALIDATION_LAUNCH.json",
+  "correction_validation_output": "b2_dispatch_correction_validation",
+  "independent_correction_tests": "63_REGRESSION_PLUS8_INDEPENDENT_MOCK_PASS"
 }

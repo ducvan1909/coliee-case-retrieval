@@ -1,0 +1,94 @@
+{
+  "profile": "R36B2_FALSE_UNKNOWN_FORENSIC_CHECKPOINT",
+  "created_utc": "2026-12-23T16:12:32.294367+00:00",
+  "root": "E:\\r36t-52b13f10\\r36b1-61c8e425",
+  "suite": "final_suite_v5",
+  "scope": "053591 SQ3 CONTEXT",
+  "command_id": "baseline-b55400c901e2-1",
+  "attempt_id": "f37e60c4df177b916c6d811b22fb9e6f7fa0a12591705063f97f575019ffaf71",
+  "native_request_id": "a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549",
+  "public_result": "UNKNOWN_WORKER_DIED_OUTCOME_UNKNOWN_NO_RESEND",
+  "durable_reply_status": "PASS",
+  "reply_binding": "PASS_COMMAND_SESSION_GENERATION_BACKEND_WORKER",
+  "ack_exists": false,
+  "pending_exists": true,
+  "independent_reviewer": "/root/r36b1_final_review",
+  "independent_native_sql_and_receipt_attestation": {
+    "registry_committed": 4,
+    "http_mock_calls": 4,
+    "unknown_registry_attempts": 0,
+    "outstanding_reservations": 0,
+    "new_mock_input_tokens": 6668,
+    "new_mock_output_tokens": 40,
+    "price_receipts_unknown": 4,
+    "failed_command_input_tokens": 1640,
+    "failed_command_output_tokens": 10,
+    "failed_command_reserved_input_output": [
+      1640,
+      1024
+    ],
+    "native_events": {
+      "388": "admission",
+      "389": "receipt_success",
+      "390": "action_started",
+      "391": "action_result_success"
+    },
+    "action": "open_candidate_passages",
+    "historical_deduplicated_requests": 421,
+    "historical_retries": 3,
+    "finding": "No observed duplicate request or lost accounting; false UNKNOWN/liveness defect."
+  },
+  "root_cause": "TOCTOU: reply may be atomically published after initial exists check, before owner lease becomes free; dispatch returns UNKNOWN without rereading reply.",
+  "retention": [
+    "Original UNKNOWN output and timing retained unchanged.",
+    "No request was resent. No resume/execute/STOP/manual acknowledgement was performed in this investigation.",
+    "Original root, seal and freeze remain unchanged; do not run changed code against old pins."
+  ],
+  "files": [
+    {
+      "relative_path": "worker_mailbox/PENDING.json",
+      "bytes": 2708,
+      "sha256": "1a82fa920a94a3c3038ed5cea481f91e48e1be38bab0ce29812081b91fc007a6",
+      "mtime_ns": 1798037380490339100
+    },
+    {
+      "relative_path": "worker_mailbox/commands/baseline-b55400c901e2-1.json",
+      "bytes": 2708,
+      "sha256": "1a82fa920a94a3c3038ed5cea481f91e48e1be38bab0ce29812081b91fc007a6",
+      "mtime_ns": 1798037380491343800
+    },
+    {
+      "relative_path": "worker_mailbox/replies/baseline-b55400c901e2-1.json",
+      "bytes": 11088,
+      "sha256": "85c5f30076a3a06913dc9d7be050419927a63827979e7858f810ff7e6847d2b2",
+      "mtime_ns": 1798037490993867900
+    },
+    {
+      "relative_path": "worker_mailbox/native-baseline-b55400c901e2-1.json",
+      "bytes": 10133,
+      "sha256": "ff15b9df36335ac9e77c8d7de6759d1aa3eafda82ba09832f5c6ea3c067bba06",
+      "mtime_ns": 1798037490466441000
+    },
+    {
+      "relative_path": "worker_mailbox/server-675f0f95246d4743855ce3b4fa495fab.log",
+      "bytes": 124,
+      "sha256": "594accbb0c3070617062b50022f8cc213adf53a999e34032d6da137519a6432a",
+      "mtime_ns": 1798037490466441000
+    },
+    {
+      "relative_path": "sessions/b55400c901e2a8bef8f4efad362acce54639e286c29ccb08ccd517dd85523d0e/native/events.sqlite3",
+      "bytes": 82366464,
+      "sha256": "b8f9b028ea59d6d05f359df393cc2e79a6112b7ab68cad6eadf6e5919ee26d85",
+      "mtime_ns": 1798037486570899300
+    },
+    {
+      "relative_path": "sessions/b55400c901e2a8bef8f4efad362acce54639e286c29ccb08ccd517dd85523d0e/attempts/f37e60c4df177b916c6d811b22fb9e6f7fa0a12591705063f97f575019ffaf71/receipt.json",
+      "bytes": 1672,
+      "sha256": "f27ec71a4816b16b34ad515dcc269e09fea73e34284da29ada4c489eb0d90a15",
+      "mtime_ns": 1798037484240225000
+    }
+  ],
+  "b2_full_correctness": "BLOCKED_PENDING_FINAL_ALTERNATING_SEMANTIC_PARITY_RECOVERY",
+  "b3_transition": "NOT_OPENED",
+  "operational_ready": false
+}

@@ -98,4 +98,42 @@ class CacheTests(unittest.TestCase):
    for key in reply:
     bad=dict(reply);bad[key]='wrong';p.write(path,bad)
     with self.assertRaises(ValueError):p.checked_reply(path,cmd)
+class TerminalReplyRaceTests(unittest.TestCase):
+ def scenario(self,mode):
+  from unittest.mock import patch
+  from . import lifecycle as life
+  from .core import approved_sessions,session_key
+  with tempfile.TemporaryDirectory(prefix='b2-race-') as td:
+   root=Path(td);desc=approved_sessions()[0];sid=session_key(desc);cid='terminal-reply';box=root/'worker_mailbox';reply=box/'replies'/str(cid+'.json');worker_sha=p.sha(Path(p.__file__).with_name('native_worker.py'))
+   owner=dict(session_id=sid,backend='cold',worker_sha256=worker_sha,generation='unit-generation',capability='unit-only',status='IDLE');p.write(box/'OWNER.json',owner)
+   registry=types.SimpleNamespace(status=lambda:dict(sessions=[dict(id=sid,head='prior-head')],attempts=[]));manifest=dict(sessions=[desc]);owner_observations=[];written={};evidence=root/'raw-evidence.bin';evidence.write_bytes(b'\x00raw-native-receipt-\xff\r\n')
+   original=evidence.read_bytes()
+   def free(path):
+    if Path(path).name=='worker_owner.sqlite3':
+     owner_observations.append('owner')
+     if len(owner_observations)==1:return False
+     if mode!='missing':
+      value=dict(status='PASS',command_id=cid,worker_generation='wrong' if mode=='wrong_binding' else owner['generation'],session_id=sid,backend='cold',executed_worker_sha256=worker_sha,http_mock_calls=1)
+      p.write(reply,value);written['bytes']=reply.read_bytes()
+     return True
+    if Path(path).name=='worker_operation.sqlite3':return mode!='operation_busy'
+    raise AssertionError('Unexpected gate')
+   with patch.object(life,'package',return_value=(root,manifest,registry)),patch.object(life,'owner',return_value='unit-owner'),patch.object(p,'free',side_effect=free),patch.object(p.subprocess,'Popen',side_effect=AssertionError('No worker spawn/resend allowed')):
+    if mode=='wrong_binding':
+     with self.assertRaisesRegex(ValueError,'worker_generation'):p.dispatch(root,desc,backend='cold',command_id=cid)
+     value=None
+    else:value=p.dispatch(root,desc,backend='cold',command_id=cid)
+   self.assertEqual(len(owner_observations),2);self.assertEqual(evidence.read_bytes(),original)
+   if mode=='arrived':
+    self.assertEqual(value['status'],'PASS');self.assertEqual(value['new_http_mock_calls'],1);self.assertFalse((box/'PENDING.json').exists());self.assertTrue((box/'acks'/str(cid+'.json')).exists())
+   else:
+    self.assertEqual(p.read(box/'PENDING.json')['command_id'],cid);self.assertFalse((box/'acks'/str(cid+'.json')).exists())
+    if mode=='missing':self.assertEqual(value['error_code'],'WORKER_DIED_OUTCOME_UNKNOWN_NO_RESEND')
+    if mode=='operation_busy':self.assertEqual(value['error_code'],'REPLY_WORKER_STILL_BUSY_NO_RESEND')
+   if 'bytes'in written:self.assertEqual(reply.read_bytes(),written['bytes'])
+ def test_reply_persisted_between_exists_and_owner_exit_is_acknowledged(self):self.scenario('arrived')
+ def test_owner_exit_without_reply_keeps_unknown_and_pending(self):self.scenario('missing')
+ def test_terminal_reply_with_wrong_binding_is_rejected(self):self.scenario('wrong_binding')
+ def test_terminal_reply_operation_busy_fails_closed(self):self.scenario('operation_busy')
+
 if __name__=='__main__':unittest.main()
