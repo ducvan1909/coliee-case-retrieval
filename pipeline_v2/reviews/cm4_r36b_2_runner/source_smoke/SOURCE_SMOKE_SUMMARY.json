@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "profile": "INTERMEDIATE_SOURCE_WARM_SMOKE_NOT_BENCHMARK",
+  "root": "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-b2sm-b7a9a0",
+  "committed_attempts": 4,
+  "cache_sequence": [
+    false,
+    true,
+    true,
+    false
+  ],
+  "after3_parity": {
+    "candidate_rows": true,
+    "final_head": true,
+    "final_usage": true,
+    "query_concluded": true,
+    "native_pending": true
+  },
+  "after4_parity": {
+    "candidate_rows": true,
+    "final_head": true,
+    "final_usage": true,
+    "query_concluded": true,
+    "native_pending": true
+  },
+  "steps": [
+    {
+      "status": "PASS",
+      "command_id": "smoke-sq3-1",
+      "worker_generation": "5402c4ebb923408f87e721a7dc0378a0",
+      "worker_pid": 30608,
+      "cache_reused": false,
+      "startup_seconds": 109.73175599999377,
+      "cpu_seconds": 135.546875,
+      "wall_seconds": 180.19709370000055,
+      "total_worker_wall_seconds": 196.33549450000282,
+      "total_worker_cpu_seconds": 150.15625,
+      "peak_working_set_bytes": 3548459008,
+      "retained_working_set_bytes": 1412169728,
+      "http_mock_calls": 1,
+      "new_http_mock_calls": 1,
+      "executed_worker_sha256": "17b449e331f162716e4309fb1736bcc50092830781c77d3c8aa3b64fe3428ba7",
+      "public_cli_wall_seconds": 209.08097480000288
+    },
+    {
+      "status": "PASS",
+      "command_id": "smoke-sq3-2",
+      "worker_generation": "5402c4ebb923408f87e721a7dc0378a0",
+      "worker_pid": 30608,
+      "cache_reused": true,
+      "startup_seconds": 150.85939430000144,
+      "cpu_seconds": 170.21875,
+      "wall_seconds": 219.79530329999398,
+      "total_worker_wall_seconds": 440.4918083999946,
+      "total_worker_cpu_seconds": 330.296875,
+      "peak_working_set_bytes": 3548459008,
+      "retained_working_set_bytes": 1400422400,
+      "http_mock_calls": 1,
+      "new_http_mock_calls": 1,
+      "executed_worker_sha256": "17b449e331f162716e4309fb1736bcc50092830781c77d3c8aa3b64fe3428ba7",
+      "public_cli_wall_seconds": 243.99000330000126
+    },
+    {
+      "status": "PASS",
+      "command_id": "smoke-sq3-3",
+      "worker_generation": "5402c4ebb923408f87e721a7dc0378a0",
+      "worker_pid": 30608,
+      "cache_reused": true,
+      "startup_seconds": 160.54331329998968,
+      "cpu_seconds": 283.171875,
+      "wall_seconds": 339.80553530000907,
+      "total_worker_wall_seconds": 806.7087133000023,
+      "total_worker_cpu_seconds": 624.578125,
+      "peak_working_set_bytes": 3591102464,
+      "retained_working_set_bytes": 1409949696,
+      "http_mock_calls": 1,
+      "new_http_mock_calls": 1,
+      "executed_worker_sha256": "17b449e331f162716e4309fb1736bcc50092830781c77d3c8aa3b64fe3428ba7",
+      "public_cli_wall_seconds": 366.21376850000524
+    },
+    {
+      "status": "PASS",
+      "command_id": "smoke-sq3-4",
+      "worker_generation": "eb935ce53f3b400687c73e5f407ae3b6",
+      "worker_pid": 8752,
+      "cache_reused": false,
+      "startup_seconds": 112.54652669999632,
+      "cpu_seconds": 143.125,
+      "wall_seconds": 188.1982030000072,
+      "total_worker_wall_seconds": 204.30558590000146,
+      "total_worker_cpu_seconds": 157.78125,
+      "peak_working_set_bytes": 3647041536,
+      "retained_working_set_bytes": 1431719936,
+      "http_mock_calls": 1,
+      "new_http_mock_calls": 1,
+      "executed_worker_sha256": "17b449e331f162716e4309fb1736bcc50092830781c77d3c8aa3b64fe3428ba7",
+      "public_cli_wall_seconds": 217.62156780000078
+    }
+  ],
+  "limits": [
+    "Intermediate frozen implementation only; not final performance benchmark",
+    "total_worker CPU/wall counters cumulative from server module import for warm commands",
+    "retained_working_set_bytes sampled before main locals/gc cleanup; not between-request RSS",
+    "Parent process-tree CPU/RSS unavailable because psutil absent; reported null, no new dependency installed",
+    "Warm preliminary path slower than first build; approved safety bookkeeping optimization pending",
+    "No source-backed cold/warm payload parity established by this functional same-root smoke alone"
+  ]
+}

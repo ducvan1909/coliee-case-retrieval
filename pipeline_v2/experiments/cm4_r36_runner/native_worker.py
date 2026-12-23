@@ -1,7 +1,7 @@
 """Pinned native Review with durable shared registry and owned HTTP mock only.
 No campaign/controller/provider is opened. All writable state is OS-temp fixture state.
 """
-import argparse,hashlib,json,os,sys,time,tempfile,traceback,sqlite3
+import argparse,hashlib,json,os,sys,time,tempfile,traceback,sqlite3,contextlib
 from pathlib import Path
 from copy import deepcopy
 ENTRY_WALL=time.perf_counter();ENTRY_CPU=time.process_time()
@@ -9,7 +9,24 @@ ENTRY_WALL=time.perf_counter();ENTRY_CPU=time.process_time()
 def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 EXECUTED_WORKER_SHA256=digest(__file__)
 def load(path):return json.loads(Path(path).read_text(encoding='utf8'))
-def save(path,value):Path(path).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')
+PROFILE=None
+SESSION_CACHE=None
+OUTPUT_PATH=None
+OUTPUT_NATIVE_DB=None
+PROTOCOL_META={}
+RESULT_CONTEXT={}
+ASSETS_VERIFIED_AT=None
+def phase(label):return PROFILE.measure(label) if PROFILE is not None else contextlib.nullcontext()
+def save(path,value):
+ if PROFILE is not None and isinstance(value,dict) and Path(path).name==PROFILE_OUTPUT:value=dict(value,component_profile=PROFILE.snapshot())
+ if OUTPUT_PATH is not None and Path(path).resolve()==OUTPUT_PATH and isinstance(value,dict):
+  value=dict(value);value.update(RESULT_CONTEXT);value.update(PROTOCOL_META);value['assets_verified_at_utc']=ASSETS_VERIFIED_AT
+  if OUTPUT_NATIVE_DB is not None and OUTPUT_NATIVE_DB.exists():
+   db=sqlite3.connect(OUTPUT_NATIVE_DB.resolve().as_uri()+'?mode=ro',uri=True)
+   try:count=db.execute('SELECT COUNT(*) FROM events').fetchone()[0]
+   finally:db.close()
+   value.update(native_db_sha256=digest(OUTPUT_NATIVE_DB),native_event_count=count)
+ Path(path).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')
 def require(value,reason):
  if not value:raise ValueError(reason)
 
@@ -48,13 +65,20 @@ def native_snapshot(native_events,descriptor,session_id,observation,blocker=None
  proof=dict(session_id=session_id,search_query_id=descriptor['scope']['search_query_id'],native_head=head,query_concluded=complete,native_pending=pending,next_search_admitted=False)
  return dict(candidate_rows=rows,native_initialized=bool(query),query_concluded=complete,native_pending=pending,final_head=head,final_usage=state.usage(),native_terminal_proof=proof,active_candidate_case_id=active,operational_ready=False)
 
-def main():
- ap=argparse.ArgumentParser();ap.add_argument('--request',type=Path,required=True);ap.add_argument('--registry',type=Path,required=True);ap.add_argument('--session-id',required=True);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--steps',type=int,default=None);ap.add_argument('--fault',choices=['after_intent','after_admission','before_http','after_send','timeout','after_receipt','after_native_commit','after_registry_commit']);ap.add_argument('--reconcile-received',action='store_true');ap.add_argument('--mock-unready',action='store_true');ap.add_argument('--mode',choices=('init','status','execute','reconcile'));args=ap.parse_args()
+def _main():
+ ap=argparse.ArgumentParser();ap.add_argument('--profile',action='store_true');ap.add_argument('--request',type=Path,required=True);ap.add_argument('--registry',type=Path,required=True);ap.add_argument('--session-id',required=True);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--steps',type=int,default=None);ap.add_argument('--fault',choices=['after_intent','after_admission','before_http','after_send','timeout','after_receipt','after_native_commit','after_registry_commit']);ap.add_argument('--reconcile-received',action='store_true');ap.add_argument('--mock-unready',action='store_true');ap.add_argument('--mode',choices=('init','status','execute','reconcile'));args=ap.parse_args()
+ global PROFILE,PROFILE_OUTPUT,OUTPUT_PATH,OUTPUT_NATIVE_DB,ASSETS_VERIFIED_AT,RESULT_CONTEXT
+ OUTPUT_PATH=args.output.resolve();ASSETS_VERIFIED_AT=None;RESULT_CONTEXT={}
+ if args.profile:
+  import runpy
+  profiling=runpy.run_path(str(Path(__file__).with_name('profiling.py')));PROFILE=profiling['Profiler']();PROFILE_OUTPUT=args.output.name
  if args.steps is None:args.steps=1 if args.mode else 4
  if args.mode:require(args.steps==1,'Lifecycle execute permits at most one request')
  if args.mode=='reconcile':args.reconcile_received=True
+ if args.mode=='execute':require(PROTOCOL_META.get('command_id') and PROTOCOL_META.get('worker_generation') and PROTOCOL_META.get('worker_pid')==os.getpid(),'Lifecycle execute requires owned durable command protocol')
  require(1<=args.steps<=200,'Bounded fixture step allowance must be1..200')
  request=load(args.request);directory=Path(request['directory']).resolve();runtime=Path(request['runtime_root']).resolve();assets=Path(request['assets_root']).resolve();adapter=Path(request['adapter_root']).resolve();temp=Path(tempfile.gettempdir()).resolve()
+ OUTPUT_NATIVE_DB=directory/'native/events.sqlite3'
  require(request.get('fixture') is True and directory.is_relative_to(temp) and args.registry.resolve().is_relative_to(temp),'OS-temp fixture roots required')
  def denied(event,arguments):
   if event in ('socket.connect','socket.connect_ex','socket.getaddrinfo','socket.bind'):raise RuntimeError('R36b offline network forbidden: '+event)
@@ -77,10 +101,12 @@ def main():
  if args.mode:
   from pipeline_v2.experiments.cm4_r36_runner.lifecycle import package
   package_root=directory.parent.parent
-  checked_root,checked_manifest,checked_registry=package(package_root)
+  with phase('worker.package_checks'):
+   checked_root,checked_manifest,checked_registry=package(package_root)
   if args.mode in ('execute','reconcile'):
    from pipeline_v2.experiments.cm4_r36_runner.lifecycle import verify
-   require((checked_root/'FIXTURE_SEAL.json').is_file(),'Fixture seal required for direct execute/reconcile');verify(checked_root)
+   with phase('worker.seal_verify'):
+    require((checked_root/'FIXTURE_SEAL.json').is_file(),'Fixture seal required for direct execute/reconcile');verify(checked_root)
   require(directory==checked_root/'sessions'/args.session_id and args.registry.resolve()==checked_root/'registry' and args.request.resolve()==directory/'request.json','Lifecycle package/session path differs')
  from pipeline_v2.experiments.cm4_r36_runner.core import Registry,approved_sessions,session_key,binding
  from pipeline_v2.experiments.cm4_r36_replay.preflight import validate_fixture
@@ -90,13 +116,20 @@ def main():
  from pipeline_v2.agent_harness.contracts import fingerprint,encode
  from pipeline_v2.experiments.context_manager_v2 import query_review,passage_review
  import requests
+ if PROFILE is not None:
+  profiling['install_native'](PROFILE,native_factory,native,Ledger,RunState)
+  PROFILE.wrap(sys.modules[__name__],'digest','worker.digest');PROFILE.wrap(sys.modules[__name__],'load','worker.load')
  registry=Registry(args.registry);descriptor=next((r for r in approved_sessions() if session_key(r)==args.session_id),None);require(descriptor is not None,'Unapproved session');require(request.get('runner_descriptor')==descriptor,'Request descriptor differs')
- plan=load(directory/'PLAN.json');observation=load(directory/'observation.json');raw=(directory/'prefix.jsonl').read_bytes();events=[json.loads(s) for s in raw.splitlines() if s.strip()]
+ RESULT_CONTEXT=dict(session_id=args.session_id,scope=deepcopy(descriptor['scope']),variant=descriptor['variant'])
+ with phase('worker.input_read_parse'):
+  plan=load(directory/'PLAN.json');observation=load(directory/'observation.json');raw=(directory/'prefix.jsonl').read_bytes();events=[json.loads(s) for s in raw.splitlines() if s.strip()]
  require(request['scope']==descriptor['scope'] and request['variant']==descriptor['variant'] and digest(directory/'prefix.jsonl')==descriptor['prefix_sha256'],'Scope/variant/prefix differs')
  require(plan==events[0]['config']['cm23']['run_binding']['local_plan'],'Original prefix PLAN differs');require(request['runtime_commit']==descriptor['runtime'] and plan['source_sha256']==descriptor['source_sha256'] and hashlib.sha256(json.dumps(plan['manifest']['code'],sort_keys=True).encode()).hexdigest()==descriptor['runtime_code_binding'],'Runtime/PLAN/source binding differs')
  require(hashlib.sha256(json.dumps(observation,sort_keys=True).encode()).hexdigest()==descriptor['observation_sha256'],'Observation binding differs')
- pins={str(Path(root)/name):digest(Path(root)/name)==h for root in (runtime,assets) for name,h in plan['manifest']['code'].items()}
- validate_fixture(request,plan,observation,raw,request['selected_action_proof'],pins)
+ with phase('worker.source_pins'):
+  pins={str(Path(root)/name):digest(Path(root)/name)==h for root in (runtime,assets) for name,h in plan['manifest']['code'].items()}
+ with phase('worker.fixture_proof'):
+  validate_fixture(request,plan,observation,raw,request['selected_action_proof'],pins)
  state=RunState(events);require(state.usage()==descriptor['inherited_usage'],'Inherited usage differs');require(vars(__import__('types').SimpleNamespace(**plan['settings']['budget']))==descriptor['native_budget'],'Budget differs')
  fresh=not (directory/'native').exists()
  if args.mode=='status' and fresh:
@@ -122,7 +155,10 @@ def main():
  def fault(phase):
   if args.fault==phase:os._exit(86)
  try:
-  with native_factory.build(assets,directory,plan,session,observation) as (engine,transport):
+  with (SESSION_CACHE.open(native_factory,assets,directory,plan,session,observation) if SESSION_CACHE is not None else native_factory.build(assets,directory,plan,session,observation)) as (engine,transport):
+   ASSETS_VERIFIED_AT=__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat()
+   if PROFILE is not None:
+    PROFILE.wrap(type(transport),'count_tokens','transport.count_tokens')
    result['startup_seconds']=time.perf_counter()-open_started
    require(engine._events()[:len(events)]==events,'Native prefix differs')
    require(vars(engine.harness.budget)==descriptor['native_budget'],'Native inherited budget differs')
@@ -258,7 +294,14 @@ def main():
  try:
   import ctypes
   class Counters(ctypes.Structure):_fields_=[('cb',ctypes.c_ulong),('PageFaultCount',ctypes.c_ulong),('PeakWorkingSetSize',ctypes.c_size_t),('WorkingSetSize',ctypes.c_size_t),('QuotaPeakPagedPoolUsage',ctypes.c_size_t),('QuotaPagedPoolUsage',ctypes.c_size_t),('QuotaPeakNonPagedPoolUsage',ctypes.c_size_t),('QuotaNonPagedPoolUsage',ctypes.c_size_t),('PagefileUsage',ctypes.c_size_t),('PeakPagefileUsage',ctypes.c_size_t)]
-  c=Counters();c.cb=ctypes.sizeof(c);ctypes.windll.kernel32.GetCurrentProcess.restype=ctypes.c_void_p;fn=ctypes.windll.psapi.GetProcessMemoryInfo;fn.argtypes=[ctypes.c_void_p,ctypes.POINTER(Counters),ctypes.c_ulong];require(fn(ctypes.windll.kernel32.GetCurrentProcess(),ctypes.byref(c),c.cb)!=0,'Memory counter unavailable');result['peak_working_set_bytes']=c.PeakWorkingSetSize
+  c=Counters();c.cb=ctypes.sizeof(c);ctypes.windll.kernel32.GetCurrentProcess.restype=ctypes.c_void_p;fn=ctypes.windll.psapi.GetProcessMemoryInfo;fn.argtypes=[ctypes.c_void_p,ctypes.POINTER(Counters),ctypes.c_ulong];require(fn(ctypes.windll.kernel32.GetCurrentProcess(),ctypes.byref(c),c.cb)!=0,'Memory counter unavailable');result['peak_working_set_bytes']=c.PeakWorkingSetSize;result['retained_working_set_bytes']=c.WorkingSetSize
  except Exception:result['peak_working_set_bytes']=None
  save(args.output,result);print(json.dumps(dict(status=result['status'],session_id=args.session_id,http_mock_calls=http_calls)),flush=True)
+def main():
+ global PROFILE
+ try:return _main()
+ finally:
+  if PROFILE is not None:
+   try:PROFILE.close()
+   finally:PROFILE=None
 if __name__=='__main__':main()

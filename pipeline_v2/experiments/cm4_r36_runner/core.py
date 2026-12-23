@@ -34,7 +34,7 @@ class Registry:
   if not root.is_relative_to(Path(tempfile.gettempdir()).resolve()):raise ValueError('Only isolated OS-temp fixture registry may be created')
   root.mkdir(parents=True,exist_ok=False);identity=binding(mapped);db=sqlite3.connect(root/'registry.sqlite3')
   try:
-   db.executescript('CREATE TABLE metadata(key TEXT PRIMARY KEY,value TEXT); CREATE TABLE sessions(id TEXT PRIMARY KEY,descriptor TEXT NOT NULL,state TEXT NOT NULL,head TEXT); CREATE TABLE attempts(id TEXT PRIMARY KEY,session_id TEXT NOT NULL,native_id TEXT NOT NULL,payload_binding TEXT NOT NULL,state TEXT NOT NULL,reservation TEXT NOT NULL,receipt TEXT,native_head TEXT,UNIQUE(session_id,native_id));')
+   db.executescript('CREATE TABLE metadata(key TEXT PRIMARY KEY,value TEXT); CREATE TABLE sessions(id TEXT PRIMARY KEY,descriptor TEXT NOT NULL,state TEXT NOT NULL,head TEXT); CREATE TABLE attempts(id TEXT PRIMARY KEY,session_id TEXT NOT NULL,native_id TEXT NOT NULL,payload_binding TEXT NOT NULL,state TEXT NOT NULL,reservation TEXT NOT NULL,receipt TEXT,native_head TEXT,UNIQUE(session_id,native_id)); CREATE TABLE snapshot_proofs(session_id TEXT PRIMARY KEY,value TEXT NOT NULL);')
    db.execute('INSERT INTO metadata VALUES (?,?)',('identity',identity))
    db.executemany('INSERT INTO sessions VALUES (?,?,?,?)',[(sid,canonical(s),'ACTIVE',None) for sid,s in mapped.items()]);db.commit()
   finally:db.close()
@@ -51,6 +51,22 @@ class Registry:
    if any(r['id']!=session_key(json.loads(r['descriptor'])) for r in rows) or binding(validate_sessions([json.loads(r['descriptor']) for r in rows]))!=self.identity:raise ValueError('Registry session catalog changed')
    yield db
   finally:db.close()
+ def _snapshot_view(self,db,session_id):
+  row=db.execute('SELECT id,descriptor,state,head FROM sessions WHERE id=?',(session_id,)).fetchone()
+  if row is None:raise ValueError('Snapshot session outside approved scope')
+  return dict(identity=self.identity,session=dict(row),attempts=[dict(r) for r in db.execute('SELECT * FROM attempts WHERE session_id=? ORDER BY id',(session_id,))],stop=self.stopped())
+ def snapshot_view(self,session_id):
+  with self.connection() as db:return self._snapshot_view(db,session_id)
+ def snapshot_proof(self,session_id):
+  with self.connection() as db:
+   if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='snapshot_proofs'").fetchone():return None
+   row=db.execute('SELECT value FROM snapshot_proofs WHERE session_id=?',(session_id,)).fetchone()
+   return json.loads(row[0]) if row else None
+ def record_snapshot_proof(self,session_id,proof,expected_registry_fingerprint):
+  with self.connection() as db:
+   db.execute('BEGIN IMMEDIATE')
+   if binding(self._snapshot_view(db,session_id))!=expected_registry_fingerprint:raise ValueError('Registry changed while publishing snapshot')
+   db.execute('INSERT INTO snapshot_proofs(session_id,value) VALUES (?,?) ON CONFLICT(session_id) DO UPDATE SET value=excluded.value',(session_id,canonical(proof)));db.commit()
  def bind_initial_head(self,session_id,head):
   if not isinstance(head,str) or not head:raise ValueError('Initial native head required')
   with self.connection() as db:
@@ -151,6 +167,6 @@ def accounting(registry):
 
 
 def report_path(path):
- value=Path(path).resolve();allowed=(Path(tempfile.gettempdir()).resolve(),Path(__file__).resolve().parents[3]/'pipeline_v2/reviews/cm4_r36b_1_runner')
+ value=Path(path).resolve();allowed=(Path(tempfile.gettempdir()).resolve(),Path(__file__).resolve().parents[3]/'pipeline_v2/reviews/cm4_r36b_2_runner')
  if not any(value.is_relative_to(root) for root in allowed):raise ValueError('Fixture report must stay in OS temp or the new R3.6b review directory')
  return value

@@ -1,0 +1,73 @@
+{
+  "task": "R3.6b.2 Runner Performance Optimization",
+  "phase": "FINAL_BENCHMARK_WARM_CONTIGUOUS_RUNNING",
+  "updated_at_utc": "2026-12-23T06:28:49.254378+00:00",
+  "task_worktree": "C:/Users/ducva/.codex/worktrees/r32b-runtime-compat/coliee-case-retrieval",
+  "base_commit": "b49f4c1f1fb50a397bdc5b01eb0ecf74bf73e245",
+  "approved_main": "a4239964391b3343808a0be06c5d620d05e46253",
+  "agents": {
+    "implementer": "/root/r36b1_finish_evidence",
+    "tester_advanced": "/root/r36b1_final_review"
+  },
+  "ownership": {
+    "main": [
+      "lifecycle.py",
+      "__main__.py",
+      "core.py",
+      "cli_errors.py",
+      "test_cli_errors.py",
+      "test_lifecycle.py",
+      "newreview/docs/benchmarks/status_cache planned"
+    ],
+    "implementer": [
+      "native_worker.py",
+      "profiling.py",
+      "test_profiling.py",
+      "new persistent/incremental modules planned"
+    ]
+  },
+  "active_profile": null,
+  "completed": [
+    "Main approved plan read; AG baseline9checksums verified",
+    "Native profiling all3prefixes complete; archived exact profiling source",
+    "Persistent worker + full-state seal/incremental validation + lightweight status implemented",
+    "Independent120unique tests PASS;32prefix/RAM and8IPCprobes PASS",
+    "Intermediate smoke4requests PASS; old revision performance retained honestly",
+    "Final40codepins frozen; policyB1exact; warmcontiguous benchmark started",
+    "Source smoke SQ3 read-only4step10row audit PASS; final collector hardened with3leases/provenance"
+  ],
+  "remaining": [
+    "Final4benchmark conditions and matched cold/warm/restart parity",
+    "Final recovery/negative matrix on frozen worker",
+    "Independent final review against final evidence",
+    "REPORT/AG_HANDOFF/checksums/scope review/commit/push"
+  ],
+  "safety": [
+    "No oldSTOP/UNKNOWN root reuse",
+    "No source/runtime/guard/actionpolicy/catalogpins changes",
+    "HTTP mock+networkdeny only;oneheavy nativeworker at once",
+    "No live prepare/seal/inference/retrieval/rerank/resume/deploy",
+    "Only experimentrunner and newB2review paths writable"
+  ],
+  "source_smoke": {
+    "tool_session": 49031,
+    "driver": "run_source_smoke.py",
+    "root": "C:/Users/ducva/AppData/Local/Temp/r36b1-b2sm-b7a9a0",
+    "matrix": "source_smoke/SMOKE_MATRIX.json",
+    "freeze": "SMOKE_CODE_FREEZE.json",
+    "worker_sha256": "17b449e331f162716e4309fb1736bcc50092830781c77d3c8aa3b64fe3428ba7",
+    "status": "PASS4REQUESTS_RETIRED_READONLY",
+    "warning": "No production edits during smoke; do not duplicate driver or reuse UNKNOWN/STOP roots"
+  },
+  "pending_post_smoke": [],
+  "final_freeze": "BENCH_CODE_FREEZE.json",
+  "source_smoke_status": "PASS4REQUESTS_RETIRED_READONLY",
+  "independent_tests": "120PASS; final native evidence pending",
+  "active_benchmark": {
+    "tool_session": 7450,
+    "matrix": "benchmark_warm_contiguous/BENCHMARK_MATRIX.json",
+    "root": "C:/Users/ducva/AppData/Local/Temp/r36b1-58851884",
+    "worker_sha256": "c0bbddbd261a956d90d1023021cee49581adaeb620cec76c894bf49c66593382"
+  },
+  "production_paused": true
+}

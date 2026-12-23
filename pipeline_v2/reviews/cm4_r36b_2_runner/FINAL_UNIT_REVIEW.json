@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "profile": "R36B2_INDEPENDENT_FINAL_FREEZE_UNIT_REVIEW",
+  "reviewer": "/root/r36b1_final_review",
+  "completed_utc": "2026-12-23T06:33:40.943131+00:00",
+  "worker_sha256": "c0bbddbd261a956d90d1023021cee49581adaeb620cec76c894bf49c66593382",
+  "code_list_sha256": "2b0ea12df630f54faac6a020c0c8dfebbdd7d87e8ca3578fb2f95ee71fef5650",
+  "freeze_before": "PASS",
+  "freeze_after": "PASS",
+  "unique_tests": 120,
+  "suites": [
+    {
+      "name": "current/new runner",
+      "tests": 92,
+      "seconds": 28.469,
+      "exit_code": 0,
+      "stderr_sha256": "e8c02afb453ecb882cc3c407b0464546ad8fda2689925aa66c981421c4133b29",
+      "command": "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -B -m unittest pipeline_v2.experiments.cm4_r36_runner.test_lifecycle pipeline_v2.experiments.cm4_r36_runner.test_registry pipeline_v2.experiments.cm4_r36_runner.test_cli pipeline_v2.experiments.cm4_r36_runner.test_continue pipeline_v2.experiments.cm4_r36_runner.test_recovery pipeline_v2.experiments.cm4_r36_runner.test_persistent pipeline_v2.experiments.cm4_r36_runner.test_status_cache pipeline_v2.experiments.cm4_r36_runner.test_cli_errors pipeline_v2.experiments.cm4_r36_runner.test_profiling pipeline_v2.experiments.cm4_r36_runner.test_typed_fingerprint -q"
+    },
+    {
+      "name": "B1 policy/snapshot",
+      "tests": 11,
+      "seconds": 3.909,
+      "exit_code": 0,
+      "stderr_sha256": "6779ff7b7fafd67d3922217206bdba6b240b22a6dc8556e01869e3bee9ca12ef",
+      "command": "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -B pipeline_v2/reviews/cm4_r36b_1_runner/test_worker_policy.py"
+    },
+    {
+      "name": "old guard/regression",
+      "tests": 17,
+      "seconds": 51.296,
+      "exit_code": 0,
+      "stderr_sha256": "32665c63010dd712f7f4accd1630bd2d0fa2a298b382eaba1fbdb0af4e865604",
+      "command": "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -B -m unittest pipeline_v2.experiments.cm4_r32_multiworker.tests.test_fences pipeline_v2.experiments.cm4_r32_runtime_compat.tests.test_delivery_guard pipeline_v2.experiments.cm4_r32_runtime_compat.tests.test_exact_pins pipeline_v2.experiments.cm4_r32_runtime_compat.tests.test_delivery_matrix -q"
+    }
+  ],
+  "stdout_all": "EMPTY",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "analyzer_self_test": "PASS",
+  "collector_comparator_queue_analyzer_syntax": "PASS",
+  "mandatory_bugs_found": [],
+  "remaining_acceptance": [
+    "native4conditionbenchmark",
+    "sixsession58rowsparity",
+    "actualrecovery/noresend"
+  ],
+  "provenance": "Attestation returned by independent read-only tester agent; raw tool session belongs to that agent and is not accessible from Main. Raw stderr bytes are not embedded in this artifact; reported digests are reviewer supplied.",
+  "operational_ready": false,
+  "workdir": "C:/Users/ducva/.codex/worktrees/r32b-runtime-compat/coliee-case-retrieval"
+}

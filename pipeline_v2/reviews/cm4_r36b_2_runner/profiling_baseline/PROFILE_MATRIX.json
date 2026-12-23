@@ -1,0 +1,78 @@
+{
+  "profile": "LEGACY_COLD_BOOTSTRAP_NOT_LIFECYCLE_BENCHMARK",
+  "worker_sha256": "b1c874993abdf54c57ca7abc4fb21c70ada025c017c00088da08c614ff15c5b5",
+  "rows": [
+    {
+      "profiled": false,
+      "status": "PASS",
+      "parent_wall_seconds": 184.8745889999991,
+      "exit_code": 0,
+      "output": "unprofiled.json",
+      "worker_unchanged": true
+    },
+    {
+      "profiled": true,
+      "status": "PASS",
+      "parent_wall_seconds": 152.11851199998637,
+      "exit_code": 0,
+      "output": "profiled.json",
+      "worker_unchanged": true
+    }
+  ],
+  "operational_ready": false,
+  "policy": "unchanged legacy_choose; not current lifecycle action parity",
+  "roots": [
+    "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-b2prof-4073c4",
+    "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-b2prof-364ae9"
+  ],
+  "status": "PASS",
+  "instrumented_parent_wall_ratio": 0.8228200144909429,
+  "overhead_limit": "One ordered pair; OS cache/order confounded. Ratio is not a calibrated instrumentation overhead estimate.",
+  "extra_prefixes": [
+    {
+      "status": "PASS",
+      "scope": {
+        "run_id": "PROD_SELECTED10_EVFIX",
+        "query_case_id": "053591.txt",
+        "search_query_id": "10aaf15ba7c2f7c204f47e9b7351d300a3deba2e85fdd51842ce77a32854c75b",
+        "need_id": "need-40a98ddb764504ddd463d379"
+      },
+      "session_id": "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f",
+      "root": "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-b2prof-364ae9",
+      "output": "profiled-sq3.json",
+      "exit_code": 0,
+      "parent_wall_seconds": 82.79682860001049,
+      "worker_unchanged": true
+    },
+    {
+      "status": "PASS",
+      "scope": {
+        "run_id": "PROD_SELECTED10_EVFIX",
+        "query_case_id": "053591.txt",
+        "search_query_id": "a9f0b3e1afcf24b99ac55dffb9d01941f3524e91773296e6d9bcf6240b85f21e",
+        "need_id": "need-aeb3e6e1f36f870f7804f39d"
+      },
+      "session_id": "bed245e91f785e0f8ac04568f00bfb795c398be4f42f7824a27a136580146607",
+      "root": "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-b2prof-364ae9",
+      "output": "profiled-sq8.json",
+      "exit_code": 0,
+      "parent_wall_seconds": 188.17117560000042,
+      "worker_unchanged": true
+    },
+    {
+      "status": "PASS",
+      "scope": {
+        "run_id": "PROD_SELECTED10_EVFIX",
+        "query_case_id": "016438.txt",
+        "search_query_id": "d051b707d113bd3fca462629d3d91442ca39aaf4b21cef590a7732298470a923",
+        "need_id": "need-815bebc7cf7c513f5efae606"
+      },
+      "session_id": "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7",
+      "root": "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-b2prof-364ae9",
+      "output": "profiled-fine-016-context.json",
+      "exit_code": 0,
+      "parent_wall_seconds": 124.08440420000989,
+      "worker_unchanged": true
+    }
+  ]
+}

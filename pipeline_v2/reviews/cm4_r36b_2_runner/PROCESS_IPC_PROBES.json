@@ -1,0 +1,58 @@
+{
+  "profile": "R36B2_INDEPENDENT_PROCESS_IPC_PROBES",
+  "status": "PASS",
+  "checks": [
+    {
+      "case": "known_reply_replay_no_spawn_no_send",
+      "status": "PASS",
+      "new_http": 0
+    },
+    {
+      "case": "wrong_reply_command_id",
+      "status": "PASS",
+      "new_http": 0
+    },
+    {
+      "case": "wrong_reply_worker_generation",
+      "status": "PASS",
+      "new_http": 0
+    },
+    {
+      "case": "wrong_reply_session_id",
+      "status": "PASS",
+      "new_http": 0
+    },
+    {
+      "case": "wrong_reply_backend",
+      "status": "PASS",
+      "new_http": 0
+    },
+    {
+      "case": "wrong_reply_executed_worker_sha256",
+      "status": "PASS",
+      "new_http": 0
+    },
+    {
+      "case": "startup_timeout_second_controller_no_spawn",
+      "status": "PASS",
+      "elapsed_seconds": 30.439928599997074,
+      "spawn_count": 1,
+      "new_http": 0
+    },
+    {
+      "case": "actual_serve_owner_held_through_slow_cleanup",
+      "status": "PASS",
+      "locked_observations": 79,
+      "new_http": 0
+    }
+  ],
+  "production_code_modified": false,
+  "actual_native_requests": 0,
+  "provider_calls": 0,
+  "windows_cleanup": "PASS",
+  "notes": [
+    "Known reply is an explicit mocked pre-existing transport result; this does not prove native receipt/cite execution.",
+    "Startup/cleanup uses actual persistent.serve with delay-only fixture hooks; worker.main is never invoked.",
+    "No private capability or launch journal is copied to this report."
+  ]
+}

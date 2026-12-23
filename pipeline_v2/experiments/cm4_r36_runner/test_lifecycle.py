@@ -36,7 +36,7 @@ class LifecycleTests(unittest.TestCase):
  def test_hard_exit_without_result_is_unknown_not_revision_error(self):
   import subprocess
   with patch.object(l.subprocess,'run',return_value=subprocess.CompletedProcess([],86,'','intentional fault')):
-   value=l.worker(self.root,approved_sessions()[0],'execute','after_send')
+   value=l._cold_worker(self.root,approved_sessions()[0],'status')
   self.assertEqual(value['status'],'UNKNOWN');self.assertEqual(value['child_exit_code'],86);self.assertIsNone(value['executed_worker_sha256']);self.assertEqual(value['expected_worker_sha256'],l.sha(Path(l.__file__).with_name('native_worker.py')))
  def test_execute_blocked_prints_json_then_exit_two(self):
   import io,contextlib
@@ -81,7 +81,8 @@ class LifecycleTests(unittest.TestCase):
   from .core import report_path
   repo=Path(__file__).resolve().parents[3]
   with self.assertRaises(ValueError):report_path(repo/'pipeline_v2/reviews/cm4_r36b_runner/new.json')
-  self.assertTrue(report_path(repo/'pipeline_v2/reviews/cm4_r36b_1_runner/new.json').name=='new.json')
+  with self.assertRaises(ValueError):report_path(repo/'pipeline_v2/reviews/cm4_r36b_1_runner/new.json')
+  self.assertTrue(report_path(repo/'pipeline_v2/reviews/cm4_r36b_2_runner/new.json').name=='new.json')
  def sealed(self):
   native_hashes={}
   for desc in approved_sessions():

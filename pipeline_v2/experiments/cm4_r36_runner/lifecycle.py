@@ -2,12 +2,17 @@
 import argparse,contextlib,csv,hashlib,json,os,sqlite3,subprocess,sys,tempfile,time
 from pathlib import Path
 from .core import Registry,approved_sessions,session_key,accounting,binding
+from .cli_errors import FixtureArgumentParser
 
 PROFILE='CM4_R36B1_OFFLINE_FIXTURE'
 def require(ok,why):
  if not ok:raise ValueError(why)
 def read(path):return json.loads(path.read_text(encoding='utf8'))
-def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def sha(path):
+ h=hashlib.sha256()
+ with Path(path).open('rb') as stream:
+  for chunk in iter(lambda:stream.read(4194304),b''):h.update(chunk)
+ return h.hexdigest()
 def write(path,value):
  temporary=path.with_name(path.name+'.tmp');temporary.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n');os.replace(temporary,path)
 def deny_network(event,args):
@@ -54,6 +59,8 @@ def prepare(root,assets_root):
  registry=Registry.create(root/'registry',approved_sessions());db=sqlite3.connect(root/'coordinator.sqlite3')
  try:db.execute('CREATE TABLE identity(profile TEXT NOT NULL)');db.execute('INSERT INTO identity VALUES (?)',(PROFILE,));db.commit()
  finally:db.close()
+ for lease_name in ('worker_owner.sqlite3','worker_operation.sqlite3'):
+  lease_db=sqlite3.connect(root/lease_name);lease_db.close()
  from pipeline_v2.experiments.cm4_r36_replay.engine_probe import prepare_scope_fixture
  accepted=read(Path(__file__).resolve().parents[2]/'reviews/cm4_r36a_replay/MATRIX.json');inputs={}
  for desc in approved_sessions():
@@ -64,7 +71,7 @@ def prepare(root,assets_root):
  manifest=dict(profile=PROFILE,root=str(root),owner=owner(),operational_ready=False,sessions=approved_sessions(),registry_identity=registry.identity,inputs=inputs,code=code_pins())
  write(root/'FIXTURE_MANIFEST.json',manifest);return dict(status='PREPARED_FIXTURE',root=str(root),operational_ready=False)
 
-def worker(root,desc,mode,fault=None):
+def _cold_worker(root,desc,mode,fault=None):
  sid=session_key(desc);directory=root/'sessions'/sid;result_path=root/(mode+'-'+sid+'.json');result_path.unlink(missing_ok=True)
  command=[sys.executable,'-I','-B',str(Path(__file__).with_name('native_worker.py').resolve()),'--request',str(directory/'request.json'),'--registry',str(root/'registry'),'--session-id',sid,'--output',str(result_path),'--mode',mode,'--steps','1']
  if fault:command+=['--fault',fault]
@@ -81,6 +88,25 @@ def worker(root,desc,mode,fault=None):
  value['parent_worker_wall_seconds']=time.perf_counter()-started
  if value.get('status') in ('PASS','BLOCKED'):write(root/('state-'+sid+'.json'),value)
  write(result_path,value);return value
+
+def worker(root,desc,mode,fault=None,backend='cold',command_id=None):
+ started=time.perf_counter();sid=session_key(desc)
+ if mode=='execute':
+  from .persistent import dispatch
+  value=dispatch(root,desc,mode=mode,fault=fault,backend=backend,command_id=command_id)
+  expected=sha(Path(__file__).with_name('native_worker.py'));value['expected_worker_sha256']=expected
+  if value.get('status') in ('PASS','BLOCKED') and value.get('executed_worker_sha256')!=expected:value.update(reported_status=value['status'],status='UNKNOWN',error='Executed worker revision differs; no resend')
+  value['parent_worker_wall_seconds']=time.perf_counter()-started
+ else:value=_cold_worker(root,desc,mode,fault)
+ if value.get('status') in ('PASS','BLOCKED'):
+  registry=Registry(root/'registry');current=next(s for s in registry.status()['sessions'] if s['id']==sid)
+  if value.get('final_head')==current['head']:
+   write(root/('state-'+sid+'.json'),value)
+   if value.get('native_db_sha256') and (root/'FIXTURE_SEAL.json').is_file():
+    from .status_cache import publish,quiescent
+    with quiescent(root):value['snapshot_published']=publish(root,desc,value,read(root/'FIXTURE_MANIFEST.json'),registry)
+  else:require(value.get('replayed_response') is True,'Worker response head differs from current registry')
+ write(root/(mode+'-'+sid+'.json'),value);return value
 
 def verify(root):
  root,m,reg=package(root)
@@ -103,18 +129,29 @@ def seal(root):
   for sid,expected in proof.get('native_hashes',{}).items():require(sha(root/'sessions'/sid/'native/events.sqlite3')==expected,'Native state changed after preflight')
   require(set(proof.get('native_hashes',{}))=={session_key(d) for d in m['sessions']},'Native preflight coverage missing')
   value=dict(profile=PROFILE,manifest_sha256=sha(root/'FIXTURE_MANIFEST.json'),preflight_sha256=sha(root/'FIXTURE_PREFLIGHT.json'),operational_ready=False)
-  require(not (root/'FIXTURE_SEAL.json').exists(),'Fixture already sealed');write(root/'FIXTURE_SEAL.json',value);return dict(status='SEALED_FIXTURE_ONLY',operational_ready=False)
+  require(not (root/'FIXTURE_SEAL.json').exists(),'Fixture already sealed');write(root/'FIXTURE_SEAL.json',value)
+  if (root/'worker_operation.sqlite3').is_file():
+   from .status_cache import publish,quiescent
+   with quiescent(root):
+    for desc in m['sessions']:
+     saved=root/('state-'+session_key(desc)+'.json')
+     if saved.is_file():publish(root,desc,read(saved),m,reg)
+  return dict(status='SEALED_FIXTURE_ONLY',operational_ready=False)
 
-def execute(root,sid,fault=None):
+def execute(root,sid,fault=None,backend='cold',command_id=None):
  root,m,reg=package(root)
  with lease(root):
   verify(root);require((root/'FIXTURE_SEAL.json').is_file(),'Fixture seal required');require(not reg.stopped(),'STOP requested');state=reg.status();require(all(a['state']=='COMMITTED' for a in state['attempts']),'Unreconciled attempt blocks execute');session=next((s for s in state['sessions'] if s['id']==sid),None);require(session and session['state']=='ACTIVE','Unknown or terminal session');desc=next(d for d in m['sessions'] if session_key(d)==sid)
-  return worker(root,desc,'execute',fault)
+  return worker(root,desc,'execute',fault,backend=backend,command_id=command_id)
 
 def resume(root):
  root,m,reg=package(root)
  with lease(root):
-  verify(root);require((root/'FIXTURE_SEAL.json').is_file(),'Fixture seal required');rows=[]
+  verify(root);require((root/'FIXTURE_SEAL.json').is_file(),'Fixture seal required');rows=[];verified_snapshots=[]
+  if (root/'worker_mailbox/OWNER.json').is_file():
+   from .persistent import retire
+   retired=retire(root)
+   if retired.get('status')!='RETIRED':return dict(status='BLOCKED_UNKNOWN',worker_retirement=retired,rows=[],registry=reg.status(),operational_ready=False)
   for attempt in reg.status()['attempts']:
    if attempt['state'] in ('SENDING','RECEIVED'):
     desc=next(d for d in m['sessions'] if session_key(d)==attempt['session_id']);rows.append(worker(root,desc,'reconcile'))
@@ -122,9 +159,13 @@ def resume(root):
   if any(a['state']!='COMMITTED' for a in recovered['attempts']) or any(r.get('status')!='PASS' for r in rows):return dict(status='BLOCKED_UNKNOWN',rows=rows,registry=recovered,operational_ready=False)
   for session in recovered['sessions']:
    if session['state']=='ACTIVE' and not any(a['session_id']==session['id'] and a['state']!='COMMITTED' for a in reg.status()['attempts']):
-    desc=next(d for d in m['sessions'] if session_key(d)==session['id']);snapshot=worker(root,desc,'status')
+    desc=next(d for d in m['sessions'] if session_key(d)==session['id']);snapshot=worker(root,desc,'status');verified_snapshots.append(snapshot)
     if snapshot.get('native_terminal_proof',{}).get('query_concluded') is True:rows.append(worker(root,desc,'reconcile'))
-  state=reg.recover();return dict(status='RECONCILED' if all(a['state']=='COMMITTED' for a in state['attempts']) and all(r.get('status')=='PASS' for r in rows) else 'BLOCKED_UNKNOWN',rows=rows,registry=state,operational_ready=False)
+  command_reconciliation=dict(status='NO_PENDING_COMMAND')
+  if (root/'worker_mailbox/PENDING.json').is_file():
+   from .persistent import reconcile_pending
+   command_reconciliation=reconcile_pending(root,verified_snapshots+rows)
+  state=reg.recover();return dict(status='RECONCILED' if all(a['state']=='COMMITTED' for a in state['attempts']) and all(r.get('status')=='PASS' for r in rows) and command_reconciliation.get('status') in ('PASS','NO_PENDING_COMMAND') else 'BLOCKED_UNKNOWN',rows=rows,registry=state,command_reconciliation={k:v for k,v in command_reconciliation.items() if k in ('status','error_code','command_id','reconciled_command_without_send','new_http_mock_calls')},operational_ready=False)
 
 def status(root):
  root,m,reg=package(root)
@@ -150,11 +191,23 @@ def _status(root,m,reg):
  return dict(status='FIXTURE_STATUS',operational_ready=False,sealed=(root/'FIXTURE_SEAL.json').exists(),registry=reg.status(),sessions=rows,candidate_rows=candidates,accounting=accounting(reg))
 
 def cli(argv):
- sys.addaudithook(deny_network);ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('command',choices=('prepare','preflight','verify','seal','status','execute','stop','resume'));ap.add_argument('--root',type=Path,required=True);ap.add_argument('--assets-root',type=Path,default=Path('E:/Git/coliee-case-retrieval'));ap.add_argument('--session');ap.add_argument('--fault',choices=('after_intent','after_admission','before_http','timeout','after_send','after_receipt','after_native_commit','after_registry_commit'));args=ap.parse_args(argv)
+ cli_wall=time.perf_counter();cli_cpu=time.process_time()
+ sys.addaudithook(deny_network);ap=FixtureArgumentParser(description=__doc__);ap.add_argument('command',choices=('prepare','preflight','verify','seal','status','status-fast','execute','stop','resume','worker-status','worker-stop'));ap.add_argument('--root',type=Path,required=True);ap.add_argument('--assets-root',type=Path,default=Path('E:/Git/coliee-case-retrieval'));ap.add_argument('--session');ap.add_argument('--worker',choices=('cold','warm'),default='cold');ap.add_argument('--command-id');ap.add_argument('--fault',choices=('after_intent','after_admission','before_http','timeout','after_send','after_receipt','after_native_commit','after_registry_commit'));args=ap.parse_args(argv)
  if args.command=='prepare':value=prepare(args.root,args.assets_root)
- elif args.command=='execute':require(args.session,'--session required');value=execute(args.root,args.session,args.fault)
+ elif args.command=='execute':require(args.session,'--session required');value=execute(args.root,args.session,args.fault,backend=args.worker,command_id=args.command_id)
+ elif args.command=='status-fast':
+  from .status_cache import read_status
+  value=read_status(args.root,args.session)
+ elif args.command in ('worker-status','worker-stop'):
+  from . import persistent
+  root,_,_=package(args.root)
+  with lease(root):value=persistent.inspect_worker(root) if args.command=='worker-status' else persistent.retire(root)
  elif args.command=='stop':root,_,reg=package(args.root);write(reg.root/'STOP',dict(stop=True));value=dict(status='STOP_REQUESTED',operational_ready=False)
  else:value=globals()[args.command](args.root)
+ value['operational_ready']=False
+ value['controller_cli_wall_seconds']=time.perf_counter()-cli_wall
+ value['controller_cli_cpu_seconds']=time.process_time()-cli_cpu
+ value['controller_metrics_scope']='CLI process through result assembly; child/server metrics separate; final JSON rendering/flush excluded'
  print(json.dumps(value,ensure_ascii=False,indent=2))
- if args.command in ('execute','resume') and value.get('status') in ('UNKNOWN','FAIL','BLOCKED','BLOCKED_UNKNOWN'):raise SystemExit(2)
+ if args.command in ('execute','resume','status-fast','worker-stop') and value.get('status') in ('UNKNOWN','FAIL','BLOCKED','BLOCKED_UNKNOWN','STALE'):raise SystemExit(2)
  return value

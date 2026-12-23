@@ -1,0 +1,131 @@
+{
+  "runtime_head": "a250c887cd636630c6b33bcf67c2e17d1c06d528",
+  "source_hashes": {
+    "C:\\Users\\ducva\\.codex\\worktrees\\r32b-runtime-compat\\coliee-case-retrieval\\pipeline_v2\\experiments\\cm4_r36_runner\\session_cache.py": "97acaddfe29792f0f7c2746e61bea9ebf059611a51fe1650996fd0de9296e957",
+    "E:\\r3b\\exa25\\pipeline_v2\\experiments\\context_manager_v2\\runtime_snapshot.py": "343b596042093aa06022ee66a459c0739872dc1d8628660c9c3826298a590912",
+    "E:\\r3b\\exa25\\pipeline_v2\\agent_harness\\ledger.py": "98a7dcfd43ae19b0b041eaa77250c11d312faebf37c0e5c3f2589695cd431a81",
+    "E:\\r3b\\exa25\\pipeline_v2\\experiments\\context_manager_v2\\tests\\test_engine.py": "0536da3ec73463d8a5de610b1af6ee4776146c7ec5a50d482007330fe2a37f29"
+  },
+  "profile": "R36B2_INDEPENDENT_TINY_SQLITE_RAM_NEGATIVES",
+  "status": "PASS",
+  "runtime_root": "E:\\r3b\\exa25",
+  "checks": [
+    {
+      "case": "middle_record_same_size_mtime",
+      "status": "PASS",
+      "rejection": "WARM_DURABLE_LEDGER_CHANGED",
+      "mock_http": 0,
+      "wall_seconds": 0.09855309998965822
+    },
+    {
+      "case": "truncated_file",
+      "status": "PASS",
+      "rejection": "WARM_DURABLE_LEDGER_CHANGED",
+      "mock_http": 0,
+      "wall_seconds": 0.07299280000734143
+    },
+    {
+      "case": "missing_event",
+      "status": "PASS",
+      "rejection": "WARM_DURABLE_LEDGER_CHANGED",
+      "mock_http": 0,
+      "wall_seconds": 0.07834720000391826
+    },
+    {
+      "case": "sequence_gap",
+      "status": "PASS",
+      "rejection": "WARM_DURABLE_LEDGER_CHANGED",
+      "mock_http": 0,
+      "wall_seconds": 0.06932819999929052
+    },
+    {
+      "case": "duplicate_body_new_seq",
+      "status": "PASS",
+      "rejection": "WARM_DURABLE_LEDGER_CHANGED",
+      "mock_http": 0,
+      "wall_seconds": 0.07905949999985751
+    },
+    {
+      "case": "foreign_session_append",
+      "status": "PASS",
+      "rejection": "WARM_DURABLE_LEDGER_CHANGED",
+      "mock_http": 0,
+      "wall_seconds": 0.07540669999434613
+    },
+    {
+      "case": "wrong_saved_hash",
+      "status": "PASS",
+      "rejection": "WARM_DURABLE_LEDGER_CHANGED",
+      "mock_http": 0,
+      "wall_seconds": 0.06023079999431502
+    },
+    {
+      "case": "stale_ram_seal",
+      "status": "PASS",
+      "rejection": "WARM_CACHE_INTEGRITY_MISMATCH",
+      "mock_http": 0,
+      "wall_seconds": 0.062011700007133186
+    },
+    {
+      "case": "ram_current_records",
+      "status": "PASS",
+      "rejection": "WARM_CACHE_INTEGRITY_MISMATCH",
+      "mock_http": 0,
+      "wall_seconds": 0.11172470000747126
+    },
+    {
+      "case": "ram_delivered",
+      "status": "PASS",
+      "rejection": "WARM_CACHE_INTEGRITY_MISMATCH",
+      "mock_http": 0,
+      "wall_seconds": 0.06427629999234341
+    },
+    {
+      "case": "ram_pending_action",
+      "status": "PASS",
+      "rejection": "WARM_CACHE_INTEGRITY_MISMATCH",
+      "mock_http": 0,
+      "wall_seconds": 0.05699139999342151
+    },
+    {
+      "case": "ram_in_flight_payload",
+      "status": "PASS",
+      "rejection": "WARM_CACHE_INTEGRITY_MISMATCH",
+      "mock_http": 0,
+      "wall_seconds": 0.05971190000127535
+    },
+    {
+      "case": "ram_navigation_received",
+      "status": "PASS",
+      "rejection": "WARM_CACHE_INTEGRITY_MISMATCH",
+      "mock_http": 0,
+      "wall_seconds": 0.07377760000235867
+    },
+    {
+      "case": "ram_new_projection_field",
+      "status": "PASS",
+      "rejection": "WARM_CACHE_INTEGRITY_MISMATCH",
+      "mock_http": 0,
+      "wall_seconds": 0.0574919999926351
+    },
+    {
+      "case": "normal_append_full_oracle_and_ram_differential",
+      "status": "PASS",
+      "mock_http": 1
+    },
+    {
+      "case": "restart_full_reconstruction_equivalent",
+      "status": "PASS",
+      "mock_http": 0
+    }
+  ],
+  "actual_network_calls": 0,
+  "provider_calls": 0,
+  "source_candidate_rows": 0,
+  "windows_cleanup": "PASS",
+  "notes": [
+    "Historical test-builder source IDs are preserved literally for technical compatibility.",
+    "Corruption occurs only in isolated synthetic databases; runtime/guard sources and historical evidence are unchanged.",
+    "Simulated HTTP counter proves ordering inside these cache probes, not a native provider-send integration test."
+  ]
+}

@@ -70,3 +70,27 @@ For one native lifecycle failpoint, prepare/preflight/seal a fresh fixture root 
 The probe supports after_intent, after_admission, before_http, timeout, after_send, after_receipt, after_native_commit and after_registry_commit. It checks the durable state at the fault, reconciles through the public CLI, verifies no extra HTTP dispatch and preserves native/registry counts and reservations. Each invocation requires a fresh unstarted sealed root; UNKNOWN roots remain isolated and must not be reused.
 
 Execute and resume print their JSON evidence before returning exit code 2 for BLOCKED, BLOCKED_UNKNOWN, FAIL or UNKNOWN. A worker hard exit without a result records an unknown executed digest, the expected digest and child exit code; it never becomes a successful revision proof. Status preserves an earlier policy blocker only for its exact candidate case at the same native head and pinned worker/policy revision. Immutable package pins include the fixed read-only adapter/guard and R3.6a fixture dependencies.
+
+
+## R3.6b.2 session worker and read-only status
+
+These additions remain fixture-only. Keep the historical native runtime, guards, action policy, model, budgets and approved descriptors unchanged. Use a fresh short OS-temp root; no operational readiness is granted.
+
+```powershell
+& <project-python> -B -m pipeline_v2.experiments.cm4_r36_runner execute --root <sealed-fixture-root> --session <full-approved-session-key> --worker warm --command-id <unique-durable-command-id>
+& <project-python> -B -m pipeline_v2.experiments.cm4_r36_runner status-fast --root <sealed-fixture-root> --session <full-approved-session-key>
+& <project-python> -B -m pipeline_v2.experiments.cm4_r36_runner worker-status --root <sealed-fixture-root>
+& <project-python> -B -m pipeline_v2.experiments.cm4_r36_runner worker-stop --root <sealed-fixture-root>
+```
+
+`--worker cold` is the default and retains the cold control. Both backends use the durable command protocol. A warm worker retains one session's Engine between explicit execute commands; each command admits at most one HTTP mock request. Switching sessions retires the old worker and reconstructs from that session's independent historical prefix. No background command sends a model request. The controller and worker hold separate OS-released leases so controller death does not release a live worker's operation ownership.
+
+Supply a unique durable command ID and retain it with the command output. Repeating a completed command can return its verified durable result with `new_http_mock_calls=0`. It does not authorize another request. Lost acknowledgement, timeout, unresolved startup, SENDING or UNKNOWN are fail-closed. `resume` remains reconciliation-only; it may reconstruct a known committed result without sending. Never substitute a new command ID to bypass an unresolved prior command. An unproven startup gate requires investigation and remains blocked; no PID-only automatic recovery is provided.
+
+Warm reuse validates the full durable database bytes and exact historical prefix, complete cached state and actual retained backing identities, then runs the native asset validators again. A periodic full reconstruction oracle checks the complete projected state. Cache reuse never supplies delivery or citation permission. The code/config freeze includes the new Python modules; use a new fixture after changing code.
+
+`status-fast` is a separate read-only snapshot command. It verifies the registry-bound snapshot, manifest/seal, code binding and native SQLite bytes while quiescent, without initializing Engine. It reports `freshness_scope=LEDGER_SNAPSHOT`, `source_integrity_current=NOT_CHECKED`, per-session verification time/head/version and `execute_allowed=false`. A current ledger snapshot does not establish current source asset integrity. Missing or changed proof produces STALE and exit 2. Use `status` for the full existing native check. Neither status command authorizes execute.
+
+`worker-stop` retires an idle worker and preserves fixture evidence; `stop` writes the canonical registry STOP marker. Errors and unsafe preconditions return structured JSON with nonzero status. Failed/UNKNOWN roots stay isolated. Production recovery, live execution and multi-worker service deployment remain outside this prototype.
+
+See `pipeline_v2/reviews/cm4_r36b_2_runner/` for frozen code, component profiling, paired benchmark/parity evidence, recovery matrix and remaining acceptance limitations. Measurements from earlier smoke revisions must not be substituted for the final worker revision.

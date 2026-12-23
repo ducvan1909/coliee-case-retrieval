@@ -2,6 +2,7 @@
 import argparse,hashlib,json,shutil,subprocess,sys,tempfile,time
 from pathlib import Path
 from .core import Registry,approved_sessions,session_key,accounting,report_path
+from .cli_errors import FixtureArgumentParser,emit
 from pipeline_v2.experiments.cm4_r36_replay.engine_probe import prepare_scope_fixture
 from pipeline_v2.experiments.cm4_r36_replay.checks import guard_output
 
@@ -52,16 +53,19 @@ def native_fixture(args):
   write(output/'RUNNER_FAILURE.json',dict(error=type(exc).__name__+': '+str(exc),fixture_root=str(root),registry=registry.status(),profile='OFFLINE_FIXTURE_ERROR_PRESERVED'));raise
 
 def main():
- if len(sys.argv)>1 and sys.argv[1] in ('prepare','preflight','verify','seal','status','execute','stop','resume'):
+ if len(sys.argv)>1 and sys.argv[1] in ('prepare','preflight','verify','seal','status','status-fast','execute','stop','resume','worker-status','worker-stop'):
   from .lifecycle import cli
   result=cli(sys.argv[1:])
   if result.get('status') in ('UNKNOWN','FAIL','BLOCKED_UNKNOWN'):raise SystemExit(1)
   return
- ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('command',choices=('registry-smoke','native-fixture'));ap.add_argument('--assets-root',type=Path,default=Path('E:/Git/coliee-case-retrieval'));ap.add_argument('--output',type=Path,default=Path('pipeline_v2/reviews/cm4_r36b_1_runner'));ap.add_argument('--steps',type=int,default=6);ap.add_argument('--reverse',action='store_true');ap.add_argument('--retain',action='store_true');ap.add_argument('--smoke-only',action='store_true',help='Run first approved session as a diagnostic; cannot establish six-session PASS');args=ap.parse_args()
+ ap=FixtureArgumentParser(description=__doc__);ap.add_argument('command',choices=('registry-smoke','native-fixture','prepare','preflight','verify','seal','status','status-fast','execute','stop','resume','worker-status','worker-stop'));ap.add_argument('--assets-root',type=Path,default=Path('E:/Git/coliee-case-retrieval'));ap.add_argument('--output',type=Path,default=Path('pipeline_v2/reviews/cm4_r36b_2_runner'));ap.add_argument('--steps',type=int,default=6);ap.add_argument('--reverse',action='store_true');ap.add_argument('--retain',action='store_true');ap.add_argument('--smoke-only',action='store_true',help='Run first approved session as a diagnostic; cannot establish six-session PASS');args=ap.parse_args()
  if not 1<=args.steps<=12:raise ValueError('Local fixture step allowance 1..12; not a runtime/provider cap')
  if args.command=='registry-smoke':print(json.dumps(registry_smoke(),indent=2))
  else:
   report=native_fixture(args)
   success=all(row['result'].get('status')=='PASS' for row in report.get('sessions',[])) and len(report.get('sessions',[]))==(1 if args.smoke_only else 6) and not str(report.get('cleanup','')).startswith('FAILED')
   if not success:raise SystemExit(1)
-if __name__=='__main__':main()
+if __name__=='__main__':
+ try:main()
+ except Exception as exc:
+  emit(exc);raise SystemExit(2)

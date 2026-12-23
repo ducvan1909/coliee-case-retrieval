@@ -1,0 +1,47 @@
+# R3.6b.2 handoff — provisional while final evidence runs
+
+Do not treat this provisional handoff as acceptance. Final commit, checksums, benchmark, parity and recovery results are still pending. Read REPORT.md and WORK_CHECKPOINT.json first. Scope ends at R3.6b.2; operational_ready=false throughout.
+
+## Fixed scope
+
+Three independent historical prefixes: 016438 SQ5 at 723, 053591 SQ3 at 385 and 053591 SQ8 at 957, each with BASELINE and CONTEXT. The approved catalog defines the full query case/search query/need/runtime/prefix/variant binding. Six sessions contain 29+29 candidate-session visits; no SQ3 suffix enters SQ8. Historical accounting remains 421 deduplicated requests including 3 retries, input 1,787,459 and output 45,129 tokens.
+
+Historical Review runtimes, guards, source data, policy and model stay fixed. Case Profile and Advisory are OFF. No Targeted Read or Cycle Detector is integrated. This package does not authorize R3.6c, live prepare/seal/resume, inference, retrieval, rerank or deployment.
+
+## Offline public CLI
+
+Use the project Python and a new short direct OS-temp child named r36b1-<unique>. These commands prepare and seal an isolated mock fixture only. Never point them at a pilot, operational, STOP or UNKNOWN root.
+
+```powershell
+& <project-python> -B -m pipeline_v2.experiments.cm4_r36_runner prepare --root <new-fixture-root> --assets-root <read-only-original-checkout>
+& <project-python> -B -m pipeline_v2.experiments.cm4_r36_runner preflight --root <fixture-root>
+& <project-python> -B -m pipeline_v2.experiments.cm4_r36_runner verify --root <fixture-root>
+& <project-python> -B -m pipeline_v2.experiments.cm4_r36_runner seal --root <fixture-root>
+& <project-python> -B -m pipeline_v2.experiments.cm4_r36_runner status --root <fixture-root>
+& <project-python> -B -m pipeline_v2.experiments.cm4_r36_runner execute --root <fixture-root> --session <full-approved-session-key> --worker warm --command-id <unique-durable-id>
+& <project-python> -B -m pipeline_v2.experiments.cm4_r36_runner status-fast --root <fixture-root> --session <full-approved-session-key>
+& <project-python> -B -m pipeline_v2.experiments.cm4_r36_runner worker-status --root <fixture-root>
+& <project-python> -B -m pipeline_v2.experiments.cm4_r36_runner worker-stop --root <fixture-root>
+```
+
+Cold is the default control: omit --worker or pass --worker cold. Each execute permits at most one HTTP mock request. Warm keeps exactly one session's Engine; switching sessions retires it. Command ID replay returns a previously proven result and zero new HTTP calls. It never means retry an uncertain request. Stop after any nonzero/UNKNOWN result, retain the root and inspect durable command/registry/native/receipt evidence. Do not choose another command ID or recreate a registry to bypass uncertainty.
+
+`stop --root <fixture-root>` records canonical STOP. `resume --root <fixture-root>` is explicit no-send reconciliation, intended only for isolated recovery fixtures with known proof. Missing proof remains blocked. Worker retirement is distinct from STOP. An unresolved startup gate is fail-closed; this prototype has no PID-only automatic recovery.
+
+Fast status verifies a ledger snapshot while quiescent; it is not a current source asset check or execute permission. Inspect head, version, freshness and assets_verified_at_utc. Missing/stale proof returns STALE/exit 2. Keep full status as the native control. Refer to experiment README.md, SCHEMA.md and IMPLEMENTATION_CONTRACT.md for exact output and metric scopes.
+
+## Reproducing measurements
+
+BENCH_CODE_FREEZE.json pins all final code/config bytes. A benchmark invocation creates a fresh fixture and stops on the first failure; it never retries:
+
+```powershell
+& <project-python> -B pipeline_v2/reviews/cm4_r36b_2_runner/benchmark_lifecycle.py --backend <cold-or-warm> --schedule <contiguous-or-alternating> --output <new-review-or-temp-report-directory> --restart-phase
+```
+
+Baseline is 18 execute plus three full status calls across six sessions, with initialization and extra fast/restart samples separate. Use the same actions/workload for paired conditions. Report first-use/cache misses and failures. p95 is UNKNOWN for fewer than 20 samples. Check BENCH_ENVIRONMENT.json for run-order and host/background limitations. Historical AG timings are descriptive until machine/workload comparability is proven.
+
+Do not restart an existing queue or overwrite its checkpoint. The benchmark queue and read-only audit queue are one-shot review helpers. Current in-flight roots/process sessions are in WORK_CHECKPOINT.json and their matrices. Source smoke is an archived intermediate revision and must remain read-only.
+
+## Remaining operating limits
+
+Fixture protocol/guard/state parity does not establish COLIEE semantic quality or live performance/cost. Bounded attempts do not imply six COMPLETE sessions: only native search query terminal proof can establish COMPLETE. All 58 rows must distinguish concluded, pending, validly skipped and blocked without inventing verdicts. AG's separately authorized follow-up may continue clean mock sessions to terminal or an evidenced blocker, while preserving historical usage and all errors/retries/unknowns. A separate decision is required before any live operation.

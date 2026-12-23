@@ -1,0 +1,32 @@
+{
+  "status": "PASS_REVIEW_ONLY_CANDIDATE",
+  "random_equivalence_cases": 500,
+  "synthetic_samples": [
+    {
+      "mode": "materialized",
+      "wall_seconds": 0.6580476999952225,
+      "python_allocation_peak_bytes": 72664210,
+      "digest": "5b7108a6d7d432c97576cb8ef2246c05ad0c613ef615847e03a01734d4a2d148"
+    },
+    {
+      "mode": "streaming",
+      "wall_seconds": 0.479195100007928,
+      "python_allocation_peak_bytes": 586376,
+      "digest": "5b7108a6d7d432c97576cb8ef2246c05ad0c613ef615847e03a01734d4a2d148"
+    }
+  ],
+  "notes": [
+    "Exact normalized byte representation and digest preserved in generated cases.",
+    "Synthetic allocation benchmark only, not native performance or process RSS.",
+    "Not enabled in production during smoke freeze.",
+    "Reviewer found str-subclass sort fast path mismatch; exact-type key check fixed before adoption.",
+    "Source component measurements refer to archived measured_v1; source projection has ordinary JSON keys. Final candidate changes only subclass fallback/bounded literal-cache accounting."
+  ],
+  "candidate_leaf_cache": "At most8MiB per call; immutable string literals up to1MiB; disposed after hash; no cache of mutable fields",
+  "candidate_key_cache": "At most4096 immutable string keys per call; values never omitted",
+  "candidate_source_sha256": "51a827f71036aabdc2d3a8203b21cf8cddb9f1dec8d816a2f6531207af61fd9a",
+  "measured_v1_source": "streaming_candidate_measured_v1.py",
+  "reviewer_str_subclass_regression": "PASS",
+  "shared_alias_mutation_between_calls": "PASS",
+  "unicode_surrogate_typed_keys": "PASS"
+}
