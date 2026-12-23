@@ -1,6 +1,6 @@
 # CM4 — điểm vào hiện hành
 
-**23/12/2026 · 10:20 giờ Việt Nam · [AG đã kiểm R3.6b.1](plan/CM4_R36B1_OFFLINE.md).** Đạt kiểm offline giới hạn tại b49f4c1. Sáu phiên chưa hoàn tất. Đề xuất R3.6b.2 về hiệu năng và kiểm terminal chờ duyệt. Giữ Review gốc. Chưa duyệt R3.6c, prepare campaign thật, seal vận hành hoặc inference.
+**23/12/2026 · 10:25 giờ Việt Nam · Đã duyệt [R3.6b.2 offline](plan/CM4_R36B2_OFFLINE.md).** Codex Runtime đo và tối ưu worker, state và status từ b49f4c1. AG kiểm độc lập bản cuối đến terminal hoặc blocker có bằng chứng. Giữ Review gốc. Hoãn R3.6c, prepare campaign thật, seal vận hành và inference.
 
 **22/12/2026 · 16:13 giờ Việt Nam · Đã nghiệm thu [R3.6a và mở R3.6b offline](plan/CM4_R36AB_OFFLINE.md).** Codex và AG xác minh cùng commit `d46ad3d`. Triển khai runner thử nghiệm sáu phiên và dừng sau bàn giao. Giữ Review gốc, Case Profile và Advisory OFF. Tạm dừng Q4.3c và Q4.4b. Chưa duyệt R3.6c, prepare, mở rộng pilot hay inference.
 

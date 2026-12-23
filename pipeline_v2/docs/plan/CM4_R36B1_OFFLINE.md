@@ -8,7 +8,7 @@ Sau ba vòng, ma trận 58 khóa riêng có 6 CONCLUDED dạng unresolved và 52
 
 Ba vòng mất 3.231,8 giây. Tổng 18 execute 2.092,0 giây, preflight 717,1 giây và ba status 276,6 giây. Theo AG, startup trong native_factory.build có trung vị 38,50 / 80,64 / 104,55 giây cho prefix 385 / 723 / 957. Chưa tách thời gian từng thành phần bên trong. lifecycle.py tạo subprocess cho execute và _status gọi worker cho từng phiên đã khởi tạo. Giới hạn worker là 600 giây, khác giới hạn 720 giây của subprocess CLI trong lifecycle_probe. Không xem tỷ lệ timeout so với trung vị là bảo đảm an toàn.
 
-## Đề xuất R3.6b.2 chờ duyệt
+## Đã duyệt ngày 23/12 · [Kế hoạch và prompt R3.6b.2](CM4_R36B2_OFFLINE.md)
 
 1. Codex Runtime đo từng tầng dựng native, ledger, Engine, tokenizer, kiểm pins, xử lý action và status. Đối chứng cold hiện hành với thử nghiệm giữ worker theo phiên có giới hạn tài nguyên, ưu tiên một phiên mở tại một thời điểm. Tách thời gian lần đầu, lượt tiếp theo và sau restart. Chỉ tối ưu thành phần có số đo. Giữ đường cold làm đối chứng và phục hồi từ nguồn bền vững.
 2. Giữ đúng một request tối đa mỗi execute, không tự chạy vòng lặp ngầm. Kiểm lại binding, head, STOP, reservation và quyền trước mỗi lần. Không dùng cache làm bằng chứng delivery. Status nhanh phải nêu nguồn, độ mới và UNKNOWN khi không khớp. Giữ kiểm đầy đủ độc lập. Lỗi precondition xuất JSON có cấu trúc và exit code phù hợp. Chạy lại crash, timeout, đổi worker, rò state, cleanup, không gửi trùng.
