@@ -1,5 +1,7 @@
 # R3.6b.2 · Hiệu năng runner và kiểm kết thúc phiên
 
+**24/12/2026 · [Quyền triển khai song song và quy trình bàn giao AG](CM4_R36B3_P1_OFFLINE.md)**. Giữ nguyên tiến trình B2 và các bước tự động đã xếp lịch. Không cần chờ B2 để viết code B3 cách ly. Các điều kiện nghiệm thu B2 giữ nguyên.
+
 **Cập nhật 23/12 lúc 23:06**. Audit hiệu năng trung gian tại 144dbb7 đã có. Giữ suite đang chạy và kiểm độc lập bản cuối. Xem [quyết định chuyển mốc và prompt P1](CM4_R36B3_P1_OFFLINE.md). Chưa nghiệm thu R3.6b.2.
 
 ## Bốn quyết định ngày 23/12/2026

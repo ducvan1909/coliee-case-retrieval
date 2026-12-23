@@ -1,5 +1,14 @@
 # R3.6b.3 và P1 · Một vòng tối ưu runner cuối và audit production Review
 
+## Quyết định 24/12/2026 · Triển khai song song
+
+Người dùng cho phép Codex viết code và kiểm thử nhẹ B3 ngay trong khi B2 tiếp tục validation bản sửa race. Thay các hướng dẫn trước đây yêu cầu chờ B2 xong mới viết code. Không thay điều kiện nghiệm thu. Mốc 6/18 warm contiguous là tiến độ được báo, không dùng để suy ra lượt còn trống.
+
+- **Codex Runtime** tạo worktree sạch riêng, nhánh codex/r36b3-runner từ checkpoint 169a04d4e880330afc9a36c9816b2486841b7102. Ghi riêng SHA checkpoint và revision thực chạy theo freeze. Không chuyển nhánh, thay môi trường, sửa file, root, registry, worker hay fixture của suite B2 đang chạy. Chỉ chạy unit test nhẹ với mock riêng, hoãn khi có tranh chấp tài nguyên.
+- **Phân công chạy**. Tiến trình hiện tại giữ toàn bộ bước đang chạy và đã xếp lịch tự động. Codex ghi trong bàn giao phần đã xong, đang chạy, đã xếp lịch và phần độc lập chưa giao. Ghi SHA, freeze, lệnh, root, log, checkpoint, trạng thái in-flight và người phụ trách. Không dừng suite để chuyển việc. Nếu suite đã bao gồm mọi bước, AG chỉ theo dõi đọc và kiểm artifact.
+- **AG được phép chạy offline** các phần chưa khởi chạy đã được Codex bàn giao rõ, trên đúng revision và root fixture riêng. Kiểm tiến trình và lịch tự động trước khi chạy. Một phép đo chỉ có một bên chạy. Không tiếp quản root sống, không gửi lại UNKNOWN, không khởi chạy lại để né STOP hoặc lỗi. Nếu không rõ quyền sở hữu thì chỉ đọc và đối soát. Không chạy tải nặng đồng thời với B2 hoặc profiling P1.1.
+- **Trước benchmark B3** phải có kết quả B2 đầy đủ cho cả hai lịch, parity và recovery trên bản sửa race. Đối chiếu B3 với SHA cuối B2, tích hợp mọi sửa lỗi liên quan và kiểm lại phần bị ảnh hưởng. Khi B2 chưa đạt, chỉ giữ B3 ở mức phát triển cách ly. Sau khi đạt và nhận bàn giao, AG được chạy kiểm chứng B3 offline theo phạm vi dưới đây mà không cần xin duyệt lại. Chưa mở vận hành thật.
+
 **Cập nhật 23/12 lúc 23:39**. P1 đã nghiệm thu ở mức xác định hướng điều tra. Chuyển phần đo chi tiết sang [P1.1](CM4_P11_CONTEXT_PROFILING.md). R3.6b.2 tiếp tục theo điều kiện bên dưới, giữ nguyên suite cũ và tách bản kiểm sửa race. P1.1 không mở thêm vòng tối ưu runner.
 
 Đã duyệt ngày 23/12/2026. Đọc [quy tắc điều phối](../../../AGENTS.md), [trạng thái hiện hành](../CM4_CURRENT.md) và [contract R3.6b.2](CM4_R36B2_OFFLINE.md) từ main. Các nhánh công việc có thể chưa chứa hướng dẫn mới.
@@ -10,10 +19,10 @@ Gói AG tại pipeline_v2/reviews/cm4_r36b_2_performance_ag_20261223/ khớp 7/7
 
 Chỉ offline. Giữ Review gốc, Case Profile và Advisory OFF. Không sửa production, runtime lịch sử, guard, pins, nguồn, snapshot hoặc báo cáo cũ. Không prepare, seal hoặc resume campaign thật, không provider, retrieval mới, inference hay deploy. Giữ operational_ready=false.
 
-## Prompt Codex Runtime · Hoàn tất R3.6b.2 rồi triển khai R3.6b.3
+## Prompt Codex Runtime · Hoàn tất R3.6b.2 và triển khai R3.6b.3 song song
 
 1. Trên codex/r32b-runtime-compat, giữ suite hiện có. Không restart để đổi số liệu. Hoàn tất lịch luân phiên, so cold/warm/restart và ma trận recovery theo R3.6b.2. Bàn giao riêng full SHA, kết quả và giới hạn cho AG kiểm độc lập. Nếu có sai khác về bằng chứng, quyền, trạng thái hoặc gửi trùng, xử lý trong mốc hiện tại rồi kiểm lại. Nếu chưa chứng minh được tính đúng đắn, báo blocker. Không dùng tốc độ để vượt điều kiện này.
-2. Từ commit R3.6b.2 đã kiểm đúng đắn, ghi rõ parent và tách thay đổi R3.6b.3. Chỉ sửa pipeline_v2/experiments/cm4_r36_runner/ và thêm pipeline_v2/reviews/cm4_r36b_3_runner/. Main giao implementer và tester_advanced kiểm bản cuối. Giữ cold làm đối chứng và đường phục hồi. Không sửa thư mục báo cáo R3.6b.2 đã bàn giao.
+2. Trên worktree B3 riêng, ghi rõ parent và tách thay đổi R3.6b.3. Chỉ sửa pipeline_v2/experiments/cm4_r36_runner/ và thêm pipeline_v2/reviews/cm4_r36b_3_runner/. Main giao implementer và tester_advanced kiểm bản cuối. Giữ cold làm đối chứng và đường phục hồi. Không sửa thư mục báo cáo R3.6b.2 đã bàn giao.
 3. Ưu tiên giảm công việc trùng trong một execute. Lập bảng dữ liệu được dùng lại, chủ sở hữu, thời hạn, điều kiện mất hiệu lực và cách kiểm thay đổi giữa lúc xác minh và sử dụng. Xem xét package verification, memory seal, sparse assets và replay oracle. Chỉ dùng lại kết quả trên cùng dữ liệu đã chứng minh bất biến. Metadata file và code pins riêng lẻ không chứng minh nội dung. Nếu thiếu bảo đảm thì kiểm đầy đủ, nếu nguồn không đáng tin thì chặn.
 4. Giữ kiểm an toàn trên từng lượt. Chỉ chuyển đối chứng thuần túy ra khỏi execute khi chứng minh lỗi tương ứng vẫn được phát hiện trước hành động có tác dụng. Không đơn thuần tắt seal, giảm tần suất kiểm hoặc bỏ oracle để đạt số đo. Báo cả thời gian đối chứng tách riêng và tổng toàn quy trình.
 5. Kiểm cùng workload R3.6b.2, ba prefix, sáu phiên, hai lịch, 18 execute và ba status mỗi lịch cho mỗi đường. Kiểm sửa nội dung giữ metadata, đổi file khi đang đọc, sửa state trong RAM, prefix bị sửa, suffix đứt, đổi phiên, stale status, STOP, crash, lease, UNKNOWN và chống gửi trùng. Giữ giới hạn một HTTP mock mỗi execute. Đối chiếu payload cuối, evidence, grants, receipt, verdict, state, accounting với cold và full replay. Giữ nguyên quyền và provenance.

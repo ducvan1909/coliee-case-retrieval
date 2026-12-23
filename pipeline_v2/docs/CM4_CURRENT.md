@@ -1,5 +1,7 @@
 # CM4 — điểm vào hiện hành
 
+**24/12/2026 · 00:06 giờ Việt Nam · [Đã mở triển khai B3 song song](plan/CM4_R36B3_P1_OFFLINE.md)**. Thay điều kiện chờ B2 trước khi viết code. Codex làm B3 trên worktree riêng và test nhẹ ngay. Giữ validation B2 đang chạy. AG được chạy các phần kiểm offline chưa khởi chạy sau bàn giao rõ phạm vi. B2 phải đạt correctness trước benchmark nặng và nghiệm thu B3. Không đổi P1.1, không chạy thật.
+
 **23/12/2026 · 23:39 giờ Việt Nam · [P1.1 offline đã duyệt](plan/CM4_P11_CONTEXT_PROFILING.md)**. P1 đủ để chọn hướng đo. Chưa xác nhận nguyên nhân hoặc savings. Codex riêng làm P1.1a, AG chuẩn bị P1.1b ngay và đo sau bàn giao. R3.6b.2 tại 169a04d đang kiểm bản sửa race, chưa mở R3.6b.3. Giữ nguyên lộ trình runner và giới hạn vận hành.
 
 **23/12/2026 · 23:06 giờ Việt Nam · Đã duyệt [R3.6b.3 và P1](plan/CM4_R36B3_P1_OFFLINE.md)**. Codex hoàn tất kiểm đúng đắn R3.6b.2 trước khi triển khai một vòng tối ưu runner cuối. AG bắt đầu audit P1 offline trên đường production Review ngay. Chưa nghiệm thu R3.6b.2. Sau vòng này chọn đường đã kiểm chứng để quay lại đánh giá chất lượng. Chưa duyệt sửa production, R3.6c hoặc inference.
