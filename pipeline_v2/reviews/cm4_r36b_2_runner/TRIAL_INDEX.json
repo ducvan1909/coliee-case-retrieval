@@ -1,0 +1,76 @@
+{
+  "profile": "R36B2_TRIAL_PROVENANCE_INDEX",
+  "updated_utc": "2026-12-23T09:47:34.832328+00:00",
+  "current_code_freeze": "FINAL_CODE_FREEZE.json",
+  "source_code_changed_since_124tests": false,
+  "operational_ready": false,
+  "savings_proven": false,
+  "trials": [
+    {
+      "name": "prior_C_privacy_candidate",
+      "evidence": "PRIVACY_FIX_STOP_CHECKPOINT.json",
+      "status": "EXPLICIT_STOP_PRIVACY_BUG_FIXED",
+      "new_native_attempts": 9,
+      "http_mock": 9,
+      "committed": 9,
+      "unknown_outcomes": 0,
+      "complete_matched_benchmark": false,
+      "root_reuse": false
+    },
+    {
+      "name": "first_final_suite_prepare",
+      "evidence": "final_suite/FINAL_SUITE.json",
+      "status": "SOURCE_OVERLAP_GUARD_REJECTED_BEFORE_REQUEST",
+      "new_native_attempts": 0,
+      "http_mock": 0,
+      "complete_matched_benchmark": false,
+      "root_reuse": false
+    },
+    {
+      "name": "final_suite_v2_host_interruption",
+      "evidence": "HOST_INTERRUPTED_TRIAL_ACCOUNTING.json",
+      "reconciliation": "HOST_INTERRUPTION_V2_RECONCILIATION.json",
+      "status": "9COMMITTED_NO_SEND_RECONCILIATION_PASS",
+      "new_native_attempts": 9,
+      "http_mock": 9,
+      "committed": 9,
+      "unknown_outcomes": 0,
+      "interrupted_command_timing": "UNKNOWN",
+      "complete_matched_benchmark": false,
+      "root_reuse_for_new_requests": false
+    },
+    {
+      "name": "final_suite_v3_process_lifetime_setup",
+      "evidence": "final_suite_v3/FINAL_SUITE.json",
+      "status": "PUBLIC_STOP_DURING_PREFLIGHT_SEAL_BLOCKED",
+      "new_native_attempts": 0,
+      "http_mock": 0,
+      "preflight_pass": true,
+      "complete_matched_benchmark": false,
+      "root_reuse": false
+    },
+    {
+      "name": "v4_bootstrap_only",
+      "evidence": "final_suite_v4_bootstrap.stderr.txt",
+      "status": "STARTUP_JOB_MEMBERSHIP_ASSERT_BEFORE_SUITE",
+      "new_native_attempts": 0,
+      "http_mock": 0,
+      "suite_directory_created": false
+    },
+    {
+      "name": "final_suite_v5_measurement_replicate",
+      "evidence": "FINAL_SUITE_LAUNCH_V5.json",
+      "status": "RUNNING_INDEPENDENT_FINAL_SUITE",
+      "same_freeze": true,
+      "same_scope_workload_and_E_volume": true,
+      "root_policy": "NEW_ROOT_FOR_EACH_CONDITION_NO_PRIOR_COMMAND_REPLAY",
+      "launch_reason": "Obtain full matched timing population after host interruption; prior partial usage retained",
+      "complete_matched_benchmark": false
+    }
+  ],
+  "limits": [
+    "All prior partial measurements, blocked CLI commands and setup time are retained in their original matrices.",
+    "A replicate does not erase previous usage or turn an interrupted command into a savings claim.",
+    "Each fixture registry retains original421 historical requests including3retries; prefix history is data, never new inference in this task."
+  ]
+}

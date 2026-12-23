@@ -55,3 +55,12 @@ run_final_suite.py is the new one-shot wrapper, with --output <new-report-direct
 
 
 A temp base inside the original checkout/cache is prohibited by the existing immutable-source guard. The earlier final_suite prepare failure has zero native requests/HTTP calls and is retained. Use only a freshly owned base outside original cache/reviews/pilot/runtime/assets roots; validate it with the original guard and inherit TEMP/TMP consistently for the entire paired suite. Never alter that guard or an old seal to make a location pass.
+
+
+## Active durable trial
+
+Current measurement output: final_suite_v5/FINAL_SUITE.json. Current controller metadata: FINAL_SUITE_LAUNCH_V5.json; process launch proof: FINAL_SUITE_V5_PROCESS_LAUNCH.json. Read live status before starting any helper. Do not launch another suite while this one is active. The standard-library supervisor is independent of a chat/tool interruption; the real test interpreter remains project .venv/Scripts/python.exe.
+
+The host-interrupted final_suite_v2 root has nine COMMITTED requests and was reconciled without sending, with timing UNKNOWN for the interrupted command. It is retained for recovery evidence and must not be replayed as a new benchmark. Trial v3 was explicitly STOPPED at preflight/seal with zero requests; v4 stopped at a bootstrap-only check before any suite directory was created. TRIAL_INDEX.json distinguishes these conditions. Keep all previous mock usage, error/setup observations and missing timing in the final cost accounting.
+
+To cancel active offline work, inspect the suite's exact current root and use its public fixture STOP command with that process's OS-temp base. Preserve the source, code pins and all uncertain outcomes. Do not infer termination from a stale PID or start an alternate command ID to bypass a pending command. After cancellation/reconciliation, verify owned process/lease exit before cleanup. No real run or provider operation is authorized by this handoff.

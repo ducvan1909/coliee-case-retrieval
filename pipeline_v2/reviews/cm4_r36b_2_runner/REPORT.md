@@ -16,3 +16,8 @@ All work is offline fixture/HTTP mock with network denied, Case Profile OFF, Adv
 
 
 The first attempt to launch the repaired suite failed at prepare because the selected temp parent was inside the immutable source cache. It admitted zero native requests, made zero HTTP mock calls and created no native event database. The failure and its root remain retained. The source guard was not changed. A new private OS-temp parent E:/r36t-52b13f10 was checked with the original guard against seven protected roots; fresh final_suite_v2 is the replacement execution, not a continuation of the failed root.
+
+
+Host interruption recovery: final_suite_v2 was interrupted after nine COMMITTED mock attempts. Public fixture resume reconciled the lost reply/ACK with exactly nine HTTP calls before and after, unchanged registry/accounting and no pending command. End-to-end timing of the interrupted command remains UNKNOWN. That partial trial is retained in HOST_INTERRUPTED_TRIAL_ACCOUNTING.json and is not a complete benchmark. No committed request was resent.
+
+The current complete measurement replicate is final_suite_v5 under the unchanged FINAL_CODE_FREEZE.json. A standard-library supervisor is independent of the tool process lifetime; all actual suites, tests and native workers still use the project venv. No-op and process ownership checks are recorded in DETACHED_LIFETIME_PROBE.json and FINAL_SUITE_V5_PROCESS_LAUNCH.json. Prior launch/setup failures admitted zero requests and remain retained. TRIAL_INDEX.json is the central trial provenance map; previous partial usage/setup time must be included in the cost of verification.
