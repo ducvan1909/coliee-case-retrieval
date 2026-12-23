@@ -1,0 +1,13 @@
+# Safety checks and measured performance limits
+
+The final native worker is c0bbddbd261a956d90d1023021cee49581adaeb620cec76c894bf49c66593382, implementation checkpoint ce20a3d. The first contiguous warm session recorded controller wall 200.9792 / 216.6286 / 276.3358 seconds, all PASS with one committed mock request each. These three samples lack their matched cold controls and do not establish a speedup. The third use includes the periodic reconstruction oracle.
+
+The first command measured memory_seal.after at 45.2740 wall seconds within cache_seal_persist.total 48.4006 seconds; these timings are nested. Its post-main-GC working set was 1,572,896,768 bytes, lifetime peak 2,490,007,552 bytes. This is actual first-use cache miss data, not a warm-hit median or a per-request peak. BENCHMARK_MATRIX.json and raw command outputs remain authoritative while measurement proceeds.
+
+Independent review considered replacing memory seal hashing with fresh reconstruction plus structural equality on every turn. That substitution is not proven equivalent with the current projection. The memory seal includes every RuntimeSnapshot attribute except the ledger handle, plus five explicit Engine transient caches. The replay oracle excludes bookkeeping/lazy-projection fields because their materialization history differs between cold and retained objects. Those excluded fields remain protected by the memory seal.
+
+Existing oracle exclusions are stats, depth, generation, projection_epoch, _identity, _snapshot, _guard_catalog_refs, _guard_fetched, _guard_delivered, _guard_assessments and _guard_assessments_dirty. The explicit Engine cache seal covers _observed_excerpts, _expansion_previews, _survey_previews, _generation_pending and _reply_metadata. Using only the current replay projection would remove protection. No such substitution, new exclusion, check-frequency reduction or guard change is part of this freeze.
+
+A future experiment could prove an exhaustive field partition, run structural reconstruction comparison for all ledger-derived fields and retain typed seals for every remaining field. Unknown/new fields would have to block reuse. The retained _snapshot may itself be large, and extra replay may erase the benefit. This proposal has no measured end-to-end result or current integration authorization.
+
+Current content checks, full native asset validators, exact raw ledger prefix/sequence checks, database byte hashes, grant/delivery/receipt/cite guards and durable reservations remain active. Performance target failure must be reported honestly with the cold fallback retained. Fixture latency, an isolated hashing microbenchmark, unfinished sessions and zero mock cost do not establish live savings or semantic quality.
