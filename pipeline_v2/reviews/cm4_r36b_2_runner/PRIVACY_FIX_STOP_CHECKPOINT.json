@@ -1,0 +1,593 @@
+{
+  "profile": "R36B2_MANDATORY_CLI_PRIVACY_FIX_CONTROLLED_FIXTURE_STOP",
+  "status": "STOPPED_ALL9COMMITTED_NATIVE_WORKER_EXIT_PROVEN",
+  "root": "C:\\Users\\ducva\\AppData\\Local\\Temp\\r36b1-58851884",
+  "reason": "Independent synthetic probes confirm argv value echoed in CLI_USAGE JSON; no actual credentials used",
+  "created_utc": "2026-12-23T07:15:42.652702+00:00",
+  "benchmark_last_command": {
+    "index": 13,
+    "command": "execute",
+    "extra": [
+      "--session",
+      "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f",
+      "--worker",
+      "warm",
+      "--command-id",
+      "baseline-1e3d5c83712e-3"
+    ],
+    "phase": "baseline",
+    "status": "RUNNING",
+    "output": "013-execute.json",
+    "start_utc": "2026-12-23T07:13:12.370443+00:00",
+    "pid": 5844
+  },
+  "registry_before": {
+    "identity": "cdaa8b67f63192e5d4df68a9d722cb3d9bddbe5ab8527194fc01d1c6bfd070c6",
+    "sessions": [
+      {
+        "id": "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7",
+        "state": "ACTIVE",
+        "head": "dbd2bcc20b1eefef7bf7b9d9dafc6412fccc823505dceee46525a8dd521a5680"
+      },
+      {
+        "id": "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f",
+        "state": "ACTIVE",
+        "head": "4573c29ecbc9e70afe8c6404478187528159f8aa5227f4ecc12871d5c59a706d"
+      },
+      {
+        "id": "ab34ab7a0b8802926eadf0a795952c3b801649372fbf7f40df62829020aa08a0",
+        "state": "ACTIVE",
+        "head": "4da528987d34ebc4494ce6e757f6f2936784ec8cdf3b30b2ca1770140fae7c3d"
+      },
+      {
+        "id": "b55400c901e2a8bef8f4efad362acce54639e286c29ccb08ccd517dd85523d0e",
+        "state": "ACTIVE",
+        "head": "10f1d803ae84314366b07dfec9c02227d0a645b63ce35e5faa0c3c7c8137abf1"
+      },
+      {
+        "id": "bed245e91f785e0f8ac04568f00bfb795c398be4f42f7824a27a136580146607",
+        "state": "ACTIVE",
+        "head": "2580a409bc536c417164f1764a80612429f4927dbcb7a565a2c09c4866f43ce5"
+      },
+      {
+        "id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+        "state": "ACTIVE",
+        "head": "fc3ff07a6856650e92f490b5414e64f73f205e4179bccb70111135fac78b0dd5"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "8b2b1d4fdeda6be8be79ab20cf30aa136715143b0f59c8067802213fc61f1df9",
+        "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+        "native_id": "90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73",
+        "payload_binding": "e627ecd83dccafc655f47211fb2b7dc5d813095d419807977b7cc9c3efba0a82",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1680,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"8b2b1d4fdeda6be8be79ab20cf30aa136715143b0f59c8067802213fc61f1df9\",\"input_tokens\":1680,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1680},\"backend\":\"openrouter\",\"call_id\":\"fixture-90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"http_elapsed_ms\":108.61880000447854,\"http_status\":200,\"input_tokens\":1680,\"latency_ms\":null,\"local_estimated_input_tokens\":1680,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"output_tokens\":10,\"payload_binding\":\"e627ecd83dccafc655f47211fb2b7dc5d813095d419807977b7cc9c3efba0a82\",\"received_response\":true,\"request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"session_id\":\"c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "2202e110c7574a9a59aade8da615c6f307e527c56c4f4fef5f34cf80d20e8035"
+      },
+      {
+        "id": "36b8b7d8248bb9e0411813a60f468b41b57c87e11190fbe9919a562e255c9c98",
+        "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+        "native_id": "70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d",
+        "payload_binding": "df1caa57167f3dc90c8a4ea2cc8d5ae50b5140d1ea6042a73befe6e7637f5f1d",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":5563,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"conclude_candidate\\\", \\\"args\\\": {\\\"citation_relation\\\": \\\"unresolved\\\", \\\"a_refs\\\": [\\\"r1\\\"], \\\"identity_refs\\\": [], \\\"b_refs\\\": [], \\\"reason\\\": \\\"Offline synthetic fixture: evidence is insufficient; no quality conclusion.\\\", \\\"ready\\\": true, \\\"missing_reason\\\": \\\"Offline fixture does not establish semantic citation identity.\\\"}}\",\"attempt_id\":\"36b8b7d8248bb9e0411813a60f468b41b57c87e11190fbe9919a562e255c9c98\",\"input_tokens\":5563,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":5563},\"backend\":\"openrouter\",\"call_id\":\"fixture-70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"http_elapsed_ms\":91.736000002129,\"http_status\":200,\"input_tokens\":5563,\"latency_ms\":null,\"local_estimated_input_tokens\":5563,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"output_tokens\":10,\"payload_binding\":\"df1caa57167f3dc90c8a4ea2cc8d5ae50b5140d1ea6042a73befe6e7637f5f1d\",\"received_response\":true,\"request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"session_id\":\"c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "1817954f973c6c2a94f8b5cfe7ec6e292ab7c6ba36437b46cf15de345164af60"
+      },
+      {
+        "id": "37422b80b205828b260aba8f8105ae031e69200d6d68dc56d53942a6672c5b81",
+        "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+        "native_id": "bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490",
+        "payload_binding": "058de35c47b78141c894601dbfa8ea9f9853a32e5d8b96dcf3000515d38db2b5",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1591,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"37422b80b205828b260aba8f8105ae031e69200d6d68dc56d53942a6672c5b81\",\"input_tokens\":1591,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1591},\"backend\":\"openrouter\",\"call_id\":\"fixture-bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"http_elapsed_ms\":89.36260000336915,\"http_status\":200,\"input_tokens\":1591,\"latency_ms\":null,\"local_estimated_input_tokens\":1591,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"output_tokens\":10,\"payload_binding\":\"058de35c47b78141c894601dbfa8ea9f9853a32e5d8b96dcf3000515d38db2b5\",\"received_response\":true,\"request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"session_id\":\"c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "fc3ff07a6856650e92f490b5414e64f73f205e4179bccb70111135fac78b0dd5"
+      },
+      {
+        "id": "8203098468ad9a113b8d36d3cdc75bd8a6316ac04d23967d8e2370be4adc8a17",
+        "session_id": "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7",
+        "native_id": "90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73",
+        "payload_binding": "1cadb3311ce629e224bd9991b6557c9c017df3be1cc0c54206fb9a444f274506",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1660,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"8203098468ad9a113b8d36d3cdc75bd8a6316ac04d23967d8e2370be4adc8a17\",\"input_tokens\":1660,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1660},\"backend\":\"openrouter\",\"call_id\":\"fixture-90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"http_elapsed_ms\":88.49600001121871,\"http_status\":200,\"input_tokens\":1660,\"latency_ms\":null,\"local_estimated_input_tokens\":1660,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"output_tokens\":10,\"payload_binding\":\"1cadb3311ce629e224bd9991b6557c9c017df3be1cc0c54206fb9a444f274506\",\"received_response\":true,\"request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"session_id\":\"172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "b286823038c47cb0f54a9bdd6f9ccb4b96ada47da3d703778facb44c57bff4d2"
+      },
+      {
+        "id": "7b5d6fb7eab9f091151cd02cdc1257a769061a3301244526c7d78ba1787a3f53",
+        "session_id": "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7",
+        "native_id": "70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d",
+        "payload_binding": "9230cf28eb3f4ce23e4f0f594f5484e0f2e53c5f569f72c949dbeec2abd438fd",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":5563,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"conclude_candidate\\\", \\\"args\\\": {\\\"citation_relation\\\": \\\"unresolved\\\", \\\"a_refs\\\": [\\\"r1\\\"], \\\"identity_refs\\\": [], \\\"b_refs\\\": [], \\\"reason\\\": \\\"Offline synthetic fixture: evidence is insufficient; no quality conclusion.\\\", \\\"ready\\\": true, \\\"missing_reason\\\": \\\"Offline fixture does not establish semantic citation identity.\\\"}}\",\"attempt_id\":\"7b5d6fb7eab9f091151cd02cdc1257a769061a3301244526c7d78ba1787a3f53\",\"input_tokens\":5563,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":5563},\"backend\":\"openrouter\",\"call_id\":\"fixture-70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"http_elapsed_ms\":90.86460000253282,\"http_status\":200,\"input_tokens\":5563,\"latency_ms\":null,\"local_estimated_input_tokens\":5563,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"output_tokens\":10,\"payload_binding\":\"9230cf28eb3f4ce23e4f0f594f5484e0f2e53c5f569f72c949dbeec2abd438fd\",\"received_response\":true,\"request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"session_id\":\"172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "606ded3aae0b053609971871a23d738ab61302d855efb5907382ca0ae89c7815"
+      },
+      {
+        "id": "58b967269ebc52a6a9607bb0471929b9c623c21a309fdb2ac9b0e18fea39a2d0",
+        "session_id": "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7",
+        "native_id": "bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490",
+        "payload_binding": "83c0fcec9ad7b8ba9bb04c6eb74e93e2854fc8349cd38e8fd9b239b141a20dec",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1571,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"58b967269ebc52a6a9607bb0471929b9c623c21a309fdb2ac9b0e18fea39a2d0\",\"input_tokens\":1571,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1571},\"backend\":\"openrouter\",\"call_id\":\"fixture-bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"http_elapsed_ms\":76.18360000196844,\"http_status\":200,\"input_tokens\":1571,\"latency_ms\":null,\"local_estimated_input_tokens\":1571,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"output_tokens\":10,\"payload_binding\":\"83c0fcec9ad7b8ba9bb04c6eb74e93e2854fc8349cd38e8fd9b239b141a20dec\",\"received_response\":true,\"request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"session_id\":\"172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "dbd2bcc20b1eefef7bf7b9d9dafc6412fccc823505dceee46525a8dd521a5680"
+      },
+      {
+        "id": "6b53d394a2b5a70860d36f1036f148da12c16b84b48fee0655deb2ebc3b7d7bf",
+        "session_id": "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f",
+        "native_id": "a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549",
+        "payload_binding": "23d32a428dc47f7ff2137a0077e5fc9a86d4d4dfb9c528c0da21427703a1bfbf",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1688,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"6b53d394a2b5a70860d36f1036f148da12c16b84b48fee0655deb2ebc3b7d7bf\",\"input_tokens\":1688,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1688},\"backend\":\"openrouter\",\"call_id\":\"fixture-a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549\",\"http_elapsed_ms\":86.09530000831,\"http_status\":200,\"input_tokens\":1688,\"latency_ms\":null,\"local_estimated_input_tokens\":1688,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549\",\"output_tokens\":10,\"payload_binding\":\"23d32a428dc47f7ff2137a0077e5fc9a86d4d4dfb9c528c0da21427703a1bfbf\",\"received_response\":true,\"request_id\":\"a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549\",\"session_id\":\"1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "44d5832e1390307f8b24264efff6d6025168a2d3eb8bc22c8a4f0b060fc1176e"
+      },
+      {
+        "id": "b2b3386f79c7f0012e593cd90825d152a7997d724d71909a9be3fa30c901aa61",
+        "session_id": "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f",
+        "native_id": "8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486",
+        "payload_binding": "a4e0e78a78876485331a18b72313e35659d41234fa11802419303c957e746712",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":5912,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"conclude_candidate\\\", \\\"args\\\": {\\\"citation_relation\\\": \\\"unresolved\\\", \\\"a_refs\\\": [\\\"r1\\\"], \\\"identity_refs\\\": [], \\\"b_refs\\\": [], \\\"reason\\\": \\\"Offline synthetic fixture: evidence is insufficient; no quality conclusion.\\\", \\\"ready\\\": true, \\\"missing_reason\\\": \\\"Offline fixture does not establish semantic citation identity.\\\"}}\",\"attempt_id\":\"b2b3386f79c7f0012e593cd90825d152a7997d724d71909a9be3fa30c901aa61\",\"input_tokens\":5912,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":5912},\"backend\":\"openrouter\",\"call_id\":\"fixture-8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486\",\"http_elapsed_ms\":87.13359999819659,\"http_status\":200,\"input_tokens\":5912,\"latency_ms\":null,\"local_estimated_input_tokens\":5912,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486\",\"output_tokens\":10,\"payload_binding\":\"a4e0e78a78876485331a18b72313e35659d41234fa11802419303c957e746712\",\"received_response\":true,\"request_id\":\"8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486\",\"session_id\":\"1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "96bc3fa58806e21ee1c22b95961c824a73dfb2e7c867e9450ac9195b544f0417"
+      },
+      {
+        "id": "14321f55e143d7a014e292bda9e8e046589e2ff602292d9ee4de1a23d10ff10d",
+        "session_id": "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f",
+        "native_id": "1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867",
+        "payload_binding": "c794b500612b8168b3cea735064a4e8586e0455a4d2f43383f8e252b4afed8be",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1570,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"14321f55e143d7a014e292bda9e8e046589e2ff602292d9ee4de1a23d10ff10d\",\"input_tokens\":1570,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1570},\"backend\":\"openrouter\",\"call_id\":\"fixture-1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867\",\"http_elapsed_ms\":69.22340000164695,\"http_status\":200,\"input_tokens\":1570,\"latency_ms\":null,\"local_estimated_input_tokens\":1570,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867\",\"output_tokens\":10,\"payload_binding\":\"c794b500612b8168b3cea735064a4e8586e0455a4d2f43383f8e252b4afed8be\",\"received_response\":true,\"request_id\":\"1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867\",\"session_id\":\"1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "4573c29ecbc9e70afe8c6404478187528159f8aa5227f4ecc12871d5c59a706d"
+      }
+    ],
+    "stop": false
+  },
+  "stop_semantics": "Use canonical public fixture STOP; do not kill a native worker or alter sealed pins; preserve all attempts and uncertain outcomes; old root quarantined",
+  "operational_ready": false,
+  "stop_exit_code": 0,
+  "stop_result": {
+    "status": "STOP_REQUESTED",
+    "operational_ready": false,
+    "controller_cli_wall_seconds": 4.086165500004427,
+    "controller_cli_cpu_seconds": 3.765625,
+    "controller_metrics_scope": "CLI process through result assembly; child/server metrics separate; final JSON rendering/flush excluded"
+  },
+  "stop_wall_seconds": 5.374536599993007,
+  "registry_after_stop": {
+    "identity": "cdaa8b67f63192e5d4df68a9d722cb3d9bddbe5ab8527194fc01d1c6bfd070c6",
+    "sessions": [
+      {
+        "id": "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7",
+        "state": "ACTIVE",
+        "head": "dbd2bcc20b1eefef7bf7b9d9dafc6412fccc823505dceee46525a8dd521a5680"
+      },
+      {
+        "id": "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f",
+        "state": "ACTIVE",
+        "head": "4573c29ecbc9e70afe8c6404478187528159f8aa5227f4ecc12871d5c59a706d"
+      },
+      {
+        "id": "ab34ab7a0b8802926eadf0a795952c3b801649372fbf7f40df62829020aa08a0",
+        "state": "ACTIVE",
+        "head": "4da528987d34ebc4494ce6e757f6f2936784ec8cdf3b30b2ca1770140fae7c3d"
+      },
+      {
+        "id": "b55400c901e2a8bef8f4efad362acce54639e286c29ccb08ccd517dd85523d0e",
+        "state": "ACTIVE",
+        "head": "10f1d803ae84314366b07dfec9c02227d0a645b63ce35e5faa0c3c7c8137abf1"
+      },
+      {
+        "id": "bed245e91f785e0f8ac04568f00bfb795c398be4f42f7824a27a136580146607",
+        "state": "ACTIVE",
+        "head": "2580a409bc536c417164f1764a80612429f4927dbcb7a565a2c09c4866f43ce5"
+      },
+      {
+        "id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+        "state": "ACTIVE",
+        "head": "fc3ff07a6856650e92f490b5414e64f73f205e4179bccb70111135fac78b0dd5"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "8b2b1d4fdeda6be8be79ab20cf30aa136715143b0f59c8067802213fc61f1df9",
+        "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+        "native_id": "90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73",
+        "payload_binding": "e627ecd83dccafc655f47211fb2b7dc5d813095d419807977b7cc9c3efba0a82",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1680,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"8b2b1d4fdeda6be8be79ab20cf30aa136715143b0f59c8067802213fc61f1df9\",\"input_tokens\":1680,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1680},\"backend\":\"openrouter\",\"call_id\":\"fixture-90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"http_elapsed_ms\":108.61880000447854,\"http_status\":200,\"input_tokens\":1680,\"latency_ms\":null,\"local_estimated_input_tokens\":1680,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"output_tokens\":10,\"payload_binding\":\"e627ecd83dccafc655f47211fb2b7dc5d813095d419807977b7cc9c3efba0a82\",\"received_response\":true,\"request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"session_id\":\"c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "2202e110c7574a9a59aade8da615c6f307e527c56c4f4fef5f34cf80d20e8035"
+      },
+      {
+        "id": "36b8b7d8248bb9e0411813a60f468b41b57c87e11190fbe9919a562e255c9c98",
+        "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+        "native_id": "70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d",
+        "payload_binding": "df1caa57167f3dc90c8a4ea2cc8d5ae50b5140d1ea6042a73befe6e7637f5f1d",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":5563,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"conclude_candidate\\\", \\\"args\\\": {\\\"citation_relation\\\": \\\"unresolved\\\", \\\"a_refs\\\": [\\\"r1\\\"], \\\"identity_refs\\\": [], \\\"b_refs\\\": [], \\\"reason\\\": \\\"Offline synthetic fixture: evidence is insufficient; no quality conclusion.\\\", \\\"ready\\\": true, \\\"missing_reason\\\": \\\"Offline fixture does not establish semantic citation identity.\\\"}}\",\"attempt_id\":\"36b8b7d8248bb9e0411813a60f468b41b57c87e11190fbe9919a562e255c9c98\",\"input_tokens\":5563,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":5563},\"backend\":\"openrouter\",\"call_id\":\"fixture-70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"http_elapsed_ms\":91.736000002129,\"http_status\":200,\"input_tokens\":5563,\"latency_ms\":null,\"local_estimated_input_tokens\":5563,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"output_tokens\":10,\"payload_binding\":\"df1caa57167f3dc90c8a4ea2cc8d5ae50b5140d1ea6042a73befe6e7637f5f1d\",\"received_response\":true,\"request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"session_id\":\"c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "1817954f973c6c2a94f8b5cfe7ec6e292ab7c6ba36437b46cf15de345164af60"
+      },
+      {
+        "id": "37422b80b205828b260aba8f8105ae031e69200d6d68dc56d53942a6672c5b81",
+        "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+        "native_id": "bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490",
+        "payload_binding": "058de35c47b78141c894601dbfa8ea9f9853a32e5d8b96dcf3000515d38db2b5",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1591,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"37422b80b205828b260aba8f8105ae031e69200d6d68dc56d53942a6672c5b81\",\"input_tokens\":1591,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1591},\"backend\":\"openrouter\",\"call_id\":\"fixture-bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"http_elapsed_ms\":89.36260000336915,\"http_status\":200,\"input_tokens\":1591,\"latency_ms\":null,\"local_estimated_input_tokens\":1591,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"output_tokens\":10,\"payload_binding\":\"058de35c47b78141c894601dbfa8ea9f9853a32e5d8b96dcf3000515d38db2b5\",\"received_response\":true,\"request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"session_id\":\"c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "fc3ff07a6856650e92f490b5414e64f73f205e4179bccb70111135fac78b0dd5"
+      },
+      {
+        "id": "8203098468ad9a113b8d36d3cdc75bd8a6316ac04d23967d8e2370be4adc8a17",
+        "session_id": "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7",
+        "native_id": "90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73",
+        "payload_binding": "1cadb3311ce629e224bd9991b6557c9c017df3be1cc0c54206fb9a444f274506",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1660,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"8203098468ad9a113b8d36d3cdc75bd8a6316ac04d23967d8e2370be4adc8a17\",\"input_tokens\":1660,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1660},\"backend\":\"openrouter\",\"call_id\":\"fixture-90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"http_elapsed_ms\":88.49600001121871,\"http_status\":200,\"input_tokens\":1660,\"latency_ms\":null,\"local_estimated_input_tokens\":1660,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"output_tokens\":10,\"payload_binding\":\"1cadb3311ce629e224bd9991b6557c9c017df3be1cc0c54206fb9a444f274506\",\"received_response\":true,\"request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"session_id\":\"172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "b286823038c47cb0f54a9bdd6f9ccb4b96ada47da3d703778facb44c57bff4d2"
+      },
+      {
+        "id": "7b5d6fb7eab9f091151cd02cdc1257a769061a3301244526c7d78ba1787a3f53",
+        "session_id": "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7",
+        "native_id": "70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d",
+        "payload_binding": "9230cf28eb3f4ce23e4f0f594f5484e0f2e53c5f569f72c949dbeec2abd438fd",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":5563,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"conclude_candidate\\\", \\\"args\\\": {\\\"citation_relation\\\": \\\"unresolved\\\", \\\"a_refs\\\": [\\\"r1\\\"], \\\"identity_refs\\\": [], \\\"b_refs\\\": [], \\\"reason\\\": \\\"Offline synthetic fixture: evidence is insufficient; no quality conclusion.\\\", \\\"ready\\\": true, \\\"missing_reason\\\": \\\"Offline fixture does not establish semantic citation identity.\\\"}}\",\"attempt_id\":\"7b5d6fb7eab9f091151cd02cdc1257a769061a3301244526c7d78ba1787a3f53\",\"input_tokens\":5563,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":5563},\"backend\":\"openrouter\",\"call_id\":\"fixture-70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"http_elapsed_ms\":90.86460000253282,\"http_status\":200,\"input_tokens\":5563,\"latency_ms\":null,\"local_estimated_input_tokens\":5563,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"output_tokens\":10,\"payload_binding\":\"9230cf28eb3f4ce23e4f0f594f5484e0f2e53c5f569f72c949dbeec2abd438fd\",\"received_response\":true,\"request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"session_id\":\"172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "606ded3aae0b053609971871a23d738ab61302d855efb5907382ca0ae89c7815"
+      },
+      {
+        "id": "58b967269ebc52a6a9607bb0471929b9c623c21a309fdb2ac9b0e18fea39a2d0",
+        "session_id": "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7",
+        "native_id": "bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490",
+        "payload_binding": "83c0fcec9ad7b8ba9bb04c6eb74e93e2854fc8349cd38e8fd9b239b141a20dec",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1571,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"58b967269ebc52a6a9607bb0471929b9c623c21a309fdb2ac9b0e18fea39a2d0\",\"input_tokens\":1571,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1571},\"backend\":\"openrouter\",\"call_id\":\"fixture-bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"http_elapsed_ms\":76.18360000196844,\"http_status\":200,\"input_tokens\":1571,\"latency_ms\":null,\"local_estimated_input_tokens\":1571,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"output_tokens\":10,\"payload_binding\":\"83c0fcec9ad7b8ba9bb04c6eb74e93e2854fc8349cd38e8fd9b239b141a20dec\",\"received_response\":true,\"request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"session_id\":\"172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "dbd2bcc20b1eefef7bf7b9d9dafc6412fccc823505dceee46525a8dd521a5680"
+      },
+      {
+        "id": "6b53d394a2b5a70860d36f1036f148da12c16b84b48fee0655deb2ebc3b7d7bf",
+        "session_id": "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f",
+        "native_id": "a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549",
+        "payload_binding": "23d32a428dc47f7ff2137a0077e5fc9a86d4d4dfb9c528c0da21427703a1bfbf",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1688,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"6b53d394a2b5a70860d36f1036f148da12c16b84b48fee0655deb2ebc3b7d7bf\",\"input_tokens\":1688,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1688},\"backend\":\"openrouter\",\"call_id\":\"fixture-a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549\",\"http_elapsed_ms\":86.09530000831,\"http_status\":200,\"input_tokens\":1688,\"latency_ms\":null,\"local_estimated_input_tokens\":1688,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549\",\"output_tokens\":10,\"payload_binding\":\"23d32a428dc47f7ff2137a0077e5fc9a86d4d4dfb9c528c0da21427703a1bfbf\",\"received_response\":true,\"request_id\":\"a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549\",\"session_id\":\"1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "44d5832e1390307f8b24264efff6d6025168a2d3eb8bc22c8a4f0b060fc1176e"
+      },
+      {
+        "id": "b2b3386f79c7f0012e593cd90825d152a7997d724d71909a9be3fa30c901aa61",
+        "session_id": "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f",
+        "native_id": "8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486",
+        "payload_binding": "a4e0e78a78876485331a18b72313e35659d41234fa11802419303c957e746712",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":5912,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"conclude_candidate\\\", \\\"args\\\": {\\\"citation_relation\\\": \\\"unresolved\\\", \\\"a_refs\\\": [\\\"r1\\\"], \\\"identity_refs\\\": [], \\\"b_refs\\\": [], \\\"reason\\\": \\\"Offline synthetic fixture: evidence is insufficient; no quality conclusion.\\\", \\\"ready\\\": true, \\\"missing_reason\\\": \\\"Offline fixture does not establish semantic citation identity.\\\"}}\",\"attempt_id\":\"b2b3386f79c7f0012e593cd90825d152a7997d724d71909a9be3fa30c901aa61\",\"input_tokens\":5912,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":5912},\"backend\":\"openrouter\",\"call_id\":\"fixture-8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486\",\"http_elapsed_ms\":87.13359999819659,\"http_status\":200,\"input_tokens\":5912,\"latency_ms\":null,\"local_estimated_input_tokens\":5912,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486\",\"output_tokens\":10,\"payload_binding\":\"a4e0e78a78876485331a18b72313e35659d41234fa11802419303c957e746712\",\"received_response\":true,\"request_id\":\"8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486\",\"session_id\":\"1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "96bc3fa58806e21ee1c22b95961c824a73dfb2e7c867e9450ac9195b544f0417"
+      },
+      {
+        "id": "14321f55e143d7a014e292bda9e8e046589e2ff602292d9ee4de1a23d10ff10d",
+        "session_id": "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f",
+        "native_id": "1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867",
+        "payload_binding": "c794b500612b8168b3cea735064a4e8586e0455a4d2f43383f8e252b4afed8be",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1570,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"14321f55e143d7a014e292bda9e8e046589e2ff602292d9ee4de1a23d10ff10d\",\"input_tokens\":1570,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1570},\"backend\":\"openrouter\",\"call_id\":\"fixture-1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867\",\"http_elapsed_ms\":69.22340000164695,\"http_status\":200,\"input_tokens\":1570,\"latency_ms\":null,\"local_estimated_input_tokens\":1570,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867\",\"output_tokens\":10,\"payload_binding\":\"c794b500612b8168b3cea735064a4e8586e0455a4d2f43383f8e252b4afed8be\",\"received_response\":true,\"request_id\":\"1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867\",\"session_id\":\"1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "4573c29ecbc9e70afe8c6404478187528159f8aa5227f4ecc12871d5c59a706d"
+      }
+    ],
+    "stop": true
+  },
+  "worker_retirement_exit_code": 0,
+  "worker_retirement": {
+    "status": "RETIRED",
+    "operational_ready": false,
+    "controller_cli_wall_seconds": 3.5685933000058867,
+    "controller_cli_cpu_seconds": 3.28125,
+    "controller_metrics_scope": "CLI process through result assembly; child/server metrics separate; final JSON rendering/flush excluded"
+  },
+  "worker_retirement_wall_seconds": 4.2892215000028955,
+  "owned_worker_pid": 24392,
+  "owned_worker_generation": "8bb20e8a500d42d490418b03ab3390c9",
+  "worker_exit_proof": "ROOT_GENERATION_COMMAND_LINE_MATCH_AND_SYNCHRONIZE_ONLY_PROCESS_HANDLE_SIGNALED",
+  "registry_final": {
+    "identity": "cdaa8b67f63192e5d4df68a9d722cb3d9bddbe5ab8527194fc01d1c6bfd070c6",
+    "sessions": [
+      {
+        "id": "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7",
+        "state": "ACTIVE",
+        "head": "dbd2bcc20b1eefef7bf7b9d9dafc6412fccc823505dceee46525a8dd521a5680"
+      },
+      {
+        "id": "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f",
+        "state": "ACTIVE",
+        "head": "4573c29ecbc9e70afe8c6404478187528159f8aa5227f4ecc12871d5c59a706d"
+      },
+      {
+        "id": "ab34ab7a0b8802926eadf0a795952c3b801649372fbf7f40df62829020aa08a0",
+        "state": "ACTIVE",
+        "head": "4da528987d34ebc4494ce6e757f6f2936784ec8cdf3b30b2ca1770140fae7c3d"
+      },
+      {
+        "id": "b55400c901e2a8bef8f4efad362acce54639e286c29ccb08ccd517dd85523d0e",
+        "state": "ACTIVE",
+        "head": "10f1d803ae84314366b07dfec9c02227d0a645b63ce35e5faa0c3c7c8137abf1"
+      },
+      {
+        "id": "bed245e91f785e0f8ac04568f00bfb795c398be4f42f7824a27a136580146607",
+        "state": "ACTIVE",
+        "head": "2580a409bc536c417164f1764a80612429f4927dbcb7a565a2c09c4866f43ce5"
+      },
+      {
+        "id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+        "state": "ACTIVE",
+        "head": "fc3ff07a6856650e92f490b5414e64f73f205e4179bccb70111135fac78b0dd5"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "8b2b1d4fdeda6be8be79ab20cf30aa136715143b0f59c8067802213fc61f1df9",
+        "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+        "native_id": "90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73",
+        "payload_binding": "e627ecd83dccafc655f47211fb2b7dc5d813095d419807977b7cc9c3efba0a82",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1680,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"8b2b1d4fdeda6be8be79ab20cf30aa136715143b0f59c8067802213fc61f1df9\",\"input_tokens\":1680,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1680},\"backend\":\"openrouter\",\"call_id\":\"fixture-90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"http_elapsed_ms\":108.61880000447854,\"http_status\":200,\"input_tokens\":1680,\"latency_ms\":null,\"local_estimated_input_tokens\":1680,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"output_tokens\":10,\"payload_binding\":\"e627ecd83dccafc655f47211fb2b7dc5d813095d419807977b7cc9c3efba0a82\",\"received_response\":true,\"request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"session_id\":\"c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "2202e110c7574a9a59aade8da615c6f307e527c56c4f4fef5f34cf80d20e8035"
+      },
+      {
+        "id": "36b8b7d8248bb9e0411813a60f468b41b57c87e11190fbe9919a562e255c9c98",
+        "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+        "native_id": "70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d",
+        "payload_binding": "df1caa57167f3dc90c8a4ea2cc8d5ae50b5140d1ea6042a73befe6e7637f5f1d",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":5563,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"conclude_candidate\\\", \\\"args\\\": {\\\"citation_relation\\\": \\\"unresolved\\\", \\\"a_refs\\\": [\\\"r1\\\"], \\\"identity_refs\\\": [], \\\"b_refs\\\": [], \\\"reason\\\": \\\"Offline synthetic fixture: evidence is insufficient; no quality conclusion.\\\", \\\"ready\\\": true, \\\"missing_reason\\\": \\\"Offline fixture does not establish semantic citation identity.\\\"}}\",\"attempt_id\":\"36b8b7d8248bb9e0411813a60f468b41b57c87e11190fbe9919a562e255c9c98\",\"input_tokens\":5563,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":5563},\"backend\":\"openrouter\",\"call_id\":\"fixture-70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"http_elapsed_ms\":91.736000002129,\"http_status\":200,\"input_tokens\":5563,\"latency_ms\":null,\"local_estimated_input_tokens\":5563,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"output_tokens\":10,\"payload_binding\":\"df1caa57167f3dc90c8a4ea2cc8d5ae50b5140d1ea6042a73befe6e7637f5f1d\",\"received_response\":true,\"request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"session_id\":\"c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "1817954f973c6c2a94f8b5cfe7ec6e292ab7c6ba36437b46cf15de345164af60"
+      },
+      {
+        "id": "37422b80b205828b260aba8f8105ae031e69200d6d68dc56d53942a6672c5b81",
+        "session_id": "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318",
+        "native_id": "bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490",
+        "payload_binding": "058de35c47b78141c894601dbfa8ea9f9853a32e5d8b96dcf3000515d38db2b5",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1591,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"37422b80b205828b260aba8f8105ae031e69200d6d68dc56d53942a6672c5b81\",\"input_tokens\":1591,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1591},\"backend\":\"openrouter\",\"call_id\":\"fixture-bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"http_elapsed_ms\":89.36260000336915,\"http_status\":200,\"input_tokens\":1591,\"latency_ms\":null,\"local_estimated_input_tokens\":1591,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"output_tokens\":10,\"payload_binding\":\"058de35c47b78141c894601dbfa8ea9f9853a32e5d8b96dcf3000515d38db2b5\",\"received_response\":true,\"request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"session_id\":\"c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "fc3ff07a6856650e92f490b5414e64f73f205e4179bccb70111135fac78b0dd5"
+      },
+      {
+        "id": "8203098468ad9a113b8d36d3cdc75bd8a6316ac04d23967d8e2370be4adc8a17",
+        "session_id": "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7",
+        "native_id": "90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73",
+        "payload_binding": "1cadb3311ce629e224bd9991b6557c9c017df3be1cc0c54206fb9a444f274506",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1660,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"8203098468ad9a113b8d36d3cdc75bd8a6316ac04d23967d8e2370be4adc8a17\",\"input_tokens\":1660,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1660},\"backend\":\"openrouter\",\"call_id\":\"fixture-90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"http_elapsed_ms\":88.49600001121871,\"http_status\":200,\"input_tokens\":1660,\"latency_ms\":null,\"local_estimated_input_tokens\":1660,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"output_tokens\":10,\"payload_binding\":\"1cadb3311ce629e224bd9991b6557c9c017df3be1cc0c54206fb9a444f274506\",\"received_response\":true,\"request_id\":\"90fdece93c893ecc8ab21660d3f959419f2aae7b9fadf878ced0b04e767eea73\",\"session_id\":\"172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "b286823038c47cb0f54a9bdd6f9ccb4b96ada47da3d703778facb44c57bff4d2"
+      },
+      {
+        "id": "7b5d6fb7eab9f091151cd02cdc1257a769061a3301244526c7d78ba1787a3f53",
+        "session_id": "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7",
+        "native_id": "70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d",
+        "payload_binding": "9230cf28eb3f4ce23e4f0f594f5484e0f2e53c5f569f72c949dbeec2abd438fd",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":5563,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"conclude_candidate\\\", \\\"args\\\": {\\\"citation_relation\\\": \\\"unresolved\\\", \\\"a_refs\\\": [\\\"r1\\\"], \\\"identity_refs\\\": [], \\\"b_refs\\\": [], \\\"reason\\\": \\\"Offline synthetic fixture: evidence is insufficient; no quality conclusion.\\\", \\\"ready\\\": true, \\\"missing_reason\\\": \\\"Offline fixture does not establish semantic citation identity.\\\"}}\",\"attempt_id\":\"7b5d6fb7eab9f091151cd02cdc1257a769061a3301244526c7d78ba1787a3f53\",\"input_tokens\":5563,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":5563},\"backend\":\"openrouter\",\"call_id\":\"fixture-70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"http_elapsed_ms\":90.86460000253282,\"http_status\":200,\"input_tokens\":5563,\"latency_ms\":null,\"local_estimated_input_tokens\":5563,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"output_tokens\":10,\"payload_binding\":\"9230cf28eb3f4ce23e4f0f594f5484e0f2e53c5f569f72c949dbeec2abd438fd\",\"received_response\":true,\"request_id\":\"70f3f584bb342b9457112e325c92c4884e2e2c2e260273462a3ba60cae25293d\",\"session_id\":\"172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "606ded3aae0b053609971871a23d738ab61302d855efb5907382ca0ae89c7815"
+      },
+      {
+        "id": "58b967269ebc52a6a9607bb0471929b9c623c21a309fdb2ac9b0e18fea39a2d0",
+        "session_id": "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7",
+        "native_id": "bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490",
+        "payload_binding": "83c0fcec9ad7b8ba9bb04c6eb74e93e2854fc8349cd38e8fd9b239b141a20dec",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1571,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"58b967269ebc52a6a9607bb0471929b9c623c21a309fdb2ac9b0e18fea39a2d0\",\"input_tokens\":1571,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1571},\"backend\":\"openrouter\",\"call_id\":\"fixture-bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"http_elapsed_ms\":76.18360000196844,\"http_status\":200,\"input_tokens\":1571,\"latency_ms\":null,\"local_estimated_input_tokens\":1571,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"output_tokens\":10,\"payload_binding\":\"83c0fcec9ad7b8ba9bb04c6eb74e93e2854fc8349cd38e8fd9b239b141a20dec\",\"received_response\":true,\"request_id\":\"bb1bf85c2dbf1d2f25322cf99c6e88131e1bba304d847f27268efbd6764f1490\",\"session_id\":\"172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "dbd2bcc20b1eefef7bf7b9d9dafc6412fccc823505dceee46525a8dd521a5680"
+      },
+      {
+        "id": "6b53d394a2b5a70860d36f1036f148da12c16b84b48fee0655deb2ebc3b7d7bf",
+        "session_id": "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f",
+        "native_id": "a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549",
+        "payload_binding": "23d32a428dc47f7ff2137a0077e5fc9a86d4d4dfb9c528c0da21427703a1bfbf",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1688,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"6b53d394a2b5a70860d36f1036f148da12c16b84b48fee0655deb2ebc3b7d7bf\",\"input_tokens\":1688,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1688},\"backend\":\"openrouter\",\"call_id\":\"fixture-a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549\",\"http_elapsed_ms\":86.09530000831,\"http_status\":200,\"input_tokens\":1688,\"latency_ms\":null,\"local_estimated_input_tokens\":1688,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549\",\"output_tokens\":10,\"payload_binding\":\"23d32a428dc47f7ff2137a0077e5fc9a86d4d4dfb9c528c0da21427703a1bfbf\",\"received_response\":true,\"request_id\":\"a2169659c0a4a9cac3654f3bda4379ce69df29c2e1c3ae4603c358a9d85aa549\",\"session_id\":\"1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "44d5832e1390307f8b24264efff6d6025168a2d3eb8bc22c8a4f0b060fc1176e"
+      },
+      {
+        "id": "b2b3386f79c7f0012e593cd90825d152a7997d724d71909a9be3fa30c901aa61",
+        "session_id": "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f",
+        "native_id": "8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486",
+        "payload_binding": "a4e0e78a78876485331a18b72313e35659d41234fa11802419303c957e746712",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":5912,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"conclude_candidate\\\", \\\"args\\\": {\\\"citation_relation\\\": \\\"unresolved\\\", \\\"a_refs\\\": [\\\"r1\\\"], \\\"identity_refs\\\": [], \\\"b_refs\\\": [], \\\"reason\\\": \\\"Offline synthetic fixture: evidence is insufficient; no quality conclusion.\\\", \\\"ready\\\": true, \\\"missing_reason\\\": \\\"Offline fixture does not establish semantic citation identity.\\\"}}\",\"attempt_id\":\"b2b3386f79c7f0012e593cd90825d152a7997d724d71909a9be3fa30c901aa61\",\"input_tokens\":5912,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":5912},\"backend\":\"openrouter\",\"call_id\":\"fixture-8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486\",\"http_elapsed_ms\":87.13359999819659,\"http_status\":200,\"input_tokens\":5912,\"latency_ms\":null,\"local_estimated_input_tokens\":5912,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486\",\"output_tokens\":10,\"payload_binding\":\"a4e0e78a78876485331a18b72313e35659d41234fa11802419303c957e746712\",\"received_response\":true,\"request_id\":\"8b0b64e33fe015f8791a023cc47e30ad665252d1aac2004370809676d6996486\",\"session_id\":\"1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "96bc3fa58806e21ee1c22b95961c824a73dfb2e7c867e9450ac9195b544f0417"
+      },
+      {
+        "id": "14321f55e143d7a014e292bda9e8e046589e2ff602292d9ee4de1a23d10ff10d",
+        "session_id": "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f",
+        "native_id": "1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867",
+        "payload_binding": "c794b500612b8168b3cea735064a4e8586e0455a4d2f43383f8e252b4afed8be",
+        "state": "COMMITTED",
+        "reservation": "{\"cumulative_limits\":\"INHERITED_NATIVE_UNLIMITED_NOT_ZERO\",\"input_tokens\":1570,\"max_output_tokens\":1024,\"max_payload_tokens\":8500,\"no_retry\":true,\"output_tokens\":1024}",
+        "receipt": "{\"_registry_validated\":true,\"action\":\"{\\\"action\\\": \\\"open_candidate_passages\\\", \\\"args\\\": {\\\"candidate_ref\\\": \\\"r2\\\"}}\",\"attempt_id\":\"14321f55e143d7a014e292bda9e8e046589e2ff602292d9ee4de1a23d10ff10d\",\"input_tokens\":1570,\"latency_ms\":null,\"metadata\":{\"api_usage\":{\"completion_tokens\":10,\"cost\":0,\"prompt_tokens\":1570},\"backend\":\"openrouter\",\"call_id\":\"fixture-1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867\",\"error_code\":null,\"finish_reason\":\"stop\",\"generation_id\":\"fixture-1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867\",\"http_elapsed_ms\":69.22340000164695,\"http_status\":200,\"input_tokens\":1570,\"latency_ms\":null,\"local_estimated_input_tokens\":1570,\"output_token_cap\":1024,\"output_tokens\":10,\"provider\":\"chutes\",\"reasoning_output_present\":false,\"reported_model\":\"qwen/qwen3.8-27b\",\"request_id\":\"1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867\",\"retry_count\":0,\"retry_index\":0,\"status\":\"received\",\"submission_attempted\":true,\"transport_fingerprint\":\"da651336e7d8ca06de3aeb04011938e5f4a631f2ac5c56d82696e87a5b02f2b1\"},\"native_request_id\":\"1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867\",\"output_tokens\":10,\"payload_binding\":\"c794b500612b8168b3cea735064a4e8586e0455a4d2f43383f8e252b4afed8be\",\"received_response\":true,\"request_id\":\"1aa27095f6bdb9f45707728724b95f9718a54c711329122515f29793544ac867\",\"session_id\":\"1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f\",\"status\":\"success\",\"unknown\":false}",
+        "native_head": "4573c29ecbc9e70afe8c6404478187528159f8aa5227f4ecc12871d5c59a706d"
+      }
+    ],
+    "stop": true
+  },
+  "accounting_final": {
+    "inherited_deduplicated": {
+      "requests": 421,
+      "retries": 3,
+      "charged_input_tokens": 1787459,
+      "charged_output_tokens": 45129
+    },
+    "inherited_scope": "Maximal verified original prefixes per ledger; SQ3 subset of SQ8 and variants counted once",
+    "per_session_inherited": {
+      "c62bcf16a73cf18559abc7cd8c0828946751fa8c51a26c3a6fc6b7abbafd5318": {
+        "requests": 182,
+        "retries": 3,
+        "actions": 179,
+        "tool_calls": 4,
+        "observed_transport_elapsed_ms": 2249411.5635999404,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 3032.4510999926133,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 182,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 785741,
+        "reported_input_tokens": 785741,
+        "reported_output_tokens": 20975,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 785741,
+        "charged_output_tokens": 20975,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 332
+      },
+      "172fe12657df831554b19f96a735f5d860b483758c6b765ad604d8c89aa799f7": {
+        "requests": 182,
+        "retries": 3,
+        "actions": 179,
+        "tool_calls": 4,
+        "observed_transport_elapsed_ms": 2249411.5635999404,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 3032.4510999926133,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 182,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 785741,
+        "reported_input_tokens": 785741,
+        "reported_output_tokens": 20975,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 785741,
+        "charged_output_tokens": 20975,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 332
+      },
+      "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f": {
+        "requests": 96,
+        "retries": 0,
+        "actions": 96,
+        "tool_calls": 2,
+        "observed_transport_elapsed_ms": 748319.2118000225,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 218.53630000259727,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 96,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 459592,
+        "reported_input_tokens": 459592,
+        "reported_output_tokens": 13058,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 459592,
+        "charged_output_tokens": 13058,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 116
+      },
+      "b55400c901e2a8bef8f4efad362acce54639e286c29ccb08ccd517dd85523d0e": {
+        "requests": 96,
+        "retries": 0,
+        "actions": 96,
+        "tool_calls": 2,
+        "observed_transport_elapsed_ms": 748319.2118000225,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 218.53630000259727,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 96,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 459592,
+        "reported_input_tokens": 459592,
+        "reported_output_tokens": 13058,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 459592,
+        "charged_output_tokens": 13058,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 116
+      },
+      "bed245e91f785e0f8ac04568f00bfb795c398be4f42f7824a27a136580146607": {
+        "requests": 239,
+        "retries": 0,
+        "actions": 239,
+        "tool_calls": 7,
+        "observed_transport_elapsed_ms": 1647413.8441999676,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 3937.9564999981085,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 239,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 1001718,
+        "reported_input_tokens": 1001718,
+        "reported_output_tokens": 24154,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 1001718,
+        "charged_output_tokens": 24154,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 477
+      },
+      "ab34ab7a0b8802926eadf0a795952c3b801649372fbf7f40df62829020aa08a0": {
+        "requests": 239,
+        "retries": 0,
+        "actions": 239,
+        "tool_calls": 7,
+        "observed_transport_elapsed_ms": 1647413.8441999676,
+        "reported_provider_latency_ms": 0,
+        "observed_tool_elapsed_ms": 3937.9564999981085,
+        "unknown_transport_elapsed_requests": 0,
+        "unknown_provider_latency_requests": 239,
+        "unknown_tool_elapsed_calls": 0,
+        "admitted_input_tokens": 1001718,
+        "reported_input_tokens": 1001718,
+        "reported_output_tokens": 24154,
+        "unknown_input_token_requests": 0,
+        "unknown_output_token_requests": 0,
+        "charged_input_tokens": 1001718,
+        "charged_output_tokens": 24154,
+        "unknown_receipts": 0,
+        "repeated_source_refs": 477
+      }
+    },
+    "new_attempts": 9,
+    "new_usage": {
+      "input_tokens": {
+        "known_subtotal": 26798,
+        "unknown_receipts": 0
+      },
+      "output_tokens": {
+        "known_subtotal": 90,
+        "unknown_receipts": 0
+      },
+      "cost_usd": {
+        "known_subtotal": 0,
+        "unknown_receipts": 9
+      }
+    },
+    "new_unknown_attempts": 0,
+    "new_in_flight_attempts": 0,
+    "new_retries": 0,
+    "historical_scope_count": 2,
+    "invalid_cost_receipts": [],
+    "unattributed_invalid_receipts": [],
+    "outstanding_reservations": []
+  },
+  "mock_http_final": 9,
+  "root_quarantined": true,
+  "root_reuse_forbidden": true
+}

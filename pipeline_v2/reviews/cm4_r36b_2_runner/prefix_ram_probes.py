@@ -17,7 +17,7 @@ class Fixture:
   self.temp=tempfile.TemporaryDirectory(prefix='r36b1-');self.root=Path(self.temp.name);self.engine,_=EngineTests().make(self.root/'native');self.asset=self.root/'assets';self.asset.mkdir();(self.asset/'literal').write_bytes(b'synthetic asset');self.expected=hashlib.sha256((self.asset/'literal').read_bytes()).hexdigest();self.http=0
   def revalidate():
    if hashlib.sha256((self.asset/'literal').read_bytes()).hexdigest()!=self.expected:raise ValueError('SYNTHETIC_ASSET_CONTENT_CHANGED')
-  self.c=cache.SessionCache();self.c.engine=self.engine;self.c.lexical=types.SimpleNamespace(revalidate=revalidate);self.c.asset_root=self.asset;self.c.asset_inventory=cache.inventory(self.asset);self.c.uses=1;self.c.seal_current();self.c.checkpoint();return self
+  self.c=cache.SessionCache();self.c.engine=self.engine;self.c.lexical=types.SimpleNamespace(revalidate=revalidate);self.c.asset_root=self.asset;self.c.asset_inventory=cache.inventory(self.asset);self.c.backing_inventory=lambda:cache.inventory(self.asset);self.c.uses=1;self.c.seal_current();self.c.checkpoint();return self
  def __exit__(self,*_):
   path=self.root;self.temp.cleanup();assert not path.exists()
  def validate_before_mock_http(self):self.c.validate();self.http+=1
@@ -33,6 +33,8 @@ def reject(name,mutate):
   mutate(f)
   try:f.validate_before_mock_http();raise AssertionError('Corrupt cache accepted: '+name)
   except ValueError as exc:reason=str(exc)
+  expected='WARM_CACHE_INTEGRITY_MISMATCH' if name.startswith('ram_') or name=='stale_ram_seal' else 'WARM_DURABLE_LEDGER_CHANGED'
+  assert reason==expected,(name,reason,expected)
   assert f.http==0
  results.append(dict(case=name,status='PASS',rejection=reason,mock_http=0,wall_seconds=time.perf_counter()-start))
 def record_edit(f):
@@ -63,5 +65,5 @@ with Fixture() as f:
  f.engine.stop('operator_stop_file');f.c.seal_current();restored,_=EngineTests().make(f.root/'native');holder=types.SimpleNamespace(_runtime=restored._runtime);assert cache.fingerprint(cache.projection(holder,oracle=True))==cache.fingerprint(cache.projection(f.engine,oracle=True));results.append(dict(case='restart_full_reconstruction_equivalent',status='PASS',mock_http=0))
 runtime_head=subprocess.check_output(['git','-C',str(runtime),'rev-parse','HEAD'],text=True).strip()
 source_hashes={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in (Path(cache.__file__),runtime/'pipeline_v2/experiments/context_manager_v2/runtime_snapshot.py',runtime/'pipeline_v2/agent_harness/ledger.py',runtime/'pipeline_v2/experiments/context_manager_v2/tests/test_engine.py')}
-value=dict(runtime_head=runtime_head,source_hashes=source_hashes,profile='R36B2_INDEPENDENT_TINY_SQLITE_RAM_NEGATIVES',status='PASS',runtime_root=str(runtime),checks=results,actual_network_calls=0,provider_calls=0,source_candidate_rows=0,windows_cleanup='PASS',notes=['Historical test-builder source IDs are preserved literally for technical compatibility.','Corruption occurs only in isolated synthetic databases; runtime/guard sources and historical evidence are unchanged.','Simulated HTTP counter proves ordering inside these cache probes, not a native provider-send integration test.'])
+value=dict(runtime_head=runtime_head,source_hashes=source_hashes,profile='R36B2_INDEPENDENT_TINY_SQLITE_RAM_NEGATIVES',status='PASS',runtime_root=str(runtime),checks=results,actual_network_calls=0,provider_calls=0,source_candidate_rows=0,windows_cleanup='PASS',notes=['Historical test-builder source IDs are preserved literally for technical compatibility.','Corruption occurs only in isolated synthetic databases; runtime/guard sources and historical evidence are unchanged.','Simulated HTTP counter proves ordering inside these cache probes, not a native provider-send integration test.','The synthetic fixture explicitly overrides backing_inventory with its local literal-file inventory. It does not claim native nine-backing or source asset validation proof.'])
 args.output.write_text(json.dumps(value,indent=2)+'\n',encoding='utf8');print(json.dumps(dict(status='PASS',runtime_root=str(runtime),checks=len(results))))

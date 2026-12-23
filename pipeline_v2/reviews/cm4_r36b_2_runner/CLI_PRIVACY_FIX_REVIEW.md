@@ -1,0 +1,9 @@
+# CLI privacy fix
+
+Independent review confirmed that argparse invalid command, unknown option and invalid choice messages echoed a synthetic argv sentinel in JSON. No actual credential was used or exposed. This was a mandatory bug against the CLI output contract.
+
+The current fixture was stopped through the public STOP command. All nine attempts remained COMMITTED, with nine HTTP mock calls, 26,798 mock input tokens and 90 mock output tokens; all price receipts are UNKNOWN. There was no outstanding reservation. Worker retirement and process exit were verified using matching root/generation launch provenance and a SYNCHRONIZE-only process handle. Old controllers exited. The STOP root remains quarantined and is never reused. See PRIVACY_FIX_STOP_CHECKPOINT.json; partial old benchmark data is not a complete performance comparison or savings evidence.
+
+Only cli_errors.py and test_cli_errors.py changed. The parser discards the original argparse text and raises a fixed CLI_USAGE message with exception chaining suppressed. The formatter uses the same fixed message without calling str(error), including when a CLIUsageError is constructed directly. Valid action, native worker, guard, policy and budget paths remain byte-identical.
+
+FINAL_CODE_FREEZE.json is a new immutable freeze; BENCH_CODE_FREEZE.json remains the prior measured source record. Independent final verification reports 124/124 tests PASS (96 runner, 11 B1 policy/snapshot, 17 guards), and all three sentinel probes have echoed=false. See FINAL_PRIVACY_UNIT_REVIEW.json for exact commands, timestamps, output digests and the explicit raw-output retention limitation. The native worker SHA remains c0bbddbd261a956d90d1023021cee49581adaeb620cec76c894bf49c66593382. Native benchmark, six-session parity and fault acceptance on the new configuration remain pending.

@@ -1,0 +1,67 @@
+{
+  "profile": "R36B2_INDEPENDENT_PRIVACY_FIXED_FINAL_UNIT_REVIEW",
+  "status": "PASS_NATIVE_ACCEPTANCE_PENDING",
+  "reviewer": "/root/r36b1_final_review",
+  "started_utc": "2026-12-23T07:20:43.676594+00:00",
+  "completed_utc": "2026-12-23T07:21:52.128955+00:00",
+  "code_freeze": "FINAL_CODE_FREEZE.json",
+  "code_pins_equal_freeze_before": true,
+  "code_pins_equal_freeze_after": true,
+  "worker_sha256": "c0bbddbd261a956d90d1023021cee49581adaeb620cec76c894bf49c66593382",
+  "code_list_sha256": "4b64f3bcc3c139664df439d50cf6b460d997e75fea34b2974d50f88f8cea4115",
+  "unique_tests": 124,
+  "changed_pins_from_prior": [
+    "cli_errors.py",
+    "test_cli_errors.py"
+  ],
+  "suites": [
+    {
+      "suite": "current_new_runner",
+      "tests": 96,
+      "exit_code": 0,
+      "seconds": 21.94,
+      "stderr_sha256": "3b97f025ef66892b711d5d2dfe121eac60a9e3d16a68b6af2f582075c489d727",
+      "command": "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -B -m unittest pipeline_v2.experiments.cm4_r36_runner.test_lifecycle pipeline_v2.experiments.cm4_r36_runner.test_registry pipeline_v2.experiments.cm4_r36_runner.test_cli pipeline_v2.experiments.cm4_r36_runner.test_continue pipeline_v2.experiments.cm4_r36_runner.test_recovery pipeline_v2.experiments.cm4_r36_runner.test_persistent pipeline_v2.experiments.cm4_r36_runner.test_status_cache pipeline_v2.experiments.cm4_r36_runner.test_cli_errors pipeline_v2.experiments.cm4_r36_runner.test_profiling pipeline_v2.experiments.cm4_r36_runner.test_typed_fingerprint -q"
+    },
+    {
+      "suite": "B1_policy_snapshot",
+      "tests": 11,
+      "exit_code": 0,
+      "seconds": 3.12,
+      "stderr_sha256": "c28ed7c286971bcf8926b6a2a260cbc4f60ad819d17ec09edba92d5a59bfa9cd",
+      "command": "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -B pipeline_v2/reviews/cm4_r36b_1_runner/test_worker_policy.py"
+    },
+    {
+      "suite": "guard_regression",
+      "tests": 17,
+      "exit_code": 0,
+      "seconds": 39.817,
+      "stderr_sha256": "04a240afac656e6f2f13ae10f7606071fc091ccf4fb5e305e007bf1696b9df94",
+      "command": "E:/Git/coliee-case-retrieval/.venv/Scripts/python.exe -B -m unittest pipeline_v2.experiments.cm4_r32_multiworker.tests.test_fences pipeline_v2.experiments.cm4_r32_runtime_compat.tests.test_delivery_guard pipeline_v2.experiments.cm4_r32_runtime_compat.tests.test_exact_pins pipeline_v2.experiments.cm4_r32_runtime_compat.tests.test_delivery_matrix -q"
+    }
+  ],
+  "stdout_all": "EMPTY",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "independent_privacy_probes": [
+    {
+      "case": "invalid_command",
+      "exit_code": 2,
+      "error_code": "CLI_USAGE",
+      "synthetic_sentinel_echoed": false
+    },
+    {
+      "case": "unknown_option",
+      "exit_code": 2,
+      "error_code": "CLI_USAGE",
+      "synthetic_sentinel_echoed": false
+    },
+    {
+      "case": "invalid_choice",
+      "exit_code": 2,
+      "error_code": "CLI_USAGE",
+      "synthetic_sentinel_echoed": false
+    }
+  ],
+  "raw_output_availability": "Independent tester captured raw bytes in memory and reported digests; no raw filesystem artifact retained. This is explicitly a reviewer attestation.",
+  "operational_ready": false
+}

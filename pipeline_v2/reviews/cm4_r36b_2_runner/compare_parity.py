@@ -12,9 +12,9 @@ def load_group(directory):
   sid=v['session_id'];assert sid not in result,'Duplicate session witness'
   result[sid]=(p,v)
  return result
-def compare(left,right,expected_steps=3):
+def compare(left,right,expected_steps=3,freeze_file=None):
  a=load_group(left);b=load_group(right);diff=[];rows=[]
- here=Path(__file__).resolve().parent;freeze_path=here/'BENCH_CODE_FREEZE.json';freeze=json.loads(freeze_path.read_text());catalog=json.loads((here.parents[1]/'experiments/cm4_r36_runner/approved.json').read_text());approved={hashlib.sha256(json.dumps(d,sort_keys=True,separators=(',',':')).encode()).hexdigest():d for d in catalog}
+ here=Path(__file__).resolve().parent;freeze_path=Path(freeze_file) if freeze_file is not None else here/'BENCH_CODE_FREEZE.json';freeze=json.loads(freeze_path.read_text());catalog=json.loads((here.parents[1]/'experiments/cm4_r36_runner/approved.json').read_text());approved={hashlib.sha256(json.dumps(d,sort_keys=True,separators=(',',':')).encode()).hexdigest():d for d in catalog}
  expected=set(range(1,expected_steps+1));sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
  for label,group in [('left',a),('right',b)]:
   if set(group)!=set(approved):diff.append(dict(group=label,field='approved_session_inventory'))
@@ -47,5 +47,5 @@ def compare(left,right,expected_steps=3):
  if total_rows!=58:diff.append(dict(field='58_candidate_session_inventory',observed=total_rows))
  return dict(status='PASS' if not diff else 'FAIL',left=str(left),right=str(right),session_count=len(a),candidate_session_rows=total_rows,matched_steps=rows,differences=diff,fields_compared=list(STEP_FIELDS),excluded_cross_run=['native_head','native_db_sha256','wall_seconds','provenance'],reason='Raw native heads/database bytes contain independently preserved timestamp and latency fields. Normalized full event/state/context hashes compare all other fields.',operational_ready=False)
 def main():
- ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--left',type=Path,required=True);ap.add_argument('--right',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--steps',type=int,choices=(3,4),default=3);args=ap.parse_args();assert not args.output.exists();v=compare(args.left,args.right,args.steps);v['comparator_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest();args.output.write_text(json.dumps(v,indent=2)+'\n',encoding='utf8');print(json.dumps(dict(status=v['status'],sessions=v['session_count'],matched_steps=len(v['matched_steps']))));raise SystemExit(0 if v['status']=='PASS' else 2)
+ ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--left',type=Path,required=True);ap.add_argument('--right',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--steps',type=int,choices=(3,4),default=3);ap.add_argument('--freeze',type=Path);args=ap.parse_args();assert not args.output.exists();v=compare(args.left,args.right,args.steps,args.freeze);v['comparator_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest();args.output.write_text(json.dumps(v,indent=2)+'\n',encoding='utf8');print(json.dumps(dict(status=v['status'],sessions=v['session_count'],matched_steps=len(v['matched_steps']))));raise SystemExit(0 if v['status']=='PASS' else 2)
 if __name__=='__main__':main()

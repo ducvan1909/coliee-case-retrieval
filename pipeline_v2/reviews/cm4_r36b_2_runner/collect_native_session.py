@@ -3,7 +3,7 @@ No full payload, raw ledger or credential is written to the report.
 """
 import argparse,copy,hashlib,json,os,sqlite3,subprocess,sys,tempfile,time,contextlib
 from pathlib import Path
-ap=argparse.ArgumentParser();ap.add_argument('--root',type=Path,required=True);ap.add_argument('--session',required=True);ap.add_argument('--output',type=Path,required=True);args=ap.parse_args();adapter=Path(__file__).resolve().parents[3];root=args.root.resolve();assert root.parent==Path(tempfile.gettempdir()).resolve() and root.name.startswith('r36b1-')
+ap=argparse.ArgumentParser();ap.add_argument('--root',type=Path,required=True);ap.add_argument('--session',required=True);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--freeze',type=Path,default=Path(__file__).with_name('BENCH_CODE_FREEZE.json'));args=ap.parse_args();adapter=Path(__file__).resolve().parents[3];root=args.root.resolve();assert root.parent==Path(tempfile.gettempdir()).resolve() and root.name.startswith('r36b1-')
 def deny(event,detail):
  if event in ('socket.connect','socket.connect_ex','socket.getaddrinfo','socket.bind'):raise RuntimeError('Parity collector network denied')
 sys.addaudithook(deny)
@@ -40,7 +40,7 @@ def event_head(rows):
  h.update(b']');return h.hexdigest()
 from pipeline_v2.experiments.cm4_r36_runner import lifecycle as life
 from pipeline_v2.experiments.cm4_r36_runner.status_cache import quiescent
-freeze_path=Path(__file__).with_name('BENCH_CODE_FREEZE.json');freeze=read(freeze_path);manifest=read(root/'FIXTURE_MANIFEST.json');assert manifest['code']==freeze['code']==life.code_pins()
+freeze_path=args.freeze.resolve();freeze=read(freeze_path);manifest=read(root/'FIXTURE_MANIFEST.json');assert manifest['code']==freeze['code']==life.code_pins()
 assert manifest['sessions']==read(catalog)
 assert read(root/'FIXTURE.json')==dict(profile=life.PROFILE,root=str(root),owner=life.owner(),operational_ready=False)
 @contextlib.contextmanager

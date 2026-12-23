@@ -1,4 +1,4 @@
-# R3.6b.2 handoff — provisional while final evidence runs
+# R3.6b.2 handoff â€” provisional while final evidence runs
 
 Do not treat this provisional handoff as acceptance. Final commit, checksums, benchmark, parity and recovery results are still pending. Read REPORT.md and WORK_CHECKPOINT.json first. Scope ends at R3.6b.2; operational_ready=false throughout.
 
@@ -32,10 +32,10 @@ Fast status verifies a ledger snapshot while quiescent; it is not a current sour
 
 ## Reproducing measurements
 
-BENCH_CODE_FREEZE.json pins all final code/config bytes. A benchmark invocation creates a fresh fixture and stops on the first failure; it never retries:
+FINAL_CODE_FREEZE.json pins repaired code/config bytes. BENCH_CODE_FREEZE.json is retained for the interrupted prior candidate. A benchmark invocation creates a fresh fixture and stops on the first failure; it never retries:
 
 ```powershell
-& <project-python> -B pipeline_v2/reviews/cm4_r36b_2_runner/benchmark_lifecycle.py --backend <cold-or-warm> --schedule <contiguous-or-alternating> --output <new-review-or-temp-report-directory> --restart-phase
+& <project-python> -B pipeline_v2/reviews/cm4_r36b_2_runner/benchmark_lifecycle.py --backend <cold-or-warm> --schedule <contiguous-or-alternating> --output <new-review-or-temp-report-directory> --freeze pipeline_v2/reviews/cm4_r36b_2_runner/FINAL_CODE_FREEZE.json --restart-phase
 ```
 
 Baseline is 18 execute plus three full status calls across six sessions, with initialization and extra fast/restart samples separate. Use the same actions/workload for paired conditions. Report first-use/cache misses and failures. p95 is UNKNOWN for fewer than 20 samples. Check BENCH_ENVIRONMENT.json for run-order and host/background limitations. Historical AG timings are descriptive until machine/workload comparability is proven.
@@ -45,3 +45,10 @@ Do not restart an existing queue or overwrite its checkpoint. The benchmark queu
 ## Remaining operating limits
 
 Fixture protocol/guard/state parity does not establish COLIEE semantic quality or live performance/cost. Bounded attempts do not imply six COMPLETE sessions: only native search query terminal proof can establish COMPLETE. All 58 rows must distinguish concluded, pending, validly skipped and blocked without inventing verdicts. AG's separately authorized follow-up may continue clean mock sessions to terminal or an evidenced blocker, while preserving historical usage and all errors/retries/unknowns. A separate decision is required before any live operation.
+
+
+## Privacy repair checkpoint
+
+Use FINAL_CODE_FREEZE.json for fresh fixtures. The earlier benchmark_warm_contiguous root is STOPPED and quarantined; old BENCHMARK_QUEUE/EVIDENCE_QUEUE wrappers have exited and must not be relaunched with final code. CLI_PRIVACY_FIX_REVIEW.md and FINAL_PRIVACY_UNIT_REVIEW.json supersede the earlier unit attestation for current code. The native worker remains byte-identical.
+
+run_final_suite.py is the new one-shot wrapper, with --output <new-report-directory> --freeze <FINAL_CODE_FREEZE.json>. A suite process may inherit a private OS-temp directory under the ignored E checkout cache through TEMP/TMP, leaving the parent/global OS environment unchanged. All four paired conditions must use that same temp base/volume; record it and do not compare old C latency as equivalent. Read the suite's final status and phase matrices before accepting results. A failed/UNKNOWN suite retains children/roots and never retries automatically.
