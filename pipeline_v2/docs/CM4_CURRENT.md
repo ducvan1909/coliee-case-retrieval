@@ -1,5 +1,7 @@
 # CM4 — điểm vào hiện hành
 
+**23/12/2026 · 23:39 giờ Việt Nam · [P1.1 offline đã duyệt](plan/CM4_P11_CONTEXT_PROFILING.md)**. P1 đủ để chọn hướng đo. Chưa xác nhận nguyên nhân hoặc savings. Codex riêng làm P1.1a, AG chuẩn bị P1.1b ngay và đo sau bàn giao. R3.6b.2 tại 169a04d đang kiểm bản sửa race, chưa mở R3.6b.3. Giữ nguyên lộ trình runner và giới hạn vận hành.
+
 **23/12/2026 · 23:06 giờ Việt Nam · Đã duyệt [R3.6b.3 và P1](plan/CM4_R36B3_P1_OFFLINE.md)**. Codex hoàn tất kiểm đúng đắn R3.6b.2 trước khi triển khai một vòng tối ưu runner cuối. AG bắt đầu audit P1 offline trên đường production Review ngay. Chưa nghiệm thu R3.6b.2. Sau vòng này chọn đường đã kiểm chứng để quay lại đánh giá chất lượng. Chưa duyệt sửa production, R3.6c hoặc inference.
 
 **23/12/2026 · 21:58 giờ Việt Nam · [Phân công mặc định](../../AGENTS.md#điều-phối)**. AG chạy audit, profiling và đối soát độc lập. Codex viết, sửa và kiểm thử code, gồm cả công cụ audit. Với [R3.6b.2](plan/CM4_R36B2_OFFLINE.md), AG có thể đọc bằng chứng sẵn có trong khi Codex hoàn tất suite local. Chưa nghiệm thu hoặc mở chạy thật.

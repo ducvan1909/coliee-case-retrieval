@@ -1,5 +1,7 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
+**23/12/2026 · [P1.1a và P1.1b](CM4_P11_CONTEXT_PROFILING.md)**. Tách nhánh công cụ từ 7464f84. AG chuẩn bị dữ liệu ngay. Chỉ đo offline, chưa sửa production. Không phụ thuộc tiến độ runner.
+
 **23/12/2026 · [Chỉ dẫn mới cho Codex Runtime và AG](CM4_R36B3_P1_OFFLINE.md)**. Tiếp tục suite R3.6b.2. Chốt bằng chứng correctness trước khi sửa runner cho R3.6b.3. AG bắt đầu P1 độc lập ngay. Không mở vòng tối ưu runner thứ hai hoặc sửa production.
 
 **Phân công từ 23/12/2026.** Khi soạn nhiệm vụ mới, giao AG chạy audit và benchmark độc lập. Giao Codex triển khai công cụ, sửa code, kiểm thử local và bàn giao CLI. Áp dụng [quy tắc điều phối](../../../AGENTS.md#điều-phối) khi tham khảo các mốc cũ.

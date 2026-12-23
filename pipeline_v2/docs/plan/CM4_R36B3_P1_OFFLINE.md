@@ -1,5 +1,7 @@
 # R3.6b.3 và P1 · Một vòng tối ưu runner cuối và audit production Review
 
+**Cập nhật 23/12 lúc 23:39**. P1 đã nghiệm thu ở mức xác định hướng điều tra. Chuyển phần đo chi tiết sang [P1.1](CM4_P11_CONTEXT_PROFILING.md). R3.6b.2 tiếp tục theo điều kiện bên dưới, giữ nguyên suite cũ và tách bản kiểm sửa race. P1.1 không mở thêm vòng tối ưu runner.
+
 Đã duyệt ngày 23/12/2026. Đọc [quy tắc điều phối](../../../AGENTS.md), [trạng thái hiện hành](../CM4_CURRENT.md) và [contract R3.6b.2](CM4_R36B2_OFFLINE.md) từ main. Các nhánh công việc có thể chưa chứa hướng dẫn mới.
 
 ## Bằng chứng và giới hạn
