@@ -1,5 +1,7 @@
 # R3.6b.2 · Hiệu năng runner và kiểm kết thúc phiên
 
+**Cập nhật 23/12 lúc 23:06**. Audit hiệu năng trung gian tại 144dbb7 đã có. Giữ suite đang chạy và kiểm độc lập bản cuối. Xem [quyết định chuyển mốc và prompt P1](CM4_R36B3_P1_OFFLINE.md). Chưa nghiệm thu R3.6b.2.
+
 ## Bốn quyết định ngày 23/12/2026
 
 1. Codex Runtime triển khai công cụ đo và thử persistent worker theo phiên. AG chạy profiling và audit nguyên nhân chậm.

@@ -1,5 +1,7 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
+**23/12/2026 · [Chỉ dẫn mới cho Codex Runtime và AG](CM4_R36B3_P1_OFFLINE.md)**. Tiếp tục suite R3.6b.2. Chốt bằng chứng correctness trước khi sửa runner cho R3.6b.3. AG bắt đầu P1 độc lập ngay. Không mở vòng tối ưu runner thứ hai hoặc sửa production.
+
 **Phân công từ 23/12/2026.** Khi soạn nhiệm vụ mới, giao AG chạy audit và benchmark độc lập. Giao Codex triển khai công cụ, sửa code, kiểm thử local và bàn giao CLI. Áp dụng [quy tắc điều phối](../../../AGENTS.md#điều-phối) khi tham khảo các mốc cũ.
 
 **23/12/2026 · Đã duyệt [R3.6b.2 offline](CM4_R36B2_OFFLINE.md)** · [Bản ngắn](CM4_QUALITY_EXPERIMENTS_OVERVIEW.md) · [Kết quả vòng trước](CM4_R36B1_OFFLINE.md)

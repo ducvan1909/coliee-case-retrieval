@@ -1,5 +1,7 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
+**Đã chốt ngày 23/12/2026 · [R3.6b.3 và P1](CM4_R36B3_P1_OFFLINE.md)**. Trong lịch chạy liên tiếp, giữ worker làm trung vị mỗi lượt tăng từ 173,43 lên 268,93 giây. Codex hoàn tất kiểm R3.6b.2 rồi thử tối ưu thêm đúng một vòng. AG song song xác định chi phí nào thực sự có trong production Review. Sau đó ưu tiên đánh giá chất lượng, có thể dùng cold nếu an toàn và hiệu quả hơn. Chưa chạy thật.
+
 **23/12/2026** · [Kế hoạch R3.6b.2](CM4_R36B2_OFFLINE.md) · [Kết quả R3.6b.1](CM4_R36B1_OFFLINE.md)
 
 ## Sau pilot 5 nhóm
