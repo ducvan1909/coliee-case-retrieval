@@ -7,6 +7,7 @@ HERE=Path(__file__).resolve().parent;REPO=HERE.parents[2];sys.path.insert(0,str(
 from pipeline_v2.experiments.cm4_r36_runner import lifecycle as life,persistent
 from pipeline_v2.experiments.cm4_r36_runner.core import approved_sessions,session_key,Registry
 from pipeline_v2.experiments.cm4_r36_runner.status_cache import quiescent
+from pipeline_v2.experiments.cm4_r36_replay.checks import guard_output
 WORKER_SHA='c0bbddbd261a956d90d1023021cee49581adaeb620cec76c894bf49c66593382'
 GROUPS=(('warm_contiguous','warm','contiguous',True),('cold_contiguous','cold','contiguous',True),('cold_alternating','cold','alternating',False),('warm_alternating','warm','alternating',False))
 def require(ok,reason):
@@ -28,7 +29,7 @@ def retired_gate(root,code):
 def run(args):
  sys.addaudithook(life.deny_network);out=args.output.resolve();require(not out.exists(),'One-shot output must not exist');out.mkdir(parents=True)
  frozen_path=args.freeze.resolve();frozen=life.read(frozen_path);code=frozen['code'];helpers=helper_pins();freeze_sha=sha(frozen_path);started=time.perf_counter();parent_cpu=time.process_time();effective_temp=Path(tempfile.gettempdir()).resolve()
- record=dict(profile='R36B2_ONE_SHOT_FINAL_OFFLINE_SUITE',status='INITIALIZING',parent_pid=os.getpid(),parent_parent_pid=os.getppid(),output=str(out),created_utc=now(),freeze=str(frozen_path),freeze_sha256=freeze_sha,code_pins=code,helper_sha256=helpers,jobs=[],groups=[],retained_source_roots=[],operational_ready=False,savings_proven=False,network_denied=True,source_worker_sha256=WORKER_SHA,parent_environment_modified=False,effective_os_temp=str(effective_temp),benchmark_storage_drive=effective_temp.drive,notes=['All jobs sequential; no child is killed or retried after timeout/error.','Existing STOP/UNKNOWN roots are never reused.','All paired benchmark jobs inherit the same process-scoped OS temp base; the final fault child may select a separate E temp base. No global environment change or full environment logging.','Suite parent CPU excludes child/server CPU; public/native command observers have separate scopes.','Performance NOT_MET does not bypass safety checks and does not stop the remaining safety evidence.'])
+ record=dict(profile='R36B2_ONE_SHOT_FINAL_OFFLINE_SUITE',status='INITIALIZING',parent_pid=os.getpid(),parent_parent_pid=os.getppid(),output=str(out),created_utc=now(),freeze=str(frozen_path),freeze_sha256=freeze_sha,code_pins=code,helper_sha256=helpers,jobs=[],groups=[],retained_source_roots=[],operational_ready=False,savings_proven=False,network_denied=True,source_worker_sha256=WORKER_SHA,parent_environment_modified=False,effective_os_temp=str(effective_temp),benchmark_storage_drive=effective_temp.drive,notes=['All jobs sequential; no child is killed or retried after timeout/error.','Existing STOP/UNKNOWN roots are never reused.','All jobs inherit one process-scoped OS temp base outside immutable source/cache/reviews/pilot roots. No global environment change or full environment logging.','Suite parent CPU excludes child/server CPU; public/native command observers have separate scopes.','Performance NOT_MET does not bypass safety checks and does not stop the remaining safety evidence.'])
  def save():
   record.update(suite_parent_wall_seconds=time.perf_counter()-started,suite_parent_process_cpu_seconds=time.process_time()-parent_cpu);record['retained_source_roots']=[g['root'] for g in record['groups'] if Path(g['root']).exists()];life.write(out/'FINAL_SUITE.json',record)
  def verify():
@@ -56,7 +57,7 @@ def run(args):
   proof=retired_gate(root,code);require(proof['attempt_count']==(24 if restart else 18),'Final attempt count differs');return proof
  save()
  try:
-  verify();require(effective_temp.exists(),'OS temp missing');group_dirs={};roots={}
+  verify();require(effective_temp.exists(),'OS temp missing');guard_output(effective_temp,[Path('E:/Git/coliee-case-retrieval/cache'),Path('E:/Git/coliee-case-retrieval/pipeline_v2/reviews'),Path('E:/r3b/p')]);group_dirs={};roots={}
   for name,backend,schedule,restart in GROUPS:
    capacity=capacity_temp();root=effective_temp/('r36b1-'+uuid.uuid4().hex[:8]);require(root.parent==effective_temp and not root.exists(),'Fresh direct child of effective OS temp required');directory=out/('benchmark_'+name);info=dict(name=name,backend=backend,schedule=schedule,restart=restart,root=str(root),output=str(directory),status='PLANNED',capacity=capacity);record['groups'].append(info);record['retained_source_roots'].append(str(root));save()
    command=[HERE/'benchmark_lifecycle.py','--backend',backend,'--schedule',schedule,'--output',directory,'--root',root,'--freeze',frozen_path,'--fast-samples','3','--session-fast-samples','4']
@@ -82,12 +83,10 @@ def run(args):
    retired_gate(roots[name],code)
   for schedule,steps in (('contiguous',4),('alternating',3)):
    target=out/('PARITY_'+schedule+'.json');job('compare_parity_'+schedule,[HERE/'compare_parity.py','--left',witnesses/('cold_'+schedule),'--right',witnesses/('warm_'+schedule),'--steps',str(steps),'--freeze',frozen_path,'--output',target],600);proof=life.read(target);require(proof.get('status')=='PASS' and proof.get('session_count')==6 and proof.get('candidate_session_rows')==58 and len(proof.get('matched_steps',[]))==6*steps,'Native cold/warm parity incomplete')
-  # Process-scoped E temp for the last child only. Never mutate parent env or
-  # relocate/reuse benchmark roots, historical sources, STOP or UNKNOWN roots.
-  checkout=Path('E:/Git/coliee-case-retrieval').resolve();cache_requested=checkout/'cache';cache=cache_requested.resolve();require(cache.is_relative_to(checkout) and cache.parent==checkout and cache.name=='cache' and cache.exists(),'Recovery cache parent must remain in named E checkout')
-  require(shutil.disk_usage(cache).free>16*1024**3,'Recovery needs more than16GiB free on E');base=cache/('r36b2t-'+uuid.uuid4().hex);require(base.parent==cache and not base.exists(),'Fresh recovery OS-temp parent required');base.mkdir();marker=dict(profile='R36B2_CHILD_PROCESS_TEMP_ONLY',root=str(base),owner=life.owner(),freeze_sha256=freeze_sha,operational_ready=False);life.write(base/'RECOVERY_TEMP_OWNER.json',marker)
-  require(base.resolve()==base and base.is_relative_to(cache) and not base.is_symlink() and not (hasattr(base,'is_junction') and base.is_junction()) and life.read(base/'RECOVERY_TEMP_OWNER.json')==marker,'Recovery temp containment/marker differs');overrides={'TEMP':str(base),'TMP':str(base)};record.update(recovery_temp_base=str(base),recovery_environment_override=overrides,recovery_capacity_free_bytes=shutil.disk_usage(cache).free);save();require(record['recovery_capacity_free_bytes']>16*1024**3,'Recovery capacity changed below gate')
-  faults=out/'native_faults';job('native_fault_matrix',[HERE/'native_fault_matrix.py','--freeze',frozen_path,'--output',faults],43200,env_override=overrides,planned=dict(new_temp_parent=str(base),marker='RECOVERY_TEMP_OWNER.json',all_roots_retained=True));fault_result=life.read(faults/'NATIVE_FAULT_MATRIX.json')
+  # Fresh fault roots use the same validated process OS-temp base. They are
+  # direct new children, never any retired benchmark/STOP/UNKNOWN root.
+  base=effective_temp;require(shutil.disk_usage(base).free>16*1024**3,'Recovery needs more than16GiB free on effective temp');record.update(recovery_temp_base=str(base),recovery_environment_override={},recovery_capacity_free_bytes=shutil.disk_usage(base).free);save()
+  faults=out/'native_faults';job('native_fault_matrix',[HERE/'native_fault_matrix.py','--freeze',frozen_path,'--output',faults],43200,planned=dict(new_temp_parent=str(base),all_roots_retained=True));fault_result=life.read(faults/'NATIVE_FAULT_MATRIX.json')
   require(fault_result.get('status')=='PASS_NATIVE_FAULT_MATRIX' and fault_result.get('cases_passed')==8 and fault_result.get('sessions_covered')==6 and fault_result.get('all_final_roots_quarantined') is True and fault_result.get('code_pins')==code,'Native fault matrix not proven on final code')
   for item in fault_result['groups']:
    source=Path(item['root']).resolve();require(source.parent==base and source.is_relative_to(base) and item.get('quarantined') is True,'Fault source root escaped/quarantine missing')
