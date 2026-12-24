@@ -1,5 +1,7 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
+**24/12/2026 · [P1.2](CM4_P12_CONTROLLED_BENCHMARK.md)**. Cả 48 mẫu lịch sử đều thiếu bằng chứng hoặc gặp lỗi tương thích. Dùng dữ liệu thử có kiểm soát để tách ảnh hưởng của độ dài lịch sử, số bản án ứng viên và kích thước ngữ cảnh. Sau B3 vẫn ưu tiên đánh giá chất lượng truy hồi và viện dẫn.
+
 **24/12/2026 · [Kiểm 48 mẫu trước khi đo hiệu năng](CM4_P11_READINESS.md)**. Xác định lượt nào có đủ dữ liệu để dựng lại đầu vào. Khi đo sau này, dùng điều kiện cache đã biết và báo riêng thời gian chạy lịch sử.
 
 **24/12/2026 · [B2 và B3 song song](CM4_R36B3_P1_OFFLINE.md)**. Trong lúc B2 kiểm bản sửa race, Codex được viết code B3 và chạy test nhẹ cách ly. AG có thể nhận các lượt kiểm offline chưa chạy. Vẫn chờ B2 đạt trước khi đo B3 đầy đủ và quyết định chọn đường chạy.

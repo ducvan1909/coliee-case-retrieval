@@ -1,5 +1,7 @@
 # P1.1 · Kiểm đầu vào trước khi dựng lại 48 lượt xử lý
 
+**Đã đóng ở mức audit ngày 24/12/2026.** Kết quả CHECKED_WITH_BLOCKERS tại pipeline_v2/reviews/cm4_p11_readiness_ag_20261224/. Đủ 48 dòng, 39 xác định được vị trí, 0 đủ điều kiện replay và 0/16 nhóm đủ bộ ba. Giữ nguyên bằng chứng. Hoãn builder và adapter. Chuyển sang [P1.2](CM4_P12_CONTROLLED_BENCHMARK.md).
+
 Quyết định ngày 24/12/2026 thay bước tự chạy profiling trong [kế hoạch P1.1](CM4_P11_CONTEXT_PROFILING.md). Đọc [quy tắc phân công](../../../AGENTS.md) và [CM4 hiện hành](../CM4_CURRENT.md). Đợt này kết thúc ở báo cáo kiểm đầu vào. Không phụ thuộc tiến độ B2/B3. Ưu tiên B2/B3 nếu có tranh chấp tài nguyên.
 
 ## Prompt Codex · P1.1a.1

@@ -1,5 +1,7 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
+**24/12/2026 · [P1.2 đã duyệt](CM4_P12_CONTROLLED_BENCHMARK.md)**. Dừng P1.1 ở audit. Codex triển khai công cụ fixture từ 06a79f0, AG chạy benchmark độc lập. Hoãn replay lịch sử và chưa tích hợp P1.3.
+
 **24/12/2026 · [P1.1 kiểm đầu vào](CM4_P11_READINESS.md)**. Codex chỉ triển khai checker từ 20dd9da, AG kiểm 48 mẫu sau bàn giao. Chưa mở builder, adapter hoặc profiling lịch sử.
 
 **23/12/2026 · [P1.1a và P1.1b](CM4_P11_CONTEXT_PROFILING.md)**. Tách nhánh công cụ từ 7464f84. AG chuẩn bị dữ liệu ngay. Chỉ đo offline, chưa sửa production. Không phụ thuộc tiến độ runner.
