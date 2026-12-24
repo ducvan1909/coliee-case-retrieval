@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cm4-p12-controlled-v1",
+  "type": "object",
+  "required": [
+    "version",
+    "points"
+  ],
+  "properties": {
+    "version": {
+      "const": "cm4-p12-controlled-v1"
+    },
+    "points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "point_id",
+          "group",
+          "controls"
+        ],
+        "properties": {
+          "point_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "group": {
+            "type": "string"
+          },
+          "controls": {
+            "type": "object",
+            "required": [
+              "seed",
+              "phase",
+              "lifecycle",
+              "history_family",
+              "event_target",
+              "candidate_count",
+              "evidence",
+              "source_bytes",
+              "query_bytes",
+              "lead_bytes",
+              "density",
+              "fullness_target"
+            ],
+            "properties": {
+              "phase": {
+                "enum": [
+                  "survey",
+                  "retrieval",
+                  "review"
+                ]
+              },
+              "lifecycle": {
+                "enum": [
+                  "cold",
+                  "resume",
+                  "sync",
+                  "steady"
+                ]
+              },
+              "history_family": {
+                "enum": [
+                  "stable_state",
+                  "growing_state"
+                ]
+              },
+              "seed": {
+                "type": "integer"
+              },
+              "event_target": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "candidate_count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "source_bytes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "lead_bytes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "query_bytes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "evidence": {
+                "enum": [
+                  "small",
+                  "medium",
+                  "large"
+                ]
+              },
+              "density": {
+                "enum": [
+                  "normal",
+                  "dense"
+                ]
+              },
+              "fullness_target": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "repeats": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

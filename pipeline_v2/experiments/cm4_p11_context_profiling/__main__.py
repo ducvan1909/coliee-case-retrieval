@@ -39,9 +39,34 @@ def main(argv=None):
     readiness_fixture = commands.add_parser('make-source-fixture', help='Create a small metadata-only synthetic source/runtime tree, never historical replay inputs')
     readiness_fixture.add_argument('--output', type=Path, required=True)
     readiness_fixture.add_argument('--scenario', default='positive')
+    controlled_matrix = commands.add_parser('matrix', help='Plan fixed-policy OFAT controlled points; no fixture construction')
+    controlled_matrix.add_argument('--output',type=Path,required=True)
+    controlled_matrix.add_argument('--seed',type=int,default=1729)
+    controlled_matrix.add_argument('--repeats',type=int,default=5)
+    for name in ('build-matrix','run-matrix'):
+        sub=commands.add_parser(name,help='Selected controlled fixture groups/points only')
+        sub.add_argument('--matrix' if name=='build-matrix' else '--fixtures',type=Path,required=True)
+        sub.add_argument('--output',type=Path,required=True)
+        sub.add_argument('--groups',nargs='+')
+        sub.add_argument('--points',nargs='+')
+        if name=='run-matrix':
+            sub.add_argument('--repeats',type=int)
+            sub.add_argument('--allocation',action='store_true')
+    sub=commands.add_parser('validate-matrix',help='Inspect controlled fixture hashes/revision/cutoff/counts')
+    sub.add_argument('--fixtures',type=Path,required=True)
+    sub=commands.add_parser('summarize-matrix',help='Summarize controlled paired results without merging covariates')
+    sub.add_argument('--inputs',nargs='+',type=Path,required=True)
+    sub.add_argument('--output',type=Path,required=True)
     args = parser.parse_args(argv)
     try:
-        if args.command == 'check-source':
+        if args.command in ('matrix','build-matrix','validate-matrix','run-matrix','summarize-matrix'):
+            from .controlled import matrix,build_matrix,validate_matrix,run_matrix,summarize_matrix
+            if args.command=='matrix':result=matrix(args.output,args.seed,args.repeats)
+            elif args.command=='build-matrix':result=build_matrix(args.matrix,args.output,args.groups,args.points)
+            elif args.command=='validate-matrix':result=validate_matrix(args.fixtures)
+            elif args.command=='run-matrix':result=run_matrix(args.fixtures,args.output,args.groups,args.points,args.repeats,args.allocation)
+            else:result=summarize_matrix(args.inputs,args.output)
+        elif args.command == 'check-source':
             from .source_readiness import check_source
             report = check_source(source_root=args.source_root,runtime_checkout=args.runtime_checkout,output=args.output,samples=args.samples,request_id=args.request_id,source_run=args.source_run,case=args.case)
             result = {'status': report['status'], 'summary': report['summary'], 'report': str(args.output/'SOURCE_CHECK.json'), 'parity_certified':False,'operational_ready':False}
@@ -65,6 +90,6 @@ def main(argv=None):
         print(json.dumps({'status': 'BLOCKED', 'reason': str(exc), 'type': type(exc).__name__}), file=sys.stderr)
         return 2
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return 0 if result.get('status') not in ('BLOCKED', 'FAIL', 'CHECKED_WITH_BLOCKERS') else 2
+    return 0 if result.get('status') not in ('BLOCKED', 'FAIL', 'CHECKED_WITH_BLOCKERS', 'INVALID') else 2
 
 if __name__ == '__main__': raise SystemExit(main())

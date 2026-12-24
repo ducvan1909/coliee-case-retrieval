@@ -226,18 +226,27 @@ class TokenCounter:
         self.calls = []
         self.transport = None
         self.native_calls = []
+        self.observations = []
+        self.native_observations = []
         self._native_original = None
     def observe_transport(self, transport):
         self.transport = transport
         self._native_original = transport._count_prompt
         def count_prompt(prompt):
             self.native_calls.append(sha256(prompt.encode('utf8')).hexdigest())
-            return self._native_original(prompt)
+            result=self._native_original(prompt)
+            self.native_observations.append({'input_sha256':sha256(prompt.encode('utf8')).hexdigest(),'input_bytes':len(prompt.encode('utf8')),'tokens':result,'scope':'native_rendered_prompt'})
+            return result
         transport._count_prompt = count_prompt
     def restore(self):
         if self.transport is not None and self._native_original is not None:
             self.transport._count_prompt = self._native_original
     def __call__(self, body):
+        value=body.encode('utf8') if isinstance(body,str) else body
+        result=self._count(body)
+        self.observations.append({'input_sha256':sha256(value).hexdigest(),'input_bytes':len(value),'tokens':result,'scope':'harness_counter_input'})
+        return result
+    def _count(self, body):
         if isinstance(body, str): body = body.encode('utf8')
         key = sha256(body).hexdigest()
         self.calls.append(key)

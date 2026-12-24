@@ -81,8 +81,15 @@ def run_sample(spec_path, spec, events, prefix, mode, instrumented=False, alloca
                 except BaseException as exc:
                     if isinstance(exc, (KeyboardInterrupt, SystemExit)): raise
                     warmup['error'] = {'type': type(exc).__name__, 'message': str(exc)}
+            setup_token_observations=list(counter.observations)
+            setup_native_token_observations=list(counter.native_observations)
+            warmup['prepare_calls']=1 if mode=='steady' else 0
+            warmup['token_observations']=setup_token_observations
+            warmup['native_token_observations']=setup_native_token_observations
             counter.calls.clear()
             counter.native_calls.clear()
+            counter.observations.clear()
+            counter.native_observations.clear()
             before_state = fingerprint(engine._state().snapshot())
             before_context = engine.context()
             actual_phase = ('review' if before_context.get('mode') == 'assessment' else 'retrieval' if before_context.get('mode') == 'results' else before_context.get('survey', {}).get('phase', 'query'))
@@ -135,7 +142,11 @@ def run_sample(spec_path, spec, events, prefix, mode, instrumented=False, alloca
                     'request_id_match': (result or {}).get('request_id', (result or {}).get('manifest', {}).get('request_id')) == admission.get('request_id'),
                     'refs_spans_match': fingerprint((result or {}).get('manifest', {}).get('excerpts')) == fingerprint(admission.get('excerpts')),
                     'source_revision_match': (result or {}).get('manifest', {}).get('source_revision') == fingerprint(events[:prefix])}
-            return {'kind': 'allocation' if allocation else 'profiled' if instrumented else 'baseline',
+            controlled_observed=None
+            if spec.get('fixture',{}).get('scenario')=='controlled':
+                from .controlled import metrics
+                controlled_observed=metrics(engine,result)
+            return {'controlled_observed':controlled_observed,'token_observations':list(counter.observations),'native_token_observations':list(counter.native_observations), 'kind': 'allocation' if allocation else 'profiled' if instrumented else 'baseline',
                     'mode': mode, 'mode_definition': MODE_DEFINITIONS[mode],
                     'phase': actual_phase,
                     'context_mode': before_context.get('mode', 'UNKNOWN'), 'prefix': prefix,

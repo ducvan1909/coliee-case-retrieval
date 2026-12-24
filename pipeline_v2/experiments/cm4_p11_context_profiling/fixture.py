@@ -9,6 +9,9 @@ SCENARIOS = ('query', 'survey', 'retrieval', 'review', 'review_policy', 'local_p
 
 def construct(spec, directory, counter):
     scenario = spec['fixture']['scenario']
+    if scenario == 'controlled':
+        from .controlled_fixture import construct_controlled
+        return construct_controlled(spec['fixture']['controlled'], directory, counter)
     if scenario == 'survey':
         from pipeline_v2.experiments.context_manager_v2.tests.test_model_controlled_survey import ModelControlledSurveyTests
         engine, _ = ModelControlledSurveyTests().make(directory)
