@@ -1,5 +1,8 @@
 # CM4 — điểm vào hiện hành
 
+**24/12/2026 · 22:18 giờ Việt Nam · P1.2c công cụ đối chứng M1 đã kiểm local.** Nhánh `codex/p12-m1-paired`: C0 `d2ec85b40d873ffd4afc8a95726edfdca0eedc1a`, C1 `f4412a73b9cbe31d23c78be710fda8efd62329a7`. C0 sửa fixture Survey và thêm CLI; C1 chỉ hai file M1 cùng test. Regression 41/41, đối chiếu 10.000 kết quả, smoke Review/Survey hai checkout PASS; đây là kiểm fixture, chưa phải benchmark AG hoặc trạng thái runtime B2/B3. [Báo cáo](../reviews/cm4_p12_m1_paired/REPORT.md) và [lệnh AG](../reviews/cm4_p12_m1_paired/AG_HANDOFF.md). AG chạy đối chứng đầy đủ khi tài nguyên rảnh; dừng Codex sau P1.2c, chưa tích hợp production.
+
+
 **23/12/2026 · 23:06 giờ Việt Nam · Đã duyệt [R3.6b.3 và P1](plan/CM4_R36B3_P1_OFFLINE.md)**. Codex hoàn tất kiểm đúng đắn R3.6b.2 trước khi triển khai một vòng tối ưu runner cuối. AG bắt đầu audit P1 offline trên đường production Review ngay. Chưa nghiệm thu R3.6b.2. Sau vòng này chọn đường đã kiểm chứng để quay lại đánh giá chất lượng. Chưa duyệt sửa production, R3.6c hoặc inference.
 
 **23/12/2026 · 21:58 giờ Việt Nam · [Phân công mặc định](../../AGENTS.md#điều-phối)**. AG chạy audit, profiling và đối soát độc lập. Codex viết, sửa và kiểm thử code, gồm cả công cụ audit. Với [R3.6b.2](plan/CM4_R36B2_OFFLINE.md), AG có thể đọc bằng chứng sẵn có trong khi Codex hoàn tất suite local. Chưa nghiệm thu hoặc mở chạy thật.

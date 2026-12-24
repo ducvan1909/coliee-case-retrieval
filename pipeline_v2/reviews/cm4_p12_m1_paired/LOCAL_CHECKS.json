@@ -1,0 +1,170 @@
+{
+  "scope": "local fixture CLI smoke only; timings omitted; not AG benchmark",
+  "checked_at": "2026-12-24T22:18:22+07:00",
+  "C0": "d2ec85b40d873ffd4afc8a95726edfdca0eedc1a",
+  "C1": "f4412a73b9cbe31d23c78be710fda8efd62329a7",
+  "tool_version": "cm4-p12-m1-paired-v1",
+  "python": "3.12.0",
+  "artifact_root": "E:\\Git\\coliee-case-retrieval\\cache\\codex_worktrees\\p12-m1-paired\\cache\\p12c-smoke-final",
+  "artifact_sha256": {
+    "COMMAND_LOG.json": "d83825aa0b16728f3e26713322acdb3c55587241c8d30c0c0331a667235620bd",
+    "plan/PAIR_PLAN.json": "8bc62ce2c8436506db284271504126eda3fc5e35780086ac280829bee334b981",
+    "fixtures/PAIR_FIXTURES.json": "2661f64f411235a5fc70cdd52420db80af506345597b4e9f12c4bf93df1b9744",
+    "verification/PAIR_VERIFICATION.json": "b403c22e3b976fb2a6f0f0ab30f14cffcb387a6d93c466d105e7615376107dc9",
+    "runs/PAIRED_RUNS.json": "a43be5bbfa54f6ff77b0ab8ce0a725f617b5623cadd5063ff508df0a1146060c",
+    "summary/PAIRED_SUMMARY.json": "fe90815274870731af116beb8db2a2807f095bd761453fc0376a199ab00f8de4"
+  },
+  "cli_exit_codes": {
+    "pair-plan": 0,
+    "build-pair": 0,
+    "verify-pair": 0,
+    "run-paired": 0,
+    "summarize-paired": 0
+  },
+  "verification": {
+    "normalization": [
+      "Native ledger event at_utc append clocks only",
+      "action_result.local_elapsed_ms local mock execution clock only (provider usage/latency retained)",
+      "Verified header config.cm23.code and manifest.code_binding: exact per-checkout binding retained in report",
+      "Verified manifest.source_revision recomputed from corresponding canonical pre-admission prefix",
+      "Verified request_admitted.cm_manifest_sha256 recomputed from the full canonical original manifest"
+    ],
+    "plan_sha256": "8bc62ce2c8436506db284271504126eda3fc5e35780086ac280829bee334b981",
+    "points": [
+      {
+        "budget_probes": {
+          "C0": {
+            "admit": true,
+            "request_budget_limits_calls": 0,
+            "separate_from_timing": true,
+            "status": "PASS",
+            "usage_reason_calls": 2
+          },
+          "C1": {
+            "admit": true,
+            "request_budget_limits_calls": 3,
+            "separate_from_timing": true,
+            "status": "PASS",
+            "usage_reason_calls": 2
+          }
+        },
+        "point_id": "reference-review",
+        "semantic_sha256": "6d0f0cfe80b3935e616c43ce97cdbb2da27916f9721075ee35bdd7e5eb0a59de"
+      },
+      {
+        "budget_probes": {
+          "C0": {
+            "admit": true,
+            "request_budget_limits_calls": 0,
+            "separate_from_timing": true,
+            "status": "PASS",
+            "usage_reason_calls": 2
+          },
+          "C1": {
+            "admit": true,
+            "request_budget_limits_calls": 3,
+            "separate_from_timing": true,
+            "status": "PASS",
+            "usage_reason_calls": 2
+          }
+        },
+        "point_id": "phase-survey",
+        "semantic_sha256": "8ff11f2483446d442153acf2153eca3c2c1472b862a1ee40fb91248d7b048914"
+      }
+    ],
+    "status": "PASS",
+    "version": "cm4-p12-m1-paired-v1"
+  },
+  "run_status": "PASS",
+  "samples": [
+    {
+      "point_id": "reference-review",
+      "mode": "steady",
+      "seed": 1729,
+      "repeat": 0,
+      "status": "PASS",
+      "execution_order": [
+        "C0",
+        "C1"
+      ],
+      "pass_order": [
+        "baseline",
+        "profiled",
+        "allocation"
+      ]
+    },
+    {
+      "point_id": "phase-survey",
+      "mode": "cold",
+      "seed": 1729,
+      "repeat": 0,
+      "status": "PASS",
+      "execution_order": [
+        "C0",
+        "C1"
+      ],
+      "pass_order": [
+        "baseline",
+        "profiled",
+        "allocation"
+      ]
+    }
+  ],
+  "summary_status": "PASS",
+  "summary_rows": [
+    {
+      "point_id": "reference-review",
+      "kind": "baseline",
+      "valid_pairs": 1,
+      "wall_p95_ns": {
+        "C0": "UNKNOWN",
+        "C1": "UNKNOWN"
+      }
+    },
+    {
+      "point_id": "reference-review",
+      "kind": "profiled",
+      "valid_pairs": 1,
+      "wall_p95_ns": {
+        "C0": "UNKNOWN",
+        "C1": "UNKNOWN"
+      }
+    },
+    {
+      "point_id": "reference-review",
+      "kind": "allocation",
+      "valid_pairs": 1,
+      "wall_p95_ns": {
+        "C0": "UNKNOWN",
+        "C1": "UNKNOWN"
+      }
+    },
+    {
+      "point_id": "phase-survey",
+      "kind": "baseline",
+      "valid_pairs": 1,
+      "wall_p95_ns": {
+        "C0": "UNKNOWN",
+        "C1": "UNKNOWN"
+      }
+    },
+    {
+      "point_id": "phase-survey",
+      "kind": "profiled",
+      "valid_pairs": 1,
+      "wall_p95_ns": {
+        "C0": "UNKNOWN",
+        "C1": "UNKNOWN"
+      }
+    },
+    {
+      "point_id": "phase-survey",
+      "kind": "allocation",
+      "valid_pairs": 1,
+      "wall_p95_ns": {
+        "C0": "UNKNOWN",
+        "C1": "UNKNOWN"
+      }
+    }
+  ]
+}
