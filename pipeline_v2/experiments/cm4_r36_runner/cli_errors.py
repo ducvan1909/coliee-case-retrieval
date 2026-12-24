@@ -5,6 +5,9 @@ class CLIUsageError(ValueError):pass
 class FixtureArgumentParser(argparse.ArgumentParser):
  def error(self,message):raise CLIUsageError(CLI_USAGE_MESSAGE) from None
 def failure(error):
+ from .persistent import MailboxCleanupError
+ if isinstance(error,MailboxCleanupError):
+  return dict(error.public_result,error_type='MailboxCleanupError')
  if isinstance(error,CLIUsageError):code='CLI_USAGE'
  elif isinstance(error,FileNotFoundError):code='MISSING_RESOURCE'
  elif isinstance(error,sqlite3.OperationalError):code='BUSY_OR_STORAGE_ERROR'

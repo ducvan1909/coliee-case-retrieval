@@ -5,10 +5,55 @@ import argparse,contextlib,hashlib,json,os,re,sqlite3,subprocess,sys,time,uuid,t
 SERVE_ENTRY_WALL=time.perf_counter();SERVE_ENTRY_CPU=time.process_time()
 from pathlib import Path
 
-def read(p):return json.loads(Path(p).read_text(encoding='utf8'))
+IO_ATTEMPTS=6
+class UnsupportedAtomicCleanup(ValueError):pass
+class MailboxCleanupError(ValueError):
+ def __init__(self,result,ack_durable=True,error_code='MAILBOX_CLEANUP_PERMISSION',replayed=False):
+  super().__init__('Known reply mailbox cleanup blocked')
+  committed=result.get('status')=='PASS' and (result.get('reconciled_command_without_send') is True or bool(result.get('rows')) and all(r.get('committed') is True for r in result['rows']))
+  execution=result.get('status') if result.get('status') in ('PASS','FAIL','UNKNOWN','BLOCKED') else 'UNRECOGNIZED'
+  count=result.get('http_mock_calls');count=count if type(count) is int and count in (0,1) else None
+  self.public_result=dict(status='COMMITTED_CLEANUP_BLOCKED' if committed else 'ACKNOWLEDGED_CLEANUP_BLOCKED',committed=committed,ack_durable=ack_durable,execution_status=execution,historical_http_mock_calls=count,new_http_mock_calls=0 if replayed else count,no_automatic_retry=True,operational_ready=False,error_code=error_code)
+def io_retry(operation):
+ for attempt in range(IO_ATTEMPTS):
+  try:return operation()
+  except PermissionError as exc:
+   if getattr(exc,'winerror',None) not in (5,32,33) and getattr(exc,'errno',None)!=13:raise
+   if attempt+1==IO_ATTEMPTS:raise
+   time.sleep(.01*(2**attempt))
+def read(p):return json.loads(io_retry(lambda:Path(p).read_text(encoding='utf8')))
+def read_optional(p):
+ try:return read(p)
+ except FileNotFoundError:return None
 def write(p,v):
- p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_name(p.name+'.tmp-'+uuid.uuid4().hex);tmp.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encoding='utf8');os.replace(tmp,p)
-def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_name(p.name+'.tmp-'+uuid.uuid4().hex);text=json.dumps(v,ensure_ascii=False,indent=2)+'\n';io_retry(lambda:tmp.write_text(text,encoding='utf8'));io_retry(lambda:os.replace(tmp,p))
+def sha(p):return hashlib.sha256(io_retry(lambda:Path(p).read_bytes())).hexdigest()
+def delete_matching_pending(path,expected):
+ if os.name!='nt':raise UnsupportedAtomicCleanup('Atomic pending cleanup is unsupported on this platform')
+ import ctypes
+ from ctypes import wintypes as w
+ k=ctypes.windll.kernel32;k.CreateFileW.argtypes=[w.LPCWSTR,w.DWORD,w.DWORD,ctypes.c_void_p,w.DWORD,w.DWORD,ctypes.c_void_p];k.CreateFileW.restype=w.HANDLE;k.CloseHandle.argtypes=[w.HANDLE]
+ h=k.CreateFileW(str(path),0x80000000|0x00010000,1,None,3,0x00200000,None) # OPEN_REPARSE_POINT; READ+DELETE, share READ only
+ if h==ctypes.c_void_p(-1).value:raise ctypes.WinError()
+ try:
+  class Attributes(ctypes.Structure):_fields_=[('FileAttributes',w.DWORD),('ReparseTag',w.DWORD)]
+  attrs=Attributes();k.GetFileInformationByHandleEx.argtypes=[w.HANDLE,ctypes.c_int,ctypes.c_void_p,w.DWORD];k.GetFileType.argtypes=[w.HANDLE]
+  if not k.GetFileInformationByHandleEx(h,9,ctypes.byref(attrs),ctypes.sizeof(attrs)):raise ctypes.WinError()
+  if attrs.FileAttributes & (0x400|0x10) or k.GetFileType(h)!=1:raise ValueError('Pending is not a regular non-reparse file')
+  name=ctypes.create_unicode_buffer(32768);k.GetFinalPathNameByHandleW.argtypes=[w.HANDLE,w.LPWSTR,w.DWORD,w.DWORD];length=k.GetFinalPathNameByHandleW(h,name,len(name),0)
+  if not length or length>=len(name):raise ValueError('Pending physical path unavailable')
+  actual=name.value
+  if actual.startswith('\\\\?\\'):actual=actual[4:]
+  if os.path.normcase(os.path.normpath(actual))!=os.path.normcase(os.path.abspath(path)):raise ValueError('Pending physical path differs')
+  size=ctypes.c_longlong();k.GetFileSizeEx.argtypes=[w.HANDLE,ctypes.POINTER(ctypes.c_longlong)]
+  if not k.GetFileSizeEx(h,ctypes.byref(size)):raise ctypes.WinError()
+  if size.value!=len(expected):raise ValueError('Pending changed; cleanup refused')
+  data=ctypes.create_string_buffer(size.value);count=w.DWORD();k.ReadFile.argtypes=[w.HANDLE,ctypes.c_void_p,w.DWORD,ctypes.POINTER(w.DWORD),ctypes.c_void_p]
+  if not k.ReadFile(h,data,size.value,ctypes.byref(count),None):raise ctypes.WinError()
+  if count.value!=len(expected) or data.raw!=expected:raise ValueError('Pending changed; cleanup refused')
+  delete=w.BOOL(True);k.SetFileInformationByHandle.argtypes=[w.HANDLE,ctypes.c_int,ctypes.c_void_p,w.DWORD]
+  if not k.SetFileInformationByHandle(h,4,ctypes.byref(delete),ctypes.sizeof(delete)):raise ctypes.WinError()
+ finally:k.CloseHandle(h)
 @contextlib.contextmanager
 def lock(path):
  db=sqlite3.connect(Path(path).resolve().as_uri()+'?mode=rw',uri=True,timeout=0)
@@ -39,9 +84,34 @@ def checked_reply(path,command):
  for key,wanted in (('command_id',command['command_id']),('worker_generation',command['generation']),('session_id',command['session_id']),('backend',command['backend']),('executed_worker_sha256',command['worker_sha256'])):
   if value.get(key)!=wanted:raise ValueError('Durable reply binding differs: '+key)
  return value
+def _ack_impl(box,pending,result,replayed=False):
+ reply=box/'replies'/str(pending['command_id']+'.json');raw=io_retry(reply.read_bytes);value=json.loads(raw)
+ for key,wanted in (('command_id',pending['command_id']),('worker_generation',pending['generation']),('session_id',pending['session_id']),('backend',pending['backend']),('executed_worker_sha256',pending['worker_sha256'])):
+  if value.get(key)!=wanted:raise ValueError('Durable reply binding differs: '+key)
+ if value!=result:raise ValueError('Reply changed before acknowledgement')
+ if read(box/'commands'/str(pending['command_id']+'.json'))!=pending:raise ValueError('Command changed before acknowledgement')
+ target=box/'PENDING.json'
+ try:pending_bytes=io_retry(target.read_bytes)
+ except FileNotFoundError:pending_bytes=None
+ if pending_bytes is not None and json.loads(pending_bytes)!=pending:raise ValueError('Other pending command; cleanup refused')
+ expected=dict(command_id=pending['command_id'],generation=pending['generation'],reply_sha256=hashlib.sha256(raw).hexdigest());ack=box/'acks'/str(pending['command_id']+'.json')
+ try:existing=read_optional(ack)
+ except PermissionError as exc:raise MailboxCleanupError(value,ack_durable=None,replayed=replayed) from exc
+ if existing is not None and existing!=expected:raise ValueError('Existing ACK differs; cleanup refused')
+ if existing is None:
+  try:write(ack,expected)
+  except PermissionError as exc:raise MailboxCleanupError(value,ack_durable=False,replayed=replayed) from exc
+ if read(ack)!=expected or sha(reply)!=expected['reply_sha256']:raise ValueError('ACK/reply changed before cleanup')
+ if pending_bytes is not None:
+  try:io_retry(lambda:delete_matching_pending(target,pending_bytes))
+  except PermissionError as exc:raise MailboxCleanupError(value,replayed=replayed) from exc
+ return dict(result,replayed_response=replayed,new_http_mock_calls=0 if replayed else result.get('http_mock_calls',0),mailbox_cleanup_status='COMPLETE')
+
 def _ack(box,pending,result,replayed=False):
- write(box/'acks'/str(pending['command_id']+'.json'),dict(command_id=pending['command_id'],generation=pending['generation'],reply_sha256=sha(box/'replies'/str(pending['command_id']+'.json'))))
- (box/'PENDING.json').unlink(missing_ok=True);return dict(result,replayed_response=replayed,new_http_mock_calls=0 if replayed else result.get('http_mock_calls',0))
+ try:return _ack_impl(box,pending,result,replayed)
+ except PermissionError as exc:raise MailboxCleanupError(result,ack_durable=None,replayed=replayed) from exc
+ except UnsupportedAtomicCleanup as exc:raise MailboxCleanupError(result,ack_durable=True,error_code='MAILBOX_ATOMIC_CLEANUP_UNSUPPORTED',replayed=replayed) from exc
+
 def dispatch(root,desc,mode='execute',fault=None,backend='cold',command_id=None,timeout=900):
  from . import lifecycle as life
  from .core import session_key
@@ -64,7 +134,9 @@ def dispatch(root,desc,mode='execute',fault=None,backend='cold',command_id=None,
   cid=command_id or uuid.uuid4().hex;life.require(bool(re.fullmatch(r'[A-Za-z0-9_-]{1,80}',cid)),'Invalid command id')
   reply=box/'replies'/str(cid+'.json');prior_cmd=box/'commands'/str(cid+'.json')
   if reply.exists():
-   prior=read(prior_cmd);life.require(prior['session_id']==sid and prior['backend']==backend,'Command id binding differs');return dict(checked_reply(reply,prior),replayed_response=True,new_http_mock_calls=0)
+   prior=read(prior_cmd);life.require(prior['session_id']==sid and prior['backend']==backend,'Command id binding differs')
+   if not free(root/'worker_operation.sqlite3'):return error('REPLY_WORKER_STILL_BUSY_NO_RESEND',command_id=cid)
+   return _ack(box,prior,checked_reply(reply,prior),replayed=True)
   if prior_cmd.exists():return error('COMMAND_ID_ALREADY_ADMITTED_NO_RESEND',command_id=cid)
   owner_path=box/'OWNER.json';owner=read(owner_path) if owner_path.exists() else None
   if not free(root/'worker_owner.sqlite3'):
@@ -168,14 +240,14 @@ def serve(launch_path):
   root,manifest,registry=life.package(root);life.require(life.owner()==launch['owner'] and manifest['code']==launch['code'],'Worker launch binding differs')
   life.require(life.sha(Path(worker.__file__))==launch['worker_sha256'] and life.sha(Path(__file__))==launch['server_sha256'],'Worker launch revision differs')
   cache=SessionCache() if launch['backend']=='warm' else None
-  write(box/'OWNER.json',dict(launch,pid=os.getpid(),status='IDLE'));(box/'STARTUP.json').unlink(missing_ok=True)
+  write(box/'OWNER.json',dict(launch,pid=os.getpid(),status='IDLE'));io_retry(lambda:(box/'STARTUP.json').unlink(missing_ok=True))
   generation_startup=dict(wall_seconds=time.perf_counter()-SERVE_ENTRY_WALL,cpu_seconds=time.process_time()-SERVE_ENTRY_CPU,scope='server_module_entry_through_READY; before-command; excludes Python startup before module entry')
   while True:
    retire_path=box/'RETIRE.json'
    if retire_path.exists():
     stop=read(retire_path)
     if stop.get('generation')==launch['generation'] and stop.get('capability')==launch['capability']:break
-   pending=read(box/'PENDING.json') if (box/'PENDING.json').exists() else None
+   pending=read_optional(box/'PENDING.json')
    if pending and pending['generation']==launch['generation']:
     cid=pending['command_id'];command=box/'commands'/str(cid+'.json');reply=box/'replies'/str(cid+'.json')
     if command.exists() and not reply.exists():
@@ -199,3 +271,4 @@ def serve(launch_path):
   finally:owner_context.__exit__(None,None,None)
 if __name__=='__main__':
  parser=argparse.ArgumentParser();parser.add_argument('--serve',type=Path,required=True);serve(parser.parse_args().serve)
+
