@@ -199,3 +199,10 @@ Provide every runtime file and every required candidate case raw source, not onl
 the illustrative query case entry. For SQLite inputs, a nonempty `-wal` or `-journal`
 sidecar is rejected: supply a closed checkpointed standalone copy or hash-verified
 JSON. Source SQLite is opened read-only and never checkpointed by this tool.
+
+## P1.1a.1 source readiness
+
+The metadata-only `check-source` and `make-source-fixture` commands are documented in
+[SOURCE_READINESS.md](SOURCE_READINESS.md). They do not build historical replay
+bundles or fix the existing adapter incompatibilities. Use that checker handoff
+before considering any historical profiling; AG owns the locked-list source audit.

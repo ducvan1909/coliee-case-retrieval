@@ -4,9 +4,7 @@ import json
 import sys
 from pathlib import Path
 sys.dont_write_bytecode = True
-from .fixture import make_fixture, SCENARIOS
-from .measurement import profile_spec, summarize, MODES
-from .replay import inspect, ReplayError
+SCENARIOS = ('query','survey','retrieval','review','review_policy','local_policy','unfit','exception')
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description='Offline Engine.prepare profiler. Synthetic fixture checks only for Codex; historical audit belongs to AG. Does not profile the broader live.py compile_context stage.')
@@ -29,18 +27,44 @@ def main(argv=None):
     summary = commands.add_parser('summarize', help='Group valid paired results by revision/phase/mode/prefix; JSON and CSV')
     summary.add_argument('--inputs', type=Path, nargs='+', required=True)
     summary.add_argument('--output', type=Path, required=True)
+    readiness = commands.add_parser('check-source', help='Metadata-only source readiness: no Engine/prepare/runtime import or replay bundle')
+    selection = readiness.add_mutually_exclusive_group(required=True)
+    selection.add_argument('--samples', type=Path, help='Original locked AG SAMPLE_LIST.json; all rows retained')
+    selection.add_argument('--request-id', help='Single full request ID diagnostic; requires --source-run and --case')
+    readiness.add_argument('--source-root', type=Path, required=True)
+    readiness.add_argument('--runtime-checkout', type=Path, required=True, help='Independent historical runtime checkout; read only')
+    readiness.add_argument('--output', type=Path, required=True, help='Fresh directory outside both input trees')
+    readiness.add_argument('--source-run', help='Source run path relative to source-root; default from locked list')
+    readiness.add_argument('--case', help='Diagnostic query case directory key')
+    readiness_fixture = commands.add_parser('make-source-fixture', help='Create a small metadata-only synthetic source/runtime tree, never historical replay inputs')
+    readiness_fixture.add_argument('--output', type=Path, required=True)
+    readiness_fixture.add_argument('--scenario', default='positive')
     args = parser.parse_args(argv)
     try:
-        if args.command == 'make-fixture': result = make_fixture(args.output, args.scenario, args.history_events)
-        elif args.command == 'inspect': result = inspect(args.spec, args.prefix)[0]
+        if args.command == 'check-source':
+            from .source_readiness import check_source
+            report = check_source(source_root=args.source_root,runtime_checkout=args.runtime_checkout,output=args.output,samples=args.samples,request_id=args.request_id,source_run=args.source_run,case=args.case)
+            result = {'status': report['status'], 'summary': report['summary'], 'report': str(args.output/'SOURCE_CHECK.json'), 'parity_certified':False,'operational_ready':False}
+        elif args.command == 'make-source-fixture':
+            from .readiness_fixture import make_source_fixture
+            result = make_source_fixture(args.output,args.scenario)
+        elif args.command == 'make-fixture':
+            from .fixture import make_fixture
+            result = make_fixture(args.output, args.scenario, args.history_events)
+        elif args.command == 'inspect':
+            from .replay import inspect
+            result = inspect(args.spec, args.prefix)[0]
         elif args.command == 'profile':
+            from .measurement import profile_spec
             report = profile_spec(args.spec, args.output, args.prefix, args.repeats, tuple(args.modes.split(',')), args.admit, args.allocation)
             result = {'status': report['status'], 'samples': len(report['samples']), 'blockers': report['blockers'], 'report': str(args.output / 'report.json')}
-        else: result = summarize(args.inputs, args.output)
+        else:
+            from .measurement import summarize
+            result = summarize(args.inputs, args.output)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         print(json.dumps({'status': 'BLOCKED', 'reason': str(exc), 'type': type(exc).__name__}), file=sys.stderr)
         return 2
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return 0 if result.get('status') not in ('BLOCKED', 'FAIL') else 2
+    return 0 if result.get('status') not in ('BLOCKED', 'FAIL', 'CHECKED_WITH_BLOCKERS') else 2
 
 if __name__ == '__main__': raise SystemExit(main())

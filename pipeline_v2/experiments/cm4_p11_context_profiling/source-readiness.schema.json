@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cm4-p11-source-readiness-v1",
+  "title": "Metadata-only P1.1a.1 source-readiness results; never parity or operational READY",
+  "type": "object",
+  "required": [
+    "version",
+    "status",
+    "selection",
+    "samples",
+    "summary",
+    "read_inventory",
+    "source_unchanged",
+    "parity_certified",
+    "operational_ready",
+    "profiling_authorized",
+    "usage"
+  ],
+  "properties": {
+    "version": {
+      "const": "cm4-p11-source-readiness-v1"
+    },
+    "status": {
+      "enum": [
+        "CHECKED",
+        "CHECKED_WITH_BLOCKERS"
+      ]
+    },
+    "selection": {
+      "type": "object"
+    },
+    "samples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "row_index",
+          "sample_pointer",
+          "case_key",
+          "mode_key",
+          "sample_index",
+          "original",
+          "fields",
+          "source_data_sufficient",
+          "adapter_supported",
+          "parity_certified",
+          "operational_ready",
+          "source_blockers"
+        ],
+        "properties": {
+          "row_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sample_pointer": {
+            "type": "string"
+          },
+          "original": {},
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "field",
+                "group",
+                "required",
+                "status",
+                "evidence",
+                "derivation",
+                "blocker",
+                "reason",
+                "details"
+              ],
+              "properties": {
+                "field": {
+                  "type": "string"
+                },
+                "group": {
+                  "type": "string"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "status": {
+                  "enum": [
+                    "AVAILABLE",
+                    "DERIVABLE_WITH_PROVENANCE",
+                    "MISSING",
+                    "INCOMPATIBLE"
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "path",
+                      "pointer",
+                      "sha256",
+                      "seq",
+                      "revision"
+                    ],
+                    "properties": {
+                      "path": {
+                        "type": "string"
+                      },
+                      "pointer": {
+                        "type": "string"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      },
+                      "seq": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "revision": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "derivation": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "blocker": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "details": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "source_data_sufficient": {
+            "type": "boolean"
+          },
+          "adapter_supported": {
+            "const": false
+          },
+          "parity_certified": {
+            "const": false
+          },
+          "operational_ready": {
+            "const": false
+          },
+          "source_blockers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "original_rows",
+        "reported_rows",
+        "source_data_sufficient",
+        "mandatory_missing_samples",
+        "mandatory_incompatible_samples",
+        "adapter_unsupported_samples",
+        "field_status_counts",
+        "comparability"
+      ]
+    },
+    "read_inventory": {
+      "type": "array"
+    },
+    "source_unchanged": {
+      "type": "boolean"
+    },
+    "parity_certified": {
+      "const": false
+    },
+    "operational_ready": {
+      "const": false
+    },
+    "profiling_authorized": {
+      "const": false
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": {
+        "const": 0
+      }
+    }
+  }
+}
