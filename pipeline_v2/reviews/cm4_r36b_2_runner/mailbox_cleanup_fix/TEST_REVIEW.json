@@ -1,0 +1,47 @@
+{
+  "reviewer": "/root/r36b1_final_review",
+  "finished_utc": "2026-12-24T02:12:48.892824Z",
+  "code_list_sha256": "c2ddc7d2867cb230087dcbef5d64812325883b189d58cacb2ee2d99e1f64ba3a",
+  "source_before_after": "IDENTICAL",
+  "tests": 85,
+  "seconds": 17.305,
+  "exit_code": 0,
+  "independent_ack_replay_probes": 4,
+  "independent_probe_results": [
+    "MissingACKhealed",
+    "CorruptACKrejected",
+    "OperationBusyNoACK",
+    "ReplayCleanupBlockedNewHTTP0Historical1"
+  ],
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "953de0dc5aa7ee14919618ce9dfe5cf556f18ce44cd0d775267eb3fa09df392a",
+  "independent_raw_output_retention": "Agent attestation/digests only; Main captured separate matching85-test run in REGRESSION.*.",
+  "native_artifact_tests": "Synthetic SQLite/guard/SDK/HTTP/publication collision and tampering; flow tests with mock proof labeled separately.",
+  "original_root_recovery_performed": false,
+  "full_b2_correctness": "PENDING_NATIVE_ALTERNATING_SEMANTIC_PARITY_RECOVERY",
+  "b3_benchmark_allowed": false,
+  "format_only_final_source": {
+    "persistent_sha256": "0a4c46c4a555351e48f88fd2333f4a5dfa1dd19f5c938911633b9688d2edac94",
+    "independent_ast_equivalence": "PASS_against_ffe3147",
+    "independent_review": "85tests and IPC logic applies; Main reran85 on final bytes in REGRESSION.json"
+  },
+  "mock_ipc_process_probes": {
+    "status": "PASS",
+    "poller_missing_observations": 60,
+    "two_controllers": [
+      "BUSY",
+      "ACK_REPLAY"
+    ],
+    "all_new_http_calls": 0,
+    "crash_phases": [
+      "after_reply",
+      "after_ack",
+      "before_delete"
+    ],
+    "owned_children_exited": 6,
+    "owned_temp_roots_cleaned": 5,
+    "inline_script_sha256": "a87e138002202b416afe90280cca3a2ff09fdecca64731edd681e96898a6968f",
+    "child_code_sha256": "cb8fbc8514de2c7ff4d6df16f7bb124d5f739b7dc5e9d17ccfadb158674d4396",
+    "limitation": "Mock mailbox helpers/actual OS processes, not native Engine or historical-root recovery."
+  }
+}

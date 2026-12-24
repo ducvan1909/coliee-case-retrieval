@@ -1,0 +1,76 @@
+{
+  "profile": "R36B2_MAILBOX_CLEANUP_FORENSIC_READONLY",
+  "observed_utc": "2026-12-24T01:55:02.877763+00:00",
+  "base_commit": "169a04d4e880330afc9a36c9816b2486841b7102",
+  "root": "E:\\r36t-52b13f10\\r36b1-68961a75",
+  "command_id": "baseline-1e3d5c83712e-3",
+  "session_id": "1e3d5c83712ee397cd30655e142e2049a6c748b862a77aec699f59e1b2af7c8f",
+  "generation": "19d208fe095c40a790cb1cebc6ce5ccb",
+  "durable_reply_status": "PASS",
+  "ack_digest_matches_reply": true,
+  "reply_sha256": "07e6b1dce5b4d528fb309994dc0472bd85be4d69d467f7db400d3f9b32a9d1fe",
+  "pending_remains": true,
+  "historical_cli_status": "ERROR_FIXTURE_COMMAND_FAILED_PermissionError_exit2",
+  "historical_cli_parent_wall_seconds": 160.84680599998683,
+  "independent_reviewer": "/root/r36b1_final_review",
+  "independent_sql_receipt_attestation": {
+    "committed_attempts": 9,
+    "http_mock_calls": 9,
+    "new_input_tokens": 26798,
+    "new_output_tokens": 90,
+    "unknown_registry_attempts": 0,
+    "outstanding_reservations": 0,
+    "target_input_output_tokens": [
+      1570,
+      10
+    ],
+    "native_event_sequence": {
+      "396": "admission",
+      "397": "receipt_success",
+      "398": "action_started",
+      "399": "action_result_success"
+    }
+  },
+  "process_observation": "Tester OpenProcess PID20876 returned87; OWNER.IDLE alone is stale, do not infer live worker.",
+  "causality": [
+    "Artifact narrows failure to after ACK publication; original CLI has no traceback. Exact historical failing syscall remains UNKNOWN.",
+    "Isolated Windows CreateFile without DELETE sharing reproduces unlink PermissionError WinError32; releasing handle permits cleanup. This proves mechanism, not historical causality.",
+    "Source also has exists/read polling race on PENDING disappearance; legitimate absence must not be confused with malformed or mismatched proof."
+  ],
+  "performance_contract": [
+    "Preserve eight original CLI PASS observations unchanged.",
+    "Ninth execution COMMITTED does not turn its original CLI error timing into a successful-latency sample.",
+    "No metrics across source revisions may be pooled without equivalence proof."
+  ],
+  "source_files": [
+    {
+      "path": "worker_mailbox\\replies\\baseline-1e3d5c83712e-3.json",
+      "bytes": 13152,
+      "sha256": "07e6b1dce5b4d528fb309994dc0472bd85be4d69d467f7db400d3f9b32a9d1fe"
+    },
+    {
+      "path": "worker_mailbox\\acks\\baseline-1e3d5c83712e-3.json",
+      "bytes": 189,
+      "sha256": "124824a147a9a8f8f98f440784dd2eed5d4a2999afe917eeb845ac522caead97"
+    },
+    {
+      "path": "worker_mailbox\\PENDING.json",
+      "bytes": 3074,
+      "sha256": "3b4f0016513aa0aeaac372986b7bbfe311aca440137d196dd4cf4131d0b2c184"
+    },
+    {
+      "path": "worker_mailbox\\commands\\baseline-1e3d5c83712e-3.json",
+      "bytes": 3074,
+      "sha256": "3b4f0016513aa0aeaac372986b7bbfe311aca440137d196dd4cf4131d0b2c184"
+    },
+    {
+      "path": "worker_mailbox\\server-19d208fe095c40a790cb1cebc6ce5ccb.log",
+      "bytes": 372,
+      "sha256": "215f093d9e481d36622e774134314f771ca9da4d8860442ef7645be371332642"
+    }
+  ],
+  "original_root_mutated": false,
+  "resume_execute_stop_or_resend_performed": false,
+  "long_validation_restarted": false,
+  "operational_ready": false
+}

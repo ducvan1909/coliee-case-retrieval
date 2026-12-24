@@ -1,0 +1,20 @@
+usage: mailbox_recovery.py [-h] --root ROOT --historical-freeze
+                           HISTORICAL_FREEZE --expected-freeze-sha256
+                           EXPECTED_FREEZE_SHA256 --command-id COMMAND_ID
+                           --session SESSION --generation GENERATION [--apply]
+                           [--result-output RESULT_OUTPUT]
+
+Nonadmitting historical mailbox recovery. Inspect by default; explicit
+--apply. Never calls package(), worker, Engine, provider, reserve, execute or
+resume.
+
+options:
+  -h, --help            show this help message and exit
+  --root ROOT
+  --historical-freeze HISTORICAL_FREEZE
+  --expected-freeze-sha256 EXPECTED_FREEZE_SHA256
+  --command-id COMMAND_ID
+  --session SESSION
+  --generation GENERATION
+  --apply
+  --result-output RESULT_OUTPUT
