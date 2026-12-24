@@ -1,5 +1,7 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
+**24/12/2026 · [P1.1 kiểm đầu vào](CM4_P11_READINESS.md)**. Codex chỉ triển khai checker từ 20dd9da, AG kiểm 48 mẫu sau bàn giao. Chưa mở builder, adapter hoặc profiling lịch sử.
+
 **23/12/2026 · [P1.1a và P1.1b](CM4_P11_CONTEXT_PROFILING.md)**. Tách nhánh công cụ từ 7464f84. AG chuẩn bị dữ liệu ngay. Chỉ đo offline, chưa sửa production. Không phụ thuộc tiến độ runner.
 
 **24/12/2026 · [Chỉ dẫn cho Codex Runtime và AG](CM4_R36B3_P1_OFFLINE.md)**. Codex triển khai B3 ngay trên worktree riêng và test nhẹ song song với B2. AG có thể nhận phần chạy offline chưa được khởi chạy. Chờ B2 đạt correctness trước benchmark nặng và nghiệm thu B3. Không mở vòng tối ưu runner thứ hai hoặc sửa production.

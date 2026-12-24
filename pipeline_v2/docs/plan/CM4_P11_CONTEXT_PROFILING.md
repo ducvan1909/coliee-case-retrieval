@@ -1,5 +1,7 @@
 # P1.1 · Đo chi phí chuẩn bị context trong Engine.prepare()
 
+**Cập nhật 24/12 lúc 17:30**. [Quyết định mới về kiểm đầu vào](CM4_P11_READINESS.md) thay chỉ dẫn tự chuyển sang profiling sau bàn giao P1.1a. AG chỉ chạy kiểm 48 mẫu ở P1.1b.1. Các mục đo bên dưới là mục tiêu cho giai đoạn sau.
+
 Đã duyệt ngày 23/12/2026. Đọc [phân công](../../../AGENTS.md), [CM4 hiện hành](../CM4_CURRENT.md) và [phạm vi P1](CM4_R36B3_P1_OFFLINE.md) từ main. P1.1 độc lập với Codex Runtime. Không chờ runner để làm công cụ hoặc kiểm dữ liệu.
 
 ## Kết luận P1

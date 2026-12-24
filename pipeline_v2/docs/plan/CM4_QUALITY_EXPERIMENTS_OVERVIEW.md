@@ -1,5 +1,7 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
+**24/12/2026 · [Kiểm 48 mẫu trước khi đo hiệu năng](CM4_P11_READINESS.md)**. Xác định lượt nào có đủ dữ liệu để dựng lại đầu vào. Khi đo sau này, dùng điều kiện cache đã biết và báo riêng thời gian chạy lịch sử.
+
 **24/12/2026 · [B2 và B3 song song](CM4_R36B3_P1_OFFLINE.md)**. Trong lúc B2 kiểm bản sửa race, Codex được viết code B3 và chạy test nhẹ cách ly. AG có thể nhận các lượt kiểm offline chưa chạy. Vẫn chờ B2 đạt trước khi đo B3 đầy đủ và quyết định chọn đường chạy.
 
 **23/12/2026 · [Đo chi phí chuẩn bị context](CM4_P11_CONTEXT_PROFILING.md)**. Trace lịch sử của query case 053591 ghi khoảng 27,6 phút chuẩn bị context trong 427 lượt. Cần đo từng phần trước khi quyết định sửa gì. Codex làm công cụ, AG đối chiếu dữ liệu và đo độc lập. Việc này chạy song song với runner.

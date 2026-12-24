@@ -1,5 +1,7 @@
 # CM4 — điểm vào hiện hành
 
+**24/12/2026 · 17:30 giờ Việt Nam · [P1.1a.1 và P1.1b.1 đã duyệt](plan/CM4_P11_READINESS.md)**. Tại 20dd9da, công cụ P1.1a mới đạt trên fixture. Codex viết CLI kiểm đầu vào. AG tự kiểm 48 mẫu đã khóa sau bàn giao. Chấp nhận nguyên tắc replay có kiểm soát, chờ kết quả trước khi quyết định làm builder và adapter. Chưa đo lịch sử. P1.1 không chặn B2, B3 hoặc đánh giá chất lượng.
+
 **24/12/2026 · 00:06 giờ Việt Nam · [Đã mở triển khai B3 song song](plan/CM4_R36B3_P1_OFFLINE.md)**. Thay điều kiện chờ B2 trước khi viết code. Codex làm B3 trên worktree riêng và test nhẹ ngay. Giữ validation B2 đang chạy. AG được chạy các phần kiểm offline chưa khởi chạy sau bàn giao rõ phạm vi. B2 phải đạt correctness trước benchmark nặng và nghiệm thu B3. Không đổi P1.1, không chạy thật.
 
 **23/12/2026 · 23:39 giờ Việt Nam · [P1.1 offline đã duyệt](plan/CM4_P11_CONTEXT_PROFILING.md)**. P1 đủ để chọn hướng đo. Chưa xác nhận nguyên nhân hoặc savings. Codex riêng làm P1.1a, AG chuẩn bị P1.1b ngay và đo sau bàn giao. R3.6b.2 tại 169a04d đang kiểm bản sửa race, chưa mở R3.6b.3. Giữ nguyên lộ trình runner và giới hạn vận hành.
