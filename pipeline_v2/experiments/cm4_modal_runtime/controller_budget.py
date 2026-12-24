@@ -1,6 +1,8 @@
 """Enforce finite native budgets at durable writes, without editing frozen solver code."""
 from functools import wraps
 
+from pipeline_v2.experiments.context_manager_v2.runtime_snapshot import StateView
+
 VERSION='p3-controller-boundary-budget-v1'
 
 
@@ -23,11 +25,12 @@ def _usage_reason(state,budget,*,next_input=None,next_output=None,action=False,p
             or any(usage.get('unresolved_'+key, usage.get(key, 0)) for key in unknown_fields)):
         return 'controller_usage_unknown'
     charged_input,charged_output=usage['charged_input_tokens'],usage['charged_output_tokens']
-    # StateView detaches each collection read. Fetch each once: looking up
-    # state.requests inside this loop copies every historical payload per receipt.
-    receipts,requests=state.receipts,state.requests
+    receipts=state.receipts
+    # Ordinary replay states retain the original collection path. Runtime views
+    # project only the counters needed for each visited receipt, never payloads.
+    requests=None if isinstance(state,StateView) else state.requests
     for request_id,receipt in receipts.items():
-        request=requests[request_id]
+        request=state.request_budget_limits(request_id) if isinstance(state,StateView) else requests[request_id]
         if ((receipt.get('input_tokens') or 0)>(budget.max_payload_tokens if provider_usage else request['admitted_input_tokens']) or
                 (receipt.get('output_tokens') or 0)>request['output_token_cap']):
             return 'controller_admission_overage'
