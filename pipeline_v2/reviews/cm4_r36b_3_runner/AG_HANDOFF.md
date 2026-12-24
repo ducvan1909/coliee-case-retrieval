@@ -11,3 +11,5 @@ Any unsupported shape may select whole-proof legacy fallback; inspect route rate
 Do not recover an old B2 sealed root by running B3 execute against it. The synchronized standalone mailbox_recovery command is nonadmitting and intended only for AG's explicit bound ACK/cleanup after proof; cross-revision execute continuation remains unsupported. Refer to the separate final B2 cleanup handoff. Preserve old roots, pins and historical CLI samples.
 
 Stop after the one authorized B3 round regardless of eventual speed result. Case Profile OFF, Advisory OFF, operational_ready=false. No production changes, provider/inference, campaign operation or R3.6c is authorized.
+
+Final separate B2 handoff commit: 563de0f42e404d0970d91ab643f23a7fefb1b15c. Its source equals the4964433 source commit synchronized here; only B2 review evidence changed afterward. No B2 reports were cherry-picked or edited in this B3 worktree.
