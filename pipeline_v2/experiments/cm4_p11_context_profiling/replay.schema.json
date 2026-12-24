@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cm4-p11-replay-v1",
+  "title": "Data-only offline Engine.prepare replay input",
+  "type": "object",
+  "required": [
+    "version",
+    "adapter",
+    "purpose",
+    "source_revision",
+    "runtime_files",
+    "artifacts",
+    "events",
+    "counter",
+    "boundaries"
+  ],
+  "properties": {
+    "version": {
+      "const": "cm4-p11-replay-v1"
+    },
+    "adapter": {
+      "enum": [
+        "fixture",
+        "recorded_engine"
+      ]
+    },
+    "purpose": {
+      "enum": [
+        "synthetic_fixture",
+        "historical_replay"
+      ]
+    },
+    "source_revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "runtime_files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "events": {
+      "type": "string",
+      "minLength": 1
+    },
+    "counter": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "fixture_bytes",
+            "recorded",
+            "local_qwen"
+          ]
+        },
+        "divisor": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "model_profile": {
+          "type": "object"
+        },
+        "tokenizer_dir": {
+          "type": "string"
+        },
+        "instructions": {
+          "type": "string"
+        },
+        "tokenizer_fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "prompt_fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "constructor": {
+      "type": "object",
+      "required": [
+        "identity",
+        "tools",
+        "config",
+        "initial_observation",
+        "query_excerpt",
+        "execution_mode"
+      ],
+      "properties": {
+        "identity": {
+          "type": "object"
+        },
+        "config": {
+          "type": "object"
+        },
+        "execution_mode": {
+          "enum": [
+            "offline",
+            "live"
+          ]
+        },
+        "tools": {
+          "type": "object",
+          "required": [
+            "__type__",
+            "attributes",
+            "methods"
+          ],
+          "properties": {
+            "__type__": {
+              "const": "recorded_object"
+            },
+            "attributes": {
+              "type": "object"
+            },
+            "methods": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "raw_sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "fixture": {
+      "type": "object",
+      "required": [
+        "scenario"
+      ],
+      "properties": {
+        "scenario": {
+          "enum": [
+            "query",
+            "survey",
+            "retrieval",
+            "review",
+            "review_policy",
+            "local_policy",
+            "unfit",
+            "exception"
+          ]
+        },
+        "history_events": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "boundaries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "prefix",
+          "prefix_sha256",
+          "position",
+          "phase",
+          "mode",
+          "proof"
+        ],
+        "properties": {
+          "prefix": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "prefix_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "position": {
+            "const": "immediately_before_prepare"
+          },
+          "phase": {
+            "enum": [
+              "query",
+              "survey",
+              "retrieval",
+              "review"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "minLength": 1
+          },
+          "proof": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "next_admission",
+                  "fixture_checkpoint"
+                ]
+              },
+              "event_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "manifest": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "adapter": {
+            "const": "fixture"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "fixture"
+        ],
+        "properties": {
+          "purpose": {
+            "const": "synthetic_fixture"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "adapter": {
+            "const": "recorded_engine"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "constructor",
+          "raw_sources"
+        ],
+        "properties": {
+          "counter": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "recorded",
+                  "local_qwen"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

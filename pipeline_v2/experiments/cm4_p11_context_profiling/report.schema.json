@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cm4-p11-profile-v1",
+  "title": "Paired Engine.prepare profiling; nanoseconds, bytes or UNKNOWN",
+  "type": "object",
+  "required": [
+    "version",
+    "inspection",
+    "run_config",
+    "query_case_id",
+    "samples",
+    "status",
+    "blockers",
+    "source_unchanged"
+  ],
+  "properties": {
+    "version": {
+      "const": "cm4-p11-profile-v1"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED"
+      ]
+    },
+    "inspection": {
+      "type": "object"
+    },
+    "run_config": {
+      "type": "object",
+      "required": [
+        "admit",
+        "counter_mode",
+        "allocation"
+      ]
+    },
+    "query_case_id": {
+      "type": "string"
+    },
+    "source_unchanged": {
+      "type": "boolean"
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "samples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "prefix",
+          "mode",
+          "baseline",
+          "profiled",
+          "parity",
+          "overhead",
+          "historical_equivalent",
+          "execution_status"
+        ],
+        "properties": {
+          "prefix": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "mode": {
+            "enum": [
+              "cold",
+              "resume",
+              "sync",
+              "steady"
+            ]
+          },
+          "baseline": {
+            "$ref": "#/$defs/run"
+          },
+          "profiled": {
+            "$ref": "#/$defs/run"
+          },
+          "allocation_pass": {
+            "$ref": "#/$defs/run"
+          },
+          "parity": {
+            "type": "object",
+            "required": [
+              "status",
+              "differences"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "PASS",
+                  "FAIL"
+                ]
+              },
+              "differences": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "historical_equivalent": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "run": {
+      "type": "object",
+      "required": [
+        "kind",
+        "prepare",
+        "semantic",
+        "status",
+        "error",
+        "cleanup",
+        "usage",
+        "token_counter_calls",
+        "native_tokenization_calls"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "baseline",
+            "profiled",
+            "allocation"
+          ]
+        },
+        "prepare": {
+          "type": "object",
+          "required": [
+            "wall_ns",
+            "cpu_ns",
+            "rss_before_bytes",
+            "rss_after_bytes",
+            "rss_delta_bytes",
+            "rss_peak_bytes"
+          ],
+          "properties": {
+            "wall_ns": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cpu_ns": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "profile": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "error": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "token_counter_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "native_tokenization_calls": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
