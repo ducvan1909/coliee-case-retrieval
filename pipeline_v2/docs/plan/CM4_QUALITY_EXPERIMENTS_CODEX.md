@@ -1,5 +1,7 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
+**24/12/2026 · [Prompt P1.2c và P1.2d](CM4_P12_M1_PAIRED.md)**. Đọc [bảng cải tiến](CM4_BRANCH_IMPROVEMENTS.md) trước khi triển khai. Phạm vi chỉ gồm fixture Survey và M1 cách ly. Không mở tối ưu resume hoặc telemetry.
+
 **24/12/2026 · [P1.2 đã duyệt](CM4_P12_CONTROLLED_BENCHMARK.md)**. Dừng P1.1 ở audit. Codex triển khai công cụ fixture từ 06a79f0, AG chạy benchmark độc lập. Hoãn replay lịch sử và chưa tích hợp P1.3.
 
 **24/12/2026 · [P1.1 kiểm đầu vào](CM4_P11_READINESS.md)**. Codex chỉ triển khai checker từ 20dd9da, AG kiểm 48 mẫu sau bàn giao. Chưa mở builder, adapter hoặc profiling lịch sử.

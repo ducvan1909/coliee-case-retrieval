@@ -1,5 +1,7 @@
 # P1.2 · Đo chi phí Engine.prepare() trên dữ liệu thử có kiểm soát
 
+**Đã nghiệm thu giới hạn P1.2a–b ngày 24/12/2026.** Xem [kết quả và bước đối chứng M1](CM4_P12_M1_PAIRED.md). Gói AG cm4_p12_controlled_ag_20261224 giữ nguyên 25 PASS, 5 UNSUPPORTED và 1 BUILD_ERROR.
+
 Quyết định 24/12/2026 thay bước replay lịch sử của [P1.1](CM4_P11_CONTEXT_PROFILING.md). Đọc [phân công](../../../AGENTS.md) và [CM4 hiện hành](../CM4_CURRENT.md) trên main. AG đã kiểm 48/48 mẫu, 0 mẫu đạt theo checker hiện tại. Kết quả này chưa chứng minh mất dữ liệu vĩnh viễn. Giữ nguyên gói cm4_p11_readiness_ag_20261224, hoãn builder và adapter lịch sử.
 
 Mục tiêu là xác định thành phần nào làm thời gian chuẩn bị ngữ cảnh tăng khi phiên dài lên. Kết quả chỉ áp dụng trong điều kiện đã đo. P1.2 độc lập với runner và không phải điều kiện mở đánh giá chất lượng. Không sửa production, B2/B3, pins, policy, prompt hoặc nguồn lịch sử. Không dùng campaign thật, mạng, provider, retrieval thật, inference hay deploy.

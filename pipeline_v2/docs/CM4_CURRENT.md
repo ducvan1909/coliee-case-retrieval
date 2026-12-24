@@ -1,5 +1,7 @@
 # CM4 — điểm vào hiện hành
 
+**24/12/2026 · 21:32 giờ Việt Nam · [P1.2c–d đã duyệt](plan/CM4_P12_M1_PAIRED.md)**. Nghiệm thu giới hạn 25/31 điểm P1.2a–b. Codex tách bản sửa fixture Survey và M1. AG tự chạy đối chứng sau bàn giao. Tra [bảng cải tiến theo nhánh](plan/CM4_BRANCH_IMPROVEMENTS.md) trước khi đề xuất sửa. P1.2 không chặn đánh giá chất lượng. Chưa xác nhận nghiệm thu B2/B3 từ báo cáo P1.2.
+
 **24/12/2026 · 18:09 giờ Việt Nam · [Đóng audit P1.1 và mở P1.2 offline](plan/CM4_P12_CONTROLLED_BENCHMARK.md)**. AG kiểm đủ 48 mẫu, chưa mẫu nào đủ bằng chứng để replay. Hoãn builder và adapter lịch sử. Codex làm công cụ P1.2 ngay, AG chạy benchmark sau bàn giao, ưu tiên tài nguyên B2/B3. P1.3 chỉ là định hướng. P1.2 không chặn thử nghiệm chất lượng sau B3.
 
 **24/12/2026 · 17:30 giờ Việt Nam · [P1.1a.1 và P1.1b.1 đã duyệt](plan/CM4_P11_READINESS.md)**. Tại 20dd9da, công cụ P1.1a mới đạt trên fixture. Codex viết CLI kiểm đầu vào. AG tự kiểm 48 mẫu đã khóa sau bàn giao. Chấp nhận nguyên tắc replay có kiểm soát, chờ kết quả trước khi quyết định làm builder và adapter. Chưa đo lịch sử. P1.1 không chặn B2, B3 hoặc đánh giá chất lượng.

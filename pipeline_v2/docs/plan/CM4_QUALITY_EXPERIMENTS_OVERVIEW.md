@@ -1,5 +1,7 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
+**24/12/2026 · [Đo tác động của M1](CM4_P12_M1_PAIRED.md)**. Trên dữ liệu thử, thời gian chuẩn bị tăng từ 42,39 lên 481,89 ms khi lịch sử tăng từ 53 lên 2.005 event. Đo lại trên cùng dữ liệu sau khi áp dụng bản sửa kiểm ngân sách đã có. Chưa suy ra thời gian tiết kiệm khi chạy thật.
+
 **24/12/2026 · [P1.2](CM4_P12_CONTROLLED_BENCHMARK.md)**. Cả 48 mẫu lịch sử đều thiếu bằng chứng hoặc gặp lỗi tương thích. Dùng dữ liệu thử có kiểm soát để tách ảnh hưởng của độ dài lịch sử, số bản án ứng viên và kích thước ngữ cảnh. Sau B3 vẫn ưu tiên đánh giá chất lượng truy hồi và viện dẫn.
 
 **24/12/2026 · [Kiểm 48 mẫu trước khi đo hiệu năng](CM4_P11_READINESS.md)**. Xác định lượt nào có đủ dữ liệu để dựng lại đầu vào. Khi đo sau này, dùng điều kiện cache đã biết và báo riêng thời gian chạy lịch sử.
