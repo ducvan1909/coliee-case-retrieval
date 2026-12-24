@@ -1,0 +1,119 @@
+{
+  "checked_at": "2026-12-24T20:55:01.798206+07:00",
+  "implementation_sha": "a5c202886db60c268a8b9b79ef285719dc1eafa8",
+  "plan_sha": "c0192668368a8f899c35a1af0424e387fe65e983",
+  "base_sha": "06a79f0486c89540e814033f70d81ae7e0aeca34",
+  "scope": "One small controlled Review reference smoke; not full matrix or historical benchmark",
+  "planned_points": 31,
+  "built_points": 1,
+  "measured_points": 1,
+  "repetitions": 1,
+  "allocation_separate": true,
+  "actual": {
+    "event_count": 53,
+    "candidate_case_count": 5,
+    "phase": "review",
+    "context_mode": "assessment",
+    "evidence_bytes": 3984,
+    "evidence_spans": 5,
+    "catalog_records": 6,
+    "catalog_span_bytes": 4384,
+    "tokens_pre_fit": "UNKNOWN",
+    "tokens_post_fit": 1818,
+    "input_cap": 8500,
+    "context_fullness_ratio": 0.21388235294117647,
+    "active_projection_sha256": "0710e193b2eb45732bbde083856e982485064e8083564f8ea1f5f6f6df59358c",
+    "active_projection_excludes": [
+      "requests",
+      "receipts",
+      "usage",
+      "prefix_sha256",
+      "event timestamps",
+      "revision counters",
+      "feedback action IDs"
+    ],
+    "status": "ready",
+    "fixture_setup_prepare_calls": 21
+  },
+  "components": {
+    "DualSearch": "actual with deterministic mock hybrid/reranker",
+    "Engine.prepare": "actual",
+    "InputPolicy": "actual",
+    "cache_visibility_hook": "not installed; no historical cloud cache",
+    "controller_budget_hook": "actual install_controller_budget(provider_usage=True)",
+    "raw_backend": "deterministic synthetic source bytes",
+    "tokenizer": "actual local tokenizers library with pinned synthetic WordLevel vocabulary"
+  },
+  "result": {
+    "status": "PASS",
+    "parity": {
+      "differences": [],
+      "status": "PASS"
+    },
+    "allocation_parity": true,
+    "source_unchanged": true,
+    "baseline_status": "ready",
+    "profiled_status": "ready",
+    "baseline_wall_ns": 40552300,
+    "baseline_cpu_ns": 31250000,
+    "profiler_wall_ratio": 12.74986129023508,
+    "baseline_native_tokenization_calls": 1,
+    "baseline_cleanup": {
+      "profile_hook_restored": true,
+      "store_restored": true
+    },
+    "profiled_cleanup": {
+      "profile_hook_restored": true,
+      "store_restored": true
+    },
+    "valid_samples": 1,
+    "p95": "UNKNOWN"
+  },
+  "checksums_valid": true,
+  "controlled_schema_and_four_artifacts_valid": true,
+  "artifact_root": "cache/p12-main-final-20261224",
+  "artifact_sha256": {
+    "plan/MATRIX.json": "515fa39675f82cc41db5cfb01431ddf0313b03a68b6f718dc20b4ded93d568e7",
+    "fixtures/FIXTURES.json": "8aa87b342337491b515252bfbe5db8b5792c98623e627887e505812432b05a36",
+    "run/RUNS.json": "1ab53f6504171d0295cb10eb500ae969677c23ef1edb0fcdcc159a7f1259952a",
+    "run/reference-review/report.json": "c85cd5588c4f4593ed6e0c508f72021dc5e7a00c81de290e325c84c3ec5298df",
+    "summary/SUMMARY.json": "b7413671d716b54c591a273a9fa3c3ceabedf790cb4bc2c6f91dd8efb9b1bc0b",
+    "summary/SUMMARY.csv": "b8dd99f5e681d75e9dd757803ffb4f43b7904bde30985a8e0384726df0f972d3"
+  },
+  "tests": {
+    "controlled_tests_distributed": 11,
+    "independent_discover_before_final_cli_patch": {
+      "tests": 46,
+      "status": "PASS",
+      "seconds": 76.244
+    },
+    "independent_targeted_before_cli_patch": {
+      "tests": 4,
+      "status": "PASS",
+      "seconds": 16.957
+    },
+    "final_cli_negative_subprocess_cases": {
+      "cases": 2,
+      "status": "PASS",
+      "seconds": 0.971
+    },
+    "final_cli_patch_implementation_test": {
+      "tests": 1,
+      "status": "PASS",
+      "seconds": 0.581
+    }
+  },
+  "usage": {
+    "helper_requests": 0,
+    "offline_estimated_input_tokens": 1818,
+    "provider_cost": 0,
+    "provider_input_tokens": 0,
+    "provider_latency_ns": 0,
+    "provider_output_tokens": 0,
+    "provider_requests": 0,
+    "retries": 0
+  },
+  "full_matrix_run": false,
+  "historical_benchmark_run": false,
+  "production_changed": false
+}
