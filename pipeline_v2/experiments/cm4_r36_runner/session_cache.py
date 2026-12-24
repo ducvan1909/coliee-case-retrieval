@@ -33,7 +33,8 @@ def projection(engine,oracle=False):
  return result
 def memory_seal(engine):
  caches={k:getattr(engine,k,None) for k in ('_observed_excerpts','_expansion_previews','_survey_previews','_generation_pending','_reply_metadata')}
- return fingerprint(dict(runtime=projection(engine),caches=caches))
+ from .memory_proof import proof
+ return proof(dict(runtime=projection(engine),caches=caches),fingerprint)
 def inventory(root):
  result={}
  for path in Path(root).rglob('*'):
@@ -81,9 +82,17 @@ class SessionCache:
   try:return fn(*args,**kwargs)
   finally:
    row=self.metrics.setdefault(label,dict(calls=0,inclusive_wall_seconds=0.,inclusive_cpu_seconds=0.));row['calls']+=1;row['inclusive_wall_seconds']+=time.perf_counter()-wall;row['inclusive_cpu_seconds']+=time.process_time()-cpu
+ def measured_proof(self,label):
+  value=self.measured(label,memory_seal,self.engine)
+  if value.startswith('cm4-memory-merkle-v2:'):route='v2'
+  elif value.startswith('cm4-memory-legacy-v1:'):route='legacy_v1'
+  else:raise ValueError('Unknown memory proof route')
+  # Numeric observer marker only, not a measured duration.
+  marker=self.metrics.setdefault('memory_proof_route.'+route,dict(calls=0,inclusive_wall_seconds=0.,inclusive_cpu_seconds=0.));marker['calls']+=1
+  return value
  def backing_inventory(self):return retained_backings(self)
  def validate(self):
-  if self.measured('memory_seal.before',memory_seal,self.engine)!=self.seal:raise ValueError('WARM_CACHE_INTEGRITY_MISMATCH')
+  if self.measured_proof('memory_seal.before')!=self.seal:raise ValueError('WARM_CACHE_INTEGRITY_MISMATCH')
   path=self.engine.directory/'events.sqlite3'
   if self.measured('ledger_hash.before',sha,path)!=self.db_hash:raise ValueError('WARM_DURABLE_LEDGER_CHANGED')
   if self.measured('retained_backing_identity',self.backing_inventory)!=self.asset_inventory:raise AssetIdentityChanged('WARM_ASSET_IDENTITY_CHANGED')
@@ -113,7 +122,7 @@ class SessionCache:
   if len(cached)!=len(rows) or actual!=cached[len(self.raw_rows):]:raise ValueError('WARM_LEDGER_SUFFIX_PROJECTION_DIFFERS')
   self.raw_rows=rows
   self.measured('full_replay_oracle',self.checkpoint) if self.uses%3==0 else None
-  self.seal=self.measured('memory_seal.after',memory_seal,self.engine);self.db_hash=self.measured('ledger_hash.after',sha,self.engine.directory/'events.sqlite3')
+  self.seal=self.measured_proof('memory_seal.after');self.db_hash=self.measured('ledger_hash.after',sha,self.engine.directory/'events.sqlite3')
  @contextlib.contextmanager
  def open(self,factory,*args):
   self.metrics={};self.last_cache_hit=False;self.last_miss_reason='INITIAL_BUILD' if self.engine is None else None
