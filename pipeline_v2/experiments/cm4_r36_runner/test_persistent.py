@@ -136,4 +136,114 @@ class TerminalReplyRaceTests(unittest.TestCase):
  def test_terminal_reply_with_wrong_binding_is_rejected(self):self.scenario('wrong_binding')
  def test_terminal_reply_operation_busy_fails_closed(self):self.scenario('operation_busy')
 
+class MailboxWindowsTests(unittest.TestCase):
+ @contextlib.contextmanager
+ def fixture(self):
+  with tempfile.TemporaryDirectory(prefix='b2-mail-') as td:
+   box=Path(td);command=dict(command_id='held',generation='g',session_id='s',backend='warm',worker_sha256='worker');value=dict(status='PASS',command_id='held',worker_generation='g',session_id='s',backend='warm',executed_worker_sha256='worker',http_mock_calls=1,rows=[dict(committed=True)])
+   p.write(box/'commands/held.json',command);p.write(box/'PENDING.json',command);p.write(box/'replies/held.json',value);yield box,command,value
+ def hold(self,path):
+  import ctypes
+  k=ctypes.windll.kernel32;k.CreateFileW.argtypes=[ctypes.c_wchar_p,ctypes.c_ulong,ctypes.c_ulong,ctypes.c_void_p,ctypes.c_ulong,ctypes.c_ulong,ctypes.c_void_p];k.CreateFileW.restype=ctypes.c_void_p;k.CloseHandle.argtypes=[ctypes.c_void_p]
+  handle=k.CreateFileW(str(path),0x80000000,3,None,3,0,None)
+  self.assertNotEqual(handle,ctypes.c_void_p(-1).value);return lambda:k.CloseHandle(handle)
+ @unittest.skipUnless(__import__('os').name=='nt','Windows sharing semantics')
+ def test_real_held_pending_release_retries_and_idempotent_ack(self):
+  import threading
+  with self.fixture() as (box,command,value):
+   raw=(box/'replies/held.json').read_bytes();release=self.hold(box/'PENDING.json');timer=threading.Timer(.03,release);timer.start()
+   try:self.assertEqual(p._ack(box,command,value)['status'],'PASS')
+   finally:timer.join()
+   before=(box/'acks/held.json').read_bytes();mtime=(box/'acks/held.json').stat().st_mtime_ns;p._ack(box,command,value,replayed=True)
+   self.assertEqual((box/'acks/held.json').read_bytes(),before);self.assertEqual((box/'acks/held.json').stat().st_mtime_ns,mtime);self.assertEqual((box/'replies/held.json').read_bytes(),raw);self.assertFalse((box/'PENDING.json').exists())
+ @unittest.skipUnless(__import__('os').name=='nt','Windows sharing semantics')
+ def test_permanent_hold_explicit_known_cleanup_error(self):
+  from unittest.mock import patch
+  from .cli_errors import failure
+  with self.fixture() as (box,command,value):
+   release=self.hold(box/'PENDING.json')
+   try:
+    with patch.object(p,'IO_ATTEMPTS',2),patch.object(p.time,'sleep'):
+     with self.assertRaises(p.MailboxCleanupError) as raised:p._ack(box,command,value)
+    self.assertIsInstance(raised.exception.__cause__,PermissionError);self.assertEqual(failure(raised.exception)['status'],'COMMITTED_CLEANUP_BLOCKED');self.assertTrue(failure(raised.exception)['committed']);self.assertTrue((box/'PENDING.json').exists());self.assertEqual(p.read(box/'acks/held.json')['reply_sha256'],p.sha(box/'replies/held.json'))
+   finally:release()
+ def test_different_pending_never_deleted(self):
+  from unittest.mock import patch
+  with self.fixture() as (box,command,value):
+   original=p.delete_matching_pending
+   def replace_then_delete(path,expected):p.write(path,dict(command,command_id='another'));return original(path,expected)
+   with patch.object(p,'delete_matching_pending',side_effect=replace_then_delete):
+    with self.assertRaisesRegex(ValueError,'Pending changed'):p._ack(box,command,value)
+   self.assertEqual(p.read(box/'PENDING.json')['command_id'],'another')
+ def test_bad_ack_and_reply_fail_without_overwrite(self):
+  with self.fixture() as (box,command,value):
+   p.write(box/'acks/held.json',{'wrong':'ack'});raw=(box/'acks/held.json').read_bytes()
+   with self.assertRaisesRegex(ValueError,'Existing ACK'):p._ack(box,command,value)
+   self.assertEqual((box/'acks/held.json').read_bytes(),raw);self.assertTrue((box/'PENDING.json').exists())
+   p.write(box/'replies/held.json',dict(value,worker_generation='wrong'))
+   with self.assertRaisesRegex(ValueError,'binding'):p._ack(box,command,value)
+ def test_prior_reply_validates_ack_heals_missing_and_busy_blocks(self):
+  from unittest.mock import patch
+  from . import lifecycle as life
+  from .core import approved_sessions,session_key
+  for mode in ('corrupt','missing','existing','busy'):
+   with self.subTest(mode=mode),tempfile.TemporaryDirectory(prefix='b2-replay-') as td:
+    root=Path(td);box=root/'worker_mailbox';desc=approved_sessions()[0];sid=session_key(desc);cid='old';prior=dict(command_id=cid,generation='g',session_id=sid,backend='cold',worker_sha256='sha');reply=dict(status='PASS',command_id=cid,worker_generation='g',session_id=sid,backend='cold',executed_worker_sha256='sha',http_mock_calls=1,rows=[dict(committed=True)])
+    p.write(box/'commands/old.json',prior);p.write(box/'replies/old.json',reply);ack=box/'acks/old.json'
+    if mode!='missing':p.write(ack,dict(command_id=cid,generation='g',reply_sha256='bad' if mode=='corrupt' else p.sha(box/'replies/old.json')))
+    before=ack.read_bytes() if ack.exists() else None;mtime=ack.stat().st_mtime_ns if ack.exists() else None
+    with patch.object(life,'package',return_value=(root,dict(sessions=[desc]),None)),patch.object(p,'free',return_value=mode!='busy'),patch.object(p.subprocess,'Popen',side_effect=AssertionError('No fresh send/spawn')):
+     if mode=='corrupt':
+      with self.assertRaisesRegex(ValueError,'Existing ACK'):p.dispatch(root,desc,command_id=cid)
+     else:
+      value=p.dispatch(root,desc,command_id=cid)
+      if mode=='busy':self.assertEqual(value['error_code'],'REPLY_WORKER_STILL_BUSY_NO_RESEND')
+      else:self.assertTrue(value['replayed_response']);self.assertEqual(value['new_http_mock_calls'],0);self.assertEqual(p.read(ack)['reply_sha256'],p.sha(box/'replies/old.json'))
+    if before is not None:self.assertEqual(ack.read_bytes(),before);self.assertEqual(ack.stat().st_mtime_ns,mtime)
+ def test_cleanup_error_replay_http_attribution(self):
+  from unittest.mock import patch
+  with self.fixture() as (box,command,value):
+   for replayed in (False,True):
+    with patch.object(p,'delete_matching_pending',side_effect=PermissionError(13,'held')),patch.object(p,'IO_ATTEMPTS',1):
+     with self.assertRaises(p.MailboxCleanupError) as caught:p._ack(box,command,value,replayed=replayed)
+    self.assertEqual(caught.exception.public_result['new_http_mock_calls'],0 if replayed else 1);self.assertEqual(caught.exception.public_result['historical_http_mock_calls'],1)
+ def test_nonwindows_atomic_delete_fails_closed(self):
+  from unittest.mock import patch
+  with self.fixture() as (box,command,value):
+   raw=(box/'PENDING.json').read_bytes()
+   with patch.object(p.os,'name','posix'):
+    with self.assertRaises(p.UnsupportedAtomicCleanup):p.delete_matching_pending(box/'PENDING.json',raw)
+   self.assertEqual((box/'PENDING.json').read_bytes(),raw)
+ def test_all_ack_io_permission_failures_are_explicit(self):
+  import errno
+  from unittest.mock import patch
+  for stage in ('command','pending','ack_verify','reply_verify'):
+   with self.subTest(stage=stage),self.fixture() as (box,command,value):
+    original_read=p.read;original_bytes=Path.read_bytes;original_sha=p.sha;reads=[]
+    def read(path):
+     if stage=='command' and Path(path)==box/'commands/held.json':raise PermissionError(errno.EACCES,'unit-held')
+     if stage=='ack_verify' and Path(path)==box/'acks/held.json':
+      reads.append(path)
+      if len(reads)>1:raise PermissionError(errno.EACCES,'unit-held')
+     return original_read(path)
+    def read_bytes(path):
+     if stage=='pending' and path==box/'PENDING.json':raise PermissionError(errno.EACCES,'unit-held')
+     return original_bytes(path)
+    def sha(path):
+     if stage=='reply_verify' and Path(path)==box/'replies/held.json':raise PermissionError(errno.EACCES,'unit-held')
+     return original_sha(path)
+    with patch.object(p,'read',side_effect=read),patch.object(Path,'read_bytes',read_bytes),patch.object(p,'sha',side_effect=sha),patch.object(p,'IO_ATTEMPTS',1):
+     with self.assertRaises(p.MailboxCleanupError) as raised:p._ack(box,command,value)
+    self.assertTrue(raised.exception.public_result['committed']);self.assertIsNone(raised.exception.public_result['ack_durable']);self.assertTrue((box/'PENDING.json').exists())
+ def test_permission_retries_bounded_integrity_not_retried(self):
+  import errno
+  from unittest.mock import Mock,patch
+  operation=Mock(side_effect=PermissionError(errno.EACCES,'unit-held'))
+  with patch.object(p,'IO_ATTEMPTS',3),patch.object(p.time,'sleep'):
+   with self.assertRaises(PermissionError):p.io_retry(operation)
+  self.assertEqual(operation.call_count,3)
+  operation=Mock(side_effect=ValueError('integrity'))
+  with self.assertRaises(ValueError):p.io_retry(operation)
+  self.assertEqual(operation.call_count,1)
+
 if __name__=='__main__':unittest.main()
