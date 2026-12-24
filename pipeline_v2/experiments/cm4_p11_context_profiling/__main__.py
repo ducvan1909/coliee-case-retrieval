@@ -57,9 +57,43 @@ def main(argv=None):
     sub=commands.add_parser('summarize-matrix',help='Summarize controlled paired results without merging covariates')
     sub.add_argument('--inputs',nargs='+',type=Path,required=True)
     sub.add_argument('--output',type=Path,required=True)
+    sub=commands.add_parser('pair-plan',help='Lock accepted AG 25 PASS IDs and independent checkout pins')
+    for name in ('matrix','metrics','output'):sub.add_argument('--'+name,type=Path,required=True)
+    sub.add_argument('--points',nargs='+')
+    sub.add_argument('--survey-extra',action='store_true')
+    sub.add_argument('--repeats',type=int,default=5)
+    for label in ('c0','c1'):
+        for name in ('checkout','python','sha'):sub.add_argument('--'+label+'-'+name,required=True)
+    sub=commands.add_parser('build-pair',help='Construct fixtures independently in each checkout')
+    for name in ('plan','output'):sub.add_argument('--'+name,type=Path,required=True)
+    for name in ('verify-pair','run-paired'):
+        sub=commands.add_parser(name,help='Cross-branch semantic and admitting budget-path gates')
+        for field in ('plan','fixtures','output'):sub.add_argument('--'+field,type=Path,required=True)
+        sub.add_argument('--points',nargs='+')
+        if name=='run-paired':
+            sub.add_argument('--repeats',type=int)
+            sub.add_argument('--allocation',action='store_true')
+    sub=commands.add_parser('summarize-paired',help='Validate parity before paired medians')
+    sub.add_argument('--inputs',type=Path,nargs='+',required=True)
+    sub.add_argument('--output',type=Path,required=True)
+    sub=commands.add_parser('pair-worker',help='Internal fixed-module checkout worker')
+    for name in ('plan','fixtures','output'):sub.add_argument('--'+name,type=Path,required=True)
+    sub.add_argument('--branch',choices=('C0','C1'),required=True)
+    sub.add_argument('--point',required=True)
+    sub.add_argument('--kind',choices=('verify','baseline','profiled','allocation'),default='verify')
     args = parser.parse_args(argv)
     try:
-        if args.command in ('matrix','build-matrix','validate-matrix','run-matrix','summarize-matrix'):
+        if args.command in ('pair-plan','build-pair','verify-pair','run-paired','summarize-paired','pair-worker'):
+            from .paired import pair_plan,build_pair,verify_pair,run_paired,summarize_paired,worker
+            if args.command=='pair-plan':
+                branches={label.upper():{name:getattr(args,label+'_'+name) for name in ('checkout','python','sha')} for label in ('c0','c1')}
+                result=pair_plan(args.matrix,args.metrics,args.output,branches,args.points,args.survey_extra,args.repeats)
+            elif args.command=='build-pair':result=build_pair(args.plan,args.output)
+            elif args.command=='verify-pair':result=verify_pair(args.plan,args.fixtures,args.output,args.points)
+            elif args.command=='run-paired':result=run_paired(args.plan,args.fixtures,args.output,args.points,args.repeats,args.allocation)
+            elif args.command=='summarize-paired':result=summarize_paired(args.inputs,args.output)
+            else:result=worker(args.plan,args.fixtures,args.branch,args.point,args.output,args.kind)
+        elif args.command in ('matrix' ,'build-matrix','validate-matrix','run-matrix','summarize-matrix'):
             from .controlled import matrix,build_matrix,validate_matrix,run_matrix,summarize_matrix
             if args.command=='matrix':result=matrix(args.output,args.seed,args.repeats)
             elif args.command=='build-matrix':result=build_matrix(args.matrix,args.output,args.groups,args.points)

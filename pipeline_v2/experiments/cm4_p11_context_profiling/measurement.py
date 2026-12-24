@@ -58,7 +58,7 @@ def semantic(engine, result, error, tokenize_calls, prefix, native_calls=()):
 def memory_delta(after, before):
     return after - before if isinstance(after, int) and isinstance(before, int) else UNKNOWN
 
-def run_sample(spec_path, spec, events, prefix, mode, instrumented=False, allocation=False, admit=False, expected_manifest=None):
+def run_sample(spec_path, spec, events, prefix, mode, instrumented=False, allocation=False, admit=False, expected_manifest=None, paired_capture=False):
     if allocation and tracemalloc.is_tracing():
         raise ReplayError('Existing allocation tracing; refuse to reset or stop caller tracing')
     with TemporaryDirectory(prefix='cm4-p11-replay-') as temp:
@@ -146,7 +146,15 @@ def run_sample(spec_path, spec, events, prefix, mode, instrumented=False, alloca
             if spec.get('fixture',{}).get('scenario')=='controlled':
                 from .controlled import metrics
                 controlled_observed=metrics(engine,result)
-            return {'controlled_observed':controlled_observed,'token_observations':list(counter.observations),'native_token_observations':list(counter.native_observations), 'kind': 'allocation' if allocation else 'profiled' if instrumented else 'baseline',
+            paired_evidence=None
+            if paired_capture:
+                paired_evidence={'result':result,'error':error,'state':engine._state().snapshot(),
+                    'context':engine.context(),'events':engine.events(),
+                    'manifests':{p.name:json.loads(p.read_bytes()) for folder in (scratch/'manifests',scratch/'session'/'manifests') for p in folder.glob('*.json')},
+                    'tokenize_calls':calls,'native_calls':list(counter.native_calls),
+                    'token_observations':list(counter.observations),'native_token_observations':list(counter.native_observations),
+                    'usage':dict(engine._state().usage())}
+            return {**({'paired_evidence':paired_evidence} if paired_capture else {}),'controlled_observed':controlled_observed,'token_observations':list(counter.observations),'native_token_observations':list(counter.native_observations), 'kind': 'allocation' if allocation else 'profiled' if instrumented else 'baseline',
                     'mode': mode, 'mode_definition': MODE_DEFINITIONS[mode],
                     'phase': actual_phase,
                     'context_mode': before_context.get('mode', 'UNKNOWN'), 'prefix': prefix,

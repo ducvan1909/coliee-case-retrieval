@@ -90,7 +90,8 @@ def construct_controlled(controls,directory,counter):
     identity=RunIdentity('p12-controlled',tools.query_case.case_id,tools.query_case.source_hash,
         fingerprint(sorted(tools.candidate_cases)),'controlled-local-index','controlled-profile','synthetic-local-model',
         counter.transport.prompt_fingerprint,tools.fingerprint,counter.transport.tokenizer_fingerprint)
-    policy=InputPolicy(counter.transport,catalog_profile='compact_catalog_v1',instruction_profile='phase_instructions_v1')
+    policy=InputPolicy(counter.transport,catalog_profile='compact_catalog_v1',instruction_profile='phase_instructions_v1',
+        survey_completion_policy='model_controlled_v1' if controls['phase']=='survey' else 'full_coverage')
     def rerank(_query,documents):return [float(len(documents)-index) for index,_ in enumerate(documents)]
     engine=Engine(directory,identity=identity,tools=tools,count_tokens=counter,
         raw_reader=lambda case:tools.rows[case].text.encode(),

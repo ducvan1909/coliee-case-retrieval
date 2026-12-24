@@ -206,3 +206,5 @@ The metadata-only `check-source` and `make-source-fixture` commands are document
 [SOURCE_READINESS.md](SOURCE_READINESS.md). They do not build historical replay
 bundles or fix the existing adapter incompatibilities. Use that checker handoff
 before considering any historical profiling; AG owns the locked-list source audit.
+
+P1.2c C0/C1 paired CLI: [PAIRED_BENCHMARK.md](PAIRED_BENCHMARK.md).

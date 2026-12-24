@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P1.2 C0/C1 paired artifact",
+  "type": "object",
+  "required": [
+    "version"
+  ],
+  "properties": {
+    "version": {
+      "const": "cm4-p12-m1-paired-v1"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "BLOCKED",
+        "RUNNING"
+      ]
+    },
+    "samples": {
+      "type": "array"
+    },
+    "points": {
+      "type": "array"
+    },
+    "selected_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "branches": {
+      "type": "object",
+      "required": [
+        "C0",
+        "C1"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "C0": {
+          "$ref": "#/$defs/branch"
+        },
+        "C1": {
+          "$ref": "#/$defs/branch"
+        }
+      }
+    },
+    "semantic": {
+      "type": "object"
+    },
+    "raw_evidence": {
+      "type": "object"
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "branches",
+        "matrix",
+        "selected_ids",
+        "locked_pass_ids",
+        "normalization",
+        "repeats",
+        "accepted_realized_controls"
+      ]
+    },
+    {
+      "required": [
+        "fixtures",
+        "plan_sha256"
+      ]
+    },
+    {
+      "required": [
+        "binding",
+        "point_id",
+        "kind",
+        "semantic",
+        "raw_evidence",
+        "sample",
+        "status"
+      ]
+    },
+    {
+      "required": [
+        "samples",
+        "plan_sha256",
+        "status"
+      ]
+    },
+    {
+      "required": [
+        "points",
+        "status"
+      ]
+    }
+  ],
+  "$defs": {
+    "branch": {
+      "type": "object",
+      "required": [
+        "checkout",
+        "python",
+        "sha"
+      ],
+      "properties": {
+        "checkout": {
+          "type": "string"
+        },
+        "python": {
+          "type": "string"
+        },
+        "sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

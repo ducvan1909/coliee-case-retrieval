@@ -109,7 +109,12 @@ def _construct_attempt(output,controls):
             actual['setup_native_token_observations']=list(counter.native_observations)
             engine.prepare=original_prepare
             events=engine.events()
+            # Retain original hash-bound manifests for cross-checkout semantic verification.
+            manifests={p.name:p.read_bytes() for p in (root/'session'/'manifests').glob('*.json')}
             counter.restore()
+    for name,body in manifests.items():
+        (output/'manifests').mkdir(exist_ok=True)
+        (output/'manifests'/name).write_bytes(body)
     write_json(output/'events.json',events)
     if failure is not None:
         raise UnsupportedPoint(str(failure),{'actual':actual,'partial_events':str(output/'events.json'),
@@ -117,7 +122,7 @@ def _construct_attempt(output,controls):
     root=Path(__file__).resolve().parents[3]
     spec={'version':'cm4-p11-replay-v1','adapter':'fixture','purpose':'synthetic_fixture','source_revision':git('rev-parse','HEAD'),
         'runtime_files':{name:digest(root/name) for name in runtime_files()},'events':'events.json',
-        'artifacts':{name:digest(output/name) for name in ('events.json','tokenizer/tokenizer.json','tokenizer/chat_template.jinja')},
+        'artifacts':{name:digest(output/name) for name in ['events.json','tokenizer/tokenizer.json','tokenizer/chat_template.jinja',*[str(p.relative_to(output)).replace('\\','/') for p in sorted((output/'manifests').glob('*.json'))]]},
         'counter':counter_config,'fixture':{'scenario':'controlled','controlled':controls},
         'boundaries':[{'prefix':len(events),'prefix_sha256':fingerprint(events),'position':'immediately_before_prepare','proof':{'kind':'fixture_checkpoint'},'phase':actual['phase'],'mode':actual['context_mode']}]}
     write_json(output/'replay.json',spec)
