@@ -1,5 +1,7 @@
 # CM4 — điểm vào hiện hành
 
+**25/12/2026 · 09:59 giờ Việt Nam · [Dự thảo R3.6c](plan/CM4_R36C_QUALITY_PILOT.md)**. B2 đạt parity offline qua e7a16f8 trên 42 cặp bước, 8/8 ca phục hồi, chưa chứng minh hoàn tất sáu workflow. Dùng cold làm mốc thiết kế trong khi chờ kết quả B3. P1.2d độc lập. Chỉ duyệt lập kế hoạch, chưa mở triển khai hoặc vận hành R3.6c.
+
 **24/12/2026 · 21:32 giờ Việt Nam · [P1.2c–d đã duyệt](plan/CM4_P12_M1_PAIRED.md)**. Nghiệm thu giới hạn 25/31 điểm P1.2a–b. Codex tách bản sửa fixture Survey và M1. AG tự chạy đối chứng sau bàn giao. Tra [bảng cải tiến theo nhánh](plan/CM4_BRANCH_IMPROVEMENTS.md) trước khi đề xuất sửa. P1.2 không chặn đánh giá chất lượng. Chưa xác nhận nghiệm thu B2/B3 từ báo cáo P1.2.
 
 **24/12/2026 · 18:09 giờ Việt Nam · [Đóng audit P1.1 và mở P1.2 offline](plan/CM4_P12_CONTROLLED_BENCHMARK.md)**. AG kiểm đủ 48 mẫu, chưa mẫu nào đủ bằng chứng để replay. Hoãn builder và adapter lịch sử. Codex làm công cụ P1.2 ngay, AG chạy benchmark sau bàn giao, ưu tiên tài nguyên B2/B3. P1.3 chỉ là định hướng. P1.2 không chặn thử nghiệm chất lượng sau B3.

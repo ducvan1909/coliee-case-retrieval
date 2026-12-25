@@ -1,5 +1,7 @@
 # CM4 · Kế hoạch thử nghiệm chất lượng và tài nguyên
 
+**25/12/2026 · [Dự thảo R3.6c](CM4_R36C_QUALITY_PILOT.md)**. Đã soạn phạm vi, điều kiện, prompt dự kiến và cách chấm. Chưa giao code, prepare hoặc inference. P1.2d không phải điều kiện chuyển mốc.
+
 **24/12/2026 · [Prompt P1.2c và P1.2d](CM4_P12_M1_PAIRED.md)**. Đọc [bảng cải tiến](CM4_BRANCH_IMPROVEMENTS.md) trước khi triển khai. Phạm vi chỉ gồm fixture Survey và M1 cách ly. Không mở tối ưu resume hoặc telemetry.
 
 **24/12/2026 · [P1.2 đã duyệt](CM4_P12_CONTROLLED_BENCHMARK.md)**. Dừng P1.1 ở audit. Codex triển khai công cụ fixture từ 06a79f0, AG chạy benchmark độc lập. Hoãn replay lịch sử và chưa tích hợp P1.3.

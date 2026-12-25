@@ -1,5 +1,7 @@
 # CM4 · Tăng số án tìm đúng và giảm số án chọn nhầm
 
+**25/12/2026 · [R3.6c dự kiến](CM4_R36C_QUALITY_PILOT.md)**. Với 3 truy vấn thuộc 2 bản án, kiểm xem bổ sung ngữ cảnh khi xếp hạng có giúp Agent chọn đúng án và đưa ra căn cứ chính xác không. So sánh kết quả từng cặp, số chọn sai và chi phí. Thử nghiệm nhỏ này chưa thể kết luận F1 toàn hệ thống.
+
 **24/12/2026 · [Đo tác động của M1](CM4_P12_M1_PAIRED.md)**. Trên dữ liệu thử, thời gian chuẩn bị tăng từ 42,39 lên 481,89 ms khi lịch sử tăng từ 53 lên 2.005 event. Đo lại trên cùng dữ liệu sau khi áp dụng bản sửa kiểm ngân sách đã có. Chưa suy ra thời gian tiết kiệm khi chạy thật.
 
 **24/12/2026 · [P1.2](CM4_P12_CONTROLLED_BENCHMARK.md)**. Cả 48 mẫu lịch sử đều thiếu bằng chứng hoặc gặp lỗi tương thích. Dùng dữ liệu thử có kiểm soát để tách ảnh hưởng của độ dài lịch sử, số bản án ứng viên và kích thước ngữ cảnh. Sau B3 vẫn ưu tiên đánh giá chất lượng truy hồi và viện dẫn.

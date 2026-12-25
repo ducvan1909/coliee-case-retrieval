@@ -9,7 +9,7 @@ Kiểm ngày 24/12/2026, main c019266. Bảng ghi theo commit. Có code trên nh
 | M2b.1 gộp evidence | codex/review-efficiency-m2b1, def38da | 704 attempts, giảm 0,75% token local | Chưa đo live | Chưa xác minh |
 | Case Profile | codex/review-quality, 5bcc30c và a667941 | Kiểm mode và resume, mặc định OFF | Chưa chứng minh F1 | Chưa xác minh bật |
 | Context reranking | codex/retrieval-quality, a5fa871 và các mốc B2 retrieval | 51 search query đối chiếu | 8/12 ở shortlist, pilot Review chỉ truy vấn đầu | Thử nghiệm riêng |
-| Runner B2 và B3 | codex/r32b-runtime-compat 563de0f, codex/r36b3-runner da0daf7 | Kiểm mock và fixture | Cần báo cáo nghiệm thu riêng | Offline |
+| Runner B2 và B3 | codex/r32b-runtime-compat 563de0f, công cụ e7a16f8, codex/r36b3-runner da0daf7 | B2 đạt 42/42 cặp bước và 8/8 fault, trượt mục tiêu tốc độ. B3 chờ báo cáo | Chưa có bằng chứng vận hành thật | Offline |
 | Công cụ P1.2 | codex/p11-context-profiling, 58383f0 | 25/31 điểm hợp lệ | Chỉ benchmark fixture | Offline |
 | P1.2c–d đối chứng M1 | Nhánh riêng, đã duyệt | Chờ hai SHA | Chờ AG đo fixture | Chưa tích hợp |
 
